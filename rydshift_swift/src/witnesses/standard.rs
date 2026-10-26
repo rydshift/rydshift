@@ -1,190 +1,21 @@
-//! The witness of the impl a proof selects: the Swift type whose static functions are the
-//! impl's methods. An impl of the crate's is the witness generated for it, and one of the standard
-//! library's the runtime's; a generic one is at the types and the witnesses of what it is generic
-//! over, which the proof's type arguments and nested proofs select.
+//! The witnesses of the standard library's impls: the runtime's, by the type they are of.
 
-use rydshift_ir::call::{Proof, ProofSource, TraitId};
-use rydshift_ir::item::Impl;
+use rydshift_ir::call::Proof;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fmt::FmtTrait;
-use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::{Witnessed, runtime_type};
 use crate::SwiftCodegen;
-use crate::generics::{runtime_bound, witness_parameter};
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types;
 
-/// A trait of the standard library that has a witness in the runtime.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-enum Witnessed {
-    Format(FmtTrait),
-    Clone,
-    Copy,
-    PartialEq,
-    PartialOrd,
-    Ord,
-}
-
-impl Witnessed {
-    fn of(trait_id: TraitId) -> Option<Witnessed> {
-        match trait_id {
-            TraitId::Std(StdTrait::Fmt(format)) => Some(Witnessed::Format(format)),
-            TraitId::Std(StdTrait::Clone) => Some(Witnessed::Clone),
-            TraitId::Std(StdTrait::Copy) => Some(Witnessed::Copy),
-            TraitId::Std(StdTrait::PartialEq) => Some(Witnessed::PartialEq),
-            TraitId::Std(StdTrait::PartialOrd) => Some(Witnessed::PartialOrd),
-            TraitId::Std(StdTrait::Ord) => Some(Witnessed::Ord),
-            TraitId::Std(_) | TraitId::User(_) => None,
-        }
-    }
-
-    /// The name of the witness in the namespace of the type it is of.
-    fn name(self) -> &'static str {
-        match self {
-            Witnessed::Format(FmtTrait::Display) => "Display",
-            Witnessed::Format(FmtTrait::Debug) => "Debug",
-            Witnessed::Format(FmtTrait::Octal) => "Octal",
-            Witnessed::Format(FmtTrait::LowerHex) => "LowerHex",
-            Witnessed::Format(FmtTrait::UpperHex) => "UpperHex",
-            Witnessed::Format(FmtTrait::Binary) => "Binary",
-            Witnessed::Format(FmtTrait::LowerExp) => "LowerExp",
-            Witnessed::Format(FmtTrait::UpperExp) => "UpperExp",
-            Witnessed::Clone => "Clone",
-            Witnessed::Copy => "Copy",
-            Witnessed::PartialEq => "PartialEq",
-            Witnessed::PartialOrd => "PartialOrd",
-            Witnessed::Ord => "Ord",
-        }
-    }
-}
-
-/// The runtime's declaration `runtime` as a type with `arguments`.
-fn runtime_type(runtime: Runtime, arguments: Vec<SwiftType>) -> SwiftType {
-    SwiftType::Named {
-        path: vec![MODULE.to_owned(), runtime.as_str().to_owned()],
-        arguments,
-    }
-}
-
 impl SwiftCodegen<'_> {
-    /// The witness of the impl `proof` selects.
-    pub(crate) fn witness_type(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
-        match &proof.source {
-            ProofSource::Local(implementation) => {
-                let Some(implementation) = self.context.index.implementation(*implementation)
-                else {
-                    self.error(span, "rydshift: a trait impl the crate does not have");
-                    return None;
-                };
-                self.impl_witness(implementation, &proof.type_arguments, &proof.nested, span)
-            }
-            // A standard iterator is stepped by its own `next`.
-            ProofSource::Standard
-                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
-                    && let Some(item) =
-                        types::yielded(proof.trait_ref.self_ty.peel_references()) =>
-            {
-                Some(Runtime::Iterating.ty(vec![self.swift_type(&item, Some(span))?]))
-            }
-            ProofSource::Standard => {
-                let Some(witnessed) = Witnessed::of(proof.trait_ref.trait_id) else {
-                    return self.unsupported(
-                        Some(span),
-                        &format!(
-                            "the standard library's impl of `{:?}`",
-                            proof.trait_ref.trait_id
-                        ),
-                    );
-                };
-                self.standard_witness(witnessed, &proof.trait_ref.self_ty, proof, span)
-            }
-            ProofSource::EnclosingBound { supertraits, .. } if !supertraits.is_empty() => {
-                self.unsupported(Some(span), "the impl of a supertrait a bound hands on")
-            }
-            ProofSource::EnclosingBound { index, .. } => {
-                Some(if self.self_bound.get() == Some(*index) {
-                    SwiftType::Conforming
-                } else {
-                    SwiftType::Named {
-                        path: vec![witness_parameter(*index)],
-                        arguments: Vec::new(),
-                    }
-                })
-            }
-            ProofSource::Builtin => {
-                // The compiler's own `Clone` and `Copy` of a tuple are those of its fields.
-                if let Some(witnessed @ (Witnessed::Clone | Witnessed::Copy)) =
-                    Witnessed::of(proof.trait_ref.trait_id)
-                    && matches!(proof.trait_ref.self_ty, Type::Tuple(_))
-                {
-                    return self.standard_witness(witnessed, &proof.trait_ref.self_ty, proof, span);
-                }
-                self.unsupported(
-                    Some(span),
-                    &format!(
-                        "the compiler's own impl of `{:?}` of this type",
-                        proof.trait_ref.trait_id
-                    ),
-                )
-            }
-            ProofSource::AssociatedTypeBound { .. }
-            | ProofSource::Vtable { .. }
-            | ProofSource::TypeName(_)
-            | ProofSource::HandedTypeName(_) => {
-                self.unsupported(Some(span), "an impl a generic item is handed")
-            }
-        }
-    }
-
-    /// The witness generated for the impl `implementation` of the crate's, at `type_arguments`
-    /// and the witnesses `proofs` select for its bounds.
-    pub(crate) fn impl_witness(
-        &self,
-        implementation: &Impl,
-        type_arguments: &[Type],
-        proofs: &[Proof],
-        span: SpanId,
-    ) -> Option<SwiftType> {
-        let Some(path) = self
-            .context
-            .index
-            .witness(self.context.krate, implementation.symbol)
-        else {
-            self.error(span, "rydshift: a trait impl the crate does not have");
-            return None;
-        };
-        let parameters = implementation.generics.params.len();
-        let bounds = implementation
-            .generics
-            .bounds
-            .iter()
-            .filter(|bound| runtime_bound(bound.trait_id))
-            .count();
-        let (Some(types), Some(witnesses)) =
-            (type_arguments.get(..parameters), proofs.get(..bounds))
-        else {
-            self.error(
-                span,
-                "rydshift: an impl of a trait without its parameters or the proofs of its bounds",
-            );
-            return None;
-        };
-        self.refuse_handed_glue(implementation.generics.params.iter(), types, span)?;
-        let mut arguments = Vec::new();
-        for ty in types {
-            arguments.push(self.swift_type(ty, Some(span))?);
-        }
-        for witness in witnesses {
-            arguments.push(self.witness_type(witness, span)?);
-        }
-        Some(SwiftType::Named { path, arguments })
-    }
-
     /// The witness of the impl of `witnessed` the standard library has for `ty`, whose nested
     /// proofs `proof` holds.
-    fn standard_witness(
+    pub(super) fn standard_witness(
         &self,
         witnessed: Witnessed,
         ty: &Type,
@@ -404,6 +235,63 @@ impl SwiftCodegen<'_> {
             | Type::Adt(..)
             | Type::Std(..)
             | Type::Host(_) => return unsupported(),
+        })
+    }
+
+    /// The witness of the standard library's `Default` of `ty`, whose nested proofs `proof`
+    /// holds.
+    pub(super) fn default_witness(
+        &self,
+        ty: &Type,
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let named =
+            |runtime: Runtime| runtime_type(runtime, Vec::new()).member("Default", Vec::new());
+        Some(match ty {
+            Type::Int(int) => Runtime::Integer
+                .ty(vec![types::integer(*int)])
+                .member("Default", Vec::new()),
+            Type::Float(float) => Runtime::Floating
+                .ty(vec![types::float(*float)])
+                .member("Default", Vec::new()),
+            Type::Bool => named(Runtime::Boolean),
+            Type::Char => named(Runtime::Char),
+            Type::Unit => named(Runtime::Unit),
+            Type::Std(StdType::String, _) => named(Runtime::RustString),
+            Type::Std(StdType::Vec | StdType::Option, _) => self
+                .swift_type(ty, Some(span))?
+                .member("Default", Vec::new()),
+            Type::Tuple(fields) if fields.len() > 1 => {
+                let mut witnesses = Vec::new();
+                for index in 0..fields.len() {
+                    let Some(inner) = proof.nested.get(index) else {
+                        self.error(
+                            span,
+                            "rydshift: an impl of a generic type without its parameter's",
+                        );
+                        return None;
+                    };
+                    witnesses.push(self.witness_type(inner, span)?);
+                }
+                runtime_type(Runtime::TupleDefault, witnesses)
+            }
+            Type::Never
+            | Type::Str
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => {
+                return self
+                    .unsupported(Some(span), "the standard library's `Default` of this type");
+            }
         })
     }
 

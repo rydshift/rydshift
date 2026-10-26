@@ -6,6 +6,7 @@ mod functions;
 mod indexing;
 mod iterators;
 mod ops;
+mod options;
 mod panic;
 mod ranges;
 mod slices;
@@ -93,6 +94,9 @@ impl<'ir> Lowering<'ir, '_> {
                 self.vec_call(function, call, arguments, &expression.ty, span, out)
             }
             StdItem::Iter(function) => self.iter_call(function, call, arguments, expression, out),
+            StdItem::OptionResult(function) => {
+                self.option_result_call(function, call, arguments, span, out)
+            }
             StdItem::Range(function) => {
                 self.range_call(function, arguments, &expression.ty, span, out)
             }
@@ -104,7 +108,6 @@ impl<'ir> Lowering<'ir, '_> {
             | StdItem::Future(_)
             | StdItem::Mem(_)
             | StdItem::Num(_)
-            | StdItem::OptionResult(_)
             | StdItem::Library(_)
             | StdItem::CollectionMethod(_) => self
                 .module

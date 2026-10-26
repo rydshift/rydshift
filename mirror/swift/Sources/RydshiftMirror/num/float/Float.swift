@@ -239,3 +239,24 @@ extension Floating {
         lhs * rhs
     }
 }
+
+extension Floating {
+    /// `value as I`, as Rust casts a float to an integer: toward zero, saturated at the
+    /// integer's bounds, and zero for NaN.
+    @inlinable
+    public static func saturated<I: FixedWidthInteger>(_ value: T, _ integer: I.Type) -> I {
+        if value.isNaN { return 0 }
+        // The bounds are powers of two, or one less, whose float is the power of two: a value
+        // at or past it is past every integer below it.
+        if value >= T(I.max) { return I.max }
+        if value <= T(I.min) { return I.min }
+        return I(value)
+    }
+
+    public enum Default: DefaultWitness {
+        public typealias Value = T
+
+        @inlinable
+        public static func `default`() throws(Panic) -> T { 0 }
+    }
+}

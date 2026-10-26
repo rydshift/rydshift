@@ -21,6 +21,13 @@ public enum Option<T> {
         }
     }
 
+    /// `None`.
+    public enum Default: DefaultWitness {
+        public typealias Value = T?
+
+        public static func `default`() throws(Panic) -> T? { nil }
+    }
+
     public enum Copy<Element: CopyWitness>: CopyWitness where Element.Value == T {
         public typealias Value = T?
     }

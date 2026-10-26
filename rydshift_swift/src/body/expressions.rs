@@ -115,16 +115,15 @@ impl<'ir> Lowering<'ir, '_> {
             } => self.mutable_borrow(place, span, out),
             ExpressionKind::Deref(inner) => self.dereference(inner, span, out),
             ExpressionKind::Function(call) => self.function_value(call, span),
-            ExpressionKind::Item(_)
-            | ExpressionKind::TraitFunction { .. }
-            | ExpressionKind::Constructor { .. } => {
+            ExpressionKind::Item(symbol) => self.named_function(*symbol, span),
+            ExpressionKind::TraitFunction { .. } | ExpressionKind::Constructor { .. } => {
                 self.module.unsupported(Some(span), "an item as a value")
             }
             ExpressionKind::Static(_) | ExpressionKind::StaticMut(_) => {
                 self.module.unsupported(Some(span), "a static")
             }
             ExpressionKind::Constant { .. } => self.module.unsupported(Some(span), "a constant"),
-            ExpressionKind::Cast(_) => self.module.unsupported(Some(span), "a cast"),
+            ExpressionKind::Cast(operand) => self.cast(operand, &expression.ty, span, out),
             ExpressionKind::Coerce { kind, operand } => self.coerce(kind, operand, span, out),
             ExpressionKind::Let { .. } => self.module.unsupported(Some(span), "`if let`"),
             ExpressionKind::CallValue {

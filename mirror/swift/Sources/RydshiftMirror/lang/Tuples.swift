@@ -23,6 +23,14 @@ public struct TupleClone<each Field: CloneWitness>: CloneWitness {
     }
 }
 
+public struct TupleDefault<each Field: DefaultWitness>: DefaultWitness {
+    public typealias Value = (repeat (each Field).Value)
+
+    public static func `default`() throws(Panic) -> Value {
+        (repeat try (each Field).default())
+    }
+}
+
 public struct TupleCopy<each Field: CopyWitness>: CopyWitness {
     public typealias Value = (repeat (each Field).Value)
 }

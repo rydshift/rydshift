@@ -88,6 +88,12 @@ public final class RustString {
         }
     }
 
+    public enum Default: DefaultWitness {
+        public typealias Value = RustString
+
+        public static func `default`() throws(Panic) -> RustString { RustString() }
+    }
+
     public enum Clone: CloneWitness {
         public typealias Value = RustString
 

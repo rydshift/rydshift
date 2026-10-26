@@ -62,6 +62,7 @@ internal: rydshift: Option without a payload type
 internal: rydshift: Option::unzip takes a pair
 internal: rydshift: `black_box` without a value
 internal: rydshift: `contains` without the `PartialEq` it compares by
+internal: rydshift: `into_iter` of a result of no result
 internal: rydshift: `into_iter` without what it is of
 internal: rydshift: `min` or `max` of an iterator whose items are not known here
 internal: rydshift: `to_vec` without the `Clone` it clones by
@@ -104,6 +105,8 @@ internal: rydshift: a function with no place in the source
 internal: rydshift: a local read before the Swift back end declared it
 internal: rydshift: a method of `Ordering` without its receiver
 internal: rydshift: a method of a vector without the vector
+internal: rydshift: a method of an option or a result without the impl it calls
+internal: rydshift: a method of an option or a result without what it is of
 internal: rydshift: a method of text without the text
 internal: rydshift: a method of two iterators without the second
 internal: rydshift: a method the symbol table does not name

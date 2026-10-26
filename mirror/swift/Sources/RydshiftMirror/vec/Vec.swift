@@ -108,6 +108,12 @@ extension Vec {
     }
 
     /// `Clone` of a vector: a vector of its elements' clones.
+    public enum Default: DefaultWitness {
+        public typealias Value = Vec<T>
+
+        public static func `default`() throws(Panic) -> Vec<T> { Vec() }
+    }
+
     public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == T {
         public typealias Value = Vec<T>
 

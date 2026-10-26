@@ -40,7 +40,8 @@ fn statement_throws(statement: &Statement) -> bool {
     }
 }
 
-fn expression_throws(expression: &Expression) -> bool {
+/// Whether evaluating `expression` can throw.
+pub fn expression_throws(expression: &Expression) -> bool {
     match expression {
         Expression::Try(_) => true,
         Expression::Member(base, _) | Expression::Forced(base) | Expression::Whole(base) => {

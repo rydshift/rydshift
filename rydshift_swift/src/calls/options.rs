@@ -1,0 +1,212 @@
+//! The methods of `Option` and `Result`, and `bool::then`: each a method of the runtime's on the
+//! value, or on a `&mut` of an option for those that change it in place.
+
+use rydshift_ir::call::{Call, Proof, TraitId};
+use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::option_result::OptionResultFunction;
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use crate::body::Lowering;
+use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::types::changed_in_place;
+
+/// Whether a method of the runtime's may panic, and so is tried.
+#[derive(Clone, Copy)]
+enum Panics {
+    Never,
+    May,
+}
+
+/// The proof among `proofs` of `by`.
+fn proof_of(proofs: &[Proof], by: StdTrait) -> Option<&Proof> {
+    proofs
+        .iter()
+        .find(|proof| proof.trait_ref.trait_id == TraitId::Std(by))
+}
+
+impl<'ir> Lowering<'ir, '_> {
+    pub(crate) fn option_result_call(
+        &mut self,
+        function: OptionResultFunction,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let (Some(receiver), Some(held)) = (values.next(), arguments.first()) else {
+            self.module.error(
+                span,
+                "rydshift: a method of an option or a result without what it is of",
+            );
+            return None;
+        };
+        let rest: Vec<SwiftExpression> = values.collect();
+        let method = |name: &str, arguments: Vec<SwiftExpression>, panics: Panics| {
+            let called = receiver.clone().member(name).call(arguments);
+            match panics {
+                Panics::Never => called,
+                Panics::May => called.tried(),
+            }
+        };
+        let witness = |lowering: &Self, by: StdTrait| -> Option<SwiftExpression> {
+            let Some(proof) = proof_of(&call.proofs, by) else {
+                lowering.module.error(
+                    span,
+                    "rydshift: a method of an option or a result without the impl it calls",
+                );
+                return None;
+            };
+            Some(SwiftExpression::Metatype(
+                lowering.module.witness_type(proof, span)?,
+            ))
+        };
+        let debug = || witness(self, StdTrait::Fmt(FmtTrait::Debug));
+        let with = |mut handed: Vec<SwiftExpression>, last: SwiftExpression| {
+            handed.push(last);
+            handed
+        };
+        // What an option lends of its payload is the place of it, which an object of the
+        // runtime's would be itself.
+        let lent = |lowering: &Self, name: &str, rest: Vec<SwiftExpression>, panics: Panics| {
+            if payload(&held.ty).is_some_and(changed_in_place) {
+                return lowering.module.unsupported(
+                    Some(span),
+                    "a payload of an option lent where it is an object of the runtime's",
+                );
+            }
+            Some(method(name, rest, panics))
+        };
+        Some(match function {
+            OptionResultFunction::BoolThenSome => method("thenSome", rest, Panics::Never),
+            OptionResultFunction::BoolThen => method("then", rest, Panics::May),
+            OptionResultFunction::OptionUnwrap => method("unwrap", rest, Panics::May),
+            OptionResultFunction::OptionExpect => method("expect", rest, Panics::May),
+            OptionResultFunction::OptionIsSome => receiver.member("isSome"),
+            OptionResultFunction::OptionIsNone => receiver.member("isNone"),
+            OptionResultFunction::OptionMap => method("map", rest, Panics::May),
+            OptionResultFunction::OptionAndThen | OptionResultFunction::ResultAndThen => {
+                method("andThen", rest, Panics::May)
+            }
+            OptionResultFunction::OptionOrElse | OptionResultFunction::ResultOrElse => {
+                method("orElse", rest, Panics::May)
+            }
+            OptionResultFunction::OptionOr => method("or", rest, Panics::Never),
+            OptionResultFunction::OptionXor => method("xor", rest, Panics::Never),
+            OptionResultFunction::OptionFilter => method("filter", rest, Panics::May),
+            OptionResultFunction::OptionUnwrapOr | OptionResultFunction::ResultUnwrapOr => {
+                method("unwrapOr", rest, Panics::Never)
+            }
+            OptionResultFunction::OptionUnwrapOrElse => method("unwrapOrElse", rest, Panics::May),
+            OptionResultFunction::OptionUnwrapOrDefault
+            | OptionResultFunction::ResultUnwrapOrDefault => method(
+                "unwrapOrDefault",
+                vec![witness(self, StdTrait::Default)?],
+                Panics::May,
+            ),
+            OptionResultFunction::OptionOkOr => method("okOr", rest, Panics::Never),
+            OptionResultFunction::OptionOkOrElse => method("okOrElse", rest, Panics::May),
+            OptionResultFunction::OptionZip => method("zip", rest, Panics::Never),
+            OptionResultFunction::OptionFlatten => method("flatten", rest, Panics::Never),
+            OptionResultFunction::OptionUnzip => method("unzip", rest, Panics::Never),
+            OptionResultFunction::OptionIsSomeAnd => method("isSomeAnd", rest, Panics::May),
+            OptionResultFunction::OptionIsNoneOr => method("isNoneOr", rest, Panics::May),
+            OptionResultFunction::OptionMapOr => method("mapOr", rest, Panics::May),
+            OptionResultFunction::OptionMapOrElse => method("mapOrElse", rest, Panics::May),
+            // A shared reference is the value it refers to, and a copy of one Swift's own.
+            OptionResultFunction::OptionAsRef | OptionResultFunction::OptionCopied => receiver,
+            OptionResultFunction::OptionCloned | OptionResultFunction::ResultCloned => {
+                method("cloned", vec![witness(self, StdTrait::Clone)?], Panics::May)
+            }
+            OptionResultFunction::OptionAsDeref => {
+                self.dereferenced_payload(receiver, &held.ty, span)?
+            }
+            OptionResultFunction::OptionTake => method("take", rest, Panics::Never),
+            OptionResultFunction::OptionTakeIf => method("takeIf", rest, Panics::May),
+            OptionResultFunction::OptionReplace => method("replace", rest, Panics::Never),
+            OptionResultFunction::OptionInsert => lent(self, "insert", rest, Panics::Never)?,
+            OptionResultFunction::OptionGetOrInsert => {
+                lent(self, "getOrInsert", rest, Panics::Never)?
+            }
+            OptionResultFunction::OptionGetOrInsertWith => {
+                lent(self, "getOrInsertWith", rest, Panics::May)?
+            }
+            OptionResultFunction::OptionIter | OptionResultFunction::OptionIntoIter => {
+                self.iterator_of(receiver, &held.ty, &call.proofs, span)?
+            }
+            OptionResultFunction::ResultIntoIter => {
+                let Type::Std(StdType::Result, parts) = held.ty.peel_references() else {
+                    self.module
+                        .error(span, "rydshift: `into_iter` of a result of no result");
+                    return None;
+                };
+                let ok = receiver.member("ok").call(Vec::new());
+                let option = Type::Std(StdType::Option, parts.iter().take(1).cloned().collect());
+                self.iterator_of(ok, &option, &call.proofs, span)?
+            }
+            OptionResultFunction::ResultUnwrap => method("unwrap", vec![debug()?], Panics::May),
+            OptionResultFunction::ResultExpect => {
+                method("expect", with(rest, debug()?), Panics::May)
+            }
+            OptionResultFunction::ResultUnwrapErr => {
+                method("unwrapErr", vec![debug()?], Panics::May)
+            }
+            OptionResultFunction::ResultExpectErr => {
+                method("expectErr", with(rest, debug()?), Panics::May)
+            }
+            OptionResultFunction::ResultIsOk => receiver.member("isOk"),
+            OptionResultFunction::ResultIsErr => receiver.member("isErr"),
+            OptionResultFunction::ResultMap => method("map", rest, Panics::May),
+            OptionResultFunction::ResultMapErr => method("mapErr", rest, Panics::May),
+            OptionResultFunction::ResultOk => method("ok", rest, Panics::Never),
+            OptionResultFunction::ResultErr => method("err", rest, Panics::Never),
+            OptionResultFunction::OptionAsMut
+            | OptionResultFunction::OptionAsDerefMut
+            | OptionResultFunction::OptionGetOrInsertDefault
+            | OptionResultFunction::OptionIterMut
+            | OptionResultFunction::ResultAsMut
+            | OptionResultFunction::ResultIterMut => {
+                return self.module.unsupported(
+                    Some(span),
+                    &format!("the standard library's `{function:?}`"),
+                );
+            }
+        })
+    }
+
+    /// `as_deref` of an option of `ty`: the text of the `String` it holds.
+    fn dereferenced_payload(
+        &self,
+        option: SwiftExpression,
+        ty: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let Some(held @ Type::Std(StdType::String, _)) = payload(ty) else {
+            return self
+                .module
+                .unsupported(Some(span), "`as_deref` of an option of this type");
+        };
+        let name = "held".to_owned();
+        let held_type = self.ty(held, span)?;
+        Some(option.member("map").call(vec![SwiftExpression::Closure {
+            params: vec![(name.clone(), held_type)],
+            throws: None,
+            output: self.ty(&Type::Str, span)?,
+            body: vec![Statement::Return(Some(
+                SwiftExpression::Name(name).member("str"),
+            ))],
+        }]))
+    }
+}
+
+/// What an option of `ty`, behind any references, holds.
+fn payload(ty: &Type) -> Option<&Type> {
+    if let Type::Std(StdType::Option, parts) = ty.peel_references() {
+        parts.first()
+    } else {
+        None
+    }
+}

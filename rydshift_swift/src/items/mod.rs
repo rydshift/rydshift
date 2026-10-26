@@ -1,6 +1,6 @@
 //! The items of a module as Swift declarations.
 
-mod adts;
+pub(crate) mod adts;
 mod impls;
 mod traits;
 

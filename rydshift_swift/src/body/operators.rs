@@ -8,6 +8,7 @@ use rydshift_ir::types::{IntType, Type};
 
 use super::Lowering;
 use crate::runtime::Runtime;
+use crate::swift::throws::expression_throws;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 use crate::types;
 
@@ -318,7 +319,10 @@ impl<'ir> Lowering<'ir, '_> {
             LogicalOp::And => "&&",
             LogicalOp::Or => "||",
         };
-        if needed.is_empty() {
+        // Swift's `&&` and `||` take what may throw untyped, which a function that throws a
+        // `Panic` cannot: a right operand that may throw is evaluated as a statement.
+        let throws = right.as_ref().is_some_and(expression_throws);
+        if needed.is_empty() && !throws {
             return Some(infix(operator, left, right?));
         }
         // The right operand's statements run only when the left does not decide.

@@ -47,6 +47,13 @@ public enum Char {
 }
 
 extension Char {
+    /// `char::default`: the null character.
+    public enum Default: DefaultWitness {
+        public typealias Value = Unicode.Scalar
+
+        public static func `default`() throws(Panic) -> Unicode.Scalar { "\0" }
+    }
+
     /// `char::is_whitespace`: Unicode's `White_Space`.
     public static func isWhitespace(_ character: Unicode.Scalar) -> Swift.Bool {
         switch character.value {

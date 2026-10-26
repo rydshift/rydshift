@@ -127,7 +127,7 @@ code in the parity suite and the vanilla playground.
   (`partialCmp`). Generic code is handed the witness of each bound that is no marker
   (`generics.rs`): a type parameter `Witness<index>` that conforms to the bound's protocol,
   whose `Value` is the bound's type, and a parameter of its metatype after the function's own,
-  which a call passes the witness its proof selects (`witnesses.rs`): the crate's impl's, at
+  which a call passes the witness its proof selects (`witnesses/`): the crate's impl's, at
   the proof's types and nested proofs, or the runtime's, a generic one at the witnesses its
   nested proofs select (`Vec<Swift.Int32>.Debug<Integer<Swift.Int32>.Debug>`). A tuple's are
   structs over a type pack of its fields' witnesses (`lang/Tuples.swift`: `TupleDebug`,

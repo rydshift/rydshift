@@ -1,0 +1,173 @@
+// The methods of `Option<T>`, which Swift holds as `T?`. `map` is Swift's own, which Rust's is.
+
+extension Optional {
+    public func unwrap() throws(Panic) -> Wrapped {
+        guard let payload = self else { try Panics.raise("called `Option::unwrap()` on a `None` value") }
+        return payload
+    }
+
+    public func expect(_ message: Str) throws(Panic) -> Wrapped {
+        guard let payload = self else { try Panics.raise(message) }
+        return payload
+    }
+
+    public var isSome: Swift.Bool { self != nil }
+
+    public var isNone: Swift.Bool { self == nil }
+
+    public func isSomeAnd(_ predicate: (Wrapped) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool {
+        guard let payload = self else { return false }
+        return try predicate(payload)
+    }
+
+    public func isNoneOr(_ predicate: (Wrapped) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Bool {
+        guard let payload = self else { return true }
+        return try predicate(payload)
+    }
+
+    public func andThen<Mapped>(_ operation: (Wrapped) throws(Panic) -> Mapped?) throws(Panic) -> Mapped? {
+        guard let payload = self else { return nil }
+        return try operation(payload)
+    }
+
+    public func or(_ other: Wrapped?) -> Wrapped? {
+        self ?? other
+    }
+
+    public func orElse(_ operation: () throws(Panic) -> Wrapped?) throws(Panic) -> Wrapped? {
+        guard let payload = self else { return try operation() }
+        return payload
+    }
+
+    public func xor(_ other: Wrapped?) -> Wrapped? {
+        switch (self, other) {
+        case (let payload?, nil), (nil, let payload?): return payload
+        case (_?, _?), (nil, nil): return nil
+        }
+    }
+
+    public func filter(_ predicate: (Wrapped) throws(Panic) -> Swift.Bool) throws(Panic) -> Wrapped? {
+        guard let payload = self, try predicate(payload) else { return nil }
+        return payload
+    }
+
+    public func unwrapOr(_ fallback: Wrapped) -> Wrapped {
+        self ?? fallback
+    }
+
+    public func unwrapOrElse(_ operation: () throws(Panic) -> Wrapped) throws(Panic) -> Wrapped {
+        guard let payload = self else { return try operation() }
+        return payload
+    }
+
+    public func unwrapOrDefault<Defaulted: DefaultWitness>(_ defaulted: Defaulted.Type) throws(Panic) -> Wrapped
+    where Defaulted.Value == Wrapped {
+        guard let payload = self else { return try Defaulted.default() }
+        return payload
+    }
+
+    public func mapOr<Mapped>(_ fallback: Mapped, _ operation: (Wrapped) throws(Panic) -> Mapped) throws(Panic)
+        -> Mapped
+    {
+        guard let payload = self else { return fallback }
+        return try operation(payload)
+    }
+
+    public func mapOrElse<Mapped>(
+        _ fallback: () throws(Panic) -> Mapped, _ operation: (Wrapped) throws(Panic) -> Mapped
+    ) throws(Panic) -> Mapped {
+        guard let payload = self else { return try fallback() }
+        return try operation(payload)
+    }
+
+    public func okOr<Failure>(_ error: Failure) -> RustResult<Wrapped, Failure> {
+        guard let payload = self else { return .err(error) }
+        return .ok(payload)
+    }
+
+    public func okOrElse<Failure>(_ error: () throws(Panic) -> Failure) throws(Panic) -> RustResult<Wrapped, Failure> {
+        guard let payload = self else { return .err(try error()) }
+        return .ok(payload)
+    }
+
+    public func zip<Other>(_ other: Other?) -> (Wrapped, Other)? {
+        guard let payload = self, let paired = other else { return nil }
+        return (payload, paired)
+    }
+
+    public func flatten<Inner>() -> Inner? where Wrapped == Inner? {
+        self ?? nil
+    }
+
+    public func unzip<Left, Right>() -> (Left?, Right?) where Wrapped == (Left, Right) {
+        guard let (left, right) = self else { return (nil, nil) }
+        return (left, right)
+    }
+
+    /// `cloned` of an `Option<&T>`, by `Cloning`.
+    public func cloned<Cloning: CloneWitness>(_ cloning: Cloning.Type) throws(Panic) -> Wrapped?
+    where Cloning.Value == Wrapped {
+        guard let payload = self else { return nil }
+        return try Cloning.clone(payload)
+    }
+}
+
+/// The methods of an `Option` that change it in place, through a `&mut` of it.
+extension MutRef {
+    public func take<Payload>() -> Payload? where T == Payload? {
+        let taken = value
+        value = nil
+        return taken
+    }
+
+    public func takeIf<Payload>(_ predicate: (MutRef<Payload>) throws(Panic) -> Swift.Bool) throws(Panic)
+        -> Payload? where T == Payload?
+    {
+        guard value != nil, try predicate(payload()) else { return nil }
+        return take()
+    }
+
+    public func replace<Payload>(_ replacement: Payload) -> Payload? where T == Payload? {
+        let taken = value
+        value = replacement
+        return taken
+    }
+
+    /// The place of the payload, which `insert` and `get_or_insert_with` lend.
+    public func payload<Payload>() -> MutRef<Payload> where T == Payload? {
+        MutRef<Payload>(
+            get: {
+                guard let payload = self.value else { fatalError("the payload of a `None` borrowed") }
+                return payload
+            },
+            set: { written in self.value = written })
+    }
+
+    public func insert<Payload>(_ inserted: Payload) -> MutRef<Payload> where T == Payload? {
+        value = inserted
+        return payload()
+    }
+
+    public func getOrInsert<Payload>(_ inserted: Payload) -> MutRef<Payload> where T == Payload? {
+        if value == nil { value = inserted }
+        return payload()
+    }
+
+    public func getOrInsertWith<Payload>(_ operation: () throws(Panic) -> Payload) throws(Panic) -> MutRef<Payload>
+    where T == Payload? {
+        if value == nil { value = try operation() }
+        return payload()
+    }
+}
+
+extension Swift.Bool {
+    /// `bool::then`: the closure's value where it is true, and nothing run where it is not.
+    public func then<Value>(_ operation: () throws(Panic) -> Value) throws(Panic) -> Value? {
+        self ? try operation() : nil
+    }
+
+    /// `bool::then_some`.
+    public func thenSome<Value>(_ value: Value) -> Value? {
+        self ? value : nil
+    }
+}

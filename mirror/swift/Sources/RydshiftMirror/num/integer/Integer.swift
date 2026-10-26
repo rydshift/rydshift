@@ -175,3 +175,18 @@ extension Integer {
         lhs &* rhs
     }
 }
+
+extension Integer {
+    /// `bool as T`: one for true, zero for false.
+    @inlinable
+    public static func of(_ value: Swift.Bool) -> T {
+        value ? 1 : 0
+    }
+
+    public enum Default: DefaultWitness {
+        public typealias Value = T
+
+        @inlinable
+        public static func `default`() throws(Panic) -> T { 0 }
+    }
+}

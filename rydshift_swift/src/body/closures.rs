@@ -5,7 +5,7 @@
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::expression::{Capture, Expression, ExpressionKind};
 use rydshift_ir::item::Param;
-use rydshift_ir::symbol::{LocalId, SpanId};
+use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::{Dest, Lowering};
@@ -149,6 +149,15 @@ impl<'ir> Lowering<'ir, '_> {
                 .module
                 .unsupported(Some(span), "a function of the standard library as a value");
         };
+        self.named_function(symbol, span)
+    }
+
+    /// The function of the crate's `symbol` as a value, where it is not generic.
+    pub(crate) fn named_function(
+        &mut self,
+        symbol: SymbolId,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
         let context = self.module.context;
         let Some((owner, function)) = context.index.function(symbol) else {
             return self

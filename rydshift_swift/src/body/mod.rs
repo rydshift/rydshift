@@ -7,6 +7,7 @@
 
 mod adts;
 mod blocks;
+mod casts;
 mod closures;
 mod coercions;
 mod expressions;
