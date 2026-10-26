@@ -1,0 +1,100 @@
+//! `String` and `str`.
+
+use rydshift_ir::call::Call;
+use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::string::StringFunction;
+use rydshift_ir::symbol::SpanId;
+
+use crate::body::Lowering;
+use crate::runtime::Runtime;
+use crate::swift::{Expression as SwiftExpression, Statement};
+
+impl<'ir> Lowering<'ir, '_> {
+    pub(crate) fn string_call(
+        &mut self,
+        function: StringFunction,
+        _call: &'ir Call,
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let mut receiver = || {
+            let receiver = values.next();
+            if receiver.is_none() {
+                self.module
+                    .error(span, "rydshift: a method of text without the text");
+            }
+            receiver
+        };
+        // A method of `str` is called with a `&str`, which a `String` derefs to before.
+        Some(match function {
+            StringFunction::New => Runtime::RustString.value().call(Vec::new()),
+            StringFunction::Deref => receiver()?.member("str"),
+            StringFunction::Len => receiver()?.member("len"),
+            StringFunction::IsEmpty => receiver()?.member("isEmpty"),
+            StringFunction::Push => {
+                let text = receiver()?;
+                text.member("push").call(values.collect())
+            }
+            StringFunction::PushStr => {
+                let text = receiver()?;
+                text.member("pushStr").call(values.collect())
+            }
+            StringFunction::Clear => receiver()?.member("clear").call(Vec::new()),
+            StringFunction::Contains => {
+                let text = receiver()?;
+                text.member("contains").call(values.collect())
+            }
+            StringFunction::StartsWith => {
+                let text = receiver()?;
+                text.member("startsWith").call(values.collect())
+            }
+            StringFunction::EndsWith => {
+                let text = receiver()?;
+                text.member("endsWith").call(values.collect())
+            }
+            StringFunction::Trim => receiver()?.member("trim").call(Vec::new()),
+            StringFunction::TrimStart => receiver()?.member("trimStart").call(Vec::new()),
+            StringFunction::TrimEnd => receiver()?.member("trimEnd").call(Vec::new()),
+            StringFunction::AsBytes
+            | StringFunction::Parse
+            | StringFunction::ToUppercase
+            | StringFunction::StripPrefix
+            | StringFunction::Chars
+            | StringFunction::Insert
+            | StringFunction::CharIndices
+            | StringFunction::Bytes
+            | StringFunction::Get
+            | StringFunction::Find
+            | StringFunction::Rfind
+            | StringFunction::Split
+            | StringFunction::SplitWhitespace
+            | StringFunction::Lines
+            | StringFunction::TrimMatches
+            | StringFunction::StripSuffix
+            | StringFunction::Replace
+            | StringFunction::ToLowercase
+            | StringFunction::Repeat
+            | StringFunction::SplitOnce
+            | StringFunction::ToAsciiUppercase
+            | StringFunction::ToAsciiLowercase
+            | StringFunction::EqIgnoreAsciiCase
+            | StringFunction::Index
+            | StringFunction::Truncate
+            | StringFunction::InsertStr
+            | StringFunction::Retain
+            | StringFunction::Remove
+            | StringFunction::Pop
+            | StringFunction::SplitOff
+            | StringFunction::Drain
+            | StringFunction::TrimStartMatches
+            | StringFunction::TrimEndMatches => {
+                return self.module.unsupported(
+                    Some(span),
+                    &format!("the standard library's `String::{function:?}`"),
+                );
+            }
+        })
+    }
+}

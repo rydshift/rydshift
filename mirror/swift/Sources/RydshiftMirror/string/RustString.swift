@@ -1,0 +1,117 @@
+/// `String`: UTF-8 text the string alone holds. A move of a string shares the object, which
+/// Rust never reaches again through the place it moved from, so a `&mut` of a string is the
+/// string itself.
+public final class RustString {
+    public var bytes: [UInt8]
+
+    public init(bytes: [UInt8]) {
+        self.bytes = bytes
+    }
+
+    /// `String::new`.
+    public convenience init() {
+        self.init(bytes: [])
+    }
+
+    /// `String::from` of a `&str`, and `to_string` and `to_owned` of one.
+    public convenience init(_ text: Str) {
+        self.init(bytes: Array(text.bytes))
+    }
+
+    /// `as_str`, and `Deref`: the text, borrowed.
+    public var str: Str {
+        Str(bytes: bytes[...])
+    }
+
+    /// `len`: how many bytes.
+    public var len: Swift.UInt {
+        Swift.UInt(bytes.count)
+    }
+
+    public var isEmpty: Swift.Bool {
+        bytes.isEmpty
+    }
+
+    public func push(_ character: Unicode.Scalar) {
+        bytes.append(contentsOf: Char.utf8(character))
+    }
+
+    public func pushStr(_ text: Str) {
+        bytes.append(contentsOf: text.bytes)
+    }
+
+    public func clear() {
+        bytes.removeAll(keepingCapacity: true)
+    }
+
+    /// Takes `other`'s text in place of its own, as an assignment through a `&mut String` does.
+    public func replace(with other: RustString) {
+        bytes = other.bytes
+    }
+
+    /// `format!`: the text `arguments` write, which panics where an implementation fails on
+    /// its own.
+    public static func format(_ arguments: Arguments) throws(Panic) -> RustString {
+        let (bytes, failed) = try arguments.written()
+        if failed { try Panics.raise("\(streamDidNot): Error") }
+        return RustString(bytes: bytes)
+    }
+
+    /// `to_string` of a value by its `Display`, which panics where the implementation fails.
+    public static func displayed<Shown: DisplayWitness>(_ value: Shown.Value, _ shown: Shown.Type)
+        throws(Panic) -> RustString
+    {
+        let sink = ByteSink()
+        if case .err = try Shown.fmt(value, Formatter(sink)) {
+            try Panics.raise("a Display implementation returned an error unexpectedly: Error")
+        }
+        return RustString(bytes: sink.bytes)
+    }
+
+    public enum Display: DisplayWitness {
+        public typealias Value = RustString
+
+        public static func fmt(_ value: RustString, _ formatter: Formatter) throws(Panic)
+            -> FmtResult
+        {
+            try Str.Display.fmt(value.str, formatter)
+        }
+    }
+
+    public enum Debug: DebugWitness {
+        public typealias Value = RustString
+
+        public static func fmt(_ value: RustString, _ formatter: Formatter) throws(Panic)
+            -> FmtResult
+        {
+            try Str.Debug.fmt(value.str, formatter)
+        }
+    }
+
+    public enum Clone: CloneWitness {
+        public typealias Value = RustString
+
+        public static func clone(_ value: RustString) throws(Panic) -> RustString {
+            RustString(bytes: value.bytes)
+        }
+    }
+
+    public enum PartialEq: PartialEqWitness {
+        public typealias Value = RustString
+        public typealias Other = RustString
+
+        public static func eq(_ value: RustString, _ other: RustString) throws(Panic) -> Swift.Bool {
+            value.bytes == other.bytes
+        }
+    }
+
+    /// `PartialEq<&str> for String`, and its kin that compare a string with text.
+    public enum PartialEqStr: PartialEqWitness {
+        public typealias Value = RustString
+        public typealias Other = Str
+
+        public static func eq(_ value: RustString, _ other: Str) throws(Panic) -> Swift.Bool {
+            value.str == other
+        }
+    }
+}

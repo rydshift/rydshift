@@ -96,7 +96,10 @@ pub(crate) fn substituted(ty: &Type, params: &[GenericParam], arguments: &[Type]
 /// Whether a value of `ty` is an object of the runtime's that the program changes in place, so
 /// that a mutable reference to one is the object itself.
 pub(crate) fn changed_in_place(ty: &Type) -> bool {
-    matches!(ty, Type::Std(StdType::Formatter, _))
+    matches!(
+        ty,
+        Type::Std(StdType::Formatter | StdType::String | StdType::Vec, _)
+    )
 }
 
 impl ModuleCodegen<'_> {
@@ -166,6 +169,12 @@ impl ModuleCodegen<'_> {
                 .map(|argument| self.swift_type(argument, span))
                 .collect::<Option<_>>()?),
             Type::Std(StdType::Formatter, _) => Runtime::Formatter.ty(Vec::new()),
+            Type::Std(StdType::String, _) => Runtime::RustString.ty(Vec::new()),
+            Type::Std(StdType::Vec, arguments) => Runtime::Vec.ty(arguments
+                .iter()
+                .take(1)
+                .map(|argument| self.swift_type(argument, span))
+                .collect::<Option<_>>()?),
             Type::Std(StdType::FmtError, _) => Runtime::FmtError.ty(Vec::new()),
             Type::TraitObject(object)
                 if object.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)) =>

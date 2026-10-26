@@ -3,7 +3,6 @@
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::format::Placeholder;
-use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::panic::PanicFunction;
 use rydshift_ir::symbol::SpanId;
 
@@ -55,7 +54,7 @@ impl<'ir> Lowering<'ir, '_> {
                     );
                     return None;
                 };
-                let witness = self.fmt_witness(FmtTrait::Display, proof, span)?;
+                let witness = self.witness(proof, span)?;
                 let value = self.one(arguments, span, out)?;
                 let argument = self.fmt_argument(&witness, value, out);
                 let mut pieces = Vec::new();

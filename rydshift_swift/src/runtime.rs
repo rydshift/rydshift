@@ -11,7 +11,9 @@ pub(crate) enum Runtime {
     Argument,
     Arguments,
     Boolean,
+    Bounds,
     Char,
+    Copied,
     DynDebug,
     FmtError,
     FmtResult,
@@ -23,10 +25,13 @@ pub(crate) enum Runtime {
     Panics,
     Piece,
     Placeholder,
+    Primitive,
     RustResult,
+    RustString,
     Str,
     Tuple1,
     Unit,
+    Vec,
 }
 
 impl Runtime {
@@ -35,7 +40,9 @@ impl Runtime {
             Runtime::Argument => "Argument",
             Runtime::Arguments => "Arguments",
             Runtime::Boolean => "Boolean",
+            Runtime::Bounds => "Bounds",
             Runtime::Char => "Char",
+            Runtime::Copied => "Copied",
             Runtime::DynDebug => "DynDebug",
             Runtime::FmtError => "FmtError",
             Runtime::FmtResult => "FmtResult",
@@ -47,10 +54,13 @@ impl Runtime {
             Runtime::Panics => "Panics",
             Runtime::Piece => "Piece",
             Runtime::Placeholder => "Placeholder",
+            Runtime::Primitive => "Primitive",
             Runtime::RustResult => "RustResult",
+            Runtime::RustString => "RustString",
             Runtime::Str => "Str",
             Runtime::Tuple1 => "Tuple1",
             Runtime::Unit => "Unit",
+            Runtime::Vec => "Vec",
         }
     }
 

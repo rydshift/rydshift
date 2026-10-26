@@ -23,6 +23,7 @@ use rydshift_ir::types::Type;
 
 use crate::ModuleCodegen;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::types::changed_in_place;
 
 /// Where a lowered expression's value goes.
 #[derive(Clone)]
@@ -108,6 +109,23 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
         let renamed = self.fresh(name);
         self.locals.insert(local, renamed.clone());
         renamed
+    }
+
+    /// Whether `local` is a Swift variable: Rust changes it, and as itself, or as a value
+    /// Swift copies. A local of an object of the runtime's that changes in place is changed
+    /// through the object.
+    pub(crate) fn variable(&self, local: LocalId) -> bool {
+        let Some(declared) = self.body.local(local) else {
+            return false;
+        };
+        declared.mutable
+            && (!changed_in_place(&declared.ty)
+                || self
+                    .module
+                    .context
+                    .assigned
+                    .get(&self.item)
+                    .is_some_and(|assigned| assigned.contains(&local)))
     }
 
     /// The Swift name of `local`, which a binding declared.

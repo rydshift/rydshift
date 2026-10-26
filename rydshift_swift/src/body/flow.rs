@@ -305,9 +305,7 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(span),
                 "an assignment to a field of the standard library's",
             ),
-            Some(PlaceStep::Index { .. }) => self
-                .module
-                .unsupported(Some(span), "an assignment to an index"),
+            Some(PlaceStep::Index { base, index }) => self.indexed(base, index, span, out),
             Some(PlaceStep::Deref(inner)) => self.dereferenced_place(inner, span, out),
             Some(PlaceStep::Copy(operand)) => self.place(operand, out),
             None => {

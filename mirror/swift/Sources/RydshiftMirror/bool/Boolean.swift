@@ -1,6 +1,8 @@
 /// `bool`.
 public enum Boolean {
-    public enum Display {
+    public enum Display: DisplayWitness, DebugWitness {
+        public typealias Value = Swift.Bool
+
         public static func fmt(_ value: Swift.Bool, _ formatter: Formatter) throws(Panic)
             -> FmtResult
         {
@@ -13,7 +15,9 @@ public enum Boolean {
 
 /// `()`.
 public enum Unit {
-    public enum Debug {
+    public enum Debug: DebugWitness {
+        public typealias Value = ()
+
         public static func fmt(_ value: (), _ formatter: Formatter) throws(Panic) -> FmtResult {
             try formatter.pad(Array("()".utf8))
         }

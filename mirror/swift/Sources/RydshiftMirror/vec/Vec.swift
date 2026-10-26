@@ -1,0 +1,136 @@
+/// `Vec<T>`: elements in a buffer the vector alone holds. A move of a vector shares the object,
+/// which Rust never reaches again through the place it moved from, so a `&mut` of a vector is
+/// the vector itself.
+public final class Vec<T> {
+    public var elements: [T]
+
+    public init(elements: [T]) {
+        self.elements = elements
+    }
+
+    /// `Vec::new`.
+    public convenience init() {
+        self.init(elements: [])
+    }
+
+    /// `Vec::with_capacity`.
+    public static func withCapacity(_ capacity: Swift.UInt) -> Vec<T> {
+        let vector = Vec<T>()
+        vector.elements.reserveCapacity(Swift.Int(clamping: capacity))
+        return vector
+    }
+
+    /// `len`.
+    public var len: Swift.UInt {
+        Swift.UInt(elements.count)
+    }
+
+    public var isEmpty: Swift.Bool {
+        elements.isEmpty
+    }
+
+    public func push(_ value: T) {
+        elements.append(value)
+    }
+
+    public func pop() -> T? {
+        elements.popLast()
+    }
+
+    public func clear() {
+        elements.removeAll(keepingCapacity: true)
+    }
+
+    public func first() -> T? {
+        elements.first
+    }
+
+    public func last() -> T? {
+        elements.last
+    }
+
+    /// The position of `index` in the elements, which indexing panics where it is out of
+    /// bounds, as Rust's does.
+    public func checked(_ index: Swift.UInt) throws(Panic) -> Swift.Int {
+        try Bounds.checked(index, elements.count)
+    }
+
+    /// `Vec::insert`.
+    public func insert(_ index: Swift.UInt, _ value: T) throws(Panic) {
+        guard index <= len else {
+            try Panics.raise("insertion index (is \(index)) should be <= len (is \(len))")
+        }
+        elements.insert(value, at: Swift.Int(index))
+    }
+
+    /// `Vec::remove`.
+    public func remove(_ index: Swift.UInt) throws(Panic) -> T {
+        guard index < len else {
+            try Panics.raise("removal index (is \(index)) should be < len (is \(len))")
+        }
+        return elements.remove(at: Swift.Int(index))
+    }
+
+    /// `Vec::truncate`.
+    public func truncate(_ length: Swift.UInt) {
+        if length < len {
+            elements.removeLast(elements.count - Swift.Int(length))
+        }
+    }
+
+    /// Takes `other`'s elements in place of its own, as an assignment through a `&mut Vec` does.
+    public func replace(with other: Vec<T>) {
+        elements = other.elements
+    }
+}
+
+/// Indexing by a position, which panics with Rust's message where the position is past the end.
+public enum Bounds {
+    public static func checked(_ index: Swift.UInt, _ count: Swift.Int) throws(Panic) -> Swift.Int {
+        guard index < Swift.UInt(count) else {
+            try Panics.raise("index out of bounds: the len is \(count) but the index is \(index)")
+        }
+        return Swift.Int(index)
+    }
+}
+
+extension Vec {
+    /// `Debug` of a vector, a list of its elements' `Debug`.
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
+        public typealias Value = Vec<T>
+
+        public static func fmt(_ value: Vec<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try DebugList.entries(formatter, value.elements, Element.self)
+        }
+    }
+
+    /// `Clone` of a vector: a vector of its elements' clones.
+    public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == T {
+        public typealias Value = Vec<T>
+
+        public static func clone(_ value: Vec<T>) throws(Panic) -> Vec<T> {
+            var elements: [T] = []
+            elements.reserveCapacity(value.elements.count)
+            for element in value.elements {
+                elements.append(try Element.clone(element))
+            }
+            return Vec(elements: elements)
+        }
+    }
+
+    /// `PartialEq` of vectors: as long, and each element equal to the other's at its position.
+    public enum PartialEq<Element: PartialEqWitness>: PartialEqWitness where Element.Value == T {
+        public typealias Value = Vec<T>
+        public typealias Other = Vec<Element.Other>
+
+        public static func eq(_ value: Vec<T>, _ other: Vec<Element.Other>) throws(Panic)
+            -> Swift.Bool
+        {
+            guard value.elements.count == other.elements.count else { return false }
+            for (element, compared) in zip(value.elements, other.elements) {
+                if !(try Element.eq(element, compared)) { return false }
+            }
+            return true
+        }
+    }
+}

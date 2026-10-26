@@ -22,7 +22,9 @@ public enum Char {
         }
     }
 
-    public enum Display {
+    public enum Display: DisplayWitness {
+        public typealias Value = Unicode.Scalar
+
         public static func fmt(_ value: Unicode.Scalar, _ formatter: Formatter) throws(Panic)
             -> FmtResult
         {
@@ -33,11 +35,26 @@ public enum Char {
         }
     }
 
-    public enum Debug {
+    public enum Debug: DebugWitness {
+        public typealias Value = Unicode.Scalar
+
         public static func fmt(_ value: Unicode.Scalar, _ formatter: Formatter) throws(Panic)
             -> FmtResult
         {
             try formatter.written([0x27] + escapedDebug(value, quote: "'") + [0x27])
+        }
+    }
+}
+
+extension Char {
+    /// `char::is_whitespace`: Unicode's `White_Space`.
+    public static func isWhitespace(_ character: Unicode.Scalar) -> Swift.Bool {
+        switch character.value {
+        case 0x09...0x0D, 0x20, 0x85, 0xA0, 0x1680, 0x2000...0x200A, 0x2028, 0x2029, 0x202F,
+            0x205F, 0x3000:
+            return true
+        default:
+            return false
         }
     }
 }

@@ -118,15 +118,21 @@ code in the parity suite and the vanilla playground.
   type; a trait impl is a namespace of its methods named for the impl (`impl_<index>`), which a
   proof that selects it names. A shared reference is the value it refers to, and a `&mut` of a
   place the runtime's `MutRef`, which reads and writes the place through closures that capture
-  its variable (`body/references.rs`). Every function and closure throws a `Panic`, and integer
-  arithmetic that Rust checks is the runtime's `Integer<T>`. It hosts no islands, and a build opted in to them is refused.
+  its variable (`body/references.rs`). A trait of the standard library is a witness protocol of
+  the runtime's (`DebugWitness`, `CloneWitness`, `PartialEqWitness`), and an impl a type with no
+  values whose static functions are its methods: the witness a proof selects (`witnesses.rs`)
+  is the crate's namespace of the impl, or the runtime's, a generic one at the witnesses its
+  nested proofs select (`Vec<Swift.Int32>.Debug<Integer<Swift.Int32>.Debug>`). Every function and
+  closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
+  A local is a Swift variable where Rust changes it as itself (`assigned.rs`). It hosts no islands, and a build opted in to them is refused.
   `conformance/` answers the conformance runner: it builds the runtime with SwiftPM, compiles a
   build's library as a Swift module with `swiftc -O -wmo`, its entries into one program that
   runs each by name, and each binary into its own.
 - `mirror/swift/`: `RydshiftMirror`, the runtime generated Swift imports, a SwiftPM package
   tested with Swift Testing (`pixi run test:mirror-swift`), one directory per `std` family as
-  `mirror/typescript` has them. Its text is UTF-8 bytes (`Str`), its `Formatter` writes to a
-  sink as Rust's does, and its `char/UnicodeTables.swift` is generated beside
+  `mirror/typescript` has them. Its text is UTF-8 bytes (`Str`); `String` and `Vec` are final
+  classes (`RustString`, `Vec`) that hold what they own alone, so a move shares the object and
+  a `&mut` of one is the object; its `Formatter` writes to a sink as Rust's does, and its `char/UnicodeTables.swift` is generated beside
   `mirror/typescript`'s (`pixi run generate:unicode`).
 - `mirror/typescript/`: `@rydshift/mirror`, the runtime the generated code
   imports. Published on npm; `pixi run build:mirror` builds its `dist/`. Its float

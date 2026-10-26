@@ -4,8 +4,11 @@ mod clone;
 pub(crate) mod fmt;
 mod ops;
 mod panic;
+mod strings;
+mod traits;
+mod vecs;
 
-use rydshift_ir::call::{Call, CallItem};
+use rydshift_ir::call::{Call, CallItem, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdItem;
 use rydshift_ir::std_item::hint::HintFunction;
@@ -58,7 +61,14 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(callee.call(values).tried())
             }
             CallItem::Std(item) => self.std_call(*item, call, arguments, expression, out),
-            CallItem::TraitMethod { .. } => self
+            CallItem::TraitMethod {
+                method: TraitMethodId::Std(method),
+                ..
+            } => self.std_trait_method(*method, call, arguments, span, out),
+            CallItem::TraitMethod {
+                method: TraitMethodId::User(_),
+                ..
+            } => self
                 .module
                 .unsupported(Some(span), "a call of a trait's method"),
             CallItem::Host(_) => self
@@ -91,6 +101,10 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Clone(function) => self.clone_call(function, call, arguments, span, out),
             StdItem::Ops(function) => self.ops_call(function, call, arguments, span, out),
             StdItem::Cmp(function) => self.cmp_call(function, call, arguments, span, out),
+            StdItem::String(function) => self.string_call(function, call, arguments, span, out),
+            StdItem::Vec(function) => {
+                self.vec_call(function, call, arguments, &expression.ty, span, out)
+            }
             StdItem::Any(_)
             | StdItem::Cell(_)
             | StdItem::Char(_)
@@ -103,8 +117,6 @@ impl<'ir> Lowering<'ir, '_> {
             | StdItem::OptionResult(_)
             | StdItem::Range(_)
             | StdItem::Slice(_)
-            | StdItem::String(_)
-            | StdItem::Vec(_)
             | StdItem::Library(_)
             | StdItem::CollectionMethod(_) => self
                 .module

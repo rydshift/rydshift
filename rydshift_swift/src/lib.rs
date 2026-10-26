@@ -1,6 +1,7 @@
 //! The Swift back end: the only code that knows what generated Swift looks like or what the
 //! `RydshiftMirror` runtime calls things.
 
+mod assigned;
 mod body;
 mod calls;
 mod capabilities;
@@ -11,8 +12,10 @@ mod paths;
 mod runtime;
 pub(crate) mod swift;
 mod types;
+mod witnesses;
 
 use std::cell::Cell;
+use std::collections::{BTreeMap, BTreeSet};
 
 use index::CrateIndex;
 use items::Placed;
@@ -24,7 +27,7 @@ use rydshift_ir::decisions::Decided;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::item::Item;
 use rydshift_ir::plugin::Islands;
-use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
 use rydshift_ir::{Crate, Module};
 use swift::{Declaration, File};
 
@@ -53,16 +56,18 @@ impl Backend for Swift {
 
     fn generate_crate(
         &self,
-        krate: Crate,
+        mut krate: Crate,
         diagnostics: &dyn Diagnostics,
         items: &Items,
     ) -> Result<GeneratedCrate, String> {
+        let assigned = assigned::assigned_locals(&mut krate);
         let index = CrateIndex::of(&krate);
         let context = CrateContext {
             krate: &krate,
             index: &index,
             diagnostics,
             items,
+            assigned: &assigned,
         };
         let files = krate
             .modules
@@ -89,6 +94,8 @@ pub(crate) struct CrateContext<'ir> {
     pub(crate) index: &'ir CrateIndex<'ir>,
     pub(crate) diagnostics: &'ir dyn Diagnostics,
     pub(crate) items: &'ir Items,
+    /// The locals each function assigns to as themselves.
+    pub(crate) assigned: &'ir BTreeMap<SymbolId, BTreeSet<LocalId>>,
 }
 
 /// The code generator of one module.

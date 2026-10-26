@@ -31,7 +31,7 @@ impl<'ir> Lowering<'ir, '_> {
                 proof,
                 ..
             } => {
-                let witness = self.fmt_witness(FmtTrait::Debug, proof, span)?;
+                let witness = self.witness(proof, span)?;
                 let value = self.value(operand, out)?;
                 Some(self.written_by(Runtime::DynDebug, &witness, value, out))
             }

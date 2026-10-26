@@ -72,6 +72,7 @@ internal: rydshift: a `let` of a pattern with no value to match
 internal: rydshift: a `write_str` without its formatter and text
 internal: rydshift: a binding `let` of a pattern that is no binding
 internal: rydshift: a binding of a local its body does not declare
+internal: rydshift: a box written with nothing
 internal: rydshift: a call of `Clone` or `Default` without its impl
 internal: rydshift: a call of a function the crate does not have
 internal: rydshift: a call of an operator's method without its impl
@@ -87,6 +88,8 @@ internal: rydshift: a formatting argument without its impl
 internal: rydshift: a function the symbol table does not name
 internal: rydshift: a function with no path to it
 internal: rydshift: a local read before the Swift back end declared it
+internal: rydshift: a method of a vector without the vector
+internal: rydshift: a method of text without the text
 internal: rydshift: a module came to the Swift back end with no namespace
 internal: rydshift: a pattern binds a local its body does not declare
 internal: rydshift: a pattern of a field its type does not declare
@@ -174,8 +177,10 @@ internal: rydshift: an array pattern without the length of its array
 internal: rydshift: an assignment to a value that is no place
 internal: rydshift: an entry's variant without its entry
 internal: rydshift: an identity read as a downcast
+internal: rydshift: an impl of a generic type without its parameter's
 internal: rydshift: an impl of a type the Swift back end cannot name
 internal: rydshift: an impl of a type the crate does not have
+internal: rydshift: an index with other than a base and a position
 internal: rydshift: an integer of 32 bits or fewer, which every program holds as the runtime does, crossing
 internal: rydshift: an integer operator written inline that is not
 internal: rydshift: an item of `{}` the build reaches is not in its IR; this is a bug in rydshift

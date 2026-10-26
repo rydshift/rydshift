@@ -84,6 +84,13 @@ pub enum Type {
         arguments: Vec<Type>,
     },
     Tuple(Vec<Type>),
+    /// A type declared in another, with its own generic arguments:
+    /// `RydshiftMirror.Vec<Swift.Int32>.Debug<..>`.
+    Member {
+        base: Box<Type>,
+        name: String,
+        arguments: Vec<Type>,
+    },
 }
 
 impl Type {
@@ -95,6 +102,15 @@ impl Type {
                 .map(str::to_owned)
                 .collect(),
             arguments: Vec::new(),
+        }
+    }
+
+    /// The type `name` declared in `self`, with `arguments`.
+    pub fn member(self, name: &str, arguments: Vec<Type>) -> Type {
+        Type::Member {
+            base: Box::new(self),
+            name: name.to_owned(),
+            arguments,
         }
     }
 
@@ -188,6 +204,13 @@ pub enum Expression {
     SelfValue,
     /// What an optional holds, which it is known to hold: `value!`.
     Forced(Box<Expression>),
+    /// `base[index]`.
+    Subscript {
+        base: Box<Expression>,
+        index: Box<Expression>,
+    },
+    /// A type as a value: `Swift.Int32.self`.
+    Metatype(Type),
     /// A literal read as `ty`: `(5 as Swift.Int32)`. Swift gives a literal the type of its
     /// context, which this makes the one Rust gave it.
     Typed {

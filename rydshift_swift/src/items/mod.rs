@@ -58,10 +58,7 @@ impl<'ir> ModuleCodegen<'ir> {
             let ty = self.swift_type(&param.ty, Some(param.span))?;
             let bound = lowering.declare(param.local, param.span);
             // A parameter is a constant in Swift: one Rust changes is copied into a variable.
-            if body
-                .local(param.local)
-                .is_some_and(|declared| declared.mutable)
-            {
+            if lowering.variable(param.local) {
                 let variable = lowering.redeclare(param.local, &bound);
                 statements.push(Statement::Var {
                     name: variable,

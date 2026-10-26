@@ -79,6 +79,12 @@ public enum Integer<T: FixedWidthInteger> {
         lhs &>> T(truncatingIfNeeded: rhs)
     }
 
+    /// `Clone` of an integer, which is its value.
+    public typealias Clone = Copied<T>
+
+    /// `PartialEq` of an integer.
+    public typealias PartialEq = Primitive<T>
+
     /// The digits of `value` in `radix`, of its bits as an unsigned number of its width: how
     /// `{:x}`, `{:o}` and `{:b}` write a negative number.
     static func digits(_ value: T, radix: Int, uppercase: Bool) -> [UInt8] {
@@ -87,14 +93,18 @@ public enum Integer<T: FixedWidthInteger> {
                 .utf8)
     }
 
-    public enum Display {
+    public enum Display: DisplayWitness {
+        public typealias Value = T
+
         public static func fmt(_ value: T, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try formatter.padIntegral(
                 value.signum() >= 0, [], Array(Swift.String(value.magnitude).utf8))
         }
     }
 
-    public enum Debug {
+    public enum Debug: DebugWitness {
+        public typealias Value = T
+
         public static func fmt(_ value: T, _ formatter: Formatter) throws(Panic) -> FmtResult {
             switch formatter.debugHex {
             case .lower: return try LowerHex.fmt(value, formatter)

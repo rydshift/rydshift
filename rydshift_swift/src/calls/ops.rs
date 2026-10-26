@@ -1,7 +1,7 @@
 //! The methods of the operator traits and of `PartialEq`, called by name, and the discriminant an
 //! enum's derived comparisons read.
 
-use rydshift_ir::call::{Call, Proof, ProofSource};
+use rydshift_ir::call::{Call, Proof};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::cmp::CmpFunction;
@@ -83,23 +83,12 @@ impl<'ir> Lowering<'ir, '_> {
                 } else {
                     BinaryOp::Ne
                 };
-                // A proof of the standard library's is of a primitive, which `==` compares.
-                let proof = match proof.source {
-                    ProofSource::Standard => None,
-                    ProofSource::Local(_)
-                    | ProofSource::Builtin
-                    | ProofSource::EnclosingBound { .. }
-                    | ProofSource::AssociatedTypeBound { .. }
-                    | ProofSource::Vtable { .. }
-                    | ProofSource::TypeName(_)
-                    | ProofSource::HandedTypeName(_) => Some(proof),
-                };
                 let [lhs, rhs] = arguments else {
                     self.module
                         .error(span, "rydshift: a comparison of other than two values");
                     return None;
                 };
-                self.binary(op, lhs, rhs, proof, span, out)
+                self.binary(op, lhs, rhs, Some(proof), span, out)
             }
             CmpFunction::DiscriminantValue => {
                 let value = self.one(arguments, span, out)?;

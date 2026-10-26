@@ -38,7 +38,8 @@ fn item_expressions(item: &mut Item, visit: &mut dyn FnMut(&mut Expression)) {
     }
 }
 
-fn function_expressions(function: &mut Function, visit: &mut dyn FnMut(&mut Expression)) {
+/// Hands `visit` every expression of `function`'s code, each after the expressions in it.
+pub fn function_expressions(function: &mut Function, visit: &mut dyn FnMut(&mut Expression)) {
     match &mut function.code {
         Code::Body { params, body } => {
             for param in params {

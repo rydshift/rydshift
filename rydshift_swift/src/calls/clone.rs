@@ -4,30 +4,9 @@ use rydshift_ir::call::{Call, ProofSource};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::clone::CloneFunction;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::swift::{Expression as SwiftExpression, Statement};
-
-/// Whether a clone of a value of `ty` is the value: Swift copies it, and nothing it holds is
-/// shared with the copy.
-fn copied(ty: &Type) -> bool {
-    match ty {
-        Type::Unit | Type::Bool | Type::Char | Type::Str | Type::Int(_) | Type::Float(_) => true,
-        Type::Reference { mutable, .. } => !mutable,
-        Type::Tuple(parts) => parts.iter().all(copied),
-        Type::Never
-        | Type::Parameter(_)
-        | Type::Projection { .. }
-        | Type::Array { .. }
-        | Type::Slice(_)
-        | Type::Function { .. }
-        | Type::TraitObject(_)
-        | Type::Adt(..)
-        | Type::Std(..)
-        | Type::Host(_) => false,
-    }
-}
 
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn clone_call(
@@ -52,27 +31,18 @@ impl<'ir> Lowering<'ir, '_> {
                 return self.module.unsupported(Some(span), "`clone_from`");
             }
         };
-        match &proof.source {
-            ProofSource::Local(implementation) => {
-                let witness = self.local_witness(*implementation, span)?;
-                let values = self.operands(arguments.iter(), out)?;
-                Some(witness.member(method).call(values).tried())
-            }
-            ProofSource::Standard
-                if function == CloneFunction::Clone && copied(&proof.trait_ref.self_ty) =>
-            {
-                self.one(arguments, span, out)
-            }
-            ProofSource::Standard
-            | ProofSource::Builtin
-            | ProofSource::EnclosingBound { .. }
-            | ProofSource::AssociatedTypeBound { .. }
-            | ProofSource::Vtable { .. }
-            | ProofSource::TypeName(_)
-            | ProofSource::HandedTypeName(_) => self
-                .module
-                .unsupported(Some(span), "this impl of `Clone` or `Default`"),
+        if function == CloneFunction::Default {
+            let ProofSource::Local(implementation) = &proof.source else {
+                return self
+                    .module
+                    .unsupported(Some(span), "the standard library's `Default`");
+            };
+            let witness = self.local_witness(*implementation, span)?;
+            return Some(witness.member(method).call(Vec::new()).tried());
         }
+        let witness = self.witness(proof, span)?;
+        let values = self.operands(arguments.iter(), out)?;
+        Some(witness.member(method).call(values).tried())
     }
 
     /// The namespace of the trait impl `implementation` of the crate's, as a value.

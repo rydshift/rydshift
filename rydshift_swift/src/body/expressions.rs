@@ -146,7 +146,7 @@ impl<'ir> Lowering<'ir, '_> {
             ExpressionKind::StdField { .. } => self
                 .module
                 .unsupported(Some(span), "a field of the standard library's"),
-            ExpressionKind::Index { .. } => self.module.unsupported(Some(span), "an index"),
+            ExpressionKind::Index { base, index, .. } => self.indexed(base, index, span, out),
             ExpressionKind::Range { .. } => self.module.unsupported(Some(span), "a range"),
             ExpressionKind::Adt {
                 symbol,

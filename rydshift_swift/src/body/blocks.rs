@@ -67,7 +67,8 @@ impl<'ir> Lowering<'ir, '_> {
                 .error_unplaced("rydshift: a `let` of a local its body does not declare");
             return None;
         };
-        let (span, mutable, ty) = (declared.span, declared.mutable, &declared.ty);
+        let (span, ty) = (declared.span, &declared.ty);
+        let mutable = self.variable(*local);
         match read {
             BindingRead::Move | BindingRead::Copy { .. } | BindingRead::Shared => {}
             BindingRead::Mutable => {

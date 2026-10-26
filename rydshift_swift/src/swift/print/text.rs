@@ -73,6 +73,16 @@ pub(super) fn identifier(name: &str) -> String {
     }
 }
 
+/// `<A, B>` of generic arguments, or nothing for none.
+fn arguments_text(arguments: &[Type]) -> String {
+    if arguments.is_empty() {
+        String::new()
+    } else {
+        let arguments: Vec<String> = arguments.iter().map(type_text).collect();
+        format!("<{}>", arguments.join(", "))
+    }
+}
+
 pub(super) fn generics_text(generics: &[String]) -> String {
     if generics.is_empty() {
         String::new()
@@ -126,18 +136,22 @@ pub fn type_text(ty: &Type) -> String {
     match ty {
         Type::Named { path, arguments } => {
             let path: Vec<String> = path.iter().map(|part| identifier(part)).collect();
-            let path = path.join(".");
-            if arguments.is_empty() {
-                path
-            } else {
-                let arguments: Vec<String> = arguments.iter().map(type_text).collect();
-                format!("{path}<{}>", arguments.join(", "))
-            }
+            format!("{}{}", path.join("."), arguments_text(arguments))
         }
         Type::Tuple(parts) => {
             let parts: Vec<String> = parts.iter().map(type_text).collect();
             format!("({})", parts.join(", "))
         }
+        Type::Member {
+            base,
+            name,
+            arguments,
+        } => format!(
+            "{}.{}{}",
+            type_text(base),
+            identifier(name),
+            arguments_text(arguments)
+        ),
     }
 }
 

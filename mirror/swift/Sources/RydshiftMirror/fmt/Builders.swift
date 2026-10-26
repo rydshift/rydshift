@@ -6,7 +6,9 @@ public struct DynDebug {
         self.render = render
     }
 
-    public enum Debug {
+    public enum Debug: DebugWitness {
+        public typealias Value = DynDebug
+
         public static func fmt(_ value: DynDebug, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try value.render(formatter)
         }
@@ -164,5 +166,56 @@ public final class DebugTuple {
             result = try formatter.written(")")
         }
         return result
+    }
+}
+
+/// `fmt::DebugList` and `fmt::DebugSet`: entries between brackets, as Rust's `DebugInner` writes
+/// them.
+public final class DebugList {
+    let formatter: Formatter
+    var result: FmtResult
+    var hasFields = false
+    let close: Swift.String
+
+    init(_ formatter: Formatter, open: Swift.String, close: Swift.String) throws(Panic) {
+        self.formatter = formatter
+        self.close = close
+        result = try formatter.written(open)
+    }
+
+    public func entry(_ value: DynDebug) throws(Panic) {
+        if case .ok = result {
+            result = try written(value)
+        }
+        hasFields = true
+    }
+
+    func written(_ value: DynDebug) throws(Panic) -> FmtResult {
+        if formatter.alternate {
+            if !hasFields, case .err(let error) = try formatter.written("\n") { return .err(error) }
+            let writer = formatter.wrapped(PadAdapter(formatter.sink))
+            if case .err(let error) = try value.render(writer) { return .err(error) }
+            return try writer.written(",\n")
+        }
+        if hasFields, case .err(let error) = try formatter.written(", ") { return .err(error) }
+        return try value.render(formatter)
+    }
+
+    public func finish() throws(Panic) -> FmtResult {
+        if case .ok = result {
+            result = try formatter.written(close)
+        }
+        return result
+    }
+
+    /// A list of `values`, each written by `Element`'s `Debug`.
+    static func entries<Element: DebugWitness>(
+        _ formatter: Formatter, _ values: [Element.Value], _ element: Element.Type
+    ) throws(Panic) -> FmtResult {
+        let list = try DebugList(formatter, open: "[", close: "]")
+        for value in values {
+            try list.entry(DynDebug { (inner) throws(Panic) -> FmtResult in try Element.fmt(value, inner) })
+        }
+        return try list.finish()
     }
 }

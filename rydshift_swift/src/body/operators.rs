@@ -146,9 +146,37 @@ impl<'ir> Lowering<'ir, '_> {
             return self.local_operator(op, implementation, values, span);
         }
         let Some(primitive) = Primitive::of(&lhs.ty) else {
-            return self
-                .module
-                .unsupported(Some(span), "an operator of this type");
+            let Some(proof) = proof else {
+                return self
+                    .module
+                    .unsupported(Some(span), "an operator of this type");
+            };
+            let method = match op {
+                BinaryOp::Eq => "eq",
+                BinaryOp::Ne => "ne",
+                BinaryOp::Add
+                | BinaryOp::Sub
+                | BinaryOp::Mul
+                | BinaryOp::Div
+                | BinaryOp::Rem
+                | BinaryOp::BitAnd
+                | BinaryOp::BitOr
+                | BinaryOp::BitXor
+                | BinaryOp::Shl
+                | BinaryOp::Shr
+                | BinaryOp::Lt
+                | BinaryOp::Le
+                | BinaryOp::Gt
+                | BinaryOp::Ge => {
+                    return self.module.unsupported(
+                        Some(span),
+                        "this operator of a type of the standard library",
+                    );
+                }
+            };
+            let witness = self.witness(proof, span)?;
+            let values = self.operands([lhs, rhs].into_iter(), out)?;
+            return Some(witness.member(method).call(values).tried());
         };
         let mut values = self.operands([lhs, rhs].into_iter(), out)?.into_iter();
         let (Some(left), Some(right)) = (values.next(), values.next()) else {

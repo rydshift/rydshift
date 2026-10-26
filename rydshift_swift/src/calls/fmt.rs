@@ -1,19 +1,18 @@
 //! `std::fmt`: templates, their arguments, and printing.
 
-use rydshift_ir::call::{Call, Proof, ProofSource};
+use rydshift_ir::call::{Call, Proof};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::format::{Align, Count, DebugHex, Placeholder};
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::std_item::fmt::{FmtFunction, FmtTrait, FormatterMethod, Written};
+use rydshift_ir::std_item::fmt::{FmtFunction, FormatterMethod, Written};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
-use crate::runtime::{MODULE, Runtime, panic_type};
+use crate::runtime::{Runtime, panic_type};
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };
-use crate::types;
 
 /// A placeholder of a template as the runtime's `Placeholder`.
 pub(crate) fn placeholder(placeholder: &Placeholder) -> SwiftExpression {
@@ -76,29 +75,6 @@ pub(crate) fn placeholder(placeholder: &Placeholder) -> SwiftExpression {
     }
 }
 
-/// The runtime's `name` of the integer type `int`: `Integer<Swift.Int32>.Display`.
-fn integer_witness(int: IntType, name: &str) -> SwiftExpression {
-    SwiftExpression::TypeName(SwiftType::Named {
-        path: vec![MODULE.to_owned(), Runtime::Integer.as_str().to_owned()],
-        arguments: vec![types::integer(int)],
-    })
-    .member(name)
-}
-
-/// The name a formatting trait's implementation has in the runtime.
-const fn trait_name(trait_id: FmtTrait) -> &'static str {
-    match trait_id {
-        FmtTrait::Display => "Display",
-        FmtTrait::Debug => "Debug",
-        FmtTrait::Octal => "Octal",
-        FmtTrait::LowerHex => "LowerHex",
-        FmtTrait::UpperHex => "UpperHex",
-        FmtTrait::Binary => "Binary",
-        FmtTrait::LowerExp => "LowerExp",
-        FmtTrait::UpperExp => "UpperExp",
-    }
-}
-
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn fmt_call(
         &mut self,
@@ -109,9 +85,9 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         match function {
-            FmtFunction::ArgumentNew(trait_id) => {
+            FmtFunction::ArgumentNew(_) => {
                 let witness = match call.proofs.first() {
-                    Some(proof) => self.fmt_witness(trait_id, proof, span)?,
+                    Some(proof) => self.witness(proof, span)?,
                     None => {
                         self.module
                             .error(span, "rydshift: a formatting argument without its impl");
@@ -249,8 +225,17 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 Some(formatter.member("writeStr").call(vec![text]).tried())
             }
+            FmtFunction::Format => {
+                let arguments = self.one(arguments, span, out)?;
+                Some(
+                    Runtime::RustString
+                        .value()
+                        .member("format")
+                        .call(vec![arguments])
+                        .tried(),
+                )
+            }
             FmtFunction::ArgumentsAsStr
-            | FmtFunction::Format
             | FmtFunction::Formatter(
                 FormatterMethod::Pad
                 | FormatterMethod::PadIntegral
@@ -319,7 +304,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let witness = self.fmt_witness(FmtTrait::Debug, proof, span)?;
+        let witness = self.witness(proof, span)?;
         Some(self.written_by(Runtime::DynDebug, &witness, value, out))
     }
 
@@ -338,83 +323,11 @@ impl<'ir> Lowering<'ir, '_> {
         self.value(argument, out)
     }
 
-    /// The implementation of `trait_id` that `proof` selects, as a namespace whose `fmt`
-    /// formats a value of its type.
-    pub(crate) fn fmt_witness(
-        &mut self,
-        trait_id: FmtTrait,
-        proof: &Proof,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        match &proof.source {
-            ProofSource::Standard => self.standard_fmt(trait_id, &proof.trait_ref.self_ty, span),
-            ProofSource::Local(implementation) => self.local_witness(*implementation, span),
-            ProofSource::Builtin
-            | ProofSource::EnclosingBound { .. }
-            | ProofSource::AssociatedTypeBound { .. }
-            | ProofSource::Vtable { .. }
-            | ProofSource::TypeName(_)
-            | ProofSource::HandedTypeName(_) => self.module.unsupported(
-                Some(span),
-                "a formatting impl other than the standard library's",
-            ),
-        }
-    }
-
-    /// The standard library's implementation of `trait_id` for `ty`.
-    fn standard_fmt(
-        &mut self,
-        trait_id: FmtTrait,
-        ty: &Type,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        let name = trait_name(trait_id);
-        let runtime = |runtime: Runtime| runtime.value().member(name);
-        match (ty, trait_id) {
-            (Type::Reference { pointee, .. }, _) => self.standard_fmt(trait_id, pointee, span),
-            (
-                Type::Int(int),
-                FmtTrait::Display
-                | FmtTrait::Debug
-                | FmtTrait::Octal
-                | FmtTrait::LowerHex
-                | FmtTrait::UpperHex
-                | FmtTrait::Binary,
-            ) => Some(integer_witness(*int, name)),
-            (Type::Bool, FmtTrait::Display | FmtTrait::Debug) => Some(runtime(Runtime::Boolean)),
-            (Type::Char, FmtTrait::Display | FmtTrait::Debug) => Some(runtime(Runtime::Char)),
-            (Type::Str, FmtTrait::Display | FmtTrait::Debug) => Some(runtime(Runtime::Str)),
-            (Type::Unit, FmtTrait::Debug) => Some(runtime(Runtime::Unit)),
-            (
-                Type::Unit
-                | Type::Never
-                | Type::Bool
-                | Type::Char
-                | Type::Str
-                | Type::Int(_)
-                | Type::Float(_)
-                | Type::Parameter(_)
-                | Type::Projection { .. }
-                | Type::Tuple(_)
-                | Type::Array { .. }
-                | Type::Slice(_)
-                | Type::Function { .. }
-                | Type::TraitObject(_)
-                | Type::Adt(..)
-                | Type::Std(..)
-                | Type::Host(_),
-                FmtTrait::Display
-                | FmtTrait::Debug
-                | FmtTrait::Octal
-                | FmtTrait::LowerHex
-                | FmtTrait::UpperHex
-                | FmtTrait::Binary
-                | FmtTrait::LowerExp
-                | FmtTrait::UpperExp,
-            ) => self.module.unsupported(
-                Some(span),
-                "this formatting of this type of the standard library",
-            ),
-        }
+    /// The witness of the impl `proof` selects, as a value whose static functions are the
+    /// impl's methods.
+    pub(crate) fn witness(&self, proof: &Proof, span: SpanId) -> Option<SwiftExpression> {
+        Some(SwiftExpression::TypeName(
+            self.module.witness_type(proof, span)?,
+        ))
     }
 }

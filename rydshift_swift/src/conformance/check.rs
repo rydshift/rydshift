@@ -169,14 +169,16 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
     // The library is compiled of its root and the modules checked, so one that is not checked
     // cannot stop the build of one that is.
     let checked: BTreeSet<&str> = arguments.modules.iter().map(String::as_str).collect();
-    let library: Vec<PathBuf> = swift_files(out)?
+    let mut library: Vec<PathBuf> = swift_files(out)?
         .into_iter()
         .filter(|file| match owner(out, file) {
             Owner::Module(module) => checked.contains(module.as_str()),
             Owner::Binary(_) | Owner::Global => true,
         })
         .collect();
-    if !library.is_empty() {
+    // A module whose Swift does not compile is left out and the rest compiled again, so its
+    // errors are its own and the others still run.
+    while !library.is_empty() {
         let mut command = swiftc(root);
         command
             .args([
@@ -191,10 +193,23 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
             .arg("-o")
             .arg(build.join(format!("lib{krate}.a")))
             .args(&library);
-        if let Some(reported) = compiled(command)? {
-            attribute(out, &reported, &mut report);
+        let Some(reported) = compiled(command)? else {
+            break;
+        };
+        let mut attempt = CheckReport::default();
+        attribute(out, &reported, &mut attempt);
+        let failing: BTreeSet<String> = attempt.per_module.keys().cloned().collect();
+        for (module, errors) in attempt.per_module {
+            report.per_module.entry(module).or_default().extend(errors);
+        }
+        report.per_binary.extend(attempt.per_binary);
+        if failing.is_empty() || !attempt.global.is_empty() {
+            report.global.extend(attempt.global);
             return Ok(report);
         }
+        library.retain(
+            |file| !matches!(owner(out, file), Owner::Module(module) if failing.contains(&module)),
+        );
     }
     let cases: Vec<(String, String)> = arguments
         .cases

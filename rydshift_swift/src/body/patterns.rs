@@ -216,7 +216,8 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             };
-            let (mutable, ty) = (declared.mutable, declared.ty.clone());
+            let ty = declared.ty.clone();
+            let mutable = self.variable(local);
             let swift_type = self.ty(&ty, span)?;
             let name = self.declare(local, span);
             out.push(if mutable {
