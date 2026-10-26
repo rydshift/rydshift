@@ -1,20 +1,21 @@
 import { narrow } from "../num/integer/crossing.ts";
 import type { Clone } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
-import { ArrayIter, FromFnIter, UncountedIter, Iter, IterableIter, RecordIter, RepeatIter, RepeatNIter, SpliceIter, SuccessorsIter, type IteratorRecord } from "./iter.ts";
+import { ArrayIter, FromFnIter, UncountedIter, Iter, IterableIter, RecordIter, RepeatIter, RepeatNIter, SpliceIter, SuccessorsIter, type Access, type IteratorRecord } from "./iter.ts";
 
 /**
  * `iterable` as an iterator. A collection handed over by value is owned by the iterator, which
  * drops what it has not yielded with `dropValue`; an iterator already owns what it holds.
  */
-export function from<T>(iterable: Iterable<T>, dropValue?: (value: T) => void): Iter<T> {
+export function from<T>(iterable: Iterable<T>, dropValue?: (value: T) => void, reading?: Access): Iter<T> {
   if (iterable instanceof Iter) return iterable;
-  if (Array.isArray(iterable)) return new ArrayIter(iterable, dropValue);
+  if (Array.isArray(iterable)) return new ArrayIter(iterable, dropValue, reading);
   return new IterableIter(iterable[Symbol.iterator](), dropValue);
 }
 
-export function of<T>(values: readonly T[], dropValue?: (value: T) => void): ArrayIter<T> {
-  return new ArrayIter(values, dropValue);
+/** `values` as an iterator, which the standard library may read by position as `reading` says. */
+export function of<T>(values: readonly T[], dropValue?: (value: T) => void, reading?: Access): ArrayIter<T> {
+  return new ArrayIter(values, dropValue, reading);
 }
 
 /** `values` as an iterator whose size hint, as the Rust one it stands for, knows nothing. */

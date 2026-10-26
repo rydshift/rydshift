@@ -13,11 +13,11 @@ import type { SortLayout } from "../slice/sort/layout.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/index.ts";
-import { Iter, isPresent } from "./iter.ts";
+import { Iter, isPresent, owning } from "./iter.ts";
 import { fold } from "./consumers.ts";
 import { of } from "./sources.ts";
 import { dropEach } from "../vec/element.ts";
-import { unwinding, withCleanup } from "../lang/panic.ts";
+import { panic, unwinding, withCleanup } from "../lang/panic.ts";
 
 /**
  * Gathers every item. When the iterator panics, it is dropped, then what was gathered, in
@@ -25,14 +25,34 @@ import { unwinding, withCleanup } from "../lang/panic.ts";
  */
 export function collectVec<T>(self: Iter<T>, dropValue?: (value: T) => void): T[] {
   const values: T[] = [];
+  const abandon = () => {
+    if (dropValue !== undefined) dropEach(values, dropValue);
+  };
+  // A `TrustedLen` iterator is gathered by a fold, once its hint says how many it holds.
+  if (self.trustedLen) {
+    const upper = owning(self, () => self.sizeHint()[1]);
+    if (!isPresent(upper)) owning(self, () => panic("capacity overflow"));
+    try {
+      self.fold(undefined, (_unit, value) => {
+        values.push(value);
+        return undefined;
+      });
+    } catch (error) {
+      unwinding(error, abandon);
+      throw error;
+    }
+    return values;
+  }
+  // Any other is stepped by `next`, its hint asked once it has given its first item.
+  let first = true;
   while (true) {
     let value: Option<T>;
     try {
       value = self.next();
+      if (first && isPresent(value)) self.sizeHint();
+      first = false;
     } catch (error) {
-      unwinding(error, () => withCleanup(() => self.drop(), () => {
-        if (dropValue !== undefined) dropEach(values, dropValue);
-      }));
+      unwinding(error, () => withCleanup(() => self.drop(), abandon));
       throw error;
     }
     if (!isPresent(value)) {

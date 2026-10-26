@@ -1,10 +1,26 @@
-import { unwinding } from "../lang/panic.ts";
-import type { Ord, PartialEq } from "../lang/traits.ts";
+// The methods of `Iterator` that consume what an iterator gives, each as Rust's default writes
+// it, over the methods an iterator may override (`fold`, `try_fold`, `count`, `last`, `nth`).
+
+import { unwinding, withCleanup } from "../lang/panic.ts";
+import type { Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/index.ts";
 import type { Ordering } from "../cmp/index.ts";
-import { Iter, Peekable, isPresent, lend, pullBack, type ControlFlow, type ProductOps, type SumOps } from "./iter.ts";
+import { lessThan, max as ordMax, min as ordMin } from "../cmp/cmp.ts";
+import {
+  Iter,
+  Peekable,
+  found,
+  isPresent,
+  lend,
+  proceed,
+  pullBack,
+  stop,
+  type ControlFlow,
+  type ProductOps,
+  type SumOps,
+} from "./iter.ts";
 import { of } from "./sources.ts";
 
 /**
@@ -12,23 +28,15 @@ import { of } from "./sources.ts";
  * gave, or as the source of the items would.
  */
 export function release<T>(self: Iter<T>, value: T, dropItem: ((value: T) => void) | undefined): undefined {
-  if (dropItem === undefined) return self.discard(value);
-  dropItem(value);
-  return undefined;
+  return self.release(value, dropItem);
 }
 
-/**
- * Calls `call` in a method that took `self` by value: a panic that ends the call drops `held`,
- * then what `self` still holds, before it goes on, as Rust unwinds the method's frame.
- */
-function owning<T, R>(self: Iter<T>, call: () => R, held?: () => void): R {
+/** Runs `call`, which holds `first` and then `second`: a panic drops `second`, then `first`, as Rust drops a closure's parameters. */
+function holdingTwo<R>(call: () => R, first: () => void, second: () => void): R {
   try {
     return call();
   } catch (error) {
-    unwinding(error, () => {
-      held?.();
-      self.drop();
-    });
+    unwinding(error, () => withCleanup(second, first));
     throw error;
   }
 }
@@ -38,29 +46,11 @@ export function nthBack<T>(self: Iter<T>, index: number, dropItem?: (value: T) =
 }
 
 export function count<T>(self: Iter<T>, dropItem?: (value: T) => void): number {
-  let total = 0;
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) {
-      self.drop();
-      return total;
-    }
-    release(self, unwrapSome(value), dropItem);
-    total += 1;
-  }
+  return self.count(dropItem);
 }
 
 export function last<T>(self: Iter<T>, dropItem?: (value: T) => void): Option<T> {
-  let last: Option<T> = null;
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) {
-      self.drop();
-      return last;
-    }
-    if (isPresent(last)) release(self, unwrapSome(last), dropItem);
-    last = some(unwrapSome(value));
-  }
+  return self.last(dropItem);
 }
 
 export function nth<T>(self: Iter<T>, index: number, dropItem?: (value: T) => void): Option<T> {
@@ -68,277 +58,208 @@ export function nth<T>(self: Iter<T>, index: number, dropItem?: (value: T) => vo
 }
 
 export function fold<T, U>(self: Iter<T>, initial: U, folder: (accumulator: U, value: T) => U): U {
-  let accumulator = initial;
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) {
-      self.drop();
-      return accumulator;
-    }
-    const item = unwrapSome(value);
-    accumulator = owning(self, () => folder(accumulator, item));
-  }
-}
-
-export function reduce<T>(self: Iter<T>, reducer: (accumulator: T, value: T) => T): Option<T> {
-  const first = self.next();
-  if (!isPresent(first)) return null;
-  return some(fold(self, unwrapSome(first), reducer));
-}
-
-export function forEach<T>(self: Iter<T>, visitor: (value: T) => void): undefined {
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) return self.drop();
-    const item = unwrapSome(value);
-    owning(self, () => visitor(item));
-  }
-}
-
-export function all<T>(self: Iter<T>, predicate: (value: T) => boolean): boolean {
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) return true;
-    if (!predicate(unwrapSome(value))) return false;
-  }
-}
-
-export function any<T>(self: Iter<T>, predicate: (value: T) => boolean): boolean {
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) return false;
-    if (predicate(unwrapSome(value))) return true;
-  }
-}
-
-export function find<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void): Option<T> {
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value) || lend(unwrapSome(value), (held) => release(self, held, dropItem), predicate)) return value;
-    release(self, unwrapSome(value), dropItem);
-  }
-}
-
-export function findMap<T, U>(self: Iter<T>, mapper: (value: T) => Option<U>): Option<U> {
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) return null;
-    const mapped = mapper(unwrapSome(value));
-    if (isPresent(mapped)) return mapped;
-  }
-}
-
-export function position<T>(self: Iter<T>, predicate: (value: T) => boolean): Option<number> {
-  let index = 0;
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) return null;
-    if (predicate(unwrapSome(value))) return some(index);
-    index += 1;
-  }
-}
-
-export function rposition<T>(self: Iter<T>, predicate: (value: T) => boolean): Option<number> {
-  const length = self.len();
-  for (let index = length; index > 0; index -= 1) {
-    const value = pullBack(self);
-    if (isPresent(value) && predicate(unwrapSome(value))) return some(index - 1);
-  }
-  return null;
-}
-
-export function rfind<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void): Option<T> {
-  while (true) {
-    const value = pullBack(self);
-    if (!isPresent(value) || lend(unwrapSome(value), (held) => release(self, held, dropItem), predicate)) return value;
-    release(self, unwrapSome(value), dropItem);
-  }
+  return self.fold(initial, folder);
 }
 
 export function rfold<T, U>(self: Iter<T>, initial: U, folder: (accumulator: U, value: T) => U): U {
-  let accumulator = initial;
-  while (true) {
-    const value = pullBack(self);
-    if (!isPresent(value)) return accumulator;
-    const item = unwrapSome(value);
-    accumulator = owning(self, () => folder(accumulator, item));
+  return self.rfold(initial, folder);
+}
+
+/** `reduce`: the first item, then a fold of the rest from it. */
+export function reduce<T>(self: Iter<T>, reducer: (accumulator: T, value: T) => T): Option<T> {
+  const first = self.next();
+  if (!isPresent(first)) {
+    self.drop();
+    return null;
   }
+  return some(self.fold(unwrapSome(first), reducer));
 }
 
-export function max<T>(self: Iter<T>, ord: Ord<T>, dropItem?: (value: T) => void): Option<T> {
-  return maxBy(self, (left, right) => ord.cmp(left, right), dropItem);
+export function forEach<T>(self: Iter<T>, visitor: (value: T) => void): undefined {
+  self.fold(undefined, (_unit, value) => {
+    visitor(value);
+    return undefined;
+  });
+  return undefined;
 }
 
-export function min<T>(self: Iter<T>, ord: Ord<T>, dropItem?: (value: T) => void): Option<T> {
-  return minBy(self, (left, right) => ord.cmp(left, right), dropItem);
+export function all<T>(self: Iter<T>, predicate: (value: T) => boolean): boolean {
+  return self.tryFold<undefined, undefined>(undefined, (_unit, value) =>
+    predicate(value) ? proceed(undefined) : stop(undefined)
+  ).tag === "Continue";
 }
 
+export function any<T>(self: Iter<T>, predicate: (value: T) => boolean): boolean {
+  return self.tryFold<undefined, undefined>(undefined, (_unit, value) =>
+    predicate(value) ? stop(undefined) : proceed(undefined)
+  ).tag === "Break";
+}
+
+export function find<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void): Option<T> {
+  return found(self.tryFold<undefined, T>(undefined, (_unit, value) => {
+    if (lend(value, (held) => self.release(held, dropItem), predicate)) return stop(value);
+    self.release(value, dropItem);
+    return proceed(undefined);
+  }));
+}
+
+export function rfind<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void): Option<T> {
+  return found(self.tryRfold<undefined, T>(undefined, (_unit, value) => {
+    if (lend(value, (held) => self.release(held, dropItem), predicate)) return stop(value);
+    self.release(value, dropItem);
+    return proceed(undefined);
+  }));
+}
+
+export function findMap<T, U>(self: Iter<T>, mapper: (value: T) => Option<U>): Option<U> {
+  return found(self.tryFold<undefined, U>(undefined, (_unit, value) => {
+    const mapped = mapper(value);
+    return isPresent(mapped) ? stop(unwrapSome(mapped)) : proceed(undefined);
+  }));
+}
+
+export function position<T>(self: Iter<T>, predicate: (value: T) => boolean): Option<number> {
+  const flow = self.tryFold<number, number>(0, (index, value) => (predicate(value) ? stop(index) : proceed(index + 1)));
+  return flow.tag === "Break" ? some(flow[0]) : null;
+}
+
+/** As Rust's: counted down from the length, from the back. */
+export function rposition<T>(self: Iter<T>, predicate: (value: T) => boolean): Option<number> {
+  const flow = self.tryRfold<number, number>(self.len(), (index, value) => {
+    const at = index - 1;
+    return predicate(value) ? stop(at) : proceed(at);
+  });
+  return flow.tag === "Break" ? some(flow[0]) : null;
+}
+
+/** `reduce(Ord::max)`: the type's own `max`, or `other < self` keeping `self`, so of equal items the last. */
+export function max<T>(self: Iter<T>, ord: Ord<T>, order: PartialOrd<T>, dropItem?: (value: T) => void): Option<T> {
+  return reduce(self, (best, value) => ordMax(best, value, ord, order, dropItem));
+}
+
+/** `reduce(Ord::min)`: of equal items the first. */
+export function min<T>(self: Iter<T>, ord: Ord<T>, order: PartialOrd<T>, dropItem?: (value: T) => void): Option<T> {
+  return reduce(self, (best, value) => ordMin(best, value, ord, order, dropItem));
+}
+
+/** `max_by`: of equal items the last; the one it does not keep is dropped. */
 export function maxBy<T>(self: Iter<T>, compare: (left: T, right: T) => Ordering, dropItem?: (value: T) => void): Option<T> {
-  const first = self.next();
-  if (!isPresent(first)) return null;
-  let best = unwrapSome(first);
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) {
-      self.drop();
-      return some(best);
-    }
-    const inner = unwrapSome(value);
-    const held = best;
-    const ordering = owning(
-      self,
-      () => lend(inner, (lent) => release(self, lent, dropItem), (lent) => compare(held, lent)),
-      () => release(self, held, dropItem),
-    );
+  return reduce(self, (best, value) => {
+    const ordering = holdingTwo(() => compare(best, value), () => self.release(best, dropItem), () => self.release(value, dropItem));
     if (ordering !== "Greater") {
-      release(self, best, dropItem);
-      best = inner;
-    } else release(self, inner, dropItem);
-  }
+      self.release(best, dropItem);
+      return value;
+    }
+    self.release(value, dropItem);
+    return best;
+  });
 }
 
+/** `min_by`: of equal items the first. */
 export function minBy<T>(self: Iter<T>, compare: (left: T, right: T) => Ordering, dropItem?: (value: T) => void): Option<T> {
-  const first = self.next();
-  if (!isPresent(first)) return null;
-  let best = unwrapSome(first);
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) {
-      self.drop();
-      return some(best);
-    }
-    const inner = unwrapSome(value);
-    const held = best;
-    const ordering = owning(
-      self,
-      () => lend(inner, (lent) => release(self, lent, dropItem), (lent) => compare(held, lent)),
-      () => release(self, held, dropItem),
-    );
+  return reduce(self, (best, value) => {
+    const ordering = holdingTwo(() => compare(best, value), () => self.release(best, dropItem), () => self.release(value, dropItem));
     if (ordering === "Greater") {
-      release(self, best, dropItem);
-      best = inner;
-    } else release(self, inner, dropItem);
+      self.release(best, dropItem);
+      return value;
+    }
+    self.release(value, dropItem);
+    return best;
+  });
+}
+
+/**
+ * `max_by_key` and `min_by_key`: `max` or `min` of each item beside its key, which compares by
+ * the key's `<`. A key is made as its item is reached, and dropped with its item when the item
+ * loses, and once the method returns when it wins.
+ */
+function byKey<T, K>(
+  self: Iter<T>,
+  key: (value: T) => K,
+  order: PartialOrd<K>,
+  keepsLater: (laterLess: boolean) => boolean,
+  dropItem?: (value: T) => void,
+  dropKey?: (key: K) => void,
+): Option<T> {
+  const drop = (lent: T) => self.release(lent, dropItem);
+  const dropPair = (pair: { readonly key: K; readonly value: T }) =>
+    withCleanup(() => dropKey?.(pair.key), () => drop(pair.value));
+  const first = self.next();
+  if (!isPresent(first)) {
+    self.drop();
+    return null;
+  }
+  const value = unwrapSome(first);
+  let ownedFirst = true;
+  try {
+    const firstKey = lend(value, drop, key);
+    ownedFirst = false;
+    const best = self.fold({ key: firstKey, value }, (held, item) => {
+      // A panic of the key drops the item, then the pair held so far.
+      const itemKey = holdingTwo(() => key(item), () => dropPair(held), () => drop(item));
+      const later = { key: itemKey, value: item };
+      const laterLess = holdingTwo(() => lessThan(order, itemKey, held.key), () => dropPair(held), () => dropPair(later));
+      if (keepsLater(laterLess)) {
+        dropPair(held);
+        return later;
+      }
+      dropPair(later);
+      return held;
+    });
+    dropKey?.(best.key);
+    return some(best.value);
+  } catch (error) {
+    if (ownedFirst) unwinding(error, () => self.drop());
+    throw error;
   }
 }
 
-/** A key `key` makes is dropped with its item when the item loses, and once the method returns when it wins. */
-export function maxByKey<T, K>(self: Iter<T>, key: (value: T) => K, ord: Ord<K>, dropItem?: (value: T) => void, dropKey?: (key: K) => void): Option<T> {
-  const first = self.next();
-  if (!isPresent(first)) return null;
-  let best = unwrapSome(first);
-  const drop = (lent: T) => release(self, lent, dropItem);
-  let bestKey = owning(self, () => lend(best, drop, key));
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) {
-      self.drop();
-      dropKey?.(bestKey);
-      return some(best);
-    }
-    const inner = unwrapSome(value);
-    const held = best;
-    const heldKey = bestKey;
-    const dropBest = () => {
-      dropKey?.(heldKey);
-      drop(held);
-    };
-    const valueKey = owning(self, () => lend(inner, drop, key), dropBest);
-    const ordering = owning(self, () => ord.cmp(heldKey, valueKey), () => {
-      dropKey?.(valueKey);
-      drop(inner);
-      dropBest();
-    });
-    if (ordering !== "Greater") {
-      dropBest();
-      best = inner;
-      bestKey = valueKey;
-    } else {
-      dropKey?.(valueKey);
-      drop(inner);
-    }
-  }
+export function maxByKey<T, K>(
+  self: Iter<T>,
+  key: (value: T) => K,
+  _ord: Ord<K>,
+  order: PartialOrd<K>,
+  dropItem?: (value: T) => void,
+  dropKey?: (key: K) => void,
+): Option<T> {
+  return byKey(self, key, order, (laterLess) => !laterLess, dropItem, dropKey);
 }
 
-/** A key `key` makes is dropped with its item when the item loses, and once the method returns when it wins. */
-export function minByKey<T, K>(self: Iter<T>, key: (value: T) => K, ord: Ord<K>, dropItem?: (value: T) => void, dropKey?: (key: K) => void): Option<T> {
-  const first = self.next();
-  if (!isPresent(first)) return null;
-  let best = unwrapSome(first);
-  const drop = (lent: T) => release(self, lent, dropItem);
-  let bestKey = owning(self, () => lend(best, drop, key));
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) {
-      self.drop();
-      dropKey?.(bestKey);
-      return some(best);
-    }
-    const inner = unwrapSome(value);
-    const held = best;
-    const heldKey = bestKey;
-    const dropBest = () => {
-      dropKey?.(heldKey);
-      drop(held);
-    };
-    const valueKey = owning(self, () => lend(inner, drop, key), dropBest);
-    const ordering = owning(self, () => ord.cmp(heldKey, valueKey), () => {
-      dropKey?.(valueKey);
-      drop(inner);
-      dropBest();
-    });
-    if (ordering === "Greater") {
-      dropBest();
-      best = inner;
-      bestKey = valueKey;
-    } else {
-      dropKey?.(valueKey);
-      drop(inner);
-    }
-  }
+export function minByKey<T, K>(
+  self: Iter<T>,
+  key: (value: T) => K,
+  _ord: Ord<K>,
+  order: PartialOrd<K>,
+  dropItem?: (value: T) => void,
+  dropKey?: (key: K) => void,
+): Option<T> {
+  return byKey(self, key, order, (laterLess) => laterLess, dropItem, dropKey);
 }
 
 export function sum<T>(self: Iter<T>, numeric: SumOps<T>): T {
-  return fold(self, numeric.sumIdentity, numeric.add);
+  return self.fold(numeric.sumIdentity, numeric.add);
 }
 
 export function product<T>(self: Iter<T>, numeric: ProductOps<T>): T {
-  return fold(self, numeric.productIdentity, numeric.mul);
+  return self.fold(numeric.productIdentity, numeric.mul);
 }
 
-/** A fold of what the options hold, which ends at the first `None` and is `None`. */
+/** A fold of what the options hold, as Rust's shunt folds them: it ends at the first `None`, which it is. */
 function foldSome<T>(self: Iter<Option<T>>, initial: T, combine: (total: T, value: T) => T): Option<T> {
-  let total = initial;
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) {
-      self.drop();
-      return some(total);
-    }
-    const held = unwrapSome(value);
-    if (!isPresent(held)) {
-      self.drop();
-      return null;
-    }
-    total = combine(total, unwrapSome(held));
-  }
+  const flow = withCleanup(
+    () => self.tryFold<T, null>(initial, (total, item) => (isPresent(item) ? proceed(combine(total, unwrapSome(item))) : stop(null))),
+    () => self.drop(),
+  );
+  return flow.tag === "Break" ? null : some(flow[0]);
 }
 
-/** A fold of what the results hold, which ends at the first `Err` and is that error. */
+/** A fold of what the results hold: it ends at the first `Err`, which it is. */
 function foldOk<T, E>(self: Iter<Result<T, E>>, initial: T, combine: (total: T, value: T) => T): Result<T, E> {
-  let total = initial;
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) {
-      self.drop();
-      return { ok: true, value: total };
-    }
-    const held = unwrapSome(value);
-    if (!held.ok) {
-      self.drop();
-      return held;
-    }
-    total = combine(total, held.value);
-  }
+  const flow = withCleanup(
+    () => self.tryFold<T, Result<never, E>>(initial, (total, item) => (item.ok ? proceed(combine(total, item.value)) : stop(item))),
+    () => self.drop(),
+  );
+  return flow.tag === "Break" ? flow[0] : { ok: true, value: flow[0] };
 }
 
 export function sumOptions<T>(self: Iter<Option<T>>, numeric: SumOps<T>): Option<T> {
@@ -361,40 +282,30 @@ export function productResults<T, E>(self: Iter<Result<T, E>>, numeric: ProductO
 export function partition<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void): [T[], T[]] {
   const accepted: T[] = [];
   const rejected: T[] = [];
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) {
-      self.drop();
-      return [accepted, rejected];
-    }
-    const inner = unwrapSome(value);
-    let accepts: boolean;
-    try {
-      accepts = lend(inner, (held) => release(self, held, dropItem), predicate);
-    } catch (error) {
-      unwinding(error, () => {
-        self.drop();
-        for (const held of [...rejected, ...accepted]) release(self, held, dropItem);
-      });
-      throw error;
-    }
-    (accepts ? accepted : rejected).push(inner);
+  try {
+    forEach(self, (value) => {
+      const accepts = lend(value, (held) => self.release(held, dropItem), predicate);
+      (accepts ? accepted : rejected).push(value);
+    });
+  } catch (error) {
+    unwinding(error, () => {
+      for (const held of [...rejected, ...accepted]) self.release(held, dropItem);
+    });
+    throw error;
   }
+  return [accepted, rejected];
 }
 
+/** `unzip` into two vectors, which reserve for the hint first. */
 export function unzip<A, B>(self: Iter<[A, B]>): [A[], B[]] {
   const left: A[] = [];
   const right: B[] = [];
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) {
-      self.drop();
-      return [left, right];
-    }
-    const pair = unwrapSome(value);
+  self.sizeHint();
+  forEach(self, (pair) => {
     left.push(pair[0]);
     right.push(pair[1]);
-  }
+  });
+  return [left, right];
 }
 
 export function unzipWith<A, B, C, D>(self: Iter<[A, B]>, leftCollector: (values: Iter<A>) => C, rightCollector: (values: Iter<B>) => D): [C, D] {
@@ -403,57 +314,35 @@ export function unzipWith<A, B, C, D>(self: Iter<[A, B]>, leftCollector: (values
 }
 
 export function tryFoldOption<T, U>(self: Iter<T>, initial: U, folder: (accumulator: U, value: T) => Option<U>): Option<U> {
-  let accumulator = initial;
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) return some(accumulator);
-    const result = folder(accumulator, unwrapSome(value));
-    if (!isPresent(result)) return null;
-    accumulator = unwrapSome(result);
-  }
+  const flow = self.tryFold<U, null>(initial, (accumulated, value) => {
+    const result = folder(accumulated, value);
+    return isPresent(result) ? proceed(unwrapSome(result)) : stop(null);
+  });
+  return flow.tag === "Break" ? null : some(flow[0]);
 }
 
 export function tryFoldResult<T, U, E>(self: Iter<T>, initial: U, folder: (accumulator: U, value: T) => Result<U, E>): Result<U, E> {
-  let accumulator = initial;
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) return { ok: true, value: accumulator };
-    const result = folder(accumulator, unwrapSome(value));
-    if (!result.ok) return result;
-    accumulator = result.value;
-  }
+  const flow = self.tryFold<U, Result<never, E>>(initial, (accumulated, value) => {
+    const result = folder(accumulated, value);
+    return result.ok ? proceed(result.value) : stop(result);
+  });
+  return flow.tag === "Break" ? flow[0] : { ok: true, value: flow[0] };
 }
 
 export function tryForEachOption<T>(self: Iter<T>, visitor: (value: T) => Option<undefined>): Option<undefined> {
-  return tryFoldOption<T, undefined>(self,
-    undefined,
-    (_state, value) => visitor(value),
-  );
+  return tryFoldOption<T, undefined>(self, undefined, (_state, value) => visitor(value));
 }
 
 export function tryForEachResult<T, E>(self: Iter<T>, visitor: (value: T) => Result<undefined, E>): Result<undefined, E> {
-  return tryFoldResult<T, undefined, E>(self,
-    undefined,
-    (_state, value) => visitor(value),
-  );
+  return tryFoldResult<T, undefined, E>(self, undefined, (_state, value) => visitor(value));
 }
 
 export function tryFoldControlFlow<T, U, B>(self: Iter<T>, initial: U, folder: (accumulator: U, value: T) => ControlFlow<B, U>): ControlFlow<B, U> {
-  let accumulator = initial;
-  while (true) {
-    const value = self.next();
-    if (!isPresent(value)) return { tag: "Continue", "0": accumulator };
-    const result = folder(accumulator, unwrapSome(value));
-    if (result.tag === "Break") return result;
-    accumulator = result["0"];
-  }
+  return self.tryFold(initial, folder);
 }
 
 export function tryForEachControlFlow<T, B>(self: Iter<T>, visitor: (value: T) => ControlFlow<B, void>): ControlFlow<B, void> {
-  return tryFoldControlFlow<T, void, B>(self,
-    undefined,
-    (_state, value) => visitor(value),
-  );
+  return tryFoldControlFlow<T, void, B>(self, undefined, (_state, value) => visitor(value));
 }
 
 export function next<T>(self: Iter<T>): Option<T> {
@@ -461,7 +350,7 @@ export function next<T>(self: Iter<T>): Option<T> {
 }
 
 export function nextBack<T>(self: Iter<T>): Option<T> {
-  return self.nextBack();
+  return pullBack(self);
 }
 
 export function peek<T>(self: Iter<T>): Option<T> {

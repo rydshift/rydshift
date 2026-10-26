@@ -5,7 +5,7 @@ import type { Ref } from "../lang/ref.ts";
 import { indexRef } from "../lang/ref.ts";
 import { hasElement } from "./element.ts";
 import { panic } from "../lang/panic.ts";
-import { type ArrayIter, Iter } from "../iter/iter.ts";
+import { type Access, type ArrayIter, Iter } from "../iter/iter.ts";
 import { SliceMut } from "./slice-mut.ts";
 import { of } from "../iter/sources.ts";
 import { indexedRange, type SliceRange, sliceIndexFail, tryIndexedRange } from "../slice/range.ts";
@@ -177,8 +177,9 @@ export function contains<T>(
   return false;
 }
 
+/** A slice's `iter`, which the standard library reads by position wherever. */
 export function iter<T>(values: Slice<T>): ArrayIter<T> {
-  return of(arrayOf(values));
+  return of(arrayOf(values), undefined, "coercible");
 }
 
 export function iterMut<T>(values: T[] | SliceMut<T>): ArrayIter<Ref<T>> {
@@ -190,19 +191,23 @@ export function iterMut<T>(values: T[] | SliceMut<T>): ArrayIter<Ref<T>> {
           ? indexRef(values.array, values.start + index)
           : indexRef(values, index),
     ),
+    undefined,
+    "coercible",
   );
 }
 
 export function iterMutObjects<T extends object>(values: Slice<T>): ArrayIter<T> {
-  return of(arrayOf(values));
+  return of(arrayOf(values), undefined, "coercible");
 }
 
+/** What a vector or an array gives up, which the standard library reads by position, uncoerced, where its elements are `Copy`. */
 export function intoIter<T>(
   values: T[],
   dropValue?: (value: T) => void,
+  reading?: Access,
 ): ArrayIter<T> {
   const moved = values.splice(0);
-  return of(moved, dropValue);
+  return of(moved, dropValue, reading);
 }
 
 export function splitAt<T>(values: Slice<T>, middle: number): [T[], T[]] {

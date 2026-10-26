@@ -2,7 +2,7 @@ import type { Clone } from "../lang/traits.ts";
 import type { Option } from "../option/index.ts";
 import type { Ref } from "../lang/ref.ts";
 import { panic } from "../lang/panic.ts";
-import { ByRefIter, ChainIter, CycleIter, EnumerateIter, FilterIter, FilterMapIter, FlatMapIter, FlattenIter, FuseIter, InspectIter, Iter, MapIter, MapWhileIter, Peekable, RevIter, ScanIter, SkipIter, SkipWhileIter, StepByIter, TakeIter, TakeWhileIter, ZipIter, isDoubleEnded, type DoubleEndedIter, type FuseEnd } from "./iter.ts";
+import { ByRefIter, ChainIter, CycleIter, EnumerateIter, FilterIter, FilterMapIter, FlatMapIter, FlattenIter, FuseIter, InspectIter, Iter, MapIter, MapWhileIter, Peekable, RevIter, ScanIter, SkipIter, SkipWhileIter, StepByIter, TakeIter, TakeWhileIter, ZipIter, isDoubleEnded, type DoubleEndedIter, type FuseEnd, type Holds, type Access } from "./iter.ts";
 import { from } from "./sources.ts";
 
 /** An iterable the runtime iterates as it is. */
@@ -31,12 +31,13 @@ export function enumerateWide<T>(self: Iter<T>): EnumerateIter<T, bigint> {
   return new EnumerateIter(self, BigInt);
 }
 
-export function zip<T, U>(self: Iter<T>, other: Iterable<U>, dropOther?: (value: U) => void): ZipIter<T, U> {
-  return new ZipIter(self, from(other, dropOther));
+/** `zip`; a collection `other` is iterated as its Rust type is, which `reading` says how the standard library may read by position. */
+export function zip<T, U>(self: Iter<T>, other: Iterable<U>, dropOther?: (value: U) => void, reading?: Access): ZipIter<T, U> {
+  return new ZipIter(self, from(other, dropOther, reading));
 }
 
-export function chain<T>(self: Iter<T>, other: Iterable<T>, dropOther?: (value: T) => void): ChainIter<T> {
-  return new ChainIter(self, from(other, dropOther));
+export function chain<T>(self: Iter<T>, other: Iterable<T>, dropOther?: (value: T) => void, reading?: Access): ChainIter<T> {
+  return new ChainIter(self, from(other, dropOther, reading));
 }
 
 export function take<T>(self: Iter<T>, amount: number): TakeIter<T> {
@@ -78,35 +79,35 @@ export function peekable<T>(self: Iter<T>, dropItem?: (value: T) => void): Peeka
 }
 
 /**
- * `flat_map`; `end` says whether the source is dropped once it ends, and `fixedSize` is the
- * length of the arrays the mapper gives, when it gives arrays.
+ * `flat_map`; `end` says whether the source is dropped once it ends, and `holds` what each item
+ * the mapper gives holds, as Rust's flattening tells from its type.
  */
 export function flatMap<T, V extends Iterable<U>, U>(
   self: Iter<T>,
   mapper: (value: T) => V,
   end: FuseEnd,
   dropInner?: (value: U) => void,
-  fixedSize?: number,
+  holds?: Holds,
 ): FlatMapIter<T, V, U> {
-  return new FlatMapIter(map(self, mapper), end, iterable<V, U>, dropInner, fixedSize);
+  return new FlatMapIter(map(self, mapper), end, iterable<V, U>, dropInner, holds);
 }
 
 /**
- * `flatten`; `end` says whether the source is dropped once it ends, and `fixedSize` is the
- * length of the arrays the source gives, when it gives arrays.
+ * `flatten`; `end` says whether the source is dropped once it ends, and `holds` what each item of
+ * the source holds, as Rust's flattening tells from its type.
  */
 export function flatten<S extends Iterable<U>, U>(
   self: Iter<S>,
   end: FuseEnd,
   dropInner?: (value: U) => void,
-  fixedSize?: number,
+  holds?: Holds,
 ): FlattenIter<S, U> {
-  return new FlattenIter(self, end, iterable<S, U>, dropInner, fixedSize);
+  return new FlattenIter(self, end, iterable<S, U>, dropInner, holds);
 }
 
 /** `flatten` of items that are iterators only through `into`: options, results, and values of the program's. */
-export function flattenInto<T, U>(self: Iter<T>, end: FuseEnd, into: (value: T) => Iterable<U>): FlattenIter<T, U> {
-  return new FlattenIter(self, end, into);
+export function flattenInto<T, U>(self: Iter<T>, end: FuseEnd, into: (value: T) => Iterable<U>, holds?: Holds): FlattenIter<T, U> {
+  return new FlattenIter(self, end, into, undefined, holds);
 }
 
 /** `flat_map` with a closure that gives what is an iterator only through `into`. */
@@ -115,8 +116,9 @@ export function flatMapInto<T, V, U>(
   mapper: (value: T) => V,
   end: FuseEnd,
   into: (value: V) => Iterable<U>,
+  holds?: Holds,
 ): FlatMapIter<T, V, U> {
-  return new FlatMapIter(map(self, mapper), end, into);
+  return new FlatMapIter(map(self, mapper), end, into, undefined, holds);
 }
 
 export function scan<T, S, U>(self: Iter<T>, state: S, mapper: (state: Ref<S>, value: T) => Option<U>): ScanIter<T, S, U> {

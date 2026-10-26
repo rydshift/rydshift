@@ -275,8 +275,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::IsSortedBy
             | IterFunction::IsSortedByKey => None,
         };
+        // Rust's `max` and `min` reduce by `Ord::max` and `Ord::min`, whose defaults compare by
+        // `PartialOrd::lt`, and `max_by_key` and `min_by_key` compare their keys by it.
         if let Some(ty) = ordered {
             impls.push(self.prove(StdTrait::Ord, ty, &[], span));
+            impls.push(self.prove(StdTrait::PartialOrd, ty, &[], span));
         }
         // `is_sorted_by_key` compares the keys by `PartialOrd::le`.
         if function == IterFunction::IsSortedByKey

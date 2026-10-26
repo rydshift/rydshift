@@ -44,6 +44,57 @@ impl FuseEnd {
     }
 }
 
+/// How the standard library may read an iterator by position, where it may: the runtime's
+/// `Access`, whose default is not at all.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Access {
+    /// Where it is not coerced: what an owning iterator of `Copy` items gives up.
+    Positional,
+    /// Wherever: what a slice's iterator lends.
+    Coercible,
+}
+
+impl Access {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Positional => "positional",
+            Self::Coercible => "coercible",
+        }
+    }
+}
+
+/// What each item a flattening flattens holds: the runtime's `Holds`, by its `kind`.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum HoldsKind {
+    Fixed,
+    AtMostOne,
+}
+
+impl HoldsKind {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Fixed => "fixed",
+            Self::AtMostOne => "atMostOne",
+        }
+    }
+}
+
+/// The fields of the runtime's `Holds`.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum HoldsField {
+    Kind,
+    Size,
+}
+
+impl HoldsField {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Kind => "kind",
+            Self::Size => "size",
+        }
+    }
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum IteratorRecordMethod {
     Next,

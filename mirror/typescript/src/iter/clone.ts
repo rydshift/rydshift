@@ -65,7 +65,7 @@ export function cloneArray<T>(element?: Clone<T>): Clone<ArrayIter<T>> {
       const values = element === undefined
         ? left
         : cloneEach(left, (value) => element.clone(value), iterator.dropValue);
-      return new ArrayIter(values, iterator.dropValue);
+      return new ArrayIter(values, iterator.dropValue, iterator.reading);
     },
   };
 }
@@ -124,7 +124,14 @@ export function cloneEnumerate<T, C extends number | bigint = number>(source: Cl
 
 /** `Zip<A, B>`: `A: Clone, B: Clone`. */
 export function cloneZip<T, U>(left: Clone<Iter<T>>, right: Clone<Iter<U>>): Clone<ZipIter<T, U>> {
-  return { clone: (iterator) => new ZipIter(left.clone(iterator.left), right.clone(iterator.right)) };
+  return {
+    clone: (iterator) => {
+      const made = new ZipIter(left.clone(iterator.left), right.clone(iterator.right));
+      made.index = iterator.index;
+      made.length = iterator.length;
+      return made;
+    },
+  };
 }
 
 /** `Chain<A, B>`: `A: Clone, B: Clone`. A half that ended is gone, in the clone too. */
@@ -137,22 +144,14 @@ export function cloneChain<T>(first: Clone<Iter<T>>, second: Clone<Iter<T>>): Cl
 /** `Take<I>`: `I: Clone`. */
 export function cloneTake<T>(source: Clone<Iter<T>>): Clone<TakeIter<T>> {
   return {
-    clone: (iterator) => {
-      const made = new TakeIter(source.clone(iterator.source), iterator.remaining);
-      made.backAligned = iterator.backAligned;
-      return made;
-    },
+    clone: (iterator) => new TakeIter(source.clone(iterator.source), iterator.remaining),
   };
 }
 
 /** `Skip<I>`: `I: Clone`. */
 export function cloneSkip<T>(source: Clone<Iter<T>>): Clone<SkipIter<T>> {
   return {
-    clone: (iterator) => {
-      const made = new SkipIter(source.clone(iterator.source), iterator.amount, iterator.dropItem);
-      made.skipped = iterator.skipped;
-      return made;
-    },
+    clone: (iterator) => new SkipIter(source.clone(iterator.source), iterator.skipping, iterator.dropItem),
   };
 }
 
@@ -221,7 +220,7 @@ export function cloneFlatMap<T, V, U>(
         iterator.end,
         iterator.into,
         iterator.dropInner,
-        iterator.fixedSize,
+        iterator.holds,
       );
       made.front = cloneInner(inner, iterator.front);
       made.back = cloneInner(inner, iterator.back);
@@ -239,7 +238,7 @@ export function cloneFlatten<S, T>(source: Clone<Iter<S>>, inner: Clone<Iter<T>>
         iterator.end,
         iterator.into,
         iterator.dropInner,
-        iterator.fixedSize,
+        iterator.holds,
       );
       made.front = cloneInner(inner, iterator.front);
       made.back = cloneInner(inner, iterator.back);

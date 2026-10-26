@@ -155,6 +155,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => values.extend(element_glue),
             }
         }
+        // What a vector or an array gives up the standard library reads by position where its
+        // elements are `Copy`.
+        if method == VecMethod::IntoIter
+            && let Some(reading) = receiver_ty.and_then(|ty| self.reading(ty))
+        {
+            if values.len() < 2 {
+                values.push(self.js.undefined());
+            }
+            values.push(self.js.string(reading.as_str()));
+        }
         self.js.call(
             self.runtime_member(RuntimeValue::Vec, method.as_str()),
             values,

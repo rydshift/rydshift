@@ -4,12 +4,13 @@ import type { Option } from "../option/index.ts";
 import { some } from "../option/option.ts";
 import { panic } from "../lang/panic.ts";
 import type { Clone, Debug, Default, Hash, PartialEq, PartialOrd } from "../lang/traits.ts";
-import { type DoubleEndedIter, Iter, USIZE_MAX } from "../iter/iter.ts";
+import { type Access, type ControlFlow, type DoubleEndedIter, Iter, USIZE_MAX, proceed } from "../iter/iter.ts";
 import type { Range, RangeFrom, RangeFull, RangeInclusive, RangeTo, RangeToInclusive } from "./index.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
 import { writeU8 as writeU8Hasher } from "../hash/hash.ts";
 import { lessOrEqual, lessThan } from "../cmp/cmp.ts";
 import { contains as containsBounded, RangeRangeBounds } from "./bound.ts";
+import { CHAR_MAX, type IntegerStep, type Step, bigintStep, charStep, integerBy, isBigintIntegerStep, isNumberIntegerStep, numberStep } from "../iter/step.ts";
 
 export type RangeValue = number | bigint;
 
@@ -24,46 +25,6 @@ export interface RangeBounds<T> {
   readonly pair?: boolean;
 }
 
-type Step<T> = {
-  readonly forward: (value: T) => T;
-  readonly backward: (value: T) => T;
-  readonly distance: (start: T, end: T) => number;
-  /**
-   * `value` stepped `count` times forward, or backward when `count` is negative, and whether
-   * that passed the type's end, where an integer wraps and a `char` stays at its last value.
-   */
-  readonly by: (value: T, count: number) => [T, boolean];
-};
-
-type IntegerStep<T extends RangeValue> = {
-  readonly productIdentity: T;
-  readonly MIN: T;
-  readonly MAX: T;
-  readonly BITS: number;
-  wrappingAdd(left: T, right: T): T;
-  wrappingSub(left: T, right: T): T;
-};
-
-/** `value` plus `count` in the integer type `integer` names, wrapped into it as Rust's `Step` does. */
-function integerBy<T extends RangeValue>(integer: IntegerStep<T>, value: T, count: number, make: (exact: bigint) => T): [T, boolean] {
-  const minimum = BigInt(integer.MIN);
-  const exact = BigInt(value) + BigInt(count);
-  const modulus = 1n << BigInt(integer.BITS);
-  const wrapped = ((exact - minimum) % modulus + modulus) % modulus + minimum;
-  return [make(wrapped), exact < minimum || exact > BigInt(integer.MAX)];
-}
-
-function isNumberIntegerStep(
-  integer: IntegerStep<number> | IntegerStep<bigint>,
-): integer is IntegerStep<number> {
-  return typeof integer.productIdentity === "number";
-}
-
-function isBigintIntegerStep(
-  integer: IntegerStep<number> | IntegerStep<bigint>,
-): integer is IntegerStep<bigint> {
-  return typeof integer.productIdentity === "bigint";
-}
 
 class RangeImpl<T> extends Iter<T> implements Range<T>, DoubleEndedIter<T> {
   readonly inclusive = false;
@@ -84,6 +45,29 @@ class RangeImpl<T> extends Iter<T> implements Range<T>, DoubleEndedIter<T> {
   }
   override sizeHint(): [number, Option<number>] { const length = this.len(); return [length, some(length)]; }
   override len(): number { return this.step === null ? 0 : Math.max(0, this.distance()); }
+  override get trustedLen(): boolean { return true; }
+  /** Rust reads a range of integers by position, and one of characters not. */
+  override get access(): Access { return this.step?.positional === true ? "coercible" : "sequential"; }
+  override get sideEffects(): boolean { return false; }
+  override itemAt(index: number): T {
+    if (this.step === null) throw new TypeError("this range is not an iterator");
+    return this.step.by(this.start, index)[0];
+  }
+  /** As Rust's: it steps as far as it holds, without giving what it passes. */
+  override advanceBy(count: number): number {
+    if (this.step === null) throw new TypeError("this range is not an iterator");
+    const taken = Math.min(count, this.len());
+    this.start = this.step.by(this.start, taken)[0];
+    return count - taken;
+  }
+  override advanceBackBy(count: number): number {
+    if (this.step === null) throw new TypeError("this range is not an iterator");
+    const taken = Math.min(count, this.len());
+    this.end = this.step.by(this.end, -taken)[0];
+    return count - taken;
+  }
+  override count(): number { return this.len(); }
+  override last(): Option<T> { return this.nextBack(); }
   cloneWith(element: Clone<T>): Range<T> {
     return new RangeImpl(element.clone(this.start), element.clone(this.end), this.step);
   }
@@ -130,6 +114,44 @@ class RangeInclusiveImpl<T> extends Iter<T> implements RangeInclusive<T>, Double
   }
   override sizeHint(): [number, Option<number>] { const length = this.len(); return [length, some(length)]; }
   override len(): number { return this.step === null || this.empty() ? 0 : this.distance() + 1; }
+  override get trustedLen(): boolean { return true; }
+  override count(): number { return this.len(); }
+  override last(): Option<T> { return this.nextBack(); }
+  /** As Rust's: each item but the last steps its start, and the last exhausts it. */
+  override tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
+    if (this.step === null) throw new TypeError("this range is not an iterator");
+    if (this.empty()) return proceed(initial);
+    let accumulated = initial;
+    while (this.distance() > 0) {
+      const value = this.currentStart;
+      this.currentStart = this.step.forward(value);
+      const flow = folder(accumulated, value);
+      if (flow.tag === "Break") return flow;
+      accumulated = flow[0];
+    }
+    this.done = true;
+    return this.distance() === 0 ? folder(accumulated, this.currentStart) : proceed(accumulated);
+  }
+  override tryRfold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
+    if (this.step === null) throw new TypeError("this range is not an iterator");
+    if (this.empty()) return proceed(initial);
+    let accumulated = initial;
+    while (this.distance() > 0) {
+      const value = this.currentEnd;
+      this.currentEnd = this.step.backward(value);
+      const flow = folder(accumulated, value);
+      if (flow.tag === "Break") return flow;
+      accumulated = flow[0];
+    }
+    this.done = true;
+    return this.distance() === 0 ? folder(accumulated, this.currentStart) : proceed(accumulated);
+  }
+  override fold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
+    return this.tryFold<A, never>(initial, (accumulated, value) => proceed(folder(accumulated, value)))[0];
+  }
+  override rfold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
+    return this.tryRfold<A, never>(initial, (accumulated, value) => proceed(folder(accumulated, value)))[0];
+  }
   cloneWith(element: Clone<T>): RangeInclusive<T> {
     return new RangeInclusiveImpl(element.clone(this.start), element.clone(this.end), this.step, this.done);
   }
@@ -184,55 +206,6 @@ class RangeFullImpl implements RangeFull {
   readonly exhausted = false;
 }
 
-const SURROGATE_FIRST = 0xd800;
-const SURROGATE_LAST = 0xdfff;
-const CHAR_MAX = 0x10ffff;
-
-function scalarOf(character: string): number { return character.codePointAt(0) ?? 0; }
-function scalarAfter(scalar: number): number {
-  if (scalar === CHAR_MAX) return CHAR_MAX;
-  return scalar === SURROGATE_FIRST - 1 ? SURROGATE_LAST + 1 : scalar + 1;
-}
-function scalarBefore(scalar: number): number {
-  if (scalar === 0) return 0;
-  return scalar === SURROGATE_LAST + 1 ? SURROGATE_FIRST - 1 : scalar - 1;
-}
-function scalarsBetween(low: number, high: number): number {
-  const gap = low < SURROGATE_FIRST && high > SURROGATE_LAST ? SURROGATE_LAST - SURROGATE_FIRST + 1 : 0;
-  return high - low - gap;
-}
-const SURROGATES = SURROGATE_LAST - SURROGATE_FIRST + 1;
-/** The scalar `count` scalars from `scalar`, past the surrogates, and whether that passed the end. */
-function scalarBy(scalar: number, count: number): [number, boolean] {
-  // Counted as if the surrogates were not there, then put back.
-  const packed = (scalar > SURROGATE_LAST ? scalar - SURROGATES : scalar) + count;
-  const last = CHAR_MAX - SURROGATES;
-  if (packed < 0) return [0, true];
-  if (packed > last) return [CHAR_MAX, true];
-  return [packed >= SURROGATE_FIRST ? packed + SURROGATES : packed, false];
-}
-
-const numberStep: Step<number> = {
-  forward: (value) => value + 1,
-  backward: (value) => value - 1,
-  distance: (start, end) => end - start,
-  by: (value, count) => [value + count, false],
-};
-const bigintStep: Step<bigint> = {
-  forward: (value) => value + 1n,
-  backward: (value) => value - 1n,
-  distance: (start, end) => Number(end - start),
-  by: (value, count) => [value + BigInt(count), false],
-};
-const charStep: Step<string> = {
-  forward: (value) => String.fromCodePoint(scalarAfter(scalarOf(value))),
-  backward: (value) => String.fromCodePoint(scalarBefore(scalarOf(value))),
-  distance: (start, end) => scalarsBetween(scalarOf(start), scalarOf(end)),
-  by: (value, count) => {
-    const [scalar, passed] = scalarBy(scalarOf(value), count);
-    return [String.fromCodePoint(scalar), passed];
-  },
-};
 
 export function numericRange(start: number, end: number): Range<number>;
 export function numericRange(start: bigint, end: bigint): Range<bigint>;
@@ -257,6 +230,7 @@ export function numericInclusive(
         backward: (value: number) => integer.wrappingSub(value, integer.productIdentity),
         distance: numberStep.distance,
         by: (value: number, count: number) => integerBy(integer, value, count, Number),
+        positional: true,
       };
     return new RangeInclusiveImpl(start, end, step);
   }
@@ -268,6 +242,7 @@ export function numericInclusive(
         backward: (value: bigint) => integer.wrappingSub(value, integer.productIdentity),
         distance: bigintStep.distance,
         by: (value: bigint, count: number) => integerBy(integer, value, count, (exact) => exact),
+        positional: true,
       };
     return new RangeInclusiveImpl(start, end, step);
   }

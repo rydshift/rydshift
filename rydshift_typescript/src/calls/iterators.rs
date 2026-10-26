@@ -6,10 +6,9 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{ArrayLength, Type};
+use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
-use super::super::index_number;
 use super::super::runtime::iterator::IteratorMethod;
 use super::super::runtime::iterator::{FuseEnd, IterMethod};
 use super::super::runtime::javascript::ReferenceField;
@@ -146,9 +145,41 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             arguments.push(self.js.string(end.as_str()));
         }
+        // What is flattened, which the proof that it is `IntoIterator` names, chooses what the
+        // runtime's `Holds` says each holds.
+        let flattened = function
+            .flattens()
+            .then(|| {
+                impls
+                    .iter()
+                    .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator))
+            })
+            .flatten()
+            .map(|proof| &proof.trait_ref.self_ty)
+            .or_else(|| {
+                // Otherwise it is what the closure of `flat_map` gives, or what the source of
+                // `flatten` gives.
+                if function.maps_then_flattens() {
+                    source_arguments.get(1).and_then(|mapper| {
+                        if let Type::Function { output, .. } = &mapper.ty {
+                            Some(output.as_ref())
+                        } else {
+                            None
+                        }
+                    })
+                } else if function.flattens() {
+                    source_arguments
+                        .first()
+                        .and_then(|iterator| iterator.ty.iterator_item())
+                } else {
+                    None
+                }
+            });
+        let holds = flattened.and_then(|inner| self.holds(inner));
         // An option or a result is an iterator of what it holds only through its `iter`.
         if let Some(into) = self.flattened_into(function, impls, span) {
             arguments.push(into);
+            arguments.extend(holds);
             let method = if function.maps_then_flattens() {
                 IterMethod::FlatMapInto
             } else {
@@ -236,31 +267,28 @@ impl<'a> TsCodegen<'_, 'a> {
             }
         } else if matches!(function, IterFunction::Zip | IterFunction::Chain) {
             // A collection handed over by value is the adapter's, which drops what it has not
-            // yielded.
-            arguments.extend(self.other_glue(source_arguments, span));
+            // yielded, and is read by position as its Rust type says.
+            let glue = self.other_glue(source_arguments, span);
+            match source_arguments
+                .get(1)
+                .and_then(|other| self.reading(&other.ty))
+            {
+                Some(reading) => {
+                    arguments.push(glue.unwrap_or_else(|| self.js.undefined()));
+                    arguments.push(self.js.string(reading.as_str()));
+                }
+                None => arguments.extend(glue),
+            }
         } else if function == IterFunction::Peekable || function.flattens() {
             // The adapter holds items it yields: a peeked one, the rest of an inner collection.
             let glue = output
                 .iterator_item()
                 .and_then(|yielded| self.drop_function(yielded, span));
-            // Arrays of one length flattened give their size hint by that length.
-            let inner = if function.maps_then_flattens() {
-                source_arguments.get(1).and_then(|mapper| {
-                    if let Type::Function { output, .. } = &mapper.ty {
-                        Some(output.as_ref())
-                    } else {
-                        None
-                    }
-                })
-            } else if function.flattens() {
-                item
-            } else {
-                None
-            };
-            match inner.and_then(fixed_length) {
-                Some(length) => {
+            // What each flattened item holds gives the size hint, and how it is read.
+            match holds {
+                Some(holds) => {
                     arguments.push(glue.unwrap_or_else(|| self.js.undefined()));
-                    arguments.push(self.js.number(index_number(length)));
+                    arguments.push(holds);
                 }
                 None => arguments.extend(glue),
             }
@@ -346,36 +374,4 @@ impl<'a> TsCodegen<'_, 'a> {
             })
             .and_then(|item| self.drop_function(item, span))
     }
-}
-
-/// The length of an array type, or of the array a reference is to, when it is a constant.
-fn fixed_length(ty: &Type) -> Option<usize> {
-    let array = match ty {
-        Type::Reference { pointee, .. } => pointee.as_ref(),
-        Type::Unit
-        | Type::Never
-        | Type::Bool
-        | Type::Char
-        | Type::Str
-        | Type::Int(_)
-        | Type::Float(_)
-        | Type::Parameter(_)
-        | Type::Projection { .. }
-        | Type::Tuple(_)
-        | Type::Array { .. }
-        | Type::Slice(_)
-        | Type::Function { .. }
-        | Type::TraitObject(_)
-        | Type::Adt(_, _)
-        | Type::Std(_, _)
-        | Type::Host(_) => ty,
-    };
-    if let Type::Array {
-        length: ArrayLength::Constant(length),
-        ..
-    } = array
-    {
-        return usize::try_from(*length).ok();
-    }
-    None
 }
