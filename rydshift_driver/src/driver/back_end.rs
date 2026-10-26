@@ -3,9 +3,7 @@
 //! before anything is classified by them.
 
 use std::cell::OnceCell;
-use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
 
 use rustc_session::config::Sysroot;
 use rustc_target::spec::{Target, TargetTuple};
@@ -15,8 +13,10 @@ use rydshift_ir::backend::{
     IslandTarget, Items, Package,
 };
 use rydshift_ir::plugin::{
-    Answer, CheckIsland, Envelope, Generate, IR_VERSION, Options, PackageRequest, Request,
+    Answer, CheckIsland, Envelope, Generate, IR_VERSION, Installed, Options, PackageRequest,
+    Request, ask,
 };
+use rydshift_ir::plugin::{HOME_ENV, INSTALLED_FILE};
 
 /// The plugin a build generates with, as a path to its executable.
 pub(super) const PLUGIN_ENV: &str = "RYDSHIFT_PLUGIN";
@@ -35,16 +35,16 @@ pub(super) struct Plugin {
 }
 
 impl Plugin {
-    /// The plugin of the back end `name`, for a build with `options`.
+    /// The plugin of the back end `name`, for a build with `options`: the one `RYDSHIFT_PLUGIN`
+    /// names, or the one installed for it.
     pub(super) fn named(name: &str, options: Options) -> Result<Plugin, String> {
-        let Some(path) = std::env::var_os(PLUGIN_ENV) else {
-            return Err(format!(
-                "rydshift: no plugin of the back end `{name}` is installed: install it with `cargo rydshift install`, or name its executable with {PLUGIN_ENV}"
-            ));
+        let path = match std::env::var_os(PLUGIN_ENV) {
+            Some(path) => PathBuf::from(path),
+            None => installed(name)?,
         };
         // Every session of the build runs it, from wherever cargo runs the session.
         let path = std::path::absolute(&path)
-            .map_err(|error| format!("cannot resolve {}: {error}", Path::new(&path).display()))?;
+            .map_err(|error| format!("cannot resolve {}: {error}", path.display()))?;
         Ok(Plugin {
             path,
             options,
@@ -82,59 +82,41 @@ impl Plugin {
         &self.path
     }
 
-    /// Asks `request`. The plugin is given no deadline: what it generates is bounded by the crate
-    /// it is handed, as what rustc compiles is.
+    /// Asks `request`.
     fn ask(&self, request: Request) -> Result<Answer, String> {
-        let envelope = Envelope {
-            options: self.options,
-            request,
-        };
-        let bytes = serde_json::to_vec(&envelope)
-            .map_err(|error| format!("cannot write the request to the back end: {error}"))?;
-        let mut child = Command::new(&self.path)
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            .spawn()
-            .map_err(|error| {
-                format!(
-                    "rydshift: cannot run the back end at {}: {error}",
-                    self.path.display()
-                )
-            })?;
-        let mut input = child
-            .stdin
-            .take()
-            .ok_or("rydshift: the back end's input was not opened")?;
-        // Written beside the reading of its answer, so neither waits on a full pipe.
-        let writer = std::thread::spawn(move || input.write_all(&bytes));
-        let output = child.wait_with_output().map_err(|error| {
-            format!(
-                "rydshift: the back end at {} cannot be waited on: {error}",
-                self.path.display()
-            )
-        })?;
-        let written = writer
-            .join()
-            .map_err(|_| "rydshift: the request to the back end was not written".to_owned())?;
-        if !output.status.success() {
-            return Err(format!(
-                "rydshift: the back end at {} failed ({}): {}",
-                self.path.display(),
-                output.status,
-                String::from_utf8_lossy(&output.stderr).trim()
-            ));
-        }
-        written.map_err(|error| format!("cannot write the request to the back end: {error}"))?;
-        match serde_json::from_slice(&output.stdout) {
-            Ok(Answer::Failed(message)) => Err(message),
-            Ok(answer) => Ok(answer),
-            Err(error) => Err(format!(
-                "rydshift: the back end at {} answered what is not an answer: {error}",
-                self.path.display()
-            )),
-        }
+        ask(
+            &self.path,
+            &Envelope {
+                options: self.options,
+                request,
+            },
+        )
     }
+}
+
+/// The executable of the plugin installed for the back end `name`, under the launcher's home.
+fn installed(name: &str) -> Result<PathBuf, String> {
+    let Some(home) = std::env::var_os(HOME_ENV) else {
+        return Err(format!(
+            "rydshift: the driver was run without the home the launcher keeps its plugins in: run it through `cargo rydshift`, or name the plugin of `{name}` with {PLUGIN_ENV}"
+        ));
+    };
+    let file = Path::new(&home).join(INSTALLED_FILE);
+    let installed: Installed = match std::fs::read_to_string(&file) {
+        Ok(text) => toml::from_str(&text).map_err(|error| {
+            format!(
+                "rydshift: the list of installed plugins at {} cannot be read: {error}",
+                file.display()
+            )
+        })?,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Installed::default(),
+        Err(error) => return Err(format!("cannot read {}: {error}", file.display())),
+    };
+    installed.of(name).map(|plugin| plugin.path.clone()).ok_or_else(|| {
+        format!(
+            "rydshift: no plugin of the back end `{name}` is installed: install it with `cargo rydshift install <crate>`"
+        )
+    })
 }
 
 /// That the back end answered `asked` with another answer.

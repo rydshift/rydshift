@@ -14,6 +14,8 @@ build = "cargo build"
 "build:compiler" = "cargo build --quiet -p rydshift_driver -p cargo_rydshift -p rydshift_typescript"
 # The launcher, the driver and the TypeScript back end's plugin built from the tree:
 # `pixi run rydshift build --manifest-path <Cargo.toml> --out <dir>`.
+# The TypeScript plugin of the tree, installed for `cargo rydshift` under RYDSHIFT_HOME.
+"install:typescript" = { cmd = "$PIXI_PROJECT_ROOT/target/debug/cargo-rydshift install rydshift_typescript --path $PIXI_PROJECT_ROOT/rydshift_typescript", depends-on = ["build:compiler"] }
 rydshift = { cmd = "RYDSHIFT_DRIVER=$PIXI_PROJECT_ROOT/target/debug/rydshift-driver RYDSHIFT_PLUGIN=$PIXI_PROJECT_ROOT/target/debug/rydshift-typescript $PIXI_PROJECT_ROOT/target/debug/cargo-rydshift", depends-on = ["build:compiler"] }
 test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kernels"] }
 "test:verbose" = { cmd = "./target/debug/test-runner -v", depends-on = ["build", "build:kernels"] }

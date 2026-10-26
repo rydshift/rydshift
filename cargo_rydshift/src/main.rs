@@ -3,6 +3,7 @@
 //! with what finds that toolchain's compiler, which a stable `cargo` does not give it.
 
 mod driver;
+mod install;
 mod toolchain;
 
 use std::process::ExitCode;
@@ -14,8 +15,11 @@ const USAGE: &str = "usage:
   cargo rydshift package [--manifest-path <Cargo.toml>] [-p <package>] [--target-dir <dir>]
                          [--backend <name>] [--islands] --name <name> [--specifier <specifier>]
                          --out <dir>
+  cargo rydshift install <crate> [--version <version> | --path <dir>]
 
-  Each runs the driver; `rydshift-driver` without arguments says what each does.";
+  `build`, `compile` and `package` run the driver; `rydshift-driver` without arguments says
+  what each does. `install` builds a back end's plugin with the driver's toolchain and lists
+  it under RYDSHIFT_HOME, refusing one built against another rydshift_ir.";
 
 /// The commands the driver runs.
 const COMMANDS: [&str; 3] = ["build", "compile", "package"];
@@ -30,11 +34,19 @@ fn main() -> ExitCode {
         eprintln!("{USAGE}");
         return ExitCode::from(2);
     };
-    if !COMMANDS.contains(&command.as_str()) {
-        eprintln!("error: unknown command `{command}`\n\n{USAGE}");
-        return ExitCode::from(2);
-    }
-    match toolchain::ensure().and_then(|sysroot| driver::run(&sysroot, &arguments)) {
+    let ran = match command.as_str() {
+        "install" => toolchain::ensure()
+            .and_then(|_| install::install(arguments.get(1..).unwrap_or_default()))
+            .map(|()| ExitCode::SUCCESS),
+        known if COMMANDS.contains(&known) => {
+            toolchain::ensure().and_then(|sysroot| driver::run(&sysroot, &arguments))
+        }
+        other => {
+            eprintln!("error: unknown command `{other}`\n\n{USAGE}");
+            return ExitCode::from(2);
+        }
+    };
+    match ran {
         Ok(code) => code,
         Err(message) => {
             eprintln!("error: {message}");

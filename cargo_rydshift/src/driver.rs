@@ -5,12 +5,12 @@ use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
+use rydshift_ir::plugin::HOME_ENV;
+
 use crate::toolchain::CHANNEL;
 
 /// Names a driver to run in place of the one installed for this launcher.
 const DRIVER_ENV: &str = "RYDSHIFT_DRIVER";
-/// Where the launcher keeps what it installs, by default `rydshift` in cargo's home.
-const HOME_ENV: &str = "RYDSHIFT_HOME";
 
 /// The version of the launcher, which installs the driver of the same.
 const VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -23,8 +23,8 @@ const LIBRARY_PATH: &str = "PATH";
 #[cfg(not(any(target_os = "macos", target_os = "windows")))]
 const LIBRARY_PATH: &str = "LD_LIBRARY_PATH";
 
-/// Where the launcher keeps what it installs.
-fn home() -> Result<PathBuf, String> {
+/// Where the launcher keeps what it installs, by default `rydshift` in cargo's home.
+pub(crate) fn home() -> Result<PathBuf, String> {
     if let Some(home) = std::env::var_os(HOME_ENV) {
         return Ok(PathBuf::from(home));
     }
@@ -99,6 +99,7 @@ pub(crate) fn run(sysroot: &Path, arguments: &[String]) -> Result<ExitCode, Stri
     let status = Command::new(&driver)
         .args(arguments)
         .env(LIBRARY_PATH, library_path(&sysroot.join("lib"))?)
+        .env(HOME_ENV, home()?)
         .status()
         .map_err(|error| {
             format!(

@@ -6,26 +6,33 @@
 # `environment:` what the machine, the toolchain or the build's configuration causes.
 
 environment: rydshift: `rustup {}` failed: {}
+environment: rydshift: a plugin's crate installs one executable, and this one installed {}
 environment: rydshift: cannot read the registry at {}: {error}
+environment: rydshift: cannot run cargo to build the plugin: {error}
 environment: rydshift: cannot run cargo to install the driver: {error}
 environment: rydshift: cannot run rustup, which installs the driver's toolchain: {error}
 environment: rydshift: cannot run the back end at {}: {error}
 environment: rydshift: cannot run the driver at {}: {error}
 environment: rydshift: cannot write {}: {error}
 environment: rydshift: cargo compiles the dependency `{crate_name}` without its version: {error}
-environment: rydshift: no plugin of the back end `{name}` is installed: install it with `cargo rydshift install`, or name its executable with {PLUGIN_ENV}
+environment: rydshift: no plugin of the back end `{name}` is installed: install it with `cargo rydshift install <crate>`
 environment: rydshift: the back end `{}` {} is built against rydshift_ir {}, and the driver against {IR_VERSION}
 environment: rydshift: the back end at {} cannot be waited on: {error}
 environment: rydshift: the back end at {} failed ({}): {}
 environment: rydshift: the back end compiles islands for `{}`, which rustc does not know: {error}
 environment: rydshift: the build names no back end: set `backend = "<name>"` in rydshift.toml, or pass `--backend <name>`
+environment: rydshift: the driver was run without the home the launcher keeps its plugins in: run it through `cargo rydshift`, or name the plugin of `{name}` with {PLUGIN_ENV}
 environment: rydshift: the driver {VERSION} could not be installed into {}
 environment: rydshift: the island at {} cannot be read: {malformed}
 environment: rydshift: the island is not compiled with the overflow checks and debug assertions the crate was analysed with
 environment: rydshift: the island of {path} is not built: its path has a quote or a line break
 environment: rydshift: the library was not packaged: cannot read {}: {error}
+environment: rydshift: the list of installed plugins at {} cannot be read: {error}
 environment: rydshift: the package `{package}` has no library to package
+environment: rydshift: the plugin `{}` is the back end `{}` built against rydshift_ir {}, and the driver is built against {IR_VERSION}: it is not installed
+environment: rydshift: the plugin `{}` was not built
 environment: rydshift: the plugin at {} is the back end `{}`, and the build names `{name}`
+environment: rydshift: the plugin's directory cannot be on the path: {error}
 environment: rydshift: the published translation of its crate does not have `{}`, which the compiler that published it could not translate
 environment: rydshift: the package has no binary target for the crate `{}`
 environment: rydshift: the registry cannot be read: {error}
@@ -238,6 +245,7 @@ internal: rydshift: the build named no plugin in {PLUGIN_ENV}
 internal: rydshift: the discriminant of this type is not an integer
 internal: rydshift: the entry function is not an item
 internal: rydshift: the operator proof is unavailable
+internal: rydshift: the plugin answered a request for its capabilities with something else
 internal: rydshift: the request to the back end was not written
 internal: rydshift: the selected `Deref` impl is unavailable
 internal: rydshift: the standard library has no method of `Deref` for a deref pattern

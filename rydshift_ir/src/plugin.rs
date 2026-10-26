@@ -5,8 +5,8 @@
 
 use std::cell::RefCell;
 use std::io::{Read, Write};
-use std::path::PathBuf;
-use std::process::ExitCode;
+use std::path::{Path, PathBuf};
+use std::process::{Command, ExitCode, Stdio};
 
 use serde::{Deserialize, Serialize};
 
@@ -177,6 +177,93 @@ fn answer(back_end: &dyn Backend, request: Request) -> Result<Answer, String> {
             version: &package.version,
             files: &package.files,
         })?)),
+    }
+}
+
+/// Asks the plugin at `path` `envelope`, and gives its answer, or why there is none. A plugin is
+/// given no deadline: what it does is bounded by what it is handed, as what rustc compiles is.
+pub fn ask(path: &Path, envelope: &Envelope) -> Result<Answer, String> {
+    let bytes = serde_json::to_vec(envelope)
+        .map_err(|error| format!("cannot write the request to the back end: {error}"))?;
+    let mut child = Command::new(path)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .map_err(|error| {
+            format!(
+                "rydshift: cannot run the back end at {}: {error}",
+                path.display()
+            )
+        })?;
+    let mut input = child
+        .stdin
+        .take()
+        .ok_or("rydshift: the back end's input was not opened")?;
+    // Written beside the reading of its answer, so neither waits on a full pipe.
+    let writer = std::thread::spawn(move || input.write_all(&bytes));
+    let output = child.wait_with_output().map_err(|error| {
+        format!(
+            "rydshift: the back end at {} cannot be waited on: {error}",
+            path.display()
+        )
+    })?;
+    let written = writer
+        .join()
+        .map_err(|_| "rydshift: the request to the back end was not written".to_owned())?;
+    if !output.status.success() {
+        return Err(format!(
+            "rydshift: the back end at {} failed ({}): {}",
+            path.display(),
+            output.status,
+            String::from_utf8_lossy(&output.stderr).trim()
+        ));
+    }
+    written.map_err(|error| format!("cannot write the request to the back end: {error}"))?;
+    match serde_json::from_slice(&output.stdout) {
+        Ok(Answer::Failed(message)) => Err(message),
+        Ok(answer) => Ok(answer),
+        Err(error) => Err(format!(
+            "rydshift: the back end at {} answered what is not an answer: {error}",
+            path.display()
+        )),
+    }
+}
+
+/// Where the launcher keeps what it installs, which it names to the driver it runs.
+pub const HOME_ENV: &str = "RYDSHIFT_HOME";
+
+/// The file under the launcher's home the installed plugins are listed in.
+pub const INSTALLED_FILE: &str = "plugins.toml";
+
+/// The plugins installed, by the back end each is.
+#[derive(Serialize, Deserialize, Clone, Default, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Installed {
+    #[serde(default, rename = "plugin")]
+    pub plugins: Vec<InstalledPlugin>,
+}
+
+/// One plugin installed.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields, rename_all = "kebab-case")]
+pub struct InstalledPlugin {
+    /// The back end it is, by the name a build names it by.
+    pub back_end: String,
+    /// The crate it was built from, and its version.
+    #[serde(rename = "crate")]
+    pub krate: String,
+    pub version: String,
+    /// Its executable.
+    pub path: PathBuf,
+    /// The `rydshift_ir` it is built against.
+    pub ir_version: String,
+}
+
+impl Installed {
+    /// The plugin of the back end `name`.
+    pub fn of(&self, name: &str) -> Option<&InstalledPlugin> {
+        self.plugins.iter().find(|plugin| plugin.back_end == name)
     }
 }
 

@@ -8,8 +8,9 @@ description = "`cargo rydshift`: installs and runs the Rydshift driver from a st
 name = "cargo-rydshift"
 path = "src/main.rs"
 
-[dev-dependencies]
-toml = { version = "1.1.8", default-features = false, features = ["parse", "serde"] }
+[dependencies]
+rydshift_ir = { path = "../rydshift_ir" }
+toml = { version = "1.1.8", default-features = false, features = ["display", "parse", "serde"] }
 
 [lints]
 workspace = true

@@ -106,8 +106,10 @@ that generic code receives as dictionaries.
   installs them on the first build. The driver links against that nightly's compiler
   crates, so it builds and runs only with that toolchain. `cargo rydshift`, the
   launcher, builds on stable: it installs the pinned nightly where it is missing and
-  runs the driver with it. In this repository `pixi run rydshift` runs the launcher
-  with the driver built from the tree.
+  runs the driver with it. A back end is a plugin, installed with
+  `cargo rydshift install <crate>` and named by a build's `backend` setting. In this
+  repository `pixi run rydshift` runs the launcher with the driver and the TypeScript
+  plugin built from the tree, and `pixi run install:typescript` installs that plugin.
 
 ## Usage
 

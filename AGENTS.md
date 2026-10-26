@@ -25,7 +25,11 @@ code in the parity suite and the vanilla playground.
   (`RYDSHIFT_DRIVER`, or the one installed for its version under `RYDSHIFT_HOME`, by default
   `$CARGO_HOME/rydshift`, which it installs where it is not), and runs it with that toolchain's
   `lib` first on the library path (`driver.rs`): the driver has no rpath, and every session cargo
-  runs it in inherits the path.
+  runs it in inherits the path, and so does the home, which the driver finds plugins under.
+  `install.rs` is `cargo rydshift install <crate> [--version <version> | --path <dir>]`: it builds
+  the plugin with the driver's toolchain, asks it its capabilities, refuses one built against
+  another `rydshift_ir`, and lists it in `$RYDSHIFT_HOME/plugins.toml` by the back end it is
+  (`rydshift_ir::plugin::Installed`), which a build names it by.
 - `rydshift_driver/`: the compiler, a rustc driver and a pipeline of stages. Its binary is
   `rydshift-driver`, which the launcher runs.
     - `src/driver/`: the command line (`build`, `compile`, `package`) in `mod.rs`; the build
@@ -42,7 +46,8 @@ code in the parity suite and the vanilla playground.
       `link.rs` keeps each crate's IR for the crates that link it and finds it for one, and
       keeps what each crate of the package reaches of its dependencies. `back_end.rs` is the
       plugin as a `Backend`: the build names it (`--backend`, or `backend =` in rydshift.toml,
-      which has no default), finds it (`RYDSHIFT_PLUGIN`), holds its capabilities to the driver's
+      which has no default), finds it (`RYDSHIFT_PLUGIN`, or the one listed under the launcher's
+      home), holds its capabilities to the driver's
       `rydshift_ir` and to rustc's targets, and hands every session the plugin and what it can
       do (`RYDSHIFT_CAPABILITIES`); a session asks it to generate. The driver is built of no back
       end, which `tooling/tests/back_ends.rs` holds it to.
