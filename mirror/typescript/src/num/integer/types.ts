@@ -94,10 +94,7 @@ export interface IntegerNamespace<T extends Integer> {
   saturatingSub(left: T, right: T): T;
   saturatingMul(left: T, right: T): T;
   saturatingDiv(left: T, right: T): T;
-  saturatingRem(left: T, right: T): T;
   saturatingNeg(value: T): T;
-  saturatingShl(value: T, amount: number | bigint): T;
-  saturatingShr(value: T, amount: number | bigint): T;
   saturatingPow(value: T, exponent: number): T;
   overflowingAdd(left: T, right: T): [T, boolean];
   overflowingSub(left: T, right: T): [T, boolean];

@@ -173,34 +173,8 @@ export function saturatingDiv<T extends Integer>(spec: IntegerState<T>, left: T,
   return bounded(spec, first / second);
 }
 
-export function saturatingRem<T extends Integer>(spec: IntegerState<T>, left: T, right: T): T {
-  const first = bigintValue(spec, left);
-  const second = bigintValue(spec, right);
-  if (second === 0n) {
-    panic("attempt to calculate the remainder with a divisor of zero");
-  }
-  return first === spec.minimum && second === -1n
-    ? represented(spec, 0n)
-    : represented(spec, first % second);
-}
-
 export function saturatingNeg<T extends Integer>(spec: IntegerState<T>, value: T): T {
   return bounded(spec, -bigintValue(spec, value));
-}
-
-export function saturatingShl<T extends Integer>(spec: IntegerState<T>, value: T, amount: number | bigint): T {
-  return validShift(spec, amount)
-    ? bounded(spec, bigintValue(spec, value) << shiftAmount(amount))
-    : bounded(spec, bigintValue(spec, value) < 0n ? spec.minimum : spec.maximum);
-}
-
-export function saturatingShr<T extends Integer>(spec: IntegerState<T>, value: T, amount: number | bigint): T {
-  return validShift(spec, amount)
-    ? represented(spec,
-      (spec.signed ? bigintValue(spec, value) : bigintValue(spec, value) & spec.mask) >>
-        shiftAmount(amount),
-    )
-    : represented(spec, bigintValue(spec, value) < 0n ? -1n : 0n);
 }
 
 export function saturatingPow<T extends Integer>(spec: IntegerState<T>, value: T, exponent: number): T {

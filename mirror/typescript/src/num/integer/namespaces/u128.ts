@@ -51,13 +51,11 @@ import {
 	overflowingSub as generalOverflowingSub, saturatingAdd as generalSaturatingAdd,
 	saturatingDiv as generalSaturatingDiv, saturatingMul as generalSaturatingMul,
 	saturatingNeg as generalSaturatingNeg, saturatingPow as generalSaturatingPow,
-	saturatingRem as generalSaturatingRem, saturatingShl as generalSaturatingShl,
-	saturatingShr as generalSaturatingShr, saturatingSub as generalSaturatingSub,
-	wrappingAdd as generalWrappingAdd, wrappingDiv as generalWrappingDiv,
-	wrappingMul as generalWrappingMul, wrappingNeg as generalWrappingNeg,
-	wrappingPow as generalWrappingPow, wrappingRem as generalWrappingRem,
-	wrappingShl as generalWrappingShl, wrappingShr as generalWrappingShr,
-	wrappingSub as generalWrappingSub,
+	saturatingSub as generalSaturatingSub, wrappingAdd as generalWrappingAdd,
+	wrappingDiv as generalWrappingDiv, wrappingMul as generalWrappingMul,
+	wrappingNeg as generalWrappingNeg, wrappingPow as generalWrappingPow,
+	wrappingRem as generalWrappingRem, wrappingShl as generalWrappingShl,
+	wrappingShr as generalWrappingShr, wrappingSub as generalWrappingSub,
 } from "../variants.ts";
 
 type Members = IntegerNamespace<bigint>;
@@ -202,10 +200,7 @@ export function saturatingSub(left: bigint, right: bigint): bigint {
 }
 export function saturatingMul(left: bigint, right: bigint): bigint { return generalSaturatingMul(STATE, left, right); }
 export function saturatingDiv(left: bigint, right: bigint): bigint { return generalSaturatingDiv(STATE, left, right); }
-export function saturatingRem(left: bigint, right: bigint): bigint { return generalSaturatingRem(STATE, left, right); }
 export function saturatingNeg(value: bigint): bigint { return generalSaturatingNeg(STATE, value); }
-export function saturatingShl(value: bigint, amount: number | bigint): bigint { return generalSaturatingShl(STATE, value, amount); }
-export function saturatingShr(value: bigint, amount: number | bigint): bigint { return generalSaturatingShr(STATE, value, amount); }
 export function saturatingPow(value: bigint, exponent: number): bigint { return generalSaturatingPow(STATE, value, exponent); }
 export function overflowingAdd(left: bigint, right: bigint): [bigint, boolean] {
 	if (

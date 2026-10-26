@@ -8,13 +8,6 @@ use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::methods::member_case;
 
-/// The methods that inherit the crate's overflow checks, each with the one it is without them.
-const WRAPPING: [(NumMethod, NumMethod); 3] = [
-    (NumMethod::Pow, NumMethod::WrappingPow),
-    (NumMethod::Abs, NumMethod::WrappingAbs),
-    (NumMethod::NextPowerOfTwo, NumMethod::WrappingNextPowerOfTwo),
-];
-
 impl<'a> TsCodegen<'_, 'a> {
     /// The runtime function that is `method` of `numeric`: each numeric type has a namespace
     /// whose members are named as Rust names the methods.
@@ -33,12 +26,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 RuntimeValue::of_float(float)
             }
         };
-        // These inherit the crate's overflow checks: without them, they wrap.
         let wraps = matches!(numeric, Numeric::Int(_)) && !self.decided().overflow.checks();
-        let method = WRAPPING
-            .iter()
-            .find(|(checked, _)| wraps && *checked == method)
-            .map_or(method, |(_, wrapping)| *wrapping);
+        let method = method
+            .without_overflow_checks()
+            .filter(|_| wraps)
+            .unwrap_or(method);
         self.runtime_member(namespace, &member_case(method.name()))
     }
 }

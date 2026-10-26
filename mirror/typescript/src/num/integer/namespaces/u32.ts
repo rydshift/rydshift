@@ -51,13 +51,11 @@ import {
 	overflowingSub as generalOverflowingSub, saturatingAdd as generalSaturatingAdd,
 	saturatingDiv as generalSaturatingDiv, saturatingMul as generalSaturatingMul,
 	saturatingNeg as generalSaturatingNeg, saturatingPow as generalSaturatingPow,
-	saturatingRem as generalSaturatingRem, saturatingShl as generalSaturatingShl,
-	saturatingShr as generalSaturatingShr, saturatingSub as generalSaturatingSub,
-	wrappingAdd as generalWrappingAdd, wrappingDiv as generalWrappingDiv,
-	wrappingMul as generalWrappingMul, wrappingNeg as generalWrappingNeg,
-	wrappingPow as generalWrappingPow, wrappingRem as generalWrappingRem,
-	wrappingShl as generalWrappingShl, wrappingShr as generalWrappingShr,
-	wrappingSub as generalWrappingSub,
+	saturatingSub as generalSaturatingSub, wrappingAdd as generalWrappingAdd,
+	wrappingDiv as generalWrappingDiv, wrappingMul as generalWrappingMul,
+	wrappingNeg as generalWrappingNeg, wrappingPow as generalWrappingPow,
+	wrappingRem as generalWrappingRem, wrappingShl as generalWrappingShl,
+	wrappingShr as generalWrappingShr, wrappingSub as generalWrappingSub,
 } from "../variants.ts";
 
 type Members = IntegerNamespace<number>;
@@ -223,10 +221,7 @@ export function saturatingSub(left: number, right: number): number {
 }
 export function saturatingMul(left: number, right: number): number { return generalSaturatingMul(STATE, left, right); }
 export function saturatingDiv(left: number, right: number): number { return generalSaturatingDiv(STATE, left, right); }
-export function saturatingRem(left: number, right: number): number { return generalSaturatingRem(STATE, left, right); }
 export function saturatingNeg(value: number): number { return generalSaturatingNeg(STATE, value); }
-export function saturatingShl(value: number, amount: number | bigint): number { return generalSaturatingShl(STATE, value, amount); }
-export function saturatingShr(value: number, amount: number | bigint): number { return generalSaturatingShr(STATE, value, amount); }
 export function saturatingPow(value: number, exponent: number): number { return generalSaturatingPow(STATE, value, exponent); }
 export function overflowingAdd(left: number, right: number): [number, boolean] {
 	const result = left + right;

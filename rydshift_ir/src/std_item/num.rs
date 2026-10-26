@@ -67,10 +67,7 @@ named_methods! {
         SaturatingSub = "saturating_sub",
         SaturatingMul = "saturating_mul",
         SaturatingDiv = "saturating_div",
-        SaturatingRem = "saturating_rem",
         SaturatingNeg = "saturating_neg",
-        SaturatingShl = "saturating_shl",
-        SaturatingShr = "saturating_shr",
         SaturatingPow = "saturating_pow",
         OverflowingAdd = "overflowing_add",
         OverflowingSub = "overflowing_sub",
@@ -172,6 +169,24 @@ named_methods! {
         FromBits = "from_bits",
         NextUp = "next_up",
         NextDown = "next_down",
+    }
+}
+
+/// The methods the standard library marks `#[rustc_inherit_overflow_checks]`, which overflow as
+/// their caller's crate does, each with the method it is in a crate without overflow checks.
+const INHERITS_OVERFLOW_CHECKS: [(NumMethod, NumMethod); 3] = [
+    (NumMethod::Pow, NumMethod::WrappingPow),
+    (NumMethod::Abs, NumMethod::WrappingAbs),
+    (NumMethod::NextPowerOfTwo, NumMethod::WrappingNextPowerOfTwo),
+];
+
+impl NumMethod {
+    /// The method this one is in a crate without overflow checks, where it differs.
+    pub fn without_overflow_checks(self) -> Option<Self> {
+        INHERITS_OVERFLOW_CHECKS
+            .iter()
+            .find(|(checked, _)| *checked == self)
+            .map(|(_, wrapping)| *wrapping)
     }
 }
 
