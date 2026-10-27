@@ -9,8 +9,8 @@ public final class Box<T> {
         self.value = value
     }
 
-    /// `mem::replace` of the box a `&mut` is: it holds `other`'s value, and what it held is a
-    /// box of its own.
+    /// `mem::replace` of the box a `&mut` is, and an assignment through one: it holds
+    /// `other`'s value, and what it held is a box of its own.
     public func replace(with other: Box<T>) -> Box<T> {
         let old = Box(value)
         value = other.value

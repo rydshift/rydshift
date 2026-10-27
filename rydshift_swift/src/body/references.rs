@@ -86,6 +86,36 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
+    /// The object an assignment to `target` writes the contents of, where `target` is what a
+    /// `&mut` of a vector, a string or a box refers to: the reference is the object, which holds
+    /// what is assigned in place of what it held. None where `target` is any other place.
+    pub(crate) fn written_object(
+        &mut self,
+        target: &'ir Expression,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<Option<SwiftExpression>> {
+        let ExpressionKind::Deref(inner) = &target.kind else {
+            return Some(None);
+        };
+        let Some((true, pointee)) = reference(&inner.ty) else {
+            return Some(None);
+        };
+        if !changed_in_place(pointee) {
+            return Some(None);
+        }
+        if !matches!(
+            pointee,
+            Type::Std(StdType::Vec | StdType::String | StdType::Box, _)
+        ) {
+            return self.module.unsupported(
+                Some(span),
+                "an assignment through this object of the standard library",
+            );
+        }
+        Some(Some(self.value(inner, out)?))
+    }
+
     /// The place `*inner` names, to be written.
     pub(crate) fn dereferenced_place(
         &mut self,

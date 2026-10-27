@@ -13,8 +13,8 @@ public final class Vec<T> {
         self.init(elements: [])
     }
 
-    /// `mem::replace` of the vector a `&mut` is: it holds `other`'s elements, and what it held
-    /// is a vector of its own.
+    /// `mem::replace` of the vector a `&mut` is, and an assignment through one: it holds
+    /// `other`'s elements, and what it held is a vector of its own.
     public func replace(with other: Vec<T>) -> Vec<T> {
         let old = Vec(elements: elements)
         elements = other.elements
@@ -107,11 +107,6 @@ public final class Vec<T> {
         if length < len {
             elements.removeLast(elements.count - Swift.Int(length))
         }
-    }
-
-    /// Takes `other`'s elements in place of its own, as an assignment through a `&mut Vec` does.
-    public func replace(with other: Vec<T>) {
-        elements = other.elements
     }
 }
 

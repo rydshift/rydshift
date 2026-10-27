@@ -1,6 +1,7 @@
 //! `std::mem` on places: `replace`, `take` and `swap` of values, of a struct, and of a vector,
-//! a string and a box, which hold what they own, through mutable references; `forget`, after
-//! which a value is never dropped; and `drop`, which drops one where the call is.
+//! a string and a box, which hold what they own, through mutable references; an assignment
+//! through one, which changes what the caller holds; `forget`, after which a value is never
+//! dropped; and `drop`, which drops one where the call is.
 
 use std::mem;
 
@@ -20,6 +21,12 @@ impl Drop for Noisy {
 
 fn reset(count: &mut u32) -> u32 {
     mem::replace(count, 0)
+}
+
+fn set(text: &mut String, values: &mut Vec<i32>, boxed: &mut Box<i32>, replacement: Box<i32>) {
+    *text = String::from("set");
+    *values = vec![4, 5];
+    *boxed = replacement;
 }
 
 fn swap_ends(pair: &mut Pair) {
@@ -67,6 +74,17 @@ pub fn main() {
     let mut boxed = Box::new(1);
     let unboxed = mem::replace(&mut boxed, Box::new(2));
     println!("{} {}", unboxed, boxed);
+
+    let mut assigned_text = String::from("unset");
+    let mut assigned_values = vec![1];
+    let mut assigned_box = Box::new(0);
+    set(
+        &mut assigned_text,
+        &mut assigned_values,
+        &mut assigned_box,
+        Box::new(6),
+    );
+    println!("{} {:?} {}", assigned_text, assigned_values, assigned_box);
 
     mem::forget(Noisy("forgotten"));
     let dropped = Noisy("dropped");

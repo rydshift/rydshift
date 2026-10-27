@@ -177,11 +177,17 @@ impl<'ir> Lowering<'ir, '_> {
                 } else {
                     self.spill(value, out)
                 };
-                let place = self.place(target, out)?;
-                out.push(Statement::Assign {
-                    target: place,
-                    value,
-                });
+                let written = match self.written_object(target, span, out)? {
+                    Some(object) => Statement::Assign {
+                        target: SwiftExpression::name("_"),
+                        value: object.member("replace").call_labelled("with", value),
+                    },
+                    None => Statement::Assign {
+                        target: self.place(target, out)?,
+                        value,
+                    },
+                };
+                out.push(written);
                 self.deliver(SwiftExpression::Tuple(Vec::new()), &Type::Unit, dest, out)
             }
             ExpressionKind::AssignOp { op, target, value } => {
