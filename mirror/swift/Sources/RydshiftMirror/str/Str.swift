@@ -135,3 +135,13 @@ extension Str {
         bytes.isEmpty
     }
 }
+
+/// Text orders by its bytes, as Rust's `str` does.
+extension Str: Comparable {
+    public static func < (left: Str, right: Str) -> Swift.Bool {
+        left.bytes.lexicographicallyPrecedes(right.bytes)
+    }
+
+    public typealias PartialOrd = Ordered<Str>
+    public typealias Ord = Ordered<Str>
+}

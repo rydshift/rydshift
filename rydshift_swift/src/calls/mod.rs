@@ -2,8 +2,12 @@
 
 mod chars;
 mod clone;
+mod collections;
+mod deques;
 pub(crate) mod fmt;
 mod functions;
+mod hash_entries;
+mod hash_maps;
 pub(crate) mod indexing;
 mod iterators;
 mod library;
@@ -16,6 +20,7 @@ mod ranges;
 mod slices;
 mod strings;
 mod traits;
+mod trees;
 mod vecs;
 
 use rydshift_ir::call::{Call, CallItem, TraitMethodId};
@@ -110,12 +115,13 @@ impl<'ir> Lowering<'ir, '_> {
                 self.range_call(function, arguments, &expression.ty, span, out)
             }
             StdItem::Library(function) => self.library_call(function, span),
-            StdItem::Any(_)
-            | StdItem::Cell(_)
-            | StdItem::Collection(_)
-            | StdItem::Duration(_)
-            | StdItem::Future(_)
-            | StdItem::CollectionMethod(_) => self
+            StdItem::CollectionMethod(method) => {
+                self.collection_method(method, call, arguments, &expression.ty, span, out)
+            }
+            StdItem::Collection(function) => {
+                self.collection_function(function, call, arguments, &expression.ty, span, out)
+            }
+            StdItem::Any(_) | StdItem::Cell(_) | StdItem::Duration(_) | StdItem::Future(_) => self
                 .module
                 .unsupported(Some(span), &format!("the standard library's `{item:?}`")),
         }

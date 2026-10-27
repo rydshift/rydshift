@@ -106,7 +106,18 @@ impl<'ir> Lowering<'ir, '_> {
         }
         if !matches!(
             pointee,
-            Type::Std(StdType::Vec | StdType::String | StdType::Box, _)
+            Type::Std(
+                StdType::Vec
+                    | StdType::String
+                    | StdType::Box
+                    | StdType::HashMap
+                    | StdType::HashSet
+                    | StdType::VecDeque
+                    | StdType::BTreeMap
+                    | StdType::BTreeSet
+                    | StdType::BinaryHeap,
+                _
+            )
         ) {
             return self.module.unsupported(
                 Some(span),
@@ -114,6 +125,21 @@ impl<'ir> Lowering<'ir, '_> {
             );
         }
         Some(Some(self.value(inner, out)?))
+    }
+
+    /// What `inner` refers to through, made once: a place written after it is read, as `+=`
+    /// writes, names it twice.
+    fn referent(
+        &mut self,
+        inner: &'ir Expression,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let reference = self.value(inner, out)?;
+        Some(if self.settled(&reference) {
+            reference
+        } else {
+            self.spill(reference, out)
+        })
     }
 
     /// The place `*inner` names, to be written.
@@ -125,15 +151,15 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         match reference(&inner.ty) {
             Some((true, pointee)) if !changed_in_place(pointee) => {
-                Some(self.value(inner, out)?.member("value"))
+                Some(self.referent(inner, out)?.member("value"))
             }
-            Some((true, _)) => self.value(inner, out),
+            Some((true, _)) => self.referent(inner, out),
             Some((false, _)) => {
                 self.module
                     .error(span, "rydshift: a write through a shared reference");
                 None
             }
-            None if boxed(&inner.ty) => Some(self.value(inner, out)?.member("value")),
+            None if boxed(&inner.ty) => Some(self.referent(inner, out)?.member("value")),
             None => self
                 .module
                 .unsupported(Some(span), "a write through this dereference"),

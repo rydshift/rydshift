@@ -15,6 +15,24 @@ extension Panics {
     }
 }
 
+extension Panics {
+    /// Runs `body`, then `cleanup` however `body` ends: a panic of `body` runs `cleanup` as it
+    /// unwinds, as a drop guard runs, and goes on.
+    public static func withCleanup<Result>(
+        _ body: () throws(Panic) -> Result, _ cleanup: () throws(Panic) -> Void
+    ) throws(Panic) -> Result {
+        let result: Result
+        do {
+            result = try body()
+        } catch let panic {
+            unwinding(panic, cleanup)
+            throw panic
+        }
+        try cleanup()
+        return result
+    }
+}
+
 /// The flags of locals that may move out before their scope ends.
 public enum Live {
     /// Whether a local still holds its value, read where Swift's diagnostics cannot fold it: a

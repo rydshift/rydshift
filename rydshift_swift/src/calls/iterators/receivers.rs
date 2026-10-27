@@ -3,6 +3,7 @@
 //! `IntoIterator` is made one as its impl makes it.
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -208,6 +209,30 @@ impl<'ir> Lowering<'ir, '_> {
             (Type::Std(StdType::Option, _), Borrow::Owned | Borrow::Shared) => {
                 SwiftExpression::TypeName(Runtime::Elements.ty(Vec::new()))
                     .call_labelled("optional", value)
+            }
+            // A collection of `std::collections` lends its elements, or a map the places of its
+            // values, or the values themselves where they are objects; or gives them up.
+            (Type::Std(_, arguments), Borrow::Shared | Borrow::Mutable | Borrow::Owned)
+                if let Some(kind) = CollectionKind::of(held) =>
+            {
+                let name = match borrow {
+                    Borrow::Owned => "intoIter",
+                    Borrow::Shared => "iter",
+                    Borrow::Mutable => {
+                        let changed = match kind {
+                            CollectionKind::HashMap | CollectionKind::BTreeMap => arguments.get(1),
+                            CollectionKind::VecDeque => arguments.first(),
+                            CollectionKind::HashSet
+                            | CollectionKind::BTreeSet
+                            | CollectionKind::BinaryHeap => None,
+                        };
+                        match changed {
+                            Some(part) if !changed_in_place(part) => "iterMut",
+                            Some(_) | None => "iter",
+                        }
+                    }
+                };
+                value.member(name).call(Vec::new())
             }
             (
                 Type::Unit

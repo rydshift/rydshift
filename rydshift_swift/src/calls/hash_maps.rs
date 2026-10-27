@@ -1,0 +1,341 @@
+//! `HashMap` and `HashSet`: each is made with how its keys hash and compare, the size of its
+//! entries and the group its table reads on the target, and each method is the runtime's.
+
+use rydshift_ir::TableGroup;
+use rydshift_ir::call::Call;
+use rydshift_ir::expression::Expression;
+use rydshift_ir::layout::{ArgumentLayout, LayoutSite};
+use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use crate::body::Lowering;
+use crate::runtime::Runtime;
+use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
+use crate::types::changed_in_place;
+
+/// What a hashed collection holds: a map's keys and values, or a set's values.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Hashed {
+    Map,
+    Set,
+}
+
+/// The runtime's name of the group of control bytes `group` is.
+const fn group_name(group: TableGroup) -> &'static str {
+    match group {
+        TableGroup::Wide => "wide",
+        TableGroup::Neon => "neon",
+        TableGroup::Generic => "generic",
+        TableGroup::GenericNarrow => "genericNarrow",
+    }
+}
+
+impl<'ir> Lowering<'ir, '_> {
+    /// A method of a hash map or set.
+    pub(super) fn hashed_method(
+        &mut self,
+        hashed: Hashed,
+        method: CollectionCall,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let Some(receiver) = values.next() else {
+            self.module.error(
+                span,
+                "rydshift: a method of a collection without the collection",
+            );
+            return None;
+        };
+        let parts = match arguments
+            .first()
+            .map(|receiver| receiver.ty.peel_references())
+        {
+            Some(Type::Std(_, parts)) => parts.as_slice(),
+            Some(_) | None => &[],
+        };
+        // A `&mut` of a value that is an object is the object.
+        let held = parts.get(if hashed == Hashed::Map { 1 } else { 0 });
+        let objects = hashed == Hashed::Map && held.is_some_and(changed_in_place);
+        let called =
+            |name: &str, handed: Vec<SwiftExpression>| receiver.clone().member(name).call(handed);
+        let unsupported = |lowering: &Self| {
+            lowering.module.unsupported(
+                Some(span),
+                &format!(
+                    "the standard library's `{:?}::{:?}`",
+                    method.kind, method.operation
+                ),
+            )
+        };
+        Some(match (hashed, method.operation) {
+            (Hashed::Map | Hashed::Set, CollectionOperation::Len) => receiver.member("len"),
+            (Hashed::Map | Hashed::Set, CollectionOperation::IsEmpty) => receiver.member("isEmpty"),
+            (Hashed::Map | Hashed::Set, CollectionOperation::Capacity) => {
+                receiver.member("capacity")
+            }
+            (Hashed::Map | Hashed::Set, CollectionOperation::Hasher) => receiver.member("state"),
+            (Hashed::Map | Hashed::Set, CollectionOperation::Clear) => called("clear", Vec::new()),
+            (Hashed::Map | Hashed::Set, CollectionOperation::Reserve) => {
+                called("reserve", values.collect()).tried()
+            }
+            (Hashed::Map | Hashed::Set, CollectionOperation::ShrinkTo) => {
+                called("shrinkTo", values.collect()).tried()
+            }
+            (Hashed::Map | Hashed::Set, CollectionOperation::ShrinkToFit) => {
+                called("shrinkToFit", Vec::new()).tried()
+            }
+            (Hashed::Map | Hashed::Set, CollectionOperation::Keys) => called("keys", Vec::new()),
+            (Hashed::Map | Hashed::Set, CollectionOperation::Values) => {
+                called("values", Vec::new())
+            }
+            (Hashed::Map | Hashed::Set, CollectionOperation::Iter) => called("iter", Vec::new()),
+            (Hashed::Map | Hashed::Set, CollectionOperation::Drain) => called("drain", Vec::new()),
+            (Hashed::Map, CollectionOperation::ValuesMut) => {
+                called(if objects { "values" } else { "valuesMut" }, Vec::new())
+            }
+            (Hashed::Map, CollectionOperation::IterMut) => {
+                called(if objects { "iter" } else { "iterMut" }, Vec::new())
+            }
+            (Hashed::Map, CollectionOperation::Retain) => called(
+                if objects { "retainObjects" } else { "retain" },
+                values.collect(),
+            )
+            .tried(),
+            (Hashed::Set, CollectionOperation::Retain) => {
+                called("retain", values.collect()).tried()
+            }
+            (Hashed::Map | Hashed::Set, CollectionOperation::Insert) => {
+                let mut handed = vec![self.key_argument(values.next(), arguments, parts, span)?];
+                handed.extend(values);
+                called("insert", handed).tried()
+            }
+            (Hashed::Map | Hashed::Set, CollectionOperation::Get) => called(
+                "get",
+                vec![self.key_argument(values.next(), arguments, parts, span)?],
+            )
+            .tried(),
+            (Hashed::Map, CollectionOperation::GetMut) => {
+                let key = self.key_argument(values.next(), arguments, parts, span)?;
+                called(if objects { "get" } else { "getMut" }, vec![key]).tried()
+            }
+            (Hashed::Map, CollectionOperation::ContainsKey) => {
+                let key = self.key_argument(values.next(), arguments, parts, span)?;
+                called("containsKey", vec![key]).tried()
+            }
+            (Hashed::Set, CollectionOperation::Contains) => {
+                let value = self.key_argument(values.next(), arguments, parts, span)?;
+                called("contains", vec![value]).tried()
+            }
+            (Hashed::Map | Hashed::Set, CollectionOperation::Remove) => {
+                let key = self.key_argument(values.next(), arguments, parts, span)?;
+                called("remove", vec![key]).tried()
+            }
+            (Hashed::Map, CollectionOperation::RemoveEntry) => {
+                let key = self.key_argument(values.next(), arguments, parts, span)?;
+                called("removeEntry", vec![key]).tried()
+            }
+            (Hashed::Map, CollectionOperation::Entry) => called("entry", values.collect()).tried(),
+            (Hashed::Map | Hashed::Set, CollectionOperation::Extend) => {
+                let (Some(iterable), Some(value)) = (arguments.get(1), values.next()) else {
+                    self.module
+                        .error(span, "rydshift: an `extend` without what it extends by");
+                    return None;
+                };
+                let iterator = self.iterator_of(value, &iterable.ty, &call.proofs, span)?;
+                called("extend", vec![iterator]).tried()
+            }
+            (Hashed::Set, CollectionOperation::Union) => called("union", values.collect()),
+            (Hashed::Set, CollectionOperation::Intersection) => {
+                called("intersection", values.collect())
+            }
+            (Hashed::Set, CollectionOperation::Difference) => {
+                called("difference", values.collect())
+            }
+            (Hashed::Set, CollectionOperation::SymmetricDifference) => {
+                called("symmetricDifference", values.collect())
+            }
+            (Hashed::Set, CollectionOperation::IsSubset) => {
+                called("isSubset", values.collect()).tried()
+            }
+            (Hashed::Set, CollectionOperation::IsSuperset) => {
+                called("isSuperset", values.collect()).tried()
+            }
+            (Hashed::Set, CollectionOperation::IsDisjoint) => {
+                called("isDisjoint", values.collect()).tried()
+            }
+            (
+                Hashed::Set,
+                CollectionOperation::ValuesMut
+                | CollectionOperation::IterMut
+                | CollectionOperation::GetMut
+                | CollectionOperation::ContainsKey
+                | CollectionOperation::RemoveEntry
+                | CollectionOperation::Entry,
+            )
+            | (
+                Hashed::Map,
+                CollectionOperation::Contains
+                | CollectionOperation::Union
+                | CollectionOperation::Intersection
+                | CollectionOperation::Difference
+                | CollectionOperation::SymmetricDifference
+                | CollectionOperation::IsSubset
+                | CollectionOperation::IsSuperset
+                | CollectionOperation::IsDisjoint,
+            )
+            | (
+                Hashed::Map | Hashed::Set,
+                CollectionOperation::New
+                | CollectionOperation::WithCapacity
+                | CollectionOperation::WithHasher
+                | CollectionOperation::WithCapacityAndHasher
+                | CollectionOperation::From
+                | CollectionOperation::GetOrInsertWith
+                | CollectionOperation::Range
+                | CollectionOperation::First
+                | CollectionOperation::Last
+                | CollectionOperation::FirstKeyValue
+                | CollectionOperation::LastKeyValue
+                | CollectionOperation::PopFirst
+                | CollectionOperation::PopLast
+                | CollectionOperation::SplitOff
+                | CollectionOperation::Append
+                | CollectionOperation::Front
+                | CollectionOperation::Back
+                | CollectionOperation::PushFront
+                | CollectionOperation::PushBack
+                | CollectionOperation::PopFront
+                | CollectionOperation::PopBack
+                | CollectionOperation::RotateLeft
+                | CollectionOperation::RotateRight
+                | CollectionOperation::Truncate
+                | CollectionOperation::MakeContiguous
+                | CollectionOperation::Push
+                | CollectionOperation::Pop
+                | CollectionOperation::Peek
+                | CollectionOperation::IntoSortedVec
+                | CollectionOperation::IntoVec,
+            ) => return unsupported(self),
+        })
+    }
+
+    /// A map or a set made empty, with how its keys hash and compare, what makes its hashers,
+    /// and the size of its entries: `values` are what the call is given, a capacity and a state.
+    pub(super) fn made(
+        &self,
+        operation: CollectionOperation,
+        call: &'ir Call,
+        mut values: Vec<SwiftExpression>,
+        output: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let name = if operation == CollectionOperation::WithCapacity {
+            "withCapacity"
+        } else if operation == CollectionOperation::WithHasher {
+            "withHasher"
+        } else if operation == CollectionOperation::WithCapacityAndHasher {
+            "withCapacityAndHasher"
+        } else {
+            "new"
+        };
+        let building = matches!(
+            operation,
+            CollectionOperation::WithHasher | CollectionOperation::WithCapacityAndHasher
+        );
+        let traits: &[StdTrait] = if building {
+            &[StdTrait::Hash, StdTrait::PartialEq, StdTrait::BuildHasher]
+        } else {
+            &[StdTrait::Hash, StdTrait::PartialEq]
+        };
+        values.extend(
+            self.handed_witnesses(&call.proofs, traits, span)?
+                .into_iter()
+                .map(SwiftExpression::Metatype),
+        );
+        values.push(self.entry_size(call.layouts, span)?);
+        values.push(self.table_group());
+        let made = SwiftExpression::TypeName(self.ty(output, span)?);
+        Some(made.member(name).call(values).tried())
+    }
+
+    /// The size of a table's entries, which sets how many buckets a small one starts with:
+    /// absent where nothing can tell it.
+    pub(super) fn entry_size(
+        &self,
+        layouts: Option<LayoutSite>,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let missing = "rydshift: a hash map built without the layout it grows by";
+        let Some(site) = layouts else {
+            self.module.error(span, missing);
+            return None;
+        };
+        let Some(handed) = self
+            .module
+            .context
+            .krate
+            .layouts_of(site.krate)
+            .and_then(|layouts| layouts.site(site.index))
+        else {
+            self.module
+                .error(span, "rydshift: a site of layouts its crate does not have");
+            return None;
+        };
+        match handed.first() {
+            Some(ArgumentLayout::Known(layout)) => Some(SwiftExpression::Typed {
+                literal: Literal::Integer {
+                    magnitude: u128::from(layout.size),
+                    negative: false,
+                },
+                ty: SwiftType::named("Swift", &["Int"]),
+            }),
+            Some(ArgumentLayout::Unknown) => Some(SwiftExpression::Literal(Literal::Nil)),
+            Some(ArgumentLayout::Need(_)) => self.module.unsupported(
+                Some(span),
+                "a hash map made in generic code, which is handed the size of its entries",
+            ),
+            None => {
+                self.module.error(span, missing);
+                None
+            }
+        }
+    }
+
+    /// How the target's hash tables read their control bytes.
+    pub(super) fn table_group(&self) -> SwiftExpression {
+        Runtime::TableGroup
+            .value()
+            .member(group_name(self.module.context.krate.table_group))
+    }
+
+    /// The key a method is given, `value`, as the map's own: a `str` looked up in a map of
+    /// `String`s is one, which hashes and compares as the text does.
+    pub(super) fn key_argument(
+        &self,
+        value: Option<SwiftExpression>,
+        arguments: &[Expression],
+        parts: &[Type],
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let (Some(value), Some(given), Some(key)) = (value, arguments.get(1), parts.first()) else {
+            self.module
+                .error(span, "rydshift: a method of a collection without its key");
+            return None;
+        };
+        let given = given.ty.peel_references();
+        let key = key.peel_references();
+        if given == key {
+            return Some(value);
+        }
+        if matches!((key, given), (Type::Std(StdType::String, _), Type::Str)) {
+            return Some(Runtime::RustString.value().call(vec![value]));
+        }
+        self.module
+            .unsupported(Some(span), "a key of a map looked up as another type")
+    }
+}

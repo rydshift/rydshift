@@ -159,3 +159,17 @@ public final class RustString {
         }
     }
 }
+
+/// A `String` orders as the text it holds.
+extension RustString: Comparable {
+    public static func == (left: RustString, right: RustString) -> Swift.Bool {
+        left.bytes == right.bytes
+    }
+
+    public static func < (left: RustString, right: RustString) -> Swift.Bool {
+        left.bytes.lexicographicallyPrecedes(right.bytes)
+    }
+
+    public typealias PartialOrd = Ordered<RustString>
+    public typealias Ord = Ordered<RustString>
+}

@@ -1,8 +1,10 @@
 //! What an iterator's items are gathered into: a collection by its `FromIterator`, and a number
 //! by its `Sum` or its `Product`.
 
+use rydshift_ir::call::Call;
 use rydshift_ir::operator::Overflow;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -65,15 +67,30 @@ impl Stops {
 }
 
 impl<'ir> Lowering<'ir, '_> {
-    /// `collect` of `iterator`, whose items are those of `iterable`, into `output`.
+    /// `collect` of `iterator`, whose items are those of `iterable`, into `output`, by `built`, a
+    /// call of the standard impl of `FromIterator`, whose proof is handed what a collection of
+    /// `std::collections` is built with and which names the layout it sorts or grows by.
     pub(crate) fn gathered(
         &self,
         iterator: SwiftExpression,
         output: &Type,
         iterable: &Type,
+        built: Option<&Call>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let (stops, collection) = Stops::of(output);
+        if let (Stops::Never, Some(call)) = (stops, built)
+            && let Some(proof) = call.proofs.first()
+            && CollectionKind::of(collection).is_some()
+        {
+            return self.gathered_collection(
+                iterator,
+                collection,
+                &proof.nested,
+                call.layouts,
+                span,
+            );
+        }
         let item = iterable_item(iterable);
         // What is gathered is each item, or what each holds where an item may stop it.
         let gathered_item = match stops {

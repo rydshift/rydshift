@@ -146,6 +146,7 @@ impl SwiftCodegen<'_> {
             TraitId::Std(StdTrait::Iterator) => Runtime::IteratorWitness,
             TraitId::Std(StdTrait::Hash) => Runtime::HashWitness,
             TraitId::Std(StdTrait::Hasher) => Runtime::HasherWitness,
+            TraitId::Std(StdTrait::BuildHasher) => Runtime::BuildHasherWitness,
             TraitId::Std(_) => return Some(Protocol::Unwitnessed),
         };
         Some(Protocol::Of(runtime.ty(Vec::new())))

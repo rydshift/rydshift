@@ -1,0 +1,129 @@
+//! The functions of hash maps and sets that are not their own methods: a map or a set made from
+//! values, given up as an iterator or indexed by a key, and the methods of a map's entry.
+
+use rydshift_ir::call::Call;
+use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::collection::CollectionFunction;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use crate::body::Lowering;
+use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::types::changed_in_place;
+
+impl<'ir> Lowering<'ir, '_> {
+    /// A function of a hash map or set, or of a map's entry.
+    pub(super) fn hashed_function(
+        &mut self,
+        function: CollectionFunction,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        output: &'ir Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let unsupported = |lowering: &Self| {
+            lowering.module.unsupported(
+                Some(span),
+                &format!("the standard library's `{function:?}`"),
+            )
+        };
+        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let Some(receiver) = values.next() else {
+            self.module.error(
+                span,
+                "rydshift: a function of a collection without what it is called on",
+            );
+            return None;
+        };
+        // A `&mut` of an entry's value is the value where that is an object.
+        let place = |lowering: &Self, value: SwiftExpression| -> Option<SwiftExpression> {
+            let Some(Type::Std(StdType::HashEntry(_), parts)) =
+                arguments.first().map(|entry| entry.ty.peel_references())
+            else {
+                lowering
+                    .module
+                    .error(span, "rydshift: a method of an entry called on no entry");
+                return None;
+            };
+            Some(if parts.get(1).is_some_and(changed_in_place) {
+                value.member("value")
+            } else {
+                value
+            })
+        };
+        let objects = || match arguments.first().map(|entry| entry.ty.peel_references()) {
+            Some(Type::Std(StdType::HashEntry(_), parts)) => {
+                parts.get(1).is_some_and(changed_in_place)
+            }
+            Some(_) | None => false,
+        };
+        Some(match function {
+            CollectionFunction::From(_) | CollectionFunction::Collect(_) => {
+                let iterable = arguments.first().map(|iterable| &iterable.ty)?;
+                let iterator = self.iterator_of(receiver, iterable, &call.proofs, span)?;
+                self.gathered_collection(iterator, output, &call.proofs, call.layouts, span)?
+            }
+            CollectionFunction::IntoIter(_) => receiver.member("intoIter").call(Vec::new()),
+            CollectionFunction::Index(_) => {
+                let parts = match arguments.first().map(|map| map.ty.peel_references()) {
+                    Some(Type::Std(_, parts)) => parts.as_slice(),
+                    Some(_) | None => &[],
+                };
+                let key = self.key_argument(values.next(), arguments, parts, span)?;
+                receiver.member("index").call(vec![key]).tried()
+            }
+            CollectionFunction::EntryKey(_) => receiver.member("key"),
+            CollectionFunction::OrInsert(_) => {
+                place(self, receiver.member("orInsert").call(values.collect()))?
+            }
+            CollectionFunction::OrInsertWith(_) => place(
+                self,
+                receiver
+                    .member("orInsertWith")
+                    .call(values.collect())
+                    .tried(),
+            )?,
+            CollectionFunction::OrInsertWithKey(_) => place(
+                self,
+                receiver
+                    .member("orInsertWithKey")
+                    .call(values.collect())
+                    .tried(),
+            )?,
+            CollectionFunction::OrDefault(_) => {
+                let Some(proof) = call.proofs.first() else {
+                    self.module.error(
+                        span,
+                        "rydshift: `or_default` without the `Default` it makes a value by",
+                    );
+                    return None;
+                };
+                let making = SwiftExpression::Metatype(self.module.witness_type(proof, span)?);
+                place(
+                    self,
+                    receiver.member("orDefault").call(vec![making]).tried(),
+                )?
+            }
+            CollectionFunction::AndModify(_) => {
+                let name = if objects() {
+                    "andModifyObject"
+                } else {
+                    "andModify"
+                };
+                receiver.member(name).call(values.collect()).tried()
+            }
+            CollectionFunction::InsertEntry(_)
+            | CollectionFunction::OccupiedGet(_)
+            | CollectionFunction::OccupiedGetMut(_)
+            | CollectionFunction::OccupiedInsert(_)
+            | CollectionFunction::OccupiedRemove(_)
+            | CollectionFunction::OccupiedRemoveEntry(_)
+            | CollectionFunction::VacantIntoKey(_)
+            | CollectionFunction::CollectOption(_)
+            | CollectionFunction::CollectResult(_)
+            | CollectionFunction::ReverseNew => return unsupported(self),
+        })
+    }
+}

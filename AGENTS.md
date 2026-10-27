@@ -182,7 +182,13 @@ code in the parity suite and the vanilla playground.
   paths Rust's `zip`, `eq` and `collect` take; a type's `Hash` is its `HashWitness`, handed the
   witness of the hasher, a `HasherWitness` whose methods the program does not write are Rust's
   defaults, so a hasher is asked what Rust's is, and `DefaultHasher` is Rust's SipHash-1-3
-  (`hash/`); its `Formatter` writes to a sink as Rust's does, and a float
+  (`hash/`); a `HashMap` is hashbrown's table, ported byte for byte (`collections/hash-map/`),
+  made with closures of how its keys hash and compare, since only its construction is handed
+  their impls, so a map whose hasher a program sees iterates and grows as Rust's, and one of
+  `RandomState` hashes with the runtime's own cheap hasher; a `VecDeque` is a ring, and its
+  sorts, selection, `BinaryHeap` and B-tree (`slice/sort/`, `collections/`) are ports of Rust's,
+  held to the same oracles as `mirror/typescript`'s, the B-tree's drops made with the glue a
+  collection is made with (`EntryDrops`); its `Formatter` writes to a sink as Rust's does, and a float
   as Rust's does (`num/float/`): the shortest digits from Swift's own, of two as near the one
   further from zero, and every rounding on the float's exact decimal expansion
   (`Decimal.swift`); its `char/UnicodeTables.swift` is generated beside
@@ -305,7 +311,9 @@ code in the parity suite and the vanilla playground.
   `BTreeMap` and `BTreeSet`, with the same comparisons, and writes what each gave, which keys
   each comparison compared and which values each drop dropped; `btrees.ts` replays them through
   the runtime's B-tree (`collections/btree-map/tree/`). What both oracles share is in
-  `src/oracle/`, and what their replays share in `comparisons.ts`.
+  `src/oracle/`, and what their replays share in `comparisons.ts`. The Swift runtime's replays of
+  the sort and B-tree oracles are `Sorts` and `BTrees` (`mirror/swift/Oracles/`), over what
+  `Support` has of `comparisons.ts`.
 - `mirror/island/`: what a crate with islands stands on. `src/support.rs` runs an
   island function for an export, catches a panic with its message and every destructor run,
   and hands the host what was written. Its panic hook prints nothing on a thread running an
@@ -590,6 +598,8 @@ pixi run test:text     # float formatting and parsing, and every character, agai
 pixi run test:text-swift # the Swift runtime's float formatting, against Rust's
 pixi run test:sorts    # the sorts, selection and binary heap against Rust's, comparison by comparison
 pixi run test:btrees   # BTreeMap and BTreeSet against Rust's, comparison by comparison and drop by drop
+pixi run test:sorts-swift  # the Swift runtime's sorts, selection and binary heap, against Rust's
+pixi run test:btrees-swift # the Swift runtime's B-tree, against Rust's
 pixi run test:unit     # Rust unit tests, and the gates on the tree (the 500-line limit, diagnostics, unwinding)
 pixi run test:generator # the browser bindings generator's rules, on samples of IDL and spec text
 ./target/debug/test-runner [-v] [--no-run] [--jobs <count>] [--suite <package>] [--backend <name>] [MODULE ...]

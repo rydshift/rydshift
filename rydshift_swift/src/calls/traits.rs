@@ -3,6 +3,7 @@
 
 use rydshift_ir::call::{Call, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -53,6 +54,35 @@ impl<'ir> Lowering<'ir, '_> {
                 } else {
                     call.type_arguments.get(1)
                 };
+                // A collection of `std::collections` made from an array or a vector is built as
+                // its `collect` builds it, by what the proof of its `From` is handed.
+                if let Some(made) = target.filter(|made| CollectionKind::of(made).is_some()) {
+                    let from = call.proofs.iter().find_map(|proof| {
+                        if proof.trait_ref.trait_id == TraitId::Std(StdTrait::From) {
+                            Some(proof)
+                        } else {
+                            proof.nested.iter().find(|nested| {
+                                nested.trait_ref.trait_id == TraitId::Std(StdTrait::From)
+                            })
+                        }
+                    });
+                    let (Some(from), Some(source)) = (from, arguments.first()) else {
+                        self.module.error(
+                            span,
+                            "rydshift: a collection made from values without its impl",
+                        );
+                        return None;
+                    };
+                    let value = self.one(arguments, span, out)?;
+                    let iterator = self.iterator_of(value, &source.ty, &[], span)?;
+                    return self.gathered_collection(
+                        iterator,
+                        made,
+                        &from.nested,
+                        call.layouts,
+                        span,
+                    );
+                }
                 let (source, target) = self.conversion(target, arguments, span)?;
                 let value = self.one(arguments, span, out)?;
                 self.converted(value, source, target, span)
@@ -125,7 +155,7 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 let value = self.one(arguments, span, out)?;
                 let iterator = self.iterator_of(value, &iterable.ty, &call.proofs, span)?;
-                self.gathered(iterator, output, &iterable.ty, span)
+                self.gathered(iterator, output, &iterable.ty, Some(call), span)
             }
             // `Hash::hash` is the value's witness, handed the hasher's.
             StdTraitMethodName::Hash => {

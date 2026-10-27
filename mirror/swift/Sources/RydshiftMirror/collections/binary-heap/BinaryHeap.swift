@@ -1,0 +1,248 @@
+/// `BinaryHeap`, as Rust's: the same array, sifted with the same comparisons (`<=`, `>=`, `<` of
+/// `PartialOrd`), so the order it holds its elements in, which iteration and `Debug` show, is
+/// Rust's. A hole that a panicking comparison leaves is filled before the panic goes on. The
+/// heap is made with how its elements compare, as only its construction is handed their impl.
+public final class BinaryHeap<T> {
+    public var values: [T]
+    let le: (T, T) throws(Panic) -> Swift.Bool
+    let ge: (T, T) throws(Panic) -> Swift.Bool
+    let lt: (T, T) throws(Panic) -> Swift.Bool
+
+    init(
+        _ values: [T], _ le: @escaping (T, T) throws(Panic) -> Swift.Bool,
+        _ ge: @escaping (T, T) throws(Panic) -> Swift.Bool, _ lt: @escaping (T, T) throws(Panic) -> Swift.Bool
+    ) {
+        self.values = values
+        self.le = le
+        self.ge = ge
+        self.lt = lt
+    }
+
+    /// `BinaryHeap::new`.
+    public static func new<Ordered: PartialOrdWitness>(_ ordered: Ordered.Type) -> BinaryHeap<T>
+    where Ordered.Value == T, Ordered.Other == T {
+        BinaryHeap(
+            [],
+            { (value: T, other: T) throws(Panic) in try Ordered.le(value, other) },
+            { (value: T, other: T) throws(Panic) in try Ordered.ge(value, other) },
+            { (value: T, other: T) throws(Panic) in try Ordered.lt(value, other) })
+    }
+
+    /// `From<Vec<T>>` and `FromIterator`: the values as they come, then rebuilt.
+    public static func from<Ordered: PartialOrdWitness>(_ items: Iter<T>, _ ordered: Ordered.Type) throws(Panic)
+        -> BinaryHeap<T>
+    where Ordered.Value == T, Ordered.Other == T {
+        let heap = new(ordered)
+        while let item = try items.next() { heap.values.append(item) }
+        try heap.rebuild()
+        return heap
+    }
+
+    /// Runs `step` on the element at `position` taken out, which `step` moves a hole through;
+    /// the element fills the hole where `step` leaves it, or where a panic does.
+    func withHole(_ position: Swift.Int, _ step: (T, inout Swift.Int) throws(Panic) -> Void) throws(Panic) -> Swift.Int {
+        let element = values[position]
+        var hole = position
+        defer { values[hole] = element }
+        try step(element, &hole)
+        return hole
+    }
+
+    func moveHole(_ hole: inout Swift.Int, _ to: Swift.Int) {
+        values[hole] = values[to]
+        hole = to
+    }
+
+    /// `sift_up`: the element at `position` rises while it is above its parent.
+    @discardableResult
+    func siftUp(_ start: Swift.Int, _ position: Swift.Int) throws(Panic) -> Swift.Int {
+        try withHole(position) { (element: T, hole: inout Swift.Int) throws(Panic) in
+            while hole > start {
+                let parent = (hole - 1) / 2
+                if try le(element, values[parent]) { return }
+                moveHole(&hole, parent)
+            }
+        }
+    }
+
+    /// `sift_down_range`: the element at `position` sinks below `end` while a child is above it.
+    func siftDownRange(_ position: Swift.Int, _ end: Swift.Int) throws(Panic) {
+        _ = try withHole(position) { (element: T, hole: inout Swift.Int) throws(Panic) in
+            var child = 2 * hole + 1
+            while child <= Swift.max(end - 2, 0) {
+                if try le(values[child], values[child + 1]) { child += 1 }
+                if try ge(element, values[child]) { return }
+                moveHole(&hole, child)
+                child = 2 * hole + 1
+            }
+            if child == end - 1, try lt(element, values[child]) { moveHole(&hole, child) }
+        }
+    }
+
+    /// `sift_down_to_bottom`: down to a leaf along the greater children, then up again.
+    func siftDownToBottom(_ position: Swift.Int) throws(Panic) {
+        let end = values.count
+        let bottom = try withHole(position) { (_: T, hole: inout Swift.Int) throws(Panic) in
+            var child = 2 * hole + 1
+            while child <= Swift.max(end - 2, 0) {
+                if try le(values[child], values[child + 1]) { child += 1 }
+                moveHole(&hole, child)
+                child = 2 * hole + 1
+            }
+            if child == end - 1 { moveHole(&hole, child) }
+        }
+        try siftUp(position, bottom)
+    }
+
+    func rebuild() throws(Panic) {
+        var node = values.count / 2 - 1
+        while node >= 0 {
+            try siftDownRange(node, values.count)
+            node -= 1
+        }
+    }
+
+    /// `rebuild_tail`: the elements from `start` on sifted up, or the whole heap rebuilt,
+    /// whichever Rust reckons cheaper.
+    func rebuildTail(_ start: Swift.Int) throws(Panic) {
+        let length = values.count
+        if start == length { return }
+        let tail = length - start
+        let better =
+            start < tail ? true : length <= 2048 ? 2 * length < tail * lengthLog2(start) : 2 * length < tail * 11
+        if better {
+            try rebuild()
+        } else {
+            for index in start..<values.count { try siftUp(0, index) }
+        }
+    }
+
+    public func push(_ value: T) throws(Panic) {
+        values.append(value)
+        try siftUp(0, values.count - 1)
+    }
+
+    /// The greatest value, its place taken by the last.
+    public func pop() throws(Panic) -> T? {
+        guard var item = values.popLast() else { return nil }
+        if !values.isEmpty {
+            swap(&item, &values[0])
+            try siftDownToBottom(0)
+        }
+        return item
+    }
+
+    public func peek() -> T? { values.first }
+    public var len: Swift.UInt { Swift.UInt(values.count) }
+    public var isEmpty: Swift.Bool { values.isEmpty }
+    public func iter() -> Elements<T> { Elements(values, .coercible) }
+    public func clear() { values.removeAll(keepingCapacity: true) }
+
+    public func drain() -> Elements<T> {
+        let taken = values
+        values.removeAll(keepingCapacity: true)
+        return Elements(taken, .sequential)
+    }
+
+    /// Runs `body`, then rebuilds the heap from the position it ends with, however it ends, as
+    /// Rust's `RebuildOnDrop` does: a panic of the rebuild while `body`'s unwinds aborts.
+    func rebuilding(_ body: (inout Swift.Int) throws(Panic) -> Void, from start: Swift.Int) throws(Panic) {
+        var from = start
+        do {
+            try body(&from)
+        } catch let panic {
+            let rebuiltFrom = from
+            Panics.unwinding(panic) { () throws(Panic) in try rebuildTail(rebuiltFrom) }
+            throw panic
+        }
+        try rebuildTail(from)
+    }
+
+    /// `retain`: the vector's, then the heap rebuilt from the first value removed, however it
+    /// ends. A panic of `keep` keeps the values it has not asked about.
+    public func retain(_ keep: (T) throws(Panic) -> Swift.Bool) throws(Panic) {
+        try rebuilding({ (firstRemoved: inout Swift.Int) throws(Panic) in
+            var kept = 0
+            var asked = 0
+            defer { values.removeSubrange(kept..<asked) }
+            while asked < values.count {
+                let value = values[asked]
+                let keeps = try keep(value)
+                if keeps {
+                    values[kept] = value
+                    kept += 1
+                } else if asked < firstRemoved {
+                    firstRemoved = asked
+                }
+                asked += 1
+            }
+        }, from: values.count)
+    }
+
+    /// `extend`: the values appended, then the heap rebuilt from where they start.
+    public func extend(_ items: Iter<T>) throws(Panic) {
+        try rebuilding({ (_: inout Swift.Int) throws(Panic) in
+            while let item = try items.next() { values.append(item) }
+        }, from: values.count)
+    }
+
+    /// `append`: the shorter heap's values added to the longer one's, which the result keeps.
+    public func append(_ other: BinaryHeap<T>) throws(Panic) {
+        if values.count < other.values.count { swap(&values, &other.values) }
+        let start = values.count
+        values.append(contentsOf: other.values)
+        other.values.removeAll()
+        try rebuildTail(start)
+    }
+
+    /// `into_sorted_vec`: the greatest swapped to the end, again and again.
+    public func intoSortedVec() throws(Panic) -> Vec<T> {
+        var end = values.count - 1
+        while end > 0 {
+            values.swapAt(0, end)
+            try siftDownRange(0, end)
+            end -= 1
+        }
+        let sorted = values
+        values.removeAll()
+        return Vec(elements: sorted)
+    }
+
+    public func intoVec() -> Vec<T> {
+        let held = values
+        values.removeAll()
+        return Vec(elements: held)
+    }
+}
+
+extension BinaryHeap {
+    /// Its elements in the order the heap holds them.
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
+        public typealias Value = BinaryHeap<T>
+
+        public static func fmt(_ value: BinaryHeap<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try DebugList.entries(formatter, value.values, Element.self)
+        }
+    }
+
+    /// The vector cloned as it is, in the heap's order, as a vector's clone is.
+    public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == T {
+        public typealias Value = BinaryHeap<T>
+
+        public static func clone(_ value: BinaryHeap<T>) throws(Panic) -> BinaryHeap<T> {
+            var cloned: [T] = []
+            cloned.reserveCapacity(value.values.count)
+            for element in value.values { cloned.append(try Element.clone(element)) }
+            return BinaryHeap(cloned, value.le, value.ge, value.lt)
+        }
+    }
+}
+
+extension BinaryHeap {
+    /// The heap turned into an iterator of its elements, in the order it holds them.
+    public func intoIter() -> Elements<T> {
+        let taken = values
+        values.removeAll()
+        return Elements(taken, .sequential)
+    }
+}

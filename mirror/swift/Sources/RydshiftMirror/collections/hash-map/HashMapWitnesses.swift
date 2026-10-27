@@ -1,0 +1,41 @@
+extension HashMap {
+    /// Each entry in the order the map iterates, as `debug_map` writes them.
+    public enum Debug<Key: DebugWitness, Valued: DebugWitness>: DebugWitness where Key.Value == K, Valued.Value == V {
+        public typealias Value = HashMap<K, V, S>
+
+        public static func fmt(_ value: HashMap<K, V, S>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            let entries = value.entries.map { (entry: (key: K, value: V)) in (entry.key, entry.value) }
+            return try DebugMap.entries(formatter, entries, Key.self, Valued.self)
+        }
+    }
+
+    /// Equal where both hold as many entries and the other holds each key of this one with an
+    /// equal value, which it finds by its own hash of the key.
+    public enum PartialEq<Valued: PartialEqWitness>: PartialEqWitness where Valued.Value == V, Valued.Other == V {
+        public typealias Value = HashMap<K, V, S>
+        public typealias Other = HashMap<K, V, S>
+
+        public static func eq(_ value: HashMap<K, V, S>, _ other: HashMap<K, V, S>) throws(Panic) -> Swift.Bool {
+            if value.len != other.len { return false }
+            for entry in value.entries {
+                guard let held = try other.get(entry.key), try Valued.eq(entry.value, held) else { return false }
+            }
+            return true
+        }
+    }
+
+    /// The state cloned, then each entry, its key and then its value, in the order the map
+    /// iterates, into the same buckets.
+    public enum Clone<Key: CloneWitness, Valued: CloneWitness, State: CloneWitness>: CloneWitness
+    where Key.Value == K, Valued.Value == V, State.Value == S {
+        public typealias Value = HashMap<K, V, S>
+
+        public static func clone(_ value: HashMap<K, V, S>) throws(Panic) -> HashMap<K, V, S> {
+            let state = try State.clone(value.state)
+            let table = try value.table.cloned { (entry: (key: K, value: V)) throws(Panic) in
+                (try Key.clone(entry.key), try Valued.clone(entry.value))
+            }
+            return HashMap(state, value.hashOf, value.keyEq, table)
+        }
+    }
+}

@@ -1,0 +1,51 @@
+extension VecDeque {
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
+        public typealias Value = VecDeque<T>
+
+        public static func fmt(_ value: VecDeque<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try DebugList.entries(formatter, value.elements, Element.self)
+        }
+    }
+
+    /// Equal where both are as long and each element equals the other's at its place, front to
+    /// back.
+    public enum PartialEq<Element: PartialEqWitness>: PartialEqWitness where Element.Value == T {
+        public typealias Value = VecDeque<T>
+        public typealias Other = VecDeque<Element.Other>
+
+        public static func eq(_ value: VecDeque<T>, _ other: VecDeque<Element.Other>) throws(Panic) -> Swift.Bool {
+            try Slices<T>.PartialEq<Element>.eq(value.elements[...], other.elements[...])
+        }
+    }
+
+    /// Each element cloned, front to back.
+    public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == T {
+        public typealias Value = VecDeque<T>
+
+        public static func clone(_ value: VecDeque<T>) throws(Panic) -> VecDeque<T> {
+            var elements: [T] = []
+            elements.reserveCapacity(value.count)
+            for element in value.elements { elements.append(try Element.clone(element)) }
+            return VecDeque(elements: elements)
+        }
+    }
+
+    /// Its length, then each element by itself: a deque's halves can split equal deques
+    /// differently, so it hashes no slice at once.
+    public enum Hash<Element: HashWitness>: HashWitness where Element.Value == T {
+        public typealias Value = VecDeque<T>
+
+        public static func hash<State, Hashing: HasherWitness>(
+            _ value: VecDeque<T>, _ state: MutRef<State>, _ hashing: Hashing.Type
+        ) throws(Panic) where Hashing.Value == State {
+            try Hashing.writeLengthPrefix(state, value.len)
+            for element in value.elements { try Element.hash(element, state, hashing) }
+        }
+    }
+
+    public enum Default: DefaultWitness {
+        public typealias Value = VecDeque<T>
+
+        public static func `default`() throws(Panic) -> VecDeque<T> { VecDeque() }
+    }
+}

@@ -176,7 +176,18 @@ impl<'ir> Lowering<'ir, '_> {
         }
         if matches!(
             **pointee,
-            Type::Std(StdType::Vec | StdType::String | StdType::Box, _)
+            Type::Std(
+                StdType::Vec
+                    | StdType::String
+                    | StdType::Box
+                    | StdType::HashMap
+                    | StdType::HashSet
+                    | StdType::VecDeque
+                    | StdType::BTreeMap
+                    | StdType::BTreeSet
+                    | StdType::BinaryHeap,
+                _
+            )
         ) {
             return Some(Referred::Object);
         }

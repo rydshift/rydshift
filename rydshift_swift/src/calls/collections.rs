@@ -1,0 +1,229 @@
+//! The collections of `std::collections`, each call sent to the family of the collection it is
+//! of: the hashed ones, and the deque.
+
+use rydshift_ir::call::{Call, Proof, TraitId};
+use rydshift_ir::expression::Expression;
+use rydshift_ir::layout::LayoutSite;
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
+use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::hash_maps::Hashed;
+use crate::body::Lowering;
+use crate::runtime::Runtime;
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+
+/// The collection `function` is of.
+fn function_kind(function: CollectionFunction) -> Option<CollectionKind> {
+    match function {
+        CollectionFunction::From(kind)
+        | CollectionFunction::IntoIter(kind)
+        | CollectionFunction::OrInsert(kind)
+        | CollectionFunction::AndModify(kind)
+        | CollectionFunction::OrDefault(kind)
+        | CollectionFunction::OrInsertWith(kind)
+        | CollectionFunction::OrInsertWithKey(kind)
+        | CollectionFunction::EntryKey(kind)
+        | CollectionFunction::InsertEntry(kind)
+        | CollectionFunction::OccupiedGet(kind)
+        | CollectionFunction::OccupiedGetMut(kind)
+        | CollectionFunction::OccupiedInsert(kind)
+        | CollectionFunction::OccupiedRemove(kind)
+        | CollectionFunction::OccupiedRemoveEntry(kind)
+        | CollectionFunction::VacantIntoKey(kind)
+        | CollectionFunction::Collect(kind)
+        | CollectionFunction::CollectOption(kind)
+        | CollectionFunction::CollectResult(kind)
+        | CollectionFunction::Index(kind) => Some(kind),
+        CollectionFunction::ReverseNew => None,
+    }
+}
+
+impl<'ir> Lowering<'ir, '_> {
+    /// A method of a map, a set, a deque or a heap.
+    pub(crate) fn collection_method(
+        &mut self,
+        method: CollectionCall,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        output: &'ir Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let hashed = matches!(
+            method.kind,
+            CollectionKind::HashMap | CollectionKind::HashSet
+        );
+        // A hash map or set is made with how its keys hash and compare.
+        if hashed
+            && matches!(
+                method.operation,
+                CollectionOperation::New
+                    | CollectionOperation::WithCapacity
+                    | CollectionOperation::WithHasher
+                    | CollectionOperation::WithCapacityAndHasher
+            )
+        {
+            let values = self.operands(arguments.iter(), out)?;
+            return self.made(method.operation, call, values, output, span);
+        }
+        match method.kind {
+            CollectionKind::HashMap => {
+                self.hashed_method(Hashed::Map, method, call, arguments, span, out)
+            }
+            CollectionKind::HashSet => {
+                self.hashed_method(Hashed::Set, method, call, arguments, span, out)
+            }
+            CollectionKind::VecDeque => {
+                self.deque_method(method.operation, call, arguments, output, span, out)
+            }
+            CollectionKind::BTreeMap | CollectionKind::BTreeSet | CollectionKind::BinaryHeap => {
+                self.ordered_method(method, call, arguments, output, span, out)
+            }
+        }
+    }
+
+    /// A function of a collection that is not its own method.
+    pub(crate) fn collection_function(
+        &mut self,
+        function: CollectionFunction,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        output: &'ir Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        match function_kind(function) {
+            Some(CollectionKind::HashMap | CollectionKind::HashSet) => {
+                self.hashed_function(function, call, arguments, output, span, out)
+            }
+            Some(CollectionKind::VecDeque) => {
+                self.deque_function(function, call, arguments, output, span, out)
+            }
+            Some(
+                CollectionKind::BTreeMap | CollectionKind::BTreeSet | CollectionKind::BinaryHeap,
+            ) => self.ordered_function(function, call, arguments, output, span, out),
+            None => self.module.unsupported(
+                Some(span),
+                &format!("the standard library's `{function:?}`"),
+            ),
+        }
+    }
+
+    /// The witness of each of `traits`, in their order, among what a collection is handed.
+    pub(super) fn handed_witnesses(
+        &self,
+        proofs: &[Proof],
+        traits: &[StdTrait],
+        span: SpanId,
+    ) -> Option<Vec<SwiftType>> {
+        let mut witnesses = Vec::new();
+        for trait_id in traits {
+            let Some(proof) = proofs
+                .iter()
+                .find(|proof| proof.trait_ref.trait_id == TraitId::Std(*trait_id))
+            else {
+                self.module.error(
+                    span,
+                    "rydshift: a collection built without an impl it is handed for its elements",
+                );
+                return None;
+            };
+            witnesses.push(self.module.witness_type(proof, span)?);
+        }
+        Some(witnesses)
+    }
+
+    /// A collection of `output`, holding each item of `iterator`, built with what `proofs` hand
+    /// it and the layout at `layouts`: its `FromIterator`.
+    pub(crate) fn gathered_collection(
+        &self,
+        iterator: SwiftExpression,
+        output: &Type,
+        proofs: &[Proof],
+        layouts: Option<LayoutSite>,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let Some(kind) = CollectionKind::of(output) else {
+            return self
+                .module
+                .unsupported(Some(span), "gathering an iterator into this type");
+        };
+        let made = SwiftExpression::TypeName(self.ty(output, span)?);
+        let metatypes =
+            |witnesses: Vec<SwiftType>| witnesses.into_iter().map(SwiftExpression::Metatype);
+        let (name, handed) = match kind {
+            // A map made `From` an array is of `RandomState`, the only state that is for.
+            CollectionKind::HashMap | CollectionKind::HashSet
+                if !proofs.iter().any(|proof| {
+                    proof.trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher)
+                }) =>
+            {
+                let mut handed = vec![iterator, Runtime::RandomState.value().call(Vec::new())];
+                handed.extend(metatypes(self.handed_witnesses(
+                    proofs,
+                    &[StdTrait::Hash, StdTrait::PartialEq],
+                    span,
+                )?));
+                handed.push(SwiftExpression::Metatype(
+                    Runtime::RandomState
+                        .ty(Vec::new())
+                        .member("BuildHasher", Vec::new()),
+                ));
+                handed.push(self.entry_size(layouts, span)?);
+                handed.push(self.table_group());
+                ("gathered", handed)
+            }
+            CollectionKind::HashMap | CollectionKind::HashSet => {
+                let traits = [
+                    StdTrait::Hash,
+                    StdTrait::PartialEq,
+                    StdTrait::Default,
+                    StdTrait::BuildHasher,
+                ];
+                let witnesses = self.handed_witnesses(proofs, &traits, span)?;
+                let Ok([hashing, comparing, making, building]) =
+                    <[SwiftType; 4]>::try_from(witnesses)
+                else {
+                    self.module.error(
+                        span,
+                        "rydshift: a collection built without an impl it is handed for its elements",
+                    );
+                    return None;
+                };
+                let state = SwiftExpression::TypeName(making)
+                    .member("default")
+                    .call(Vec::new())
+                    .tried();
+                let mut handed = vec![iterator, state];
+                handed.extend(metatypes(vec![hashing, comparing, building]));
+                handed.push(self.entry_size(layouts, span)?);
+                handed.push(self.table_group());
+                ("gathered", handed)
+            }
+            CollectionKind::BTreeMap | CollectionKind::BTreeSet => {
+                let mut handed = vec![iterator];
+                handed.extend(metatypes(self.handed_witnesses(
+                    proofs,
+                    &[StdTrait::Ord, StdTrait::PartialEq],
+                    span,
+                )?));
+                handed.push(self.sort_layout(layouts, span)?);
+                ("gathered", handed)
+            }
+            CollectionKind::VecDeque => ("gathered", vec![iterator]),
+            CollectionKind::BinaryHeap => {
+                let mut handed = vec![iterator];
+                handed.extend(metatypes(self.handed_witnesses(
+                    proofs,
+                    &[StdTrait::PartialOrd],
+                    span,
+                )?));
+                ("from", handed)
+            }
+        };
+        Some(made.member(name).call(handed).tried())
+    }
+}

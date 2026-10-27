@@ -3,6 +3,7 @@
 //! library's the runtime's; a generic one is at the types and the witnesses of what it is generic
 //! over, which the proof's type arguments and nested proofs select.
 
+mod collections;
 mod standard;
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
@@ -100,6 +101,11 @@ impl SwiftCodegen<'_> {
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Default) =>
             {
                 self.default_witness(&proof.trait_ref.self_ty, proof, span)
+            }
+            ProofSource::Standard
+                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher) =>
+            {
+                self.build_hasher_witness(&proof.trait_ref.self_ty, proof, span)
             }
             ProofSource::Standard => {
                 let Some(witnessed) = Witnessed::of(proof.trait_ref.trait_id) else {

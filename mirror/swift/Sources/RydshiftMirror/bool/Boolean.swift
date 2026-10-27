@@ -34,4 +34,12 @@ public enum Unit {
 
         public static func `default`() throws(Panic) {}
     }
+
+    /// Every unit is equal to every other.
+    public enum PartialEq: PartialEqWitness {
+        public typealias Value = ()
+        public typealias Other = ()
+
+        public static func eq(_ value: (), _ other: ()) throws(Panic) -> Swift.Bool { true }
+    }
 }

@@ -1,0 +1,187 @@
+/// `HashSet<T, S>`: a map of its values to nothing, as Rust's is.
+public final class HashSet<T, S> {
+    let map: HashMap<T, (), S>
+
+    init(_ map: HashMap<T, (), S>) {
+        self.map = map
+    }
+
+    public static func withHasher<Hashing: HashWitness, Comparing: PartialEqWitness, Building: BuildHasherWitness>(
+        _ state: S, _ hashing: Hashing.Type, _ comparing: Comparing.Type, _ building: Building.Type,
+        _ size: Swift.Int?, _ group: TableGroup
+    ) throws(Panic) -> HashSet<T, S>
+    where Hashing.Value == T, Comparing.Value == T, Comparing.Other == T, Building.Value == S {
+        HashSet(try .withHasher(state, hashing, comparing, building, size, group))
+    }
+
+    public static func withCapacityAndHasher<
+        Hashing: HashWitness, Comparing: PartialEqWitness, Building: BuildHasherWitness
+    >(
+        _ capacity: Swift.UInt, _ state: S, _ hashing: Hashing.Type, _ comparing: Comparing.Type,
+        _ building: Building.Type, _ size: Swift.Int?, _ group: TableGroup
+    ) throws(Panic) -> HashSet<T, S>
+    where Hashing.Value == T, Comparing.Value == T, Comparing.Other == T, Building.Value == S {
+        HashSet(try .withCapacityAndHasher(capacity, state, hashing, comparing, building, size, group))
+    }
+
+    /// `mem::replace` of the set a `&mut` is, and an assignment through one.
+    public func replace(with other: HashSet<T, S>) -> HashSet<T, S> {
+        HashSet(map.replace(with: other.map))
+    }
+
+    /// `mem::swap` of two sets.
+    public func swap(with other: HashSet<T, S>) {
+        map.swap(with: other.map)
+    }
+
+    /// A set of `state` that holds each of `values`, inserted in turn.
+    public static func gathered<Hashing: HashWitness, Comparing: PartialEqWitness, Building: BuildHasherWitness>(
+        _ values: Iter<T>, _ state: S, _ hashing: Hashing.Type, _ comparing: Comparing.Type,
+        _ building: Building.Type, _ size: Swift.Int?, _ group: TableGroup
+    ) throws(Panic) -> HashSet<T, S>
+    where Hashing.Value == T, Comparing.Value == T, Comparing.Other == T, Building.Value == S {
+        let set = try withHasher(state, hashing, comparing, building, size, group)
+        try set.extend(values)
+        return set
+    }
+
+    public var state: S { map.state }
+    public var len: Swift.UInt { map.len }
+    public var isEmpty: Swift.Bool { map.isEmpty }
+    public var capacity: Swift.UInt { map.capacity }
+
+    /// Whether the value was not in the set; an equal one there keeps its place.
+    public func insert(_ value: T) throws(Panic) -> Swift.Bool {
+        try map.insert(value, ()) == nil
+    }
+
+    public func contains(_ value: T) throws(Panic) -> Swift.Bool {
+        try map.containsKey(value)
+    }
+
+    public func get(_ value: T) throws(Panic) -> T? {
+        try map.getKeyValue(value).map { (entry: (T, ())) in entry.0 }
+    }
+
+    public func remove(_ value: T) throws(Panic) -> Swift.Bool {
+        try map.remove(value) != nil
+    }
+
+    public func take(_ value: T) throws(Panic) -> T? {
+        try map.removeEntry(value).map { (entry: (T, ())) in entry.0 }
+    }
+
+    public func reserve(_ additional: Swift.UInt) throws(Panic) { try map.reserve(additional) }
+    public func shrinkTo(_ minimum: Swift.UInt) throws(Panic) { try map.shrinkTo(minimum) }
+    public func shrinkToFit() throws(Panic) { try map.shrinkToFit() }
+    public func clear() { map.clear() }
+
+    public func iter() -> Listed<T> { map.keys() }
+    public func intoIter() -> Listed<T> { map.keys() }
+
+    public func drain() -> Listed<T> {
+        let taken = map.keys()
+        map.clear()
+        return taken
+    }
+
+    public func retain(_ keep: (T) throws(Panic) -> Swift.Bool) throws(Panic) {
+        try map.retain { (value: T, _: MutRef<()>) throws(Panic) in try keep(value) }
+    }
+
+    public func extend(_ values: Iter<T>) throws(Panic) {
+        let (hint, _) = try values.sizeHint()
+        try map.reserve(isEmpty ? hint : hint / 2 + hint % 2)
+        while let value = try values.next() {
+            _ = try insert(value)
+        }
+    }
+
+    /// The values not in `other`, each asked of it as the iterator reaches it.
+    public func difference(_ other: HashSet<T, S>) -> FilterIter<T> {
+        FilterIter(iter()) { (value: T) throws(Panic) in !(try other.contains(value)) }
+    }
+
+    public func symmetricDifference(_ other: HashSet<T, S>) -> ChainIter<T> {
+        ChainIter(difference(other), other.difference(self))
+    }
+
+    /// The values of the smaller set that the other holds.
+    public func intersection(_ other: HashSet<T, S>) -> FilterIter<T> {
+        let (iterated, asked) = len <= other.len ? (self, other) : (other, self)
+        return FilterIter(iterated.iter()) { (value: T) throws(Panic) in try asked.contains(value) }
+    }
+
+    /// The values of the larger set, then those of the smaller it does not hold.
+    public func union(_ other: HashSet<T, S>) -> ChainIter<T> {
+        len >= other.len ? ChainIter(iter(), other.difference(self)) : ChainIter(other.iter(), difference(other))
+    }
+
+    public func isDisjoint(_ other: HashSet<T, S>) throws(Panic) -> Swift.Bool {
+        let (iterated, asked) = len <= other.len ? (self, other) : (other, self)
+        for value in iterated.map.entries where try asked.contains(value.key) { return false }
+        return true
+    }
+
+    public func isSubset(_ other: HashSet<T, S>) throws(Panic) -> Swift.Bool {
+        if len > other.len { return false }
+        for value in map.entries where !(try other.contains(value.key)) { return false }
+        return true
+    }
+
+    public func isSuperset(_ other: HashSet<T, S>) throws(Panic) -> Swift.Bool {
+        try other.isSubset(self)
+    }
+}
+
+extension HashSet where S == RandomState {
+    public static func new<Hashing: HashWitness, Comparing: PartialEqWitness>(
+        _ hashing: Hashing.Type, _ comparing: Comparing.Type, _ size: Swift.Int?, _ group: TableGroup
+    ) throws(Panic) -> HashSet<T, RandomState>
+    where Hashing.Value == T, Comparing.Value == T, Comparing.Other == T {
+        HashSet(try .new(hashing, comparing, size, group))
+    }
+
+    public static func withCapacity<Hashing: HashWitness, Comparing: PartialEqWitness>(
+        _ capacity: Swift.UInt, _ hashing: Hashing.Type, _ comparing: Comparing.Type, _ size: Swift.Int?,
+        _ group: TableGroup
+    ) throws(Panic) -> HashSet<T, RandomState>
+    where Hashing.Value == T, Comparing.Value == T, Comparing.Other == T {
+        HashSet(try .withCapacity(capacity, hashing, comparing, size, group))
+    }
+}
+
+extension HashSet {
+    /// Each value in the order the set iterates, as `debug_set` writes them.
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
+        public typealias Value = HashSet<T, S>
+
+        public static func fmt(_ value: HashSet<T, S>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            let set = try DebugList(formatter, open: "{", close: "}")
+            for entry in value.map.entries {
+                try set.entry(DynDebug { (inner) throws(Panic) -> FmtResult in try Element.fmt(entry.key, inner) })
+            }
+            return try set.finish()
+        }
+    }
+
+    /// Equal where both hold as many values and the other holds each of this one's.
+    public enum PartialEq: PartialEqWitness {
+        public typealias Value = HashSet<T, S>
+        public typealias Other = HashSet<T, S>
+
+        public static func eq(_ value: HashSet<T, S>, _ other: HashSet<T, S>) throws(Panic) -> Swift.Bool {
+            if value.len != other.len { return false }
+            return try value.isSubset(other)
+        }
+    }
+
+    public enum Clone<Element: CloneWitness, State: CloneWitness>: CloneWitness
+    where Element.Value == T, State.Value == S {
+        public typealias Value = HashSet<T, S>
+
+        public static func clone(_ value: HashSet<T, S>) throws(Panic) -> HashSet<T, S> {
+            HashSet(try HashMap<T, (), S>.Clone<Element, Copied<()>, State>.clone(value.map))
+        }
+    }
+}

@@ -284,7 +284,7 @@ impl<'ir> Lowering<'ir, '_> {
             | IterFunction::CollectUnit
             | IterFunction::CollectOptionUnit
             | IterFunction::CollectResultUnit => {
-                return self.gathered(iterator, output, &receiver.ty, span);
+                return self.gathered(iterator, output, &receiver.ty, None, span);
             }
             IterFunction::Cycle => {
                 return self

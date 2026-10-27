@@ -1,0 +1,257 @@
+/// `btree_map::Entry`: made by one search, which every operation on the entry builds on, so an
+/// entry compares its key with the map's keys once, as Rust's does.
+public final class BTreeEntry<K, V> {
+    let map: BTreeMap<K, V>
+    let given: K
+    /// The pair of an occupied entry.
+    let kv: TreeHandle<K, V>?
+    /// Where a vacant entry inserts; nil where the map has no tree yet.
+    let edge: TreeHandle<K, V>?
+
+    init(_ map: BTreeMap<K, V>, _ given: K, _ kv: TreeHandle<K, V>?, _ edge: TreeHandle<K, V>?) {
+        self.map = map
+        self.given = given
+        self.kv = kv
+        self.edge = edge
+    }
+
+    public var key: K { kv?.key ?? given }
+
+    func inserted(_ value: V) -> MutRef<V> {
+        BTreeMap.place(map.insert(at: edge, given, value))
+    }
+
+    /// The entry's value, or `value` inserted; an occupied entry drops `value`.
+    public func orInsert(_ value: V) throws(Panic) -> MutRef<V> {
+        guard let kv else { return inserted(value) }
+        try map.drops.dropValue(value)
+        return BTreeMap.place(kv)
+    }
+
+    public func orInsertWith(_ make: () throws(Panic) -> V) throws(Panic) -> MutRef<V> {
+        guard let kv else { return inserted(try make()) }
+        return BTreeMap.place(kv)
+    }
+
+    public func orInsertWithKey(_ make: (K) throws(Panic) -> V) throws(Panic) -> MutRef<V> {
+        guard let kv else { return inserted(try make(given)) }
+        return BTreeMap.place(kv)
+    }
+
+    public func orDefault<Making: DefaultWitness>(_ making: Making.Type) throws(Panic) -> MutRef<V>
+    where Making.Value == V {
+        try orInsertWith { () throws(Panic) in try Making.default() }
+    }
+
+    public func andModify(_ modify: (MutRef<V>) throws(Panic) -> Void) throws(Panic) -> BTreeEntry<K, V> {
+        if let kv { try modify(BTreeMap.place(kv)) }
+        return self
+    }
+
+    /// `and_modify` of a value that is an object, which a `&mut` of is the object.
+    public func andModifyObject(_ modify: (V) throws(Panic) -> Void) throws(Panic) -> BTreeEntry<K, V> {
+        if let kv { try modify(kv.value) }
+        return self
+    }
+}
+
+extension BTreeMap {
+    /// The entry of `key`: an occupied one drops `key`, as does a comparison that panics.
+    public func entry(_ key: K) throws(Panic) -> BTreeEntry<K, V> {
+        let found = try searching(key) { () throws(Panic) in try drops.dropKey(key) }
+        switch found {
+        case .kv(let kv):
+            try drops.dropKey(key)
+            return BTreeEntry(self, key, kv, nil)
+        case .edge(let edge): return BTreeEntry(self, key, nil, edge)
+        case nil: return BTreeEntry(self, key, nil, nil)
+        }
+    }
+
+    /// `FromIterator` and `From<[(K, V); N]>`: the pairs sorted stably by key, then taken in
+    /// order, of equal keys the last (`bulk_build_from_sorted_iter`), and pushed into the tree in
+    /// order, which shapes it.
+    public static func gathered<Ordered: OrdWitness, Comparing: PartialEqWitness>(
+        _ items: Iter<(K, V)>, _ ordered: Ordered.Type, _ comparing: Comparing.Type, _ layout: SortLayout,
+        _ drops: EntryDrops<K, V> = .none
+    ) throws(Panic) -> BTreeMap<K, V> where Ordered.Value == K, Comparing.Value == K, Comparing.Other == K {
+        var pairs: [(K, V)] = []
+        while let pair = try items.next() { pairs.append(pair) }
+        let map = new(ordered, drops)
+        let kept = try sortedDistinct(
+            pairs,
+            { (left: (K, V), right: (K, V)) throws(Panic) in try Ordered.cmp(left.0, right.0) == .Less },
+            { (left: (K, V), right: (K, V)) throws(Panic) in try Comparing.ne(left.0, right.0) },
+            layout, { (pair: (K, V)) throws(Panic) in try drops.dropPair(pair.0, pair.1) })
+        if kept.isEmpty { return map }
+        let (root, length) = TreeNode<K, V>(height: 0).bulkPush(kept)
+        map.root = root
+        map.length = length
+        return map
+    }
+
+    /// Moves every pair of `other` into this map, as `merge` does for `append`: a cursor goes
+    /// through this map once, comparing its next key with each key of `other` in turn, and
+    /// inserts before it or, for an equal key, takes the new value and drops the old, keeping its
+    /// own key.
+    public func append(_ other: BTreeMap<K, V>) throws(Panic) {
+        if other.length == 0 { return }
+        guard let tree = root, length > 0 else {
+            swap(with: other)
+            return
+        }
+        let taken = other.pairs
+        other.forget()
+        try Appending(self, taken).merged(tree)
+    }
+}
+
+/// An `append` under way: the pairs merged in, and the first key merged, a local of the whole
+/// merge, which is kept to the end when it equals a key of the map.
+final class Appending<K, V> {
+    let map: BTreeMap<K, V>
+    let taken: [(K, V)]
+    var firstKey: K? = nil
+    var index = 0
+
+    init(_ map: BTreeMap<K, V>, _ taken: [(K, V)]) {
+        self.map = map
+        self.taken = taken
+    }
+
+    var drops: EntryDrops<K, V> { map.drops }
+
+    /// Drops the pairs not merged from `from` on and the first key: a panic while the first pair
+    /// is merged drops it before the pairs not merged; one in the loop over the others drops them
+    /// first.
+    func dropRest(_ from: Swift.Int) throws(Panic) {
+        let dropFirst = { () throws(Panic) in if let held = self.firstKey { try self.drops.dropKey(held) } }
+        let dropOthers = { () throws(Panic) in try self.drops.dropPairs(Array(self.taken.dropFirst(from))) }
+        if from == 1 {
+            try Panics.withCleanup(dropFirst, dropOthers)
+        } else {
+            try Panics.withCleanup(dropOthers, dropFirst)
+        }
+    }
+
+    /// Runs `step`; a comparison in it that panics drops the pair being merged, its value
+    /// first, then those after.
+    func comparing<Result>(_ step: () throws(Panic) -> Result) throws(Panic) -> Result {
+        do {
+            return try step()
+        } catch let panic {
+            let (key, value) = taken[index]
+            Panics.unwinding(panic) { () throws(Panic) in
+                try Panics.withCleanup({ () throws(Panic) in try self.drops.dropValue(value) }) { () throws(Panic) in
+                    try Panics.withCleanup({ () throws(Panic) in try self.drops.dropKey(key) }) { () throws(Panic) in
+                        try self.dropRest(self.index + 1)
+                    }
+                }
+            }
+            throw panic
+        }
+    }
+
+    func merged(_ tree: TreeNode<K, V>) throws(Panic) {
+        let compare = map.compare
+        var cursor = try comparing { () throws(Panic) in try tree.lowerBound(.included(taken[0].0), compare) }
+        while index < taken.count {
+            let (key, value) = taken[index]
+            // The cursor is at the first key not less than the first key merged: one that
+            // compares less there is a broken order, which Rust's cursor reports as unreachable.
+            let first = index == 0
+            while true {
+                guard let next = cursor.nextKv() else {
+                    let kv = map.insert(at: cursor, key, value)
+                    cursor = TreeHandle(node: kv.node, index: kv.index + 1)
+                    break
+                }
+                let ordering = try comparing { () throws(Panic) in try compare(next.key, key) }
+                if ordering == .Equal {
+                    let removed = map.remove(at: next)
+                    // The old value goes in the closure that picks the new one. When its
+                    // destructor panics the new value is lost with the closure's return, then this
+                    // map's key and the merged key go, and the pairs not merged yet.
+                    do {
+                        try drops.dropValue(removed.value)
+                    } catch let panic {
+                        if first { firstKey = key }
+                        let at = index
+                        Panics.unwinding(panic) { () throws(Panic) in
+                            try Panics.withCleanup({ () throws(Panic) in try self.drops.dropKey(removed.key) }) {
+                                () throws(Panic) in
+                                try Panics.withCleanup({ () throws(Panic) in
+                                    if !first { try self.drops.dropKey(key) }
+                                }) { () throws(Panic) in try self.dropRest(at + 1) }
+                            }
+                        }
+                        throw panic
+                    }
+                    cursor = map.insert(at: removed.position, removed.key, value)
+                    if first {
+                        firstKey = key
+                        break
+                    }
+                    do {
+                        try drops.dropKey(key)
+                    } catch let panic {
+                        let at = index
+                        Panics.unwinding(panic) { () throws(Panic) in try self.dropRest(at + 1) }
+                        throw panic
+                    }
+                    break
+                }
+                if ordering == .Greater {
+                    let kv = map.insert(at: cursor, key, value)
+                    cursor = TreeHandle(node: kv.node, index: kv.index + 1)
+                    break
+                }
+                if first {
+                    try comparing { () throws(Panic) in
+                        try Panics.raise("internal error: entered unreachable code: Cursor's peek_next should return None.")
+                    }
+                }
+                cursor = next.nextLeafEdge()
+            }
+            index += 1
+        }
+        if let held = firstKey { try drops.dropKey(held) }
+    }
+}
+
+/// The values sorted stably by `isLess`, then those `differ` keeps: of each run of equal ones the
+/// last (`DedupSortedIter`), the others dropped as they are passed. A panic while they are sorted
+/// drops them all; one while two are compared for equality drops the one it was taking, those
+/// not yet looked at, then the one it peeked at, and leaks those already kept, as Rust's
+/// unfinished tree does.
+func sortedDistinct<T>(
+    _ values: [T], _ isLess: @escaping (T, T) throws(Panic) -> Swift.Bool,
+    _ differ: (T, T) throws(Panic) -> Swift.Bool, _ layout: SortLayout, _ dropValue: (T) throws(Panic) -> Void
+) throws(Panic) -> [T] {
+    var sorted = values
+    do {
+        try stableSort(&sorted, 0, sorted.count, isLess, layout)
+    } catch let panic {
+        let left = sorted
+        Panics.unwinding(panic) { () throws(Panic) in try Panics.dropAll(left, dropValue) }
+        throw panic
+    }
+    var kept: [T] = []
+    for index in sorted.indices {
+        let next = sorted[index]
+        if index + 1 == sorted.count {
+            kept.append(next)
+            break
+        }
+        let distinct: Swift.Bool
+        do {
+            distinct = try differ(next, sorted[index + 1])
+        } catch let panic {
+            let left = [next] + sorted[(index + 2)...] + [sorted[index + 1]]
+            Panics.unwinding(panic) { () throws(Panic) in try Panics.dropAll(left, dropValue) }
+            throw panic
+        }
+        if distinct { kept.append(next) } else { try dropValue(next) }
+    }
+    return kept
+}

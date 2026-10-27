@@ -5,6 +5,7 @@
 use rydshift_ir::call::{CallItem, Proof, ProofSource, StdTraitMethodName, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::Param;
+use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{SpanId, TargetId};
 use rydshift_ir::types::Type;
@@ -204,10 +205,11 @@ impl<'ir> Lowering<'ir, '_> {
                 let vector = self.spill(value, out);
                 Some(Iterated::Places(vector))
             }
-            // An iterator of the runtime's, an option's, and what an iterator of the crate's
-            // gives through an adapter, are stepped by the runtime.
+            // An iterator of the runtime's, an option's, a collection's, and what an iterator of
+            // the crate's gives through an adapter, are stepped by the runtime.
             (_, ty)
                 if yielded(ty.peel_references()).is_some()
+                    || CollectionKind::of(ty).is_some()
                     || matches!(ty.peel_references(), Type::Std(StdType::Option, _)) =>
             {
                 let value = self.value(iterable, out)?;

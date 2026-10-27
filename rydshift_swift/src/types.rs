@@ -3,7 +3,7 @@
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParam, GenericParamId};
 use rydshift_ir::std_item::fmt::FmtTrait;
-use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::std_item::{EntryVariant, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{FloatType, IntType, Type};
 
@@ -102,7 +102,16 @@ pub(crate) fn changed_in_place(ty: &Type) -> bool {
     matches!(
         ty,
         Type::Std(
-            StdType::Box | StdType::Formatter | StdType::String | StdType::Vec,
+            StdType::Box
+                | StdType::Formatter
+                | StdType::String
+                | StdType::Vec
+                | StdType::HashMap
+                | StdType::HashSet
+                | StdType::VecDeque
+                | StdType::BTreeMap
+                | StdType::BTreeSet
+                | StdType::BinaryHeap,
             _
         )
     ) || yielded(ty).is_some()
@@ -133,6 +142,13 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         }),
         StdType::Chars | StdType::CharToLowercase | StdType::CharToUppercase => Some(Type::Char),
         StdType::Range | StdType::RangeInclusive => first.filter(|bound| stepped(bound)).cloned(),
+        // A map's iterators borrow or give up its keys and values, which a borrow of is the
+        // value it borrows.
+        StdType::HashMapIter | StdType::HashMapIntoIter | StdType::BTreeMapRange => {
+            Some(Type::Tuple(arguments.iter().take(2).cloned().collect()))
+        }
+        StdType::MapKeys => first.cloned(),
+        StdType::MapValues => arguments.get(1).cloned(),
         StdType::Option
         | StdType::Result
         | StdType::String
@@ -208,11 +224,6 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::VecDeque
         | StdType::BinaryHeap
         | StdType::Reverse
-        | StdType::HashMapIntoIter
-        | StdType::HashMapIter
-        | StdType::MapValues
-        | StdType::MapKeys
-        | StdType::BTreeMapRange
         | StdType::HashEntry(_)
         | StdType::BTreeEntry(_)
         | StdType::RangeTo
@@ -328,15 +339,11 @@ impl SwiftCodegen<'_> {
             }
             Type::Std(StdType::Option, arguments) => SwiftType::Named {
                 path: vec!["Swift".to_owned(), "Optional".to_owned()],
-                arguments: arguments
-                    .iter()
-                    .map(|argument| self.swift_type(argument, span))
-                    .collect::<Option<_>>()?,
+                arguments: self.swift_types(arguments, span)?,
             },
-            Type::Std(StdType::Result, arguments) => Runtime::RustResult.ty(arguments
-                .iter()
-                .map(|argument| self.swift_type(argument, span))
-                .collect::<Option<_>>()?),
+            Type::Std(StdType::Result, arguments) => {
+                Runtime::RustResult.ty(self.swift_types(arguments, span)?)
+            }
             Type::Std(StdType::Formatter, _) => Runtime::Formatter.ty(Vec::new()),
             Type::Std(StdType::String, _) => Runtime::RustString.ty(Vec::new()),
             Type::Std(StdType::Vec, arguments) => Runtime::Vec.ty(arguments
@@ -359,6 +366,34 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::CharTryFromError, _) => Runtime::CharTryFromError.ty(Vec::new()),
             Type::Std(StdType::Ordering, _) => Runtime::Ordering.ty(Vec::new()),
             Type::Std(StdType::DefaultHasher, _) => Runtime::DefaultHasher.ty(Vec::new()),
+            Type::Std(StdType::RandomState, _) => Runtime::RandomState.ty(Vec::new()),
+            Type::Std(StdType::BuildHasherDefault, arguments) => {
+                Runtime::BuildHasherDefault.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::HashMap, arguments) => {
+                Runtime::HashMap.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::HashSet, arguments) => {
+                Runtime::HashSet.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::VecDeque, arguments) => {
+                Runtime::VecDeque.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::BTreeMap, arguments) => {
+                Runtime::BTreeMap.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::BTreeSet, arguments) => {
+                Runtime::BTreeSet.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::BinaryHeap, arguments) => {
+                Runtime::BinaryHeap.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::BTreeEntry(EntryVariant::Entry), arguments) => {
+                Runtime::BTreeEntry.ty(self.swift_types(arguments, span)?)
+            }
+            Type::Std(StdType::HashEntry(EntryVariant::Entry), arguments) => {
+                Runtime::HashEntry.ty(self.swift_types(arguments, span)?)
+            }
             Type::TraitObject(object)
                 if object.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)) =>
             {
@@ -411,6 +446,11 @@ impl SwiftCodegen<'_> {
             }
             Type::Host(_) => return self.unsupported(span, "a type of the platform"),
         })
+    }
+
+    /// The Swift types of `types`, in their order.
+    fn swift_types(&self, types: &[Type], span: Option<SpanId>) -> Option<Vec<SwiftType>> {
+        types.iter().map(|ty| self.swift_type(ty, span)).collect()
     }
 
     /// The Swift type of a function of `params` giving `output`, which may panic.

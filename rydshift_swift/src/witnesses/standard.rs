@@ -115,14 +115,12 @@ impl SwiftCodegen<'_> {
                 }
                 Witnessed::Clone
                 | Witnessed::Hash
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
                 | Witnessed::Format(FmtTrait::Display | FmtTrait::Debug) => {
                     primitive(Runtime::RustString)
                 }
-                Witnessed::Format(_)
-                | Witnessed::Copy
-                | Witnessed::PartialOrd
-                | Witnessed::Ord
-                | Witnessed::Hasher => {
+                Witnessed::Format(_) | Witnessed::Copy | Witnessed::Hasher => {
                     return unsupported();
                 }
             },
@@ -141,6 +139,34 @@ impl SwiftCodegen<'_> {
                     return unsupported();
                 }
             },
+            Type::Std(StdType::VecDeque, _) => match witnessed {
+                Witnessed::Format(FmtTrait::Debug)
+                | Witnessed::PartialEq
+                | Witnessed::Clone
+                | Witnessed::Hash => self
+                    .swift_type(ty, Some(span))?
+                    .member(name, vec![nested(0)?]),
+                Witnessed::Format(_)
+                | Witnessed::Copy
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hasher => return unsupported(),
+            },
+            Type::Std(StdType::BTreeMap, arguments) => {
+                return self.tree_map_witness(witnessed, ty, arguments, proof, span);
+            }
+            Type::Std(StdType::BTreeSet | StdType::BinaryHeap, arguments) => {
+                return self.element_witness(witnessed, ty, arguments, proof, span);
+            }
+            Type::Std(StdType::HashMap, arguments) => {
+                return self.map_witness(witnessed, ty, arguments, proof, span);
+            }
+            Type::Std(StdType::HashSet, arguments) => {
+                return self.set_witness(witnessed, ty, arguments, proof, span);
+            }
+            Type::Std(StdType::RandomState | StdType::BuildHasherDefault, _) => {
+                return self.state_witness(witnessed, ty, span);
+            }
             // `DefaultHasher` is a value, copied by Swift's copy of it.
             Type::Std(StdType::DefaultHasher, _) => match witnessed {
                 Witnessed::Hasher => primitive(Runtime::DefaultHasher),
@@ -361,7 +387,14 @@ impl SwiftCodegen<'_> {
             Type::Unit => named(Runtime::Unit),
             Type::Std(StdType::String, _) => named(Runtime::RustString),
             Type::Std(StdType::DefaultHasher, _) => named(Runtime::DefaultHasher),
-            Type::Std(StdType::Vec | StdType::Option, _) => self
+            Type::Std(StdType::RandomState, _) => named(Runtime::RandomState),
+            Type::Std(StdType::BTreeMap | StdType::BTreeSet, arguments) => {
+                return self.tree_default_witness(ty, arguments, proof, span);
+            }
+            Type::Std(
+                StdType::Vec | StdType::Option | StdType::BuildHasherDefault | StdType::VecDeque,
+                _,
+            ) => self
                 .swift_type(ty, Some(span))?
                 .member("Default", Vec::new()),
             Type::Std(StdType::Box, _) => {
@@ -427,6 +460,9 @@ impl SwiftCodegen<'_> {
                 vec![self.swift_type(ty, Some(span))?],
             )),
             // Swift orders scalars by their values, as Rust orders `char`s.
+            Witnessed::PartialOrd | Witnessed::Ord if runtime == Runtime::Str => {
+                Some(runtime_type(runtime, Vec::new()).member(witnessed.name(), Vec::new()))
+            }
             Witnessed::PartialOrd | Witnessed::Ord if runtime == Runtime::Char => Some(
                 runtime_type(Runtime::Ordered, vec![self.swift_type(ty, Some(span))?]),
             ),
@@ -434,6 +470,10 @@ impl SwiftCodegen<'_> {
                 Some(span),
                 &format!("the standard library's `{}` of this type", witnessed.name()),
             ),
+            // A unit, which Swift does not compare, is equal to every other.
+            Witnessed::PartialEq if runtime == Runtime::Unit => {
+                Some(runtime_type(runtime, Vec::new()).member(witnessed.name(), Vec::new()))
+            }
             Witnessed::PartialEq => Some(runtime_type(
                 Runtime::Primitive,
                 vec![self.swift_type(ty, Some(span))?],

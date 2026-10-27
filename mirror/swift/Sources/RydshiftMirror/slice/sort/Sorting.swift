@@ -1,0 +1,129 @@
+/// The sorts, selection and sortedness checks of a slice, each comparing as its Rust method does:
+/// `sort` by `PartialOrd::lt`, `sort_by` by the closure giving `Less`, `sort_by_key` by `lt` of
+/// two keys, made for every comparison.
+public enum Sorts {
+    static func ordered<T, Ordered: PartialOrdWitness>(_ ordering: Ordered.Type) -> IsLess<T>
+    where Ordered.Value == T, Ordered.Other == T {
+        { (left: T, right: T) throws(Panic) in try Ordered.lt(left, right) }
+    }
+
+    static func byOrdering<T>(_ compare: @escaping (T, T) throws(Panic) -> Ordering) -> IsLess<T> {
+        { (left: T, right: T) throws(Panic) in try compare(left, right) == .Less }
+    }
+
+    /// `|a, b| f(a).lt(&f(b))`: the left key made first.
+    static func byKey<T, K, Ordered: PartialOrdWitness>(
+        _ key: @escaping (T) throws(Panic) -> K, _ ordering: Ordered.Type
+    ) -> IsLess<T> where Ordered.Value == K, Ordered.Other == K {
+        { (left: T, right: T) throws(Panic) in
+            let leftKey = try key(left)
+            return try Ordered.lt(leftKey, try key(right))
+        }
+    }
+
+    public static func sort<T, Ordered: PartialOrdWitness>(
+        _ values: inout [T], _ ordering: Ordered.Type, _ layout: SortLayout
+    ) throws(Panic) where Ordered.Value == T, Ordered.Other == T {
+        try stableSort(&values, 0, values.count, ordered(ordering), layout)
+    }
+
+    public static func sortBy<T>(
+        _ values: inout [T], _ compare: @escaping (T, T) throws(Panic) -> Ordering,
+        _ layout: SortLayout
+    ) throws(Panic) {
+        try stableSort(&values, 0, values.count, byOrdering(compare), layout)
+    }
+
+    public static func sortByKey<T, K, Ordered: PartialOrdWitness>(
+        _ values: inout [T], _ key: @escaping (T) throws(Panic) -> K, _ ordering: Ordered.Type,
+        _ layout: SortLayout
+    ) throws(Panic) where Ordered.Value == K, Ordered.Other == K {
+        try stableSort(&values, 0, values.count, byKey(key, ordering), layout)
+    }
+
+    public static func sortUnstable<T, Ordered: PartialOrdWitness>(
+        _ values: inout [T], _ ordering: Ordered.Type, _ layout: SortLayout
+    ) throws(Panic) where Ordered.Value == T, Ordered.Other == T {
+        try unstableSort(&values, 0, values.count, ordered(ordering), layout)
+    }
+
+    public static func sortUnstableBy<T>(
+        _ values: inout [T], _ compare: @escaping (T, T) throws(Panic) -> Ordering,
+        _ layout: SortLayout
+    ) throws(Panic) {
+        try unstableSort(&values, 0, values.count, byOrdering(compare), layout)
+    }
+
+    public static func sortUnstableByKey<T, K, Ordered: PartialOrdWitness>(
+        _ values: inout [T], _ key: @escaping (T) throws(Panic) -> K, _ ordering: Ordered.Type,
+        _ layout: SortLayout
+    ) throws(Panic) where Ordered.Value == K, Ordered.Other == K {
+        try unstableSort(&values, 0, values.count, byKey(key, ordering), layout)
+    }
+
+    /// `select_nth_unstable`: the element that belongs at `index` put there.
+    public static func selectNthUnstable<T, Ordered: PartialOrdWitness>(
+        _ values: inout [T], _ index: Swift.UInt, _ ordering: Ordered.Type, _ layout: SortLayout
+    ) throws(Panic) where Ordered.Value == T, Ordered.Other == T {
+        try partitionAtIndex(&values, 0, values.count, Swift.Int(clamping: index), ordered(ordering), layout)
+    }
+
+    /// `sort_by_cached_key`: every key made once, in order, beside its position; the pairs sorted
+    /// unstably, `layout` being the pair's; the slice permuted to match. The keys are dropped with
+    /// the pairs, by `dropKey`, in the order the pairs are in when the sort ends or panics.
+    public static func sortByCachedKey<T, K, Ordered: PartialOrdWitness>(
+        _ values: inout [T], _ key: (T) throws(Panic) -> K, _ ordering: Ordered.Type, _ narrow: SortLayout,
+        _ wide: SortLayout, _ dropKey: (K) -> Void = { (_: K) in }
+    ) throws(Panic) where Ordered.Value == K, Ordered.Other == K {
+        let length = values.count
+        if length < 2 { return }
+        // A key and a `u32` position, where that pair is smaller than a key and a `usize` one.
+        let layout = narrow.size < wide.size ? narrow : wide
+        var indices: [(K, Swift.Int)] = []
+        indices.reserveCapacity(length)
+        defer { for pair in indices { dropKey(pair.0) } }
+        for index in 0..<length { indices.append((try key(values[index]), index)) }
+        // A pair's `lt` chains the key's `partial_cmp`, then compares the positions.
+        try unstableSort(&indices, 0, length, { (left: (K, Swift.Int), right: (K, Swift.Int)) throws(Panic) in
+            let order = try Ordered.partialCmp(left.0, right.0)
+            return order == .Equal ? left.1 < right.1 : order == .Less
+        }, layout)
+        for index in 0..<length {
+            var source = indices[index].1
+            while source < index { source = indices[source].1 }
+            indices[index].1 = source
+            values.swapAt(index, source)
+        }
+    }
+
+    static let isSortedChunk = 33
+
+    /// `is_sorted`: by `le` of each pair, in chunks whose every pair is compared.
+    public static func isSorted<T, Ordered: PartialOrdWitness>(
+        _ values: [T], _ ordering: Ordered.Type
+    ) throws(Panic) -> Swift.Bool where Ordered.Value == T, Ordered.Other == T {
+        let length = values.count
+        func windows(_ from: Swift.Int, _ to: Swift.Int) throws(Panic) -> Swift.Bool {
+            var index = from
+            while index + 1 < to {
+                if !(try Ordered.le(values[index], values[index + 1])) { return false }
+                index += 1
+            }
+            return true
+        }
+        if length < isSortedChunk { return try windows(0, length) }
+        var chunk = 0
+        while chunk < length - isSortedChunk {
+            var sorted = true
+            var index = chunk
+            while index + 1 < chunk + isSortedChunk {
+                let ordered = try Ordered.le(values[index], values[index + 1])
+                sorted = ordered && sorted
+                index += 1
+            }
+            if !sorted { return false }
+            chunk += isSortedChunk - 1
+        }
+        return try windows(chunk, length)
+    }
+}

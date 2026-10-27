@@ -47,6 +47,8 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kerne
 # The Swift runtime's floats as text, against Rust's, over the bit patterns `test:text` checks.
 "test:text-swift" = { cmd = "target/release/float_text_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release FloatText", depends-on = ["build:float-text-oracle"] }
 "test:sorts" = { cmd = "deno run -A mirror/kernel/sorts.ts", depends-on = ["build:sort-oracle"] }
+"test:sorts-swift" = { cmd = "target/release/sort_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release Sorts", depends-on = ["build:sort-oracle"] }
+"test:btrees-swift" = { cmd = "target/release/btree_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release BTrees", depends-on = ["build:btree-oracle"] }
 "test:btrees" = { cmd = "deno run -A mirror/kernel/btrees.ts", depends-on = ["build:btree-oracle"] }
 "generate:unicode" = { cmd = "deno run -A mirror/kernel/generate-unicode.ts", depends-on = ["build:kernel"] }
 "test:unit" = { cmd = "cargo test --workspace", depends-on = ["build:compiler"] }

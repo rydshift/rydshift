@@ -1,0 +1,224 @@
+/// `VecDeque<T>`: its elements in a ring the deque alone holds, from `head` on, wrapping round.
+/// A move of a deque shares the object, so a `&mut` of a deque is the deque itself.
+public final class VecDeque<T> {
+    var ring: [T?]
+    var head = 0
+    var count = 0
+
+    init(ring: [T?], count: Swift.Int) {
+        self.ring = ring
+        self.count = count
+    }
+
+    /// `VecDeque::new`.
+    public convenience init() {
+        self.init(ring: [], count: 0)
+    }
+
+    /// `VecDeque::with_capacity`.
+    public static func withCapacity(_ capacity: Swift.UInt) -> VecDeque<T> {
+        VecDeque(ring: [T?](repeating: nil, count: Swift.Int(clamping: capacity)), count: 0)
+    }
+
+    /// A deque of `elements` in their order: `From` of an array or a vector, and `collect`.
+    public convenience init(elements: [T]) {
+        self.init(ring: elements.map { (element: T) -> T? in element }, count: elements.count)
+    }
+
+    /// A deque of each item of `items`.
+    public static func gathered(_ items: Iter<T>) throws(Panic) -> VecDeque<T> {
+        let deque = VecDeque<T>()
+        try deque.extend(items)
+        return deque
+    }
+
+    /// Where the element `index` from the front is in the ring.
+    func slot(_ index: Swift.Int) -> Swift.Int {
+        let position = head + index
+        return position < ring.count ? position : position - ring.count
+    }
+
+    /// The element `index` from the front, which there is.
+    func element(_ index: Swift.Int) -> T {
+        guard let held = ring[slot(index)] else { preconditionFailure("a deque's element is missing") }
+        return held
+    }
+
+    /// The elements, front to back.
+    public var elements: [T] {
+        (0..<count).map(element)
+    }
+
+    /// Makes room for one more, the ring unwound into a larger one.
+    func grow() {
+        guard count == ring.count else { return }
+        var larger = [T?](repeating: nil, count: Swift.max(4, ring.count * 2))
+        for index in 0..<count { larger[index] = ring[slot(index)] }
+        ring = larger
+        head = 0
+    }
+
+    public var len: Swift.UInt { Swift.UInt(count) }
+    public var isEmpty: Swift.Bool { count == 0 }
+
+    public func pushBack(_ value: T) {
+        grow()
+        ring[slot(count)] = value
+        count += 1
+    }
+
+    public func pushFront(_ value: T) {
+        grow()
+        head = head == 0 ? ring.count - 1 : head - 1
+        ring[head] = value
+        count += 1
+    }
+
+    public func popBack() -> T? {
+        guard count > 0 else { return nil }
+        count -= 1
+        let index = slot(count)
+        defer { ring[index] = nil }
+        return ring[index]
+    }
+
+    public func popFront() -> T? {
+        guard count > 0 else { return nil }
+        let taken = ring[head]
+        ring[head] = nil
+        head = slot(1)
+        count -= 1
+        if count == 0 { head = 0 }
+        return taken
+    }
+
+    public func front() -> T? { count > 0 ? element(0) : nil }
+    public func back() -> T? { count > 0 ? element(count - 1) : nil }
+
+    public func get(_ index: Swift.UInt) -> T? {
+        index < count ? element(Swift.Int(index)) : nil
+    }
+
+    /// The place of the element `index` from the front, which there is.
+    public func place(_ index: Swift.Int) -> MutRef<T> {
+        MutRef(get: { self.element(index) }, set: { (written: T) in self.ring[self.slot(index)] = written })
+    }
+
+    public func getMut(_ index: Swift.UInt) -> MutRef<T>? {
+        index < count ? place(Swift.Int(index)) : nil
+    }
+
+    /// `Index`: the element `index` from the front, which there must be.
+    public func index(_ index: Swift.UInt) throws(Panic) -> T {
+        guard let held = get(index) else { try Panics.raise("out of bounds access") }
+        return held
+    }
+
+    /// `IndexMut`: the place of the element `index` from the front, which there must be.
+    public func indexMut(_ index: Swift.UInt) throws(Panic) -> MutRef<T> {
+        guard let held = getMut(index) else { try Panics.raise("out of bounds access") }
+        return held
+    }
+
+    public func iter() -> Elements<T> { Elements(elements, .coercible) }
+
+    public func iterMut() -> Elements<MutRef<T>> { Elements((0..<count).map(place), .coercible) }
+
+    public func intoIter() -> Elements<T> { Elements(elements, .sequential) }
+
+    /// Whether an element is equal to `value`, each asked of the element, front to back.
+    public func contains<Comparing: PartialEqWitness>(_ value: T, _ comparing: Comparing.Type) throws(Panic) -> Swift.Bool
+    where Comparing.Value == T, Comparing.Other == T {
+        for index in 0..<count where try Comparing.eq(element(index), value) { return true }
+        return false
+    }
+
+    public func truncate(_ length: Swift.UInt) {
+        guard length < count else { return }
+        for index in Swift.Int(length)..<count { ring[slot(index)] = nil }
+        count = Swift.Int(length)
+    }
+
+    public func clear() {
+        truncate(0)
+        head = 0
+    }
+
+    func swapAt(_ first: Swift.Int, _ second: Swift.Int) {
+        ring.swapAt(slot(first), slot(second))
+    }
+
+    /// Rust's: the elements kept are swapped toward the front past the first one rejected, and
+    /// those rejected are cut off once every element is tested. A panic of `keep` leaves the
+    /// deque as the swaps have left it.
+    public func retain(_ keep: (T) throws(Panic) -> Swift.Bool) throws(Panic) {
+        var kept = 0
+        var current = 0
+        while current < count {
+            let keeps = try keep(element(current))
+            current += 1
+            if !keeps { break }
+            kept += 1
+        }
+        while current < count {
+            if try keep(element(current)) {
+                swapAt(kept, current)
+                kept += 1
+            }
+            current += 1
+        }
+        if current != kept { truncate(Swift.UInt(kept)) }
+    }
+
+    public func extend(_ items: Iter<T>) throws(Panic) {
+        while let item = try items.next() { pushBack(item) }
+    }
+
+    /// The elements from `at` on, moved into a deque of their own.
+    public func splitOff(_ at: Swift.UInt) throws(Panic) -> VecDeque<T> {
+        guard at <= count else { try Panics.raise("`at` out of bounds") }
+        let split = VecDeque(elements: (Swift.Int(at)..<count).map(element))
+        truncate(at)
+        return split
+    }
+
+    /// Moves every element of `other` to the back, leaving `other` empty.
+    public func append(_ other: VecDeque<T>) {
+        for element in other.elements { pushBack(element) }
+        other.clear()
+    }
+
+    public func rotateLeft(_ middle: Swift.UInt) throws(Panic) {
+        guard middle <= count else { try Panics.raise("assertion failed: n <= self.len()") }
+        let rotated = elements
+        let split = Swift.Int(middle)
+        replaceAll(Array(rotated[split...] + rotated[..<split]))
+    }
+
+    public func rotateRight(_ middle: Swift.UInt) throws(Panic) {
+        guard middle <= count else { try Panics.raise("assertion failed: n <= self.len()") }
+        try rotateLeft(len - middle)
+    }
+
+    func replaceAll(_ elements: [T]) {
+        ring = elements.map { (element: T) -> T? in element } + [T?](repeating: nil, count: Swift.max(0, ring.count - elements.count))
+        head = 0
+        count = elements.count
+    }
+
+    /// `mem::replace` of the deque a `&mut` is, and an assignment through one.
+    public func replace(with other: VecDeque<T>) -> VecDeque<T> {
+        let old = VecDeque(ring: ring, count: count)
+        old.head = head
+        ring = other.ring
+        head = other.head
+        count = other.count
+        return old
+    }
+
+    /// `mem::swap` of two deques.
+    public func swap(with other: VecDeque<T>) {
+        let held = replace(with: other)
+        _ = other.replace(with: held)
+    }
+}
