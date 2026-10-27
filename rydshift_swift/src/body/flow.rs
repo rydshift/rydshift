@@ -2,6 +2,7 @@
 
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::operator::BinaryOp;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
@@ -397,6 +398,13 @@ impl<'ir> Lowering<'ir, '_> {
             self.spill(value, out)
         };
         let place = self.place(target, out)?;
+        // `String += &str` pushes the text onto the string, which changes in place.
+        if op == BinaryOp::Add && matches!(target.ty, Type::Std(StdType::String, _)) {
+            out.push(Statement::Expression(
+                place.member("pushStr").call(vec![value]),
+            ));
+            return Some(());
+        }
         let combined = self.combine(op, place.clone(), value, &target.ty, span)?;
         out.push(Statement::Assign {
             target: place,

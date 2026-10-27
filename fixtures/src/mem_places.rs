@@ -63,6 +63,9 @@ pub fn main() {
     let mut text = String::from("before");
     let was = mem::replace(&mut text, String::from("after"));
     text.push('!');
+    text += "?";
+    let suffix = String::from("…");
+    text += &suffix;
     println!("{} {}", was, text);
     let mut left = String::from("l");
     let mut right = String::from("r");
