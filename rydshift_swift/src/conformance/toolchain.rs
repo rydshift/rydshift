@@ -5,8 +5,9 @@ use std::process::Command;
 
 use super::SUPPORT;
 
-/// The oldest Swift the output compiles with: typed throws and `Int128` are Swift 6's.
-const OLDEST: (u32, u32) = (6, 0);
+/// The oldest Swift the output is held to: the conformance suite runs on it, and nothing older
+/// is tested.
+const OLDEST: (u32, u32) = (6, 4);
 
 /// The runtime's package, under the root.
 const RUNTIME_PACKAGE: &str = "mirror/swift";
@@ -54,21 +55,39 @@ fn runtime_build(root: &Path) -> PathBuf {
     root.join(SUPPORT).join("runtime")
 }
 
-/// The directory of the runtime's library, and of its module.
-pub(super) fn runtime(root: &Path) -> (PathBuf, PathBuf) {
-    let release = runtime_build(root).join("release");
-    let modules = release.join("Modules");
-    (release, modules)
+/// `swift build` of the runtime's release build, as `build_runtime` builds it.
+fn swift_build(root: &Path) -> Command {
+    let mut command = Command::new("swift");
+    command
+        .args(["build", "-c", "release"])
+        .arg("--package-path")
+        .arg(root.join(RUNTIME_PACKAGE))
+        .arg("--scratch-path")
+        .arg(runtime_build(root));
+    command
+}
+
+/// The directory of the runtime's library and module, as SwiftPM lays out its build.
+pub(super) fn runtime(root: &Path) -> Result<PathBuf, String> {
+    let output = swift_build(root)
+        .arg("--show-bin-path")
+        .output()
+        .map_err(|error| format!("cannot run swift build: {error}"))?;
+    if !output.status.success() {
+        return Err(format!(
+            "cannot find where the runtime is built\n{}",
+            printed(&output)
+        ));
+    }
+    let text = String::from_utf8(output.stdout)
+        .map_err(|error| format!("swift build named no path: {error}"))?;
+    Ok(PathBuf::from(text.trim()))
 }
 
 /// Builds the runtime, optimized, as every program compiled from the output links it.
 pub(super) fn build_runtime(root: &Path) -> Result<(), String> {
-    let output = Command::new("swift")
-        .args(["build", "-c", "release", "--product", "RydshiftMirror"])
-        .arg("--package-path")
-        .arg(root.join(RUNTIME_PACKAGE))
-        .arg("--scratch-path")
-        .arg(runtime_build(root))
+    let output = swift_build(root)
+        .args(["--product", "RydshiftMirror"])
         .output()
         .map_err(|error| format!("cannot run swift build: {error}"))?;
     if !output.status.success() {
@@ -77,16 +96,17 @@ pub(super) fn build_runtime(root: &Path) -> Result<(), String> {
     Ok(())
 }
 
-/// `swiftc`, optimizing a whole module at once, against the runtime.
-pub(super) fn swiftc(root: &Path) -> Command {
-    let (library, modules) = runtime(root);
+/// `swiftc`, optimizing a whole module at once, against the runtime built in `runtime`. Each
+/// diagnostic is named, which the check tells the warnings it allows from the rest by.
+pub(super) fn swiftc(runtime: &Path) -> Command {
     let mut command = Command::new("swiftc");
     command
         .args(["-O", "-wmo", "-swift-version", "6"])
+        .args(["-Xfrontend", "-debug-diagnostic-names"])
         .arg("-I")
-        .arg(modules)
+        .arg(runtime)
         .arg("-L")
-        .arg(library);
+        .arg(runtime);
     command
 }
 

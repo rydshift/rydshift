@@ -1,4 +1,4 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.4
 // The runtime generated Swift imports: Rust's standard library, as the program uses it.
 
 import PackageDescription

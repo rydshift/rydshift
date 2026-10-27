@@ -109,7 +109,9 @@ code in the parity suite and the vanilla playground.
   only code that knows what generated Swift looks like or what `RydshiftMirror` declares
   (`runtime.rs`). `swift/` is its syntax tree and printer; `body/` lowers a function's body,
   each expression as a value or into where its value goes (`Dest`), Rust's expression blocks,
-  `if`s, `match`es and loops becoming Swift statements; `calls/` generates std calls by family.
+  `if`s, `match`es and loops becoming Swift statements, and what an expression statement declares
+  a `do` of its own, as its temporaries end with it (Swift type-checks a scope of many locals in
+  quadratic time); `calls/` generates std calls by family.
   Rust's `crate::a::b` is Swift's `crate.a.b`: each module is a caseless enum its file declares
   in its parent, so nested modules' files are named by their path joined with dots, since a
   Swift module rejects two files of one name. A struct is a Swift struct, and an enum a Swift
@@ -160,9 +162,12 @@ code in the parity suite and the vanilla playground.
   name is in camel case (`calls/numbers.rs`), and a float's math that Rust asks the C library for
   is asked of the platform's, through the runtime's `RustFloat` (`num/float/Libm.swift`).
   A local is a Swift variable where Rust changes it as itself (`assigned.rs`). It hosts no islands, and a build opted in to them is refused.
-  `conformance/` answers the conformance runner: it builds the runtime with SwiftPM, compiles a
-  build's library as a Swift module with `swiftc -O -wmo`, its entries into one program that
-  runs each by name, and each binary into its own.
+  `conformance/` answers the conformance runner: it refuses a Swift older than 6.4, which
+  `.swift-version` pins for swiftly, builds the runtime with SwiftPM and finds it where SwiftPM
+  says, compiles a build's library as a Swift module with `swiftc -O -wmo`, its entries into one
+  program that runs each by name, and each binary into its own, and fails on any warning but
+  `unreachable_code`, Swift's report of a branch of the Rust program that its constants make
+  dead.
 - `mirror/swift/`: `RydshiftMirror`, the runtime generated Swift imports, a SwiftPM package
   tested with Swift Testing (`pixi run test:mirror-swift`), one directory per `std` family as
   `mirror/typescript` has them. Its text is UTF-8 bytes (`Str`); `String` and `Vec` are final

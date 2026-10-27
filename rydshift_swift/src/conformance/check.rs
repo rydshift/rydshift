@@ -8,7 +8,7 @@ use std::process::Command;
 
 use rydshift_ir::plugin::conformance::{Arguments, CheckReport, required};
 
-use super::toolchain::swiftc;
+use super::toolchain::{runtime, swiftc};
 use super::{build_directory, description};
 use crate::paths::{EXTENSION, ROOT};
 
@@ -38,19 +38,38 @@ fn swift_files(directory: &Path) -> Result<Vec<PathBuf>, String> {
     Ok(files)
 }
 
-/// Runs `command`; what it reported when it failed.
+/// The warnings generated code may draw. `unreachable_code` is Swift's report of a branch its
+/// constant folding proves dead: a branch of the Rust program's own, which Rust accepts.
+const ALLOWED: &[&str] = &["unreachable_code"];
+
+/// What `line` of `swiftc`'s output fails the check with: an error, or a warning not allowed.
+fn failure(line: &str) -> Option<(&str, &str, &str)> {
+    for kind in ["error", "warning"] {
+        if let Some((location, message)) = line.split_once(&format!(": {kind}: ")) {
+            let allowed = kind == "warning"
+                && ALLOWED
+                    .iter()
+                    .any(|name| message.contains(&format!("[{name}]")));
+            return (!allowed).then_some((location, kind, message));
+        }
+    }
+    None
+}
+
+/// Runs `command`; what it reported when it failed or warned of what is not allowed.
 fn compiled(mut command: Command) -> Result<Option<String>, String> {
     let output = command
         .output()
         .map_err(|error| format!("cannot run swiftc: {error}"))?;
-    if output.status.success() {
-        return Ok(None);
-    }
-    Ok(Some(format!(
+    let reported = format!(
         "{}{}",
         String::from_utf8_lossy(&output.stdout),
         String::from_utf8_lossy(&output.stderr)
-    )))
+    );
+    if output.status.success() && reported.lines().all(|line| failure(line).is_none()) {
+        return Ok(None);
+    }
+    Ok(Some(reported))
 }
 
 /// `name` as a Swift identifier, whatever word it is.
@@ -127,11 +146,11 @@ fn owner(out: &Path, path: &Path) -> Owner {
     }
 }
 
-/// Files each error `swiftc` reported to where it belongs.
+/// Files each failure `swiftc` reported to where it belongs.
 fn attribute(out: &Path, reported: &str, report: &mut CheckReport) {
     let mut found = false;
     for line in reported.lines() {
-        let Some((location, message)) = line.split_once(": error: ") else {
+        let Some((location, kind, message)) = failure(line) else {
             continue;
         };
         found = true;
@@ -140,7 +159,7 @@ fn attribute(out: &Path, reported: &str, report: &mut CheckReport) {
         let position = location.get(file.len()..).unwrap_or_default();
         let shown = path.strip_prefix(out).map_or_else(
             |_| line.to_owned(),
-            |relative| format!("{}{position}: error: {message}", relative.display()),
+            |relative| format!("{}{position}: {kind}: {message}", relative.display()),
         );
         match owner(out, path) {
             Owner::Module(module) => report.per_module.entry(module).or_default().push(shown),
@@ -155,6 +174,7 @@ fn attribute(out: &Path, reported: &str, report: &mut CheckReport) {
 
 pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
     let root = arguments.root()?;
+    let runtime = runtime(root)?;
     let out = required(arguments.out.as_deref(), "--out")?;
     let krate = required(arguments.krate.as_deref(), "--crate")?;
     let build = build_directory(out);
@@ -179,7 +199,7 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
     // A module whose Swift does not compile is left out and the rest compiled again, so its
     // errors are its own and the others still run.
     while !library.is_empty() {
-        let mut command = swiftc(root);
+        let mut command = swiftc(&runtime);
         command
             .args([
                 "-parse-as-library",
@@ -226,7 +246,7 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
         let source = build.join(format!("{ENTRIES}.{EXTENSION}"));
         std::fs::write(&source, entries_source(krate, &cases))
             .map_err(|error| format!("cannot write {}: {error}", source.display()))?;
-        let mut command = swiftc(root);
+        let mut command = swiftc(&runtime);
         command
             .args(["-parse-as-library", "-module-name", "conformance_entries"])
             .arg("-I")
@@ -249,7 +269,7 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
             std::fs::create_dir_all(parent)
                 .map_err(|error| format!("cannot make {}: {error}", parent.display()))?;
         }
-        let mut command = swiftc(root);
+        let mut command = swiftc(&runtime);
         command
             .args(["-parse-as-library", "-module-name", binary])
             .arg("-I")
@@ -276,4 +296,42 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
         }
     }
     Ok(report)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::failure;
+
+    #[test]
+    fn an_error_fails_the_check() {
+        let line = "out/a.swift:3:9: error: cannot find 'x' in scope [cannot_find_in_scope]";
+        assert_eq!(
+            failure(line),
+            Some((
+                "out/a.swift:3:9",
+                "error",
+                "cannot find 'x' in scope [cannot_find_in_scope]"
+            ))
+        );
+    }
+
+    #[test]
+    fn a_warning_fails_the_check_unless_it_is_allowed() {
+        let unused = "out/a.swift:4:13: warning: immutable value 'v' was never used [no_usage]";
+        assert_eq!(failure(unused).map(|(_, kind, _)| kind), Some("warning"));
+        let dead = "out/a.swift:5:9: warning: will never be executed [unreachable_code]";
+        assert_eq!(failure(dead), None);
+    }
+
+    #[test]
+    fn notes_and_source_excerpts_do_not_fail_it() {
+        assert_eq!(
+            failure("  |         `- warning: will never be executed [unreachable_code]"),
+            None
+        );
+        assert_eq!(
+            failure("out/a.swift:3:9: note: condition always evaluates to false"),
+            None
+        );
+    }
 }
