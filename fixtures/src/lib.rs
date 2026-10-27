@@ -180,6 +180,9 @@ pub mod boxes;
 // Constants and statics, and writes into the elements of local arrays
 pub mod constants;
 
+// Bindings by mutable reference, which write the place the pattern matched
+pub mod mutable_bindings;
+
 // Drops through tuples, options, boxes, vectors, cells and shared pointers
 pub mod drop_containers;
 

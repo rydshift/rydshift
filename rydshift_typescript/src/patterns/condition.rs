@@ -29,7 +29,7 @@ impl<'a> TsCodegen<'_, 'a> {
         pattern: &Pattern,
         expression: &Expression,
     ) -> JsExpression<'a> {
-        let place = PatternPlace::of_expression(self, expression);
+        let place = PatternPlace::of_scrutinee(self, expression);
         self.pattern_place_condition(pattern, &place)
     }
 

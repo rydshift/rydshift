@@ -47,6 +47,18 @@ enum Holding {
 }
 
 impl PatternPlace {
+    /// What a pattern is matched against: the place `scrutinee` names. A copy of a `Copy` place
+    /// is the place, since what the pattern binds it copies or borrows, and a binding by mutable
+    /// reference then writes the place and not a copy of it.
+    pub(super) fn of_scrutinee(codegen: &TsCodegen<'_, '_>, scrutinee: &Expression) -> Self {
+        let matched = if let ExpressionKind::Copy { operand, .. } = &scrutinee.kind {
+            operand
+        } else {
+            scrutinee
+        };
+        Self::of_expression(codegen, matched)
+    }
+
     pub(super) fn of_expression(codegen: &TsCodegen<'_, '_>, expression: &Expression) -> Self {
         match &expression.kind {
             ExpressionKind::Local(local) => codegen

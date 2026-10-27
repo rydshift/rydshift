@@ -7,7 +7,7 @@ mod matches;
 mod standard;
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::expression::Expression;
 use rydshift_ir::pattern::Pattern;
 
 use super::TsCodegen;
@@ -35,14 +35,8 @@ impl<'a> TsCodegen<'_, 'a> {
             self.bind_pattern_value(pattern, value);
             return;
         }
-        // A copy of a `Copy` place is the place: what the pattern binds copies or borrows it.
-        let matched = if let ExpressionKind::Copy { operand, .. } = &initializer.kind {
-            operand
-        } else {
-            initializer
-        };
         self.declare_pattern_bindings(pattern);
-        let place = PatternPlace::of_expression(self, matched);
+        let place = PatternPlace::of_scrutinee(self, initializer);
         let condition = self.pattern_place_condition(pattern, &place);
         if !matches!(&condition, JsExpression::BooleanLiteral(literal) if literal.value) {
             self.push(self.js.expr_stmt(condition));

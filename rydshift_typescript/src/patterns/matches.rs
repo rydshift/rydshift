@@ -24,7 +24,7 @@ impl TsCodegen<'_, '_> {
         if self.reject_untracked_move(scrutinee) {
             return;
         }
-        let scrutinee_place = PatternPlace::of_expression(self, scrutinee);
+        let scrutinee_place = PatternPlace::of_scrutinee(self, scrutinee);
         let matched = self.temp("matched");
         self.push(self.js.let_decl(
             &matched,
