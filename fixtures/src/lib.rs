@@ -177,6 +177,9 @@ pub mod refcell_guards;
 // Boxes: recursive types, values through them, clones, forwarded impls and drops
 pub mod boxes;
 
+// Constants and statics, and writes into the elements of local arrays
+pub mod constants;
+
 // Drops through tuples, options, boxes, vectors, cells and shared pointers
 pub mod drop_containers;
 

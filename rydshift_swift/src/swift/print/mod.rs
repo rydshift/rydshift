@@ -103,6 +103,14 @@ impl Printer {
                     type_text(ty)
                 ));
             }
+            Declaration::Static { name, ty, value } => {
+                self.binding(
+                    "nonisolated(unsafe) public static var",
+                    name,
+                    Some(ty),
+                    Some(value),
+                );
+            }
             Declaration::Computed { name, ty, get, set } => {
                 self.line(&format!(
                     "public var {}: {} {{",

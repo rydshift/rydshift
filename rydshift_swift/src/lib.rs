@@ -184,9 +184,9 @@ impl<'ir> SwiftCodegen<'ir> {
             Item::TypeAlias(alias) => {
                 self.unsupported(self.symbol_span(alias.symbol), "a type alias")
             }
-            Item::Constant(constant) => {
-                self.unsupported(self.symbol_span(constant.symbol), "a constant or a static")
-            }
+            Item::Constant(constant) => self
+                .constant(constant)
+                .map(|constant| vec![Placed::Member(constant)]),
             Item::Trait(trait_item) => self.trait_protocol(trait_item),
         };
         placed.unwrap_or_default()

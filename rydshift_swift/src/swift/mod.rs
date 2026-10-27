@@ -50,6 +50,13 @@ pub enum Declaration {
         params: Vec<Param>,
         body: Vec<Statement>,
     },
+    /// A static property of a namespace, made of `value` the first time it is read, and read and
+    /// written by any thread: Rust holds a static to `Sync` and a `static mut` to `unsafe`.
+    Static {
+        name: String,
+        ty: Type,
+        value: Expression,
+    },
     /// A protocol: what a type that conforms to it has.
     Protocol {
         name: String,

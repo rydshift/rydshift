@@ -3,7 +3,7 @@
 mod clone;
 pub(crate) mod fmt;
 mod functions;
-mod indexing;
+pub(crate) mod indexing;
 mod iterators;
 mod numbers;
 mod ops;

@@ -3,10 +3,12 @@
 use rydshift_ir::expression::ClosureKind;
 use rydshift_ir::expression::{Expression, ExpressionKind, StdField};
 use rydshift_ir::format::Piece;
+use rydshift_ir::item::ConstantRead;
 use rydshift_ir::types::Type;
 
 use super::adts::VariantOf;
 use super::{Dest, Lowering};
+use crate::calls::indexing::Access;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal as SwiftLiteral, Statement};
 use crate::types::yielded;
@@ -110,10 +112,24 @@ impl<'ir> Lowering<'ir, '_> {
             ExpressionKind::TraitFunction { .. } | ExpressionKind::Constructor { .. } => {
                 self.module.unsupported(Some(span), "an item as a value")
             }
-            ExpressionKind::Static(_) | ExpressionKind::StaticMut(_) => {
-                self.module.unsupported(Some(span), "a static")
+            ExpressionKind::Static(symbol) | ExpressionKind::StaticMut(symbol) => {
+                self.constant_path(*symbol, span)
             }
-            ExpressionKind::Constant { .. } => self.module.unsupported(Some(span), "a constant"),
+            ExpressionKind::Constant {
+                symbol,
+                read,
+                proof: None,
+                ..
+            } => {
+                let path = self.constant_path(*symbol, span)?;
+                Some(match read {
+                    ConstantRead::Fresh => path.call(Vec::new()).tried(),
+                    ConstantRead::Shared | ConstantRead::Copied => path,
+                })
+            }
+            ExpressionKind::Constant { proof: Some(_), .. } => self
+                .module
+                .unsupported(Some(span), "a constant of a trait's impl"),
             ExpressionKind::Cast(operand) => self.cast(operand, &expression.ty, span, out),
             ExpressionKind::Coerce { kind, operand } => self.coerce(kind, operand, span, out),
             ExpressionKind::Let { .. } => self.module.unsupported(Some(span), "`if let`"),
@@ -137,7 +153,12 @@ impl<'ir> Lowering<'ir, '_> {
                 returns,
                 error_conversion,
             } => self.try_value(operand, *returns, error_conversion.as_ref(), span, out),
-            ExpressionKind::Repeat { .. } => self.module.unsupported(Some(span), "an array repeat"),
+            ExpressionKind::Repeat {
+                value,
+                length,
+                each,
+                ..
+            } => self.repeat(value, length, *each, span, out),
             ExpressionKind::Field {
                 base,
                 symbol,
@@ -164,7 +185,9 @@ impl<'ir> Lowering<'ir, '_> {
             } => self
                 .module
                 .unsupported(Some(span), "a field of the standard library's"),
-            ExpressionKind::Index { base, index, .. } => self.indexed(base, index, span, out),
+            ExpressionKind::Index { base, index, .. } => {
+                self.indexed(base, index, Access::Read, span, out)
+            }
             // A range of integers is the runtime's, which is its own iterator.
             ExpressionKind::Range { start, end } if yielded(&expression.ty).is_some() => {
                 let ends = self.operands([start.as_ref(), end.as_ref()].into_iter(), out)?;

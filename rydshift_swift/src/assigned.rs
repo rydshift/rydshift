@@ -14,6 +14,8 @@ use rydshift_ir::item::{Function, Item};
 use rydshift_ir::symbol::{LocalId, SymbolId};
 use rydshift_ir::walk::{expression_tree, function_expressions};
 
+use crate::types::changed_in_place;
+
 /// What a body does to one local.
 #[derive(Clone, Copy, Default)]
 struct Counts {
@@ -173,10 +175,13 @@ fn note(kind: &ExpressionKind, counts: &mut BTreeMap<LocalId, Counts>) {
             entry.written = entry.written.saturating_add(1);
         }
     }
+    // A `&mut` of an object of the runtime's is the object, which changes through itself and
+    // leaves the place it is in as it was.
     if let ExpressionKind::Borrow {
         mutable: true,
         place,
     } = kind
+        && !changed_in_place(&place.ty)
         && let Some(local) = root(place)
     {
         let entry = counts.entry(local).or_default();

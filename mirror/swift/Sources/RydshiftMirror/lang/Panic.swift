@@ -101,4 +101,14 @@ extension Panics {
     public static func unmatched() -> Never {
         fatalError("rydshift: a match that no arm matched")
     }
+
+    /// The value of a constant or a static, which Rust evaluated as it compiled, so that it
+    /// never panics where it runs.
+    public static func evaluated<T>(_ initializer: () throws(Panic) -> T) -> T {
+        do {
+            return try initializer()
+        } catch {
+            fatalError("rydshift: a constant that panicked, which Rust evaluated as it compiled")
+        }
+    }
 }

@@ -7,6 +7,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::indexing::Access;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -38,7 +39,7 @@ impl<'ir> Lowering<'ir, '_> {
                     );
                     return None;
                 };
-                let element = self.indexed(base, index, span, out)?;
+                let element = self.indexed(base, index, Access::Read, span, out)?;
                 if method.method == StdTraitMethodName::Index {
                     return Some(element);
                 }

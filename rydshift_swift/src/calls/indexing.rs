@@ -16,6 +16,14 @@ use crate::body::references::mut_ref;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
+/// What an index is lowered for: a value read, or a place written. An array is a Swift value,
+/// so a write indexes its place where a read may index a copy.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Access {
+    Read,
+    Write,
+}
+
 /// What an array, a vector or a slice holds its elements in.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Indexed {
@@ -129,6 +137,7 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         base: &'ir Expression,
         index: &'ir Expression,
+        access: Access,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -138,15 +147,22 @@ impl<'ir> Lowering<'ir, '_> {
         if !matches!(index.ty.peel_references(), Type::Int(_)) {
             return self.sliced(base, indexed, element, index, span, out);
         }
-        let mut values = self.operands([base, index].into_iter(), out)?.into_iter();
-        let (Some(base), Some(position)) = (values.next(), values.next()) else {
-            self.module.error(
-                span,
-                "rydshift: an index with other than a base and a position",
-            );
-            return None;
+        // The place of an array written, which evaluates nothing, is the array itself; anything
+        // else is held, as the base is read again for its count.
+        let (base, position) = if access == Access::Write && indexed == Indexed::Array {
+            let place = self.place(base, out)?;
+            (place, self.value(index, out)?)
+        } else {
+            let mut values = self.operands([base, index].into_iter(), out)?.into_iter();
+            let (Some(base), Some(position)) = (values.next(), values.next()) else {
+                self.module.error(
+                    span,
+                    "rydshift: an index with other than a base and a position",
+                );
+                return None;
+            };
+            (self.spill(base, out), position)
         };
-        let base = self.spill(base, out);
         let unchecked = self.module.decided(self.item).bounds == Bounds::Unchecked;
         if indexed == Indexed::Slice {
             if unchecked {

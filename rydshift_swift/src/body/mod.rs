@@ -6,6 +6,7 @@
 //! what it lowered, a `return`, a `break` or a panic, so nothing after it is written.
 
 mod adts;
+mod arrays;
 mod blocks;
 mod casts;
 mod closures;
@@ -239,6 +240,17 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
                 | SwiftExpression::Typed { .. }
                 | SwiftExpression::Implicit(_)
         ) || matches!(value, SwiftExpression::Name(name) if self.held.contains(name))
+    }
+
+    /// The static member a constant or a static of the crate is.
+    pub(crate) fn constant_path(&self, symbol: SymbolId, span: SpanId) -> Option<SwiftExpression> {
+        let context = self.module.context;
+        let Some(path) = context.index.path(context.krate, symbol) else {
+            self.module
+                .error(span, "rydshift: a constant with no path to it");
+            return None;
+        };
+        SwiftExpression::qualified(&path)
     }
 
     pub(crate) fn label(&mut self) -> String {

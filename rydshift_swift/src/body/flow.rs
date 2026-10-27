@@ -7,6 +7,7 @@ use rydshift_ir::types::Type;
 
 use super::expressions::{holds_value, single, tuple_field};
 use super::{Dest, Lowering, Target};
+use crate::calls::indexing::Access;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 impl<'ir> Lowering<'ir, '_> {
@@ -337,15 +338,15 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(span),
                 "an assignment to a field of the standard library's",
             ),
-            Some(PlaceStep::Index { base, index }) => self.indexed(base, index, span, out),
+            Some(PlaceStep::Index { base, index }) => {
+                self.indexed(base, index, Access::Write, span, out)
+            }
             Some(PlaceStep::Deref(inner)) => self.dereferenced_place(inner, span, out),
             Some(PlaceStep::Copy(operand)) => self.place(operand, out),
-            None if matches!(
-                expression.kind,
-                ExpressionKind::Static(_) | ExpressionKind::StaticMut(_)
-            ) =>
+            None if let ExpressionKind::Static(symbol) | ExpressionKind::StaticMut(symbol) =
+                expression.kind =>
             {
-                self.module.unsupported(Some(span), "a static")
+                self.constant_path(symbol, span)
             }
             None => {
                 self.module
