@@ -20,6 +20,21 @@ public final class Vec<T> {
         return vector
     }
 
+    /// `vec![value; count]`: `count - 1` clones of `value`, made in order, then `value` itself,
+    /// as Rust's `extend_with` moves it in last.
+    public static func fromElem<Cloned: CloneWitness>(
+        _ value: T, _ count: Swift.UInt, _ witness: Cloned.Type
+    ) throws(Panic) -> Vec<T> where Cloned.Value == T {
+        let vector = Vec<T>()
+        guard count > 0 else { return vector }
+        vector.elements.reserveCapacity(Swift.Int(clamping: count))
+        for _ in 1..<count {
+            vector.elements.append(try Cloned.clone(value))
+        }
+        vector.elements.append(value)
+        return vector
+    }
+
     /// `len`.
     public var len: Swift.UInt {
         Swift.UInt(elements.count)

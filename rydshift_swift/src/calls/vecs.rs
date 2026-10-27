@@ -107,6 +107,38 @@ impl<'ir> Lowering<'ir, '_> {
                 let value = receiver()?;
                 made(self)?.call(vec![value])
             }
+            // The value given is dropped where no element takes it, which generated code a
+            // runtime function cannot call.
+            VecFunction::FromElem => {
+                let Some(element) = arguments.first() else {
+                    self.module
+                        .error(span, "rydshift: `vec![value; n]` without its value");
+                    return None;
+                };
+                if self.module.has_glue(&element.ty, span)? {
+                    return self
+                        .module
+                        .unsupported(Some(span), "`vec![value; n]` of a value with a destructor");
+                }
+                let Some(proof) = call.proofs.first() else {
+                    self.module.error(
+                        span,
+                        "rydshift: `vec![value; n]` without the `Clone` it clones by",
+                    );
+                    return None;
+                };
+                let witness = self.module.witness_type(proof, span)?;
+                let value = receiver()?;
+                let Some(count) = values.next() else {
+                    self.module
+                        .error(span, "rydshift: `vec![value; n]` without its count");
+                    return None;
+                };
+                made(self)?
+                    .member("fromElem")
+                    .call(vec![value, count, SwiftExpression::Metatype(witness)])
+                    .tried()
+            }
             VecFunction::AsSlice
             | VecFunction::SwapRemove
             | VecFunction::Dedup
@@ -117,7 +149,6 @@ impl<'ir> Lowering<'ir, '_> {
             | VecFunction::Extend
             | VecFunction::ExtendFromSlice
             | VecFunction::SplitOff
-            | VecFunction::FromElem
             | VecFunction::Resize
             | VecFunction::ResizeWith
             | VecFunction::RetainMut
