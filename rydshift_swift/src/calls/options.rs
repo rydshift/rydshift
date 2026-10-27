@@ -163,9 +163,20 @@ impl<'ir> Lowering<'ir, '_> {
             OptionResultFunction::ResultMapErr => method("mapErr", rest, Panics::May),
             OptionResultFunction::ResultOk => method("ok", rest, Panics::Never),
             OptionResultFunction::ResultErr => method("err", rest, Panics::Never),
+            // A `&mut` of an object of the runtime's is the object, which the option holds.
             OptionResultFunction::OptionAsMut
-            | OptionResultFunction::OptionAsDerefMut
-            | OptionResultFunction::OptionGetOrInsertDefault
+                if payload(&held.ty).is_some_and(changed_in_place) =>
+            {
+                receiver.member("value")
+            }
+            OptionResultFunction::OptionAsMut => method("asMut", rest, Panics::Never),
+            OptionResultFunction::OptionGetOrInsertDefault => lent(
+                self,
+                "getOrInsertDefault",
+                vec![witness(self, StdTrait::Default)?],
+                Panics::May,
+            )?,
+            OptionResultFunction::OptionAsDerefMut
             | OptionResultFunction::OptionIterMut
             | OptionResultFunction::ResultAsMut
             | OptionResultFunction::ResultIterMut => {

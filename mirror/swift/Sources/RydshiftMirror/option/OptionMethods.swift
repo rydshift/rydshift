@@ -158,6 +158,19 @@ extension MutRef {
         if value == nil { value = try operation() }
         return payload()
     }
+
+    /// `get_or_insert_default`: the payload, the default of its type inserted where there is none.
+    public func getOrInsertDefault<Payload, Made: DefaultWitness>(_ witness: Made.Type) throws(Panic)
+        -> MutRef<Payload> where T == Payload?, Made.Value == Payload
+    {
+        if value == nil { value = try Made.default() }
+        return payload()
+    }
+
+    /// `as_mut`: the place of the payload, where there is one.
+    public func asMut<Payload>() -> MutRef<Payload>? where T == Payload? {
+        value == nil ? nil : payload()
+    }
 }
 
 extension Swift.Bool {
