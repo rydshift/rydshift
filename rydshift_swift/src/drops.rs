@@ -204,9 +204,11 @@ impl SwiftCodegen<'_> {
                 }
                 drops
             }
-            Type::Std(StdType::Box, _) => {
-                return self.unsupported(Some(span), "the drop of a box");
-            }
+            // What the box holds is dropped, and Swift frees the box once nothing holds it.
+            Type::Std(StdType::Box, arguments) => match arguments.first() {
+                Some(held) => self.drop_value(held, value.member("value"), span)?,
+                None => Vec::new(),
+            },
             Type::Std(..)
             | Type::Unit
             | Type::Never

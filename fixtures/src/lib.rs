@@ -174,6 +174,9 @@ pub mod temporary_drops;
 // RefCell guards release their borrow where they are dropped
 pub mod refcell_guards;
 
+// Boxes: recursive types, values through them, clones, forwarded impls and drops
+pub mod boxes;
+
 // Drops through tuples, options, boxes, vectors, cells and shared pointers
 pub mod drop_containers;
 

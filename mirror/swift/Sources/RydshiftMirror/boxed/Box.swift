@@ -1,0 +1,97 @@
+/// `Box<T>`: a value the box alone holds. A move of a box shares the object, which Rust never
+/// reaches again through the place it moved from, so a `&mut` of a box is the box itself, and a
+/// type may hold itself through one, which a Swift value cannot.
+public final class Box<T> {
+    public var value: T
+
+    /// `Box::new`.
+    public init(_ value: T) {
+        self.value = value
+    }
+}
+
+// Each impl of the standard library's for a box is its value's, as Rust's forward to it.
+extension Box {
+    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == T {
+        public typealias Value = Box<T>
+
+        public static func fmt(_ value: Box<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try Held.fmt(value.value, formatter)
+        }
+    }
+
+    public enum Display<Held: DisplayWitness>: DisplayWitness where Held.Value == T {
+        public typealias Value = Box<T>
+
+        public static func fmt(_ value: Box<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try Held.fmt(value.value, formatter)
+        }
+    }
+
+    /// `Clone` of a box: a box of its value's clone.
+    public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
+        public typealias Value = Box<T>
+
+        public static func clone(_ value: Box<T>) throws(Panic) -> Box<T> {
+            Box(try Held.clone(value.value))
+        }
+    }
+
+    /// `Default` of a box: a box of its value's default.
+    public enum Default<Held: DefaultWitness>: DefaultWitness where Held.Value == T {
+        public typealias Value = Box<T>
+
+        public static func `default`() throws(Panic) -> Box<T> {
+            Box(try Held.default())
+        }
+    }
+
+    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == T {
+        public typealias Value = Box<T>
+        public typealias Other = Box<Held.Other>
+
+        public static func eq(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try Held.eq(value.value, other.value)
+        }
+
+        public static func ne(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try Held.ne(value.value, other.value)
+        }
+    }
+
+    public enum PartialOrd<Held: PartialOrdWitness>: PartialOrdWitness where Held.Value == T {
+        public typealias Value = Box<T>
+        public typealias Other = Box<Held.Other>
+
+        public static func partialCmp(_ value: Value, _ other: Other) throws(Panic) -> Ordering? {
+            try Held.partialCmp(value.value, other.value)
+        }
+
+        public static func lt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try Held.lt(value.value, other.value)
+        }
+
+        public static func le(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try Held.le(value.value, other.value)
+        }
+
+        public static func gt(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try Held.gt(value.value, other.value)
+        }
+
+        public static func ge(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+            try Held.ge(value.value, other.value)
+        }
+    }
+
+    /// `Ord` of a box: its value's `cmp`, and Rust's `max`, `min` and `clamp` by the box's
+    /// comparisons, which are its value's.
+    public enum Ord<Held: OrdWitness>: OrdWitness where Held.Value == T {
+        public typealias Value = Box<T>
+        public typealias Comparing = PartialOrd<Held.Comparing>
+
+        public static func cmp(_ value: Value, _ other: Value) throws(Panic) -> Ordering {
+            try Held.cmp(value.value, other.value)
+        }
+    }
+}

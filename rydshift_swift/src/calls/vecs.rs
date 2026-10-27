@@ -103,8 +103,11 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 return self.iterator_of(value, &iterable.ty, &call.proofs, span);
             }
-            VecFunction::BoxNew
-            | VecFunction::AsSlice
+            VecFunction::BoxNew => {
+                let value = receiver()?;
+                made(self)?.call(vec![value])
+            }
+            VecFunction::AsSlice
             | VecFunction::SwapRemove
             | VecFunction::Dedup
             | VecFunction::DedupByKey

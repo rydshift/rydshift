@@ -101,7 +101,10 @@ pub(crate) fn substituted(ty: &Type, params: &[GenericParam], arguments: &[Type]
 pub(crate) fn changed_in_place(ty: &Type) -> bool {
     matches!(
         ty,
-        Type::Std(StdType::Formatter | StdType::String | StdType::Vec, _)
+        Type::Std(
+            StdType::Box | StdType::Formatter | StdType::String | StdType::Vec,
+            _
+        )
     ) || yielded(ty).is_some()
 }
 
@@ -335,6 +338,12 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Formatter, _) => Runtime::Formatter.ty(Vec::new()),
             Type::Std(StdType::String, _) => Runtime::RustString.ty(Vec::new()),
             Type::Std(StdType::Vec, arguments) => Runtime::Vec.ty(arguments
+                .iter()
+                .take(1)
+                .map(|argument| self.swift_type(argument, span))
+                .collect::<Option<_>>()?),
+            // A box's second parameter is its allocator, which only an unstable feature names.
+            Type::Std(StdType::Box, arguments) => Runtime::Box.ty(arguments
                 .iter()
                 .take(1)
                 .map(|argument| self.swift_type(argument, span))

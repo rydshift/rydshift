@@ -170,8 +170,9 @@ code in the parity suite and the vanilla playground.
   dead.
 - `mirror/swift/`: `RydshiftMirror`, the runtime generated Swift imports, a SwiftPM package
   tested with Swift Testing (`pixi run test:mirror-swift`), one directory per `std` family as
-  `mirror/typescript` has them. Its text is UTF-8 bytes (`Str`); `String` and `Vec` are final
-  classes (`RustString`, `Vec`) that hold what they own alone, so a move shares the object and
+  `mirror/typescript` has them. Its text is UTF-8 bytes (`Str`); `String`, `Vec` and `Box` are
+  final classes (`RustString`, `Vec`, `Box`) that hold what they own alone, so a move shares the
+  object (and a type may hold itself through a box, which a Swift value cannot) and
   a `&mut` of one is the object; its iterators (`iter/`) are subclasses of `Iter`, each adapter
   and source ported from the standard library of the pinned toolchain, which is what they are
   held to: each overrides the methods of `Iterator` its Rust type overrides (`advance_by`,

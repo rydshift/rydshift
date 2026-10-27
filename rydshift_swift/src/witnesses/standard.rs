@@ -115,6 +115,17 @@ impl SwiftCodegen<'_> {
                     return unsupported();
                 }
             },
+            // A box's impls are its value's, by the impl its value's proof selects.
+            Type::Std(StdType::Box, _) => match witnessed {
+                Witnessed::Format(FmtTrait::Debug | FmtTrait::Display)
+                | Witnessed::Clone
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord => self
+                    .swift_type(ty, Some(span))?
+                    .member(name, vec![nested(0)?]),
+                Witnessed::Format(_) | Witnessed::Copy => return unsupported(),
+            },
             Type::Float(float) => match witnessed {
                 Witnessed::Format(
                     FmtTrait::Display | FmtTrait::Debug | FmtTrait::LowerExp | FmtTrait::UpperExp,
@@ -276,6 +287,18 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Vec | StdType::Option, _) => self
                 .swift_type(ty, Some(span))?
                 .member("Default", Vec::new()),
+            Type::Std(StdType::Box, _) => {
+                let Some(held) = proof.nested.first() else {
+                    self.error(
+                        span,
+                        "rydshift: an impl of a generic type without its parameter's",
+                    );
+                    return None;
+                };
+                let held = self.witness_type(held, span)?;
+                self.swift_type(ty, Some(span))?
+                    .member("Default", vec![held])
+            }
             Type::Tuple(fields) if fields.len() > 1 => {
                 let mut witnesses = Vec::new();
                 for index in 0..fields.len() {

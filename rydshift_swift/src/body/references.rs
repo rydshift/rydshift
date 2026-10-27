@@ -1,9 +1,10 @@
 //! Mutable references: a `&mut` of a place is the runtime's `MutRef`, which reads and writes the
 //! place by closures that capture the variable it is in. A shared reference is the value it
 //! refers to, and a mutable one of an object of the runtime's that changes in place is the
-//! object.
+//! object. What a box holds is its `value`, read and written through the box.
 
 use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -19,6 +20,11 @@ fn reference(ty: &Type) -> Option<(bool, &Type)> {
     } else {
         None
     }
+}
+
+/// Whether `ty` is a box, the runtime's object that holds its value at `value`.
+fn boxed(ty: &Type) -> bool {
+    matches!(ty, Type::Std(StdType::Box, _))
 }
 
 /// `expression` without a by-value read around it: a place is borrowed where it is.
@@ -75,6 +81,7 @@ impl<'ir> Lowering<'ir, '_> {
             Some((false, _)) => self.value(inner, out),
             Some((true, pointee)) if changed_in_place(pointee) => self.value(inner, out),
             Some((true, _)) => Some(self.value(inner, out)?.member("value")),
+            None if boxed(&inner.ty) => Some(self.value(inner, out)?.member("value")),
             None => self.module.unsupported(Some(span), "this dereference"),
         }
     }
@@ -96,6 +103,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .error(span, "rydshift: a write through a shared reference");
                 None
             }
+            None if boxed(&inner.ty) => Some(self.value(inner, out)?.member("value")),
             None => self
                 .module
                 .unsupported(Some(span), "a write through this dereference"),
