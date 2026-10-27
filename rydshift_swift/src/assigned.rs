@@ -6,14 +6,16 @@
 //! own copy through the local, so what its body changes of it is the copy's. A local the body
 //! never names binds no Swift name at all.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use rydshift_ir::Crate;
+use rydshift_ir::body::Statement;
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
-use rydshift_ir::item::{Function, Item};
+use rydshift_ir::item::{Code, Function, Item};
 use rydshift_ir::symbol::{LocalId, SymbolId};
 use rydshift_ir::walk::{expression_tree, function_expressions};
 
+use crate::body::patterns::{binds_in_place, writes_through};
 use crate::types::changed_in_place;
 
 /// What a body does to one local.
@@ -131,9 +133,10 @@ pub(crate) fn changed_locals(krate: &mut Crate) -> BTreeMap<SymbolId, Changes> {
             };
             for function in functions {
                 let mut found = Changes::default();
+                let writing = writing(function);
                 function_expressions(function, &mut |expression: &mut Expression| {
-                    note(&expression.kind, &mut found.all);
-                    copies(expression, &mut found.copies);
+                    note(&expression.kind, &writing, &mut found.all);
+                    copies(expression, &writing, &mut found.copies);
                 });
                 changes.insert(function.symbol, found);
             }
@@ -144,13 +147,17 @@ pub(crate) fn changed_locals(krate: &mut Crate) -> BTreeMap<SymbolId, Changes> {
 
 /// What the body of `expression`, where it is a closure, does to its copy of each local it takes
 /// by value.
-fn copies(expression: &mut Expression, copies: &mut BTreeMap<LocalId, Counts>) {
+fn copies(
+    expression: &mut Expression,
+    writing: &BTreeSet<LocalId>,
+    copies: &mut BTreeMap<LocalId, Counts>,
+) {
     let ExpressionKind::Closure { captures, body, .. } = &mut expression.kind else {
         return;
     };
     let mut inside = BTreeMap::new();
     expression_tree(body, &mut |inner: &mut Expression| {
-        note(&inner.kind, &mut inside)
+        note(&inner.kind, writing, &mut inside)
     });
     for capture in captures.iter() {
         let counts = inside.get(&capture.local).copied().unwrap_or_default();
@@ -159,8 +166,35 @@ fn copies(expression: &mut Expression, copies: &mut BTreeMap<LocalId, Counts>) {
     }
 }
 
+/// The locals of `function` that bind a place to write it.
+fn writing(function: &Function) -> BTreeSet<LocalId> {
+    let Code::Body { body, .. } = &function.code else {
+        return BTreeSet::new();
+    };
+    (0..body.locals.len())
+        .map(LocalId)
+        .filter(|local| {
+            body.local(*local)
+                .is_some_and(|declared| writes_through(&declared.ty))
+        })
+        .collect()
+}
+
+/// A mutable borrow of the local `place` is a part of.
+fn borrow(place: &Expression, counts: &mut BTreeMap<LocalId, Counts>) {
+    if let Some(local) = root(place) {
+        let entry = counts.entry(local).or_default();
+        entry.borrowed = entry.borrowed.saturating_add(1);
+    }
+}
+
 /// What `kind` does to the locals.
-fn note(kind: &ExpressionKind, counts: &mut BTreeMap<LocalId, Counts>) {
+fn note(
+    kind: &ExpressionKind,
+    writing: &BTreeSet<LocalId>,
+    counts: &mut BTreeMap<LocalId, Counts>,
+) {
+    let writes = |local: LocalId| writing.contains(&local);
     if let ExpressionKind::Local(local) = kind {
         let entry = counts.entry(*local).or_default();
         entry.mentioned = entry.mentioned.saturating_add(1);
@@ -186,6 +220,30 @@ fn note(kind: &ExpressionKind, counts: &mut BTreeMap<LocalId, Counts>) {
     {
         let entry = counts.entry(local).or_default();
         entry.borrowed = entry.borrowed.saturating_add(1);
+    }
+    // A pattern that binds a part of a place by mutable reference borrows the place so.
+    if let ExpressionKind::Match { scrutinee, arms } = kind
+        && arms.iter().any(|arm| binds_in_place(&arm.pattern, &writes))
+    {
+        borrow(scrutinee, counts);
+    }
+    if let ExpressionKind::Let { scrutinee, pattern } = kind
+        && binds_in_place(pattern, &writes)
+    {
+        borrow(scrutinee, counts);
+    }
+    if let ExpressionKind::Block(block) = kind {
+        for statement in &block.statements {
+            if let Statement::Let {
+                pattern,
+                initializer: Some(initializer),
+                ..
+            } = statement
+                && binds_in_place(pattern, &writes)
+            {
+                borrow(initializer, counts);
+            }
+        }
     }
     if let ExpressionKind::CallValue { callee, .. } = kind
         && let ExpressionKind::Borrow {

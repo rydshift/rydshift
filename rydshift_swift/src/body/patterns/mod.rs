@@ -70,8 +70,8 @@ impl<'ir> Lowering<'ir, '_> {
         match pattern {
             Pattern::Wildcard => Some(()),
             Pattern::Binding { local, read } => {
-                self.binding_read(Read::of(read), span)?;
-                matched.bindings.push((*local, place));
+                let bound = self.bound(*local, read, place, span)?;
+                matched.bindings.push((*local, bound));
                 Some(())
             }
             Pattern::BindingAt {
@@ -79,8 +79,8 @@ impl<'ir> Lowering<'ir, '_> {
                 read,
                 pattern,
             } => {
-                self.binding_read(Read::of(read), span)?;
-                matched.bindings.push((*local, place.clone()));
+                let bound = self.bound(*local, read, place.clone(), span)?;
+                matched.bindings.push((*local, bound));
                 self.pattern(pattern, place, ty, span, matched)
             }
             // What a shared reference refers to is the reference, and so is what a mutable one
@@ -210,12 +210,35 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
-    fn binding_read(&mut self, read: Read, span: SpanId) -> Option<()> {
+    /// What `local` binds of `place` as `read` says: the value, which a shared reference is, or
+    /// by mutable reference the `MutRef` of the place, or the object of the runtime's it holds.
+    fn bound(
+        &mut self,
+        local: LocalId,
+        read: &BindingRead,
+        place: SwiftExpression,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
         match read {
-            Read::Value => Some(()),
-            Read::Mutable => self
-                .module
-                .unsupported(Some(span), "a binding by mutable reference"),
+            BindingRead::Move | BindingRead::Copy { .. } | BindingRead::Shared => Some(place),
+            BindingRead::Mutable => {
+                let Some(Type::Reference {
+                    mutable: true,
+                    pointee,
+                }) = self.body.local(local).map(|declared| &declared.ty)
+                else {
+                    self.module.error(
+                        span,
+                        "rydshift: a binding by mutable reference of what is no mutable reference",
+                    );
+                    return None;
+                };
+                if changed_in_place(pointee) {
+                    Some(place)
+                } else {
+                    self.place_reference(place, pointee, span)
+                }
+            }
         }
     }
 
@@ -262,20 +285,45 @@ impl<'ir> Lowering<'ir, '_> {
     }
 }
 
-/// How a binding reads what it binds: as a value, which a shared reference is, or by a mutable
-/// reference.
-#[derive(Clone, Copy)]
-enum Read {
-    Value,
-    Mutable,
+/// Whether a local of `ty` binds a place to write it: a mutable reference of what is no object
+/// of the runtime's, which is its `MutRef`, where a `&mut` of an object is the object.
+pub(crate) fn writes_through(ty: &Type) -> bool {
+    matches!(ty, Type::Reference { mutable: true, pointee } if !changed_in_place(pointee))
 }
 
-impl Read {
-    fn of(read: &BindingRead) -> Read {
-        match read {
-            BindingRead::Move | BindingRead::Copy { .. } | BindingRead::Shared => Read::Value,
-            BindingRead::Mutable => Read::Mutable,
+/// Whether `pattern` binds a part of the place it matches by mutable reference to write it, as
+/// `writes` says of each local: a copy of the place would leave it as it was. Under a
+/// dereference what it binds is what the reference refers to, which a copy reaches as well.
+pub(crate) fn binds_in_place(pattern: &Pattern, writes: &impl Fn(LocalId) -> bool) -> bool {
+    let within = |inner: &Pattern| binds_in_place(inner, writes);
+    let bound = |local: &LocalId, read: &BindingRead| {
+        matches!(read, BindingRead::Mutable) && writes(*local)
+    };
+    match pattern {
+        Pattern::Binding { local, read } => bound(local, read),
+        Pattern::BindingAt {
+            local,
+            read,
+            pattern,
+        } => bound(local, read) || within(pattern),
+        Pattern::Or { alternatives, .. } => alternatives.iter().any(within),
+        Pattern::Tuple(fields) | Pattern::Adt { fields, .. } | Pattern::StdAdt { fields, .. } => {
+            fields.iter().any(|(_, field)| within(field))
         }
+        Pattern::Slice {
+            prefix,
+            rest,
+            suffix,
+            ..
+        } => {
+            prefix.iter().chain(suffix).any(within)
+                || rest.as_ref().is_some_and(|rest| within(&rest.pattern))
+        }
+        Pattern::Deref { .. }
+        | Pattern::DerefCall { .. }
+        | Pattern::Wildcard
+        | Pattern::Literal { .. }
+        | Pattern::Range { .. } => false,
     }
 }
 

@@ -4,14 +4,36 @@ use rydshift_ir::body::Block;
 use rydshift_ir::expression::{Expression, ExpressionKind, MatchArm};
 use rydshift_ir::operator::LogicalOp;
 use rydshift_ir::pattern::Pattern;
+use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
-use super::{Matched, all, contains_let, not};
+use super::{Matched, all, binds_in_place, contains_let, not, writes_through};
 use crate::body::{Dest, Lowering};
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
 impl<'ir> Lowering<'ir, '_> {
+    /// What `patterns` are matched against: the place of `scrutinee` where one binds a part of
+    /// it by mutable reference, and otherwise its value, held.
+    fn matched<'pattern>(
+        &mut self,
+        scrutinee: &'ir Expression,
+        mut patterns: impl Iterator<Item = &'pattern Pattern>,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let body = self.body;
+        let writes = |local: LocalId| {
+            body.local(local)
+                .is_some_and(|declared| writes_through(&declared.ty))
+        };
+        if patterns.any(|pattern| binds_in_place(pattern, &writes)) {
+            return self.place(scrutinee, out);
+        }
+        let value = self.value(scrutinee, out)?;
+        self.spill_typed(value, &scrutinee.ty, span, out)
+    }
+
     /// `let pattern = initializer else { otherwise };`: the pattern's bindings, once it matched,
     /// and where it does not, the `else`, which never ends where it began.
     pub(crate) fn destructure(
@@ -28,8 +50,7 @@ impl<'ir> Lowering<'ir, '_> {
                 "a pattern that takes apart a value with a destructor",
             );
         }
-        let value = self.value(initializer, out)?;
-        let place = self.spill_typed(value, &initializer.ty, span, out)?;
+        let place = self.matched(initializer, std::iter::once(pattern), span, out)?;
         let mut matched = Matched::default();
         self.pattern(pattern, place, &initializer.ty, span, &mut matched)?;
         let conditions = std::mem::take(&mut matched.conditions);
@@ -70,8 +91,8 @@ impl<'ir> Lowering<'ir, '_> {
         dest: &Dest,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
-        let value = self.value(scrutinee, out)?;
-        let place = self.spill_typed(value, &scrutinee.ty, scrutinee.span, out)?;
+        let patterns = arms.iter().map(|arm| &arm.pattern);
+        let place = self.matched(scrutinee, patterns, scrutinee.span, out)?;
         let matched_label = self.label();
         let mut statements = Vec::new();
         let mut flows = false;
@@ -201,8 +222,8 @@ impl<'ir> Lowering<'ir, '_> {
             return self.test(rhs, failed, out);
         }
         if let ExpressionKind::Let { scrutinee, pattern } = &condition.kind {
-            let value = self.value(scrutinee, out)?;
-            let place = self.spill_typed(value, &scrutinee.ty, condition.span, out)?;
+            let patterns = std::iter::once(pattern);
+            let place = self.matched(scrutinee, patterns, condition.span, out)?;
             let mut matched = Matched::default();
             self.pattern(pattern, place, &scrutinee.ty, condition.span, &mut matched)?;
             let conditions = std::mem::take(&mut matched.conditions);

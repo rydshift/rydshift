@@ -17,7 +17,7 @@ mod literals;
 mod loops;
 mod operators;
 mod owned;
-mod patterns;
+pub(crate) mod patterns;
 pub(crate) mod references;
 
 use std::collections::{BTreeMap, BTreeSet};
