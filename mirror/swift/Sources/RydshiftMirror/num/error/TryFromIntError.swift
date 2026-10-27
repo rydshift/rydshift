@@ -1,22 +1,9 @@
 /// `num::TryFromIntError`: a conversion between integer types that the value does not fit.
 public struct TryFromIntError: Equatable {
-    /// `num::IntErrorKind`, of the two a conversion between integers reports.
-    public enum Kind: Equatable {
-        case posOverflow
-        case negOverflow
-    }
+    public let kind: IntErrorKind
 
-    public let kind: Kind
-
-    public init(_ kind: Kind) {
+    public init(_ kind: IntErrorKind) {
         self.kind = kind
-    }
-
-    var kindName: StaticString {
-        switch kind {
-        case .posOverflow: return "PosOverflow"
-        case .negOverflow: return "NegOverflow"
-        }
     }
 
     /// As its derive writes it: a tuple struct of the kind.
@@ -28,11 +15,7 @@ public struct TryFromIntError: Equatable {
         {
             try Formatter.debugTuple(
                 formatter, Str("TryFromIntError"),
-                [
-                    DynDebug { (inner: Formatter) throws(Panic) in
-                        try inner.writeStr(Str(value.kindName))
-                    }
-                ])
+                [value.kind.debugged])
         }
     }
 
@@ -43,8 +26,9 @@ public struct TryFromIntError: Equatable {
             -> FmtResult
         {
             switch value.kind {
-            case .posOverflow: return try formatter.pad(Array("number too large to fit in target type".utf8))
-            case .negOverflow: return try formatter.pad(Array("number too small to fit in target type".utf8))
+            case .empty, .invalidDigit: try Panics.raise("internal error: entered unreachable code")
+            case .posOverflow, .negOverflow, .zero, .notAPowerOfTwo:
+                return try formatter.pad(Array(value.kind.message.utf8))
             }
         }
     }

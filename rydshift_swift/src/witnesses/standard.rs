@@ -41,6 +41,14 @@ impl SwiftCodegen<'_> {
         };
         let primitive =
             |runtime: Runtime| runtime_type(runtime, Vec::new()).member(name, Vec::new());
+        // An error a conversion or a parse reports: `Copy` is asked only of those Rust's are.
+        let error_witness = |runtime: Runtime| match witnessed {
+            Witnessed::Format(FmtTrait::Debug | FmtTrait::Display)
+            | Witnessed::Clone
+            | Witnessed::Copy
+            | Witnessed::PartialEq => Some(primitive(runtime)),
+            Witnessed::Format(_) | Witnessed::PartialOrd | Witnessed::Ord => unsupported(),
+        };
         Some(match ty {
             Type::Reference { pointee, .. } => match witnessed {
                 // A reference is formatted and compared as what it refers to, by the impl its
@@ -218,22 +226,12 @@ impl SwiftCodegen<'_> {
                     | Witnessed::Ord => return unsupported(),
                 }
             }
-            Type::Std(error @ (StdType::TryFromIntError | StdType::CharTryFromError), _) => {
-                let runtime = if *error == StdType::TryFromIntError {
-                    Runtime::TryFromIntError
-                } else {
-                    Runtime::CharTryFromError
-                };
-                match witnessed {
-                    Witnessed::Format(FmtTrait::Debug | FmtTrait::Display)
-                    | Witnessed::Clone
-                    | Witnessed::Copy
-                    | Witnessed::PartialEq => primitive(runtime),
-                    Witnessed::Format(_) | Witnessed::PartialOrd | Witnessed::Ord => {
-                        return unsupported();
-                    }
-                }
-            }
+            Type::Std(StdType::TryFromIntError, _) => error_witness(Runtime::TryFromIntError)?,
+            Type::Std(StdType::CharTryFromError, _) => error_witness(Runtime::CharTryFromError)?,
+            Type::Std(StdType::ParseIntError, _) => error_witness(Runtime::ParseIntError)?,
+            Type::Std(StdType::ParseFloatError, _) => error_witness(Runtime::ParseFloatError)?,
+            Type::Std(StdType::ParseBoolError, _) => error_witness(Runtime::ParseBoolError)?,
+            Type::Std(StdType::ParseCharError, _) => error_witness(Runtime::ParseCharError)?,
             Type::Std(StdType::Ordering, _) => match witnessed {
                 Witnessed::Format(FmtTrait::Debug)
                 | Witnessed::Clone

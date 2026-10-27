@@ -2,8 +2,10 @@
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::runtime::Runtime;
@@ -15,6 +17,7 @@ impl<'ir> Lowering<'ir, '_> {
         function: StringFunction,
         _call: &'ir Call,
         arguments: &'ir [Expression],
+        output: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -58,8 +61,16 @@ impl<'ir> Lowering<'ir, '_> {
             StringFunction::TrimStart => receiver()?.member("trimStart").call(Vec::new()),
             StringFunction::TrimEnd => receiver()?.member("trimEnd").call(Vec::new()),
             StringFunction::Chars => Runtime::Chars.value().call(vec![receiver()?]),
+            StringFunction::Parse => {
+                let text = receiver()?;
+                let Type::Std(StdType::Result, parts) = output.peel_references() else {
+                    self.module
+                        .error(span, "rydshift: text parsed as other than a `Result`");
+                    return None;
+                };
+                return self.parsed(text, parts.first(), span);
+            }
             StringFunction::AsBytes
-            | StringFunction::Parse
             | StringFunction::ToUppercase
             | StringFunction::StripPrefix
             | StringFunction::Insert

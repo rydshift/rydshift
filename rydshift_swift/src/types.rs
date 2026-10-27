@@ -341,6 +341,10 @@ impl SwiftCodegen<'_> {
                 .collect::<Option<_>>()?),
             Type::Std(StdType::FmtError, _) => Runtime::FmtError.ty(Vec::new()),
             Type::Std(StdType::TryFromIntError, _) => Runtime::TryFromIntError.ty(Vec::new()),
+            Type::Std(StdType::ParseIntError, _) => Runtime::ParseIntError.ty(Vec::new()),
+            Type::Std(StdType::ParseFloatError, _) => Runtime::ParseFloatError.ty(Vec::new()),
+            Type::Std(StdType::ParseBoolError, _) => Runtime::ParseBoolError.ty(Vec::new()),
+            Type::Std(StdType::ParseCharError, _) => Runtime::ParseCharError.ty(Vec::new()),
             Type::Std(StdType::CharTryFromError, _) => Runtime::CharTryFromError.ty(Vec::new()),
             Type::Std(StdType::Ordering, _) => Runtime::Ordering.ty(Vec::new()),
             Type::TraitObject(object)

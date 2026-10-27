@@ -65,6 +65,10 @@ impl<'ir> Lowering<'ir, '_> {
                 let value = self.one(arguments, span, out)?;
                 self.try_converted(value, source, target, span)
             }
+            StdTraitMethodName::FromStr => {
+                let text = self.one(arguments, span, out)?;
+                self.parsed(text, self_type, span)
+            }
             StdTraitMethodName::ToString | StdTraitMethodName::ToOwned
                 if self_type.is_some_and(text) =>
             {
@@ -126,7 +130,6 @@ impl<'ir> Lowering<'ir, '_> {
             | StdTraitMethodName::ToOwned
             | StdTraitMethodName::FromIterator
             | StdTraitMethodName::Hash
-            | StdTraitMethodName::FromStr
             | StdTraitMethodName::Format(_)
             | StdTraitMethodName::View(_)
             | StdTraitMethodName::Sum

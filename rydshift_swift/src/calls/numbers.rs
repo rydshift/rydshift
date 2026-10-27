@@ -31,11 +31,6 @@ impl<'ir> Lowering<'ir, '_> {
                     }
                     Numeric::Int(_) | Numeric::Float(_) => method,
                 };
-                if method == NumMethod::FromStrRadix {
-                    return self
-                        .module
-                        .unsupported(Some(span), "parsing text as a number");
-                }
                 let values = self.operands(arguments.iter(), out)?;
                 let namespace = match numeric {
                     Numeric::Int(int) => Runtime::Integer.ty(vec![integer(int)]),
@@ -138,6 +133,50 @@ impl<'ir> Lowering<'ir, '_> {
             SwiftExpression::TypeName(namespace)
                 .member("tryFrom")
                 .call(vec![value]),
+        )
+    }
+}
+
+impl Lowering<'_, '_> {
+    /// `text`, a `str`, read as `target` by its `FromStr`, where it is an integer, a float, a
+    /// `bool` or a `char`: a `Result` of the value or of why the text is none.
+    pub(crate) fn parsed(
+        &self,
+        text: SwiftExpression,
+        target: Option<&Type>,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let parser = match target {
+            Some(Type::Int(int)) => Runtime::Integer.ty(vec![integer(*int)]),
+            Some(Type::Float(float_type)) => Runtime::Floating.ty(vec![float(*float_type)]),
+            Some(Type::Bool) => Runtime::Boolean.ty(Vec::new()),
+            Some(Type::Char) => Runtime::Char.ty(Vec::new()),
+            Some(
+                Type::Unit
+                | Type::Never
+                | Type::Str
+                | Type::Reference { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Function { .. }
+                | Type::TraitObject(_)
+                | Type::Host(_)
+                | Type::Adt(..)
+                | Type::Parameter(_)
+                | Type::Projection { .. }
+                | Type::Std(..),
+            )
+            | None => {
+                return self
+                    .module
+                    .unsupported(Some(span), "parsing text as this type");
+            }
+        };
+        Some(
+            SwiftExpression::TypeName(parser)
+                .member("fromStr")
+                .call(vec![text]),
         )
     }
 }
