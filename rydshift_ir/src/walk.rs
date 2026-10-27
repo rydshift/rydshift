@@ -17,7 +17,7 @@ pub fn module_expressions(module: &mut Module, visit: &mut dyn FnMut(&mut Expres
 
 fn item_expressions(item: &mut Item, visit: &mut dyn FnMut(&mut Expression)) {
     match item {
-        Item::Constant(constant) => expression(&mut constant.value, visit),
+        Item::Constant(constant) => expression(&mut constant.body.value, visit),
         Item::Function(function) => function_expressions(function, visit),
         Item::Trait(trait_item) => {
             for method in &mut trait_item.methods {
@@ -31,7 +31,7 @@ fn item_expressions(item: &mut Item, visit: &mut dyn FnMut(&mut Expression)) {
                 function_expressions(function, visit);
             }
             for constant in &mut implementation.associated_constants {
-                expression(&mut constant.value, visit);
+                expression(&mut constant.body.value, visit);
             }
         }
         Item::Adt(_) | Item::TypeAlias(_) => {}

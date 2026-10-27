@@ -321,6 +321,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// sees whatever the name shadows.
     fn let_binding(&self, local: LocalId, initializer: Option<&Expression>) {
         let Some(declared) = self.body.get().and_then(|body| body.local(local)) else {
+            self.error_unplaced("rydshift: a `let` of a local its body does not declare");
             return;
         };
         let value = initializer.map(|initializer| self.compile_expr(initializer));

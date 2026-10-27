@@ -17,6 +17,7 @@ pub(super) mod substitutions;
 use std::collections::HashMap;
 
 use oxc_ast::ast::Statement;
+use rydshift_ir::body::Body;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::generics::Generics;
@@ -159,6 +160,17 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             })
     }
 
+    /// Starts the code of `body`, a function's or a constant's: none of the locals, flags and
+    /// dictionaries of the last body it compiled.
+    fn start_body(&self, body: &'ir Body) {
+        *self.locals.borrow_mut() = HashMap::new();
+        self.drop_flags.borrow_mut().clear();
+        self.part_flags.borrow_mut().clear();
+        self.matched_alternatives.borrow_mut().clear();
+        self.proof_dictionaries.borrow_mut().clear();
+        self.body.set(Some(body));
+    }
+
     /// Starts a function's names from the module's, with no locals bound.
     fn start_function_names(&self) {
         *self.names.borrow_mut() = self
@@ -220,11 +232,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     .reserve(&self.const_parameter(&param.id));
             }
         }
-        *self.locals.borrow_mut() = HashMap::new();
-        self.drop_flags.borrow_mut().clear();
-        self.part_flags.borrow_mut().clear();
-        self.matched_alternatives.borrow_mut().clear();
-        self.proof_dictionaries.borrow_mut().clear();
+        self.start_body(function_body);
         *self.bounds.borrow_mut() = parent
             .into_iter()
             .flat_map(|generics| &generics.bounds)
@@ -271,7 +279,6 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     .insert(param.id.clone(), callable);
             }
         }
-        self.body.set(Some(function_body));
         let mut params: Vec<JsParam<'a>> = parameters
             .iter()
             .map(|param| {

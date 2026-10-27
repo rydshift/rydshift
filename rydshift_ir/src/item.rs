@@ -33,7 +33,8 @@ pub struct TypeAlias {
 pub struct Constant {
     pub symbol: SymbolId,
     pub ty: Type,
-    pub value: Box<super::expression::Expression>,
+    /// Its value, with the locals a block of it declares.
+    pub body: Body,
     pub kind: ConstantKind,
     pub reachable: bool,
 }

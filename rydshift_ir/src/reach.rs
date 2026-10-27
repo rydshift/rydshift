@@ -62,7 +62,7 @@ pub fn reach_units(item: &Item) -> Vec<ReachUnit> {
     for constant in &implementation.associated_constants {
         let mut uses = BTreeSet::from([implementation.symbol]);
         type_symbols(&constant.ty, &mut uses);
-        expression_symbols(&constant.value, &mut uses);
+        expression_symbols(&constant.body.value, &mut uses);
         units.push(ReachUnit {
             symbol: constant.symbol,
             declared: vec![constant.symbol],

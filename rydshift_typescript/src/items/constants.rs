@@ -8,28 +8,33 @@ use super::super::TsCodegen;
 use super::super::js::{Function as JsFunction, Visibility};
 use super::super::runtime::javascript::ReferenceField;
 
-impl<'a> TsCodegen<'_, 'a> {
+impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// A constant or a static as the function that gives its value. A function declaration is
     /// there before any code of its module runs, so a module that reaches it during a cycle of
     /// imports finds it whole: Rust has no order of loading. A constant that is a new value at
     /// each use is computed by each call; any other, and a static, is computed once and kept in
     /// a cell that likewise exists before anything runs. A `static mut` gives that cell, which
     /// is read and written in place.
-    pub fn constant_declaration(&self, constant: &Constant) -> Vec<Statement<'a>> {
+    pub fn constant_declaration(&self, constant: &'ir Constant) -> Vec<Statement<'a>> {
         self.within_item(constant.symbol, || self.constant_statements(constant))
     }
 
-    fn constant_statements(&self, constant: &Constant) -> Vec<Statement<'a>> {
+    fn constant_statements(&self, constant: &'ir Constant) -> Vec<Statement<'a>> {
         let Some(name) = self.naming.symbols.get(&constant.symbol) else {
             return Vec::new();
         };
         let js = &self.js;
+        self.start_function_names();
+        self.start_body(&constant.body);
         let exported = self.naming.exports.contains(&constant.symbol);
         let mut value = None;
-        let computed = self.collect(|| value = Some(self.expression(&constant.value)));
+        let computed = self.collect(|| value = Some(self.expression(&constant.body.value)));
         let value = match value {
             Some(value) => value,
-            None => self.rejected(constant.value.span, "rydshift: constant value is missing"),
+            None => self.rejected(
+                constant.body.value.span,
+                "rydshift: constant value is missing",
+            ),
         };
         let visibility = if exported {
             Visibility::Exported

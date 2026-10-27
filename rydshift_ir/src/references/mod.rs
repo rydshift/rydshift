@@ -41,7 +41,7 @@ pub fn item_symbols(item: &Item, symbols: &mut dyn References) {
         Item::TypeAlias(alias) => type_symbols(&alias.ty, symbols),
         Item::Constant(constant) => {
             type_symbols(&constant.ty, symbols);
-            expression_symbols(&constant.value, symbols);
+            expression_symbols(&constant.body.value, symbols);
         }
         Item::Function(function) => {
             function_symbols(function, symbols);
@@ -66,7 +66,7 @@ pub fn item_symbols(item: &Item, symbols: &mut dyn References) {
             }
             for constant in &implementation.associated_constants {
                 type_symbols(&constant.ty, symbols);
-                expression_symbols(&constant.value, symbols);
+                expression_symbols(&constant.body.value, symbols);
             }
             for associated in &implementation.associated_types {
                 type_symbols(&associated.ty, symbols);

@@ -144,6 +144,7 @@ fn resolve_constant(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Const
     let _owner = resolver.enter(def_id.to_def_id());
     let mut body = BodyResolver::new(resolver, &thir, def_id.to_def_id());
     let value = body.expr(root);
+    let body = body.finish(&[], value);
     let rust_ty = tcx
         .type_of(def_id)
         .instantiate_identity()
@@ -161,7 +162,7 @@ fn resolve_constant(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Const
     Some(Constant {
         symbol: resolver.symbol_of(def_id.to_def_id())?,
         ty,
-        value: Box::new(value),
+        body,
         kind,
         reachable: tcx.effective_visibilities(()).is_reachable(def_id),
     })
