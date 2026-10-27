@@ -2,7 +2,6 @@
 //! Rust's default methods but one, and `DefaultHasher`'s values, which are Rust's SipHash.
 
 use std::cmp::Ordering;
-use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::hash::{DefaultHasher, Hash, Hasher};
 
 /// A hasher that records what it is asked to write.
@@ -37,7 +36,8 @@ enum Shape {
     Named { name: String },
 }
 
-fn recorded<T: Hash + ?Sized>(value: &T) -> (u64, Vec<String>) {
+/// What hashing `value` asks of a hasher, and what the hasher finishes with.
+pub(crate) fn recorded<T: Hash + ?Sized>(value: &T) -> (u64, Vec<String>) {
     let mut recorder = Recorder::default();
     value.hash(&mut recorder);
     (recorder.finish(), recorder.0)
@@ -73,9 +73,6 @@ pub fn main() {
     println!("{:?}", recorded(&[1u16, 2, 3][..]));
     println!("{:?}", recorded(&vec![7u8, 8]));
     println!("{:?}", recorded(&[[1u8, 2], [3, 4]]));
-    println!("{:?}", recorded(&VecDeque::from([1u8, 2])));
-    println!("{:?}", recorded(&BTreeSet::from([2u8, 1])));
-    println!("{:?}", recorded(&BTreeMap::from([(1u8, 'a')])));
     println!("{:?}", recorded(&Ordering::Less));
     println!("{:?}", recorded("text"));
     println!("{:?}", recorded(&String::from("owned")));

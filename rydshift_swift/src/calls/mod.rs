@@ -6,6 +6,7 @@ pub(crate) mod fmt;
 mod functions;
 pub(crate) mod indexing;
 mod iterators;
+mod library;
 mod mem;
 mod numbers;
 mod ops;
@@ -108,12 +109,12 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Range(function) => {
                 self.range_call(function, arguments, &expression.ty, span, out)
             }
+            StdItem::Library(function) => self.library_call(function, span),
             StdItem::Any(_)
             | StdItem::Cell(_)
             | StdItem::Collection(_)
             | StdItem::Duration(_)
             | StdItem::Future(_)
-            | StdItem::Library(_)
             | StdItem::CollectionMethod(_) => self
                 .module
                 .unsupported(Some(span), &format!("the standard library's `{item:?}`")),

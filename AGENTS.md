@@ -179,7 +179,10 @@ code in the parity suite and the vanilla playground.
   `nth`, `fold`, `try_fold` and their kin) and forwards them as it does, so the program's
   closures run on the items and in the order Rust's do, and says whether it is `TrustedLen` and
   how it may be read by position (`Access`, Rust's `TrustedRandomAccess`), which choose the
-  paths Rust's `zip`, `eq` and `collect` take; its `Formatter` writes to a sink as Rust's does, and a float
+  paths Rust's `zip`, `eq` and `collect` take; a type's `Hash` is its `HashWitness`, handed the
+  witness of the hasher, a `HasherWitness` whose methods the program does not write are Rust's
+  defaults, so a hasher is asked what Rust's is, and `DefaultHasher` is Rust's SipHash-1-3
+  (`hash/`); its `Formatter` writes to a sink as Rust's does, and a float
   as Rust's does (`num/float/`): the shortest digits from Swift's own, of two as near the one
   further from zero, and every rounding on the float's exact decimal expansion
   (`Decimal.swift`); its `char/UnicodeTables.swift` is generated beside

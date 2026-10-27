@@ -1,14 +1,15 @@
 //! Methods of the standard library's traits, called by name: `Index::index`, `From::from`,
 //! `ToString::to_string` and their kin, by the impl their proof selects.
 
-use rydshift_ir::call::{Call, ProofSource, StdTraitMethod, StdTraitMethodName};
+use rydshift_ir::call::{Call, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::indexing::Access;
 use crate::body::Lowering;
+use crate::items::method_name;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
@@ -126,11 +127,36 @@ impl<'ir> Lowering<'ir, '_> {
                 let iterator = self.iterator_of(value, &iterable.ty, &call.proofs, span)?;
                 self.gathered(iterator, output, &iterable.ty, span)
             }
+            // `Hash::hash` is the value's witness, handed the hasher's.
+            StdTraitMethodName::Hash => {
+                let (Some(hashed), Some(hasher)) = (call.proofs.first(), call.proofs.get(1)) else {
+                    self.module.error(
+                        span,
+                        "rydshift: a call of `Hash` without its impl or its hasher's",
+                    );
+                    return None;
+                };
+                let witness = self.witness(hashed, span)?;
+                let hashing = self.module.witness_type(hasher, span)?;
+                let mut values = self.operands(arguments.iter(), out)?;
+                values.push(SwiftExpression::Metatype(hashing));
+                Some(witness.member("hash").call(values).tried())
+            }
+            StdTraitMethodName::Hasher(hasher) => {
+                let Some(proof) = call.proofs.first() else {
+                    self.module
+                        .error(span, "rydshift: a call of `Hasher` without its impl");
+                    return None;
+                };
+                let witness = self.witness(proof, span)?;
+                let values = self.operands(arguments.iter(), out)?;
+                let name = method_name(hasher.name(), TraitId::Std(StdTrait::Hasher));
+                Some(witness.member(&name).call(values).tried())
+            }
             StdTraitMethodName::Deref
             | StdTraitMethodName::DerefMut
             | StdTraitMethodName::ToOwned
             | StdTraitMethodName::FromIterator
-            | StdTraitMethodName::Hash
             | StdTraitMethodName::Format(_)
             | StdTraitMethodName::View(_)
             | StdTraitMethodName::Sum
@@ -138,7 +164,6 @@ impl<'ir> Lowering<'ir, '_> {
             | StdTraitMethodName::Extend
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
-            | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::RangeBounds(_) => self.module.unsupported(
                 Some(span),
                 &format!(

@@ -27,6 +27,8 @@ pub(super) enum Witnessed {
     PartialEq,
     PartialOrd,
     Ord,
+    Hash,
+    Hasher,
 }
 
 impl Witnessed {
@@ -38,6 +40,8 @@ impl Witnessed {
             TraitId::Std(StdTrait::PartialEq) => Some(Witnessed::PartialEq),
             TraitId::Std(StdTrait::PartialOrd) => Some(Witnessed::PartialOrd),
             TraitId::Std(StdTrait::Ord) => Some(Witnessed::Ord),
+            TraitId::Std(StdTrait::Hash) => Some(Witnessed::Hash),
+            TraitId::Std(StdTrait::Hasher) => Some(Witnessed::Hasher),
             TraitId::Std(_) | TraitId::User(_) => None,
         }
     }
@@ -58,6 +62,8 @@ impl Witnessed {
             Witnessed::PartialEq => "PartialEq",
             Witnessed::PartialOrd => "PartialOrd",
             Witnessed::Ord => "Ord",
+            Witnessed::Hash => "Hash",
+            Witnessed::Hasher => "Hasher",
         }
     }
 }

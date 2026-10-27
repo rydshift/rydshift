@@ -1,10 +1,8 @@
 //! Rust's literals as Swift writes them, each of the type Rust gave it.
 
-//! Expressions, as values and into where their values go.
-
 use rydshift_ir::expression::Literal;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{FloatType, Type};
+use rydshift_ir::types::{FloatType, IntType, Type};
 
 use super::Lowering;
 use crate::runtime::Runtime;
@@ -55,7 +53,19 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 Some(float_literal(*value, *float))
             }
-            Literal::Bytes(_) => self.module.unsupported(Some(span), "a byte string literal"),
+            // A byte string is a borrow of an array, which is the array.
+            Literal::Bytes(bytes) => Some(SwiftExpression::Array(
+                bytes
+                    .iter()
+                    .map(|byte| SwiftExpression::Typed {
+                        literal: SwiftLiteral::Integer {
+                            magnitude: u128::from(*byte),
+                            negative: false,
+                        },
+                        ty: types::integer(IntType::U8),
+                    })
+                    .collect(),
+            )),
             Literal::Std(_) => self
                 .module
                 .unsupported(Some(span), "a constant of the standard library"),

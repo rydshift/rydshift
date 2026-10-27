@@ -358,6 +358,7 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::ParseCharError, _) => Runtime::ParseCharError.ty(Vec::new()),
             Type::Std(StdType::CharTryFromError, _) => Runtime::CharTryFromError.ty(Vec::new()),
             Type::Std(StdType::Ordering, _) => Runtime::Ordering.ty(Vec::new()),
+            Type::Std(StdType::DefaultHasher, _) => Runtime::DefaultHasher.ty(Vec::new()),
             Type::TraitObject(object)
                 if object.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)) =>
             {

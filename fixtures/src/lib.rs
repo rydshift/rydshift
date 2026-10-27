@@ -235,6 +235,7 @@ pub mod assignment_order;
 pub mod btree_order;
 pub mod clone_panics;
 pub mod collect_fallible;
+pub mod collection_hashes;
 pub mod collection_keys;
 pub mod collection_option_values;
 pub mod collection_panics;
