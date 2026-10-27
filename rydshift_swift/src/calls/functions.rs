@@ -76,17 +76,15 @@ impl<'ir> Lowering<'ir, '_> {
                         .error(span, "rydshift: a trait impl without its trait");
                     return None;
                 };
+                // The proofs of the impl's bounds select its witness; those of the method's own
+                // are its witnesses, handed after its arguments.
                 let parent = implementation
                     .generics
                     .bounds
                     .iter()
                     .filter(|bound| runtime_bound(bound.trait_id))
                     .count();
-                if call.proofs.len() != parent {
-                    return self
-                        .module
-                        .unsupported(Some(span), "a call of a generic method of a trait");
-                }
+                let own = call.proofs.get(parent..).unwrap_or_default();
                 let witness = self.module.impl_witness(
                     implementation,
                     &call.type_arguments,
@@ -96,7 +94,8 @@ impl<'ir> Lowering<'ir, '_> {
                 let member = method_name(&name, trait_ref.trait_id);
                 (
                     SwiftExpression::TypeName(witness).member(&member),
-                    Vec::new(),
+                    self.module
+                        .proof_witnesses(function.generics.bounds.iter(), own, span)?,
                 )
             }
             Owner::Trait(trait_item) => {
@@ -119,7 +118,18 @@ impl<'ir> Lowering<'ir, '_> {
                     return None;
                 };
                 let witness = self.module.witness_type(proof, span)?;
-                (SwiftExpression::TypeName(witness).member(&name), Vec::new())
+                let parent = trait_item
+                    .generics
+                    .bounds
+                    .iter()
+                    .filter(|bound| runtime_bound(bound.trait_id))
+                    .count();
+                let own = call.proofs.get(parent..).unwrap_or_default();
+                (
+                    SwiftExpression::TypeName(witness).member(&name),
+                    self.module
+                        .proof_witnesses(function.generics.bounds.iter(), own, span)?,
+                )
             }
         };
         let mut values = self.operands(arguments.iter(), out)?;
@@ -137,14 +147,25 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let [proof] = call.proofs.as_slice() else {
-            return self
-                .module
-                .unsupported(Some(span), "a call of a generic method of a trait");
+        // The proof of the trait selects the witness; those of the method's own bounds are its
+        // witnesses, handed after its arguments.
+        let (Some((proof, own)), Some(declared)) = (
+            call.proofs.split_first(),
+            self.module.context.index.trait_method(method),
+        ) else {
+            self.module.error(
+                span,
+                "rydshift: a call of a method of a trait without its impl or its declaration",
+            );
+            return None;
         };
         let name = self.symbol_name(method, span)?;
         let witness = self.module.witness_type(proof, span)?;
-        let values = self.operands(arguments.iter(), out)?;
+        let mut values = self.operands(arguments.iter(), out)?;
+        values.extend(
+            self.module
+                .proof_witnesses(declared.generics.bounds.iter(), own, span)?,
+        );
         Some(
             SwiftExpression::TypeName(witness)
                 .member(&name)

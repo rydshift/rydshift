@@ -263,9 +263,18 @@ impl SwiftCodegen<'_> {
         call: &Call,
         span: SpanId,
     ) -> Option<Vec<Expression>> {
+        self.proof_witnesses(bounds, &call.proofs, span)
+    }
+
+    /// The witness of each of `bounds` a call hands on, by `proofs`, one of each bound.
+    pub(crate) fn proof_witnesses<'bound>(
+        &self,
+        bounds: impl Iterator<Item = &'bound TraitRef>,
+        proofs: &[Proof],
+        span: SpanId,
+    ) -> Option<Vec<Expression>> {
         // A proof of a bound a closure meets hands on nothing.
-        let proofs: Vec<&Proof> = call
-            .proofs
+        let proofs: Vec<&Proof> = proofs
             .iter()
             .filter(|proof| !callable(proof.trait_ref.trait_id))
             .collect();

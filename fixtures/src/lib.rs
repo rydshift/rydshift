@@ -186,6 +186,9 @@ pub mod mutable_bindings;
 // `std::mem` on places, values forgotten and values dropped where the call is
 pub mod mem_places;
 
+// Methods of a trait generic over their own type parameters
+pub mod generic_trait_methods;
+
 // Drops through tuples, options, boxes, vectors, cells and shared pointers
 pub mod drop_containers;
 

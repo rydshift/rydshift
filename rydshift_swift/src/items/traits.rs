@@ -3,11 +3,12 @@
 //! methods are an extension of the protocol, in which the witness of the trait's own bound is
 //! `Self`, so a default method calls the methods of whichever impl it is the default of.
 
+use rydshift_ir::generics::Generics;
 use rydshift_ir::item::{Trait, TraitMethod};
 
 use super::{Member, Placed};
 use crate::SwiftCodegen;
-use crate::generics::{own_bound, runtime_bound};
+use crate::generics::{erased, own_bound, runtime_bound};
 use crate::runtime::panic_type;
 use crate::swift::{Declaration, Function as SwiftFunction, Param};
 
@@ -56,7 +57,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut defaults = Vec::new();
         self.self_bound.set(Some(own));
         for method in &trait_item.methods {
-            if let Some(requirement) = self.requirement(method) {
+            if let Some(requirement) = self.requirement(method, &trait_item.generics) {
                 members.push(requirement);
             }
             if let Some(default) = &method.default
@@ -85,18 +86,30 @@ impl<'ir> SwiftCodegen<'ir> {
         Some(placed)
     }
 
-    /// The requirement of the trait's protocol `method` is.
-    fn requirement(&self, method: &'ir TraitMethod) -> Option<Declaration> {
+    /// The requirement of the trait's protocol `method` is: generic at the method's own type
+    /// parameters and the witnesses of its bounds, numbered after the trait's as a default
+    /// method numbers them, so an impl's method and the default both meet it.
+    fn requirement(&self, method: &'ir TraitMethod, parent: &'ir Generics) -> Option<Declaration> {
+        let mut functions = erased(parent);
+        functions.extend(erased(&method.generics));
+        let previous = self.erased.replace(functions);
+        let declared = self.declared_requirement(method, parent);
+        self.erased.replace(previous);
+        declared
+    }
+
+    fn declared_requirement(
+        &self,
+        method: &'ir TraitMethod,
+        parent: &'ir Generics,
+    ) -> Option<Declaration> {
         let span = self.symbol_span(method.symbol);
-        if !method.generics.params.is_empty()
-            || method
-                .generics
-                .bounds
-                .iter()
-                .any(|bound| runtime_bound(bound.trait_id))
-        {
-            return self.unsupported(span, "a generic method of a trait");
-        }
+        let Some(place) = span else {
+            self.error_unplaced("rydshift: a method of a trait with no place in the source");
+            return None;
+        };
+        let mut witnesses = self.type_parameters(&method.generics);
+        self.bound_witnesses(&method.generics, parent.bounds.len(), place, &mut witnesses)?;
         let Some(name) = self
             .context
             .krate
@@ -116,14 +129,15 @@ impl<'ir> SwiftCodegen<'ir> {
                 inout: false,
             });
         }
+        params.extend(witnesses.params);
         Some(Declaration::Function(SwiftFunction {
             name,
             is_static: true,
-            generics: Vec::new(),
+            generics: witnesses.generics,
             params,
             throws: Some(panic_type()),
             output: self.swift_type(&method.output, span)?,
-            requirements: Vec::new(),
+            requirements: witnesses.requirements,
             body: None,
         }))
     }

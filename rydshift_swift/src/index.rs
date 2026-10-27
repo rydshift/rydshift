@@ -4,7 +4,7 @@ use std::collections::BTreeMap;
 
 use rydshift_ir::adt::Adt;
 use rydshift_ir::call::TraitId;
-use rydshift_ir::item::{Function, Impl, Item, Trait};
+use rydshift_ir::item::{Function, Impl, Item, Trait, TraitMethod};
 use rydshift_ir::symbol::{CrateKey, ModuleId, SymbolId};
 use rydshift_ir::types::Type;
 use rydshift_ir::{Crate, Module};
@@ -33,6 +33,8 @@ pub(crate) struct CrateIndex<'ir> {
     owners: BTreeMap<SymbolId, Owner<'ir>>,
     functions: BTreeMap<SymbolId, &'ir Function>,
     impls: BTreeMap<SymbolId, &'ir Impl>,
+    /// Each method a trait of the crate declares, by its symbol.
+    trait_methods: BTreeMap<SymbolId, &'ir TraitMethod>,
 }
 
 /// The namespace of a trait impl's methods, named for the impl.
@@ -46,6 +48,7 @@ impl<'ir> CrateIndex<'ir> {
         let mut owners = BTreeMap::new();
         let mut functions = BTreeMap::new();
         let mut impls = BTreeMap::new();
+        let mut trait_methods = BTreeMap::new();
         for item in krate.all_modules().flat_map(|module| &module.items) {
             match item {
                 Item::Adt(adt) => {
@@ -67,6 +70,9 @@ impl<'ir> CrateIndex<'ir> {
                     }
                 }
                 Item::Trait(trait_item) => {
+                    for method in &trait_item.methods {
+                        trait_methods.insert(method.symbol, method);
+                    }
                     for default in trait_item
                         .methods
                         .iter()
@@ -94,6 +100,7 @@ impl<'ir> CrateIndex<'ir> {
             owners,
             functions,
             impls,
+            trait_methods,
         }
     }
 
@@ -170,6 +177,11 @@ impl<'ir> CrateIndex<'ir> {
 
     pub(crate) fn implementation(&self, symbol: SymbolId) -> Option<&'ir Impl> {
         self.impls.get(&symbol).copied()
+    }
+
+    /// The method of a trait of the crate's `symbol` names, as the trait declares it.
+    pub(crate) fn trait_method(&self, symbol: SymbolId) -> Option<&'ir TraitMethod> {
+        self.trait_methods.get(&symbol).copied()
     }
 
     /// The function `symbol` names, with what it is a member of.

@@ -12,7 +12,7 @@ use rydshift_ir::item::{Code, Function};
 
 use crate::SwiftCodegen;
 use crate::body::{Dest, Lowering};
-use crate::generics::{erased, runtime_bound};
+use crate::generics::erased;
 use crate::runtime::panic_type;
 use crate::swift::{Declaration, Expression, Function as SwiftFunction, Param, Statement};
 
@@ -119,14 +119,6 @@ impl<'ir> SwiftCodegen<'ir> {
             Member::TraitImpl { parent, .. } | Member::TraitDefault(parent) => Some(parent),
         };
         let offset = parent.map_or(0, |parent| parent.bounds.len());
-        let own_bounds = function
-            .generics
-            .bounds
-            .iter()
-            .any(|bound| runtime_bound(bound.trait_id));
-        if own_bounds && matches!(member, Member::TraitImpl { .. } | Member::TraitDefault(_)) {
-            return self.unsupported(span, "a generic method of a trait");
-        }
         self.bound_witnesses(&function.generics, offset, place, &mut witnesses)?;
         let name = match member {
             Member::TraitImpl { trait_id, .. } => method_name(&rust_name, trait_id),
