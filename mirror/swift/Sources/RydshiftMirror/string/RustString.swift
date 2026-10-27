@@ -13,6 +13,19 @@ public final class RustString {
         self.init(bytes: [])
     }
 
+    /// `mem::replace` of the string a `&mut` is: it holds `other`'s text, and what it held is
+    /// a string of its own.
+    public func replace(with other: RustString) -> RustString {
+        let old = RustString(bytes: bytes)
+        bytes = other.bytes
+        return old
+    }
+
+    /// `mem::swap` of two strings.
+    public func swap(with other: RustString) {
+        Swift.swap(&bytes, &other.bytes)
+    }
+
     /// `String::from` of a `&str`, and `to_string` and `to_owned` of one.
     public convenience init(_ text: Str) {
         self.init(bytes: Array(text.bytes))

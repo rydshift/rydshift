@@ -8,6 +8,19 @@ public final class Box<T> {
     public init(_ value: T) {
         self.value = value
     }
+
+    /// `mem::replace` of the box a `&mut` is: it holds `other`'s value, and what it held is a
+    /// box of its own.
+    public func replace(with other: Box<T>) -> Box<T> {
+        let old = Box(value)
+        value = other.value
+        return old
+    }
+
+    /// `mem::swap` of two boxes.
+    public func swap(with other: Box<T>) {
+        Swift.swap(&value, &other.value)
+    }
 }
 
 // Each impl of the standard library's for a box is its value's, as Rust's forward to it.

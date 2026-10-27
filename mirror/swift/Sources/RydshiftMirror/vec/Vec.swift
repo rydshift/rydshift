@@ -13,6 +13,19 @@ public final class Vec<T> {
         self.init(elements: [])
     }
 
+    /// `mem::replace` of the vector a `&mut` is: it holds `other`'s elements, and what it held
+    /// is a vector of its own.
+    public func replace(with other: Vec<T>) -> Vec<T> {
+        let old = Vec(elements: elements)
+        elements = other.elements
+        return old
+    }
+
+    /// `mem::swap` of two vectors.
+    public func swap(with other: Vec<T>) {
+        Swift.swap(&elements, &other.elements)
+    }
+
     /// `Vec::with_capacity`.
     public static func withCapacity(_ capacity: Swift.UInt) -> Vec<T> {
         let vector = Vec<T>()

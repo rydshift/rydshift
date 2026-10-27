@@ -183,6 +183,9 @@ pub mod constants;
 // Bindings by mutable reference, which write the place the pattern matched
 pub mod mutable_bindings;
 
+// `std::mem` on places, values forgotten and values dropped where the call is
+pub mod mem_places;
+
 // Drops through tuples, options, boxes, vectors, cells and shared pointers
 pub mod drop_containers;
 

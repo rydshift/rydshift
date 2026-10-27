@@ -5,6 +5,7 @@ pub(crate) mod fmt;
 mod functions;
 pub(crate) mod indexing;
 mod iterators;
+mod mem;
 mod numbers;
 mod ops;
 mod options;
@@ -101,6 +102,7 @@ impl<'ir> Lowering<'ir, '_> {
                 self.option_result_call(function, call, arguments, span, out)
             }
             StdItem::Num(function) => self.num_call(function, arguments, &expression.ty, span, out),
+            StdItem::Mem(function) => self.mem_call(function, call, arguments, span, out),
             StdItem::Range(function) => {
                 self.range_call(function, arguments, &expression.ty, span, out)
             }
@@ -110,7 +112,6 @@ impl<'ir> Lowering<'ir, '_> {
             | StdItem::Collection(_)
             | StdItem::Duration(_)
             | StdItem::Future(_)
-            | StdItem::Mem(_)
             | StdItem::Library(_)
             | StdItem::CollectionMethod(_) => self
                 .module

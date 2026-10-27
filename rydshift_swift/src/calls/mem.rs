@@ -1,0 +1,196 @@
+//! `std::mem`: a value forgotten or dropped where the call is, and places replaced and swapped
+//! through mutable references. A `&mut` of a value is its `MutRef`, whose `value` is the place;
+//! one of an object of the runtime's is the object, whose contents are what is replaced.
+
+use rydshift_ir::call::Call;
+use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::mem::MemFunction;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use crate::body::Lowering;
+use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::types::changed_in_place;
+
+/// What a place is replaced with: the value given, or the default of its type.
+enum Replacement<'ir> {
+    Given,
+    Default(&'ir Call),
+}
+
+/// What a mutable reference refers to, and whether the reference is the object itself.
+enum Referred<'ir> {
+    /// A `MutRef`, whose `value` is the place.
+    Place(&'ir Type),
+    /// A vector, a string or a box, which replaces and swaps its own contents.
+    Object,
+}
+
+impl<'ir> Lowering<'ir, '_> {
+    pub(crate) fn mem_call(
+        &mut self,
+        function: MemFunction,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let unit = SwiftExpression::Tuple(Vec::new());
+        match function {
+            // What is forgotten is moved into the call and never dropped.
+            MemFunction::Forget => {
+                let value = self.one(arguments, span, out)?;
+                discard(value, out);
+                Some(unit)
+            }
+            MemFunction::Drop => {
+                let [argument] = arguments else {
+                    self.module
+                        .error(span, "rydshift: `drop` of other than one value");
+                    return None;
+                };
+                let value = self.value(argument, out)?;
+                if !self.module.has_glue(&argument.ty, span)? {
+                    discard(value, out);
+                    return Some(unit);
+                }
+                let held = self.spill_typed(value, &argument.ty, span, out)?;
+                out.extend(self.module.drop_value(&argument.ty, held, span)?);
+                Some(unit)
+            }
+            MemFunction::Replace => self.replace(arguments, Replacement::Given, span, out),
+            MemFunction::Take => self.replace(arguments, Replacement::Default(call), span, out),
+            MemFunction::Swap => {
+                let Some(target) = arguments.first() else {
+                    self.module
+                        .error(span, "rydshift: a swap without its places");
+                    return None;
+                };
+                let referred = self.referred(&target.ty, span)?;
+                let mut values = self.operands(arguments.iter(), out)?.into_iter();
+                let (Some(first), Some(second)) = (values.next(), values.next()) else {
+                    self.module
+                        .error(span, "rydshift: a swap without its places");
+                    return None;
+                };
+                match referred {
+                    Referred::Object => {
+                        out.push(Statement::Expression(
+                            first.member("swap").call_labelled("with", second),
+                        ));
+                    }
+                    Referred::Place(pointee) => {
+                        let first = self.spill(first, out);
+                        let second = self.spill(second, out);
+                        let held =
+                            self.spill_typed(first.clone().member("value"), pointee, span, out)?;
+                        out.push(Statement::Assign {
+                            target: first.member("value"),
+                            value: second.clone().member("value"),
+                        });
+                        out.push(Statement::Assign {
+                            target: second.member("value"),
+                            value: held,
+                        });
+                    }
+                }
+                Some(unit)
+            }
+            MemFunction::ManuallyDrop | MemFunction::Discriminant => self
+                .module
+                .unsupported(Some(span), &format!("`std::mem`'s `{function:?}`")),
+        }
+    }
+
+    /// `replace` and `take`: what the place held, which then holds the replacement.
+    fn replace(
+        &mut self,
+        arguments: &'ir [Expression],
+        replacement: Replacement<'ir>,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let Some(target) = arguments.first() else {
+            self.module
+                .error(span, "rydshift: a replacement without its place");
+            return None;
+        };
+        let referred = self.referred(&target.ty, span)?;
+        let mut values = self.operands(arguments.iter(), out)?.into_iter();
+        let Some(place) = values.next() else {
+            self.module
+                .error(span, "rydshift: a replacement without its place");
+            return None;
+        };
+        let replacement = match replacement {
+            Replacement::Given => {
+                let Some(given) = values.next() else {
+                    self.module
+                        .error(span, "rydshift: a replacement without what replaces");
+                    return None;
+                };
+                given
+            }
+            Replacement::Default(call) => {
+                let Some(proof) = call.proofs.first() else {
+                    self.module
+                        .error(span, "rydshift: `take` without the `Default` it makes");
+                    return None;
+                };
+                self.witness(proof, span)?
+                    .member("default")
+                    .call(Vec::new())
+                    .tried()
+            }
+        };
+        Some(match referred {
+            Referred::Object => place.member("replace").call_labelled("with", replacement),
+            Referred::Place(pointee) => {
+                let place = self.spill(place, out);
+                let old = self.spill_typed(place.clone().member("value"), pointee, span, out)?;
+                out.push(Statement::Assign {
+                    target: place.member("value"),
+                    value: replacement,
+                });
+                old
+            }
+        })
+    }
+
+    /// What the mutable reference `ty` refers to, where `std::mem` can replace it.
+    fn referred(&self, ty: &'ir Type, span: SpanId) -> Option<Referred<'ir>> {
+        let Type::Reference {
+            mutable: true,
+            pointee,
+        } = ty
+        else {
+            self.module.error(
+                span,
+                "rydshift: a place to replace that is no mutable reference",
+            );
+            return None;
+        };
+        if !changed_in_place(pointee) {
+            return Some(Referred::Place(pointee));
+        }
+        if matches!(
+            **pointee,
+            Type::Std(StdType::Vec | StdType::String | StdType::Box, _)
+        ) {
+            return Some(Referred::Object);
+        }
+        self.module.unsupported(
+            Some(span),
+            "`std::mem` of this object of the standard library",
+        )
+    }
+}
+
+/// `_ = value`: evaluated for its effects.
+fn discard(value: SwiftExpression, out: &mut Vec<Statement>) {
+    out.push(Statement::Assign {
+        target: SwiftExpression::name("_"),
+        value,
+    });
+}
