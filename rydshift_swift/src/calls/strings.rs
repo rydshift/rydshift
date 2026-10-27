@@ -70,8 +70,15 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 return self.parsed(text, parts.first(), span);
             }
+            StringFunction::ToUppercase => receiver()?.member("toUppercase").call(Vec::new()),
+            StringFunction::ToLowercase => receiver()?.member("toLowercase").call(Vec::new()),
+            StringFunction::ToAsciiUppercase => {
+                receiver()?.member("toAsciiUppercase").call(Vec::new())
+            }
+            StringFunction::ToAsciiLowercase => {
+                receiver()?.member("toAsciiLowercase").call(Vec::new())
+            }
             StringFunction::AsBytes
-            | StringFunction::ToUppercase
             | StringFunction::StripPrefix
             | StringFunction::Insert
             | StringFunction::CharIndices
@@ -85,11 +92,8 @@ impl<'ir> Lowering<'ir, '_> {
             | StringFunction::TrimMatches
             | StringFunction::StripSuffix
             | StringFunction::Replace
-            | StringFunction::ToLowercase
             | StringFunction::Repeat
             | StringFunction::SplitOnce
-            | StringFunction::ToAsciiUppercase
-            | StringFunction::ToAsciiLowercase
             | StringFunction::EqIgnoreAsciiCase
             | StringFunction::Index
             | StringFunction::Truncate

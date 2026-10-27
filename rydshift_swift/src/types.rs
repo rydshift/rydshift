@@ -131,7 +131,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
             mutable: true,
             pointee: Box::new(element.clone()),
         }),
-        StdType::Chars => Some(Type::Char),
+        StdType::Chars | StdType::CharToLowercase | StdType::CharToUppercase => Some(Type::Char),
         StdType::Range | StdType::RangeInclusive => first.filter(|bound| stepped(bound)).cloned(),
         StdType::Option
         | StdType::Result
@@ -176,8 +176,6 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::Ordering
         | StdType::Alignment
         | StdType::AssertKind
-        | StdType::CharToLowercase
-        | StdType::CharToUppercase
         | StdType::RangeFull
         | StdType::PhantomData
         | StdType::Future
@@ -381,6 +379,10 @@ impl SwiftCodegen<'_> {
                     && stepped(bound) =>
             {
                 Runtime::RustRangeInclusive.ty(vec![self.swift_type(bound, span)?])
+            }
+            // `ToUppercase` and `ToLowercase` are Rust's `array::IntoIter` of the `char`s.
+            Type::Std(StdType::CharToLowercase | StdType::CharToUppercase, _) => {
+                Runtime::Elements.ty(vec![self.swift_type(&Type::Char, span)?])
             }
             Type::Std(StdType::Peekable, arguments) => {
                 let Some(item) = arguments.first() else {

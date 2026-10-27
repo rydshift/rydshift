@@ -1,5 +1,6 @@
 //! Calls: of the crate's functions, and of the standard library's, by family.
 
+mod chars;
 mod clone;
 pub(crate) mod fmt;
 mod functions;
@@ -103,12 +104,12 @@ impl<'ir> Lowering<'ir, '_> {
             }
             StdItem::Num(function) => self.num_call(function, arguments, &expression.ty, span, out),
             StdItem::Mem(function) => self.mem_call(function, call, arguments, span, out),
+            StdItem::Char(function) => self.char_call(function, arguments, out),
             StdItem::Range(function) => {
                 self.range_call(function, arguments, &expression.ty, span, out)
             }
             StdItem::Any(_)
             | StdItem::Cell(_)
-            | StdItem::Char(_)
             | StdItem::Collection(_)
             | StdItem::Duration(_)
             | StdItem::Future(_)

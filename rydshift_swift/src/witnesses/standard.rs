@@ -115,6 +115,18 @@ impl SwiftCodegen<'_> {
                     return unsupported();
                 }
             },
+            // `ToUppercase` and `ToLowercase` write the `char`s they have left.
+            Type::Std(StdType::CharToLowercase | StdType::CharToUppercase, _) => match witnessed {
+                Witnessed::Format(FmtTrait::Display) => {
+                    runtime_type(Runtime::Char, Vec::new()).member("CaseMappingDisplay", Vec::new())
+                }
+                Witnessed::Format(_)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord => return unsupported(),
+            },
             // A box's impls are its value's, by the impl its value's proof selects.
             Type::Std(StdType::Box, _) => match witnessed {
                 Witnessed::Format(FmtTrait::Debug | FmtTrait::Display)
