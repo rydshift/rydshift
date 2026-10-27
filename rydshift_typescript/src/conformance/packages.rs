@@ -74,9 +74,13 @@ pub(super) fn import_map(arguments: &Arguments, support: &Path) -> Result<Option
     let text = serde_json::json!({ "imports": imports }).to_string();
     // One file for each map, so runs at once read each their own.
     let name = format!("import-map-{:016x}.json", fingerprint(&text));
-    let path = support.join(name);
+    let path = support.join(&name);
+    // Runs at once with the same map write the same file: each writes its own and renames it
+    // over, so none reads a map another is still writing.
+    let written = support.join(format!("{name}.{}", std::process::id()));
     std::fs::create_dir_all(support)
-        .and_then(|()| std::fs::write(&path, &text))
+        .and_then(|()| std::fs::write(&written, &text))
+        .and_then(|()| std::fs::rename(&written, &path))
         .map_err(|error| format!("cannot write {}: {error}", path.display()))?;
     Ok(Some(path))
 }
