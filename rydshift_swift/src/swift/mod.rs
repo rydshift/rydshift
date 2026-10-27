@@ -231,6 +231,27 @@ pub enum Statement {
     },
 }
 
+impl Statement {
+    /// Whether the statement declares a name in the scope it is in.
+    pub fn declares(&self) -> bool {
+        match self {
+            Statement::Let { .. } | Statement::Var { .. } => true,
+            Statement::Expression(_)
+            | Statement::Assign { .. }
+            | Statement::Return(_)
+            | Statement::Throw(_)
+            | Statement::If { .. }
+            | Statement::Loop { .. }
+            | Statement::ForIn { .. }
+            | Statement::WhileLet { .. }
+            | Statement::Break(_)
+            | Statement::Continue(_)
+            | Statement::IfCase { .. }
+            | Statement::Do { .. } => false,
+        }
+    }
+}
+
 /// What a `do` runs when what it holds throws: the error bound to `name`.
 #[derive(Clone, Debug)]
 pub struct Catch {

@@ -52,9 +52,21 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<Option<((LocalId, String), SpanId)>> {
         match statement {
+            // What the statement declares are its temporaries, which end with it as Rust's do. A
+            // scope of their own also keeps Swift's type-checking of a long body linear.
             IrStatement::Expression(expression) => {
-                self.discarded(expression, out)?;
-                Some(None)
+                let mut body = Vec::new();
+                let reached = self.discarded(expression, &mut body);
+                if body.iter().any(Statement::declares) {
+                    out.push(Statement::Do {
+                        label: None,
+                        body,
+                        catch: None,
+                    });
+                } else {
+                    out.extend(body);
+                }
+                reached.map(|()| None)
             }
             IrStatement::Let {
                 pattern,
@@ -150,6 +162,17 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(span),
                 "a local with a destructor declared without its value",
             );
+        }
+        // A local nothing names and nothing drops is its value evaluated, which Swift binds to
+        // no name.
+        if !owns && !self.mentioned(*local) {
+            if let Some(value) = value {
+                out.push(Statement::Assign {
+                    target: SwiftExpression::name("_"),
+                    value,
+                });
+            }
+            return Some(None);
         }
         let name = self.declare(*local, span);
         let owned = owns.then(|| ((*local, name.clone()), span));

@@ -3,7 +3,8 @@
 //! that took it changes, or one only called mutably: a Swift variable is needed where the value is
 //! changed in place, and for an object of the runtime's, which changes in place through itself,
 //! only where the local is assigned to as itself. A closure that takes a local by value reads its
-//! own copy through the local, so what its body changes of it is the copy's.
+//! own copy through the local, so what its body changes of it is the copy's. A local the body
+//! never names binds no Swift name at all.
 
 use std::collections::BTreeMap;
 
@@ -24,6 +25,8 @@ struct Counts {
     borrowed: usize,
     /// Mutable borrows of it to call it.
     called: usize,
+    /// Expressions that name it, however they use it.
+    mentioned: usize,
 }
 
 impl Counts {
@@ -37,6 +40,7 @@ impl Counts {
             written: self.written.saturating_sub(other.written),
             borrowed: self.borrowed.saturating_sub(other.borrowed),
             called: self.called.saturating_sub(other.called),
+            mentioned: self.mentioned.saturating_sub(other.mentioned),
         }
     }
 
@@ -46,6 +50,7 @@ impl Counts {
             written: self.written.saturating_add(other.written),
             borrowed: self.borrowed.saturating_add(other.borrowed),
             called: self.called.saturating_add(other.called),
+            mentioned: self.mentioned.saturating_add(other.mentioned),
         }
     }
 }
@@ -77,6 +82,13 @@ impl Changes {
     /// Whether `local`'s value is changed in place.
     pub(crate) fn changed(&self, local: LocalId) -> bool {
         self.own(local).changed()
+    }
+
+    /// Whether anything in the body names `local`, which is otherwise only bound.
+    pub(crate) fn mentioned(&self, local: LocalId) -> bool {
+        self.all
+            .get(&local)
+            .is_some_and(|counts| counts.mentioned > 0)
     }
 
     /// Whether a closure's copy of `local` is assigned to as itself.
@@ -147,6 +159,10 @@ fn copies(expression: &mut Expression, copies: &mut BTreeMap<LocalId, Counts>) {
 
 /// What `kind` does to the locals.
 fn note(kind: &ExpressionKind, counts: &mut BTreeMap<LocalId, Counts>) {
+    if let ExpressionKind::Local(local) = kind {
+        let entry = counts.entry(*local).or_default();
+        entry.mentioned = entry.mentioned.saturating_add(1);
+    }
     if let ExpressionKind::Assign { target, .. } | ExpressionKind::AssignOp { target, .. } = kind {
         if let ExpressionKind::Local(local) = target.kind {
             let entry = counts.entry(local).or_default();

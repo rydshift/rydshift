@@ -5,7 +5,7 @@ use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
-use super::expressions::{holds_value, settled, single, tuple_field};
+use super::expressions::{holds_value, single, tuple_field};
 use super::{Dest, Lowering, Target};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
@@ -171,7 +171,7 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 // Rust evaluates what is assigned before the place it goes to.
                 let value = self.value(value, out)?;
-                let value = if settled(&value) {
+                let value = if self.settled(&value) {
                     value
                 } else {
                     self.spill(value, out)
@@ -186,6 +186,17 @@ impl<'ir> Lowering<'ir, '_> {
             ExpressionKind::AssignOp { op, target, value } => {
                 self.compound_assign(*op, target, value, span, out)?;
                 self.deliver(SwiftExpression::Tuple(Vec::new()), &Type::Unit, dest, out)
+            }
+            // A tuple whose value goes nowhere is its parts, each evaluated for its effects in
+            // order; one with glue keeps its parts until the statement ends.
+            ExpressionKind::Tuple(parts)
+                if matches!(dest, Dest::Discard)
+                    && !self.module.has_glue(&expression.ty, span)? =>
+            {
+                for part in parts {
+                    self.lower_into(part, &Dest::Discard, out)?;
+                }
+                Some(())
             }
             ExpressionKind::Literal(_)
             | ExpressionKind::Local(_)
@@ -373,7 +384,7 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<()> {
         let value = self.value(value, out)?;
-        let value = if settled(&value) {
+        let value = if self.settled(&value) {
             value
         } else {
             self.spill(value, out)

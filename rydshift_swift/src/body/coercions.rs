@@ -34,7 +34,8 @@ impl<'ir> Lowering<'ir, '_> {
             } => {
                 let witness = self.witness(proof, span)?;
                 let value = self.value(operand, out)?;
-                Some(self.written_by(Runtime::DynDebug, &witness, value, out))
+                let ty = &proof.trait_ref.self_ty;
+                self.written_by(Runtime::DynDebug, &witness, value, ty, span, out)
             }
             CoercionKind::TraitObject { .. } => self
                 .module
@@ -77,7 +78,7 @@ impl<'ir> Lowering<'ir, '_> {
                 .unsupported(Some(span), "`?` that converts the error");
         }
         let value = self.value(operand, out)?;
-        let tried = self.spill(value, out);
+        let tried = self.spill_typed(value, &operand.ty, span, out)?;
         match returns {
             TryType::Result => {
                 let mut then = Vec::new();

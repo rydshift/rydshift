@@ -60,6 +60,8 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// Every name the function's Swift declares, so none is declared twice.
     names: BTreeSet<String>,
     locals: BTreeMap<LocalId, String>,
+    /// The constants the lowering binds itself, which nothing after them can change.
+    held: BTreeSet<String>,
     targets: BTreeMap<TargetId, Target>,
     /// The scopes open where lowering is, each with the locals it owns that have drop glue.
     drops: Vec<owned::DropScope>,
@@ -73,6 +75,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             item,
             names: BTreeSet::new(),
             locals: BTreeMap::new(),
+            held: BTreeSet::new(),
             targets: BTreeMap::new(),
             drops: Vec::new(),
         }
@@ -133,6 +136,15 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             }
     }
 
+    /// Whether anything in the body names `local`.
+    pub(crate) fn mentioned(&self, local: LocalId) -> bool {
+        self.module
+            .context
+            .changes
+            .get(&self.item)
+            .is_none_or(|changes| changes.mentioned(local))
+    }
+
     /// Whether a closure's copy of `local`, which it took by value, is a Swift variable.
     pub(crate) fn copy_variable(&self, local: LocalId) -> bool {
         let Some(declared) = self.body.local(local) else {
@@ -189,12 +201,44 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
         out: &mut Vec<Statement>,
     ) -> SwiftExpression {
         let name = self.fresh("value");
+        self.held.insert(name.clone());
         out.push(Statement::Let {
             name: name.clone(),
             ty: None,
             value: Some(value),
         });
         SwiftExpression::Name(name)
+    }
+
+    /// `value`, of `ty`, bound to a fresh constant of that type, which Swift would otherwise
+    /// warn of where it infers `()` or an optional of it.
+    pub(crate) fn spill_typed(
+        &mut self,
+        value: SwiftExpression,
+        ty: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let swift_type = self.ty(ty, span)?;
+        let name = self.fresh("value");
+        self.held.insert(name.clone());
+        out.push(Statement::Let {
+            name: name.clone(),
+            ty: Some(swift_type),
+            value: Some(value),
+        });
+        Some(SwiftExpression::Name(name))
+    }
+
+    /// Whether `value` can be evaluated later than written with the same result: nothing that
+    /// runs between can change a literal or a constant the lowering bound.
+    pub(crate) fn settled(&self, value: &SwiftExpression) -> bool {
+        matches!(
+            value,
+            SwiftExpression::Literal(_)
+                | SwiftExpression::Typed { .. }
+                | SwiftExpression::Implicit(_)
+        ) || matches!(value, SwiftExpression::Name(name) if self.held.contains(name))
     }
 
     pub(crate) fn label(&mut self) -> String {

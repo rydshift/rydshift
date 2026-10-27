@@ -86,16 +86,14 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         match function {
             FmtFunction::ArgumentNew(_) => {
-                let witness = match call.proofs.first() {
-                    Some(proof) => self.witness(proof, span)?,
-                    None => {
-                        self.module
-                            .error(span, "rydshift: a formatting argument without its impl");
-                        return None;
-                    }
+                let Some(proof) = call.proofs.first() else {
+                    self.module
+                        .error(span, "rydshift: a formatting argument without its impl");
+                    return None;
                 };
+                let witness = self.witness(proof, span)?;
                 let value = self.one(arguments, span, out)?;
-                Some(self.fmt_argument(&witness, value, out))
+                self.fmt_argument(&witness, value, &proof.trait_ref.self_ty, span, out)
             }
             FmtFunction::ArgumentCount => {
                 let value = self.one(arguments, span, out)?;
@@ -260,29 +258,34 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
-    /// The runtime's `Argument` that writes `value` by the implementation `witness`.
+    /// The runtime's `Argument` that writes `value` by the implementation `witness`, which
+    /// formats values of `ty`.
     pub(crate) fn fmt_argument(
         &mut self,
         witness: &SwiftExpression,
         value: SwiftExpression,
+        ty: &Type,
+        span: SpanId,
         out: &mut Vec<Statement>,
-    ) -> SwiftExpression {
-        self.written_by(Runtime::Argument, witness, value, out)
+    ) -> Option<SwiftExpression> {
+        self.written_by(Runtime::Argument, witness, value, ty, span, out)
     }
 
-    /// The runtime's `wrapper` that writes `value` by the implementation `witness`: an
-    /// `Argument`, or a `DynDebug`. The value is held where it is evaluated, which the wrapper
+    /// The runtime's `wrapper` that writes `value` by the implementation `witness`, which formats
+    /// values of `ty`: an `Argument`, or a `DynDebug`. The value is held where it is evaluated, which the wrapper
     /// then writes when it is formatted.
     pub(crate) fn written_by(
         &mut self,
         wrapper: Runtime,
         witness: &SwiftExpression,
         value: SwiftExpression,
+        ty: &Type,
+        span: SpanId,
         out: &mut Vec<Statement>,
-    ) -> SwiftExpression {
-        let value = self.spill(value, out);
+    ) -> Option<SwiftExpression> {
+        let value = self.spill_typed(value, ty, span, out)?;
         let formatter = self.fresh("formatter");
-        wrapper.value().call(vec![SwiftExpression::Closure {
+        Some(wrapper.value().call(vec![SwiftExpression::Closure {
             params: vec![(formatter.clone(), Runtime::Formatter.ty(Vec::new()))],
             throws: Some(panic_type()),
             output: Runtime::FmtResult.ty(Vec::new()),
@@ -293,7 +296,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .call(vec![value, SwiftExpression::Name(formatter)])
                     .tried(),
             ))],
-        }])
+        }]))
     }
 
     /// `value` as a `&dyn Debug`, which writes it by the impl `proof` selects.
@@ -305,7 +308,8 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let witness = self.witness(proof, span)?;
-        Some(self.written_by(Runtime::DynDebug, &witness, value, out))
+        let ty = &proof.trait_ref.self_ty;
+        self.written_by(Runtime::DynDebug, &witness, value, ty, span, out)
     }
 
     /// The value of the one argument of a call.

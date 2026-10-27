@@ -9,7 +9,6 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::Lowering;
-use super::expressions::settled;
 use super::patterns::Matched;
 use crate::items::{VARIANT, accessor, field_name};
 use crate::runtime::Runtime;
@@ -86,7 +85,7 @@ impl<'ir> Lowering<'ir, '_> {
         });
         if !in_order || base.is_some() {
             for value in &mut values {
-                if !settled(value) {
+                if !self.settled(value) {
                     *value = self.spill(value.clone(), out);
                 }
             }

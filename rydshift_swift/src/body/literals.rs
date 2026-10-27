@@ -95,9 +95,20 @@ fn float_literal(value: f64, float: FloatType) -> SwiftExpression {
         };
     }
     if value.is_finite() && value != 0.0 {
-        return SwiftExpression::Typed {
-            literal: SwiftLiteral::Float(format!("{value:?}")),
-            ty,
+        let text = match float {
+            FloatType::F64 => Some(format!("{value:?}")),
+            FloatType::F32 => single_text(value),
+        };
+        return match text {
+            Some(text) => SwiftExpression::Typed {
+                literal: SwiftLiteral::Float(text),
+                ty,
+            },
+            // The `Double` an `f32` is exactly, which Swift narrows without rounding.
+            None => SwiftExpression::TypeName(ty).call(vec![SwiftExpression::Typed {
+                literal: SwiftLiteral::Float(format!("{value:?}")),
+                ty: types::float(FloatType::F64),
+            }]),
         };
     }
     let negative = value.is_sign_negative();
@@ -119,6 +130,14 @@ fn float_literal(value: f64, float: FloatType) -> SwiftExpression {
         // A NaN literal of `f32` is Rust's own NaN, which is Swift's, with its sign.
         FloatType::F32 => negated(SwiftExpression::TypeName(ty).member("nan"), negative),
     }
+}
+
+/// The shortest decimal of the `f32` that `value` holds exactly, as Rust's `Debug` writes it: an
+/// `f32`'s own digits, which an `f64`'s can fall outside of. The `f64`'s digits read as an `f32`
+/// give it back, which the comparison confirms; there is none for a value that is no `f32`.
+fn single_text(value: f64) -> Option<String> {
+    let single: f32 = format!("{value:?}").parse().ok()?;
+    (f64::from(single) == value).then(|| format!("{single:?}"))
 }
 
 /// The `f64` `value`, of the Swift type `ty`, by its bits.

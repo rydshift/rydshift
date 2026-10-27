@@ -56,7 +56,8 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 let witness = self.witness(proof, span)?;
                 let value = self.one(arguments, span, out)?;
-                let argument = self.fmt_argument(&witness, value, out);
+                let ty = &proof.trait_ref.self_ty;
+                let argument = self.fmt_argument(&witness, value, ty, span, out)?;
                 let mut pieces = Vec::new();
                 if function == PanicFunction::UnreachableDisplay {
                     pieces.push(Runtime::Piece.value().member("literal").call(vec![

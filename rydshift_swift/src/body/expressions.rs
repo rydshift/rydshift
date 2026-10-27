@@ -16,15 +16,6 @@ pub(super) fn holds_value(ty: &Type) -> bool {
     !matches!(ty, Type::Unit | Type::Never) && !matches!(ty, Type::Tuple(parts) if parts.is_empty())
 }
 
-/// Whether `value` can be evaluated later than written with the same result: nothing that runs
-/// between can change a literal.
-pub(super) fn settled(value: &SwiftExpression) -> bool {
-    matches!(
-        value,
-        SwiftExpression::Literal(_) | SwiftExpression::Typed { .. } | SwiftExpression::Implicit(_)
-    )
-}
-
 impl<'ir> Lowering<'ir, '_> {
     /// `expression` as a Swift value, after the statements its evaluation needs.
     pub(crate) fn value(
@@ -255,7 +246,7 @@ impl<'ir> Lowering<'ir, '_> {
             owned_before = owned_before || self.module.has_glue(&operand.ty, operand.span)?;
             if !needed.is_empty() {
                 for earlier in &mut values {
-                    if !settled(earlier) {
+                    if !self.settled(earlier) {
                         *earlier = self.spill(earlier.clone(), out);
                     }
                 }
