@@ -138,7 +138,7 @@ pub enum StdType {
     SystemTimeError,
     /// `std::hash::DefaultHasher`, SipHash-1-3 with the keys `DefaultHasher::new` gives it.
     DefaultHasher,
-    /// `std::hash::RandomState`, whose maps keep their entries in the order they were inserted.
+    /// `std::hash::RandomState`, the state of hashers whose hashes no program can rely on.
     RandomState,
     /// `core::hash::BuildHasherDefault<H>`, which makes each hasher with `H::default()`.
     BuildHasherDefault,
