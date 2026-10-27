@@ -12,6 +12,9 @@ func debugged<Witness: DebugWitness>(_ value: Witness.Value, _ witness: Witness.
 /// The calls each comparison of an `Int32` makes, in order.
 nonisolated(unsafe) var comparisons: [Swift.String] = []
 
+/// The tests that read `comparisons`, one at a time, since each starts it afresh.
+@Suite(.serialized) struct Comparisons {}
+
 /// `PartialOrd` of `Int32` that writes down which of its methods each comparison calls.
 enum Counted: PartialOrdWitness {
     typealias Value = Int32
@@ -40,16 +43,18 @@ enum Counted: PartialOrdWitness {
 /// the tuple's own.
 typealias Fields = (Int32, Int32, Int32)
 
-@Test func aTupleComparesItsLastFieldByItsOwnComparison() throws {
-    typealias Triple = TuplePartialOrd<Counted, Counted, Counted>
-    let (low, high): (Fields, Fields) = ((1, 2, 3), (1, 2, 4))
-    comparisons = []
-    #expect(try Triple.lt(low, high))
-    #expect(comparisons == ["partial_cmp", "partial_cmp", "lt"])
-    let (first, second): (Fields, Fields) = ((2, 0, 0), (1, 9, 9))
-    comparisons = []
-    #expect(!(try Triple.lt(first, second)))
-    #expect(comparisons == ["partial_cmp"])
+extension Comparisons {
+    @Test func aTupleComparesItsLastFieldByItsOwnComparison() throws {
+        typealias Triple = TuplePartialOrd<Counted, Counted, Counted>
+        let (low, high): (Fields, Fields) = ((1, 2, 3), (1, 2, 4))
+        comparisons = []
+        #expect(try Triple.lt(low, high))
+        #expect(comparisons == ["partial_cmp", "partial_cmp", "lt"])
+        let (first, second): (Fields, Fields) = ((2, 0, 0), (1, 9, 9))
+        comparisons = []
+        #expect(!(try Triple.lt(first, second)))
+        #expect(comparisons == ["partial_cmp"])
+    }
 }
 
 @Test func noneIsBeforeEverySome() throws {

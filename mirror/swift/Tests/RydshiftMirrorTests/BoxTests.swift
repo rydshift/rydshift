@@ -18,15 +18,17 @@ import Testing
     #expect(try Box<Int32>.Default<Integer<Int32>.Default>.default().value == 0)
 }
 
-/// A box compares by its value's own methods, each once, as Rust's impls forward each.
-@Test func aBoxComparesByItsValuesMethods() throws {
-    comparisons = []
-    typealias Boxed = Box<Int32>.PartialOrd<Counted>
-    #expect(try Boxed.lt(Box(1), Box(2)))
-    #expect(try Boxed.partialCmp(Box(2), Box(2)) == .Equal)
-    #expect(comparisons == ["lt", "partial_cmp"])
-    typealias Ordered32 = Box<Int32>.Ord<Ordered<Int32>>
-    #expect(try Ordered32.cmp(Box(3), Box(1)) == .Greater)
-    #expect(try Ordered32.max(Box(4), Box(4)).value == 4)
-    #expect(try Box<Int32>.PartialEq<Primitive<Int32>>.ne(Box(1), Box(2)))
+extension Comparisons {
+    /// A box compares by its value's own methods, each once, as Rust's impls forward each.
+    @Test func aBoxComparesByItsValuesMethods() throws {
+        comparisons = []
+        typealias Boxed = Box<Int32>.PartialOrd<Counted>
+        #expect(try Boxed.lt(Box(1), Box(2)))
+        #expect(try Boxed.partialCmp(Box(2), Box(2)) == .Equal)
+        #expect(comparisons == ["lt", "partial_cmp"])
+        typealias Ordered32 = Box<Int32>.Ord<Ordered<Int32>>
+        #expect(try Ordered32.cmp(Box(3), Box(1)) == .Greater)
+        #expect(try Ordered32.max(Box(4), Box(4)).value == 4)
+        #expect(try Box<Int32>.PartialEq<Primitive<Int32>>.ne(Box(1), Box(2)))
+    }
 }
