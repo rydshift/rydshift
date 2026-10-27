@@ -108,6 +108,12 @@ pub(crate) fn changed_in_place(ty: &Type) -> bool {
     ) || yielded(ty).is_some()
 }
 
+/// Whether a range of `ty` is the runtime's, which steps through its values: an integer or a
+/// `char`, which the runtime's `RustStep` is.
+fn stepped(ty: &Type) -> bool {
+    matches!(ty, Type::Int(_) | Type::Char)
+}
+
 /// What `ty` yields, where it is an iterator of the standard library's: an adapter, a source, a
 /// slice's or a string's, or a range of integers, which is its own.
 pub(crate) fn yielded(ty: &Type) -> Option<Type> {
@@ -126,9 +132,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
             pointee: Box::new(element.clone()),
         }),
         StdType::Chars => Some(Type::Char),
-        StdType::Range | StdType::RangeInclusive => {
-            first.filter(|bound| matches!(bound, Type::Int(_))).cloned()
-        }
+        StdType::Range | StdType::RangeInclusive => first.filter(|bound| stepped(bound)).cloned(),
         StdType::Option
         | StdType::Result
         | StdType::String
@@ -366,13 +370,17 @@ impl SwiftCodegen<'_> {
                 arguments: vec![self.swift_type(element, span)?],
             },
             Type::Std(StdType::FmtArguments, _) => Runtime::Arguments.ty(Vec::new()),
-            Type::Std(StdType::Range, arguments) if let [Type::Int(int)] = arguments.as_slice() => {
-                Runtime::RustRange.ty(vec![integer(*int)])
+            Type::Std(StdType::Range, arguments)
+                if let [bound] = arguments.as_slice()
+                    && stepped(bound) =>
+            {
+                Runtime::RustRange.ty(vec![self.swift_type(bound, span)?])
             }
             Type::Std(StdType::RangeInclusive, arguments)
-                if let [Type::Int(int)] = arguments.as_slice() =>
+                if let [bound] = arguments.as_slice()
+                    && stepped(bound) =>
             {
-                Runtime::RustRangeInclusive.ty(vec![integer(*int)])
+                Runtime::RustRangeInclusive.ty(vec![self.swift_type(bound, span)?])
             }
             Type::Std(StdType::Peekable, arguments) => {
                 let Some(item) = arguments.first() else {
