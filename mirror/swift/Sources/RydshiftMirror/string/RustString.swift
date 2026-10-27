@@ -13,8 +13,8 @@ public final class RustString {
         self.init(bytes: [])
     }
 
-    /// `mem::replace` of the string a `&mut` is: it holds `other`'s text, and what it held is
-    /// a string of its own.
+    /// `mem::replace` of the string a `&mut` is, and an assignment through one: it holds
+    /// `other`'s text, and what it held is a string of its own.
     public func replace(with other: RustString) -> RustString {
         let old = RustString(bytes: bytes)
         bytes = other.bytes
@@ -53,13 +53,38 @@ public final class RustString {
         bytes.append(contentsOf: text.bytes)
     }
 
-    public func clear() {
-        bytes.removeAll(keepingCapacity: true)
+    /// `truncate`: the first `length` bytes, where that is no longer than the text and ends
+    /// where a `char` starts.
+    public func truncate(_ length: Swift.UInt) throws(Panic) {
+        guard length <= len else { return }
+        guard str.isCharBoundary(length) else {
+            try Panics.raise("assertion failed: self.is_char_boundary(new_len)")
+        }
+        bytes.removeLast(bytes.count - Swift.Int(length))
     }
 
-    /// Takes `other`'s text in place of its own, as an assignment through a `&mut String` does.
-    public func replace(with other: RustString) {
-        bytes = other.bytes
+    /// `pop`: the last `char`, taken off the text.
+    public func pop() -> Unicode.Scalar? {
+        guard let last = str.characters.last else { return nil }
+        bytes.removeLast(Char.utf8(last).count)
+        return last
+    }
+
+    /// `insert`: `character` at the byte `index`, which must start a `char` or be the end.
+    public func insert(_ index: Swift.UInt, _ character: Unicode.Scalar) throws(Panic) {
+        try insertStr(index, Str(bytes: ArraySlice(Char.utf8(character))))
+    }
+
+    /// `insert_str`: `text` at the byte `index`, which must start a `char` or be the end.
+    public func insertStr(_ index: Swift.UInt, _ text: Str) throws(Panic) {
+        guard str.isCharBoundary(index) else {
+            try Panics.raise("assertion failed: self.is_char_boundary(idx)")
+        }
+        bytes.insert(contentsOf: text.bytes, at: Swift.Int(index))
+    }
+
+    public func clear() {
+        bytes.removeAll(keepingCapacity: true)
     }
 
     /// `format!`: the text `arguments` write, which panics where an implementation fails on

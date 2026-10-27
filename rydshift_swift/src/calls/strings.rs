@@ -47,15 +47,37 @@ impl<'ir> Lowering<'ir, '_> {
             StringFunction::Clear => receiver()?.member("clear").call(Vec::new()),
             StringFunction::Contains => {
                 let text = receiver()?;
-                text.member("contains").call(values.collect())
+                self.patterned(text, "contains", arguments, values.next(), span)?
             }
             StringFunction::StartsWith => {
                 let text = receiver()?;
-                text.member("startsWith").call(values.collect())
+                self.patterned(text, "startsWith", arguments, values.next(), span)?
             }
             StringFunction::EndsWith => {
                 let text = receiver()?;
-                text.member("endsWith").call(values.collect())
+                self.patterned(text, "endsWith", arguments, values.next(), span)?
+            }
+            StringFunction::StripPrefix => {
+                let text = receiver()?;
+                self.patterned(text, "stripPrefix", arguments, values.next(), span)?
+            }
+            StringFunction::StripSuffix => {
+                let text = receiver()?;
+                self.patterned(text, "stripSuffix", arguments, values.next(), span)?
+            }
+            StringFunction::Truncate => {
+                let text = receiver()?;
+                text.member("truncate").call(values.collect()).tried()
+            }
+            StringFunction::Pop => receiver()?.member("pop").call(Vec::new()),
+            // An index that starts no `char` panics.
+            StringFunction::Insert => {
+                let text = receiver()?;
+                text.member("insert").call(values.collect()).tried()
+            }
+            StringFunction::InsertStr => {
+                let text = receiver()?;
+                text.member("insertStr").call(values.collect()).tried()
             }
             StringFunction::Trim => receiver()?.member("trim").call(Vec::new()),
             StringFunction::TrimStart => receiver()?.member("trimStart").call(Vec::new()),
@@ -79,8 +101,6 @@ impl<'ir> Lowering<'ir, '_> {
                 receiver()?.member("toAsciiLowercase").call(Vec::new())
             }
             StringFunction::AsBytes
-            | StringFunction::StripPrefix
-            | StringFunction::Insert
             | StringFunction::CharIndices
             | StringFunction::Bytes
             | StringFunction::Get
@@ -90,17 +110,13 @@ impl<'ir> Lowering<'ir, '_> {
             | StringFunction::SplitWhitespace
             | StringFunction::Lines
             | StringFunction::TrimMatches
-            | StringFunction::StripSuffix
             | StringFunction::Replace
             | StringFunction::Repeat
             | StringFunction::SplitOnce
             | StringFunction::EqIgnoreAsciiCase
             | StringFunction::Index
-            | StringFunction::Truncate
-            | StringFunction::InsertStr
             | StringFunction::Retain
             | StringFunction::Remove
-            | StringFunction::Pop
             | StringFunction::SplitOff
             | StringFunction::Drain
             | StringFunction::TrimStartMatches
@@ -111,5 +127,50 @@ impl<'ir> Lowering<'ir, '_> {
                 );
             }
         })
+    }
+
+    /// `text`'s method `name` of a pattern: a `char` or text, which the runtime's `Str` matches
+    /// by its overloads, and a `String` matched as its text. A pattern of any other type, a
+    /// closure or a slice of `char`s, is not translated.
+    fn patterned(
+        &self,
+        text: SwiftExpression,
+        name: &str,
+        arguments: &[Expression],
+        pattern: Option<SwiftExpression>,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let (Some(argument), Some(pattern)) = (arguments.get(1), pattern) else {
+            self.module.error(
+                span,
+                "rydshift: a method of text by a pattern without its pattern",
+            );
+            return None;
+        };
+        let pattern = match argument.ty.peel_references() {
+            Type::Char | Type::Str => pattern,
+            Type::Std(StdType::String, _) => pattern.member("str"),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Host(_) => {
+                return self
+                    .module
+                    .unsupported(Some(span), "a pattern of text of this type");
+            }
+        };
+        Some(text.member(name).call(vec![pattern]))
     }
 }

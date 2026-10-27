@@ -73,6 +73,29 @@ extension Str {
         bytes.reversed().starts(with: Char.utf8(pattern).reversed())
     }
 
+    /// The text after `prefix`, where it starts with it.
+    func stripped(prefix: [UInt8]) -> Str? {
+        bytes.starts(with: prefix) ? Str(bytes: bytes.dropFirst(prefix.count)) : nil
+    }
+
+    /// The text before `suffix`, where it ends with it.
+    func stripped(suffix: [UInt8]) -> Str? {
+        bytes.reversed().starts(with: suffix.reversed()) ? Str(bytes: bytes.dropLast(suffix.count)) : nil
+    }
+
+    public func stripPrefix(_ pattern: Str) -> Str? { stripped(prefix: Array(pattern.bytes)) }
+    public func stripPrefix(_ pattern: Unicode.Scalar) -> Str? { stripped(prefix: Char.utf8(pattern)) }
+    public func stripSuffix(_ pattern: Str) -> Str? { stripped(suffix: Array(pattern.bytes)) }
+    public func stripSuffix(_ pattern: Unicode.Scalar) -> Str? { stripped(suffix: Char.utf8(pattern)) }
+
+    /// `is_char_boundary`: whether `index` is where a `char` starts, or the end.
+    public func isCharBoundary(_ index: Swift.UInt) -> Swift.Bool {
+        if index == 0 { return true }
+        guard index < Swift.UInt(bytes.count) else { return index == Swift.UInt(bytes.count) }
+        // A byte that continues a `char` is `0b10xx_xxxx`.
+        return bytes[bytes.startIndex + Swift.Int(index)] & 0xC0 != 0x80
+    }
+
     /// The characters of the text, with where each starts.
     var scalars: [(Swift.Int, Unicode.Scalar)] {
         var found: [(Swift.Int, Unicode.Scalar)] = []
