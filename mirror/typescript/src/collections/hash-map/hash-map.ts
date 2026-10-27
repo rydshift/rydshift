@@ -138,16 +138,25 @@ export function reserveFor<K, V, S>(self: HashMap<K, V, S>, additional: number, 
   self.store.reserve(additional, rehash(self), pairDrop(drops));
 }
 
+/** Whether a stored key is `key`, asked of `key` (`equivalent_key`), as all but `entry` ask it. */
+export function givenFirst<K, V, S>(self: HashMap<K, V, S>, key: K): (stored: K) => boolean {
+  return (stored) => self.keyEq.eq(key, stored);
+}
+
 /** The entry of `key`, or null: an empty map hashes nothing (`get`, `contains_key`). */
 export function located<K, V, S>(self: HashMap<K, V, S>, key: K): Pair<K, V> | null {
   if (self.store.len() === 0) return null;
-  return self.store.find(hashOf(self, key), key, self.keyEq)?.pair ?? null;
+  return self.store.find(hashOf(self, key), key, givenFirst(self, key))?.pair ?? null;
 }
 
 /** The hash of `key` and its entry, or null, which an empty map hashes for too. */
-export function locate<K, V, S>(self: HashMap<K, V, S>, key: K): { hash: bigint; found: Located<K, V> | null } {
+export function locate<K, V, S>(
+  self: HashMap<K, V, S>,
+  key: K,
+  matches: (stored: K) => boolean = givenFirst(self, key),
+): { hash: bigint; found: Located<K, V> | null } {
   const hash = hashOf(self, key);
-  return { hash, found: self.store.find(hash, key, self.keyEq) };
+  return { hash, found: self.store.find(hash, key, matches) };
 }
 
 /** Runs `step`; a panic in it, a hash or a comparison, runs `unwound` as it unwinds. */
@@ -170,7 +179,7 @@ export function insert<K, V, S>(self: HashMap<K, V, S>, key: K, value: V, drops?
   const { hash, placed } = guarded(() => {
     const hash = hashOf(self, key);
     reserveFor(self, 1, drops);
-    return { hash, placed: self.store.findOrPlace(hash, key, self.keyEq) };
+    return { hash, placed: self.store.findOrPlace(hash, key, givenFirst(self, key)) };
   }, dropBoth);
   if (typeof placed !== "number") {
     const previous = placed.pair.value;

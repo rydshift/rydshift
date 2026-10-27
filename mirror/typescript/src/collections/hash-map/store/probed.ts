@@ -1,7 +1,6 @@
 // The entries of a map whose hasher a program sees, in the buckets of Rust's table, so the map
 // iterates in its order and compares keys in the order its probes meet them.
 
-import type { PartialEq } from "../../../lang/traits.ts";
 import {
   type RawTable,
   capacity,
@@ -33,13 +32,13 @@ export class ProbedStore<K, V> implements Store<K, V> {
     return capacity(this.table);
   }
 
-  find(hash: bigint, key: K, keyEq: PartialEq<K>): Located<K, V> | null {
-    const index = find(this.table, hash, (pair) => keyEq.eq(key, pair.key));
+  find(hash: bigint, _key: K, matches: (stored: K) => boolean): Located<K, V> | null {
+    const index = find(this.table, hash, (pair) => matches(pair.key));
     return this.located(index);
   }
 
-  findOrPlace(hash: bigint, key: K, keyEq: PartialEq<K>): Located<K, V> | number {
-    const placed = findOrInsertIndex(this.table, hash, (pair) => keyEq.eq(key, pair.key));
+  findOrPlace(hash: bigint, _key: K, matches: (stored: K) => boolean): Located<K, V> | number {
+    const placed = findOrInsertIndex(this.table, hash, (pair) => matches(pair.key));
     return placed.found ? this.held(placed.index) : placed.index;
   }
 

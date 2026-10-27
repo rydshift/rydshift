@@ -260,6 +260,7 @@ pub mod function_values;
 pub mod generic_items;
 pub mod generic_sorts;
 pub mod hash_growth;
+pub mod hash_key_comparisons;
 pub mod hasher_maps;
 pub mod hashers;
 pub mod heap_order;

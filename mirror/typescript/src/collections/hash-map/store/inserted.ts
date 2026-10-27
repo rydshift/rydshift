@@ -3,7 +3,6 @@
 // many buckets it has and how much room is left, so it grows, and hashes every key again, when
 // Rust's does.
 
-import type { PartialEq } from "../../../lang/traits.ts";
 import { unwinding } from "../../../lang/panic.ts";
 import type { Group } from "../raw/group.ts";
 import { bucketMaskToCapacity, capacityToBuckets } from "../raw/table.ts";
@@ -38,19 +37,19 @@ export class InsertedStore<K, V> implements Store<K, V> {
     return this.pairs.size + this.growthLeft;
   }
 
-  find(hash: bigint, key: K, keyEq: PartialEq<K>): Located<K, V> | null {
+  find(hash: bigint, key: K, matches: (stored: K) => boolean): Located<K, V> | null {
     if (this.native !== null) {
       const pair = this.native.get(key);
       return pair === undefined ? null : { pair, index: -1 };
     }
     for (const pair of this.buckets.get(hash) ?? []) {
-      if (keyEq.eq(key, pair.key)) return { pair, index: -1 };
+      if (matches(pair.key)) return { pair, index: -1 };
     }
     return null;
   }
 
-  findOrPlace(hash: bigint, key: K, keyEq: PartialEq<K>): Located<K, V> | number {
-    return this.find(hash, key, keyEq) ?? -1;
+  findOrPlace(hash: bigint, key: K, matches: (stored: K) => boolean): Located<K, V> | number {
+    return this.find(hash, key, matches) ?? -1;
   }
 
   insertAt(hash: bigint, _index: number, pair: Pair<K, V>): Located<K, V> {

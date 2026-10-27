@@ -21,13 +21,13 @@ export class Entry<K, V> {
 }
 
 /**
- * The entry of `key`: the key is hashed and searched for, and a vacant entry makes room for one
- * more, hashing every key again when entries move. An occupied entry drops `key`, as does a
- * panic.
+ * The entry of `key`: the key is hashed and searched for, each stored key asked whether it is
+ * `key` (`rustc_entry`), and a vacant entry makes room for one more, hashing every key again when
+ * entries move. An occupied entry drops `key`, as does a panic.
  */
 export function entryHashMap<K, V, S>(self: HashMap<K, V, S>, key: K, drops?: EntryDrops<K, V>): Entry<K, V> {
   const { hash, found } = guarded(() => {
-    const located = locate(self, key);
+    const located = locate(self, key, (stored) => self.keyEq.eq(stored, key));
     if (located.found === null) reserveFor(self, 1, drops);
     return located;
   }, () => drops?.key?.(key));

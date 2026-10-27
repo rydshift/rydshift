@@ -2,8 +2,6 @@
 // were inserted (`inserted.ts`); any other keeps them where Rust's table would (`probed.ts`). Both
 // hash and compare keys, and grow, exactly when Rust's map does.
 
-import type { PartialEq } from "../../../lang/traits.ts";
-
 /** An entry of a map. */
 export type Pair<K, V> = { key: K; value: V; readonly hash: bigint };
 
@@ -21,13 +19,13 @@ export interface Store<K, V> {
   readonly hashed: boolean;
   len(): number;
   capacity(): number;
-  /** The entry of `key` among those of `hash`, comparing `key` with each stored key in turn. */
-  find(hash: bigint, key: K, keyEq: PartialEq<K>): Located<K, V> | null;
+  /** The entry of `key` among those of `hash`: the stored key `matches` accepts, asked of each in turn. */
+  find(hash: bigint, key: K, matches: (stored: K) => boolean): Located<K, V> | null;
   /**
    * The entry of `key`, or the bucket a new one goes in, in one search
    * (`find_or_find_insert_index`). The store has room for one more.
    */
-  findOrPlace(hash: bigint, key: K, keyEq: PartialEq<K>): Located<K, V> | number;
+  findOrPlace(hash: bigint, key: K, matches: (stored: K) => boolean): Located<K, V> | number;
   /** Stores a new entry in the bucket `findOrPlace` gave. */
   insertAt(hash: bigint, index: number, pair: Pair<K, V>): Located<K, V>;
   /** Stores a new entry the store has room for (`insert_no_grow`). */
