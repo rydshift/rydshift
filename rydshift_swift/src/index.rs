@@ -1,6 +1,7 @@
 //! What a crate's items are, by their ids: what code that names one needs of it.
 
-use std::collections::BTreeMap;
+use std::cell::RefCell;
+use std::collections::{BTreeMap, BTreeSet};
 
 use rydshift_ir::adt::Adt;
 use rydshift_ir::call::TraitId;
@@ -28,7 +29,10 @@ pub(crate) struct CrateIndex<'ir> {
     own: CrateKey,
     modules: BTreeMap<ModuleId, &'ir Module>,
     /// The Swift module of each crate the crate links, by its key.
-    crates: BTreeMap<CrateKey, &'ir str>,
+    crates: BTreeMap<CrateKey, String>,
+    /// The Swift modules of other crates a path has named since the module being generated began,
+    /// which its file imports.
+    named: RefCell<BTreeSet<String>>,
     adts: BTreeMap<SymbolId, &'ir Adt>,
     owners: BTreeMap<SymbolId, Owner<'ir>>,
     functions: BTreeMap<SymbolId, &'ir Function>,
@@ -43,7 +47,7 @@ pub(crate) fn witness_name(implementation: SymbolId) -> String {
 }
 
 impl<'ir> CrateIndex<'ir> {
-    pub(crate) fn of(krate: &'ir Crate) -> Self {
+    pub(crate) fn of(krate: &'ir Crate) -> Result<Self, String> {
         let mut adts = BTreeMap::new();
         let mut owners = BTreeMap::new();
         let mut functions = BTreeMap::new();
@@ -88,7 +92,7 @@ impl<'ir> CrateIndex<'ir> {
                 Item::TypeAlias(_) | Item::Constant(_) => {}
             }
         }
-        CrateIndex {
+        Ok(CrateIndex {
             own: krate.key,
             modules: krate
                 .all_modules()
@@ -97,14 +101,25 @@ impl<'ir> CrateIndex<'ir> {
             crates: krate
                 .linked
                 .iter()
-                .map(|linked| (linked.key, linked.name.as_str()))
-                .collect(),
+                .map(|linked| {
+                    Ok((
+                        linked.key,
+                        paths::swift_module(&linked.name, &linked.origin)?,
+                    ))
+                })
+                .collect::<Result<_, String>>()?,
+            named: RefCell::new(BTreeSet::new()),
             adts,
             owners,
             functions,
             impls,
             trait_methods,
-        }
+        })
+    }
+
+    /// The Swift modules of other crates named since the last time this was asked.
+    pub(crate) fn take_named(&self) -> BTreeSet<String> {
+        self.named.take()
     }
 
     pub(crate) fn adt(&self, symbol: SymbolId) -> Option<&'ir Adt> {
@@ -118,7 +133,9 @@ impl<'ir> CrateIndex<'ir> {
         let module = self.modules.get(&declared.module)?;
         let mut path = Vec::new();
         if symbol.krate != self.own {
-            path.push((*self.crates.get(&symbol.krate)?).to_owned());
+            let module = self.crates.get(&symbol.krate)?;
+            self.named.borrow_mut().insert(module.clone());
+            path.push(module.clone());
         }
         path.extend(paths::namespace(module));
         Some(path)

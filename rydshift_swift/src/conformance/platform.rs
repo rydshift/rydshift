@@ -186,6 +186,25 @@ pub(super) fn check(arguments: &Arguments, platform: Checked) -> Result<CheckRep
         .join(format!("runtime-{}", platform.name()));
     runtime_modules(root, platform, &sdk, &modules)?;
     let mut report = CheckReport::default();
+    // Each dependency's module, which the library is checked against.
+    let dependency_modules =
+        super::build_directory(out).join(format!("Modules-{}", platform.name()));
+    std::fs::create_dir_all(&dependency_modules)
+        .map_err(|error| format!("cannot make {}: {error}", dependency_modules.display()))?;
+    for dependency in super::dependencies::dependencies(out)? {
+        let mut command = swiftc(platform, deployment, &sdk, &modules);
+        command
+            .arg("-I")
+            .arg(&dependency_modules)
+            .args(["-emit-module", "-module-name", &dependency.module])
+            .arg("-emit-module-path")
+            .arg(dependency_modules.join(format!("{}.swiftmodule", dependency.module)))
+            .args(&dependency.files);
+        if let Some(reported) = compiled(command)? {
+            attribute(out, &arguments.shared, &reported, &mut report);
+            return Ok(report);
+        }
+    }
     let checked: Vec<&str> = arguments.modules.iter().map(String::as_str).collect();
     let mut library: Vec<PathBuf> = swift_files(out)?
         .into_iter()
@@ -199,6 +218,8 @@ pub(super) fn check(arguments: &Arguments, platform: Checked) -> Result<CheckRep
     while !library.is_empty() {
         let mut command = swiftc(platform, deployment, &sdk, &modules);
         command
+            .arg("-I")
+            .arg(&dependency_modules)
             .args(["-typecheck", "-module-name", krate])
             .args(&library);
         let Some(reported) = compiled(command)? else {

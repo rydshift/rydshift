@@ -124,8 +124,13 @@ code in the parity suite and the vanilla playground.
   quadratic time); `calls/` generates std calls by family.
   Rust's `crate::a::b` is Swift's `crate.a.b`: each module is a caseless enum its file declares
   in its parent, so nested modules' files are named by their path joined with dots, since a
-  Swift module rejects two files of one name. A struct is a Swift struct, and an enum a Swift
-  enum whose variants' fields are reached through its accessors (`_Variant_field`, and
+  Swift module rejects two files of one name, and each module above one generated is generated,
+  empty where nothing of it is reached. Each crate is a Swift module of its own: a dependency's
+  files are under `deps/<directory>/`, its module named for the directory (`paths.rs`), and a
+  file imports the module of each crate it names (`index.rs`); the conformance check compiles
+  each dependency before the library, each after those it imports
+  (`conformance/dependencies.rs`). A struct is a Swift struct, and an enum a Swift enum whose
+  variants' fields are reached through its accessors (`_Variant_field`, and
   `_variant` and `_discriminant` of a value, `items/adts.rs`). An impl of no trait extends its
   type. A shared reference is the value it refers to, and a `&mut` of a place the runtime's
   `MutRef`, which reads and writes the place through closures that capture its variable

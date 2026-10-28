@@ -67,7 +67,7 @@ impl Codegen for Swift {
     ) -> Result<GeneratedCrate, String> {
         let program = SwiftProgram::of(&krate.program)?;
         let changes = assigned::changed_locals(&mut krate);
-        let index = CrateIndex::of(&krate);
+        let index = CrateIndex::of(&krate)?;
         let context = CrateContext {
             program,
             krate: &krate,
@@ -76,7 +76,7 @@ impl Codegen for Swift {
             items,
             changes: &changes,
         };
-        let files = krate
+        let reached: Vec<&Vec<String>> = krate
             .modules
             .iter()
             .filter(|module| {
@@ -86,6 +86,18 @@ impl Codegen for Swift {
                         .iter()
                         .any(|item| items.includes(item.symbol()))
             })
+            .map(|module| &module.path)
+            .collect();
+        // A module's file declares it in its parent, so each module above one generated is
+        // generated too, empty where nothing of it is reached.
+        let declared: BTreeSet<&[String]> = reached
+            .iter()
+            .flat_map(|path| (0..=path.len()).filter_map(|length| path.get(..length)))
+            .collect();
+        let files = krate
+            .modules
+            .iter()
+            .filter(|module| declared.contains(module.path.as_slice()))
             .filter_map(|module| SwiftCodegen::new(&context, module).generate())
             .collect();
         Ok(GeneratedCrate {
@@ -137,6 +149,8 @@ impl<'ir> SwiftCodegen<'ir> {
 
     /// The module's file, unless something in it could not be generated.
     fn generate(&self) -> Option<OutputFile> {
+        // What an earlier module named of other crates is its own file's.
+        self.context.index.take_named();
         let mut members = Vec::new();
         let mut file_scope = Vec::new();
         for item in self
@@ -178,6 +192,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let file = File {
             imports: std::iter::once(runtime::MODULE.to_owned())
                 .chain(self.imports.take())
+                .chain(self.context.index.take_named())
                 .collect(),
             isolation: match self.context.program.isolation {
                 decisions::Isolation::Nonisolated => swift::Isolation::Nonisolated,

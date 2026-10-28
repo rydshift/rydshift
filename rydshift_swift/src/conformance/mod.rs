@@ -5,6 +5,7 @@
 //! that.
 
 mod check;
+mod dependencies;
 mod platform;
 mod run;
 mod toolchain;

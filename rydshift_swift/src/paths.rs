@@ -2,7 +2,7 @@
 
 use std::path::PathBuf;
 
-use rydshift_ir::{Crate, CrateKind, Module};
+use rydshift_ir::{Crate, CrateKind, Module, Origin};
 
 /// The namespace of a crate's root module, which every module of the crate is in. No Rust item
 /// can be named `crate`, so nothing the crate declares shadows it.
@@ -14,16 +14,49 @@ pub(crate) const RESERVED: [&str; 3] = ["lib", "bin", "deps"];
 /// The extension of a module's file.
 pub(crate) const EXTENSION: &str = "swift";
 
+/// The directory the dependencies a build generates are in, each in one of its own.
+pub(crate) const DEPS: &str = "deps";
+
+/// The Swift module a crate's code is in: the package's is named as its crate, and a dependency's
+/// for its directory (`either-1.15.0` is `either_1_15_0`), so two versions of one crate are two
+/// modules. A published translation is a package of another language's, which Swift imports not.
+pub(crate) fn swift_module(name: &str, origin: &Origin) -> Result<String, String> {
+    match origin {
+        Origin::Package => Ok(name.to_owned()),
+        Origin::Dependency { directory } => Ok(dependency_module(directory)),
+        Origin::Published { specifier } => Err(format!(
+            "rydshift: the Swift back end was handed `{name}` as published at `{specifier}`, and imports no published translation"
+        )),
+    }
+}
+
+/// The Swift module of the dependency in `directory` of the output's `deps`.
+pub(crate) fn dependency_module(directory: &str) -> String {
+    directory
+        .chars()
+        .map(|character| {
+            if character.is_ascii_alphanumeric() {
+                character
+            } else {
+                '_'
+            }
+        })
+        .collect()
+}
+
 /// The file a module is written to, relative to the output directory. A Swift module rejects
 /// two files of one name, so a nested module's path is joined into one name.
 pub(crate) fn module_file(krate: &Crate, module: &Module) -> PathBuf {
-    let directory = match &krate.kind {
-        CrateKind::Library => PathBuf::new(),
-        CrateKind::Binary { .. } => PathBuf::from("bin").join(&krate.name),
+    let directory = match (&krate.origin, &krate.kind) {
+        (Origin::Dependency { directory }, _) => PathBuf::from(DEPS).join(directory),
+        (Origin::Package | Origin::Published { .. }, CrateKind::Library) => PathBuf::new(),
+        (Origin::Package | Origin::Published { .. }, CrateKind::Binary { .. }) => {
+            PathBuf::from("bin").join(&krate.name)
+        }
     };
     let name = match module.path.as_slice() {
         [] => match &krate.kind {
-            CrateKind::Library => return PathBuf::from(format!("lib.{EXTENSION}")),
+            CrateKind::Library => return directory.join(format!("lib.{EXTENSION}")),
             CrateKind::Binary { .. } => {
                 return PathBuf::from("bin").join(format!("{}.{EXTENSION}", krate.name));
             }

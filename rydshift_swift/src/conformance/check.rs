@@ -8,6 +8,7 @@ use std::process::Command;
 
 use rydshift_ir::plugin::conformance::{Arguments, CheckReport, required};
 
+use super::dependencies::dependencies;
 use super::platform::Checked;
 use super::toolchain::{runtime, swiftc};
 use super::{build_directory, description};
@@ -196,6 +197,31 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
     std::fs::create_dir_all(&modules_directory)
         .map_err(|error| format!("cannot make {}: {error}", modules_directory.display()))?;
     let mut report = CheckReport::default();
+    // Each dependency is a module of its own, which the library imports and its programs link.
+    let mut linked = Vec::new();
+    for dependency in dependencies(out)? {
+        let mut command = swiftc(&runtime, deployment);
+        command
+            .args([
+                "-parse-as-library",
+                "-emit-library",
+                "-static",
+                "-emit-module",
+            ])
+            .args(["-module-name", &dependency.module])
+            .arg("-emit-module-path")
+            .arg(modules_directory.join(format!("{}.swiftmodule", dependency.module)))
+            .arg("-I")
+            .arg(&modules_directory)
+            .arg("-o")
+            .arg(build.join(format!("lib{}.a", dependency.module)))
+            .args(&dependency.files);
+        if let Some(reported) = compiled(command)? {
+            attribute(out, &arguments.shared, &reported, &mut report);
+            return Ok(report);
+        }
+        linked.push(format!("-l{}", dependency.module));
+    }
     // The library is compiled of its root and the modules checked, so one that is not checked
     // cannot stop the build of one that is.
     let checked: BTreeSet<&str> = arguments.modules.iter().map(String::as_str).collect();
@@ -222,6 +248,8 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
             .args(["-module-name", krate])
             .arg("-emit-module-path")
             .arg(modules_directory.join(format!("{krate}.swiftmodule")))
+            .arg("-I")
+            .arg(&modules_directory)
             .arg("-o")
             .arg(build.join(format!("lib{krate}.a")))
             .args(&library);
@@ -266,6 +294,7 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
             .arg("-L")
             .arg(&build)
             .args(["-lRydshiftApple", "-lRydshiftMirror", &format!("-l{krate}")])
+            .args(&linked)
             .arg(&source)
             .arg("-o")
             .arg(build.join(ENTRIES));
@@ -292,7 +321,7 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
         if !library.is_empty() {
             command.arg(format!("-l{krate}"));
         }
-        command.args(&files).arg("-o").arg(&program);
+        command.args(&linked).args(&files).arg("-o").arg(&program);
         if let Some(reported) = compiled(command)? {
             let mut binary_report = CheckReport::default();
             attribute(out, &arguments.shared, &reported, &mut binary_report);
