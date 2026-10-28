@@ -1,5 +1,7 @@
-// swift-tools-version: 6.4
-// The runtime generated Swift imports: Rust's standard library, as the program uses it.
+// swift-tools-version: 6.3
+// The runtime generated Swift imports: Rust's standard library, as the program uses it. The
+// manifest is 6.3's, which Xcode's own package manager reads; the toolchain that compiles it is
+// the one `.swift-version` pins.
 
 import PackageDescription
 

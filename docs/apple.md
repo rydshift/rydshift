@@ -214,6 +214,10 @@ with `-swift-version 6 -warnings-as-errors` for macOS 15, the iOS 18 Simulator a
 
 A binding is tested by the app that uses it, driven through its interface by XCUITest:
 `xcodebuild test` on each platform's destination, finding controls by accessibility identifier.
+`playground/apple` is one: `pixi run apple:test:macos` translates its crate, generates its project
+and runs its UI test. Xcode builds it with the toolchain `.swift-version` pins (`-toolchain`),
+which swiftly installs where Xcode finds toolchains, and resolves its packages with the package
+manager of its own Swift, so the runtime's manifest is of a version that one reads.
 
 - **macOS**: `-destination 'platform=macOS'`. A UI test drives the Mac only in Automation Mode,
   which asks for a password each time unless it was enabled once with

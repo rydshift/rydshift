@@ -1,0 +1,55 @@
+# The Apple playground's Xcode project, which `scripts/transpile.ts` generates with xcodegen once it
+# has translated the crate: the app is `App/` over the translation's package and the runtime's.
+name: Playground
+options:
+  bundleIdPrefix: dev.rydshift.playground
+  deploymentTarget:
+    macOS: "15.0"
+packages:
+  Runtime:
+    path: ../../mirror/swift
+  Generated:
+    path: generated
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    GENERATE_INFOPLIST_FILE: YES
+    CODE_SIGN_STYLE: Manual
+    # Signed to run locally, which has no team: a test runner with the hardened runtime loads
+    # only code of its own team.
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: NO
+targets:
+  AppKitPlayground:
+    type: application
+    platform: macOS
+    sources:
+      - App
+    settings:
+      base:
+        INFOPLIST_KEY_NSPrincipalClass: NSApplication
+    dependencies:
+      - package: Runtime
+        product: RydshiftMirror
+      - package: Runtime
+        product: RydshiftApple
+      - package: Generated
+        product: playground_apple
+  AppKitPlaygroundUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - UITests
+    settings:
+      base:
+        TEST_TARGET_NAME: AppKitPlayground
+    dependencies:
+      - target: AppKitPlayground
+schemes:
+  AppKitPlayground:
+    build:
+      targets:
+        AppKitPlayground: all
+    test:
+      targets:
+        - AppKitPlaygroundUITests

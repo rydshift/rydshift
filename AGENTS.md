@@ -479,7 +479,9 @@ code in the parity suite and the vanilla playground.
   (`probe.ts`); what is left out, and why, is `skipped.txt`. What both generators share is
   `bindings/`.
   `src/suites.rs` lists the fixture packages the runner compiles and runs.
-- `playground/`: SvelteKit and vanilla JavaScript demos.
+- `playground/`: SvelteKit and vanilla JavaScript demos, and `apple/`, an AppKit app made from
+  Rust: its crate translated to a Swift package (`scripts/transpile.ts`), an Xcode project
+  xcodegen generates from `project.yml`, and an XCUITest (`pixi run apple:test:macos`).
 
 ## Building and running
 
