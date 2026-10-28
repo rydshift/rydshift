@@ -125,7 +125,7 @@ func mapOperation(_ map: inout BTreeMap<Element, Value>, _ label: Substring) thr
         }
         return String(map.len)
     case "p", "q":
-        guard let popped = code == "p" ? try map.popFirst() : try map.popLast() else { return "-" }
+        guard let popped = code == "p" ? map.popFirst() : map.popLast() else { return "-" }
         let (key, value) = popped
         dropKey(key)
         dropValue(value)
@@ -205,7 +205,7 @@ func setOperation(_ set: inout BTreeSet<Element>, _ label: Substring) throws(Pan
         }
         return String(set.len)
     case "P":
-        guard let popped = try set.popFirst() else { return "-" }
+        guard let popped = set.popFirst() else { return "-" }
         dropKey(popped)
         return String(popped.id)
     case "f":
