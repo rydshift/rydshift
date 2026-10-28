@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { of } from "../src/hash/forwarding.ts";
 import type { Hasher } from "../src/hash/hash.ts";
-import { cloneDefaultHasher, DefaultHasher } from "../src/hash/sip.ts";
+import { CloneRandomState, newRandomState } from "../src/hash/random.ts";
+import { cloneDefaultHasher, DefaultHasher, keyedDefaultHasher } from "../src/hash/sip.ts";
 
 /** A hasher that records each `write` and each `write_u32`, as the fixtures' `Recorder` does. */
 function recorder(): { calls: string[]; hasher: Hasher } {
@@ -75,5 +76,26 @@ describe("a hasher of the program's", () => {
 		hasher.writeIsize(-2);
 		hasher.writeI64(-2n);
 		expect(calls).toEqual(["[254, 255, 255, 255, 255, 255, 255, 255]", "[254, 255, 255, 255, 255, 255, 255, 255]"]);
+	});
+});
+
+describe("RandomState", () => {
+	// Each value is what Rust's `SipHasher13::new_with_keys` gives for the same writes.
+	it("hashes with SipHash-1-3 keyed with its keys", () => {
+		const small = keyedDefaultHasher(1n, 2n);
+		small.writeU32(5);
+		expect(small.finish()).toBe(1826292973277708239n);
+		const text = keyedDefaultHasher(0x0123456789abcdefn, 0xfedcba9876543210n);
+		text.writeStr("text");
+		expect(text.finish()).toBe(2674786965731485589n);
+	});
+
+	it("steps the first key for each state, and a clone holds the same keys", () => {
+		const first = newRandomState();
+		const second = newRandomState();
+		expect(second.k0).toBe(BigInt.asUintN(64, first.k0 + 1n));
+		expect(second.k1).toBe(first.k1);
+		const cloned = CloneRandomState.clone(second);
+		expect([cloned.k0, cloned.k1]).toEqual([second.k0, second.k1]);
 	});
 });

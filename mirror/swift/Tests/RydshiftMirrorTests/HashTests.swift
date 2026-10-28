@@ -92,3 +92,27 @@ func recorded<Hashed: HashWitness>(_ value: Hashed.Value, _ witness: Hashed.Type
     #expect(recorder.calls == ["u32 4", "[1]"])
     #expect(try MutRef<Recorder>.Hasher<Recorder.Hasher>.finish(place) == 2)
 }
+
+/// What SipHash-1-3 keyed with `k0` and `k1` gives for `value` hashed by `witness`.
+func keyed<Hashed: HashWitness>(_ k0: UInt64, _ k1: UInt64, _ value: Hashed.Value, _ witness: Hashed.Type) throws
+    -> UInt64
+{
+    var hasher = DefaultHasher(k0: k0, k1: k1)
+    let place = MutRef<DefaultHasher>(get: { hasher }, set: { (written: DefaultHasher) in hasher = written })
+    try witness.hash(value, place, DefaultHasher.Hasher.self)
+    return try DefaultHasher.Hasher.finish(hasher)
+}
+
+@Test func aRandomStateHashesWithKeyedSipHashAndStepsItsKeys() throws {
+    #expect(try keyed(1, 2, 5, Integer<UInt32>.Hash.self) == 1_826_292_973_277_708_239)
+    #expect(try keyed(0x0123_4567_89ab_cdef, 0xfedc_ba98_7654_3210, str("text"), Str.Hash.self)
+        == 2_674_786_965_731_485_589)
+    #expect(try keyed(UInt64.max, 0, [1, 2, 3][...], Slices<UInt16>.Hash<Integer<UInt16>.Hash>.self)
+        == 12_871_446_261_067_272_621)
+    let first = RandomState()
+    let second = RandomState()
+    #expect(second.k0 == first.k0 &+ 1)
+    #expect(second.k1 == first.k1)
+    let cloned = try RandomState.Clone.clone(second)
+    #expect(cloned.k0 == second.k0 && cloned.k1 == second.k1)
+}

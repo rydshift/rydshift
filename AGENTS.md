@@ -185,7 +185,7 @@ code in the parity suite and the vanilla playground.
   (`hash/`); a `HashMap` is hashbrown's table, ported byte for byte (`collections/hash-map/`),
   made with closures of how its keys hash and compare, since only its construction is handed
   their impls, so a map whose hasher a program sees iterates and grows as Rust's, and one of
-  `RandomState` hashes with the runtime's own cheap hasher; a `VecDeque` is a ring, and its
+  `RandomState` hashes with SipHash-1-3 keyed as Rust's is; a `VecDeque` is a ring, and its
   sorts, selection, `BinaryHeap` and B-tree (`slice/sort/`, `collections/`) are ports of Rust's,
   held to the same oracles as `mirror/typescript`'s, the B-tree's drops made with the glue a
   collection is made with (`EntryDrops`); its `Formatter` writes to a sink as Rust's does, and a float

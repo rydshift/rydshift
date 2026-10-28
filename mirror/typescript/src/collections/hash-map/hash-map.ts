@@ -15,7 +15,7 @@ import type { SortLayout } from "../../slice/sort/layout.ts";
 import type { EntryDrops } from "../entry-drops.ts";
 import { consume } from "../../iter/consume.ts";
 import { type BuildHasher, hashOne } from "../../hash/build.ts";
-import { BuildHasherRandomState, RandomState } from "../../hash/random.ts";
+import { BuildHasherRandomState, type RandomState, newRandomState } from "../../hash/random.ts";
 import type { Group } from "./raw/group.ts";
 import { bucketMaskToCapacity, capacityToBuckets, withCapacity as tableWithCapacity } from "./raw/table.ts";
 import { InsertedStore } from "./store/inserted.ts";
@@ -69,7 +69,7 @@ function made<K, V, S>(
 }
 
 export function newHashMap<K, V>(keyHash: Hash<K>, keyEq: PartialEq<K>, layout: SortLayout | undefined, group: Group): HashMap<K, V, RandomState> {
-  return made(0, new RandomState(), keyHash, keyEq, BuildHasherRandomState, layout, group);
+  return made(0, newRandomState(), keyHash, keyEq, BuildHasherRandomState, layout, group);
 }
 
 export function withCapacity<K, V>(
@@ -79,7 +79,7 @@ export function withCapacity<K, V>(
   layout: SortLayout | undefined,
   group: Group,
 ): HashMap<K, V, RandomState> {
-  return made(capacity, new RandomState(), keyHash, keyEq, BuildHasherRandomState, layout, group);
+  return made(capacity, newRandomState(), keyHash, keyEq, BuildHasherRandomState, layout, group);
 }
 
 export function withHasher<K, V, S>(

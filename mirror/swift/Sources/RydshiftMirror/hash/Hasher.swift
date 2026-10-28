@@ -123,6 +123,14 @@ public struct DefaultHasher {
     /// `DefaultHasher::new`.
     public init() {}
 
+    /// SipHash-1-3 keyed with `k0` and `k1`, as a `RandomState` makes its hashers.
+    init(k0: UInt64, k1: UInt64) {
+        v0 ^= k0
+        v1 ^= k1
+        v2 ^= k0
+        v3 ^= k1
+    }
+
     static func rotated(_ value: UInt64, _ bits: UInt64) -> UInt64 {
         value << bits | value >> (64 - bits)
     }
@@ -141,19 +149,26 @@ public struct DefaultHasher {
         v2 = DefaultHasher.rotated(v2, 32)
     }
 
-    mutating func taken(_ bytes: ArraySlice<UInt8>) {
-        for byte in bytes {
-            tail |= UInt64(byte) << (waiting * 8)
-            waiting += 1
-            length &+= 1
-            if waiting == 8 {
-                v3 ^= tail
-                round()
-                v0 ^= tail
-                tail = 0
-                waiting = 0
-            }
+    mutating func taken(_ byte: UInt8) {
+        tail |= UInt64(byte) << (waiting * 8)
+        waiting += 1
+        length &+= 1
+        if waiting == 8 {
+            v3 ^= tail
+            round()
+            v0 ^= tail
+            tail = 0
+            waiting = 0
         }
+    }
+
+    mutating func taken(_ bytes: ArraySlice<UInt8>) {
+        for byte in bytes { taken(byte) }
+    }
+
+    /// The bytes of `value`, least significant first, as `write` of its `to_ne_bytes` takes them.
+    mutating func taken<T: FixedWidthInteger>(integer value: T) {
+        for index in 0..<(T.bitWidth / 8) { taken(UInt8(truncatingIfNeeded: value >> (index * 8))) }
     }
 
     var finished: UInt64 {
@@ -180,6 +195,36 @@ public struct DefaultHasher {
 
         public static func finish(_ hasher: DefaultHasher) throws(Panic) -> UInt64 {
             hasher.finished
+        }
+
+        static func integer<T: FixedWidthInteger>(_ hasher: MutRef<DefaultHasher>, _ value: T) {
+            var state = hasher.value
+            state.taken(integer: value)
+            hasher.value = state
+        }
+
+        public static func writeU8(_ hasher: MutRef<DefaultHasher>, _ value: UInt8) throws(Panic) {
+            integer(hasher, value)
+        }
+
+        public static func writeU16(_ hasher: MutRef<DefaultHasher>, _ value: UInt16) throws(Panic) {
+            integer(hasher, value)
+        }
+
+        public static func writeU32(_ hasher: MutRef<DefaultHasher>, _ value: UInt32) throws(Panic) {
+            integer(hasher, value)
+        }
+
+        public static func writeU64(_ hasher: MutRef<DefaultHasher>, _ value: UInt64) throws(Panic) {
+            integer(hasher, value)
+        }
+
+        public static func writeU128(_ hasher: MutRef<DefaultHasher>, _ value: UInt128) throws(Panic) {
+            integer(hasher, value)
+        }
+
+        public static func writeUsize(_ hasher: MutRef<DefaultHasher>, _ value: Swift.UInt) throws(Panic) {
+            integer(hasher, value)
         }
     }
 

@@ -80,6 +80,16 @@ export function newDefaultHasher(): DefaultHasher {
 	return new DefaultHasher();
 }
 
+/** SipHash-1-3 keyed with `k0` and `k1`, as a `RandomState` makes its hashers. */
+export function keyedDefaultHasher(k0: bigint, k1: bigint): DefaultHasher {
+	const hasher = new DefaultHasher();
+	hasher.state.v0 ^= k0;
+	hasher.state.v1 ^= k1;
+	hasher.state.v2 ^= k0;
+	hasher.state.v3 ^= k1;
+	return hasher;
+}
+
 /** A hasher that has taken what `source` has, which goes on without it. */
 export function cloneDefaultHasher(source: DefaultHasher): DefaultHasher {
 	const copy = new DefaultHasher();
