@@ -269,15 +269,40 @@ impl Installed {
     }
 }
 
+/// The stack of the thread a back end answers on: reading the IR and generating from it recurse as
+/// deep as it nests, which a body of many statements makes deep.
+const STACK: usize = 1 << 30;
+
 /// Answers the request on standard input with the back end `make` makes for the build's options,
-/// on standard output.
-pub fn serve<B: Codegen>(make: impl FnOnce(Options) -> B) -> ExitCode {
+/// on standard output, on a thread whose stack holds as deep a program as the IR nests.
+pub fn serve<B: Codegen>(make: impl FnOnce(Options) -> B + Send) -> ExitCode {
+    std::thread::scope(|scope| {
+        let answering = std::thread::Builder::new()
+            .name("back end".to_owned())
+            .stack_size(STACK)
+            .spawn_scoped(scope, || answer_request(make));
+        match answering.map(|thread| thread.join()) {
+            Ok(Ok(code)) => code,
+            Ok(Err(_)) => {
+                eprintln!("error: the back end's thread panicked");
+                ExitCode::FAILURE
+            }
+            Err(error) => {
+                eprintln!("error: cannot start the back end's thread: {error}");
+                ExitCode::FAILURE
+            }
+        }
+    })
+}
+
+/// Reads the request on standard input and writes its answer on standard output.
+fn answer_request<B: Codegen>(make: impl FnOnce(Options) -> B) -> ExitCode {
     let mut input = Vec::new();
     if let Err(error) = std::io::stdin().lock().read_to_end(&mut input) {
         eprintln!("error: cannot read the request: {error}");
         return ExitCode::FAILURE;
     }
-    let envelope: Envelope = match serde_json::from_slice(&input) {
+    let envelope: Envelope = match crate::json::from_slice(&input) {
         Ok(envelope) => envelope,
         Err(error) => {
             eprintln!("error: cannot read the request: {error}");

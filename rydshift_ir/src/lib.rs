@@ -46,6 +46,7 @@ pub mod generics;
 pub mod host;
 pub mod island;
 pub mod item;
+pub mod json;
 pub mod layout;
 pub mod link;
 pub mod need;

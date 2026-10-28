@@ -229,7 +229,7 @@ pub fn read_library(directory: &Path, key: CrateKey) -> Result<Option<Library>, 
         Err(error) if error.kind() == ErrorKind::NotFound => return Ok(None),
         Err(error) => return Err(format!("cannot read {}: {error}", path.display())),
     };
-    serde_json::from_reader(BufReader::new(file))
+    crate::json::from_reader(BufReader::new(file))
         .map(Some)
         .map_err(|error| format!("cannot read {}: {error}", path.display()))
 }
