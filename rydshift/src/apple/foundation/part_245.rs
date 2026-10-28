@@ -3,202 +3,218 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl OperationQueue {
-    /// Sets `Foundation.OperationQueue.isSuspended`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSuspended", set))]
-    pub fn set_is_suspended(&self, value: bool) {
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.numberStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberStyle", set))]
+    pub fn set_number_style(&self, value: NumberFormatterStyle) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.OperationQueue.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> Option<String> {
+    /// `Foundation.NumberFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Option<Locale> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.OperationQueue.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
-    pub fn set_name(&self, value: Option<&str>) {
+    /// Sets `Foundation.NumberFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
+    pub fn set_locale(&self, value: Option<&Locale>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.OperationQueue.qualityOfService`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "qualityOfService"))]
-    pub fn quality_of_service(&self) -> QualityOfService {
+    /// `Foundation.NumberFormatter.generatesDecimalNumbers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "generatesDecimalNumbers"))]
+    pub fn generates_decimal_numbers(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `Foundation.OperationQueue.qualityOfService`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "qualityOfService", set))]
-    pub fn set_quality_of_service(&self, value: QualityOfService) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.cancelAllOperations()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancelAllOperations()"))]
-    pub fn cancel_all_operations(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.waitUntilAllOperationsAreFinished()`.
+    /// Sets `Foundation.NumberFormatter.generatesDecimalNumbers`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "waitUntilAllOperationsAreFinished()")
+        rydshift_tool::apple(property = "generatesDecimalNumbers", set)
     )]
-    pub fn wait_until_all_operations_are_finished(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> Option<OperationQueue> {
-        platform.never()
-    }
-
-    /// `Foundation.OperationQueue.main`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "main"))]
-    pub fn main(platform: Platform) -> OperationQueue {
-        platform.never()
-    }
-
-    /// `Foundation.OperationQueue.defaultMaxConcurrentOperationCount`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultMaxConcurrentOperationCount")
-    )]
-    pub fn default_max_concurrent_operation_count(platform: Platform) -> isize {
-        platform.never()
-    }
-}
-
-impl OperationQueue {
-    /// `Foundation.OperationQueue.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> OperationQueue {
-        platform.never()
-    }
-}
-
-/// `Foundation.Operation.QueuePriority`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.Operation.QueuePriority")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct OperationQueuePriority(pub isize);
-
-impl OperationQueuePriority {
-    /// `Foundation.Operation.QueuePriority.veryLow`.
-    pub const VERY_LOW: OperationQueuePriority = OperationQueuePriority(-8);
-
-    /// `Foundation.Operation.QueuePriority.low`.
-    pub const LOW: OperationQueuePriority = OperationQueuePriority(-4);
-
-    /// `Foundation.Operation.QueuePriority.normal`.
-    pub const NORMAL: OperationQueuePriority = OperationQueuePriority(0);
-
-    /// `Foundation.Operation.QueuePriority.high`.
-    pub const HIGH: OperationQueuePriority = OperationQueuePriority(4);
-
-    /// `Foundation.Operation.QueuePriority.veryHigh`.
-    pub const VERY_HIGH: OperationQueuePriority = OperationQueuePriority(8);
-}
-
-/// `Foundation.OperationQueue.SchedulerOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.OperationQueue.SchedulerOptions")
-)]
-pub struct OperationQueueSchedulerOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for OperationQueueSchedulerOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.OperationQueue.SchedulerTimeType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.OperationQueue.SchedulerTimeType")
-)]
-pub struct OperationQueueSchedulerTimeType {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for OperationQueueSchedulerTimeType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl OperationQueueSchedulerTimeType {
-    /// `Foundation.OperationQueue.SchedulerTimeType.date`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "date"))]
-    pub fn date(&self) -> Date {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.OperationQueue.SchedulerTimeType.date`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "date", set))]
-    pub fn set_date(&mut self, value: &Date) {
+    pub fn set_generates_decimal_numbers(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, date: &Date) -> OperationQueueSchedulerTimeType {
-        let _ = date;
-        platform.never()
-    }
-
-    /// `Foundation.OperationQueue.SchedulerTimeType.distance(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "distance(to:)"))]
-    pub fn distance(
-        &self,
-        other: &OperationQueueSchedulerTimeType,
-    ) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = other;
+    /// `Foundation.NumberFormatter.formatterBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatterBehavior"))]
+    pub fn formatter_behavior(&self) -> NumberFormatterBehavior {
         match self.absent {}
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.advanced(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "advanced(by:)"))]
-    pub fn advanced(
-        &self,
-        n: &OperationQueueSchedulerTimeTypeStride,
-    ) -> OperationQueueSchedulerTimeType {
-        let _ = n;
+    /// Sets `Foundation.NumberFormatter.formatterBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatterBehavior", set))]
+    pub fn set_formatter_behavior(&self, value: NumberFormatterBehavior) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
+    /// `Foundation.NumberFormatter.negativeFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativeFormat"))]
+    pub fn negative_format(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.negativeFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativeFormat", set))]
+    pub fn set_negative_format(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.positiveFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positiveFormat"))]
+    pub fn positive_format(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
-/// `Foundation.OperationQueue.SchedulerTimeType.Stride`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.OperationQueue.SchedulerTimeType.Stride")
-)]
-pub struct OperationQueueSchedulerTimeTypeStride {
-    pub(crate) absent: Absent,
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.positiveFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positiveFormat", set))]
+    pub fn set_positive_format(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.allowsFloats`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFloats"))]
+    pub fn allows_floats(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.allowsFloats`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFloats", set))]
+    pub fn set_allows_floats(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.decimalSeparator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decimalSeparator"))]
+    pub fn decimal_separator(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.decimalSeparator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decimalSeparator", set))]
+    pub fn set_decimal_separator(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.alwaysShowsDecimalSeparator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "alwaysShowsDecimalSeparator")
+    )]
+    pub fn always_shows_decimal_separator(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.alwaysShowsDecimalSeparator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "alwaysShowsDecimalSeparator", set)
+    )]
+    pub fn set_always_shows_decimal_separator(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.currencyDecimalSeparator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencyDecimalSeparator"))]
+    pub fn currency_decimal_separator(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.currencyDecimalSeparator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "currencyDecimalSeparator", set)
+    )]
+    pub fn set_currency_decimal_separator(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.usesGroupingSeparator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesGroupingSeparator"))]
+    pub fn uses_grouping_separator(&self) -> bool {
+        match self.absent {}
+    }
 }
 
-impl Clone for OperationQueueSchedulerTimeTypeStride {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.usesGroupingSeparator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "usesGroupingSeparator", set)
+    )]
+    pub fn set_uses_grouping_separator(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.groupingSeparator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingSeparator"))]
+    pub fn grouping_separator(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.groupingSeparator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingSeparator", set))]
+    pub fn set_grouping_separator(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.zeroSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zeroSymbol"))]
+    pub fn zero_symbol(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.zeroSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zeroSymbol", set))]
+    pub fn set_zero_symbol(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.nilSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nilSymbol"))]
+    pub fn nil_symbol(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.nilSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nilSymbol", set))]
+    pub fn set_nil_symbol(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.notANumberSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "notANumberSymbol"))]
+    pub fn not_a_number_symbol(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.notANumberSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "notANumberSymbol", set))]
+    pub fn set_not_a_number_symbol(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.positiveInfinitySymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positiveInfinitySymbol"))]
+    pub fn positive_infinity_symbol(&self) -> String {
         match self.absent {}
     }
 }

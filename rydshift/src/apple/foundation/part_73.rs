@@ -3,221 +3,200 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl IndexSet {
-    /// `Foundation.IndexSet.init(integer:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(integer:)"))]
-    pub fn with_integer(platform: Platform, integer: isize) -> IndexSet {
-        let _ = integer;
+impl HttpCookieStringPolicy {
+    /// `Foundation.HTTPCookieStringPolicy.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> HttpCookieStringPolicy {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `Foundation.IndexSet.init()`.
+    /// `Foundation.HTTPCookieStringPolicy.sameSiteLax`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sameSiteLax"))]
+    pub fn same_site_lax(platform: Platform) -> HttpCookieStringPolicy {
+        platform.never()
+    }
+
+    /// `Foundation.HTTPCookieStringPolicy.sameSiteStrict`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sameSiteStrict"))]
+    pub fn same_site_strict(platform: Platform) -> HttpCookieStringPolicy {
+        platform.never()
+    }
+}
+
+/// `Foundation.HTTPURLResponse`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.HTTPURLResponse"))]
+pub struct HttpurlResponse {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for HttpurlResponse {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl HttpurlResponse {
+    /// The value as a `Foundation.URLResponse`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_url_response(&self) -> UrlResponse {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.HTTPURLResponse`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<HttpurlResponse> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &HttpurlResponse) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl HttpurlResponse {
+    /// `Foundation.HTTPURLResponse.statusCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "statusCode"))]
+    pub fn status_code(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.HTTPURLResponse.value(forHTTPHeaderField:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "value(forHTTPHeaderField:)"))]
+    pub fn value(&self, field: &str) -> Option<String> {
+        let _ = field;
+        match self.absent {}
+    }
+
+    /// `Foundation.HTTPURLResponse.localizedString(forStatusCode:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "localizedString(forStatusCode:)")
+    )]
+    pub fn localized_string(platform: Platform, status_code: isize) -> String {
+        let _ = status_code;
+        platform.never()
+    }
+
+    /// `Foundation.HTTPURLResponse.init(url:mimeType:expectedContentLength:textEncodingName:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(url:mimeType:expectedContentLength:textEncodingName:)")
+    )]
+    pub fn with_url_mime_type_expected_content_length_text_encoding_name(
+        platform: Platform,
+        url: &Url,
+        mime_type: Option<&str>,
+        length: isize,
+        name: Option<&str>,
+    ) -> HttpurlResponse {
+        let _ = (url, mime_type, length, name);
+        platform.never()
+    }
+
+    /// `Foundation.HTTPURLResponse.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<HttpurlResponse> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.HTTPURLResponse.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> IndexSet {
+    pub fn new(platform: Platform) -> HttpurlResponse {
+        platform.never()
+    }
+}
+
+/// `Foundation.IndexPath`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.IndexPath"))]
+pub struct IndexPath {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for IndexPath {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl IndexPath {
+    /// `Foundation.IndexPath.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> IndexPath {
         platform.never()
     }
 
-    /// `Foundation.IndexSet.count`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count"))]
-    pub fn count(&self) -> isize {
+    /// `Foundation.IndexPath.init(index:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(index:)"))]
+    pub fn with_index(platform: Platform, index: isize) -> IndexPath {
+        let _ = index;
+        platform.never()
+    }
+
+    /// `Foundation.IndexPath.dropLast()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dropLast()"))]
+    pub fn drop_last(&self) -> IndexPath {
         match self.absent {}
     }
 
-    /// `Foundation.IndexSet.rangeView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeView"))]
-    pub fn range_view(&self) -> IndexSetRangeView {
+    /// `Foundation.IndexPath.append(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "append(_:)"))]
+    pub fn append_index_path(&mut self, other: &IndexPath) {
+        let _ = other;
         match self.absent {}
     }
 
-    /// `Foundation.IndexSet.startIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startIndex"))]
-    pub fn start_index(&self) -> IndexSetIndex {
+    /// `Foundation.IndexPath.append(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "append(_:)"))]
+    pub fn append_isize(&mut self, other: isize) {
+        let _ = other;
         match self.absent {}
     }
 
-    /// `Foundation.IndexSet.endIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endIndex"))]
-    pub fn end_index(&self) -> IndexSetIndex {
+    /// `Foundation.IndexPath.appending(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "appending(_:)"))]
+    pub fn appending_isize(&self, other: isize) -> IndexPath {
+        let _ = other;
         match self.absent {}
     }
 
-    /// `Foundation.IndexSet.subscript(_:)`.
+    /// `Foundation.IndexPath.appending(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "appending(_:)"))]
+    pub fn appending_index_path(&self, other: &IndexPath) -> IndexPath {
+        let _ = other;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexPath.subscript(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)"))]
-    pub fn get(&self, index: &IndexSetIndex) -> isize {
+    pub fn get(&self, index: isize) -> isize {
         let _ = index;
         match self.absent {}
     }
 
-    /// `Foundation.IndexSet.first`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "first"))]
-    pub fn first(&self) -> Option<isize> {
+    /// Sets `Foundation.IndexPath.subscript(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)", set))]
+    pub fn set(&mut self, index: isize, value: isize) {
+        let _ = (index, value);
         match self.absent {}
     }
 
-    /// `Foundation.IndexSet.last`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "last"))]
-    pub fn last(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.integerGreaterThan(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "integerGreaterThan(_:)"))]
-    pub fn integer_greater_than(&self, integer: isize) -> Option<isize> {
-        let _ = integer;
-        match self.absent {}
-    }
-}
-
-impl IndexSet {
-    /// `Foundation.IndexSet.integerLessThan(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "integerLessThan(_:)"))]
-    pub fn integer_less_than(&self, integer: isize) -> Option<isize> {
-        let _ = integer;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.integerGreaterThanOrEqualTo(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "integerGreaterThanOrEqualTo(_:)")
-    )]
-    pub fn integer_greater_than_or_equal_to(&self, integer: isize) -> Option<isize> {
-        let _ = integer;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.integerLessThanOrEqualTo(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "integerLessThanOrEqualTo(_:)")
-    )]
-    pub fn integer_less_than_or_equal_to(&self, integer: isize) -> Option<isize> {
-        let _ = integer;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.contains(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
-    pub fn contains(&self, integer: isize) -> bool {
-        let _ = integer;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.contains(integersIn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(integersIn:)"))]
-    pub fn contains_integers_in(&self, index_set: &IndexSet) -> bool {
-        let _ = index_set;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.index(after:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(after:)"))]
-    pub fn index_after(&self, i: &IndexSetIndex) -> IndexSetIndex {
-        let _ = i;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.index(before:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(before:)"))]
-    pub fn index_before(&self, i: &IndexSetIndex) -> IndexSetIndex {
-        let _ = i;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.formUnion(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formUnion(_:)"))]
-    pub fn form_union(&mut self, other: &IndexSet) {
-        let _ = other;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.union(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "union(_:)"))]
-    pub fn union_(&self, other: &IndexSet) -> IndexSet {
-        let _ = other;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.symmetricDifference(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "symmetricDifference(_:)"))]
-    pub fn symmetric_difference(&self, other: &IndexSet) -> IndexSet {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl IndexSet {
-    /// `Foundation.IndexSet.formSymmetricDifference(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formSymmetricDifference(_:)"))]
-    pub fn form_symmetric_difference(&mut self, other: &IndexSet) {
-        let _ = other;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.intersection(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersection(_:)"))]
-    pub fn intersection(&self, other: &IndexSet) -> IndexSet {
-        let _ = other;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.formIntersection(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formIntersection(_:)"))]
-    pub fn form_intersection(&mut self, other: &IndexSet) {
-        let _ = other;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.update(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update(with:)"))]
-    pub fn update(&mut self, integer: isize) -> Option<isize> {
-        let _ = integer;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.remove(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
-    pub fn remove(&mut self, integer: isize) -> Option<isize> {
-        let _ = integer;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.removeAll()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAll()"))]
-    pub fn remove_all(&mut self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.isEmpty`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmpty"))]
-    pub fn is_empty(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.shift(startingAt:by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shift(startingAt:by:)"))]
-    pub fn shift(&mut self, integer: isize, delta: isize) {
-        let _ = (integer, delta);
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-impl IndexSet {
-    /// `Foundation.IndexSet.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
+    /// `Foundation.IndexPath.count`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count"))]
+    pub fn count(&self) -> isize {
         match self.absent {}
     }
 }

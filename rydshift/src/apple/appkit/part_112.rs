@@ -3,164 +3,44 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCollectionViewItem {
-    /// `AppKit.NSCollectionViewItem.collectionView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionView"))]
-    pub fn collection_view(&self) -> Option<NsCollectionView> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewItem.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
-    pub fn is_selected(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCollectionViewItem.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
-    pub fn set_is_selected(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewItem.highlightState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightState"))]
-    pub fn highlight_state(&self) -> NsCollectionViewItemHighlightState {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCollectionViewItem.highlightState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightState", set))]
-    pub fn set_highlight_state(&self, value: NsCollectionViewItemHighlightState) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewItem.imageView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageView"))]
-    pub fn image_view(&self) -> Option<NsImageView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCollectionViewItem.imageView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageView", set))]
-    pub fn set_image_view(&self, value: Option<&NsImageView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewItem.textField`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textField"))]
-    pub fn text_field(&self) -> Option<NsTextField> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCollectionViewItem.textField`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textField", set))]
-    pub fn set_text_field(&self, value: Option<&NsTextField>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewItem.draggingImageComponents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingImageComponents"))]
-    pub fn dragging_image_components(&self) -> Vec<NsDraggingImageComponent> {
-        match self.absent {}
-    }
-}
-
-impl NsCollectionViewItem {
-    /// `AppKit.NSCollectionViewItem.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsCollectionViewItem> {
-        let _ = coder;
+impl NsCollectionLayoutGroup {
+    /// `AppKit.NSCollectionLayoutGroup.init(layoutSize:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(layoutSize:)"))]
+    pub fn with_layout_size(
+        main: MainThread,
+        layout_size: &NsCollectionLayoutSize,
+    ) -> NsCollectionLayoutGroup {
+        let _ = layout_size;
         main.never()
     }
 
-    /// `AppKit.NSCollectionViewItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsCollectionViewItem {
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionViewItem.prepareForReuse()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepareForReuse()"))]
-    pub fn prepare_for_reuse(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewItem.apply(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "apply(_:)"))]
-    pub fn apply(&self, layout_attributes: &NsCollectionViewLayoutAttributes) {
-        let _ = layout_attributes;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewItem.willTransition(from:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willTransition(from:to:)"))]
-    pub fn will_transition(
-        &self,
-        old_layout: &NsCollectionViewLayout,
-        new_layout: &NsCollectionViewLayout,
-    ) {
-        let _ = (old_layout, new_layout);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewItem.didTransition(from:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didTransition(from:to:)"))]
-    pub fn did_transition(
-        &self,
-        old_layout: &NsCollectionViewLayout,
-        new_layout: &NsCollectionViewLayout,
-    ) {
-        let _ = (old_layout, new_layout);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewItem.preferredLayoutAttributesFitting(_:)`.
+    /// `AppKit.NSCollectionLayoutGroup.init(layoutSize:supplementaryItems:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "preferredLayoutAttributesFitting(_:)")
+        rydshift_tool::apple(init = "init(layoutSize:supplementaryItems:)")
     )]
-    pub fn preferred_layout_attributes_fitting(
-        &self,
-        layout_attributes: &NsCollectionViewLayoutAttributes,
-    ) -> NsCollectionViewLayoutAttributes {
-        let _ = layout_attributes;
-        match self.absent {}
+    pub fn with_layout_size_supplementary_items(
+        main: MainThread,
+        layout_size: &NsCollectionLayoutSize,
+        supplementary_items: &[&NsCollectionLayoutSupplementaryItem],
+    ) -> NsCollectionLayoutGroup {
+        let _ = (layout_size, supplementary_items);
+        main.never()
     }
 }
 
-/// `AppKit.NSCollectionViewItem.HighlightState`.
+/// `AppKit.NSCollectionLayoutGroupCustomItem`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSCollectionViewItem.HighlightState")
+    rydshift_tool::apple(class = "AppKit.NSCollectionLayoutGroupCustomItem", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsCollectionViewItemHighlightState {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "forSelection"))]
-    ForSelection,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "forDeselection"))]
-    ForDeselection,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "asDropTarget"))]
-    AsDropTarget,
-}
-
-/// `AppKit.NSCollectionViewLayout`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSCollectionViewLayout", main_actor)
-)]
-pub struct NsCollectionViewLayout {
+pub struct NsCollectionLayoutGroupCustomItem {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for NsCollectionViewLayout {
+impl Clone for NsCollectionLayoutGroupCustomItem {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -168,24 +48,161 @@ impl Clone for NsCollectionViewLayout {
     }
 }
 
-impl NsCollectionViewLayout {
+impl NsCollectionLayoutGroupCustomItem {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSCollectionViewLayout`.
+    /// The value, where `object` is a `AppKit.NSCollectionLayoutGroupCustomItem`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCollectionViewLayout> {
+    pub fn downcast(object: &NsObject) -> Option<NsCollectionLayoutGroupCustomItem> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCollectionViewLayout) -> bool {
+    pub fn identical(&self, other: &NsCollectionLayoutGroupCustomItem) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsCollectionLayoutGroupCustomItem {
+    /// `AppKit.NSCollectionLayoutGroupCustomItem.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> NsCollectionLayoutGroupCustomItem {
+        let _ = frame;
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionLayoutGroupCustomItem.init(frame:zIndex:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:zIndex:)"))]
+    pub fn with_frame_z_index(
+        main: MainThread,
+        frame: CgRect,
+        z_index: isize,
+    ) -> NsCollectionLayoutGroupCustomItem {
+        let _ = (frame, z_index);
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionLayoutGroupCustomItem.frame`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
+    pub fn frame(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionLayoutGroupCustomItem.zIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zIndex"))]
+    pub fn z_index(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSCollectionLayoutItem`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSCollectionLayoutItem", main_actor)
+)]
+pub struct NsCollectionLayoutItem {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsCollectionLayoutItem {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsCollectionLayoutItem {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSCollectionLayoutItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsCollectionLayoutItem> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsCollectionLayoutItem) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsCollectionLayoutItem {
+    /// `AppKit.NSCollectionLayoutItem.init(layoutSize:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(layoutSize:)"))]
+    pub fn with_layout_size(
+        main: MainThread,
+        layout_size: &NsCollectionLayoutSize,
+    ) -> NsCollectionLayoutItem {
+        let _ = layout_size;
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionLayoutItem.init(layoutSize:supplementaryItems:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(layoutSize:supplementaryItems:)")
+    )]
+    pub fn with_layout_size_supplementary_items(
+        main: MainThread,
+        layout_size: &NsCollectionLayoutSize,
+        supplementary_items: &[&NsCollectionLayoutSupplementaryItem],
+    ) -> NsCollectionLayoutItem {
+        let _ = (layout_size, supplementary_items);
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionLayoutItem.contentInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInsets"))]
+    pub fn content_insets(&self) -> NsDirectionalEdgeInsets {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCollectionLayoutItem.contentInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInsets", set))]
+    pub fn set_content_insets(&self, value: NsDirectionalEdgeInsets) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionLayoutItem.edgeSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "edgeSpacing"))]
+    pub fn edge_spacing(&self) -> Option<NsCollectionLayoutEdgeSpacing> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCollectionLayoutItem.edgeSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "edgeSpacing", set))]
+    pub fn set_edge_spacing(&self, value: Option<&NsCollectionLayoutEdgeSpacing>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionLayoutItem.layoutSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutSize"))]
+    pub fn layout_size(&self) -> NsCollectionLayoutSize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionLayoutItem.supplementaryItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supplementaryItems"))]
+    pub fn supplementary_items(&self) -> Vec<NsCollectionLayoutSupplementaryItem> {
         match self.absent {}
     }
 }

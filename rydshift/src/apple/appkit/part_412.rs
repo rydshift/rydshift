@@ -3,153 +3,26 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextInputContext {
-    /// `AppKit.NSTextInputContext.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> Option<NsTextInputContext> {
-        platform.never()
-    }
+impl NsTableColumnResizingOptions {
+    /// `AppKit.NSTableColumn.ResizingOptions.autoresizingMask`.
+    pub const AUTORESIZING_MASK: NsTableColumnResizingOptions = NsTableColumnResizingOptions(1);
 
-    /// `AppKit.NSTextInputContext.acceptsGlyphInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptsGlyphInfo"))]
-    pub fn accepts_glyph_info(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextInputContext.acceptsGlyphInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptsGlyphInfo", set))]
-    pub fn set_accepts_glyph_info(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextInputContext.allowedInputSourceLocales`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedInputSourceLocales"))]
-    pub fn allowed_input_source_locales(&self) -> Option<Vec<String>> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextInputContext.allowedInputSourceLocales`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowedInputSourceLocales", set)
-    )]
-    pub fn set_allowed_input_source_locales(&self, value: Option<&[&str]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextInputContext.activate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activate()"))]
-    pub fn activate(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextInputContext.deactivate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deactivate()"))]
-    pub fn deactivate(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextInputContext.handleEvent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "handleEvent(_:)"))]
-    pub fn handle_event(&self, event: &NsEvent) -> bool {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextInputContext.discardMarkedText()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "discardMarkedText()"))]
-    pub fn discard_marked_text(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextInputContext.invalidateCharacterCoordinates()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "invalidateCharacterCoordinates()")
-    )]
-    pub fn invalidate_character_coordinates(&self) {
-        match self.absent {}
-    }
+    /// `AppKit.NSTableColumn.ResizingOptions.userResizingMask`.
+    pub const USER_RESIZING_MASK: NsTableColumnResizingOptions = NsTableColumnResizingOptions(2);
 }
 
-impl NsTextInputContext {
-    /// `AppKit.NSTextInputContext.textInputClientWillStartScrollingOrZooming()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textInputClientWillStartScrollingOrZooming()")
-    )]
-    pub fn text_input_client_will_start_scrolling_or_zooming(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextInputContext.textInputClientDidEndScrollingOrZooming()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textInputClientDidEndScrollingOrZooming()")
-    )]
-    pub fn text_input_client_did_end_scrolling_or_zooming(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextInputContext.textInputClientDidUpdateSelection()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "textInputClientDidUpdateSelection()",
-            available = "macOS 15.4"
-        )
-    )]
-    pub fn text_input_client_did_update_selection(&self, since: SinceMacos15_4) {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextInputContext.textInputClientDidScroll()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textInputClientDidScroll()", available = "macOS 15.4")
-    )]
-    pub fn text_input_client_did_scroll(&self, since: SinceMacos15_4) {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextInputContext.keyboardSelectionDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "keyboardSelectionDidChangeNotification")
-    )]
-    pub fn keyboard_selection_did_change_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSTextInputTraitType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSTextInputTraitType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsTextInputTraitType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "no"))]
-    No,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "yes"))]
-    Yes,
-}
-
-/// `AppKit.NSTextInsertionIndicator`.
+/// `AppKit.NSTableHeaderCell`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSTextInsertionIndicator", main_actor)
+    rydshift_tool::apple(class = "AppKit.NSTableHeaderCell", main_actor)
 )]
-pub struct NsTextInsertionIndicator {
+pub struct NsTableHeaderCell {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for NsTextInsertionIndicator {
+impl Clone for NsTableHeaderCell {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -157,7 +30,114 @@ impl Clone for NsTextInsertionIndicator {
     }
 }
 
-impl NsTextInsertionIndicator {
+impl NsTableHeaderCell {
+    /// The value as a `AppKit.NSTextFieldCell`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_text_field_cell(&self) -> NsTextFieldCell {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSActionCell`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_action_cell(&self) -> NsActionCell {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSCell`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_cell(&self) -> NsCell {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSTableHeaderCell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTableHeaderCell> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsTableHeaderCell) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsTableHeaderCell {
+    /// `AppKit.NSTableHeaderCell.drawSortIndicator(withFrame:in:ascending:priority:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "drawSortIndicator(withFrame:in:ascending:priority:)")
+    )]
+    pub fn draw_sort_indicator(
+        &self,
+        cell_frame: CgRect,
+        control_view: &NsView,
+        ascending: bool,
+        priority: isize,
+    ) {
+        let _ = (cell_frame, control_view, ascending, priority);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableHeaderCell.sortIndicatorRect(forBounds:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "sortIndicatorRect(forBounds:)")
+    )]
+    pub fn sort_indicator_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableHeaderCell.init(textCell:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
+    pub fn with_text_cell(main: MainThread, string: &str) -> NsTableHeaderCell {
+        let _ = string;
+        main.never()
+    }
+
+    /// `AppKit.NSTableHeaderCell.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsTableHeaderCell {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSTableHeaderCell.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsTableHeaderCell {
+        main.never()
+    }
+}
+
+/// `AppKit.NSTableHeaderView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSTableHeaderView", main_actor)
+)]
+pub struct NsTableHeaderView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsTableHeaderView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsTableHeaderView {
     /// The value as a `AppKit.NSView`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_view(&self) -> NsView {
@@ -176,16 +156,16 @@ impl NsTextInsertionIndicator {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSTextInsertionIndicator`.
+    /// The value, where `object` is a `AppKit.NSTableHeaderView`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTextInsertionIndicator> {
+    pub fn downcast(object: &NsObject) -> Option<NsTableHeaderView> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTextInsertionIndicator) -> bool {
+    pub fn identical(&self, other: &NsTableHeaderView) -> bool {
         let _ = other;
         match self.absent {}
     }

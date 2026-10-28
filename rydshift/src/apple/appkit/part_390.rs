@@ -3,245 +3,201 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTableView {
-    /// `AppKit.NSTableView.ignoreModifierKeys(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ignoreModifierKeys(for:)"))]
-    pub fn ignore_modifier_keys(&self, session: &NsDraggingSession) -> bool {
-        let _ = session;
-        match self.absent {}
+impl NsSpellCheckerOptionKey {
+    /// `AppKit.NSSpellChecker.OptionKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsSpellCheckerOptionKey {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSTableView.textShouldBeginEditing(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textShouldBeginEditing(_:)"))]
-    pub fn text_should_begin_editing(&self, text_object: &NsText) -> bool {
-        let _ = text_object;
-        match self.absent {}
+    /// `AppKit.NSSpellChecker.OptionKey.orthography`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "orthography"))]
+    pub fn orthography(platform: Platform) -> NsSpellCheckerOptionKey {
+        platform.never()
     }
 
-    /// `AppKit.NSTableView.textShouldEndEditing(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textShouldEndEditing(_:)"))]
-    pub fn text_should_end_editing(&self, text_object: &NsText) -> bool {
-        let _ = text_object;
-        match self.absent {}
+    /// `AppKit.NSSpellChecker.OptionKey.quotes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "quotes"))]
+    pub fn quotes(platform: Platform) -> NsSpellCheckerOptionKey {
+        platform.never()
     }
 
-    /// `AppKit.NSTableView.textDidBeginEditing(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textDidBeginEditing(_:)"))]
-    pub fn text_did_begin_editing(&self, notification: &Notification) {
-        let _ = notification;
-        match self.absent {}
+    /// `AppKit.NSSpellChecker.OptionKey.replacements`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "replacements"))]
+    pub fn replacements(platform: Platform) -> NsSpellCheckerOptionKey {
+        platform.never()
     }
 
-    /// `AppKit.NSTableView.textDidEndEditing(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textDidEndEditing(_:)"))]
-    pub fn text_did_end_editing(&self, notification: &Notification) {
-        let _ = notification;
-        match self.absent {}
+    /// `AppKit.NSSpellChecker.OptionKey.referenceDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "referenceDate"))]
+    pub fn reference_date(platform: Platform) -> NsSpellCheckerOptionKey {
+        platform.never()
     }
 
-    /// `AppKit.NSTableView.textDidChange(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textDidChange(_:)"))]
-    pub fn text_did_change(&self, notification: &Notification) {
-        let _ = notification;
-        match self.absent {}
+    /// `AppKit.NSSpellChecker.OptionKey.referenceTimeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "referenceTimeZone"))]
+    pub fn reference_time_zone(platform: Platform) -> NsSpellCheckerOptionKey {
+        platform.never()
     }
 
-    /// `AppKit.NSTableView.textView(_:clickedOnLink:at:)`.
+    /// `AppKit.NSSpellChecker.OptionKey.documentURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "documentURL"))]
+    pub fn document_url(platform: Platform) -> NsSpellCheckerOptionKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSSpellChecker.OptionKey.documentTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "documentTitle"))]
+    pub fn document_title(platform: Platform) -> NsSpellCheckerOptionKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSSpellChecker.OptionKey.documentAuthor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "documentAuthor"))]
+    pub fn document_author(platform: Platform) -> NsSpellCheckerOptionKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSSpellChecker.OptionKey.regularExpressions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "regularExpressions"))]
+    pub fn regular_expressions(platform: Platform) -> NsSpellCheckerOptionKey {
+        platform.never()
+    }
+}
+
+impl NsSpellCheckerOptionKey {
+    /// `AppKit.NSSpellChecker.OptionKey.selectedRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedRange"))]
+    pub fn selected_range(platform: Platform) -> NsSpellCheckerOptionKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSSpellChecker.OptionKey.generateInlinePredictionsKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "textView(_:clickedOnLink:at:)")
+        rydshift_tool::apple(static_property = "generateInlinePredictionsKey")
     )]
-    pub fn text_view_clicked_on_link_at(
-        &self,
-        text_view: &NsTextView,
-        link: &NsObject,
-        char_index: isize,
-    ) -> bool {
-        let _ = (text_view, link, char_index);
-        match self.absent {}
+    pub fn generate_inline_predictions_key(platform: Platform) -> NsSpellCheckerOptionKey {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSTableView.textView(_:willChangeSelectionFromCharacterRange:toCharacterRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "textView(_:willChangeSelectionFromCharacterRange:toCharacterRange:)"
-        )
-    )]
-    pub fn text_view_will_change_selection_from_character_range_to_character_range(
-        &self,
-        text_view: &NsTextView,
-        old_selected_char_range: NsRange,
-        new_selected_char_range: NsRange,
-    ) -> NsRange {
-        let _ = (text_view, old_selected_char_range, new_selected_char_range);
-        match self.absent {}
-    }
+/// `AppKit.NSSplitView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSSplitView", main_actor)
+)]
+pub struct NsSplitView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `AppKit.NSTableView.textView(_:willChangeSelectionFromCharacterRanges:toCharacterRanges:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "textView(_:willChangeSelectionFromCharacterRanges:toCharacterRanges:)"
-        )
-    )]
-    pub fn text_view_will_change_selection_from_character_ranges_to_character_ranges(
-        &self,
-        text_view: &NsTextView,
-        old_selected_char_ranges: &[&NsValue],
-        new_selected_char_ranges: &[&NsValue],
-    ) -> Vec<NsValue> {
-        let _ = (
-            text_view,
-            old_selected_char_ranges,
-            new_selected_char_ranges,
-        );
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.textView(_:shouldChangeTextInRanges:replacementStrings:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textView(_:shouldChangeTextInRanges:replacementStrings:)")
-    )]
-    pub fn text_view_should_change_text_in_ranges_replacement_strings(
-        &self,
-        text_view: &NsTextView,
-        affected_ranges: &[&NsValue],
-        replacement_strings: Option<&[&str]>,
-    ) -> bool {
-        let _ = (text_view, affected_ranges, replacement_strings);
+impl Clone for NsSplitView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsTableView {
-    /// `AppKit.NSTableView.textViewDidChangeSelection(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textViewDidChangeSelection(_:)")
-    )]
-    pub fn text_view_did_change_selection(&self, notification: &Notification) {
-        let _ = notification;
+impl NsSplitView {
+    /// The value as a `AppKit.NSView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view(&self) -> NsView {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textViewDidChangeTypingAttributes(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textViewDidChangeTypingAttributes(_:)")
-    )]
-    pub fn text_view_did_change_typing_attributes(&self, notification: &Notification) {
-        let _ = notification;
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:willDisplayToolTip:forCharacterAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textView(_:willDisplayToolTip:forCharacterAt:)")
-    )]
-    pub fn text_view_will_display_tool_tip_for_character_at(
-        &self,
-        text_view: &NsTextView,
-        tooltip: &str,
-        character_index: isize,
-    ) -> Option<String> {
-        let _ = (text_view, tooltip, character_index);
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:shouldChangeTextIn:replacementString:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textView(_:shouldChangeTextIn:replacementString:)")
-    )]
-    pub fn text_view_should_change_text_in_replacement_string(
-        &self,
-        text_view: &NsTextView,
-        affected_char_range: NsRange,
-        replacement_string: Option<&str>,
-    ) -> bool {
-        let _ = (text_view, affected_char_range, replacement_string);
+    /// The value, where `object` is a `AppKit.NSSplitView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsSplitView> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsSplitView) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsSplitView {
+    /// `AppKit.NSSplitView.isVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVertical"))]
+    pub fn is_vertical(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:shouldSetSpellingState:range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textView(_:shouldSetSpellingState:range:)")
-    )]
-    pub fn text_view_should_set_spelling_state_range(
-        &self,
-        text_view: &NsTextView,
-        value: isize,
-        affected_char_range: NsRange,
-    ) -> isize {
-        let _ = (text_view, value, affected_char_range);
+    /// Sets `AppKit.NSSplitView.isVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVertical", set))]
+    pub fn set_is_vertical(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:menu:for:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textView(_:menu:for:at:)"))]
-    pub fn text_view_menu_for_at(
-        &self,
-        view: &NsTextView,
-        menu: &NsMenu,
-        event: &NsEvent,
-        char_index: isize,
-    ) -> Option<NsMenu> {
-        let _ = (view, menu, event, char_index);
+    /// `AppKit.NSSplitView.dividerStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dividerStyle"))]
+    pub fn divider_style(&self) -> NsSplitViewDividerStyle {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:urlForContentsOf:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textView(_:urlForContentsOf:at:)")
-    )]
-    pub fn text_view_url_for_contents_of_at(
-        &self,
-        text_view: &NsTextView,
-        text_attachment: &NsTextAttachment,
-        char_index: isize,
-    ) -> Option<Url> {
-        let _ = (text_view, text_attachment, char_index);
+    /// Sets `AppKit.NSSplitView.dividerStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dividerStyle", set))]
+    pub fn set_divider_style(&self, value: NsSplitViewDividerStyle) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:willShow:forItems:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textView(_:willShow:forItems:)")
-    )]
-    pub fn text_view_will_show_for_items(
-        &self,
-        text_view: &NsTextView,
-        service_picker: &NsSharingServicePicker,
-        items: &[&NsObject],
-    ) -> Option<NsSharingServicePicker> {
-        let _ = (text_view, service_picker, items);
+    /// `AppKit.NSSplitView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsSplitViewDelegate> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.undoManager(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "undoManager(for:)"))]
-    pub fn undo_manager(&self, view: &NsTextView) -> Option<UndoManager> {
-        let _ = view;
+    /// Sets `AppKit.NSSplitView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsSplitViewDelegate>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:shouldUpdateTouchBarItemIdentifiers:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textView(_:shouldUpdateTouchBarItemIdentifiers:)")
-    )]
-    pub fn text_view_should_update_touch_bar_item_identifiers(
-        &self,
-        text_view: &NsTextView,
-        identifiers: &[&NsTouchBarItemIdentifier],
-    ) -> Vec<NsTouchBarItemIdentifier> {
-        let _ = (text_view, identifiers);
+    /// `AppKit.NSSplitView.drawDivider(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawDivider(in:)"))]
+    pub fn draw_divider(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitView.dividerColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dividerColor"))]
+    pub fn divider_color(&self) -> NsColor {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitView.dividerThickness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dividerThickness"))]
+    pub fn divider_thickness(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitView.adjustSubviews()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "adjustSubviews()"))]
+    pub fn adjust_subviews(&self) {
         match self.absent {}
     }
 }

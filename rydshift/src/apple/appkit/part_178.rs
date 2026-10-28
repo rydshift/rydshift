@@ -3,234 +3,212 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsFontPanelModeMask {
-    /// `AppKit.NSFontPanel.ModeMask.face`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "face", main_actor))]
-    pub fn face(main: MainThread) -> NsFontPanelModeMask {
-        main.never()
-    }
+impl NsEventEventTypeMask {
+    /// `AppKit.NSEvent.EventTypeMask.leftMouseDown`.
+    pub const LEFT_MOUSE_DOWN: NsEventEventTypeMask = NsEventEventTypeMask(2);
 
-    /// `AppKit.NSFontPanel.ModeMask.size`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "size", main_actor))]
-    pub fn size(main: MainThread) -> NsFontPanelModeMask {
-        main.never()
-    }
+    /// `AppKit.NSEvent.EventTypeMask.leftMouseUp`.
+    pub const LEFT_MOUSE_UP: NsEventEventTypeMask = NsEventEventTypeMask(4);
 
-    /// `AppKit.NSFontPanel.ModeMask.collection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "collection", main_actor)
-    )]
-    pub fn collection(main: MainThread) -> NsFontPanelModeMask {
-        main.never()
-    }
+    /// `AppKit.NSEvent.EventTypeMask.rightMouseDown`.
+    pub const RIGHT_MOUSE_DOWN: NsEventEventTypeMask = NsEventEventTypeMask(8);
 
-    /// `AppKit.NSFontPanel.ModeMask.underlineEffect`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "underlineEffect", main_actor)
-    )]
-    pub fn underline_effect(main: MainThread) -> NsFontPanelModeMask {
-        main.never()
-    }
+    /// `AppKit.NSEvent.EventTypeMask.rightMouseUp`.
+    pub const RIGHT_MOUSE_UP: NsEventEventTypeMask = NsEventEventTypeMask(16);
 
-    /// `AppKit.NSFontPanel.ModeMask.strikethroughEffect`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "strikethroughEffect", main_actor)
-    )]
-    pub fn strikethrough_effect(main: MainThread) -> NsFontPanelModeMask {
-        main.never()
-    }
+    /// `AppKit.NSEvent.EventTypeMask.mouseMoved`.
+    pub const MOUSE_MOVED: NsEventEventTypeMask = NsEventEventTypeMask(32);
 
-    /// `AppKit.NSFontPanel.ModeMask.textColorEffect`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textColorEffect", main_actor)
-    )]
-    pub fn text_color_effect(main: MainThread) -> NsFontPanelModeMask {
-        main.never()
-    }
+    /// `AppKit.NSEvent.EventTypeMask.leftMouseDragged`.
+    pub const LEFT_MOUSE_DRAGGED: NsEventEventTypeMask = NsEventEventTypeMask(64);
 
-    /// `AppKit.NSFontPanel.ModeMask.documentColorEffect`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "documentColorEffect", main_actor)
-    )]
-    pub fn document_color_effect(main: MainThread) -> NsFontPanelModeMask {
-        main.never()
-    }
+    /// `AppKit.NSEvent.EventTypeMask.rightMouseDragged`.
+    pub const RIGHT_MOUSE_DRAGGED: NsEventEventTypeMask = NsEventEventTypeMask(128);
 
-    /// `AppKit.NSFontPanel.ModeMask.shadowEffect`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "shadowEffect", main_actor)
-    )]
-    pub fn shadow_effect(main: MainThread) -> NsFontPanelModeMask {
-        main.never()
-    }
+    /// `AppKit.NSEvent.EventTypeMask.mouseEntered`.
+    pub const MOUSE_ENTERED: NsEventEventTypeMask = NsEventEventTypeMask(256);
 
-    /// `AppKit.NSFontPanel.ModeMask.allEffects`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "allEffects", main_actor)
-    )]
-    pub fn all_effects(main: MainThread) -> NsFontPanelModeMask {
-        main.never()
-    }
+    /// `AppKit.NSEvent.EventTypeMask.mouseExited`.
+    pub const MOUSE_EXITED: NsEventEventTypeMask = NsEventEventTypeMask(512);
 
-    /// `AppKit.NSFontPanel.ModeMask.standardModes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "standardModes", main_actor)
-    )]
-    pub fn standard_modes(main: MainThread) -> NsFontPanelModeMask {
-        main.never()
-    }
+    /// `AppKit.NSEvent.EventTypeMask.keyDown`.
+    pub const KEY_DOWN: NsEventEventTypeMask = NsEventEventTypeMask(1024);
+
+    /// `AppKit.NSEvent.EventTypeMask.keyUp`.
+    pub const KEY_UP: NsEventEventTypeMask = NsEventEventTypeMask(2048);
+
+    /// `AppKit.NSEvent.EventTypeMask.flagsChanged`.
+    pub const FLAGS_CHANGED: NsEventEventTypeMask = NsEventEventTypeMask(4096);
+
+    /// `AppKit.NSEvent.EventTypeMask.appKitDefined`.
+    pub const APP_KIT_DEFINED: NsEventEventTypeMask = NsEventEventTypeMask(8192);
+
+    /// `AppKit.NSEvent.EventTypeMask.systemDefined`.
+    pub const SYSTEM_DEFINED: NsEventEventTypeMask = NsEventEventTypeMask(16384);
+
+    /// `AppKit.NSEvent.EventTypeMask.applicationDefined`.
+    pub const APPLICATION_DEFINED: NsEventEventTypeMask = NsEventEventTypeMask(32768);
+
+    /// `AppKit.NSEvent.EventTypeMask.periodic`.
+    pub const PERIODIC: NsEventEventTypeMask = NsEventEventTypeMask(65536);
+
+    /// `AppKit.NSEvent.EventTypeMask.cursorUpdate`.
+    pub const CURSOR_UPDATE: NsEventEventTypeMask = NsEventEventTypeMask(131072);
+
+    /// `AppKit.NSEvent.EventTypeMask.scrollWheel`.
+    pub const SCROLL_WHEEL: NsEventEventTypeMask = NsEventEventTypeMask(4194304);
+
+    /// `AppKit.NSEvent.EventTypeMask.tabletPoint`.
+    pub const TABLET_POINT: NsEventEventTypeMask = NsEventEventTypeMask(8388608);
+
+    /// `AppKit.NSEvent.EventTypeMask.tabletProximity`.
+    pub const TABLET_PROXIMITY: NsEventEventTypeMask = NsEventEventTypeMask(16777216);
+
+    /// `AppKit.NSEvent.EventTypeMask.otherMouseDown`.
+    pub const OTHER_MOUSE_DOWN: NsEventEventTypeMask = NsEventEventTypeMask(33554432);
+
+    /// `AppKit.NSEvent.EventTypeMask.otherMouseUp`.
+    pub const OTHER_MOUSE_UP: NsEventEventTypeMask = NsEventEventTypeMask(67108864);
+
+    /// `AppKit.NSEvent.EventTypeMask.otherMouseDragged`.
+    pub const OTHER_MOUSE_DRAGGED: NsEventEventTypeMask = NsEventEventTypeMask(134217728);
+
+    /// `AppKit.NSEvent.EventTypeMask.gesture`.
+    pub const GESTURE: NsEventEventTypeMask = NsEventEventTypeMask(536870912);
+
+    /// `AppKit.NSEvent.EventTypeMask.magnify`.
+    pub const MAGNIFY: NsEventEventTypeMask = NsEventEventTypeMask(1073741824);
+
+    /// `AppKit.NSEvent.EventTypeMask.swipe`.
+    pub const SWIPE: NsEventEventTypeMask = NsEventEventTypeMask(2147483648);
+
+    /// `AppKit.NSEvent.EventTypeMask.rotate`.
+    pub const ROTATE: NsEventEventTypeMask = NsEventEventTypeMask(262144);
+
+    /// `AppKit.NSEvent.EventTypeMask.beginGesture`.
+    pub const BEGIN_GESTURE: NsEventEventTypeMask = NsEventEventTypeMask(524288);
+
+    /// `AppKit.NSEvent.EventTypeMask.endGesture`.
+    pub const END_GESTURE: NsEventEventTypeMask = NsEventEventTypeMask(1048576);
+
+    /// `AppKit.NSEvent.EventTypeMask.smartMagnify`.
+    pub const SMART_MAGNIFY: NsEventEventTypeMask = NsEventEventTypeMask(4294967296);
+
+    /// `AppKit.NSEvent.EventTypeMask.pressure`.
+    pub const PRESSURE: NsEventEventTypeMask = NsEventEventTypeMask(17179869184);
+
+    /// `AppKit.NSEvent.EventTypeMask.directTouch`.
+    pub const DIRECT_TOUCH: NsEventEventTypeMask = NsEventEventTypeMask(137438953472);
+
+    /// `AppKit.NSEvent.EventTypeMask.changeMode`.
+    pub const CHANGE_MODE: NsEventEventTypeMask = NsEventEventTypeMask(274877906944);
+
+    /// `AppKit.NSEvent.EventTypeMask.mouseCancelled`.
+    pub const MOUSE_CANCELLED: NsEventEventTypeMask = NsEventEventTypeMask(1099511627776);
+
+    /// `AppKit.NSEvent.EventTypeMask.any`.
+    pub const ANY: NsEventEventTypeMask = NsEventEventTypeMask(18446744073709551615);
 }
 
-impl NsFontPanelModeMask {
-    /// `AppKit.NSFontPanel.ModeMask.allModes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "allModes", main_actor)
-    )]
-    pub fn all_modes(main: MainThread) -> NsFontPanelModeMask {
-        main.never()
-    }
-}
-
-/// `AppKit.NSFontRenderingMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSFontRenderingMode"))]
+/// `AppKit.NSEvent.GestureAxis`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSEvent.GestureAxis"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsFontRenderingMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "defaultRenderingMode"))]
-    DefaultRenderingMode,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "antialiasedRenderingMode"))]
-    AntialiasedRenderingMode,
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(case = "integerAdvancementsRenderingMode")
-    )]
-    IntegerAdvancementsRenderingMode,
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(case = "antialiasedIntegerAdvancementsRenderingMode")
-    )]
-    AntialiasedIntegerAdvancementsRenderingMode,
+pub struct NsEventGestureAxis(pub isize);
+
+impl NsEventGestureAxis {
+    /// `AppKit.NSEvent.GestureAxis.none`.
+    pub const NONE: NsEventGestureAxis = NsEventGestureAxis(0);
+
+    /// `AppKit.NSEvent.GestureAxis.horizontal`.
+    pub const HORIZONTAL: NsEventGestureAxis = NsEventGestureAxis(1);
+
+    /// `AppKit.NSEvent.GestureAxis.vertical`.
+    pub const VERTICAL: NsEventGestureAxis = NsEventGestureAxis(2);
 }
 
-/// `AppKit.NSFont.TextStyle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSFont.TextStyle"))]
-pub struct NsFontTextStyle {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsFontTextStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsFontTextStyle {
-    /// `AppKit.NSFont.TextStyle.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontTextStyle {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSFont.TextStyle.largeTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "largeTitle"))]
-    pub fn large_title(platform: Platform) -> NsFontTextStyle {
-        platform.never()
-    }
-
-    /// `AppKit.NSFont.TextStyle.title1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "title1"))]
-    pub fn title1(platform: Platform) -> NsFontTextStyle {
-        platform.never()
-    }
-
-    /// `AppKit.NSFont.TextStyle.title2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "title2"))]
-    pub fn title2(platform: Platform) -> NsFontTextStyle {
-        platform.never()
-    }
-
-    /// `AppKit.NSFont.TextStyle.title3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "title3"))]
-    pub fn title3(platform: Platform) -> NsFontTextStyle {
-        platform.never()
-    }
-
-    /// `AppKit.NSFont.TextStyle.headline`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "headline"))]
-    pub fn headline(platform: Platform) -> NsFontTextStyle {
-        platform.never()
-    }
-
-    /// `AppKit.NSFont.TextStyle.subheadline`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "subheadline"))]
-    pub fn subheadline(platform: Platform) -> NsFontTextStyle {
-        platform.never()
-    }
-
-    /// `AppKit.NSFont.TextStyle.body`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "body"))]
-    pub fn body(platform: Platform) -> NsFontTextStyle {
-        platform.never()
-    }
-
-    /// `AppKit.NSFont.TextStyle.callout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "callout"))]
-    pub fn callout(platform: Platform) -> NsFontTextStyle {
-        platform.never()
-    }
-
-    /// `AppKit.NSFont.TextStyle.footnote`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "footnote"))]
-    pub fn footnote(platform: Platform) -> NsFontTextStyle {
-        platform.never()
-    }
-}
-
-impl NsFontTextStyle {
-    /// `AppKit.NSFont.TextStyle.caption1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "caption1"))]
-    pub fn caption1(platform: Platform) -> NsFontTextStyle {
-        platform.never()
-    }
-
-    /// `AppKit.NSFont.TextStyle.caption2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "caption2"))]
-    pub fn caption2(platform: Platform) -> NsFontTextStyle {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSFont.TextStyleOptionKey`.
+/// `AppKit.NSEvent.ModifierFlags`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSFont.TextStyleOptionKey")
+    rydshift_tool::apple(raw = "AppKit.NSEvent.ModifierFlags", options)
 )]
-pub struct NsFontTextStyleOptionKey {
-    pub(crate) absent: Absent,
-}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsEventModifierFlags(pub usize);
 
-impl Clone for NsFontTextStyleOptionKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+impl std::ops::BitOr for NsEventModifierFlags {
+    type Output = NsEventModifierFlags;
+
+    fn bitor(self, other: NsEventModifierFlags) -> NsEventModifierFlags {
+        NsEventModifierFlags(self.0 | other.0)
     }
 }
 
-impl NsFontTextStyleOptionKey {
-    /// `AppKit.NSFont.TextStyleOptionKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontTextStyleOptionKey {
-        let _ = raw_value;
-        platform.never()
+impl NsEventModifierFlags {
+    /// `AppKit.NSEvent.ModifierFlags.capsLock`.
+    pub const CAPS_LOCK: NsEventModifierFlags = NsEventModifierFlags(65536);
+
+    /// `AppKit.NSEvent.ModifierFlags.shift`.
+    pub const SHIFT: NsEventModifierFlags = NsEventModifierFlags(131072);
+
+    /// `AppKit.NSEvent.ModifierFlags.control`.
+    pub const CONTROL: NsEventModifierFlags = NsEventModifierFlags(262144);
+
+    /// `AppKit.NSEvent.ModifierFlags.option`.
+    pub const OPTION: NsEventModifierFlags = NsEventModifierFlags(524288);
+
+    /// `AppKit.NSEvent.ModifierFlags.command`.
+    pub const COMMAND: NsEventModifierFlags = NsEventModifierFlags(1048576);
+
+    /// `AppKit.NSEvent.ModifierFlags.numericPad`.
+    pub const NUMERIC_PAD: NsEventModifierFlags = NsEventModifierFlags(2097152);
+
+    /// `AppKit.NSEvent.ModifierFlags.help`.
+    pub const HELP: NsEventModifierFlags = NsEventModifierFlags(4194304);
+
+    /// `AppKit.NSEvent.ModifierFlags.function`.
+    pub const FUNCTION: NsEventModifierFlags = NsEventModifierFlags(8388608);
+
+    /// `AppKit.NSEvent.ModifierFlags.deviceIndependentFlagsMask`.
+    pub const DEVICE_INDEPENDENT_FLAGS_MASK: NsEventModifierFlags =
+        NsEventModifierFlags(4294901760);
+}
+
+/// `AppKit.NSEvent.Phase`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSEvent.Phase", options))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsEventPhase(pub usize);
+
+impl std::ops::BitOr for NsEventPhase {
+    type Output = NsEventPhase;
+
+    fn bitor(self, other: NsEventPhase) -> NsEventPhase {
+        NsEventPhase(self.0 | other.0)
     }
 }
+
+impl NsEventPhase {
+    /// `AppKit.NSEvent.Phase.began`.
+    pub const BEGAN: NsEventPhase = NsEventPhase(1);
+
+    /// `AppKit.NSEvent.Phase.stationary`.
+    pub const STATIONARY: NsEventPhase = NsEventPhase(2);
+
+    /// `AppKit.NSEvent.Phase.changed`.
+    pub const CHANGED: NsEventPhase = NsEventPhase(4);
+
+    /// `AppKit.NSEvent.Phase.ended`.
+    pub const ENDED: NsEventPhase = NsEventPhase(8);
+
+    /// `AppKit.NSEvent.Phase.cancelled`.
+    pub const CANCELLED: NsEventPhase = NsEventPhase(16);
+
+    /// `AppKit.NSEvent.Phase.mayBegin`.
+    pub const MAY_BEGIN: NsEventPhase = NsEventPhase(32);
+}
+
+/// `AppKit.NSEvent.PointingDeviceType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSEvent.PointingDeviceType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsEventPointingDeviceType(pub usize);

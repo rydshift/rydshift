@@ -3,200 +3,224 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsRegularExpression {
-    /// `Foundation.NSRegularExpression.stringByReplacingMatches(in:options:range:withTemplate:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "stringByReplacingMatches(in:options:range:withTemplate:)")
-    )]
-    pub fn string_by_replacing_matches(
-        &self,
-        string: &str,
-        options: NsRegularExpressionMatchingOptions,
-        range: NsRange,
-        templ: &str,
-    ) -> String {
-        let _ = (string, options, range, templ);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSRegularExpression.replaceMatches(in:options:range:withTemplate:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "replaceMatches(in:options:range:withTemplate:)")
-    )]
-    pub fn replace_matches(
-        &self,
-        string: &NsMutableString,
-        options: NsRegularExpressionMatchingOptions,
-        range: NsRange,
-        templ: &str,
-    ) -> isize {
-        let _ = (string, options, range, templ);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSRegularExpression.replacementString(for:in:offset:template:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "replacementString(for:in:offset:template:)")
-    )]
-    pub fn replacement_string(
-        &self,
-        result: &NsTextCheckingResult,
-        string: &str,
-        offset: isize,
-        templ: &str,
-    ) -> String {
-        let _ = (result, string, offset, templ);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSRegularExpression.escapedTemplate(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "escapedTemplate(for:)")
-    )]
-    pub fn escaped_template(platform: Platform, string: &str) -> String {
-        let _ = string;
+impl NsProxy {
+    /// `Foundation.NSProxy.alloc()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "alloc()"))]
+    pub fn alloc(platform: Platform) -> NsProxy {
         platform.never()
     }
 
-    /// `Foundation.NSRegularExpression.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsRegularExpression {
+    /// `Foundation.NSProxy.dealloc()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dealloc()"))]
+    pub fn dealloc(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSProxy.finalize()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "finalize()"))]
+    pub fn finalize(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSProxy.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSProxy.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSProxy.isEqual(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isEqual(_:)", module = "ObjectiveC")
+    )]
+    pub fn is_equal(&self, object: Option<&NsObject>) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSProxy.hash`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "hash", module = "ObjectiveC")
+    )]
+    pub fn hash_(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSProxy.isProxy()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isProxy()", module = "ObjectiveC")
+    )]
+    pub fn is_proxy(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.NSPurgeableData`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSPurgeableData"))]
+pub struct NsPurgeableData {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsPurgeableData {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsPurgeableData {
+    /// The value as a `Foundation.NSMutableData`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_mutable_data(&self) -> NsMutableData {
+        match self.absent {}
+    }
+
+    /// The value as a `Foundation.NSData`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_data(&self) -> NsData {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.NSPurgeableData`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsPurgeableData> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsPurgeableData) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsPurgeableData {
+    /// `Foundation.NSPurgeableData.init(capacity:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(capacity:)"))]
+    pub fn with_capacity(platform: Platform, capacity: isize) -> Option<NsPurgeableData> {
+        let _ = capacity;
         platform.never()
     }
 
-    /// `Foundation.NSRegularExpression.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
+    /// `Foundation.NSPurgeableData.init(length:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(length:)"))]
+    pub fn with_length(platform: Platform, length: isize) -> Option<NsPurgeableData> {
+        let _ = length;
+        platform.never()
+    }
+
+    /// `Foundation.NSPurgeableData.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsPurgeableData> {
         let _ = coder;
-        match self.absent {}
+        platform.never()
     }
 
-    /// `Foundation.NSRegularExpression.supportsSecureCoding`.
+    /// `Foundation.NSPurgeableData.init(contentsOfFile:options:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(init = "init(contentsOfFile:options:)", throws)
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
+    pub fn with_contents_of_file_options(
+        platform: Platform,
+        path: &str,
+        read_options_mask: NsDataReadingOptions,
+    ) -> Result<NsPurgeableData, Error> {
+        let _ = (path, read_options_mask);
+        platform.never()
+    }
+
+    /// `Foundation.NSPurgeableData.init(contentsOf:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentsOf:options:)", throws)
+    )]
+    pub fn with_contents_of_options(
+        platform: Platform,
+        url: &Url,
+        read_options_mask: NsDataReadingOptions,
+    ) -> Result<NsPurgeableData, Error> {
+        let _ = (url, read_options_mask);
+        platform.never()
+    }
+
+    /// `Foundation.NSPurgeableData.init(contentsOfFile:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentsOfFile:)"))]
+    pub fn with_contents_of_file(platform: Platform, path: &str) -> Option<NsPurgeableData> {
+        let _ = path;
+        platform.never()
+    }
+
+    /// `Foundation.NSPurgeableData.init(contentsOf:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentsOf:)"))]
+    pub fn with_contents_of(platform: Platform, url: &Url) -> Option<NsPurgeableData> {
+        let _ = url;
+        platform.never()
+    }
+
+    /// `Foundation.NSPurgeableData.init(data:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:)"))]
+    pub fn with_data(platform: Platform, data: &[u8]) -> NsPurgeableData {
+        let _ = data;
+        platform.never()
+    }
+
+    /// `Foundation.NSPurgeableData.init(base64Encoded:options:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(base64Encoded:options:)"))]
+    pub fn with_base64_encoded_options(
+        platform: Platform,
+        base_64_string: &str,
+        options: NsDataBase64DecodingOptions,
+    ) -> Option<NsPurgeableData> {
+        let _ = (base_64_string, options);
+        platform.never()
+    }
+
+    /// `Foundation.NSPurgeableData.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsPurgeableData {
         platform.never()
     }
 }
 
-/// `Foundation.NSRegularExpression.MatchingFlags`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSRegularExpression.MatchingFlags", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsRegularExpressionMatchingFlags(pub usize);
-
-impl NsRegularExpressionMatchingFlags {
-    /// `Foundation.NSRegularExpression.MatchingFlags.progress`.
-    pub const PROGRESS: NsRegularExpressionMatchingFlags = NsRegularExpressionMatchingFlags(1);
-
-    /// `Foundation.NSRegularExpression.MatchingFlags.completed`.
-    pub const COMPLETED: NsRegularExpressionMatchingFlags = NsRegularExpressionMatchingFlags(2);
-
-    /// `Foundation.NSRegularExpression.MatchingFlags.hitEnd`.
-    pub const HIT_END: NsRegularExpressionMatchingFlags = NsRegularExpressionMatchingFlags(4);
-
-    /// `Foundation.NSRegularExpression.MatchingFlags.requiredEnd`.
-    pub const REQUIRED_END: NsRegularExpressionMatchingFlags = NsRegularExpressionMatchingFlags(8);
-
-    /// `Foundation.NSRegularExpression.MatchingFlags.internalError`.
-    pub const INTERNAL_ERROR: NsRegularExpressionMatchingFlags =
-        NsRegularExpressionMatchingFlags(16);
-}
-
-impl std::ops::BitOr for NsRegularExpressionMatchingFlags {
-    type Output = NsRegularExpressionMatchingFlags;
-
-    fn bitor(self, other: NsRegularExpressionMatchingFlags) -> NsRegularExpressionMatchingFlags {
-        NsRegularExpressionMatchingFlags(self.0 | other.0)
+impl NsPurgeableData {
+    /// `Foundation.NSPurgeableData.beginContentAccess()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginContentAccess()"))]
+    pub fn begin_content_access(&self) -> bool {
+        match self.absent {}
     }
-}
 
-/// `Foundation.NSRegularExpression.MatchingOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSRegularExpression.MatchingOptions", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsRegularExpressionMatchingOptions(pub usize);
-
-impl NsRegularExpressionMatchingOptions {
-    /// `Foundation.NSRegularExpression.MatchingOptions.reportProgress`.
-    pub const REPORT_PROGRESS: NsRegularExpressionMatchingOptions =
-        NsRegularExpressionMatchingOptions(1);
-
-    /// `Foundation.NSRegularExpression.MatchingOptions.reportCompletion`.
-    pub const REPORT_COMPLETION: NsRegularExpressionMatchingOptions =
-        NsRegularExpressionMatchingOptions(2);
-
-    /// `Foundation.NSRegularExpression.MatchingOptions.anchored`.
-    pub const ANCHORED: NsRegularExpressionMatchingOptions = NsRegularExpressionMatchingOptions(4);
-
-    /// `Foundation.NSRegularExpression.MatchingOptions.withTransparentBounds`.
-    pub const WITH_TRANSPARENT_BOUNDS: NsRegularExpressionMatchingOptions =
-        NsRegularExpressionMatchingOptions(8);
-
-    /// `Foundation.NSRegularExpression.MatchingOptions.withoutAnchoringBounds`.
-    pub const WITHOUT_ANCHORING_BOUNDS: NsRegularExpressionMatchingOptions =
-        NsRegularExpressionMatchingOptions(16);
-}
-
-impl std::ops::BitOr for NsRegularExpressionMatchingOptions {
-    type Output = NsRegularExpressionMatchingOptions;
-
-    fn bitor(
-        self,
-        other: NsRegularExpressionMatchingOptions,
-    ) -> NsRegularExpressionMatchingOptions {
-        NsRegularExpressionMatchingOptions(self.0 | other.0)
+    /// `Foundation.NSPurgeableData.endContentAccess()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endContentAccess()"))]
+    pub fn end_content_access(&self) {
+        match self.absent {}
     }
-}
 
-/// `Foundation.NSRegularExpression.Options`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSRegularExpression.Options", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsRegularExpressionOptions(pub usize);
+    /// `Foundation.NSPurgeableData.discardContentIfPossible()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "discardContentIfPossible()"))]
+    pub fn discard_content_if_possible(&self) {
+        match self.absent {}
+    }
 
-impl NsRegularExpressionOptions {
-    /// `Foundation.NSRegularExpression.Options.caseInsensitive`.
-    pub const CASE_INSENSITIVE: NsRegularExpressionOptions = NsRegularExpressionOptions(1);
-
-    /// `Foundation.NSRegularExpression.Options.allowCommentsAndWhitespace`.
-    pub const ALLOW_COMMENTS_AND_WHITESPACE: NsRegularExpressionOptions =
-        NsRegularExpressionOptions(2);
-
-    /// `Foundation.NSRegularExpression.Options.ignoreMetacharacters`.
-    pub const IGNORE_METACHARACTERS: NsRegularExpressionOptions = NsRegularExpressionOptions(4);
-
-    /// `Foundation.NSRegularExpression.Options.dotMatchesLineSeparators`.
-    pub const DOT_MATCHES_LINE_SEPARATORS: NsRegularExpressionOptions =
-        NsRegularExpressionOptions(8);
-
-    /// `Foundation.NSRegularExpression.Options.anchorsMatchLines`.
-    pub const ANCHORS_MATCH_LINES: NsRegularExpressionOptions = NsRegularExpressionOptions(16);
-
-    /// `Foundation.NSRegularExpression.Options.useUnixLineSeparators`.
-    pub const USE_UNIX_LINE_SEPARATORS: NsRegularExpressionOptions = NsRegularExpressionOptions(32);
-
-    /// `Foundation.NSRegularExpression.Options.useUnicodeWordBoundaries`.
-    pub const USE_UNICODE_WORD_BOUNDARIES: NsRegularExpressionOptions =
-        NsRegularExpressionOptions(64);
-}
-
-impl std::ops::BitOr for NsRegularExpressionOptions {
-    type Output = NsRegularExpressionOptions;
-
-    fn bitor(self, other: NsRegularExpressionOptions) -> NsRegularExpressionOptions {
-        NsRegularExpressionOptions(self.0 | other.0)
+    /// `Foundation.NSPurgeableData.isContentDiscarded()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isContentDiscarded()"))]
+    pub fn is_content_discarded(&self) -> bool {
+        match self.absent {}
     }
 }

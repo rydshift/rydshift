@@ -3,176 +3,222 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSegmentedControl {
-    /// `UIKit.UISegmentedControl.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiSegmentedControl {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UISegmentedControl.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiSegmentedControl> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UISegmentedControl.init(items:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(items:)"))]
-    pub fn with_items(main: MainThread, items: Option<&[&NsObject]>) -> UiSegmentedControl {
-        let _ = items;
-        main.never()
-    }
-
-    /// `UIKit.UISegmentedControl.init(frame:actions:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:actions:)"))]
-    pub fn with_frame_actions(
-        main: MainThread,
-        frame: CgRect,
-        actions: &[&UiAction],
-    ) -> UiSegmentedControl {
-        let _ = (frame, actions);
-        main.never()
-    }
-
-    /// `UIKit.UISegmentedControl.insertSegment(action:at:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "insertSegment(action:at:animated:)")
-    )]
-    pub fn insert_segment_action_at_animated(
-        &self,
-        action: &UiAction,
-        segment: isize,
-        animated: bool,
-    ) {
-        let _ = (action, segment, animated);
+impl UiPointerStyle {
+    /// `UIKit.UIPointerStyle.accessories`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessories"))]
+    pub fn accessories(&self) -> Vec<UiPointerAccessory> {
         match self.absent {}
     }
 
-    /// `UIKit.UISegmentedControl.setAction(_:forSegmentAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAction(_:forSegmentAt:)"))]
-    pub fn set_action(&self, action: &UiAction, segment: isize) {
-        let _ = (action, segment);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISegmentedControl.actionForSegment(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "actionForSegment(at:)"))]
-    pub fn action_for_segment(&self, segment: isize) -> Option<UiAction> {
-        let _ = segment;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISegmentedControl.segmentIndex(identifiedBy:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "segmentIndex(identifiedBy:)"))]
-    pub fn segment_index(&self, action_identifier: &UiActionIdentifier) -> isize {
-        let _ = action_identifier;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISegmentedControl.isMomentary`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMomentary"))]
-    pub fn is_momentary(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISegmentedControl.isMomentary`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMomentary", set))]
-    pub fn set_is_momentary(&self, value: bool) {
+    /// Sets `UIKit.UIPointerStyle.accessories`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessories", set))]
+    pub fn set_accessories(&self, value: &[&UiPointerAccessory]) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPointerStyle.hidden()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "hidden()"))]
+    pub fn hidden(main: MainThread) -> UiPointerStyle {
+        main.never()
+    }
+
+    /// `UIKit.UIPointerStyle.system()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "system()"))]
+    pub fn system(main: MainThread) -> UiPointerStyle {
+        main.never()
+    }
+
+    /// `UIKit.UIPointerStyle.init(shape:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(shape:)"))]
+    pub fn with_shape(main: MainThread, shape: Option<&UiShape>) -> UiPointerStyle {
+        let _ = shape;
+        main.never()
+    }
+
+    /// `UIKit.UIPointerStyle.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiPointerStyle {
+        main.never()
+    }
+}
+
+/// `UIKit.UIPopoverArrowDirection`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UIPopoverArrowDirection", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiPopoverArrowDirection(pub usize);
+
+impl std::ops::BitOr for UiPopoverArrowDirection {
+    type Output = UiPopoverArrowDirection;
+
+    fn bitor(self, other: UiPopoverArrowDirection) -> UiPopoverArrowDirection {
+        UiPopoverArrowDirection(self.0 | other.0)
+    }
+}
+
+impl UiPopoverArrowDirection {
+    /// `UIKit.UIPopoverArrowDirection.up`.
+    pub const UP: UiPopoverArrowDirection = UiPopoverArrowDirection(1);
+
+    /// `UIKit.UIPopoverArrowDirection.down`.
+    pub const DOWN: UiPopoverArrowDirection = UiPopoverArrowDirection(2);
+
+    /// `UIKit.UIPopoverArrowDirection.left`.
+    pub const LEFT: UiPopoverArrowDirection = UiPopoverArrowDirection(4);
+
+    /// `UIKit.UIPopoverArrowDirection.right`.
+    pub const RIGHT: UiPopoverArrowDirection = UiPopoverArrowDirection(8);
+
+    /// `UIKit.UIPopoverArrowDirection.any`.
+    pub const ANY: UiPopoverArrowDirection = UiPopoverArrowDirection(15);
+
+    /// `UIKit.UIPopoverArrowDirection.unknown`.
+    pub const UNKNOWN: UiPopoverArrowDirection = UiPopoverArrowDirection(18446744073709551615);
+}
+
+/// `UIKit.UIPopoverBackgroundView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIPopoverBackgroundView", main_actor)
+)]
+pub struct UiPopoverBackgroundView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiPopoverBackgroundView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiSegmentedControl {
-    /// `UIKit.UISegmentedControl.numberOfSegments`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfSegments"))]
-    pub fn number_of_segments(&self) -> isize {
+impl UiPopoverBackgroundView {
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
         match self.absent {}
     }
 
-    /// `UIKit.UISegmentedControl.apportionsSegmentWidthsByContent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "apportionsSegmentWidthsByContent")
-    )]
-    pub fn apportions_segment_widths_by_content(&self) -> bool {
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISegmentedControl.apportionsSegmentWidthsByContent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "apportionsSegmentWidthsByContent", set)
-    )]
-    pub fn set_apportions_segment_widths_by_content(&self, value: bool) {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIPopoverBackgroundView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiPopoverBackgroundView> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiPopoverBackgroundView) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiPopoverBackgroundView {
+    /// `UIKit.UIPopoverBackgroundView.arrowOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrowOffset"))]
+    pub fn arrow_offset(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPopoverBackgroundView.arrowOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrowOffset", set))]
+    pub fn set_arrow_offset(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISegmentedControl.insertSegment(withTitle:at:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "insertSegment(withTitle:at:animated:)")
-    )]
-    pub fn insert_segment_with_title_at_animated(
-        &self,
-        title: Option<&str>,
-        segment: isize,
-        animated: bool,
-    ) {
-        let _ = (title, segment, animated);
+    /// `UIKit.UIPopoverBackgroundView.arrowDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrowDirection"))]
+    pub fn arrow_direction(&self) -> UiPopoverArrowDirection {
         match self.absent {}
     }
 
-    /// `UIKit.UISegmentedControl.insertSegment(with:at:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "insertSegment(with:at:animated:)")
-    )]
-    pub fn insert_segment_with_at_animated(
-        &self,
-        image: Option<&UiImage>,
-        segment: isize,
-        animated: bool,
-    ) {
-        let _ = (image, segment, animated);
+    /// Sets `UIKit.UIPopoverBackgroundView.arrowDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrowDirection", set))]
+    pub fn set_arrow_direction(&self, value: UiPopoverArrowDirection) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISegmentedControl.removeSegment(at:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeSegment(at:animated:)"))]
-    pub fn remove_segment(&self, segment: isize, animated: bool) {
-        let _ = (segment, animated);
-        match self.absent {}
+    /// `UIKit.UIPopoverBackgroundView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiPopoverBackgroundView {
+        let _ = frame;
+        main.never()
     }
 
-    /// `UIKit.UISegmentedControl.removeAllSegments()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllSegments()"))]
-    pub fn remove_all_segments(&self) {
-        match self.absent {}
+    /// `UIKit.UIPopoverBackgroundView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPopoverBackgroundView> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `UIKit.UISegmentedControl.setTitle(_:forSegmentAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTitle(_:forSegmentAt:)"))]
-    pub fn set_title(&self, title: Option<&str>, segment: isize) {
-        let _ = (title, segment);
-        match self.absent {}
+    /// `UIKit.UIPopoverBackgroundView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiPopoverBackgroundView {
+        main.never()
     }
 
-    /// `UIKit.UISegmentedControl.titleForSegment(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "titleForSegment(at:)"))]
-    pub fn title_for_segment(&self, segment: isize) -> Option<String> {
-        let _ = segment;
-        match self.absent {}
+    /// `UIKit.UIPopoverBackgroundView.arrowBase()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "arrowBase()"))]
+    pub fn arrow_base(main: MainThread) -> f64 {
+        main.never()
     }
 
-    /// `UIKit.UISegmentedControl.setImage(_:forSegmentAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setImage(_:forSegmentAt:)"))]
-    pub fn set_image(&self, image: Option<&UiImage>, segment: isize) {
-        let _ = (image, segment);
+    /// `UIKit.UIPopoverBackgroundView.contentViewInsets()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "contentViewInsets()"))]
+    pub fn content_view_insets(main: MainThread) -> UiEdgeInsets {
+        main.never()
+    }
+
+    /// `UIKit.UIPopoverBackgroundView.arrowHeight()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "arrowHeight()"))]
+    pub fn arrow_height(main: MainThread) -> f64 {
+        main.never()
+    }
+}
+
+/// `any UIKit.UIPopoverBackgroundViewMethods`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIPopoverBackgroundViewMethods")
+)]
+pub struct AnyUiPopoverBackgroundViewMethods {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyUiPopoverBackgroundViewMethods {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyUiPopoverBackgroundViewMethods {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiPopoverBackgroundViewMethods) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

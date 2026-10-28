@@ -91,7 +91,7 @@ impl NsTabViewController {
 
     /// Sets `AppKit.NSTabViewController.transitionOptions`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "transitionOptions", set))]
-    pub fn set_transition_options(&self, value: &NsViewControllerTransitionOptions) {
+    pub fn set_transition_options(&self, value: NsViewControllerTransitionOptions) {
         let _ = value;
         match self.absent {}
     }

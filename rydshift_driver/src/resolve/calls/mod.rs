@@ -96,7 +96,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             Some(HostItem::Apple(AppleItem::Binding(binding))) => {
                 return self.apple_call(site, callee, callee_args, binding, operands);
             }
+            Some(HostItem::Apple(AppleItem::Adapting(adapting))) => {
+                return self.adapting_call(site, callee, callee_args, adapting, operands);
+            }
             Some(HostItem::Web(_) | HostItem::Apple(_) | HostItem::Rejected) | None => {}
+        }
+        if !self.requirement_reached(
+            def_id,
+            resolved_trait_method.map(|(_, target, _)| target),
+            span,
+        ) {
+            return self.unsupported_value(site);
         }
         let kind = if let Some((symbol, target, selected_args)) = resolved_trait_method {
             ExpressionKind::Call {

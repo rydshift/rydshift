@@ -3,185 +3,236 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsLayoutManager {
-    /// `AppKit.NSLayoutManager.setLocation(_:forStartOfGlyphRange:)`.
+impl NsImage {
+    /// Sets `AppKit.NSImage.accessibilityDescription`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setLocation(_:forStartOfGlyphRange:)")
+        rydshift_tool::apple(property = "accessibilityDescription", set)
     )]
-    pub fn set_location(&self, location: CgPoint, glyph_range: NsRange) {
-        let _ = (location, glyph_range);
+    pub fn set_accessibility_description(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.setNotShownAttribute(_:forGlyphAt:)`.
+    /// `AppKit.NSImage.init(cgImage:size:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgImage:size:)"))]
+    pub fn with_cg_image_size(platform: Platform, cg_image: &CgImage, size: CgSize) -> NsImage {
+        let _ = (cg_image, size);
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.recommendedLayerContentsScale(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setNotShownAttribute(_:forGlyphAt:)")
+        rydshift_tool::apple(method = "recommendedLayerContentsScale(_:)")
     )]
-    pub fn set_not_shown_attribute(&self, flag: bool, glyph_index: isize) {
-        let _ = (flag, glyph_index);
+    pub fn recommended_layer_contents_scale(&self, preferred_contents_scale: f64) -> f64 {
+        let _ = preferred_contents_scale;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.setDrawsOutsideLineFragment(_:forGlyphAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setDrawsOutsideLineFragment(_:forGlyphAt:)")
-    )]
-    pub fn set_draws_outside_line_fragment(&self, flag: bool, glyph_index: isize) {
-        let _ = (flag, glyph_index);
+    /// `AppKit.NSImage.capInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capInsets"))]
+    pub fn cap_insets(&self) -> NsEdgeInsets {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.setAttachmentSize(_:forGlyphRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAttachmentSize(_:forGlyphRange:)")
-    )]
-    pub fn set_attachment_size(&self, attachment_size: CgSize, glyph_range: NsRange) {
-        let _ = (attachment_size, glyph_range);
+    /// Sets `AppKit.NSImage.capInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capInsets", set))]
+    pub fn set_cap_insets(&self, value: NsEdgeInsets) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.firstUnlaidCharacterIndex()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstUnlaidCharacterIndex()"))]
-    pub fn first_unlaid_character_index(&self) -> isize {
+    /// `AppKit.NSImage.resizingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizingMode"))]
+    pub fn resizing_mode(&self) -> NsImageResizingMode {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.firstUnlaidGlyphIndex()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstUnlaidGlyphIndex()"))]
-    pub fn first_unlaid_glyph_index(&self) -> isize {
+    /// Sets `AppKit.NSImage.resizingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizingMode", set))]
+    pub fn set_resizing_mode(&self, value: NsImageResizingMode) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.usedRect(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "usedRect(for:)"))]
-    pub fn used_rect(&self, container: &NsTextContainer) -> CgRect {
-        let _ = container;
+    /// `AppKit.NSImage.withSymbolConfiguration(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withSymbolConfiguration(_:)"))]
+    pub fn with_symbol_configuration(
+        &self,
+        configuration: &NsImageSymbolConfiguration,
+    ) -> Option<NsImage> {
+        let _ = configuration;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.extraLineFragmentRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "extraLineFragmentRect"))]
-    pub fn extra_line_fragment_rect(&self) -> CgRect {
+    /// `AppKit.NSImage.symbolConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolConfiguration"))]
+    pub fn symbol_configuration(&self) -> NsImageSymbolConfiguration {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.extraLineFragmentUsedRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "extraLineFragmentUsedRect"))]
-    pub fn extra_line_fragment_used_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.extraLineFragmentTextContainer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "extraLineFragmentTextContainer")
-    )]
-    pub fn extra_line_fragment_text_container(&self) -> Option<NsTextContainer> {
+    /// `AppKit.NSImage.withLocale(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withLocale(_:)"))]
+    pub fn with_locale(&self, locale: Option<&Locale>) -> NsImage {
+        let _ = locale;
         match self.absent {}
     }
 }
 
-impl NsLayoutManager {
-    /// `AppKit.NSLayoutManager.location(forGlyphAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(forGlyphAt:)"))]
-    pub fn location(&self, glyph_index: isize) -> CgPoint {
-        let _ = glyph_index;
+impl NsImage {
+    /// `AppKit.NSImage.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Option<Locale> {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.notShownAttribute(forGlyphAt:)`.
+    /// `AppKit.NSImage.init(pasteboardPropertyList:ofType:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "notShownAttribute(forGlyphAt:)")
+        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)")
     )]
-    pub fn not_shown_attribute(&self, glyph_index: isize) -> bool {
-        let _ = glyph_index;
-        match self.absent {}
+    pub fn with_pasteboard_property_list_of_type(
+        platform: Platform,
+        property_list: &NsObject,
+        type_: &NsPasteboardPasteboardType,
+    ) -> Option<NsImage> {
+        let _ = (property_list, type_);
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.drawsOutsideLineFragment(forGlyphAt:)`.
+    /// `AppKit.NSImage.addTemplateName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "addTemplateName"))]
+    pub fn add_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.bluetoothTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "drawsOutsideLineFragment(forGlyphAt:)")
+        rydshift_tool::apple(static_property = "bluetoothTemplateName")
     )]
-    pub fn draws_outside_line_fragment(&self, glyph_index: isize) -> bool {
-        let _ = glyph_index;
-        match self.absent {}
+    pub fn bluetooth_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.attachmentSize(forGlyphAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attachmentSize(forGlyphAt:)"))]
-    pub fn attachment_size(&self, glyph_index: isize) -> CgSize {
-        let _ = glyph_index;
-        match self.absent {}
+    /// `AppKit.NSImage.bonjourName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bonjourName"))]
+    pub fn bonjour_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.truncatedGlyphRange(inLineFragmentForGlyphAt:)`.
+    /// `AppKit.NSImage.bookmarksTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "truncatedGlyphRange(inLineFragmentForGlyphAt:)")
+        rydshift_tool::apple(static_property = "bookmarksTemplateName")
     )]
-    pub fn truncated_glyph_range(&self, glyph_index: isize) -> NsRange {
-        let _ = glyph_index;
-        match self.absent {}
+    pub fn bookmarks_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.glyphRange(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "glyphRange(for:)"))]
-    pub fn glyph_range_for(&self, container: &NsTextContainer) -> NsRange {
-        let _ = container;
-        match self.absent {}
+    /// `AppKit.NSImage.cautionName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cautionName"))]
+    pub fn caution_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.range(ofNominallySpacedGlyphsContaining:)`.
+    /// `AppKit.NSImage.computerName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "computerName"))]
+    pub fn computer_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.enterFullScreenTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "range(ofNominallySpacedGlyphsContaining:)")
+        rydshift_tool::apple(static_property = "enterFullScreenTemplateName")
     )]
-    pub fn range(&self, glyph_index: isize) -> NsRange {
-        let _ = glyph_index;
-        match self.absent {}
+    pub fn enter_full_screen_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.boundingRect(forGlyphRange:in:)`.
+    /// `AppKit.NSImage.exitFullScreenTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "boundingRect(forGlyphRange:in:)")
+        rydshift_tool::apple(static_property = "exitFullScreenTemplateName")
     )]
-    pub fn bounding_rect(&self, glyph_range: NsRange, container: &NsTextContainer) -> CgRect {
-        let _ = (glyph_range, container);
-        match self.absent {}
+    pub fn exit_full_screen_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+}
+
+impl NsImage {
+    /// `AppKit.NSImage.folderName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "folderName"))]
+    pub fn folder_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.glyphRange(forBoundingRect:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "glyphRange(forBoundingRect:in:)")
-    )]
-    pub fn glyph_range_for_bounding_rect_in(
-        &self,
-        bounds: CgRect,
-        container: &NsTextContainer,
-    ) -> NsRange {
-        let _ = (bounds, container);
-        match self.absent {}
+    /// `AppKit.NSImage.folderBurnableName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "folderBurnableName"))]
+    pub fn folder_burnable_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.glyphRange(forBoundingRectWithoutAdditionalLayout:in:)`.
+    /// `AppKit.NSImage.folderSmartName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "folderSmartName"))]
+    pub fn folder_smart_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.followLinkFreestandingTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "glyphRange(forBoundingRectWithoutAdditionalLayout:in:)")
+        rydshift_tool::apple(static_property = "followLinkFreestandingTemplateName")
     )]
-    pub fn glyph_range_for_bounding_rect_without_additional_layout_in(
-        &self,
-        bounds: CgRect,
-        container: &NsTextContainer,
-    ) -> NsRange {
-        let _ = (bounds, container);
-        match self.absent {}
+    pub fn follow_link_freestanding_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.homeTemplateName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "homeTemplateName"))]
+    pub fn home_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.iChatTheaterTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "iChatTheaterTemplateName")
+    )]
+    pub fn i_chat_theater_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.lockLockedTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "lockLockedTemplateName")
+    )]
+    pub fn lock_locked_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.lockUnlockedTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "lockUnlockedTemplateName")
+    )]
+    pub fn lock_unlocked_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.networkName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "networkName"))]
+    pub fn network_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.pathTemplateName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pathTemplateName"))]
+    pub fn path_template_name(platform: Platform) -> String {
+        platform.never()
     }
 }

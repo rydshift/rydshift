@@ -3,149 +3,190 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiResponder {
-    /// `UIKit.UIResponder.textInputMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInputMode"))]
-    pub fn text_input_mode(&self) -> Option<UiTextInputMode> {
+impl UiNavigationItem {
+    /// `UIKit.UINavigationItem.titleView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleView"))]
+    pub fn title_view(&self) -> Option<UiView> {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.textInputContextIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "textInputContextIdentifier")
-    )]
-    pub fn text_input_context_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.clearTextInputContextIdentifier(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "clearTextInputContextIdentifier(_:)")
-    )]
-    pub fn clear_text_input_context_identifier(main: MainThread, identifier: &str) {
-        let _ = identifier;
-        main.never()
-    }
-
-    /// `UIKit.UIResponder.reloadInputViews()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadInputViews()"))]
-    pub fn reload_input_views(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.userActivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity"))]
-    pub fn user_activity(&self) -> Option<NsUserActivity> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIResponder.userActivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity", set))]
-    pub fn set_user_activity(&self, value: Option<&NsUserActivity>) {
+    /// Sets `UIKit.UINavigationItem.titleView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleView", set))]
+    pub fn set_title_view(&self, value: Option<&UiView>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.updateUserActivityState(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateUserActivityState(_:)"))]
-    pub fn update_user_activity_state(&self, activity: &NsUserActivity) {
-        let _ = activity;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.restoreUserActivityState(_:)`.
+    /// `UIKit.UINavigationItem.subtitle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "restoreUserActivityState(_:)")
+        rydshift_tool::apple(property = "subtitle", available = "iOS 26.0, macCatalyst 26.0")
     )]
-    pub fn restore_user_activity_state(&self, activity: &NsUserActivity) {
-        let _ = activity;
+    pub fn subtitle(&self, since: SinceIos26_0Catalyst26_0) -> Option<String> {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.captureTextFromCamera(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "captureTextFromCamera(_:)"))]
-    pub fn capture_text_from_camera(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// Sets `UIKit.UINavigationItem.subtitle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "subtitle", set, available = "iOS 26.0, macCatalyst 26.0")
+    )]
+    pub fn set_subtitle(&self, since: SinceIos26_0Catalyst26_0, value: Option<&str>) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiResponder {
-        main.never()
+    /// `UIKit.UINavigationItem.subtitleView`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "subtitleView", available = "iOS 26.0, macCatalyst 26.0")
+    )]
+    pub fn subtitle_view(&self, since: SinceIos26_0Catalyst26_0) -> Option<UiView> {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.subtitleView`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "subtitleView",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_subtitle_view(&self, since: SinceIos26_0Catalyst26_0, value: Option<&UiView>) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.largeTitle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "largeTitle", available = "iOS 26.0, macCatalyst 26.0")
+    )]
+    pub fn large_title(&self, since: SinceIos26_0Catalyst26_0) -> Option<String> {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.largeTitle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "largeTitle",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_large_title(&self, since: SinceIos26_0Catalyst26_0, value: Option<&str>) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.largeSubtitle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "largeSubtitle", available = "iOS 26.0, macCatalyst 26.0")
+    )]
+    pub fn large_subtitle(&self, since: SinceIos26_0Catalyst26_0) -> Option<String> {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.largeSubtitle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "largeSubtitle",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_large_subtitle(&self, since: SinceIos26_0Catalyst26_0, value: Option<&str>) {
+        let _ = (since, value);
+        match self.absent {}
     }
 }
 
-impl UiResponder {
-    /// `UIKit.UIResponder.pasteConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pasteConfiguration"))]
-    pub fn paste_configuration(&self) -> Option<UiPasteConfiguration> {
+impl UiNavigationItem {
+    /// `UIKit.UINavigationItem.largeSubtitleView`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "largeSubtitleView",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn large_subtitle_view(&self, since: SinceIos26_0Catalyst26_0) -> Option<UiView> {
+        let _ = since;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIResponder.pasteConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pasteConfiguration", set))]
-    pub fn set_paste_configuration(&self, value: Option<&UiPasteConfiguration>) {
+    /// Sets `UIKit.UINavigationItem.largeSubtitleView`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "largeSubtitleView",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_large_subtitle_view(&self, since: SinceIos26_0Catalyst26_0, value: Option<&UiView>) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.prompt`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prompt"))]
+    pub fn prompt(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.prompt`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prompt", set))]
+    pub fn set_prompt(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.paste(itemProviders:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "paste(itemProviders:)"))]
-    pub fn paste_item_providers(&self, item_providers: &[&NsItemProvider]) {
-        let _ = item_providers;
+    /// `UIKit.UINavigationItem.backBarButtonItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backBarButtonItem"))]
+    pub fn back_bar_button_item(&self) -> Option<UiBarButtonItem> {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.canPaste(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canPaste(_:)"))]
-    pub fn can_paste(&self, item_providers: &[&NsItemProvider]) -> bool {
-        let _ = item_providers;
+    /// Sets `UIKit.UINavigationItem.backBarButtonItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backBarButtonItem", set))]
+    pub fn set_back_bar_button_item(&self, value: Option<&UiBarButtonItem>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.cut(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cut(_:)"))]
-    pub fn cut(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `UIKit.UINavigationItem.backButtonTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backButtonTitle"))]
+    pub fn back_button_title(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.copy(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "copy(_:)"))]
-    pub fn copy(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// Sets `UIKit.UINavigationItem.backButtonTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backButtonTitle", set))]
+    pub fn set_back_button_title(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.paste(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "paste(_:)"))]
-    pub fn paste(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `UIKit.UINavigationItem.hidesBackButton`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBackButton"))]
+    pub fn hides_back_button(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.pasteAndMatchStyle(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAndMatchStyle(_:)"))]
-    pub fn paste_and_match_style(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.pasteAndGo(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAndGo(_:)"))]
-    pub fn paste_and_go(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.pasteAndSearch(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAndSearch(_:)"))]
-    pub fn paste_and_search(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// Sets `UIKit.UINavigationItem.hidesBackButton`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBackButton", set))]
+    pub fn set_hides_back_button(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }

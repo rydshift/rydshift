@@ -3,216 +3,268 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlSession {
-    /// `Foundation.URLSession.reset(completionHandler:)`.
+impl UrlResourceKey {
+    /// `Foundation.URLResourceKey.volumeIsEjectableKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "reset(completionHandler:)", callback = "hopped")
+        rydshift_tool::apple(static_property = "volumeIsEjectableKey")
     )]
-    pub fn reset(&self, completion_handler: Box<dyn FnMut()>) {
-        let _ = completion_handler;
-        match self.absent {}
+    pub fn volume_is_ejectable_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLSession.flush(completionHandler:)`.
+    /// `Foundation.URLResourceKey.volumeIsRemovableKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "flush(completionHandler:)", callback = "hopped")
+        rydshift_tool::apple(static_property = "volumeIsRemovableKey")
     )]
-    pub fn flush(&self, completion_handler: Box<dyn FnMut()>) {
-        let _ = completion_handler;
-        match self.absent {}
+    pub fn volume_is_removable_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLSession.dataTask(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataTask(with:)"))]
-    pub fn data_task_with_url_request(&self, request: &UrlRequest) -> UrlSessionDataTask {
-        let _ = request;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSession.dataTask(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataTask(with:)"))]
-    pub fn data_task_with_url(&self, url: &Url) -> UrlSessionDataTask {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSession.uploadTask(with:fromFile:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "uploadTask(with:fromFile:)"))]
-    pub fn upload_task_with_from_file(
-        &self,
-        request: &UrlRequest,
-        file_url: &Url,
-    ) -> UrlSessionUploadTask {
-        let _ = (request, file_url);
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSession.uploadTask(with:from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "uploadTask(with:from:)"))]
-    pub fn upload_task_with_from(
-        &self,
-        request: &UrlRequest,
-        body_data: &[u8],
-    ) -> UrlSessionUploadTask {
-        let _ = (request, body_data);
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSession.uploadTask(withResumeData:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "uploadTask(withResumeData:)"))]
-    pub fn upload_task_with_resume_data(&self, resume_data: &[u8]) -> UrlSessionUploadTask {
-        let _ = resume_data;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSession.uploadTask(withStreamedRequest:)`.
+    /// `Foundation.URLResourceKey.volumeIsInternalKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "uploadTask(withStreamedRequest:)")
+        rydshift_tool::apple(static_property = "volumeIsInternalKey")
     )]
-    pub fn upload_task_with_streamed_request(&self, request: &UrlRequest) -> UrlSessionUploadTask {
-        let _ = request;
-        match self.absent {}
+    pub fn volume_is_internal_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLSession.downloadTask(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "downloadTask(with:)"))]
-    pub fn download_task_with_url_request(&self, request: &UrlRequest) -> UrlSessionDownloadTask {
-        let _ = request;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSession.downloadTask(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "downloadTask(with:)"))]
-    pub fn download_task_with_url(&self, url: &Url) -> UrlSessionDownloadTask {
-        let _ = url;
-        match self.absent {}
-    }
-}
-
-impl UrlSession {
-    /// `Foundation.URLSession.downloadTask(withResumeData:)`.
+    /// `Foundation.URLResourceKey.volumeIsAutomountedKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "downloadTask(withResumeData:)")
+        rydshift_tool::apple(static_property = "volumeIsAutomountedKey")
     )]
-    pub fn download_task_with_resume_data(&self, resume_data: &[u8]) -> UrlSessionDownloadTask {
-        let _ = resume_data;
-        match self.absent {}
+    pub fn volume_is_automounted_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLSession.streamTask(withHostName:port:)`.
+    /// `Foundation.URLResourceKey.volumeIsLocalKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "volumeIsLocalKey"))]
+    pub fn volume_is_local_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.volumeIsReadOnlyKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "streamTask(withHostName:port:)")
+        rydshift_tool::apple(static_property = "volumeIsReadOnlyKey")
     )]
-    pub fn stream_task(&self, hostname: &str, port: isize) -> UrlSessionStreamTask {
-        let _ = (hostname, port);
-        match self.absent {}
+    pub fn volume_is_read_only_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLSession.webSocketTask(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "webSocketTask(with:)"))]
-    pub fn web_socket_task_with_url(&self, url: &Url) -> UrlSessionWebSocketTask {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSession.webSocketTask(with:protocols:)`.
+    /// `Foundation.URLResourceKey.volumeCreationDateKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "webSocketTask(with:protocols:)")
+        rydshift_tool::apple(static_property = "volumeCreationDateKey")
     )]
-    pub fn web_socket_task_with_protocols(
-        &self,
-        url: &Url,
-        protocols: &[&str],
-    ) -> UrlSessionWebSocketTask {
-        let _ = (url, protocols);
-        match self.absent {}
+    pub fn volume_creation_date_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLSession.webSocketTask(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "webSocketTask(with:)"))]
-    pub fn web_socket_task_with_url_request(
-        &self,
-        request: &UrlRequest,
-    ) -> UrlSessionWebSocketTask {
-        let _ = request;
-        match self.absent {}
+    /// `Foundation.URLResourceKey.volumeURLForRemountingKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "volumeURLForRemountingKey")
+    )]
+    pub fn volume_url_for_remounting_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
-}
 
-/// `Foundation.URLSession.AsyncBytes`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.URLSession.AsyncBytes")
-)]
-pub struct UrlSessionAsyncBytes {
-    pub(crate) absent: Absent,
-}
+    /// `Foundation.URLResourceKey.volumeUUIDStringKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "volumeUUIDStringKey")
+    )]
+    pub fn volume_uuid_string_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
 
-impl Clone for UrlSessionAsyncBytes {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+    /// `Foundation.URLResourceKey.volumeNameKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "volumeNameKey"))]
+    pub fn volume_name_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 }
 
-impl UrlSessionAsyncBytes {
-    /// `Foundation.URLSession.AsyncBytes.task`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "task"))]
-    pub fn task(&self) -> UrlSessionDataTask {
-        match self.absent {}
+impl UrlResourceKey {
+    /// `Foundation.URLResourceKey.volumeLocalizedNameKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "volumeLocalizedNameKey")
+    )]
+    pub fn volume_localized_name_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLSession.AsyncBytes.makeAsyncIterator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeAsyncIterator()"))]
-    pub fn make_async_iterator(&self) -> UrlSessionAsyncBytesIterator {
-        match self.absent {}
+    /// `Foundation.URLResourceKey.volumeIsEncryptedKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "volumeIsEncryptedKey")
+    )]
+    pub fn volume_is_encrypted_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.volumeIsRootFileSystemKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "volumeIsRootFileSystemKey")
+    )]
+    pub fn volume_is_root_file_system_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.volumeSupportsCompressionKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "volumeSupportsCompressionKey")
+    )]
+    pub fn volume_supports_compression_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.volumeSupportsFileCloningKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "volumeSupportsFileCloningKey")
+    )]
+    pub fn volume_supports_file_cloning_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.volumeSupportsSwapRenamingKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "volumeSupportsSwapRenamingKey")
+    )]
+    pub fn volume_supports_swap_renaming_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.volumeSupportsExclusiveRenamingKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "volumeSupportsExclusiveRenamingKey")
+    )]
+    pub fn volume_supports_exclusive_renaming_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.volumeSupportsImmutableFilesKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "volumeSupportsImmutableFilesKey")
+    )]
+    pub fn volume_supports_immutable_files_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.volumeSupportsAccessPermissionsKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "volumeSupportsAccessPermissionsKey")
+    )]
+    pub fn volume_supports_access_permissions_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.volumeSupportsFileProtectionKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "volumeSupportsFileProtectionKey")
+    )]
+    pub fn volume_supports_file_protection_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 }
 
-/// `Foundation.URLSession.AsyncBytes.Iterator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.URLSession.AsyncBytes.Iterator")
-)]
-pub struct UrlSessionAsyncBytesIterator {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UrlSessionAsyncBytesIterator {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+impl UrlResourceKey {
+    /// `Foundation.URLResourceKey.volumeAvailableCapacityForImportantUsageKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "volumeAvailableCapacityForImportantUsageKey")
+    )]
+    pub fn volume_available_capacity_for_important_usage_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
-}
 
-/// `Foundation.URLSession.AuthChallengeDisposition`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.URLSession.AuthChallengeDisposition")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UrlSessionAuthChallengeDisposition(pub isize);
+    /// `Foundation.URLResourceKey.volumeAvailableCapacityForOpportunisticUsageKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "volumeAvailableCapacityForOpportunisticUsageKey")
+    )]
+    pub fn volume_available_capacity_for_opportunistic_usage_key(
+        platform: Platform,
+    ) -> UrlResourceKey {
+        platform.never()
+    }
 
-impl UrlSessionAuthChallengeDisposition {
-    /// `Foundation.URLSession.AuthChallengeDisposition.useCredential`.
-    pub const USE_CREDENTIAL: UrlSessionAuthChallengeDisposition =
-        UrlSessionAuthChallengeDisposition(0);
+    /// `Foundation.URLResourceKey.volumeTypeNameKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "volumeTypeNameKey"))]
+    pub fn volume_type_name_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
 
-    /// `Foundation.URLSession.AuthChallengeDisposition.performDefaultHandling`.
-    pub const PERFORM_DEFAULT_HANDLING: UrlSessionAuthChallengeDisposition =
-        UrlSessionAuthChallengeDisposition(1);
+    /// `Foundation.URLResourceKey.volumeSubtypeKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "volumeSubtypeKey"))]
+    pub fn volume_subtype_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
 
-    /// `Foundation.URLSession.AuthChallengeDisposition.cancelAuthenticationChallenge`.
-    pub const CANCEL_AUTHENTICATION_CHALLENGE: UrlSessionAuthChallengeDisposition =
-        UrlSessionAuthChallengeDisposition(2);
+    /// `Foundation.URLResourceKey.volumeMountFromLocationKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "volumeMountFromLocationKey")
+    )]
+    pub fn volume_mount_from_location_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
 
-    /// `Foundation.URLSession.AuthChallengeDisposition.rejectProtectionSpace`.
-    pub const REJECT_PROTECTION_SPACE: UrlSessionAuthChallengeDisposition =
-        UrlSessionAuthChallengeDisposition(3);
+    /// `Foundation.URLResourceKey.isUbiquitousItemKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isUbiquitousItemKey")
+    )]
+    pub fn is_ubiquitous_item_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.ubiquitousItemHasUnresolvedConflictsKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "ubiquitousItemHasUnresolvedConflictsKey")
+    )]
+    pub fn ubiquitous_item_has_unresolved_conflicts_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.ubiquitousItemIsDownloadingKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "ubiquitousItemIsDownloadingKey")
+    )]
+    pub fn ubiquitous_item_is_downloading_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.ubiquitousItemIsUploadedKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "ubiquitousItemIsUploadedKey")
+    )]
+    pub fn ubiquitous_item_is_uploaded_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.ubiquitousItemIsUploadingKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "ubiquitousItemIsUploadingKey")
+    )]
+    pub fn ubiquitous_item_is_uploading_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
 }

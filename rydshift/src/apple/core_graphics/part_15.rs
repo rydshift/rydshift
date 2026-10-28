@@ -205,3 +205,8 @@ impl CgImage {
         match self.absent {}
     }
 }
+
+/// `CoreGraphics.CGImageAlphaInfo`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "CoreGraphics.CGImageAlphaInfo"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct CgImageAlphaInfo(pub u32);

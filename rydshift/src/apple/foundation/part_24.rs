@@ -235,21 +235,3 @@ impl CurrencyFormatStyleConfigurationPresentation {
         match self.absent {}
     }
 }
-
-/// `Foundation.CurrencyFormatStyleConfiguration.SignDisplayStrategy`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "Foundation.CurrencyFormatStyleConfiguration.SignDisplayStrategy"
-    )
-)]
-pub struct CurrencyFormatStyleConfigurationSignDisplayStrategy {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for CurrencyFormatStyleConfigurationSignDisplayStrategy {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}

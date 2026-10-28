@@ -73,7 +73,6 @@ function unsupported(reason: string): SwiftType {
 const WORDS: Readonly<Record<string, string>> = {
 	inout: "a parameter Swift writes back to (`inout`)",
 	some: "an opaque type (`some`)",
-	any: "an existential (`any`)",
 	"@autoclosure": "a closure Swift makes of an expression (`@autoclosure`)",
 	borrowing: "a borrowed parameter",
 	consuming: "a consumed parameter",
@@ -127,6 +126,12 @@ class Parser {
 		if (token.kind === "word" && (token.spelling === "Any" || token.spelling === "AnyObject")) {
 			this.position += 1;
 			return this.postfix({ kind: "any" });
+		}
+		// `any` of a protocol, which a protocol's handle is.
+		if (token.kind === "word" && token.spelling === "any") {
+			this.position += 1;
+			const named = this.primary();
+			return named.kind === "named" ? this.postfix(named) : unsupported("an existential of no protocol");
 		}
 		if (token.kind === "word") {
 			this.position += 1;

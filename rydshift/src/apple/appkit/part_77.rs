@@ -3,209 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsButton {
-    /// `AppKit.NSButton.alternateImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternateImage"))]
-    pub fn alternate_image(&self) -> Option<NsImage> {
+impl NsBox {
+    /// `AppKit.NSBox.boxType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boxType"))]
+    pub fn box_type(&self) -> NsBoxBoxType {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSButton.alternateImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternateImage", set))]
-    pub fn set_alternate_image(&self, value: Option<&NsImage>) {
+    /// Sets `AppKit.NSBox.boxType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boxType", set))]
+    pub fn set_box_type(&self, value: NsBoxBoxType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSButton.imagePosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imagePosition"))]
-    pub fn image_position(&self) -> NsControlImagePosition {
+    /// `AppKit.NSBox.titlePosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titlePosition"))]
+    pub fn title_position(&self) -> NsBoxTitlePosition {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSButton.imagePosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imagePosition", set))]
-    pub fn set_image_position(&self, value: NsControlImagePosition) {
+    /// Sets `AppKit.NSBox.titlePosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titlePosition", set))]
+    pub fn set_title_position(&self, value: NsBoxTitlePosition) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSButton.imageScaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScaling"))]
-    pub fn image_scaling(&self) -> NsImageScaling {
+    /// `AppKit.NSBox.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSButton.imageScaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScaling", set))]
-    pub fn set_image_scaling(&self, value: NsImageScaling) {
+    /// Sets `AppKit.NSBox.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSButton.imageHugsTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageHugsTitle"))]
-    pub fn image_hugs_title(&self) -> bool {
+    /// `AppKit.NSBox.titleFont`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleFont"))]
+    pub fn title_font(&self) -> NsFont {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSButton.imageHugsTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageHugsTitle", set))]
-    pub fn set_image_hugs_title(&self, value: bool) {
+    /// Sets `AppKit.NSBox.titleFont`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleFont", set))]
+    pub fn set_title_font(&self, value: &NsFont) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSButton.symbolConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolConfiguration"))]
-    pub fn symbol_configuration(&self) -> Option<NsImageSymbolConfiguration> {
+    /// `AppKit.NSBox.borderRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderRect"))]
+    pub fn border_rect(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSButton.symbolConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolConfiguration", set))]
-    pub fn set_symbol_configuration(&self, value: Option<&NsImageSymbolConfiguration>) {
+    /// `AppKit.NSBox.titleRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleRect"))]
+    pub fn title_rect(&self) -> CgRect {
+        match self.absent {}
+    }
+}
+
+impl NsBox {
+    /// `AppKit.NSBox.contentViewMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentViewMargins"))]
+    pub fn content_view_margins(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSBox.contentViewMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentViewMargins", set))]
+    pub fn set_content_view_margins(&self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBox.sizeToFit()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
+    pub fn size_to_fit(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBox.setFrameFromContentFrame(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setFrameFromContentFrame(_:)")
+    )]
+    pub fn set_frame_from_content_frame(&self, content_frame: CgRect) {
+        let _ = content_frame;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBox.contentView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentView"))]
+    pub fn content_view(&self) -> Option<NsView> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSBox.contentView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentView", set))]
+    pub fn set_content_view(&self, value: Option<&NsView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBox.isTransparent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTransparent"))]
+    pub fn is_transparent(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSBox.isTransparent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTransparent", set))]
+    pub fn set_is_transparent(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBox.borderWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderWidth"))]
+    pub fn border_width(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSBox.borderWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderWidth", set))]
+    pub fn set_border_width(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl NsButton {
-    /// `AppKit.NSButton.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
-    pub fn state(&self) -> NsControlStateValue {
+impl NsBox {
+    /// `AppKit.NSBox.cornerRadius`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerRadius"))]
+    pub fn corner_radius(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSButton.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state", set))]
-    pub fn set_state(&self, value: &NsControlStateValue) {
+    /// Sets `AppKit.NSBox.cornerRadius`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerRadius", set))]
+    pub fn set_corner_radius(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSButton.allowsMixedState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMixedState"))]
-    pub fn allows_mixed_state(&self) -> bool {
+    /// `AppKit.NSBox.borderColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderColor"))]
+    pub fn border_color(&self) -> NsColor {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSButton.allowsMixedState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMixedState", set))]
-    pub fn set_allows_mixed_state(&self, value: bool) {
+    /// Sets `AppKit.NSBox.borderColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderColor", set))]
+    pub fn set_border_color(&self, value: &NsColor) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSButton.setNextState()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNextState()"))]
-    pub fn set_next_state(&self) {
+    /// `AppKit.NSBox.fillColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fillColor"))]
+    pub fn fill_color(&self) -> NsColor {
         match self.absent {}
     }
 
-    /// `AppKit.NSButton.highlight(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "highlight(_:)"))]
-    pub fn highlight(&self, flag: bool) {
-        let _ = flag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSButton.keyEquivalent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalent"))]
-    pub fn key_equivalent(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSButton.keyEquivalent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalent", set))]
-    pub fn set_key_equivalent(&self, value: &str) {
+    /// Sets `AppKit.NSBox.fillColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fillColor", set))]
+    pub fn set_fill_color(&self, value: &NsColor) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSButton.keyEquivalentModifierMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalentModifierMask"))]
-    pub fn key_equivalent_modifier_mask(&self) -> NsEventModifierFlags {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSButton.keyEquivalentModifierMask`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "keyEquivalentModifierMask", set)
-    )]
-    pub fn set_key_equivalent_modifier_mask(&self, value: &NsEventModifierFlags) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsButton {
-    /// `AppKit.NSButton.performKeyEquivalent(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performKeyEquivalent(with:)"))]
-    pub fn perform_key_equivalent(&self, key: &NsEvent) -> bool {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSButton.compress(withPrioritizedCompressionOptions:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "compress(withPrioritizedCompressionOptions:)")
-    )]
-    pub fn compress(&self, prioritized_options: &[&NsUserInterfaceCompressionOptions]) {
-        let _ = prioritized_options;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSButton.minimumSize(withPrioritizedCompressionOptions:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "minimumSize(withPrioritizedCompressionOptions:)")
-    )]
-    pub fn minimum_size(
-        &self,
-        prioritized_options: &[&NsUserInterfaceCompressionOptions],
-    ) -> CgSize {
-        let _ = prioritized_options;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSButton.activeCompressionOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activeCompressionOptions"))]
-    pub fn active_compression_options(&self) -> NsUserInterfaceCompressionOptions {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSButton.init(frame:)`.
+    /// `AppKit.NSBox.init(frame:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsButton {
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsBox {
         let _ = frame_rect;
         main.never()
     }
 
-    /// `AppKit.NSButton.init(coder:)`.
+    /// `AppKit.NSBox.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsButton> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsBox> {
         let _ = coder;
         main.never()
     }
 
-    /// `AppKit.NSButton.init()`.
+    /// `AppKit.NSBox.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsButton {
+    pub fn new(main: MainThread) -> NsBox {
         main.never()
     }
+}
 
-    /// `AppKit.NSButton.accessibilityLabel()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
-    pub fn accessibility_label(&self) -> Option<String> {
-        match self.absent {}
-    }
+/// `AppKit.NSBox.BoxType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSBox.BoxType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsBoxBoxType(pub usize);
 
-    /// `AppKit.NSButton.accessibilityPerformPress()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformPress()"))]
-    pub fn accessibility_perform_press(&self) -> bool {
-        match self.absent {}
-    }
+impl NsBoxBoxType {
+    /// `AppKit.NSBox.BoxType.primary`.
+    pub const PRIMARY: NsBoxBoxType = NsBoxBoxType(0);
+
+    /// `AppKit.NSBox.BoxType.separator`.
+    pub const SEPARATOR: NsBoxBoxType = NsBoxBoxType(2);
+
+    /// `AppKit.NSBox.BoxType.custom`.
+    pub const CUSTOM: NsBoxBoxType = NsBoxBoxType(4);
 }

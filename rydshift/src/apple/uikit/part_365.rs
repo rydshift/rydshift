@@ -3,176 +3,168 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextView {
-    /// `UIKit.UITextView.insertTextPlaceholder(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "insertTextPlaceholder(with:)")
-    )]
-    pub fn insert_text_placeholder(&self, size: CgSize) -> UiTextPlaceholder {
-        let _ = size;
+impl UiTabBarControllerSidebar {
+    /// `UIKit.UITabBarController.Sidebar.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiTabBarControllerSidebarDelegate> {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.remove(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
-    pub fn remove(&self, text_placeholder: &UiTextPlaceholder) {
-        let _ = text_placeholder;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.beginFloatingCursor(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginFloatingCursor(at:)"))]
-    pub fn begin_floating_cursor(&self, point: CgPoint) {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.updateFloatingCursor(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFloatingCursor(at:)"))]
-    pub fn update_floating_cursor(&self, point: CgPoint) {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.endFloatingCursor()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endFloatingCursor()"))]
-    pub fn end_floating_cursor(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.caretTransform(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretTransform(for:)"))]
-    pub fn caret_transform(&self, position: &UiTextPosition) -> CgAffineTransform {
-        let _ = position;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.editMenu(for:suggestedActions:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "editMenu(for:suggestedActions:)")
-    )]
-    pub fn edit_menu(
-        &self,
-        text_range: &UiTextRange,
-        suggested_actions: &[&UiMenuElement],
-    ) -> Option<UiMenu> {
-        let _ = (text_range, suggested_actions);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.supportsAdaptiveImageGlyph`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph")
-    )]
-    pub fn supports_adaptive_image_glyph(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.supportsAdaptiveImageGlyph`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph", set)
-    )]
-    pub fn set_supports_adaptive_image_glyph(&self, value: bool) {
+    /// Sets `UIKit.UITabBarController.Sidebar.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiTabBarControllerSidebarDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.insert(_:replacementRange:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insert(_:replacementRange:)"))]
-    pub fn insert(
-        &self,
-        adaptive_image_glyph: &NsAdaptiveImageGlyph,
-        replacement_range: &UiTextRange,
-    ) {
-        let _ = (adaptive_image_glyph, replacement_range);
-        match self.absent {}
-    }
-}
-
-impl UiTextView {
-    /// `UIKit.UITextView.insertAttributedText(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertAttributedText(_:)"))]
-    pub fn insert_attributed_text(&self, string: &NsAttributedString) {
-        let _ = string;
+    /// `UIKit.UITabBarController.Sidebar.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.attributedText(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedText(in:)"))]
-    pub fn attributed_text_in(&self, range: &UiTextRange) -> NsAttributedString {
-        let _ = range;
+    /// Sets `UIKit.UITabBarController.Sidebar.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.replace(_:withAttributedText:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "replace(_:withAttributedText:)")
-    )]
-    pub fn replace_with_attributed_text(
-        &self,
-        range: &UiTextRange,
-        attributed_text: &NsAttributedString,
-    ) {
-        let _ = (range, attributed_text);
+    /// `UIKit.UITabBarController.Sidebar.preferredLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredLayout"))]
+    pub fn preferred_layout(&self) -> UiTabBarControllerSidebarLayout {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.willPresentWritingTools()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willPresentWritingTools()"))]
-    pub fn will_present_writing_tools(&self) {
+    /// Sets `UIKit.UITabBarController.Sidebar.preferredLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredLayout", set))]
+    pub fn set_preferred_layout(&self, value: UiTabBarControllerSidebarLayout) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.didDismissWritingTools()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didDismissWritingTools()"))]
-    pub fn did_dismiss_writing_tools(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.unobscuredContentRect`.
+    /// `UIKit.UITabBarController.Sidebar.navigationOverflowItems`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "unobscuredContentRect",
-            available = "iOS 26.4, macCatalyst 26.4"
+            property = "navigationOverflowItems",
+            available = "iOS 18.2, macCatalyst 18.2"
         )
     )]
-    pub fn unobscured_content_rect(&self, since: SinceIos26_4Catalyst26_4) -> CgRect {
+    pub fn navigation_overflow_items(
+        &self,
+        since: SinceIos18_2Catalyst18_2,
+    ) -> Option<UiDeferredMenuElement> {
         let _ = since;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.autocapitalizationType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocapitalizationType"))]
-    pub fn autocapitalization_type(&self) -> UiTextAutocapitalizationType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.autocapitalizationType`.
+    /// Sets `UIKit.UITabBarController.Sidebar.navigationOverflowItems`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "autocapitalizationType", set)
+        rydshift_tool::apple(
+            property = "navigationOverflowItems",
+            set,
+            available = "iOS 18.2, macCatalyst 18.2"
+        )
     )]
-    pub fn set_autocapitalization_type(&self, value: UiTextAutocapitalizationType) {
-        let _ = value;
+    pub fn set_navigation_overflow_items(
+        &self,
+        since: SinceIos18_2Catalyst18_2,
+        value: Option<&UiDeferredMenuElement>,
+    ) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.autocorrectionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType"))]
-    pub fn autocorrection_type(&self) -> UiTextAutocorrectionType {
+    /// `UIKit.UITabBarController.Sidebar.bottomBarView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomBarView"))]
+    pub fn bottom_bar_view(&self) -> Option<UiView> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextView.autocorrectionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType", set))]
-    pub fn set_autocorrection_type(&self, value: UiTextAutocorrectionType) {
+    /// Sets `UIKit.UITabBarController.Sidebar.bottomBarView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomBarView", set))]
+    pub fn set_bottom_bar_view(&self, value: Option<&UiView>) {
         let _ = value;
         match self.absent {}
+    }
+}
+
+impl UiTabBarControllerSidebar {
+    /// `UIKit.UITabBarController.Sidebar.reconfigureItem(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reconfigureItem(for:)"))]
+    pub fn reconfigure_item(&self, tab: &UiTab) {
+        let _ = tab;
+        match self.absent {}
+    }
+}
+
+/// `any UIKit.UITabBarController.Sidebar.Animating`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITabBarController.Sidebar.Animating", main_actor)
+)]
+pub struct AnyUiTabBarControllerSidebarAnimating {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTabBarControllerSidebarAnimating {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTabBarControllerSidebarAnimating {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTabBarControllerSidebarAnimating) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `any UIKit.UITabBarController.Sidebar.Delegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITabBarController.Sidebar.Delegate", main_actor)
+)]
+pub struct AnyUiTabBarControllerSidebarDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTabBarControllerSidebarDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTabBarControllerSidebarDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTabBarControllerSidebarDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTabBarControllerSidebarDelegate {
+    /// An object that conforms to `UIKit.UITabBarController.Sidebar.Delegate` by `value`'s impl of `UiTabBarControllerSidebarDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiTabBarControllerSidebarDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiTabBarControllerSidebarDelegate {
+        let _ = value;
+        main.never()
     }
 }

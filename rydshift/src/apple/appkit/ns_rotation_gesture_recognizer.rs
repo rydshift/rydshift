@@ -151,6 +151,19 @@ impl NsRuleEditor {
 }
 
 impl NsRuleEditor {
+    /// `AppKit.NSRuleEditor.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsRuleEditorDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSRuleEditor.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsRuleEditorDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
     /// `AppKit.NSRuleEditor.formattingStringsFilename`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingStringsFilename"))]
     pub fn formatting_strings_filename(&self) -> Option<String> {
@@ -202,19 +215,6 @@ impl NsRuleEditor {
     /// `AppKit.NSRuleEditor.isEditable`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
     pub fn is_editable(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSRuleEditor.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
-    pub fn set_is_editable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.canRemoveAllRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canRemoveAllRows"))]
-    pub fn can_remove_all_rows(&self) -> bool {
         match self.absent {}
     }
 }

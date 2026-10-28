@@ -3,213 +3,174 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTableViewCell {
-    /// `UIKit.UITableViewCell.editingStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingStyle"))]
-    pub fn editing_style(&self) -> UiTableViewCellEditingStyle {
-        match self.absent {}
-    }
+impl UiScrollViewContentInsetAdjustmentBehavior {
+    /// `UIKit.UIScrollView.ContentInsetAdjustmentBehavior.automatic`.
+    pub const AUTOMATIC: UiScrollViewContentInsetAdjustmentBehavior =
+        UiScrollViewContentInsetAdjustmentBehavior(0);
 
-    /// `UIKit.UITableViewCell.showsReorderControl`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsReorderControl"))]
-    pub fn shows_reorder_control(&self) -> bool {
-        match self.absent {}
-    }
+    /// `UIKit.UIScrollView.ContentInsetAdjustmentBehavior.scrollableAxes`.
+    pub const SCROLLABLE_AXES: UiScrollViewContentInsetAdjustmentBehavior =
+        UiScrollViewContentInsetAdjustmentBehavior(1);
 
-    /// Sets `UIKit.UITableViewCell.showsReorderControl`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsReorderControl", set))]
-    pub fn set_shows_reorder_control(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIScrollView.ContentInsetAdjustmentBehavior.never`.
+    pub const NEVER: UiScrollViewContentInsetAdjustmentBehavior =
+        UiScrollViewContentInsetAdjustmentBehavior(2);
 
-    /// `UIKit.UITableViewCell.shouldIndentWhileEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldIndentWhileEditing"))]
-    pub fn should_indent_while_editing(&self) -> bool {
-        match self.absent {}
-    }
+    /// `UIKit.UIScrollView.ContentInsetAdjustmentBehavior.always`.
+    pub const ALWAYS: UiScrollViewContentInsetAdjustmentBehavior =
+        UiScrollViewContentInsetAdjustmentBehavior(3);
+}
 
-    /// Sets `UIKit.UITableViewCell.shouldIndentWhileEditing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "shouldIndentWhileEditing", set)
-    )]
-    pub fn set_should_indent_while_editing(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `UIKit.UIScrollView.DecelerationRate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIScrollView.DecelerationRate")
+)]
+pub struct UiScrollViewDecelerationRate {
+    pub(crate) absent: Absent,
+}
 
-    /// `UIKit.UITableViewCell.accessoryType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryType"))]
-    pub fn accessory_type(&self) -> UiTableViewCellAccessoryType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableViewCell.accessoryType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryType", set))]
-    pub fn set_accessory_type(&self, value: UiTableViewCellAccessoryType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewCell.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
-    pub fn accessory_view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableViewCell.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
-    pub fn set_accessory_view(&self, value: Option<&UiView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewCell.editingAccessoryType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingAccessoryType"))]
-    pub fn editing_accessory_type(&self) -> UiTableViewCellAccessoryType {
+impl Clone for UiScrollViewDecelerationRate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiTableViewCell {
-    /// Sets `UIKit.UITableViewCell.editingAccessoryType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingAccessoryType", set))]
-    pub fn set_editing_accessory_type(&self, value: UiTableViewCellAccessoryType) {
-        let _ = value;
-        match self.absent {}
+impl UiScrollViewDecelerationRate {
+    /// `UIKit.UIScrollView.DecelerationRate.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(main: MainThread, raw_value: f64) -> UiScrollViewDecelerationRate {
+        let _ = raw_value;
+        main.never()
     }
 
-    /// `UIKit.UITableViewCell.editingAccessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingAccessoryView"))]
-    pub fn editing_accessory_view(&self) -> Option<UiView> {
-        match self.absent {}
+    /// `UIKit.UIScrollView.DecelerationRate.normal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "normal", main_actor))]
+    pub fn normal(main: MainThread) -> UiScrollViewDecelerationRate {
+        main.never()
     }
 
-    /// Sets `UIKit.UITableViewCell.editingAccessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingAccessoryView", set))]
-    pub fn set_editing_accessory_view(&self, value: Option<&UiView>) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIScrollView.DecelerationRate.fast`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fast", main_actor))]
+    pub fn fast(main: MainThread) -> UiScrollViewDecelerationRate {
+        main.never()
     }
+}
 
-    /// `UIKit.UITableViewCell.indentationLevel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationLevel"))]
-    pub fn indentation_level(&self) -> isize {
-        match self.absent {}
-    }
+/// `any UIKit.UIScrollViewDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIScrollViewDelegate", main_actor)
+)]
+pub struct AnyUiScrollViewDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// Sets `UIKit.UITableViewCell.indentationLevel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationLevel", set))]
-    pub fn set_indentation_level(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewCell.indentationWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationWidth"))]
-    pub fn indentation_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableViewCell.indentationWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationWidth", set))]
-    pub fn set_indentation_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewCell.separatorInset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorInset"))]
-    pub fn separator_inset(&self) -> UiEdgeInsets {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableViewCell.separatorInset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorInset", set))]
-    pub fn set_separator_inset(&self, value: &UiEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewCell.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
-    pub fn is_editing(&self) -> bool {
+impl Clone for AnyUiScrollViewDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiTableViewCell {
-    /// Sets `UIKit.UITableViewCell.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing", set))]
-    pub fn set_is_editing(&self, value: bool) {
+impl AnyUiScrollViewDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiScrollViewDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiScrollViewDelegate {
+    /// An object that conforms to `UIKit.UIScrollViewDelegate` by `value`'s impl of `UiScrollViewDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiScrollViewDelegate>(main: MainThread, value: T) -> AnyUiScrollViewDelegate {
         let _ = value;
-        match self.absent {}
+        main.never()
     }
+}
 
-    /// `UIKit.UITableViewCell.setEditing(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setEditing(_:animated:)"))]
-    pub fn set_editing(&self, editing: bool, animated: bool) {
-        let _ = (editing, animated);
-        match self.absent {}
-    }
+/// `UIKit.UIScrollViewDelegate`, which a type conforms to through an adapter: `AnyUiScrollViewDelegate::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "UIKit.UIScrollViewDelegate"))]
+pub trait UiScrollViewDelegate: Sized + 'static {
+    optional_requirement!("scrollViewDidChangeAdjustedContentInset(_:)" fn scroll_view_did_change_adjusted_content_inset(&self, main: MainThread, scroll_view: UiScrollView));
+    optional_requirement!("scrollViewDidEndDecelerating(_:)" fn scroll_view_did_end_decelerating(&self, main: MainThread, scroll_view: UiScrollView));
+    optional_requirement!("scrollViewDidEndDragging(_:willDecelerate:)" fn scroll_view_did_end_dragging(&self, main: MainThread, scroll_view: UiScrollView, decelerate: bool));
+    optional_requirement!("scrollViewDidEndScrollingAnimation(_:)" fn scroll_view_did_end_scrolling_animation(&self, main: MainThread, scroll_view: UiScrollView));
+    optional_requirement!("scrollViewDidScroll(_:)" fn scroll_view_did_scroll(&self, main: MainThread, scroll_view: UiScrollView));
+    optional_requirement!("scrollViewDidScrollToTop(_:)" fn scroll_view_did_scroll_to_top(&self, main: MainThread, scroll_view: UiScrollView));
+    optional_requirement!("scrollViewDidZoom(_:)" fn scroll_view_did_zoom(&self, main: MainThread, scroll_view: UiScrollView));
+    optional_requirement!("scrollViewShouldScrollToTop(_:)" fn scroll_view_should_scroll_to_top(&self, main: MainThread, scroll_view: UiScrollView) -> bool);
+    optional_requirement!("scrollViewWillBeginDecelerating(_:)" fn scroll_view_will_begin_decelerating(&self, main: MainThread, scroll_view: UiScrollView));
+    optional_requirement!("scrollViewWillBeginDragging(_:)" fn scroll_view_will_begin_dragging(&self, main: MainThread, scroll_view: UiScrollView));
+    optional_requirement!("scrollViewWillBeginZooming(_:with:)" fn scroll_view_will_begin_zooming(&self, main: MainThread, scroll_view: UiScrollView, view: Option<UiView>));
+    optional_requirement!("viewForZooming(in:)" fn view_for_zooming(&self, main: MainThread, scroll_view: UiScrollView) -> Option<UiView>);
+}
 
-    /// `UIKit.UITableViewCell.showingDeleteConfirmation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showingDeleteConfirmation"))]
-    pub fn showing_delete_confirmation(&self) -> bool {
-        match self.absent {}
-    }
+/// `UIKit.UIScrollView.IndexDisplayMode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UIScrollView.IndexDisplayMode")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiScrollViewIndexDisplayMode(pub isize);
 
-    /// `UIKit.UITableViewCell.focusStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusStyle"))]
-    pub fn focus_style(&self) -> UiTableViewCellFocusStyle {
-        match self.absent {}
-    }
+impl UiScrollViewIndexDisplayMode {
+    /// `UIKit.UIScrollView.IndexDisplayMode.automatic`.
+    pub const AUTOMATIC: UiScrollViewIndexDisplayMode = UiScrollViewIndexDisplayMode(0);
 
-    /// Sets `UIKit.UITableViewCell.focusStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusStyle", set))]
-    pub fn set_focus_style(&self, value: UiTableViewCellFocusStyle) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIScrollView.IndexDisplayMode.alwaysHidden`.
+    pub const ALWAYS_HIDDEN: UiScrollViewIndexDisplayMode = UiScrollViewIndexDisplayMode(1);
+}
 
-    /// `UIKit.UITableViewCell.willTransition(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willTransition(to:)"))]
-    pub fn will_transition(&self, state: &UiTableViewCellStateMask) {
-        let _ = state;
-        match self.absent {}
-    }
+/// `UIKit.UIScrollView.IndicatorStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UIScrollView.IndicatorStyle")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiScrollViewIndicatorStyle(pub isize);
 
-    /// `UIKit.UITableViewCell.didTransition(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didTransition(to:)"))]
-    pub fn did_transition(&self, state: &UiTableViewCellStateMask) {
-        let _ = state;
-        match self.absent {}
-    }
+impl UiScrollViewIndicatorStyle {
+    /// `UIKit.UIScrollView.IndicatorStyle.default`.
+    pub const DEFAULT: UiScrollViewIndicatorStyle = UiScrollViewIndicatorStyle(0);
 
-    /// `UIKit.UITableViewCell.dragStateDidChange(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dragStateDidChange(_:)"))]
-    pub fn drag_state_did_change(&self, drag_state: UiTableViewCellDragState) {
-        let _ = drag_state;
-        match self.absent {}
-    }
+    /// `UIKit.UIScrollView.IndicatorStyle.black`.
+    pub const BLACK: UiScrollViewIndicatorStyle = UiScrollViewIndicatorStyle(1);
 
-    /// `UIKit.UITableViewCell.userInteractionEnabledWhileDragging`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "userInteractionEnabledWhileDragging")
-    )]
-    pub fn user_interaction_enabled_while_dragging(&self) -> bool {
-        match self.absent {}
-    }
+    /// `UIKit.UIScrollView.IndicatorStyle.white`.
+    pub const WHITE: UiScrollViewIndicatorStyle = UiScrollViewIndicatorStyle(2);
+}
 
-    /// Sets `UIKit.UITableViewCell.userInteractionEnabledWhileDragging`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "userInteractionEnabledWhileDragging", set)
-    )]
-    pub fn set_user_interaction_enabled_while_dragging(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `UIKit.UIScrollView.KeyboardDismissMode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UIScrollView.KeyboardDismissMode")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiScrollViewKeyboardDismissMode(pub isize);
+
+impl UiScrollViewKeyboardDismissMode {
+    /// `UIKit.UIScrollView.KeyboardDismissMode.none`.
+    pub const NONE: UiScrollViewKeyboardDismissMode = UiScrollViewKeyboardDismissMode(0);
+
+    /// `UIKit.UIScrollView.KeyboardDismissMode.onDrag`.
+    pub const ON_DRAG: UiScrollViewKeyboardDismissMode = UiScrollViewKeyboardDismissMode(1);
+
+    /// `UIKit.UIScrollView.KeyboardDismissMode.interactive`.
+    pub const INTERACTIVE: UiScrollViewKeyboardDismissMode = UiScrollViewKeyboardDismissMode(2);
+
+    /// `UIKit.UIScrollView.KeyboardDismissMode.onDragWithAccessory`.
+    pub const ON_DRAG_WITH_ACCESSORY: UiScrollViewKeyboardDismissMode =
+        UiScrollViewKeyboardDismissMode(3);
+
+    /// `UIKit.UIScrollView.KeyboardDismissMode.interactiveWithAccessory`.
+    pub const INTERACTIVE_WITH_ACCESSORY: UiScrollViewKeyboardDismissMode =
+        UiScrollViewKeyboardDismissMode(4);
 }

@@ -3,187 +3,175 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextFormattingViewControllerTextAlignment {
-    /// `UIKit.UITextFormattingViewController.TextAlignment.init(nsTextAlignment:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(nsTextAlignment:)", main_actor, available = "iOS 18.0")
-    )]
-    pub fn with_ns_text_alignment(
-        main: MainThread,
-        ns_text_alignment: NsTextAlignment,
-    ) -> UiTextFormattingViewControllerTextAlignment {
-        let _ = ns_text_alignment;
-        main.never()
-    }
+impl UiStackViewDistribution {
+    /// `UIKit.UIStackView.Distribution.fill`.
+    pub const FILL: UiStackViewDistribution = UiStackViewDistribution(0);
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.nsTextAlignment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "nsTextAlignment", main_actor, available = "iOS 18.0")
-    )]
-    pub fn ns_text_alignment(&self, main: MainThread) -> NsTextAlignment {
-        main.never()
-    }
+    /// `UIKit.UIStackView.Distribution.fillEqually`.
+    pub const FILL_EQUALLY: UiStackViewDistribution = UiStackViewDistribution(1);
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.init(rawValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(rawValue:)", main_actor, available = "iOS 18.0")
-    )]
-    pub fn with_raw_value(
-        main: MainThread,
-        raw_value: &str,
-    ) -> UiTextFormattingViewControllerTextAlignment {
-        let _ = raw_value;
-        main.never()
-    }
+    /// `UIKit.UIStackView.Distribution.fillProportionally`.
+    pub const FILL_PROPORTIONALLY: UiStackViewDistribution = UiStackViewDistribution(2);
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.left`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "left", main_actor, available = "iOS 18.0")
-    )]
-    pub fn left(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
-    }
+    /// `UIKit.UIStackView.Distribution.equalSpacing`.
+    pub const EQUAL_SPACING: UiStackViewDistribution = UiStackViewDistribution(3);
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.center`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "center", main_actor, available = "iOS 18.0")
-    )]
-    pub fn center(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.TextAlignment.right`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "right", main_actor, available = "iOS 18.0")
-    )]
-    pub fn right(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.TextAlignment.justified`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "justified", main_actor, available = "iOS 18.0")
-    )]
-    pub fn justified(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.TextAlignment.natural`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "natural", main_actor, available = "iOS 18.0")
-    )]
-    pub fn natural(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
-    }
+    /// `UIKit.UIStackView.Distribution.equalCentering`.
+    pub const EQUAL_CENTERING: UiStackViewDistribution = UiStackViewDistribution(4);
 }
 
-/// `UIKit.UITextFormattingViewController.TextList`.
+/// `UIKit.UIStandardTextCursorView`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(
-        structure = "UIKit.UITextFormattingViewController.TextList",
-        available = "iOS 18.0"
-    )
+    rydshift_tool::apple(class = "UIKit.UIStandardTextCursorView", main_actor)
 )]
-pub struct UiTextFormattingViewControllerTextList {
+pub struct UiStandardTextCursorView {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiTextFormattingViewControllerTextList {
+impl Clone for UiStandardTextCursorView {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiTextFormattingViewControllerTextList {
-    /// `UIKit.UITextFormattingViewController.TextList.init(rawValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(rawValue:)", main_actor, available = "iOS 18.0")
-    )]
-    pub fn with_raw_value(
-        main: MainThread,
-        raw_value: &str,
-    ) -> UiTextFormattingViewControllerTextList {
-        let _ = raw_value;
-        main.never()
+impl UiStandardTextCursorView {
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.TextList.disc`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "disc", main_actor, available = "iOS 18.0")
-    )]
-    pub fn disc(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.TextList.hyphen`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "hyphen", main_actor, available = "iOS 18.0")
-    )]
-    pub fn hyphen(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.TextList.decimal`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "decimal", main_actor, available = "iOS 18.0")
-    )]
-    pub fn decimal(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
+    /// The value, where `object` is a `UIKit.UIStandardTextCursorView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiStandardTextCursorView> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UITextFormattingViewController.TextList.other`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "other", main_actor, available = "iOS 18.0")
-    )]
-    pub fn other(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiStandardTextCursorView) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }
 
-/// `UIKit.UITextGranularity`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UITextGranularity"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiTextGranularity {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "character"))]
-    Character,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "word"))]
-    Word,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sentence"))]
-    Sentence,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "paragraph"))]
-    Paragraph,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "line"))]
-    Line,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "document"))]
-    Document,
+impl UiStandardTextCursorView {
+    /// `UIKit.UIStandardTextCursorView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiStandardTextCursorView {
+        let _ = frame;
+        main.never()
+    }
+
+    /// `UIKit.UIStandardTextCursorView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiStandardTextCursorView> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UIStandardTextCursorView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiStandardTextCursorView {
+        main.never()
+    }
+
+    /// `UIKit.UIStandardTextCursorView.isBlinking`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBlinking"))]
+    pub fn is_blinking(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIStandardTextCursorView.isBlinking`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBlinking", set))]
+    pub fn set_is_blinking(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStandardTextCursorView.resetBlinkAnimation()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetBlinkAnimation()"))]
+    pub fn reset_blink_animation(&self) {
+        match self.absent {}
+    }
 }
 
-/// `UIKit.UITextInlinePredictionType`.
+/// `any UIKit.UIStateRestoring`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UITextInlinePredictionType")
+    rydshift_tool::apple(protocol = "UIKit.UIStateRestoring", main_actor)
 )]
+pub struct AnyUiStateRestoring {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiStateRestoring {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiStateRestoring {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiStateRestoring) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiStateRestoring {
+    /// An object that conforms to `UIKit.UIStateRestoring` by `value`'s impl of `UiStateRestoring`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiStateRestoring>(main: MainThread, value: T) -> AnyUiStateRestoring {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `UIKit.UIStateRestoring`, which a type conforms to through an adapter: `AnyUiStateRestoring::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "UIKit.UIStateRestoring"))]
+pub trait UiStateRestoring: Sized + 'static {
+    optional_requirement!("applicationFinishedRestoringState()" fn application_finished_restoring_state(&self, main: MainThread));
+    optional_requirement!("decodeRestorableState(with:)" fn decode_restorable_state(&self, main: MainThread, coder: NsCoder));
+    optional_requirement!("encodeRestorableState(with:)" fn encode_restorable_state(&self, main: MainThread, coder: NsCoder));
+}
+
+/// `UIKit.UIStatusBarAnimation`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIStatusBarAnimation"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiTextInlinePredictionType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "no"))]
-    No,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "yes"))]
-    Yes,
+pub struct UiStatusBarAnimation(pub isize);
+
+impl UiStatusBarAnimation {
+    /// `UIKit.UIStatusBarAnimation.none`.
+    pub const NONE: UiStatusBarAnimation = UiStatusBarAnimation(0);
+
+    /// `UIKit.UIStatusBarAnimation.fade`.
+    pub const FADE: UiStatusBarAnimation = UiStatusBarAnimation(1);
+
+    /// `UIKit.UIStatusBarAnimation.slide`.
+    pub const SLIDE: UiStatusBarAnimation = UiStatusBarAnimation(2);
 }

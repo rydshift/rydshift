@@ -204,6 +204,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 receiver_class,
                 Some(
                     SwiftHostType::Class { .. }
+                        | SwiftHostType::Existential { .. }
                         | SwiftHostType::Structure { .. }
                         | SwiftHostType::Error
                 )
@@ -413,9 +414,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 return Some((path, Isolation::Nonisolated));
             }
             match self.apple_type(ty) {
-                Some(SwiftHostType::Class {
-                    path, isolation, ..
-                }) => Some((path, isolation)),
+                Some(
+                    SwiftHostType::Class {
+                        path, isolation, ..
+                    }
+                    | SwiftHostType::Existential {
+                        path, isolation, ..
+                    },
+                ) => Some((path, isolation)),
                 Some(SwiftHostType::Structure { path, .. }) => Some((path, Isolation::Nonisolated)),
                 Some(
                     SwiftHostType::Error

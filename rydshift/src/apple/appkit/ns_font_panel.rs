@@ -147,7 +147,7 @@ impl NsFontPanel {
     pub fn with_content_rect_style_mask_backing_defer(
         main: MainThread,
         content_rect: CgRect,
-        style: &NsWindowStyleMask,
+        style: NsWindowStyleMask,
         backing_store_type: NsWindowBackingStoreType,
         flag: bool,
     ) -> NsFontPanel {
@@ -163,7 +163,7 @@ impl NsFontPanel {
     pub fn with_content_rect_style_mask_backing_defer_screen(
         main: MainThread,
         content_rect: CgRect,
-        style: &NsWindowStyleMask,
+        style: NsWindowStyleMask,
         backing_store_type: NsWindowBackingStoreType,
         flag: bool,
         screen: Option<&NsScreen>,
@@ -192,15 +192,15 @@ impl NsFontPanel {
 /// `AppKit.NSFontPanel.ModeMask`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSFontPanel.ModeMask")
+    rydshift_tool::apple(raw = "AppKit.NSFontPanel.ModeMask", options)
 )]
-pub struct NsFontPanelModeMask {
-    pub(crate) absent: Absent,
-}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsFontPanelModeMask(pub usize);
 
-impl Clone for NsFontPanelModeMask {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+impl std::ops::BitOr for NsFontPanelModeMask {
+    type Output = NsFontPanelModeMask;
+
+    fn bitor(self, other: NsFontPanelModeMask) -> NsFontPanelModeMask {
+        NsFontPanelModeMask(self.0 | other.0)
     }
 }

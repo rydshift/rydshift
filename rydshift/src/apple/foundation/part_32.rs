@@ -4,6 +4,82 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl DateComponentsFormatter {
+    /// `Foundation.DateComponentsFormatter.string(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(for:)"))]
+    pub fn string_for(&self, obj: Option<&NsObject>) -> Option<String> {
+        let _ = obj;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponentsFormatter.string(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:)"))]
+    pub fn string_from_date_components(&self, components: &DateComponents) -> Option<String> {
+        let _ = components;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponentsFormatter.string(from:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:to:)"))]
+    pub fn string_from_to(&self, start_date: &Date, end_date: &Date) -> Option<String> {
+        let _ = (start_date, end_date);
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponentsFormatter.string(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:)"))]
+    pub fn string_from_f64(&self, ti: f64) -> Option<String> {
+        let _ = ti;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponentsFormatter.localizedString(from:unitsStyle:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "localizedString(from:unitsStyle:)")
+    )]
+    pub fn localized_string(
+        platform: Platform,
+        components: &DateComponents,
+        units_style: DateComponentsFormatterUnitsStyle,
+    ) -> Option<String> {
+        let _ = (components, units_style);
+        platform.never()
+    }
+
+    /// `Foundation.DateComponentsFormatter.unitsStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle"))]
+    pub fn units_style(&self) -> DateComponentsFormatterUnitsStyle {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponentsFormatter.unitsStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle", set))]
+    pub fn set_units_style(&self, value: DateComponentsFormatterUnitsStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponentsFormatter.allowedUnits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedUnits"))]
+    pub fn allowed_units(&self) -> NsCalendarUnit {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponentsFormatter.allowedUnits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedUnits", set))]
+    pub fn set_allowed_units(&self, value: NsCalendarUnit) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponentsFormatter.zeroFormattingBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zeroFormattingBehavior"))]
+    pub fn zero_formatting_behavior(&self) -> DateComponentsFormatterZeroFormattingBehavior {
+        match self.absent {}
+    }
+}
+
+impl DateComponentsFormatter {
     /// Sets `Foundation.DateComponentsFormatter.zeroFormattingBehavior`.
     #[cfg_attr(
         rydshift,
@@ -159,71 +235,3 @@ impl DateComponentsFormatter {
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DateComponentsFormatterUnitsStyle(pub isize);
-
-impl DateComponentsFormatterUnitsStyle {
-    /// `Foundation.DateComponentsFormatter.UnitsStyle.positional`.
-    pub const POSITIONAL: DateComponentsFormatterUnitsStyle = DateComponentsFormatterUnitsStyle(0);
-
-    /// `Foundation.DateComponentsFormatter.UnitsStyle.abbreviated`.
-    pub const ABBREVIATED: DateComponentsFormatterUnitsStyle = DateComponentsFormatterUnitsStyle(1);
-
-    /// `Foundation.DateComponentsFormatter.UnitsStyle.short`.
-    pub const SHORT: DateComponentsFormatterUnitsStyle = DateComponentsFormatterUnitsStyle(2);
-
-    /// `Foundation.DateComponentsFormatter.UnitsStyle.full`.
-    pub const FULL: DateComponentsFormatterUnitsStyle = DateComponentsFormatterUnitsStyle(3);
-
-    /// `Foundation.DateComponentsFormatter.UnitsStyle.spellOut`.
-    pub const SPELL_OUT: DateComponentsFormatterUnitsStyle = DateComponentsFormatterUnitsStyle(4);
-
-    /// `Foundation.DateComponentsFormatter.UnitsStyle.brief`.
-    pub const BRIEF: DateComponentsFormatterUnitsStyle = DateComponentsFormatterUnitsStyle(5);
-}
-
-/// `Foundation.DateComponentsFormatter.ZeroFormattingBehavior`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        raw = "Foundation.DateComponentsFormatter.ZeroFormattingBehavior",
-        options
-    )
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct DateComponentsFormatterZeroFormattingBehavior(pub usize);
-
-impl DateComponentsFormatterZeroFormattingBehavior {
-    /// `Foundation.DateComponentsFormatter.ZeroFormattingBehavior.default`.
-    pub const DEFAULT: DateComponentsFormatterZeroFormattingBehavior =
-        DateComponentsFormatterZeroFormattingBehavior(1);
-
-    /// `Foundation.DateComponentsFormatter.ZeroFormattingBehavior.dropLeading`.
-    pub const DROP_LEADING: DateComponentsFormatterZeroFormattingBehavior =
-        DateComponentsFormatterZeroFormattingBehavior(2);
-
-    /// `Foundation.DateComponentsFormatter.ZeroFormattingBehavior.dropMiddle`.
-    pub const DROP_MIDDLE: DateComponentsFormatterZeroFormattingBehavior =
-        DateComponentsFormatterZeroFormattingBehavior(4);
-
-    /// `Foundation.DateComponentsFormatter.ZeroFormattingBehavior.dropTrailing`.
-    pub const DROP_TRAILING: DateComponentsFormatterZeroFormattingBehavior =
-        DateComponentsFormatterZeroFormattingBehavior(8);
-
-    /// `Foundation.DateComponentsFormatter.ZeroFormattingBehavior.dropAll`.
-    pub const DROP_ALL: DateComponentsFormatterZeroFormattingBehavior =
-        DateComponentsFormatterZeroFormattingBehavior(14);
-
-    /// `Foundation.DateComponentsFormatter.ZeroFormattingBehavior.pad`.
-    pub const PAD: DateComponentsFormatterZeroFormattingBehavior =
-        DateComponentsFormatterZeroFormattingBehavior(65536);
-}
-
-impl std::ops::BitOr for DateComponentsFormatterZeroFormattingBehavior {
-    type Output = DateComponentsFormatterZeroFormattingBehavior;
-
-    fn bitor(
-        self,
-        other: DateComponentsFormatterZeroFormattingBehavior,
-    ) -> DateComponentsFormatterZeroFormattingBehavior {
-        DateComponentsFormatterZeroFormattingBehavior(self.0 | other.0)
-    }
-}

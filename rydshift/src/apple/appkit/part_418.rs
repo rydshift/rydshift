@@ -3,219 +3,152 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextList {
-    /// `AppKit.NSTextList.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTextList {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextList.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+impl NsTableView {
+    /// `AppKit.NSTableView.isRowSelected(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isRowSelected(_:)"))]
+    pub fn is_row_selected(&self, row: isize) -> bool {
+        let _ = row;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextList.supportsSecureCoding`.
+    /// `AppKit.NSTableView.numberOfSelectedColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfSelectedColumns"))]
+    pub fn number_of_selected_columns(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.numberOfSelectedRows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfSelectedRows"))]
+    pub fn number_of_selected_rows(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.allowsTypeSelect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTypeSelect"))]
+    pub fn allows_type_select(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableView.allowsTypeSelect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTypeSelect", set))]
+    pub fn set_allows_type_select(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
+    pub fn style(&self) -> NsTableViewStyle {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableView.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
+    pub fn set_style(&self, value: NsTableViewStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.effectiveStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "effectiveStyle"))]
+    pub fn effective_style(&self) -> NsTableViewStyle {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.selectionHighlightStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionHighlightStyle"))]
+    pub fn selection_highlight_style(&self) -> NsTableViewSelectionHighlightStyle {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableView.selectionHighlightStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(property = "selectionHighlightStyle", set)
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSTextListElement`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextListElement"))]
-pub struct NsTextListElement {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTextListElement {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    pub fn set_selection_highlight_style(&self, value: NsTableViewSelectionHighlightStyle) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsTextListElement {
-    /// The value as a `AppKit.NSTextParagraph`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_text_paragraph(&self) -> NsTextParagraph {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSTextElement`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_text_element(&self) -> NsTextElement {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSTextListElement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTextListElement> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTextListElement) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsTextListElement {
-    /// `AppKit.NSTextListElement.init(children:textList:nestingLevel:)`.
+impl NsTableView {
+    /// `AppKit.NSTableView.draggingDestinationFeedbackStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(children:textList:nestingLevel:)")
+        rydshift_tool::apple(property = "draggingDestinationFeedbackStyle")
     )]
-    pub fn with_children_text_list_nesting_level(
-        platform: Platform,
-        children: &[&NsTextListElement],
-        text_list: &NsTextList,
-        nesting_level: isize,
-    ) -> Option<NsTextListElement> {
-        let _ = (children, text_list, nesting_level);
-        platform.never()
-    }
-
-    /// `AppKit.NSTextListElement.textList`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textList"))]
-    pub fn text_list(&self) -> NsTextList {
+    pub fn dragging_destination_feedback_style(
+        &self,
+    ) -> NsTableViewDraggingDestinationFeedbackStyle {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextListElement.contents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contents"))]
-    pub fn contents(&self) -> Option<NsAttributedString> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextListElement.attributedString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString"))]
-    pub fn attributed_string(&self) -> NsAttributedString {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextListElement.childElements`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "childElements"))]
-    pub fn child_elements(&self) -> Vec<NsTextListElement> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextListElement.parent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parent"))]
-    pub fn parent(&self) -> Option<NsTextListElement> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextListElement.init(textContentManager:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textContentManager:)"))]
-    pub fn with_text_content_manager(
-        platform: Platform,
-        text_content_manager: Option<&NsTextContentManager>,
-    ) -> NsTextListElement {
-        let _ = text_content_manager;
-        platform.never()
-    }
-
-    /// `AppKit.NSTextListElement.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTextListElement {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSTextList.MarkerFormat`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSTextList.MarkerFormat")
-)]
-pub struct NsTextListMarkerFormat {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTextListMarkerFormat {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsTextListMarkerFormat {
-    /// `AppKit.NSTextList.MarkerFormat.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsTextListMarkerFormat {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSTextList.MarkerFormat.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsTextListMarkerFormat {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSTextList.MarkerFormat.box`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "box"))]
-    pub fn box_(platform: Platform) -> NsTextListMarkerFormat {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextList.MarkerFormat.check`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "check"))]
-    pub fn check(platform: Platform) -> NsTextListMarkerFormat {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextList.MarkerFormat.circle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "circle"))]
-    pub fn circle(platform: Platform) -> NsTextListMarkerFormat {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextList.MarkerFormat.diamond`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "diamond"))]
-    pub fn diamond(platform: Platform) -> NsTextListMarkerFormat {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextList.MarkerFormat.disc`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "disc"))]
-    pub fn disc(platform: Platform) -> NsTextListMarkerFormat {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextList.MarkerFormat.hyphen`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hyphen"))]
-    pub fn hyphen(platform: Platform) -> NsTextListMarkerFormat {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextList.MarkerFormat.square`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "square"))]
-    pub fn square(platform: Platform) -> NsTextListMarkerFormat {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextList.MarkerFormat.lowercaseHexadecimal`.
+    /// Sets `AppKit.NSTableView.draggingDestinationFeedbackStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "lowercaseHexadecimal")
+        rydshift_tool::apple(property = "draggingDestinationFeedbackStyle", set)
     )]
-    pub fn lowercase_hexadecimal(platform: Platform) -> NsTextListMarkerFormat {
-        platform.never()
+    pub fn set_dragging_destination_feedback_style(
+        &self,
+        value: NsTableViewDraggingDestinationFeedbackStyle,
+    ) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.rect(ofColumn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rect(ofColumn:)"))]
+    pub fn rect_of_column(&self, column: isize) -> CgRect {
+        let _ = column;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.rect(ofRow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rect(ofRow:)"))]
+    pub fn rect_of_row(&self, row: isize) -> CgRect {
+        let _ = row;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.columnIndexes(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "columnIndexes(in:)"))]
+    pub fn column_indexes(&self, rect: CgRect) -> IndexSet {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.rows(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rows(in:)"))]
+    pub fn rows(&self, rect: CgRect) -> NsRange {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.column(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "column(at:)"))]
+    pub fn column_at(&self, point: CgPoint) -> isize {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.row(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "row(at:)"))]
+    pub fn row_at(&self, point: CgPoint) -> isize {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.frameOfCell(atColumn:row:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frameOfCell(atColumn:row:)"))]
+    pub fn frame_of_cell(&self, column: isize, row: isize) -> CgRect {
+        let _ = (column, row);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.autosaveTableColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosaveTableColumns"))]
+    pub fn autosave_table_columns(&self) -> bool {
+        match self.absent {}
     }
 }

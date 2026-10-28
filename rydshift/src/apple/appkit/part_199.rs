@@ -3,186 +3,155 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsImage {
-    /// `AppKit.NSImage.touchBarGoUpTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarGoUpTemplateName")
-    )]
-    pub fn touch_bar_go_up_template_name(platform: Platform) -> String {
-        platform.never()
+impl NsGestureRecognizer {
+    /// `AppKit.NSGestureRecognizer.delaysRotationEvents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysRotationEvents"))]
+    pub fn delays_rotation_events(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarHistoryTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarHistoryTemplateName")
-    )]
-    pub fn touch_bar_history_template_name(platform: Platform) -> String {
-        platform.never()
+    /// Sets `AppKit.NSGestureRecognizer.delaysRotationEvents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysRotationEvents", set))]
+    pub fn set_delays_rotation_events(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarIconViewTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarIconViewTemplateName")
-    )]
-    pub fn touch_bar_icon_view_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.location(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(in:)"))]
+    pub fn location(&self, view: Option<&NsView>) -> CgPoint {
+        let _ = view;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarListViewTemplateName`.
+    /// `AppKit.NSGestureRecognizer.name`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarListViewTemplateName")
+        rydshift_tool::apple(property = "name", available = "macOS 26.0")
     )]
-    pub fn touch_bar_list_view_template_name(platform: Platform) -> String {
-        platform.never()
+    pub fn name(&self, since: SinceMacos26_0) -> Option<String> {
+        let _ = since;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarMailTemplateName`.
+    /// Sets `AppKit.NSGestureRecognizer.name`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarMailTemplateName")
+        rydshift_tool::apple(property = "name", set, available = "macOS 26.0")
     )]
-    pub fn touch_bar_mail_template_name(platform: Platform) -> String {
-        platform.never()
+    pub fn set_name(&self, since: SinceMacos26_0, value: Option<&str>) {
+        let _ = (since, value);
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarNewFolderTemplateName`.
+    /// `AppKit.NSGestureRecognizer.modifierFlags`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarNewFolderTemplateName")
+        rydshift_tool::apple(property = "modifierFlags", available = "macOS 26.0")
     )]
-    pub fn touch_bar_new_folder_template_name(platform: Platform) -> String {
-        platform.never()
+    pub fn modifier_flags(&self, since: SinceMacos26_0) -> NsEventModifierFlags {
+        let _ = since;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarNewMessageTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarNewMessageTemplateName")
-    )]
-    pub fn touch_bar_new_message_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.allowedTouchTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes"))]
+    pub fn allowed_touch_types(&self) -> NsTouchTouchTypeMask {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarOpenInBrowserTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarOpenInBrowserTemplateName")
-    )]
-    pub fn touch_bar_open_in_browser_template_name(platform: Platform) -> String {
-        platform.never()
+    /// Sets `AppKit.NSGestureRecognizer.allowedTouchTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes", set))]
+    pub fn set_allowed_touch_types(&self, value: NsTouchTouchTypeMask) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarPauseTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarPauseTemplateName")
-    )]
-    pub fn touch_bar_pause_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.reset()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reset()"))]
+    pub fn reset(&self) {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarPlayPauseTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarPlayPauseTemplateName")
-    )]
-    pub fn touch_bar_play_pause_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.canPrevent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canPrevent(_:)"))]
+    pub fn can_prevent(&self, prevented_gesture_recognizer: &NsGestureRecognizer) -> bool {
+        let _ = prevented_gesture_recognizer;
+        match self.absent {}
     }
 }
 
-impl NsImage {
-    /// `AppKit.NSImage.touchBarPlayTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarPlayTemplateName")
-    )]
-    pub fn touch_bar_play_template_name(platform: Platform) -> String {
-        platform.never()
+impl NsGestureRecognizer {
+    /// `AppKit.NSGestureRecognizer.canBePrevented(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canBePrevented(by:)"))]
+    pub fn can_be_prevented(&self, preventing_gesture_recognizer: &NsGestureRecognizer) -> bool {
+        let _ = preventing_gesture_recognizer;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarQuickLookTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarQuickLookTemplateName")
-    )]
-    pub fn touch_bar_quick_look_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.shouldRequireFailure(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shouldRequireFailure(of:)"))]
+    pub fn should_require_failure(&self, other_gesture_recognizer: &NsGestureRecognizer) -> bool {
+        let _ = other_gesture_recognizer;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarRecordStartTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarRecordStartTemplateName")
-    )]
-    pub fn touch_bar_record_start_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.shouldBeRequiredToFail(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shouldBeRequiredToFail(by:)"))]
+    pub fn should_be_required_to_fail(
+        &self,
+        other_gesture_recognizer: &NsGestureRecognizer,
+    ) -> bool {
+        let _ = other_gesture_recognizer;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarRecordStopTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarRecordStopTemplateName")
-    )]
-    pub fn touch_bar_record_stop_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.mouseDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDown(with:)"))]
+    pub fn mouse_down(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarRefreshTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarRefreshTemplateName")
-    )]
-    pub fn touch_bar_refresh_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.rightMouseDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDown(with:)"))]
+    pub fn right_mouse_down(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarRemoveTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarRemoveTemplateName")
-    )]
-    pub fn touch_bar_remove_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.otherMouseDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDown(with:)"))]
+    pub fn other_mouse_down(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarRewindTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarRewindTemplateName")
-    )]
-    pub fn touch_bar_rewind_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.mouseUp(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseUp(with:)"))]
+    pub fn mouse_up(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarRotateLeftTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarRotateLeftTemplateName")
-    )]
-    pub fn touch_bar_rotate_left_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.rightMouseUp(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseUp(with:)"))]
+    pub fn right_mouse_up(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarRotateRightTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarRotateRightTemplateName")
-    )]
-    pub fn touch_bar_rotate_right_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.otherMouseUp(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseUp(with:)"))]
+    pub fn other_mouse_up(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarSearchTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarSearchTemplateName")
-    )]
-    pub fn touch_bar_search_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.mouseDragged(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDragged(with:)"))]
+    pub fn mouse_dragged(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 }

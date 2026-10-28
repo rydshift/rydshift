@@ -3,230 +3,189 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsArrayController {
-    /// `AppKit.NSArrayController.rearrangeObjects()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rearrangeObjects()"))]
-    pub fn rearrange_objects(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.automaticallyRearrangesObjects`.
+impl NsApplication {
+    /// `AppKit.NSApplication.accessibilityAllowedValues()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "automaticallyRearrangesObjects")
+        rydshift_tool::apple(method = "accessibilityAllowedValues()")
     )]
-    pub fn automatically_rearranges_objects(&self) -> bool {
+    pub fn accessibility_allowed_values(&self) -> Option<Vec<NsNumber>> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSArrayController.automaticallyRearrangesObjects`.
+    /// `AppKit.NSApplication.setAccessibilityAllowedValues(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "automaticallyRearrangesObjects", set)
+        rydshift_tool::apple(method = "setAccessibilityAllowedValues(_:)")
     )]
-    pub fn set_automatically_rearranges_objects(&self, value: bool) {
-        let _ = value;
+    pub fn set_accessibility_allowed_values(
+        &self,
+        accessibility_allowed_values: Option<&[&NsNumber]>,
+    ) {
+        let _ = accessibility_allowed_values;
         match self.absent {}
     }
 
-    /// `AppKit.NSArrayController.automaticRearrangementKeyPaths`.
+    /// `AppKit.NSApplication.setAccessibilityLabelUIElements(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "automaticRearrangementKeyPaths")
+        rydshift_tool::apple(method = "setAccessibilityLabelUIElements(_:)")
     )]
-    pub fn automatic_rearrangement_key_paths(&self) -> Option<Vec<String>> {
+    pub fn set_accessibility_label_ui_elements(
+        &self,
+        accessibility_label_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_label_ui_elements;
         match self.absent {}
     }
 
-    /// `AppKit.NSArrayController.didChangeArrangementCriteria()`.
+    /// `AppKit.NSApplication.accessibilityLabelValue()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabelValue()"))]
+    pub fn accessibility_label_value(&self) -> f32 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityLabelValue(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "didChangeArrangementCriteria()")
+        rydshift_tool::apple(method = "setAccessibilityLabelValue(_:)")
     )]
-    pub fn did_change_arrangement_criteria(&self) {
+    pub fn set_accessibility_label_value(&self, accessibility_label_value: f32) {
+        let _ = accessibility_label_value;
         match self.absent {}
     }
 
-    /// `AppKit.NSArrayController.sortDescriptors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortDescriptors"))]
-    pub fn sort_descriptors(&self) -> Vec<NsSortDescriptor> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSArrayController.sortDescriptors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortDescriptors", set))]
-    pub fn set_sort_descriptors(&self, value: &[&NsSortDescriptor]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.filterPredicate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filterPredicate"))]
-    pub fn filter_predicate(&self) -> Option<NsPredicate> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSArrayController.filterPredicate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filterPredicate", set))]
-    pub fn set_filter_predicate(&self, value: Option<&NsPredicate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.clearsFilterPredicateOnInsertion`.
+    /// `AppKit.NSApplication.setAccessibilitySplitters(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "clearsFilterPredicateOnInsertion")
+        rydshift_tool::apple(method = "setAccessibilitySplitters(_:)")
     )]
-    pub fn clears_filter_predicate_on_insertion(&self) -> bool {
+    pub fn set_accessibility_splitters(&self, accessibility_splitters: Option<&[&NsObject]>) {
+        let _ = accessibility_splitters;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityDecrementButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDecrementButton(_:)")
+    )]
+    pub fn set_accessibility_decrement_button(
+        &self,
+        accessibility_decrement_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_decrement_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityIncrementButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityIncrementButton(_:)")
+    )]
+    pub fn set_accessibility_increment_button(
+        &self,
+        accessibility_increment_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_increment_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityTabs(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityTabs(_:)"))]
+    pub fn set_accessibility_tabs(&self, accessibility_tabs: Option<&[&NsObject]>) {
+        let _ = accessibility_tabs;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityHeader(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHeader(_:)"))]
+    pub fn set_accessibility_header(&self, accessibility_header: Option<&NsObject>) {
+        let _ = accessibility_header;
         match self.absent {}
     }
 }
 
-impl NsArrayController {
-    /// Sets `AppKit.NSArrayController.clearsFilterPredicateOnInsertion`.
+impl NsApplication {
+    /// `AppKit.NSApplication.accessibilityColumnCount()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityColumnCount()"))]
+    pub fn accessibility_column_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityColumnCount(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "clearsFilterPredicateOnInsertion", set)
+        rydshift_tool::apple(method = "setAccessibilityColumnCount(_:)")
     )]
-    pub fn set_clears_filter_predicate_on_insertion(&self, value: bool) {
-        let _ = value;
+    pub fn set_accessibility_column_count(&self, accessibility_column_count: isize) {
+        let _ = accessibility_column_count;
         match self.absent {}
     }
 
-    /// `AppKit.NSArrayController.avoidsEmptySelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "avoidsEmptySelection"))]
-    pub fn avoids_empty_selection(&self) -> bool {
+    /// `AppKit.NSApplication.accessibilityRowCount()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRowCount()"))]
+    pub fn accessibility_row_count(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSArrayController.avoidsEmptySelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "avoidsEmptySelection", set))]
-    pub fn set_avoids_empty_selection(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.preservesSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preservesSelection"))]
-    pub fn preserves_selection(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSArrayController.preservesSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preservesSelection", set))]
-    pub fn set_preserves_selection(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.selectsInsertedObjects`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectsInsertedObjects"))]
-    pub fn selects_inserted_objects(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSArrayController.selectsInsertedObjects`.
+    /// `AppKit.NSApplication.setAccessibilityRowCount(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "selectsInsertedObjects", set)
+        rydshift_tool::apple(method = "setAccessibilityRowCount(_:)")
     )]
-    pub fn set_selects_inserted_objects(&self, value: bool) {
-        let _ = value;
+    pub fn set_accessibility_row_count(&self, accessibility_row_count: isize) {
+        let _ = accessibility_row_count;
         match self.absent {}
     }
 
-    /// `AppKit.NSArrayController.alwaysUsesMultipleValuesMarker`.
+    /// `AppKit.NSApplication.accessibilityIndex()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityIndex()"))]
+    pub fn accessibility_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityIndex(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityIndex(_:)"))]
+    pub fn set_accessibility_index(&self, accessibility_index: isize) {
+        let _ = accessibility_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityColumns(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityColumns(_:)"))]
+    pub fn set_accessibility_columns(&self, accessibility_columns: Option<&[&NsObject]>) {
+        let _ = accessibility_columns;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityRows(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityRows(_:)"))]
+    pub fn set_accessibility_rows(&self, accessibility_rows: Option<&[&NsObject]>) {
+        let _ = accessibility_rows;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityVisibleRows(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "alwaysUsesMultipleValuesMarker")
+        rydshift_tool::apple(method = "setAccessibilityVisibleRows(_:)")
     )]
-    pub fn always_uses_multiple_values_marker(&self) -> bool {
+    pub fn set_accessibility_visible_rows(&self, accessibility_visible_rows: Option<&[&NsObject]>) {
+        let _ = accessibility_visible_rows;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSArrayController.alwaysUsesMultipleValuesMarker`.
+    /// `AppKit.NSApplication.setAccessibilitySelectedRows(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "alwaysUsesMultipleValuesMarker", set)
+        rydshift_tool::apple(method = "setAccessibilitySelectedRows(_:)")
     )]
-    pub fn set_always_uses_multiple_values_marker(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.setSelectionIndexes(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelectionIndexes(_:)"))]
-    pub fn set_selection_indexes(&self, indexes: &IndexSet) -> bool {
-        let _ = indexes;
-        match self.absent {}
-    }
-}
-
-impl NsArrayController {
-    /// `AppKit.NSArrayController.selectionIndexes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndexes"))]
-    pub fn selection_indexes(&self) -> IndexSet {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.setSelectionIndex(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelectionIndex(_:)"))]
-    pub fn set_selection_index(&self, index: isize) -> bool {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.selectionIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndex"))]
-    pub fn selection_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.addSelectionIndexes(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addSelectionIndexes(_:)"))]
-    pub fn add_selection_indexes(&self, indexes: &IndexSet) -> bool {
-        let _ = indexes;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.removeSelectionIndexes(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeSelectionIndexes(_:)"))]
-    pub fn remove_selection_indexes(&self, indexes: &IndexSet) -> bool {
-        let _ = indexes;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.setSelectedObjects(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelectedObjects(_:)"))]
-    pub fn set_selected_objects(&self, objects: &[&NsObject]) -> bool {
-        let _ = objects;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.addSelectedObjects(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addSelectedObjects(_:)"))]
-    pub fn add_selected_objects(&self, objects: &[&NsObject]) -> bool {
-        let _ = objects;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.removeSelectedObjects(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeSelectedObjects(_:)"))]
-    pub fn remove_selected_objects(&self, objects: &[&NsObject]) -> bool {
-        let _ = objects;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.canInsert`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canInsert"))]
-    pub fn can_insert(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.canSelectNext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canSelectNext"))]
-    pub fn can_select_next(&self) -> bool {
+    pub fn set_accessibility_selected_rows(
+        &self,
+        accessibility_selected_rows: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_rows;
         match self.absent {}
     }
 }

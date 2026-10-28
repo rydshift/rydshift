@@ -73,20 +73,26 @@ impl UiCollectionViewUpdateItem {
 /// `UIKit.UICollectionViewUpdateItem.Action`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UICollectionViewUpdateItem.Action")
+    rydshift_tool::apple(raw = "UIKit.UICollectionViewUpdateItem.Action")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiCollectionViewUpdateItemAction {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "insert"))]
-    Insert,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "delete"))]
-    Delete,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "reload"))]
-    Reload,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "move"))]
-    Move,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
+pub struct UiCollectionViewUpdateItemAction(pub isize);
+
+impl UiCollectionViewUpdateItemAction {
+    /// `UIKit.UICollectionViewUpdateItem.Action.insert`.
+    pub const INSERT: UiCollectionViewUpdateItemAction = UiCollectionViewUpdateItemAction(0);
+
+    /// `UIKit.UICollectionViewUpdateItem.Action.delete`.
+    pub const DELETE: UiCollectionViewUpdateItemAction = UiCollectionViewUpdateItemAction(1);
+
+    /// `UIKit.UICollectionViewUpdateItem.Action.reload`.
+    pub const RELOAD: UiCollectionViewUpdateItemAction = UiCollectionViewUpdateItemAction(2);
+
+    /// `UIKit.UICollectionViewUpdateItem.Action.move`.
+    pub const MOVE: UiCollectionViewUpdateItemAction = UiCollectionViewUpdateItemAction(3);
+
+    /// `UIKit.UICollectionViewUpdateItem.Action.none`.
+    pub const NONE: UiCollectionViewUpdateItemAction = UiCollectionViewUpdateItemAction(4);
 }
 
 /// `UIKit.UICollisionBehavior`.
@@ -137,6 +143,33 @@ impl UiCollisionBehavior {
 }
 
 impl UiCollisionBehavior {
+    /// `UIKit.UICollisionBehavior.init(items:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(items:)"))]
+    pub fn with_items(main: MainThread, items: &[&AnyUiDynamicItem]) -> UiCollisionBehavior {
+        let _ = items;
+        main.never()
+    }
+
+    /// `UIKit.UICollisionBehavior.addItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addItem(_:)"))]
+    pub fn add_item(&self, item: &AnyUiDynamicItem) {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollisionBehavior.removeItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItem(_:)"))]
+    pub fn remove_item(&self, item: &AnyUiDynamicItem) {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollisionBehavior.items`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items"))]
+    pub fn items(&self) -> Vec<AnyUiDynamicItem> {
+        match self.absent {}
+    }
+
     /// `UIKit.UICollisionBehavior.collisionMode`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "collisionMode"))]
     pub fn collision_mode(&self) -> UiCollisionBehaviorMode {
@@ -145,7 +178,7 @@ impl UiCollisionBehavior {
 
     /// Sets `UIKit.UICollisionBehavior.collisionMode`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "collisionMode", set))]
-    pub fn set_collision_mode(&self, value: &UiCollisionBehaviorMode) {
+    pub fn set_collision_mode(&self, value: UiCollisionBehaviorMode) {
         let _ = value;
         match self.absent {}
     }
@@ -174,36 +207,22 @@ impl UiCollisionBehavior {
         rydshift,
         rydshift_tool::apple(method = "setTranslatesReferenceBoundsIntoBoundary(with:)")
     )]
-    pub fn set_translates_reference_bounds_into_boundary_with(&self, insets: &UiEdgeInsets) {
+    pub fn set_translates_reference_bounds_into_boundary_with(&self, insets: UiEdgeInsets) {
         let _ = insets;
         match self.absent {}
     }
 
-    /// `UIKit.UICollisionBehavior.removeAllBoundaries()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllBoundaries()"))]
-    pub fn remove_all_boundaries(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollisionBehavior.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCollisionBehavior {
-        main.never()
-    }
-}
-
-/// `UIKit.UICollisionBehavior.Mode`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UICollisionBehavior.Mode")
-)]
-pub struct UiCollisionBehaviorMode {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiCollisionBehaviorMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UICollisionBehavior.addBoundary(withIdentifier:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addBoundary(withIdentifier:for:)")
+    )]
+    pub fn add_boundary_with_identifier_for(
+        &self,
+        identifier: &AnyNsCopying,
+        bezier_path: &UiBezierPath,
+    ) {
+        let _ = (identifier, bezier_path);
         match self.absent {}
     }
 }

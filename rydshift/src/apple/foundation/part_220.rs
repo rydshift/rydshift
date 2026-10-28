@@ -3,239 +3,160 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsUserActivity {
-    /// `Foundation.NSUserActivity.init(activityType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(activityType:)"))]
-    pub fn with_activity_type(platform: Platform, activity_type: &str) -> NsUserActivity {
-        let _ = activity_type;
+impl NsTextCheckingResult {
+    /// `Foundation.NSTextCheckingResult.resultType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resultType"))]
+    pub fn result_type(&self) -> NsTextCheckingResultCheckingType {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSTextCheckingResult.range`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "range"))]
+    pub fn range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSTextCheckingResult.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextCheckingResult> {
+        let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.NSUserActivity.activityType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activityType"))]
-    pub fn activity_type(&self) -> String {
+    /// `Foundation.NSTextCheckingResult.orthography`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orthography"))]
+    pub fn orthography(&self) -> Option<NsOrthography> {
         match self.absent {}
     }
 
-    /// `Foundation.NSUserActivity.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> Option<String> {
+    /// `Foundation.NSTextCheckingResult.date`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "date"))]
+    pub fn date(&self) -> Option<Date> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSUserActivity.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: Option<&str>) {
-        let _ = value;
+    /// `Foundation.NSTextCheckingResult.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
+    pub fn time_zone(&self) -> Option<TimeZone> {
         match self.absent {}
     }
 
-    /// `Foundation.NSUserActivity.needsSave`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsSave"))]
-    pub fn needs_save(&self) -> bool {
+    /// `Foundation.NSTextCheckingResult.duration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration"))]
+    pub fn duration(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSUserActivity.needsSave`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsSave", set))]
-    pub fn set_needs_save(&self, value: bool) {
-        let _ = value;
+    /// `Foundation.NSTextCheckingResult.url`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
+    pub fn url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// `Foundation.NSUserActivity.webpageURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "webpageURL"))]
-    pub fn webpage_url(&self) -> Option<Url> {
+    /// `Foundation.NSTextCheckingResult.replacementString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "replacementString"))]
+    pub fn replacement_string(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSUserActivity.webpageURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "webpageURL", set))]
-    pub fn set_webpage_url(&self, value: Option<&Url>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSUserActivity.referrerURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "referrerURL"))]
-    pub fn referrer_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSUserActivity.referrerURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "referrerURL", set))]
-    pub fn set_referrer_url(&self, value: Option<&Url>) {
-        let _ = value;
+    /// `Foundation.NSTextCheckingResult.alternativeStrings`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternativeStrings"))]
+    pub fn alternative_strings(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 }
 
-impl NsUserActivity {
-    /// `Foundation.NSUserActivity.expirationDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "expirationDate"))]
-    pub fn expiration_date(&self) -> Option<Date> {
+impl NsTextCheckingResult {
+    /// `Foundation.NSTextCheckingResult.regularExpression`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "regularExpression"))]
+    pub fn regular_expression(&self) -> Option<NsRegularExpression> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSUserActivity.expirationDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "expirationDate", set))]
-    pub fn set_expiration_date(&self, value: Option<&Date>) {
-        let _ = value;
+    /// `Foundation.NSTextCheckingResult.phoneNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "phoneNumber"))]
+    pub fn phone_number(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSUserActivity.supportsContinuationStreams`.
+    /// `Foundation.NSTextCheckingResult.numberOfRanges`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfRanges"))]
+    pub fn number_of_ranges(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSTextCheckingResult.range(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(at:)"))]
+    pub fn range_at(&self, idx: isize) -> NsRange {
+        let _ = idx;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSTextCheckingResult.range(withName:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(withName:)"))]
+    pub fn range_with_name(&self, name: &str) -> NsRange {
+        let _ = name;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSTextCheckingResult.adjustingRanges(offset:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "adjustingRanges(offset:)"))]
+    pub fn adjusting_ranges(&self, offset: isize) -> NsTextCheckingResult {
+        let _ = offset;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSTextCheckingResult.orthographyCheckingResult(range:orthography:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "supportsContinuationStreams")
+        rydshift_tool::apple(static_method = "orthographyCheckingResult(range:orthography:)")
     )]
-    pub fn supports_continuation_streams(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSUserActivity.supportsContinuationStreams`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "supportsContinuationStreams", set)
-    )]
-    pub fn set_supports_continuation_streams(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSUserActivity.targetContentIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "targetContentIdentifier"))]
-    pub fn target_content_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSUserActivity.targetContentIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "targetContentIdentifier", set)
-    )]
-    pub fn set_target_content_identifier(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSUserActivity.becomeCurrent()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "becomeCurrent()"))]
-    pub fn become_current(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSUserActivity.resignCurrent()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resignCurrent()"))]
-    pub fn resign_current(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSUserActivity.invalidate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidate()"))]
-    pub fn invalidate(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSUserActivity.isEligibleForHandoff`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEligibleForHandoff"))]
-    pub fn is_eligible_for_handoff(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl NsUserActivity {
-    /// Sets `Foundation.NSUserActivity.isEligibleForHandoff`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEligibleForHandoff", set))]
-    pub fn set_is_eligible_for_handoff(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSUserActivity.isEligibleForSearch`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEligibleForSearch"))]
-    pub fn is_eligible_for_search(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSUserActivity.isEligibleForSearch`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEligibleForSearch", set))]
-    pub fn set_is_eligible_for_search(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSUserActivity.isEligibleForPublicIndexing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isEligibleForPublicIndexing")
-    )]
-    pub fn is_eligible_for_public_indexing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSUserActivity.isEligibleForPublicIndexing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isEligibleForPublicIndexing", set)
-    )]
-    pub fn set_is_eligible_for_public_indexing(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSUserActivity.persistentIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "persistentIdentifier"))]
-    pub fn persistent_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSUserActivity.persistentIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "persistentIdentifier", set))]
-    pub fn set_persistent_identifier(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSUserActivity.deleteSavedUserActivities(withPersistentIdentifiers:completionHandler:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "deleteSavedUserActivities(withPersistentIdentifiers:completionHandler:)",
-            callback = "hopped"
-        )
-    )]
-    pub fn delete_saved_user_activities(
+    pub fn orthography_checking_result(
         platform: Platform,
-        persistent_identifiers: &[&str],
-        handler: Box<dyn FnMut()>,
-    ) {
-        let _ = (persistent_identifiers, handler);
+        range: NsRange,
+        orthography: &NsOrthography,
+    ) -> NsTextCheckingResult {
+        let _ = (range, orthography);
         platform.never()
     }
 
-    /// `Foundation.NSUserActivity.deleteAllSavedUserActivities(completionHandler:)`.
+    /// `Foundation.NSTextCheckingResult.spellCheckingResult(range:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_method = "deleteAllSavedUserActivities(completionHandler:)",
-            callback = "hopped"
-        )
+        rydshift_tool::apple(static_method = "spellCheckingResult(range:)")
     )]
-    pub fn delete_all_saved_user_activities(platform: Platform, handler: Box<dyn FnMut()>) {
-        let _ = handler;
+    pub fn spell_checking_result(platform: Platform, range: NsRange) -> NsTextCheckingResult {
+        let _ = range;
         platform.never()
     }
 
-    /// `Foundation.NSUserActivity.isEligibleForPrediction`.
+    /// `Foundation.NSTextCheckingResult.dateCheckingResult(range:date:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "isEligibleForPrediction",
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(static_method = "dateCheckingResult(range:date:)")
     )]
-    pub fn is_eligible_for_prediction(&self) -> bool {
-        match self.absent {}
+    pub fn date_checking_result_range_date(
+        platform: Platform,
+        range: NsRange,
+        date: &Date,
+    ) -> NsTextCheckingResult {
+        let _ = (range, date);
+        platform.never()
+    }
+
+    /// `Foundation.NSTextCheckingResult.dateCheckingResult(range:date:timeZone:duration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "dateCheckingResult(range:date:timeZone:duration:)")
+    )]
+    pub fn date_checking_result_range_date_time_zone_duration(
+        platform: Platform,
+        range: NsRange,
+        date: &Date,
+        time_zone: &TimeZone,
+        duration: f64,
+    ) -> NsTextCheckingResult {
+        let _ = (range, date, time_zone, duration);
+        platform.never()
     }
 }

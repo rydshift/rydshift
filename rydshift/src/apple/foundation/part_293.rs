@@ -3,161 +3,181 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Url {
-    /// `Foundation.URL.writeBookmarkData(_:to:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "writeBookmarkData(_:to:)", throws)
-    )]
-    pub fn write_bookmark_data(platform: Platform, data: &[u8], url: &Url) -> Result<(), Error> {
-        let _ = (data, url);
+impl UnitMass {
+    /// `Foundation.UnitMass.kilograms`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kilograms"))]
+    pub fn kilograms(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.URL.bookmarkData(withContentsOf:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "bookmarkData(withContentsOf:)", throws)
-    )]
-    pub fn bookmark_data(platform: Platform, url: &Url) -> Result<Vec<u8>, Error> {
-        let _ = url;
+    /// `Foundation.UnitMass.grams`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "grams"))]
+    pub fn grams(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.URL.startAccessingSecurityScopedResource()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "startAccessingSecurityScopedResource()")
-    )]
-    pub fn start_accessing_security_scoped_resource(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.stopAccessingSecurityScopedResource()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "stopAccessingSecurityScopedResource()")
-    )]
-    pub fn stop_accessing_security_scoped_resource(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.init(filePath:directoryHint:relativeTo:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(filePath:directoryHint:relativeTo:)")
-    )]
-    pub fn with_file_path_directory_hint_relative_to(
-        platform: Platform,
-        path: &str,
-        directory_hint: UrlDirectoryHint,
-        base: Option<&Url>,
-    ) -> Url {
-        let _ = (path, directory_hint, base);
+    /// `Foundation.UnitMass.decigrams`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "decigrams"))]
+    pub fn decigrams(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.URL.appending(queryItems:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "appending(queryItems:)"))]
-    pub fn appending(&self, query_items: &[&UrlQueryItem]) -> Url {
-        let _ = query_items;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.append(queryItems:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "append(queryItems:)"))]
-    pub fn append(&mut self, query_items: &[&UrlQueryItem]) {
-        let _ = query_items;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.currentDirectory()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "currentDirectory()"))]
-    pub fn current_directory(platform: Platform) -> Url {
+    /// `Foundation.UnitMass.centigrams`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "centigrams"))]
+    pub fn centigrams(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.URL.homeDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "homeDirectory"))]
-    pub fn home_directory(platform: Platform) -> Url {
+    /// `Foundation.UnitMass.milligrams`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "milligrams"))]
+    pub fn milligrams(platform: Platform) -> UnitMass {
+        platform.never()
+    }
+
+    /// `Foundation.UnitMass.micrograms`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "micrograms"))]
+    pub fn micrograms(platform: Platform) -> UnitMass {
+        platform.never()
+    }
+
+    /// `Foundation.UnitMass.nanograms`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nanograms"))]
+    pub fn nanograms(platform: Platform) -> UnitMass {
+        platform.never()
+    }
+
+    /// `Foundation.UnitMass.picograms`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "picograms"))]
+    pub fn picograms(platform: Platform) -> UnitMass {
+        platform.never()
+    }
+
+    /// `Foundation.UnitMass.ounces`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ounces"))]
+    pub fn ounces(platform: Platform) -> UnitMass {
+        platform.never()
+    }
+
+    /// `Foundation.UnitMass.pounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pounds"))]
+    pub fn pounds(platform: Platform) -> UnitMass {
         platform.never()
     }
 }
 
-impl Url {
-    /// `Foundation.URL.homeDirectory(forUser:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "homeDirectory(forUser:)")
-    )]
-    pub fn home_directory_for_user(platform: Platform, user: &str) -> Option<Url> {
-        let _ = user;
+impl UnitMass {
+    /// `Foundation.UnitMass.stones`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "stones"))]
+    pub fn stones(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.URL.temporaryDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "temporaryDirectory"))]
-    pub fn temporary_directory(platform: Platform) -> Url {
+    /// `Foundation.UnitMass.metricTons`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "metricTons"))]
+    pub fn metric_tons(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.URL.cachesDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cachesDirectory"))]
-    pub fn caches_directory(platform: Platform) -> Url {
+    /// `Foundation.UnitMass.shortTons`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shortTons"))]
+    pub fn short_tons(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.URL.applicationDirectory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "applicationDirectory")
-    )]
-    pub fn application_directory(platform: Platform) -> Url {
+    /// `Foundation.UnitMass.carats`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "carats"))]
+    pub fn carats(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.URL.libraryDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "libraryDirectory"))]
-    pub fn library_directory(platform: Platform) -> Url {
+    /// `Foundation.UnitMass.ouncesTroy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ouncesTroy"))]
+    pub fn ounces_troy(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.URL.userDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userDirectory"))]
-    pub fn user_directory(platform: Platform) -> Url {
+    /// `Foundation.UnitMass.slugs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "slugs"))]
+    pub fn slugs(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.URL.documentsDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "documentsDirectory"))]
-    pub fn documents_directory(platform: Platform) -> Url {
+    /// `Foundation.UnitMass.init(forLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
+    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitMass {
+        let _ = for_locale;
         platform.never()
     }
 
-    /// `Foundation.URL.desktopDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "desktopDirectory"))]
-    pub fn desktop_directory(platform: Platform) -> Url {
+    /// `Foundation.UnitMass.init(symbol:converter:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
+    pub fn with_symbol_converter(
+        platform: Platform,
+        symbol: &str,
+        converter: &UnitConverter,
+    ) -> UnitMass {
+        let _ = (symbol, converter);
         platform.never()
     }
 
-    /// `Foundation.URL.applicationSupportDirectory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "applicationSupportDirectory")
-    )]
-    pub fn application_support_directory(platform: Platform) -> Url {
+    /// `Foundation.UnitMass.init(symbol:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitMass {
+        let _ = symbol;
         platform.never()
     }
 
-    /// `Foundation.URL.downloadsDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "downloadsDirectory"))]
-    pub fn downloads_directory(platform: Platform) -> Url {
+    /// `Foundation.UnitMass.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitMass> {
+        let _ = coder;
         platform.never()
+    }
+}
+
+/// `Foundation.UnitPower`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitPower"))]
+pub struct UnitPower {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UnitPower {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UnitPower {
+    /// The value as a `Foundation.Dimension`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_dimension(&self) -> Dimension {
+        match self.absent {}
+    }
+
+    /// The value as a `Foundation.Unit`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_unit(&self) -> Unit {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.UnitPower`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UnitPower> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UnitPower) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

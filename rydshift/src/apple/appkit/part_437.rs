@@ -3,220 +3,223 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextView {
-    /// Sets `AppKit.NSTextView.contentType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentType", set))]
-    pub fn set_content_type(&self, value: Option<&NsTextContentType>) {
+impl NsTextContentManager {
+    /// `AppKit.NSTextContentManager.hasEditingTransaction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasEditingTransaction"))]
+    pub fn has_editing_transaction(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.performEditingTransaction(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "performEditingTransaction(_:)", callback = "during")
+    )]
+    pub fn perform_editing_transaction(&self, transaction: Box<dyn FnMut()>) {
+        let _ = transaction;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.recordEditAction(in:newTextRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "recordEditAction(in:newTextRange:)")
+    )]
+    pub fn record_edit_action(
+        &self,
+        original_text_range: &NsTextRange,
+        new_text_range: &NsTextRange,
+    ) {
+        let _ = (original_text_range, new_text_range);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.automaticallySynchronizesTextLayoutManagers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallySynchronizesTextLayoutManagers")
+    )]
+    pub fn automatically_synchronizes_text_layout_managers(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextContentManager.automaticallySynchronizesTextLayoutManagers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallySynchronizesTextLayoutManagers", set)
+    )]
+    pub fn set_automatically_synchronizes_text_layout_managers(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.insertText(_:replacementRange:)`.
+    /// `AppKit.NSTextContentManager.automaticallySynchronizesToBackingStore`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertText(_:replacementRange:)")
+        rydshift_tool::apple(property = "automaticallySynchronizesToBackingStore")
     )]
-    pub fn insert_text(&self, string: &NsObject, replacement_range: NsRange) {
-        let _ = (string, replacement_range);
+    pub fn automatically_synchronizes_to_backing_store(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.setMarkedText(_:selectedRange:replacementRange:)`.
+    /// Sets `AppKit.NSTextContentManager.automaticallySynchronizesToBackingStore`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setMarkedText(_:selectedRange:replacementRange:)")
+        rydshift_tool::apple(property = "automaticallySynchronizesToBackingStore", set)
     )]
-    pub fn set_marked_text(
+    pub fn set_automatically_synchronizes_to_backing_store(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.documentRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentRange"))]
+    pub fn document_range(&self) -> NsTextRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.enumerateTextElements(from:options:using:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "enumerateTextElements(from:options:using:)",
+            callback = "during"
+        )
+    )]
+    pub fn enumerate_text_elements(
         &self,
-        string: &NsObject,
-        selected_range: NsRange,
-        replacement_range: NsRange,
-    ) {
-        let _ = (string, selected_range, replacement_range);
+        text_location: Option<&AnyNsTextLocation>,
+        options: NsTextContentManagerEnumerationOptions,
+        block: Box<dyn FnMut(NsTextElement) -> bool>,
+    ) -> Option<AnyNsTextLocation> {
+        let _ = (text_location, options, block);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.unmarkText()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unmarkText()"))]
-    pub fn unmark_text(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.selectedRange()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectedRange()"))]
-    pub fn selected_range(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.markedRange()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "markedRange()"))]
-    pub fn marked_range(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.hasMarkedText()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hasMarkedText()"))]
-    pub fn has_marked_text(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.validAttributesForMarkedText()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "validAttributesForMarkedText()")
-    )]
-    pub fn valid_attributes_for_marked_text(&self) -> Vec<NsAttributedStringKey> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.characterIndex(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterIndex(for:)"))]
-    pub fn character_index(&self, point: CgPoint) -> isize {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.attributedString()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedString()"))]
-    pub fn attributed_string(&self) -> NsAttributedString {
+    /// `AppKit.NSTextContentManager.replaceContents(in:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replaceContents(in:with:)"))]
+    pub fn replace_contents(&self, range: &NsTextRange, text_elements: Option<&[&NsTextElement]>) {
+        let _ = (range, text_elements);
         match self.absent {}
     }
 }
 
-impl NsTextView {
-    /// `AppKit.NSTextView.fractionOfDistanceThroughGlyph(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fractionOfDistanceThroughGlyph(for:)")
-    )]
-    pub fn fraction_of_distance_through_glyph(&self, point: CgPoint) -> f64 {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.baselineDeltaForCharacter(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "baselineDeltaForCharacter(at:)")
-    )]
-    pub fn baseline_delta_for_character(&self, an_index: isize) -> f64 {
-        let _ = an_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.windowLevel()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "windowLevel()"))]
-    pub fn window_level(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.drawsVerticallyForCharacter(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "drawsVerticallyForCharacter(at:)")
-    )]
-    pub fn draws_vertically_for_character(&self, char_index: isize) -> bool {
-        let _ = char_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.preferredTextAccessoryPlacement()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "preferredTextAccessoryPlacement()")
-    )]
-    pub fn preferred_text_accessory_placement(&self) -> NsTextCursorAccessoryPlacement {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.unionRectInVisibleSelectedRange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "unionRectInVisibleSelectedRange")
-    )]
-    pub fn union_rect_in_visible_selected_range(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.documentVisibleRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentVisibleRect"))]
-    pub fn document_visible_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.supportsAdaptiveImageGlyph`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph")
-    )]
-    pub fn supports_adaptive_image_glyph(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.insert(_:replacementRange:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insert(_:replacementRange:)"))]
-    pub fn insert(&self, adaptive_image_glyph: &NsAdaptiveImageGlyph, replacement_range: NsRange) {
-        let _ = (adaptive_image_glyph, replacement_range);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.layoutOrientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutOrientation"))]
-    pub fn layout_orientation(&self) -> NsLayoutManagerTextLayoutOrientation {
-        match self.absent {}
-    }
-}
-
-impl NsTextView {
-    /// `AppKit.NSTextView.touchBar(_:makeItemForIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "touchBar(_:makeItemForIdentifier:)")
-    )]
-    pub fn touch_bar(
+impl NsTextContentManager {
+    /// `AppKit.NSTextContentManager.location(_:offsetBy:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(_:offsetBy:)"))]
+    pub fn location(
         &self,
-        touch_bar: &NsTouchBar,
-        identifier: &NsTouchBarItemIdentifier,
-    ) -> Option<NsTouchBarItem> {
-        let _ = (touch_bar, identifier);
+        location: &AnyNsTextLocation,
+        offset: isize,
+    ) -> Option<AnyNsTextLocation> {
+        let _ = (location, offset);
         match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.offset(from:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "offset(from:to:)"))]
+    pub fn offset(&self, from: &AnyNsTextLocation, to: &AnyNsTextLocation) -> isize {
+        let _ = (from, to);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.adjustedRange(from:forEditingTextSelection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "adjustedRange(from:forEditingTextSelection:)")
+    )]
+    pub fn adjusted_range(
+        &self,
+        text_range: &NsTextRange,
+        for_editing_text_selection: bool,
+    ) -> Option<NsTextRange> {
+        let _ = (text_range, for_editing_text_selection);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
 }
 
-/// `AppKit.NSTextViewportLayoutController`.
+/// `any AppKit.NSTextContentManagerDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSTextViewportLayoutController")
+    rydshift_tool::apple(protocol = "AppKit.NSTextContentManagerDelegate")
 )]
-pub struct NsTextViewportLayoutController {
+pub struct AnyNsTextContentManagerDelegate {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsTextViewportLayoutController {
+impl Clone for AnyNsTextContentManagerDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsTextViewportLayoutController {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSTextViewportLayoutController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTextViewportLayoutController> {
-        let _ = object;
-        None
-    }
-
+impl AnyNsTextContentManagerDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTextViewportLayoutController) -> bool {
+    pub fn identical(&self, other: &AnyNsTextContentManagerDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }
+}
+
+impl AnyNsTextContentManagerDelegate {
+    /// An object that conforms to `AppKit.NSTextContentManagerDelegate` by `value`'s impl of `NsTextContentManagerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsTextContentManagerDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsTextContentManagerDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `AppKit.NSTextContentManagerDelegate`, which a type conforms to through an adapter: `AnyNsTextContentManagerDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "AppKit.NSTextContentManagerDelegate")
+)]
+pub trait NsTextContentManagerDelegate: Sized + 'static {}
+
+/// `AppKit.NSTextContentManager.EnumerationOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSTextContentManager.EnumerationOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextContentManagerEnumerationOptions(pub usize);
+
+impl std::ops::BitOr for NsTextContentManagerEnumerationOptions {
+    type Output = NsTextContentManagerEnumerationOptions;
+
+    fn bitor(
+        self,
+        other: NsTextContentManagerEnumerationOptions,
+    ) -> NsTextContentManagerEnumerationOptions {
+        NsTextContentManagerEnumerationOptions(self.0 | other.0)
+    }
+}
+
+impl NsTextContentManagerEnumerationOptions {
+    /// `AppKit.NSTextContentManager.EnumerationOptions.reverse`.
+    pub const REVERSE: NsTextContentManagerEnumerationOptions =
+        NsTextContentManagerEnumerationOptions(1);
 }

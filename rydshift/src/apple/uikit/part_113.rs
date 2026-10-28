@@ -3,61 +3,56 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCollectionViewLayout {
-    /// `UIKit.UICollectionViewLayout.finalLayoutAttributesForDisappearingSupplementaryElement(ofKind:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "finalLayoutAttributesForDisappearingSupplementaryElement(ofKind:at:)"
-        )
-    )]
-    pub fn final_layout_attributes_for_disappearing_supplementary_element(
-        &self,
-        element_kind: &str,
-        element_index_path: &IndexPath,
-    ) -> Option<UiCollectionViewLayoutAttributes> {
-        let _ = (element_kind, element_index_path);
+impl UiCollectionView {
+    /// `UIKit.UICollectionView.cellForItem(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellForItem(at:)"))]
+    pub fn cell_for_item(&self, index_path: &IndexPath) -> Option<UiCollectionViewCell> {
+        let _ = index_path;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayout.initialLayoutAttributesForAppearingDecorationElement(ofKind:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "initialLayoutAttributesForAppearingDecorationElement(ofKind:at:)"
-        )
-    )]
-    pub fn initial_layout_attributes_for_appearing_decoration_element(
-        &self,
-        element_kind: &str,
-        decoration_index_path: &IndexPath,
-    ) -> Option<UiCollectionViewLayoutAttributes> {
-        let _ = (element_kind, decoration_index_path);
+    /// `UIKit.UICollectionView.visibleCells`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibleCells"))]
+    pub fn visible_cells(&self) -> Vec<UiCollectionViewCell> {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayout.finalLayoutAttributesForDisappearingDecorationElement(ofKind:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "finalLayoutAttributesForDisappearingDecorationElement(ofKind:at:)"
-        )
-    )]
-    pub fn final_layout_attributes_for_disappearing_decoration_element(
-        &self,
-        element_kind: &str,
-        decoration_index_path: &IndexPath,
-    ) -> Option<UiCollectionViewLayoutAttributes> {
-        let _ = (element_kind, decoration_index_path);
+    /// `UIKit.UICollectionView.indexPathsForVisibleItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexPathsForVisibleItems"))]
+    pub fn index_paths_for_visible_items(&self) -> Vec<IndexPath> {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayout.indexPathsToDeleteForSupplementaryView(ofKind:)`.
+    /// `UIKit.UICollectionView.supplementaryView(forElementKind:at:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "indexPathsToDeleteForSupplementaryView(ofKind:)")
+        rydshift_tool::apple(method = "supplementaryView(forElementKind:at:)")
     )]
-    pub fn index_paths_to_delete_for_supplementary_view(
+    pub fn supplementary_view(
+        &self,
+        element_kind: &str,
+        index_path: &IndexPath,
+    ) -> Option<UiCollectionReusableView> {
+        let _ = (element_kind, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.visibleSupplementaryViews(ofKind:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "visibleSupplementaryViews(ofKind:)")
+    )]
+    pub fn visible_supplementary_views(&self, element_kind: &str) -> Vec<UiCollectionReusableView> {
+        let _ = element_kind;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.indexPathsForVisibleSupplementaryElements(ofKind:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "indexPathsForVisibleSupplementaryElements(ofKind:)")
+    )]
+    pub fn index_paths_for_visible_supplementary_elements(
         &self,
         element_kind: &str,
     ) -> Vec<IndexPath> {
@@ -65,156 +60,115 @@ impl UiCollectionViewLayout {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayout.indexPathsToDeleteForDecorationView(ofKind:)`.
+    /// `UIKit.UICollectionView.scrollToItem(at:at:animated:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "indexPathsToDeleteForDecorationView(ofKind:)")
+        rydshift_tool::apple(method = "scrollToItem(at:at:animated:)")
     )]
-    pub fn index_paths_to_delete_for_decoration_view(&self, element_kind: &str) -> Vec<IndexPath> {
-        let _ = element_kind;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayout.indexPathsToInsertForSupplementaryView(ofKind:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "indexPathsToInsertForSupplementaryView(ofKind:)")
-    )]
-    pub fn index_paths_to_insert_for_supplementary_view(
-        &self,
-        element_kind: &str,
-    ) -> Vec<IndexPath> {
-        let _ = element_kind;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayout.indexPathsToInsertForDecorationView(ofKind:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "indexPathsToInsertForDecorationView(ofKind:)")
-    )]
-    pub fn index_paths_to_insert_for_decoration_view(&self, element_kind: &str) -> Vec<IndexPath> {
-        let _ = element_kind;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayout.targetIndexPath(forInteractivelyMovingItem:withPosition:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "targetIndexPath(forInteractivelyMovingItem:withPosition:)")
-    )]
-    pub fn target_index_path(
-        &self,
-        previous_index_path: &IndexPath,
-        position: CgPoint,
-    ) -> IndexPath {
-        let _ = (previous_index_path, position);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayout.layoutAttributesForInteractivelyMovingItem(at:withTargetPosition:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "layoutAttributesForInteractivelyMovingItem(at:withTargetPosition:)"
-        )
-    )]
-    pub fn layout_attributes_for_interactively_moving_item(
+    pub fn scroll_to_item(
         &self,
         index_path: &IndexPath,
-        position: CgPoint,
-    ) -> UiCollectionViewLayoutAttributes {
-        let _ = (index_path, position);
+        scroll_position: UiCollectionViewScrollPosition,
+        animated: bool,
+    ) {
+        let _ = (index_path, scroll_position, animated);
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayout.invalidationContext(forInteractivelyMovingItems:withTargetPosition:previousIndexPaths:previousPosition:)`.
+    /// `UIKit.UICollectionView.insertSections(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertSections(_:)"))]
+    pub fn insert_sections(&self, sections: &IndexSet) {
+        let _ = sections;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.deleteSections(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteSections(_:)"))]
+    pub fn delete_sections(&self, sections: &IndexSet) {
+        let _ = sections;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.moveSection(_:toSection:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveSection(_:toSection:)"))]
+    pub fn move_section(&self, section: isize, new_section: isize) {
+        let _ = (section, new_section);
+        match self.absent {}
+    }
+}
+
+impl UiCollectionView {
+    /// `UIKit.UICollectionView.reloadSections(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadSections(_:)"))]
+    pub fn reload_sections(&self, sections: &IndexSet) {
+        let _ = sections;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.insertItems(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertItems(at:)"))]
+    pub fn insert_items(&self, index_paths: &[&IndexPath]) {
+        let _ = index_paths;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.deleteItems(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteItems(at:)"))]
+    pub fn delete_items(&self, index_paths: &[&IndexPath]) {
+        let _ = index_paths;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.moveItem(at:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveItem(at:to:)"))]
+    pub fn move_item(&self, index_path: &IndexPath, new_index_path: &IndexPath) {
+        let _ = (index_path, new_index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.reloadItems(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadItems(at:)"))]
+    pub fn reload_items(&self, index_paths: &[&IndexPath]) {
+        let _ = index_paths;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.reconfigureItems(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reconfigureItems(at:)"))]
+    pub fn reconfigure_items(&self, index_paths: &[&IndexPath]) {
+        let _ = index_paths;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.beginInteractiveMovementForItem(at:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "invalidationContext(forInteractivelyMovingItems:withTargetPosition:previousIndexPaths:previousPosition:)"
-        )
+        rydshift_tool::apple(method = "beginInteractiveMovementForItem(at:)")
     )]
-    pub fn invalidation_context_for_interactively_moving_items_with_target_position_previous_index_paths_previous_position(
-        &self,
-        target_index_paths: &[&IndexPath],
-        target_position: CgPoint,
-        previous_index_paths: &[&IndexPath],
-        previous_position: CgPoint,
-    ) -> UiCollectionViewLayoutInvalidationContext {
-        let _ = (
-            target_index_paths,
-            target_position,
-            previous_index_paths,
-            previous_position,
-        );
+    pub fn begin_interactive_movement_for_item(&self, index_path: &IndexPath) -> bool {
+        let _ = index_path;
         match self.absent {}
     }
-}
 
-impl UiCollectionViewLayout {
-    /// `UIKit.UICollectionViewLayout.invalidationContextForEndingInteractiveMovementOfItems(toFinalIndexPaths:previousIndexPaths:movementCancelled:)`.
+    /// `UIKit.UICollectionView.updateInteractiveMovementTargetPosition(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "invalidationContextForEndingInteractiveMovementOfItems(toFinalIndexPaths:previousIndexPaths:movementCancelled:)"
-        )
+        rydshift_tool::apple(method = "updateInteractiveMovementTargetPosition(_:)")
     )]
-    pub fn invalidation_context_for_ending_interactive_movement_of_items(
-        &self,
-        index_paths: &[&IndexPath],
-        previous_index_paths: &[&IndexPath],
-        movement_cancelled: bool,
-    ) -> UiCollectionViewLayoutInvalidationContext {
-        let _ = (index_paths, previous_index_paths, movement_cancelled);
+    pub fn update_interactive_movement_target_position(&self, target_position: CgPoint) {
+        let _ = target_position;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayout.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UICollectionViewLayoutAttributes`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UICollectionViewLayoutAttributes", main_actor)
-)]
-pub struct UiCollectionViewLayoutAttributes {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiCollectionViewLayoutAttributes {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiCollectionViewLayoutAttributes {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UICollectionView.endInteractiveMovement()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endInteractiveMovement()"))]
+    pub fn end_interactive_movement(&self) {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UICollectionViewLayoutAttributes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiCollectionViewLayoutAttributes> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiCollectionViewLayoutAttributes) -> bool {
-        let _ = other;
+    /// `UIKit.UICollectionView.cancelInteractiveMovement()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancelInteractiveMovement()"))]
+    pub fn cancel_interactive_movement(&self) {
         match self.absent {}
     }
 }

@@ -3,217 +3,176 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsView {
-    /// `AppKit.NSView.setAccessibilityDisclosedRows(_:)`.
+impl NsTextView {
+    /// `AppKit.NSTextView.isIncrementalSearchingEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosedRows(_:)")
+        rydshift_tool::apple(property = "isIncrementalSearchingEnabled")
     )]
-    pub fn set_accessibility_disclosed_rows(
-        &self,
-        accessibility_disclosed_rows: Option<&NsObject>,
-    ) {
-        let _ = accessibility_disclosed_rows;
+    pub fn is_incremental_searching_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityDisclosureLevel()`.
+    /// Sets `AppKit.NSTextView.isIncrementalSearchingEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityDisclosureLevel()")
+        rydshift_tool::apple(property = "isIncrementalSearchingEnabled", set)
     )]
-    pub fn accessibility_disclosure_level(&self) -> isize {
+    pub fn set_is_incremental_searching_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityDisclosureLevel(_:)`.
+    /// `AppKit.NSTextView.inlinePredictionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType"))]
+    pub fn inline_prediction_type(&self) -> NsTextInputTraitType {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.inlinePredictionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType", set))]
+    pub fn set_inline_prediction_type(&self, value: NsTextInputTraitType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.mathExpressionCompletionType`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosureLevel(_:)")
+        rydshift_tool::apple(property = "mathExpressionCompletionType")
     )]
-    pub fn set_accessibility_disclosure_level(&self, accessibility_disclosure_level: isize) {
-        let _ = accessibility_disclosure_level;
+    pub fn math_expression_completion_type(&self) -> NsTextInputTraitType {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityMarkerUIElements(_:)`.
+    /// Sets `AppKit.NSTextView.mathExpressionCompletionType`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerUIElements(_:)")
+        rydshift_tool::apple(property = "mathExpressionCompletionType", set)
     )]
-    pub fn set_accessibility_marker_ui_elements(
-        &self,
-        accessibility_marker_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_marker_ui_elements;
+    pub fn set_math_expression_completion_type(&self, value: NsTextInputTraitType) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityMarkerValues(_:)`.
+    /// `AppKit.NSTextView.toggleQuickLookPreviewPanel(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerValues(_:)")
+        rydshift_tool::apple(method = "toggleQuickLookPreviewPanel(_:)")
     )]
-    pub fn set_accessibility_marker_values(&self, accessibility_marker_values: Option<&NsObject>) {
-        let _ = accessibility_marker_values;
+    pub fn toggle_quick_look_preview_panel(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityMarkerGroupUIElement(_:)`.
+    /// `AppKit.NSTextView.updateQuickLookPreviewPanel()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerGroupUIElement(_:)")
+        rydshift_tool::apple(method = "updateQuickLookPreviewPanel()")
     )]
-    pub fn set_accessibility_marker_group_ui_element(
-        &self,
-        accessibility_marker_group_ui_element: Option<&NsObject>,
-    ) {
-        let _ = accessibility_marker_group_ui_element;
+    pub fn update_quick_look_preview_panel(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityUnits()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityUnits()"))]
-    pub fn accessibility_units(&self) -> NsAccessibilityUnits {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.setAccessibilityUnits(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityUnits(_:)"))]
-    pub fn set_accessibility_units(&self, accessibility_units: NsAccessibilityUnits) {
-        let _ = accessibility_units;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityUnitDescription()`.
+    /// `AppKit.NSTextView.orderFrontSharingServicePicker(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityUnitDescription()")
+        rydshift_tool::apple(method = "orderFrontSharingServicePicker(_:)")
     )]
-    pub fn accessibility_unit_description(&self) -> Option<String> {
+    pub fn order_front_sharing_service_picker(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityUnitDescription(_:)`.
+    /// `AppKit.NSTextView.isAutomaticTextCompletionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityUnitDescription(_:)")
+        rydshift_tool::apple(property = "isAutomaticTextCompletionEnabled")
     )]
-    pub fn set_accessibility_unit_description(&self, accessibility_unit_description: Option<&str>) {
-        let _ = accessibility_unit_description;
+    pub fn is_automatic_text_completion_enabled(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsView {
-    /// `AppKit.NSView.accessibilityRulerMarkerType()`.
+impl NsTextView {
+    /// Sets `AppKit.NSTextView.isAutomaticTextCompletionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityRulerMarkerType()")
+        rydshift_tool::apple(property = "isAutomaticTextCompletionEnabled", set)
     )]
-    pub fn accessibility_ruler_marker_type(&self) -> NsAccessibilityRulerMarkerType {
+    pub fn set_is_automatic_text_completion_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityRulerMarkerType(_:)`.
+    /// `AppKit.NSTextView.toggleAutomaticTextCompletion(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRulerMarkerType(_:)")
+        rydshift_tool::apple(method = "toggleAutomaticTextCompletion(_:)")
     )]
-    pub fn set_accessibility_ruler_marker_type(
-        &self,
-        accessibility_ruler_marker_type: NsAccessibilityRulerMarkerType,
-    ) {
-        let _ = accessibility_ruler_marker_type;
+    pub fn toggle_automatic_text_completion(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityMarkerTypeDescription()`.
+    /// `AppKit.NSTextView.allowsCharacterPickerTouchBarItem`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityMarkerTypeDescription()")
+        rydshift_tool::apple(property = "allowsCharacterPickerTouchBarItem")
     )]
-    pub fn accessibility_marker_type_description(&self) -> Option<String> {
+    pub fn allows_character_picker_touch_bar_item(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityMarkerTypeDescription(_:)`.
+    /// Sets `AppKit.NSTextView.allowsCharacterPickerTouchBarItem`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerTypeDescription(_:)")
+        rydshift_tool::apple(property = "allowsCharacterPickerTouchBarItem", set)
     )]
-    pub fn set_accessibility_marker_type_description(
-        &self,
-        accessibility_marker_type_description: Option<&str>,
-    ) {
-        let _ = accessibility_marker_type_description;
+    pub fn set_allows_character_picker_touch_bar_item(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityHorizontalScrollBar(_:)`.
+    /// `AppKit.NSTextView.updateTouchBarItemIdentifiers()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityHorizontalScrollBar(_:)")
+        rydshift_tool::apple(method = "updateTouchBarItemIdentifiers()")
     )]
-    pub fn set_accessibility_horizontal_scroll_bar(
-        &self,
-        accessibility_horizontal_scroll_bar: Option<&NsObject>,
-    ) {
-        let _ = accessibility_horizontal_scroll_bar;
+    pub fn update_touch_bar_item_identifiers(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityVerticalScrollBar(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVerticalScrollBar(_:)")
-    )]
-    pub fn set_accessibility_vertical_scroll_bar(
-        &self,
-        accessibility_vertical_scroll_bar: Option<&NsObject>,
-    ) {
-        let _ = accessibility_vertical_scroll_bar;
+    /// `AppKit.NSTextView.updateTextTouchBarItems()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateTextTouchBarItems()"))]
+    pub fn update_text_touch_bar_items(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityAllowedValues()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityAllowedValues()")
-    )]
-    pub fn accessibility_allowed_values(&self) -> Option<Vec<NsNumber>> {
+    /// `AppKit.NSTextView.updateCandidates()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateCandidates()"))]
+    pub fn update_candidates(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityAllowedValues(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityAllowedValues(_:)")
-    )]
-    pub fn set_accessibility_allowed_values(
-        &self,
-        accessibility_allowed_values: Option<&[&NsNumber]>,
-    ) {
-        let _ = accessibility_allowed_values;
-        match self.absent {}
+    /// `AppKit.NSTextView.scrollableTextView()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "scrollableTextView()"))]
+    pub fn scrollable_text_view(main: MainThread) -> NsScrollView {
+        main.never()
     }
 
-    /// `AppKit.NSView.setAccessibilityLabelUIElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityLabelUIElements(_:)")
-    )]
-    pub fn set_accessibility_label_ui_elements(
-        &self,
-        accessibility_label_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_label_ui_elements;
-        match self.absent {}
+    /// `AppKit.NSTextView.fieldEditor()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "fieldEditor()"))]
+    pub fn field_editor(main: MainThread) -> NsTextView {
+        main.never()
     }
 
-    /// `AppKit.NSView.accessibilityLabelValue()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabelValue()"))]
-    pub fn accessibility_label_value(&self) -> f32 {
-        match self.absent {}
+    /// `AppKit.NSTextView.scrollableDocumentContentTextView()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "scrollableDocumentContentTextView()")
+    )]
+    pub fn scrollable_document_content_text_view(main: MainThread) -> NsScrollView {
+        main.never()
     }
 }

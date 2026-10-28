@@ -3,208 +3,212 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UndoManager {
-    /// `Foundation.UndoManager.setActionUserInfoValue(_:forKey:)`.
+impl StreamPropertyKey {
+    /// `Foundation.Stream.PropertyKey.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> StreamPropertyKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.Stream.PropertyKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> StreamPropertyKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.Stream.PropertyKey.socketSecurityLevelKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setActionUserInfoValue(_:forKey:)")
+        rydshift_tool::apple(static_property = "socketSecurityLevelKey")
     )]
-    pub fn set_action_user_info_value(
-        &self,
-        info: Option<&NsObject>,
-        key: &UndoManagerUserInfoKey,
-    ) {
-        let _ = (info, key);
-        match self.absent {}
+    pub fn socket_security_level_key(platform: Platform) -> StreamPropertyKey {
+        platform.never()
     }
 
-    /// `Foundation.UndoManager.undoMenuItemTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoMenuItemTitle"))]
-    pub fn undo_menu_item_title(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.redoMenuItemTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redoMenuItemTitle"))]
-    pub fn redo_menu_item_title(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.undoMenuTitle(forUndoActionName:)`.
+    /// `Foundation.Stream.PropertyKey.socksProxyConfigurationKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "undoMenuTitle(forUndoActionName:)")
+        rydshift_tool::apple(static_property = "socksProxyConfigurationKey")
     )]
-    pub fn undo_menu_title(&self, action_name: &str) -> String {
-        let _ = action_name;
-        match self.absent {}
+    pub fn socks_proxy_configuration_key(platform: Platform) -> StreamPropertyKey {
+        platform.never()
     }
 
-    /// `Foundation.UndoManager.redoMenuTitle(forUndoActionName:)`.
+    /// `Foundation.Stream.PropertyKey.dataWrittenToMemoryStreamKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "redoMenuTitle(forUndoActionName:)")
+        rydshift_tool::apple(static_property = "dataWrittenToMemoryStreamKey")
     )]
-    pub fn redo_menu_title(&self, action_name: &str) -> String {
-        let _ = action_name;
-        match self.absent {}
+    pub fn data_written_to_memory_stream_key(platform: Platform) -> StreamPropertyKey {
+        platform.never()
     }
 
-    /// `Foundation.UndoManager.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UndoManager {
-        main.never()
+    /// `Foundation.Stream.PropertyKey.fileCurrentOffsetKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fileCurrentOffsetKey")
+    )]
+    pub fn file_current_offset_key(platform: Platform) -> StreamPropertyKey {
+        platform.never()
+    }
+
+    /// `Foundation.Stream.PropertyKey.networkServiceType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "networkServiceType"))]
+    pub fn network_service_type(platform: Platform) -> StreamPropertyKey {
+        platform.never()
     }
 }
 
-/// `Foundation.UndoManager.UserInfoKey`.
+/// `Foundation.StreamSocketSecurityLevel`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "Foundation.UndoManager.UserInfoKey")
+    rydshift_tool::apple(structure = "Foundation.StreamSocketSecurityLevel")
 )]
-pub struct UndoManagerUserInfoKey {
+pub struct StreamSocketSecurityLevel {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UndoManagerUserInfoKey {
+impl Clone for StreamSocketSecurityLevel {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UndoManagerUserInfoKey {
-    /// `Foundation.UndoManager.UserInfoKey.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
-    pub fn new(main: MainThread, raw_value: &str) -> UndoManagerUserInfoKey {
+impl StreamSocketSecurityLevel {
+    /// `Foundation.StreamSocketSecurityLevel.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> StreamSocketSecurityLevel {
         let _ = raw_value;
-        main.never()
+        platform.never()
     }
 
-    /// `Foundation.UndoManager.UserInfoKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> UndoManagerUserInfoKey {
+    /// `Foundation.StreamSocketSecurityLevel.none`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "none"))]
+    pub fn none(platform: Platform) -> StreamSocketSecurityLevel {
+        platform.never()
+    }
+
+    /// `Foundation.StreamSocketSecurityLevel.ssLv2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ssLv2"))]
+    pub fn ss_lv2(platform: Platform) -> StreamSocketSecurityLevel {
+        platform.never()
+    }
+
+    /// `Foundation.StreamSocketSecurityLevel.ssLv3`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ssLv3"))]
+    pub fn ss_lv3(platform: Platform) -> StreamSocketSecurityLevel {
+        platform.never()
+    }
+
+    /// `Foundation.StreamSocketSecurityLevel.tlSv1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tlSv1"))]
+    pub fn tl_sv1(platform: Platform) -> StreamSocketSecurityLevel {
+        platform.never()
+    }
+
+    /// `Foundation.StreamSocketSecurityLevel.negotiatedSSL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "negotiatedSSL"))]
+    pub fn negotiated_ssl(platform: Platform) -> StreamSocketSecurityLevel {
+        platform.never()
+    }
+}
+
+/// `Foundation.StreamSOCKSProxyConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.StreamSOCKSProxyConfiguration")
+)]
+pub struct StreamSocksProxyConfiguration {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for StreamSocksProxyConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl StreamSocksProxyConfiguration {
+    /// `Foundation.StreamSOCKSProxyConfiguration.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> StreamSocksProxyConfiguration {
         let _ = raw_value;
-        main.never()
+        platform.never()
+    }
+
+    /// `Foundation.StreamSOCKSProxyConfiguration.hostKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hostKey"))]
+    pub fn host_key(platform: Platform) -> StreamSocksProxyConfiguration {
+        platform.never()
+    }
+
+    /// `Foundation.StreamSOCKSProxyConfiguration.portKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "portKey"))]
+    pub fn port_key(platform: Platform) -> StreamSocksProxyConfiguration {
+        platform.never()
+    }
+
+    /// `Foundation.StreamSOCKSProxyConfiguration.versionKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "versionKey"))]
+    pub fn version_key(platform: Platform) -> StreamSocksProxyConfiguration {
+        platform.never()
+    }
+
+    /// `Foundation.StreamSOCKSProxyConfiguration.userKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userKey"))]
+    pub fn user_key(platform: Platform) -> StreamSocksProxyConfiguration {
+        platform.never()
+    }
+
+    /// `Foundation.StreamSOCKSProxyConfiguration.passwordKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "passwordKey"))]
+    pub fn password_key(platform: Platform) -> StreamSocksProxyConfiguration {
+        platform.never()
     }
 }
 
-/// `Foundation.Unit`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Unit"))]
-pub struct Unit {
+/// `Foundation.StreamSOCKSProxyVersion`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.StreamSOCKSProxyVersion")
+)]
+pub struct StreamSocksProxyVersion {
     pub(crate) absent: Absent,
 }
 
-impl Clone for Unit {
+impl Clone for StreamSocksProxyVersion {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl Unit {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.Unit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<Unit> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &Unit) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Unit {
-    /// `Foundation.Unit.symbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbol"))]
-    pub fn symbol(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.Unit.init(symbol:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
-    pub fn with_symbol(platform: Platform, symbol: &str) -> Unit {
-        let _ = symbol;
+impl StreamSocksProxyVersion {
+    /// `Foundation.StreamSOCKSProxyVersion.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> StreamSocksProxyVersion {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `Foundation.Unit.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<Unit> {
-        let _ = coder;
+    /// `Foundation.StreamSOCKSProxyVersion.version4`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "version4"))]
+    pub fn version4(platform: Platform) -> StreamSocksProxyVersion {
         platform.never()
     }
 
-    /// `Foundation.Unit.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `Foundation.Unit.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
+    /// `Foundation.StreamSOCKSProxyVersion.version5`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "version5"))]
+    pub fn version5(platform: Platform) -> StreamSocksProxyVersion {
         platform.never()
     }
 }
 
-/// `Foundation.UnitAcceleration`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitAcceleration"))]
-pub struct UnitAcceleration {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UnitAcceleration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UnitAcceleration {
-    /// The value as a `Foundation.Dimension`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_dimension(&self) -> Dimension {
-        match self.absent {}
-    }
-
-    /// The value as a `Foundation.Unit`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_unit(&self) -> Unit {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.UnitAcceleration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UnitAcceleration> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UnitAcceleration) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
+/// `Foundation.Stream.Status`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "Foundation.Stream.Status"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct StreamStatus(pub usize);

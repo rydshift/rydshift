@@ -2,7 +2,7 @@
 // Objective-C enumeration or option set is its raw value; an enum of Swift's whose cases hold
 // nothing is its cases; a structure of C's is its fields. What is not bound says why.
 import { EXTRACTED, type Platform, PLATFORMS } from "./inputs.ts";
-import { ALWAYS, type Availability, type Declaration, isMainActor, type Model, NEVER, qualifiedIn } from "./model.ts";
+import { ALWAYS, type Availability, bare, type Declaration, isMainActor, type Model, NEVER, qualifiedIn } from "./model.ts";
 import { mapType, type Bound, type Mapped, parseType } from "./types.ts";
 import { newerThanBaseline } from "./tokens.ts";
 import { typeName, memberName } from "../bindings/names.ts";
@@ -39,6 +39,9 @@ export type Case = { readonly swift: string; readonly rust: string };
 
 export type Kind =
 	| { readonly kind: "class"; readonly mainActor: boolean; readonly superclass: string | null }
+	/** A protocol of Objective-C's: `any` of it is a handle, and a trait stands for it, which a type
+	 * of Rust's conforms to through an adapter, an object of the main actor's. */
+	| { readonly kind: "protocol"; readonly mainActor: boolean }
 	| { readonly kind: "structure" }
 	| { readonly kind: "raw"; readonly options: boolean; readonly constants: readonly Constant[]; readonly rawType: string }
 	| { readonly kind: "cases"; readonly cases: readonly Case[] }
@@ -135,7 +138,7 @@ const RAW_TYPES: ReadonlyMap<string, string> = new Map([
 /** `declaration` as a raw value's type, where it is an Objective-C enumeration or option set:
  * why it is not one where it cannot be, and `null` where it is not one. */
 function rawCandidate(model: Model, declaration: Declaration): RawCandidate | string | null {
-	if (!declaration.precise.startsWith("c:@E@")) return null;
+	if (!bare(declaration.precise).startsWith("c:@E@")) return null;
 	const readOn: RawCandidate["readOn"] = declaration.availability.macos.kind !== "never" ? "macos" : declaration.availability.catalyst.kind !== "never" ? "catalyst" : null;
 	const base = { precise: declaration.precise, swift: swiftPath(declaration), readOn };
 	if (declaration.kind === "swift.enum") {
@@ -171,6 +174,8 @@ function kindOf(model: Model, declaration: Declaration, raw: RawRead): Kind | st
 	switch (declaration.kind) {
 		case "swift.class":
 			return { kind: "class", mainActor: isMainActor(model, declaration), superclass: model.superclasses.get(declaration.precise) ?? null };
+		case "swift.protocol":
+			return { kind: "protocol", mainActor: isMainActor(model, declaration) };
 		case "swift.enum": {
 			const cases = members(model, declaration.precise, "swift.enum.case").filter((member) => !member.deprecated);
 			if (cases.some((member) => member.fragments.some((fragment) => fragment.kind === "text" && fragment.spelling.includes("(")))) return "an enum whose cases hold values";
@@ -184,7 +189,7 @@ function kindOf(model: Model, declaration: Declaration, raw: RawRead): Kind | st
 		case "swift.struct": {
 			// A typed enumeration (`NSNotification.Name`) is a structure over its raw value, which
 			// its constants and `init(rawValue:)` make; a typedef that is not one may be a borrow.
-			if (declaration.precise.startsWith("c:@T@") && !(model.conformances.get(declaration.precise)?.has(RAW_REPRESENTABLE) ?? false)) return "a typedef of C's that is no typed enumeration";
+			if (bare(declaration.precise).startsWith("c:@T@") && !(model.conformances.get(declaration.precise)?.has(RAW_REPRESENTABLE) ?? false)) return "a typedef of C's that is no typed enumeration";
 			return { kind: "structure" };
 		}
 		default:
@@ -212,7 +217,8 @@ export function chooseTypes(model: Model, raw: RawRead): { types: Map<string, Bo
 		names.set(`${known.module}::${known.rust}`, known.swift);
 	}
 	for (const declaration of model.declarations.values()) {
-		if (declaration.kind !== "swift.class" && declaration.kind !== "swift.struct" && declaration.kind !== "swift.enum") continue;
+		const objectiveProtocol = declaration.kind === "swift.protocol" && declaration.precise.includes("c:objc(pl)");
+		if (declaration.kind !== "swift.class" && declaration.kind !== "swift.struct" && declaration.kind !== "swift.enum" && !objectiveProtocol) continue;
 		const module = rustModule(declaration.module, declaration.path);
 		if (module === null || !isPublic(declaration)) continue;
 		const what = swiftPath(declaration);
@@ -238,34 +244,42 @@ export function chooseTypes(model: Model, raw: RawRead): { types: Map<string, Bo
 		}
 		// A value is converted where it crosses, which names its type: it is wherever its module is.
 		const modulePlatforms = EXTRACTED.find((extracted) => extracted.module === declaration.module)?.on ?? PLATFORMS;
-		if (kind.kind !== "class" && kind.kind !== "structure" && modulePlatforms.some((platform) => present[platform].kind === "never")) {
+		if (kind.kind !== "class" && kind.kind !== "structure" && kind.kind !== "protocol" && modulePlatforms.some((platform) => present[platform].kind === "never")) {
 			skip("a value of a type not wherever its module is");
 			continue;
 		}
 		const rust = declaration.path.map(typeName).join("");
-		const clash = names.get(`${module}::${rust}`);
+		// A protocol is named twice: its trait, and the handle of `any` of it.
+		const named = kind.kind === "protocol" ? [rust, existentialName(rust)] : [rust];
+		const clash = named.flatMap((name) => names.get(`${module}::${name}`) ?? []).at(0);
 		if (clash !== undefined) {
 			skip(`named \`${rust}\` in Rust, as \`${clash}\` is`);
 			continue;
 		}
-		names.set(`${module}::${rust}`, what);
+		for (const name of named) names.set(`${module}::${name}`, what);
 		types.set(declaration.precise, { precise: declaration.precise, rust, module, swift: what, presence: present, kind });
 	}
 	recordFields(model, types, skipped);
 	return { types, skipped };
 }
 
-/** The handle or value a binding names for `precise`, a bound type. */
+/** The handle of `any` of the protocol whose trait is `rust`. */
+export function existentialName(rust: string): string {
+	return `Any${rust}`;
+}
+
+/** The handle or value a binding names for `precise`, a bound type: of a protocol, `any` of it. */
 export function boundOf(types: ReadonlyMap<string, BoundType>, precise: string): Bound | null {
 	const type = types.get(precise);
 	if (type === undefined) return null;
+	if (type.kind.kind === "protocol") return { rust: existentialName(type.rust), swift: `any ${type.swift}`, handle: true, class: true };
 	return { rust: type.rust, swift: type.swift, handle: type.kind.kind === "class" || type.kind.kind === "structure", class: type.kind.kind === "class" };
 }
 
 /** A structure of C's is a record where each of its fields crosses as a value, and otherwise a
  * handle. Records hold records, so each is mapped once those it holds are. */
 function recordFields(model: Model, types: Map<string, BoundType>, skipped: Skip[]): void {
-	const pending = [...types.values()].filter((type) => type.kind.kind === "structure" && (type.precise.startsWith("c:@S@") || type.precise.startsWith("c:@SA@")));
+	const pending = [...types.values()].filter((type) => type.kind.kind === "structure" && (bare(type.precise).startsWith("c:@S@") || bare(type.precise).startsWith("c:@SA@")));
 	for (const type of pending) {
 		const fields: Field[] = [];
 		let reason: string | null = null;

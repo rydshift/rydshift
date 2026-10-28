@@ -3,240 +3,220 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewController {
-    /// `UIKit.UIViewController.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
-    pub fn is_editing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing", set))]
-    pub fn set_is_editing(&self, value: bool) {
+impl AnyUiTextDragDelegate {
+    /// An object that conforms to `UIKit.UITextDragDelegate` by `value`'s impl of `UiTextDragDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiTextDragDelegate>(main: MainThread, value: T) -> AnyUiTextDragDelegate {
         let _ = value;
-        match self.absent {}
+        main.never()
     }
+}
 
-    /// `UIKit.UIViewController.setEditing(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setEditing(_:animated:)"))]
-    pub fn set_editing(&self, editing: bool, animated: bool) {
-        let _ = (editing, animated);
-        match self.absent {}
+/// `UIKit.UITextDragDelegate`, which a type conforms to through an adapter: `AnyUiTextDragDelegate::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "UIKit.UITextDragDelegate"))]
+pub trait UiTextDragDelegate: Sized + 'static {}
+
+/// `UIKit.UITextDragOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UITextDragOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextDragOptions(pub isize);
+
+impl std::ops::BitOr for UiTextDragOptions {
+    type Output = UiTextDragOptions;
+
+    fn bitor(self, other: UiTextDragOptions) -> UiTextDragOptions {
+        UiTextDragOptions(self.0 | other.0)
     }
+}
 
-    /// `UIKit.UIViewController.editButtonItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editButtonItem"))]
-    pub fn edit_button_item(&self) -> UiBarButtonItem {
-        match self.absent {}
-    }
+impl UiTextDragOptions {
+    /// `UIKit.UITextDragOptions.stripTextColorFromPreviews`.
+    pub const STRIP_TEXT_COLOR_FROM_PREVIEWS: UiTextDragOptions = UiTextDragOptions(1);
+}
 
-    /// `UIKit.UIViewController.children`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "children"))]
-    pub fn children(&self) -> Vec<UiViewController> {
-        match self.absent {}
-    }
+/// `UIKit.UITextDragPreviewRenderer`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITextDragPreviewRenderer", main_actor)
+)]
+pub struct UiTextDragPreviewRenderer {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `UIKit.UIViewController.addChild(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addChild(_:)"))]
-    pub fn add_child(&self, child_controller: &UiViewController) {
-        let _ = child_controller;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.removeFromParent()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeFromParent()"))]
-    pub fn remove_from_parent(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.beginAppearanceTransition(_:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "beginAppearanceTransition(_:animated:)")
-    )]
-    pub fn begin_appearance_transition(&self, is_appearing: bool, animated: bool) {
-        let _ = (is_appearing, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.endAppearanceTransition()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endAppearanceTransition()"))]
-    pub fn end_appearance_transition(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.childForStatusBarStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "childForStatusBarStyle"))]
-    pub fn child_for_status_bar_style(&self) -> Option<UiViewController> {
+impl Clone for UiTextDragPreviewRenderer {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiViewController {
-    /// `UIKit.UIViewController.childForStatusBarHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "childForStatusBarHidden"))]
-    pub fn child_for_status_bar_hidden(&self) -> Option<UiViewController> {
+impl UiTextDragPreviewRenderer {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.shouldAutomaticallyForwardAppearanceMethods`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "shouldAutomaticallyForwardAppearanceMethods")
-    )]
-    pub fn should_automatically_forward_appearance_methods(&self) -> bool {
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UITextDragPreviewRenderer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextDragPreviewRenderer> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIViewController.willMove(toParent:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(toParent:)"))]
-    pub fn will_move(&self, parent: Option<&UiViewController>) {
-        let _ = parent;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.didMove(toParent:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(toParent:)"))]
-    pub fn did_move(&self, parent: Option<&UiViewController>) {
-        let _ = parent;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.restorationIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "restorationIdentifier"))]
-    pub fn restoration_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.restorationIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "restorationIdentifier", set)
-    )]
-    pub fn set_restoration_identifier(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.encodeRestorableState(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encodeRestorableState(with:)")
-    )]
-    pub fn encode_restorable_state(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.decodeRestorableState(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "decodeRestorableState(with:)")
-    )]
-    pub fn decode_restorable_state(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.applicationFinishedRestoringState()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "applicationFinishedRestoringState()")
-    )]
-    pub fn application_finished_restoring_state(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.updateViewConstraints()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateViewConstraints()"))]
-    pub fn update_view_constraints(&self) {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextDragPreviewRenderer) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl UiViewController {
-    /// `UIKit.UIViewController.additionalSafeAreaInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "additionalSafeAreaInsets"))]
-    pub fn additional_safe_area_insets(&self) -> UiEdgeInsets {
-        match self.absent {}
+impl UiTextDragPreviewRenderer {
+    /// `UIKit.UITextDragPreviewRenderer.init(layoutManager:range:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(layoutManager:range:)"))]
+    pub fn with_layout_manager_range(
+        main: MainThread,
+        layout_manager: &NsLayoutManager,
+        range: NsRange,
+    ) -> UiTextDragPreviewRenderer {
+        let _ = (layout_manager, range);
+        main.never()
     }
 
-    /// Sets `UIKit.UIViewController.additionalSafeAreaInsets`.
+    /// `UIKit.UITextDragPreviewRenderer.init(layoutManager:range:unifyRects:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "additionalSafeAreaInsets", set)
+        rydshift_tool::apple(init = "init(layoutManager:range:unifyRects:)")
     )]
-    pub fn set_additional_safe_area_insets(&self, value: &UiEdgeInsets) {
-        let _ = value;
+    pub fn with_layout_manager_range_unify_rects(
+        main: MainThread,
+        layout_manager: &NsLayoutManager,
+        range: NsRange,
+        unify_rects: bool,
+    ) -> UiTextDragPreviewRenderer {
+        let _ = (layout_manager, range, unify_rects);
+        main.never()
+    }
+
+    /// `UIKit.UITextDragPreviewRenderer.layoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager"))]
+    pub fn layout_manager(&self) -> NsLayoutManager {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.systemMinimumLayoutMargins`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "systemMinimumLayoutMargins")
-    )]
-    pub fn system_minimum_layout_margins(&self) -> NsDirectionalEdgeInsets {
+    /// `UIKit.UITextDragPreviewRenderer.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> UiImage {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.viewRespectsSystemMinimumLayoutMargins`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "viewRespectsSystemMinimumLayoutMargins")
-    )]
-    pub fn view_respects_system_minimum_layout_margins(&self) -> bool {
+    /// `UIKit.UITextDragPreviewRenderer.firstLineRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstLineRect"))]
+    pub fn first_line_rect(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIViewController.viewRespectsSystemMinimumLayoutMargins`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "viewRespectsSystemMinimumLayoutMargins", set)
-    )]
-    pub fn set_view_respects_system_minimum_layout_margins(&self, value: bool) {
-        let _ = value;
+    /// `UIKit.UITextDragPreviewRenderer.bodyRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bodyRect"))]
+    pub fn body_rect(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.viewLayoutMarginsDidChange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "viewLayoutMarginsDidChange()")
-    )]
-    pub fn view_layout_margins_did_change(&self) {
+    /// `UIKit.UITextDragPreviewRenderer.lastLineRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastLineRect"))]
+    pub fn last_line_rect(&self) -> CgRect {
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIViewController.viewSafeAreaInsetsDidChange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "viewSafeAreaInsetsDidChange()")
-    )]
-    pub fn view_safe_area_insets_did_change(&self) {
+/// `any UIKit.UITextDragRequest`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITextDragRequest", main_actor)
+)]
+pub struct AnyUiTextDragRequest {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTextDragRequest {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIViewController.addKeyCommand(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addKeyCommand(_:)"))]
-    pub fn add_key_command(&self, key_command: &UiKeyCommand) {
-        let _ = key_command;
+impl AnyUiTextDragRequest {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTextDragRequest) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIViewController.removeKeyCommand(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeKeyCommand(_:)"))]
-    pub fn remove_key_command(&self, key_command: &UiKeyCommand) {
-        let _ = key_command;
+/// `any UIKit.UITextDraggable`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITextDraggable", main_actor)
+)]
+pub struct AnyUiTextDraggable {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTextDraggable {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIViewController.performsActionsWhilePresentingModally`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "performsActionsWhilePresentingModally")
-    )]
-    pub fn performs_actions_while_presenting_modally(&self) -> bool {
+impl AnyUiTextDraggable {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTextDraggable) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `any UIKit.UITextDropDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITextDropDelegate", main_actor)
+)]
+pub struct AnyUiTextDropDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTextDropDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTextDropDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTextDropDelegate) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

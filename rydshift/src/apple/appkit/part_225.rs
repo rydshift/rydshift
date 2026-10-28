@@ -3,165 +3,216 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMenu {
-    /// `AppKit.NSMenu.init(title:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(title:)"))]
-    pub fn with_title(platform: Platform, title: &str) -> NsMenu {
-        let _ = title;
-        platform.never()
+impl NsImageView {
+    /// Sets `AppKit.NSImageView.defaultPreferredImageDynamicRange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "defaultPreferredImageDynamicRange", set)
+    )]
+    pub fn set_default_preferred_image_dynamic_range(main: MainThread, value: NsImageDynamicRange) {
+        let _ = value;
+        main.never()
     }
 
-    /// `AppKit.NSMenu.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> NsMenu {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSMenu.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
+    /// `AppKit.NSImageView.preferredImageDynamicRange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredImageDynamicRange")
+    )]
+    pub fn preferred_image_dynamic_range(&self) -> NsImageDynamicRange {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMenu.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: &str) {
+    /// Sets `AppKit.NSImageView.preferredImageDynamicRange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredImageDynamicRange", set)
+    )]
+    pub fn set_preferred_image_dynamic_range(&self, value: NsImageDynamicRange) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.popUpContextMenu(_:with:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "popUpContextMenu(_:with:for:)")
-    )]
-    pub fn pop_up_context_menu_with_for(
-        platform: Platform,
-        menu: &NsMenu,
-        event: &NsEvent,
-        view: &NsView,
-    ) {
-        let _ = (menu, event, view);
-        platform.never()
-    }
-
-    /// `AppKit.NSMenu.popUpContextMenu(_:with:for:with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "popUpContextMenu(_:with:for:with:)")
-    )]
-    pub fn pop_up_context_menu_with_for_with(
-        platform: Platform,
-        menu: &NsMenu,
-        event: &NsEvent,
-        view: &NsView,
-        font: Option<&NsFont>,
-    ) {
-        let _ = (menu, event, view, font);
-        platform.never()
-    }
-
-    /// `AppKit.NSMenu.popUp(positioning:at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "popUp(positioning:at:in:)"))]
-    pub fn pop_up(
-        &self,
-        item: Option<&NsMenuItem>,
-        location: CgPoint,
-        view: Option<&NsView>,
-    ) -> bool {
-        let _ = (item, location, view);
+    /// `AppKit.NSImageView.imageDynamicRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageDynamicRange"))]
+    pub fn image_dynamic_range(&self) -> NsImageDynamicRange {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setMenuBarVisible(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "setMenuBarVisible(_:)")
-    )]
-    pub fn set_menu_bar_visible(platform: Platform, visible: bool) {
-        let _ = visible;
-        platform.never()
+    /// `AppKit.NSImageView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsImageView {
+        let _ = frame_rect;
+        main.never()
     }
 
-    /// `AppKit.NSMenu.menuBarVisible()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "menuBarVisible()"))]
-    pub fn menu_bar_visible(platform: Platform) -> bool {
-        platform.never()
+    /// `AppKit.NSImageView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsImageView> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `AppKit.NSMenu.supermenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supermenu"))]
-    pub fn supermenu(&self) -> Option<NsMenu> {
+    /// `AppKit.NSImageView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsImageView {
+        main.never()
+    }
+
+    /// `AppKit.NSImageView.accessibilityLabel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
+    pub fn accessibility_label(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImageView.validateMenuItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateMenuItem(_:)"))]
+    pub fn validate_menu_item(&self, menu_item: &NsMenuItem) -> bool {
+        let _ = menu_item;
         match self.absent {}
     }
 }
 
-impl NsMenu {
-    /// Sets `AppKit.NSMenu.supermenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supermenu", set))]
-    pub fn set_supermenu(&self, value: Option<&NsMenu>) {
+/// `AppKit.NSImageView.FrameStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSImageView.FrameStyle"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsImageViewFrameStyle(pub usize);
+
+impl NsImageViewFrameStyle {
+    /// `AppKit.NSImageView.FrameStyle.none`.
+    pub const NONE: NsImageViewFrameStyle = NsImageViewFrameStyle(0);
+
+    /// `AppKit.NSImageView.FrameStyle.photo`.
+    pub const PHOTO: NsImageViewFrameStyle = NsImageViewFrameStyle(1);
+
+    /// `AppKit.NSImageView.FrameStyle.grayBezel`.
+    pub const GRAY_BEZEL: NsImageViewFrameStyle = NsImageViewFrameStyle(2);
+
+    /// `AppKit.NSImageView.FrameStyle.groove`.
+    pub const GROOVE: NsImageViewFrameStyle = NsImageViewFrameStyle(3);
+
+    /// `AppKit.NSImageView.FrameStyle.button`.
+    pub const BUTTON: NsImageViewFrameStyle = NsImageViewFrameStyle(4);
+}
+
+/// `any AppKit.NSInputServerMouseTracker`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSInputServerMouseTracker")
+)]
+pub struct AnyNsInputServerMouseTracker {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsInputServerMouseTracker {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsInputServerMouseTracker {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsInputServerMouseTracker) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsInputServerMouseTracker {
+    /// An object that conforms to `AppKit.NSInputServerMouseTracker` by `value`'s impl of `NsInputServerMouseTracker`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsInputServerMouseTracker>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsInputServerMouseTracker {
         let _ = value;
+        main.never()
+    }
+}
+
+/// `AppKit.NSInputServerMouseTracker`, which a type conforms to through an adapter: `AnyNsInputServerMouseTracker::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "AppKit.NSInputServerMouseTracker")
+)]
+pub trait NsInputServerMouseTracker: Sized + 'static {}
+
+/// `any AppKit.NSInputServiceProvider`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSInputServiceProvider")
+)]
+pub struct AnyNsInputServiceProvider {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsInputServiceProvider {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `AppKit.NSMenu.insertItem(_:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertItem(_:at:)"))]
-    pub fn insert_item(&self, new_item: &NsMenuItem, index: isize) {
-        let _ = (new_item, index);
+impl AnyNsInputServiceProvider {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsInputServiceProvider) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `AppKit.NSMenu.addItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addItem(_:)"))]
-    pub fn add_item(&self, new_item: &NsMenuItem) {
-        let _ = new_item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.removeItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItem(at:)"))]
-    pub fn remove_item_at(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.removeItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItem(_:)"))]
-    pub fn remove_item(&self, item: &NsMenuItem) {
-        let _ = item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setSubmenu(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSubmenu(_:for:)"))]
-    pub fn set_submenu(&self, menu: Option<&NsMenu>, item: &NsMenuItem) {
-        let _ = (menu, item);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.removeAllItems()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllItems()"))]
-    pub fn remove_all_items(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.items`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items"))]
-    pub fn items(&self) -> Vec<NsMenuItem> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenu.items`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items", set))]
-    pub fn set_items(&self, value: &[&NsMenuItem]) {
+impl AnyNsInputServiceProvider {
+    /// An object that conforms to `AppKit.NSInputServiceProvider` by `value`'s impl of `NsInputServiceProvider`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsInputServiceProvider>(main: MainThread, value: T) -> AnyNsInputServiceProvider {
         let _ = value;
+        main.never()
+    }
+}
+
+/// `AppKit.NSInputServiceProvider`, which a type conforms to through an adapter: `AnyNsInputServiceProvider::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "AppKit.NSInputServiceProvider")
+)]
+pub trait NsInputServiceProvider: Sized + 'static {}
+
+/// `AppKit.NSLayoutConstraint`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSLayoutConstraint"))]
+pub struct NsLayoutConstraint {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsLayoutConstraint {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsLayoutConstraint {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.numberOfItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
-    pub fn number_of_items(&self) -> isize {
+    /// The value, where `object` is a `AppKit.NSLayoutConstraint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsLayoutConstraint> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsLayoutConstraint) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

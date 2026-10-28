@@ -3,228 +3,237 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsBrowser {
-    /// `AppKit.NSBrowser.allowsEmptySelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsEmptySelection"))]
-    pub fn allows_empty_selection(&self) -> bool {
-        match self.absent {}
+impl NsBindingName {
+    /// `AppKit.NSBindingName.selectedIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedIndex"))]
+    pub fn selected_index(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSBrowser.allowsEmptySelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsEmptySelection", set))]
-    pub fn set_allows_empty_selection(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.selectedLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedLabel"))]
+    pub fn selected_label(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.takesTitleFromPreviousColumn`.
+    /// `AppKit.NSBindingName.selectedObject`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedObject"))]
+    pub fn selected_object(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.selectedObjects`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedObjects"))]
+    pub fn selected_objects(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.selectedTag`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedTag"))]
+    pub fn selected_tag(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.selectedValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedValue"))]
+    pub fn selected_value(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.selectedValues`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedValues"))]
+    pub fn selected_values(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.selectionIndexes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectionIndexes"))]
+    pub fn selection_indexes(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.selectionIndexPaths`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "takesTitleFromPreviousColumn")
+        rydshift_tool::apple(static_property = "selectionIndexPaths")
     )]
-    pub fn takes_title_from_previous_column(&self) -> bool {
-        match self.absent {}
+    pub fn selection_index_paths(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSBrowser.takesTitleFromPreviousColumn`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "takesTitleFromPreviousColumn", set)
-    )]
-    pub fn set_takes_title_from_previous_column(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.sortDescriptors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sortDescriptors"))]
+    pub fn sort_descriptors(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+}
+
+impl NsBindingName {
+    /// `AppKit.NSBindingName.target`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "target"))]
+    pub fn target(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.sendsActionOnArrowKeys`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sendsActionOnArrowKeys"))]
-    pub fn sends_action_on_arrow_keys(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSBindingName.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textColor"))]
+    pub fn text_color(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSBrowser.sendsActionOnArrowKeys`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sendsActionOnArrowKeys", set)
-    )]
-    pub fn set_sends_action_on_arrow_keys(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "title"))]
+    pub fn title(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.indexPath(forColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexPath(forColumn:)"))]
-    pub fn index_path(&self, column: isize) -> IndexPath {
-        let _ = column;
-        match self.absent {}
+    /// `AppKit.NSBindingName.toolTip`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toolTip"))]
+    pub fn tool_tip(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.isLeafItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isLeafItem(_:)"))]
-    pub fn is_leaf_item(&self, item: Option<&NsObject>) -> bool {
-        let _ = item;
-        match self.absent {}
+    /// `AppKit.NSBindingName.transparent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "transparent"))]
+    pub fn transparent(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.reloadData(forRowIndexes:inColumn:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "reloadData(forRowIndexes:inColumn:)")
-    )]
-    pub fn reload_data(&self, row_indexes: &IndexSet, column: isize) {
-        let _ = (row_indexes, column);
-        match self.absent {}
+    /// `AppKit.NSBindingName.value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "value"))]
+    pub fn value(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.scrollRowToVisible(_:inColumn:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollRowToVisible(_:inColumn:)")
-    )]
-    pub fn scroll_row_to_visible(&self, row: isize, column: isize) {
-        let _ = (row, column);
+    /// `AppKit.NSBindingName.valuePath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "valuePath"))]
+    pub fn value_path(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.valueURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "valueURL"))]
+    pub fn value_url(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.visible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "visible"))]
+    pub fn visible(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.warningValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "warningValue"))]
+    pub fn warning_value(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+}
+
+impl NsBindingName {
+    /// `AppKit.NSBindingName.width`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "width"))]
+    pub fn width(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSBindingOption`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSBindingOption"))]
+pub struct NsBindingOption {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsBindingOption {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsBrowser {
-    /// `AppKit.NSBrowser.setTitle(_:ofColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTitle(_:ofColumn:)"))]
-    pub fn set_title(&self, string: &str, column: isize) {
-        let _ = (string, column);
-        match self.absent {}
+impl NsBindingOption {
+    /// `AppKit.NSBindingOption.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsBindingOption {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.title(ofColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "title(ofColumn:)"))]
-    pub fn title(&self, column: isize) -> Option<String> {
-        let _ = column;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.pathSeparator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pathSeparator"))]
-    pub fn path_separator(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSBrowser.pathSeparator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pathSeparator", set))]
-    pub fn set_path_separator(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.setPath(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setPath(_:)"))]
-    pub fn set_path(&self, path: &str) -> bool {
-        let _ = path;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.path()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "path()"))]
-    pub fn path(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.path(toColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "path(toColumn:)"))]
-    pub fn path_to_column(&self, column: isize) -> String {
-        let _ = column;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.clickedColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clickedColumn"))]
-    pub fn clicked_column(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.clickedRow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clickedRow"))]
-    pub fn clicked_row(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.selectedColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedColumn"))]
-    pub fn selected_column(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-impl NsBrowser {
-    /// `AppKit.NSBrowser.selectedCells`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedCells"))]
-    pub fn selected_cells(&self) -> Option<Vec<NsCell>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.selectRow(_:inColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectRow(_:inColumn:)"))]
-    pub fn select_row(&self, row: isize, column: isize) {
-        let _ = (row, column);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.selectedRow(inColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectedRow(inColumn:)"))]
-    pub fn selected_row(&self, column: isize) -> isize {
-        let _ = column;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.selectionIndexPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndexPath"))]
-    pub fn selection_index_path(&self) -> Option<IndexPath> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSBrowser.selectionIndexPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndexPath", set))]
-    pub fn set_selection_index_path(&self, value: Option<&IndexPath>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.selectionIndexPaths`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndexPaths"))]
-    pub fn selection_index_paths(&self) -> Vec<IndexPath> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSBrowser.selectionIndexPaths`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndexPaths", set))]
-    pub fn set_selection_index_paths(&self, value: &[&IndexPath]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.selectRowIndexes(_:inColumn:)`.
+    /// `AppKit.NSBindingOption.allowsEditingMultipleValuesSelection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "selectRowIndexes(_:inColumn:)")
+        rydshift_tool::apple(static_property = "allowsEditingMultipleValuesSelection")
     )]
-    pub fn select_row_indexes(&self, indexes: &IndexSet, column: isize) {
-        let _ = (indexes, column);
-        match self.absent {}
+    pub fn allows_editing_multiple_values_selection(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.selectedRowIndexes(inColumn:)`.
+    /// `AppKit.NSBindingOption.allowsNullArgument`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allowsNullArgument"))]
+    pub fn allows_null_argument(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.alwaysPresentsApplicationModalAlerts`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "selectedRowIndexes(inColumn:)")
+        rydshift_tool::apple(static_property = "alwaysPresentsApplicationModalAlerts")
     )]
-    pub fn selected_row_indexes(&self, column: isize) -> Option<IndexSet> {
-        let _ = column;
-        match self.absent {}
+    pub fn always_presents_application_modal_alerts(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.reloadColumn(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadColumn(_:)"))]
-    pub fn reload_column(&self, column: isize) {
-        let _ = column;
-        match self.absent {}
+    /// `AppKit.NSBindingOption.conditionallySetsEditable`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "conditionallySetsEditable")
+    )]
+    pub fn conditionally_sets_editable(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.conditionallySetsEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "conditionallySetsEnabled")
+    )]
+    pub fn conditionally_sets_enabled(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.conditionallySetsHidden`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "conditionallySetsHidden")
+    )]
+    pub fn conditionally_sets_hidden(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.continuouslyUpdatesValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "continuouslyUpdatesValue")
+    )]
+    pub fn continuously_updates_value(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.createsSortDescriptor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "createsSortDescriptor")
+    )]
+    pub fn creates_sort_descriptor(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.deletesObjectsOnRemove`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "deletesObjectsOnRemove")
+    )]
+    pub fn deletes_objects_on_remove(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 }

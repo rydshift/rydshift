@@ -3,170 +3,242 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindow {
-    /// `AppKit.NSWindow.titlebarAccessoryViewControllers`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titlebarAccessoryViewControllers")
-    )]
-    pub fn titlebar_accessory_view_controllers(&self) -> Vec<NsTitlebarAccessoryViewController> {
+impl NsToolbarItemGroup {
+    /// `AppKit.NSToolbarItemGroup.subitems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subitems"))]
+    pub fn subitems(&self) -> Vec<NsToolbarItem> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.titlebarAccessoryViewControllers`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titlebarAccessoryViewControllers", set)
-    )]
-    pub fn set_titlebar_accessory_view_controllers(
-        &self,
-        value: &[&NsTitlebarAccessoryViewController],
-    ) {
+    /// Sets `AppKit.NSToolbarItemGroup.subitems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subitems", set))]
+    pub fn set_subitems(&self, value: &[&NsToolbarItem]) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.addTitlebarAccessoryViewController(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addTitlebarAccessoryViewController(_:)")
-    )]
-    pub fn add_titlebar_accessory_view_controller(
-        &self,
-        child_view_controller: &NsTitlebarAccessoryViewController,
-    ) {
-        let _ = child_view_controller;
+    /// `AppKit.NSToolbarItemGroup.controlRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlRepresentation"))]
+    pub fn control_representation(&self) -> NsToolbarItemGroupControlRepresentation {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.insertTitlebarAccessoryViewController(_:at:)`.
+    /// Sets `AppKit.NSToolbarItemGroup.controlRepresentation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertTitlebarAccessoryViewController(_:at:)")
+        rydshift_tool::apple(property = "controlRepresentation", set)
     )]
-    pub fn insert_titlebar_accessory_view_controller(
-        &self,
-        child_view_controller: &NsTitlebarAccessoryViewController,
-        index: isize,
-    ) {
-        let _ = (child_view_controller, index);
+    pub fn set_control_representation(&self, value: NsToolbarItemGroupControlRepresentation) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.removeTitlebarAccessoryViewController(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "removeTitlebarAccessoryViewController(at:)")
-    )]
-    pub fn remove_titlebar_accessory_view_controller(&self, index: isize) {
+    /// `AppKit.NSToolbarItemGroup.selectionMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode"))]
+    pub fn selection_mode(&self) -> NsToolbarItemGroupSelectionMode {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSToolbarItemGroup.selectionMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode", set))]
+    pub fn set_selection_mode(&self, value: NsToolbarItemGroupSelectionMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSToolbarItemGroup.selectedIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex"))]
+    pub fn selected_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSToolbarItemGroup.selectedIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex", set))]
+    pub fn set_selected_index(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSToolbarItemGroup.setSelected(_:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelected(_:at:)"))]
+    pub fn set_selected(&self, selected: bool, index: isize) {
+        let _ = (selected, index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSToolbarItemGroup.isSelected(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isSelected(at:)"))]
+    pub fn is_selected(&self, index: isize) -> bool {
         let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.representedURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedURL"))]
-    pub fn represented_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.representedURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedURL", set))]
-    pub fn set_represented_url(&self, value: Option<&Url>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.representedFilename`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedFilename"))]
-    pub fn represented_filename(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.representedFilename`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedFilename", set))]
-    pub fn set_represented_filename(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setTitleWithRepresentedFilename(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setTitleWithRepresentedFilename(_:)")
-    )]
-    pub fn set_title_with_represented_filename(&self, filename: &str) {
-        let _ = filename;
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.isExcludedFromWindowsMenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExcludedFromWindowsMenu"))]
-    pub fn is_excluded_from_windows_menu(&self) -> bool {
-        match self.absent {}
+impl NsToolbarItemGroup {
+    /// `AppKit.NSToolbarItemGroup.init(itemIdentifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(itemIdentifier:)"))]
+    pub fn with_item_identifier(
+        main: MainThread,
+        item_identifier: &NsToolbarItemIdentifier,
+    ) -> NsToolbarItemGroup {
+        let _ = item_identifier;
+        main.never()
     }
 
-    /// Sets `AppKit.NSWindow.isExcludedFromWindowsMenu`.
+    /// `AppKit.NSToolbarItemGroup.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsToolbarItemGroup {
+        main.never()
+    }
+}
+
+/// `AppKit.NSToolbarItemGroup.ControlRepresentation`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSToolbarItemGroup.ControlRepresentation")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsToolbarItemGroupControlRepresentation(pub isize);
+
+impl NsToolbarItemGroupControlRepresentation {
+    /// `AppKit.NSToolbarItemGroup.ControlRepresentation.automatic`.
+    pub const AUTOMATIC: NsToolbarItemGroupControlRepresentation =
+        NsToolbarItemGroupControlRepresentation(0);
+
+    /// `AppKit.NSToolbarItemGroup.ControlRepresentation.expanded`.
+    pub const EXPANDED: NsToolbarItemGroupControlRepresentation =
+        NsToolbarItemGroupControlRepresentation(1);
+
+    /// `AppKit.NSToolbarItemGroup.ControlRepresentation.collapsed`.
+    pub const COLLAPSED: NsToolbarItemGroupControlRepresentation =
+        NsToolbarItemGroupControlRepresentation(2);
+}
+
+/// `AppKit.NSToolbarItemGroup.SelectionMode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSToolbarItemGroup.SelectionMode")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsToolbarItemGroupSelectionMode(pub isize);
+
+impl NsToolbarItemGroupSelectionMode {
+    /// `AppKit.NSToolbarItemGroup.SelectionMode.selectOne`.
+    pub const SELECT_ONE: NsToolbarItemGroupSelectionMode = NsToolbarItemGroupSelectionMode(0);
+
+    /// `AppKit.NSToolbarItemGroup.SelectionMode.selectAny`.
+    pub const SELECT_ANY: NsToolbarItemGroupSelectionMode = NsToolbarItemGroupSelectionMode(1);
+
+    /// `AppKit.NSToolbarItemGroup.SelectionMode.momentary`.
+    pub const MOMENTARY: NsToolbarItemGroupSelectionMode = NsToolbarItemGroupSelectionMode(2);
+}
+
+/// `AppKit.NSToolbarItem.Identifier`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSToolbarItem.Identifier")
+)]
+pub struct NsToolbarItemIdentifier {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsToolbarItemIdentifier {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsToolbarItemIdentifier {
+    /// `AppKit.NSToolbarItem.Identifier.space`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "space", main_actor))]
+    pub fn space(main: MainThread) -> NsToolbarItemIdentifier {
+        main.never()
+    }
+
+    /// `AppKit.NSToolbarItem.Identifier.flexibleSpace`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isExcludedFromWindowsMenu", set)
+        rydshift_tool::apple(static_property = "flexibleSpace", main_actor)
     )]
-    pub fn set_is_excluded_from_windows_menu(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    pub fn flexible_space(main: MainThread) -> NsToolbarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.contentView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentView"))]
-    pub fn content_view(&self) -> Option<NsView> {
-        match self.absent {}
+    /// `AppKit.NSToolbarItem.Identifier.showColors`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "showColors", main_actor)
+    )]
+    pub fn show_colors(main: MainThread) -> NsToolbarItemIdentifier {
+        main.never()
     }
 
-    /// Sets `AppKit.NSWindow.contentView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentView", set))]
-    pub fn set_content_view(&self, value: Option<&NsView>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSToolbarItem.Identifier.showFonts`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "showFonts", main_actor)
+    )]
+    pub fn show_fonts(main: MainThread) -> NsToolbarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.windowNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowNumber"))]
-    pub fn window_number(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSToolbarItem.Identifier.print`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "print", main_actor))]
+    pub fn print(main: MainThread) -> NsToolbarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.styleMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "styleMask"))]
-    pub fn style_mask(&self) -> NsWindowStyleMask {
-        match self.absent {}
+    /// `AppKit.NSToolbarItem.Identifier.toggleSidebar`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "toggleSidebar", main_actor)
+    )]
+    pub fn toggle_sidebar(main: MainThread) -> NsToolbarItemIdentifier {
+        main.never()
     }
 
-    /// Sets `AppKit.NSWindow.styleMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "styleMask", set))]
-    pub fn set_style_mask(&self, value: &NsWindowStyleMask) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSToolbarItem.Identifier.toggleInspector`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "toggleInspector", main_actor)
+    )]
+    pub fn toggle_inspector(main: MainThread) -> NsToolbarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.fieldEditor(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fieldEditor(_:for:)"))]
-    pub fn field_editor(&self, create_flag: bool, object: Option<&NsObject>) -> Option<NsText> {
-        let _ = (create_flag, object);
-        match self.absent {}
+    /// `AppKit.NSToolbarItem.Identifier.cloudSharing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "cloudSharing", main_actor)
+    )]
+    pub fn cloud_sharing(main: MainThread) -> NsToolbarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.endEditing(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endEditing(for:)"))]
-    pub fn end_editing(&self, object: Option<&NsObject>) {
-        let _ = object;
-        match self.absent {}
+    /// `AppKit.NSToolbarItem.Identifier.writingToolsItemIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "writingToolsItemIdentifier",
+            main_actor,
+            available = "macOS 15.2"
+        )
+    )]
+    pub fn writing_tools_item_identifier(
+        main: MainThread,
+        since: SinceMacos15_2,
+    ) -> NsToolbarItemIdentifier {
+        let _ = since;
+        main.never()
     }
 
-    /// `AppKit.NSWindow.constrainFrameRect(_:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "constrainFrameRect(_:to:)"))]
-    pub fn constrain_frame_rect(&self, frame_rect: CgRect, screen: Option<&NsScreen>) -> CgRect {
-        let _ = (frame_rect, screen);
-        match self.absent {}
+    /// `AppKit.NSToolbarItem.Identifier.sidebarTrackingSeparator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "sidebarTrackingSeparator", main_actor)
+    )]
+    pub fn sidebar_tracking_separator(main: MainThread) -> NsToolbarItemIdentifier {
+        main.never()
     }
 }

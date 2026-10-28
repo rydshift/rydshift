@@ -3,226 +3,211 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindow {
-    /// `AppKit.NSWindow.setAccessibilitySortDirection(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySortDirection(_:)")
-    )]
-    pub fn set_accessibility_sort_direction(
-        &self,
-        accessibility_sort_direction: NsAccessibilitySortDirection,
-    ) {
-        let _ = accessibility_sort_direction;
+impl NsView {
+    /// `AppKit.NSView.rotate(byDegrees:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rotate(byDegrees:)"))]
+    pub fn rotate(&self, angle: f64) {
+        let _ = angle;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityRowHeaderUIElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRowHeaderUIElements(_:)")
-    )]
-    pub fn set_accessibility_row_header_ui_elements(
-        &self,
-        accessibility_row_header_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_row_header_ui_elements;
+    /// `AppKit.NSView.bounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
+    pub fn bounds(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilitySelectedCells(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelectedCells(_:)")
-    )]
-    pub fn set_accessibility_selected_cells(
-        &self,
-        accessibility_selected_cells: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_selected_cells;
+    /// Sets `AppKit.NSView.bounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds", set))]
+    pub fn set_bounds(&self, value: CgRect) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityVisibleCells(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVisibleCells(_:)")
-    )]
-    pub fn set_accessibility_visible_cells(
-        &self,
-        accessibility_visible_cells: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_visible_cells;
+    /// `AppKit.NSView.isFlipped`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFlipped"))]
+    pub fn is_flipped(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityColumnHeaderUIElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityColumnHeaderUIElements(_:)")
-    )]
-    pub fn set_accessibility_column_header_ui_elements(
-        &self,
-        accessibility_column_header_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_column_header_ui_elements;
+    /// `AppKit.NSView.isRotatedFromBase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRotatedFromBase"))]
+    pub fn is_rotated_from_base(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityRowIndexRange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityRowIndexRange()")
-    )]
-    pub fn accessibility_row_index_range(&self) -> NsRange {
+    /// `AppKit.NSView.isRotatedOrScaledFromBase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRotatedOrScaledFromBase"))]
+    pub fn is_rotated_or_scaled_from_base(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityRowIndexRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRowIndexRange(_:)")
-    )]
-    pub fn set_accessibility_row_index_range(&self, accessibility_row_index_range: NsRange) {
-        let _ = accessibility_row_index_range;
+    /// `AppKit.NSView.isOpaque`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque"))]
+    pub fn is_opaque(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityColumnIndexRange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityColumnIndexRange()")
-    )]
-    pub fn accessibility_column_index_range(&self) -> NsRange {
+    /// `AppKit.NSView.convert(_:from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:from:)"))]
+    pub fn convert_from_cg_point(&self, point: CgPoint, view: Option<&NsView>) -> CgPoint {
+        let _ = (point, view);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityColumnIndexRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityColumnIndexRange(_:)")
-    )]
-    pub fn set_accessibility_column_index_range(&self, accessibility_column_index_range: NsRange) {
-        let _ = accessibility_column_index_range;
+    /// `AppKit.NSView.convert(_:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:to:)"))]
+    pub fn convert_to_cg_point(&self, point: CgPoint, view: Option<&NsView>) -> CgPoint {
+        let _ = (point, view);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityInsertionPointLineNumber()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityInsertionPointLineNumber()")
-    )]
-    pub fn accessibility_insertion_point_line_number(&self) -> isize {
+    /// `AppKit.NSView.convert(_:from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:from:)"))]
+    pub fn convert_from_cg_size(&self, size: CgSize, view: Option<&NsView>) -> CgSize {
+        let _ = (size, view);
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.setAccessibilityInsertionPointLineNumber(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityInsertionPointLineNumber(_:)")
-    )]
-    pub fn set_accessibility_insertion_point_line_number(
-        &self,
-        accessibility_insertion_point_line_number: isize,
-    ) {
-        let _ = accessibility_insertion_point_line_number;
+impl NsView {
+    /// `AppKit.NSView.convert(_:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:to:)"))]
+    pub fn convert_to_cg_size(&self, size: CgSize, view: Option<&NsView>) -> CgSize {
+        let _ = (size, view);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilitySharedCharacterRange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilitySharedCharacterRange()")
-    )]
-    pub fn accessibility_shared_character_range(&self) -> NsRange {
+    /// `AppKit.NSView.convert(_:from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:from:)"))]
+    pub fn convert_from_cg_rect(&self, rect: CgRect, view: Option<&NsView>) -> CgRect {
+        let _ = (rect, view);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilitySharedCharacterRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySharedCharacterRange(_:)")
-    )]
-    pub fn set_accessibility_shared_character_range(
-        &self,
-        accessibility_shared_character_range: NsRange,
-    ) {
-        let _ = accessibility_shared_character_range;
+    /// `AppKit.NSView.convert(_:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:to:)"))]
+    pub fn convert_to_cg_rect(&self, rect: CgRect, view: Option<&NsView>) -> CgRect {
+        let _ = (rect, view);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilitySharedTextUIElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySharedTextUIElements(_:)")
-    )]
-    pub fn set_accessibility_shared_text_ui_elements(
-        &self,
-        accessibility_shared_text_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_shared_text_ui_elements;
+    /// `AppKit.NSView.centerScanRect(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "centerScanRect(_:)"))]
+    pub fn center_scan_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityVisibleCharacterRange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityVisibleCharacterRange()")
-    )]
-    pub fn accessibility_visible_character_range(&self) -> NsRange {
+    /// `AppKit.NSView.convertToBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToBacking(_:)"))]
+    pub fn convert_to_backing_cg_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityVisibleCharacterRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVisibleCharacterRange(_:)")
-    )]
-    pub fn set_accessibility_visible_character_range(
-        &self,
-        accessibility_visible_character_range: NsRange,
-    ) {
-        let _ = accessibility_visible_character_range;
+    /// `AppKit.NSView.convertFromBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromBacking(_:)"))]
+    pub fn convert_from_backing_cg_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityNumberOfCharacters()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityNumberOfCharacters()")
-    )]
-    pub fn accessibility_number_of_characters(&self) -> isize {
+    /// `AppKit.NSView.convertToBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToBacking(_:)"))]
+    pub fn convert_to_backing_cg_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityNumberOfCharacters(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityNumberOfCharacters(_:)")
-    )]
-    pub fn set_accessibility_number_of_characters(
-        &self,
-        accessibility_number_of_characters: isize,
-    ) {
-        let _ = accessibility_number_of_characters;
+    /// `AppKit.NSView.convertFromBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromBacking(_:)"))]
+    pub fn convert_from_backing_cg_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilitySelectedText()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilitySelectedText()"))]
-    pub fn accessibility_selected_text(&self) -> Option<String> {
+    /// `AppKit.NSView.convertToBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToBacking(_:)"))]
+    pub fn convert_to_backing_cg_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilitySelectedText(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelectedText(_:)")
-    )]
-    pub fn set_accessibility_selected_text(&self, accessibility_selected_text: Option<&str>) {
-        let _ = accessibility_selected_text;
+    /// `AppKit.NSView.convertFromBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromBacking(_:)"))]
+    pub fn convert_from_backing_cg_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
+        match self.absent {}
+    }
+}
+
+impl NsView {
+    /// `AppKit.NSView.convertToLayer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToLayer(_:)"))]
+    pub fn convert_to_layer_cg_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertFromLayer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromLayer(_:)"))]
+    pub fn convert_from_layer_cg_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertToLayer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToLayer(_:)"))]
+    pub fn convert_to_layer_cg_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertFromLayer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromLayer(_:)"))]
+    pub fn convert_from_layer_cg_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertToLayer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToLayer(_:)"))]
+    pub fn convert_to_layer_cg_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertFromLayer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromLayer(_:)"))]
+    pub fn convert_from_layer_cg_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.canDrawConcurrently`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canDrawConcurrently"))]
+    pub fn can_draw_concurrently(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.canDrawConcurrently`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canDrawConcurrently", set))]
+    pub fn set_can_draw_concurrently(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setNeedsDisplay(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsDisplay(_:)"))]
+    pub fn set_needs_display_cg_rect(&self, invalid_rect: CgRect) {
+        let _ = invalid_rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.needsDisplay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsDisplay"))]
+    pub fn needs_display(&self) -> bool {
         match self.absent {}
     }
 }

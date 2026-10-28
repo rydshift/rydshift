@@ -3,184 +3,197 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsColorPanel {
-    /// Sets `AppKit.NSColorPanel.showsAlpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsAlpha", set))]
-    pub fn set_shows_alpha(&self, value: bool) {
+impl NsCollectionViewItem {
+    /// `AppKit.NSCollectionViewItem.collectionView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionView"))]
+    pub fn collection_view(&self) -> Option<NsCollectionView> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewItem.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
+    pub fn is_selected(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCollectionViewItem.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
+    pub fn set_is_selected(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSColorPanel.mode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mode"))]
-    pub fn mode(&self) -> NsColorPanelMode {
+    /// `AppKit.NSCollectionViewItem.highlightState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightState"))]
+    pub fn highlight_state(&self) -> NsCollectionViewItemHighlightState {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSColorPanel.mode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mode", set))]
-    pub fn set_mode(&self, value: NsColorPanelMode) {
+    /// Sets `AppKit.NSCollectionViewItem.highlightState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightState", set))]
+    pub fn set_highlight_state(&self, value: NsCollectionViewItemHighlightState) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSColorPanel.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
-    pub fn color(&self) -> NsColor {
+    /// `AppKit.NSCollectionViewItem.imageView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageView"))]
+    pub fn image_view(&self) -> Option<NsImageView> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSColorPanel.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
-    pub fn set_color(&self, value: &NsColor) {
+    /// Sets `AppKit.NSCollectionViewItem.imageView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageView", set))]
+    pub fn set_image_view(&self, value: Option<&NsImageView>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSColorPanel.alpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha"))]
-    pub fn alpha(&self) -> f64 {
+    /// `AppKit.NSCollectionViewItem.textField`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textField"))]
+    pub fn text_field(&self) -> Option<NsTextField> {
         match self.absent {}
     }
 
-    /// `AppKit.NSColorPanel.setTarget(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTarget(_:)"))]
-    pub fn set_target(&self, target: Option<&NsObject>) {
-        let _ = target;
+    /// Sets `AppKit.NSCollectionViewItem.textField`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textField", set))]
+    pub fn set_text_field(&self, value: Option<&NsTextField>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSColorPanel.attachColorList(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attachColorList(_:)"))]
-    pub fn attach_color_list(&self, color_list: &NsColorList) {
-        let _ = color_list;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColorPanel.detachColorList(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "detachColorList(_:)"))]
-    pub fn detach_color_list(&self, color_list: &NsColorList) {
-        let _ = color_list;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColorPanel.maximumLinearExposure`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "maximumLinearExposure", available = "macOS 26.0")
-    )]
-    pub fn maximum_linear_exposure(&self, since: SinceMacos26_0) -> f64 {
-        let _ = since;
+    /// `AppKit.NSCollectionViewItem.draggingImageComponents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingImageComponents"))]
+    pub fn dragging_image_components(&self) -> Vec<NsDraggingImageComponent> {
         match self.absent {}
     }
 }
 
-impl NsColorPanel {
-    /// Sets `AppKit.NSColorPanel.maximumLinearExposure`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "maximumLinearExposure", set, available = "macOS 26.0")
-    )]
-    pub fn set_maximum_linear_exposure(&self, since: SinceMacos26_0, value: f64) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColorPanel.colorDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "colorDidChangeNotification")
-    )]
-    pub fn color_did_change_notification(main: MainThread) -> NsNotificationName {
+impl NsCollectionViewItem {
+    /// `AppKit.NSCollectionViewItem.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsCollectionViewItem> {
+        let _ = coder;
         main.never()
     }
 
-    /// `AppKit.NSColorPanel.init(contentRect:styleMask:backing:defer:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:)")
-    )]
-    pub fn with_content_rect_style_mask_backing_defer(
-        main: MainThread,
-        content_rect: CgRect,
-        style: &NsWindowStyleMask,
-        backing_store_type: NsWindowBackingStoreType,
-        flag: bool,
-    ) -> NsColorPanel {
-        let _ = (content_rect, style, backing_store_type, flag);
-        main.never()
-    }
-
-    /// `AppKit.NSColorPanel.init(contentRect:styleMask:backing:defer:screen:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:screen:)")
-    )]
-    pub fn with_content_rect_style_mask_backing_defer_screen(
-        main: MainThread,
-        content_rect: CgRect,
-        style: &NsWindowStyleMask,
-        backing_store_type: NsWindowBackingStoreType,
-        flag: bool,
-        screen: Option<&NsScreen>,
-    ) -> NsColorPanel {
-        let _ = (content_rect, style, backing_store_type, flag, screen);
-        main.never()
-    }
-
-    /// `AppKit.NSColorPanel.init(contentViewController:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentViewController:)"))]
-    pub fn with_content_view_controller(
-        main: MainThread,
-        content_view_controller: &NsViewController,
-    ) -> NsColorPanel {
-        let _ = content_view_controller;
-        main.never()
-    }
-
-    /// `AppKit.NSColorPanel.init()`.
+    /// `AppKit.NSCollectionViewItem.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsColorPanel {
+    pub fn new(main: MainThread) -> NsCollectionViewItem {
         main.never()
+    }
+
+    /// `AppKit.NSCollectionViewItem.prepareForReuse()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepareForReuse()"))]
+    pub fn prepare_for_reuse(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewItem.apply(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "apply(_:)"))]
+    pub fn apply(&self, layout_attributes: &NsCollectionViewLayoutAttributes) {
+        let _ = layout_attributes;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewItem.willTransition(from:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willTransition(from:to:)"))]
+    pub fn will_transition(
+        &self,
+        old_layout: &NsCollectionViewLayout,
+        new_layout: &NsCollectionViewLayout,
+    ) {
+        let _ = (old_layout, new_layout);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewItem.didTransition(from:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didTransition(from:to:)"))]
+    pub fn did_transition(
+        &self,
+        old_layout: &NsCollectionViewLayout,
+        new_layout: &NsCollectionViewLayout,
+    ) {
+        let _ = (old_layout, new_layout);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewItem.preferredLayoutAttributesFitting(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "preferredLayoutAttributesFitting(_:)")
+    )]
+    pub fn preferred_layout_attributes_fitting(
+        &self,
+        layout_attributes: &NsCollectionViewLayoutAttributes,
+    ) -> NsCollectionViewLayoutAttributes {
+        let _ = layout_attributes;
+        match self.absent {}
     }
 }
 
-/// `AppKit.NSColorPanel.Mode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSColorPanel.Mode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsColorPanelMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "gray"))]
-    Gray,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "RGB"))]
-    Rgb,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "CMYK"))]
-    Cmyk,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "HSB"))]
-    Hsb,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "customPalette"))]
-    CustomPalette,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "colorList"))]
-    ColorList,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "wheel"))]
-    Wheel,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "crayon"))]
-    Crayon,
-}
-
-/// `AppKit.NSColorPanel.Options`.
+/// `AppKit.NSCollectionViewItem.HighlightState`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSColorPanel.Options")
+    rydshift_tool::apple(raw = "AppKit.NSCollectionViewItem.HighlightState")
 )]
-pub struct NsColorPanelOptions {
-    pub(crate) absent: Absent,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsCollectionViewItemHighlightState(pub isize);
+
+impl NsCollectionViewItemHighlightState {
+    /// `AppKit.NSCollectionViewItem.HighlightState.none`.
+    pub const NONE: NsCollectionViewItemHighlightState = NsCollectionViewItemHighlightState(0);
+
+    /// `AppKit.NSCollectionViewItem.HighlightState.forSelection`.
+    pub const FOR_SELECTION: NsCollectionViewItemHighlightState =
+        NsCollectionViewItemHighlightState(1);
+
+    /// `AppKit.NSCollectionViewItem.HighlightState.forDeselection`.
+    pub const FOR_DESELECTION: NsCollectionViewItemHighlightState =
+        NsCollectionViewItemHighlightState(2);
+
+    /// `AppKit.NSCollectionViewItem.HighlightState.asDropTarget`.
+    pub const AS_DROP_TARGET: NsCollectionViewItemHighlightState =
+        NsCollectionViewItemHighlightState(3);
 }
 
-impl Clone for NsColorPanelOptions {
+/// `AppKit.NSCollectionViewLayout`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSCollectionViewLayout", main_actor)
+)]
+pub struct NsCollectionViewLayout {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsCollectionViewLayout {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsCollectionViewLayout {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSCollectionViewLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsCollectionViewLayout> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsCollectionViewLayout) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

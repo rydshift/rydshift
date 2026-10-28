@@ -71,46 +71,59 @@ impl UiMenuSystem {
 }
 
 /// `UIKit.UIModalPresentationStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIModalPresentationStyle")
-)]
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIModalPresentationStyle"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiModalPresentationStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fullScreen"))]
-    FullScreen,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pageSheet"))]
-    PageSheet,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "formSheet"))]
-    FormSheet,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "currentContext"))]
-    CurrentContext,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "custom"))]
-    Custom,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "overFullScreen"))]
-    OverFullScreen,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "overCurrentContext"))]
-    OverCurrentContext,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "popover"))]
-    Popover,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
+pub struct UiModalPresentationStyle(pub isize);
+
+impl UiModalPresentationStyle {
+    /// `UIKit.UIModalPresentationStyle.fullScreen`.
+    pub const FULL_SCREEN: UiModalPresentationStyle = UiModalPresentationStyle(0);
+
+    /// `UIKit.UIModalPresentationStyle.pageSheet`.
+    pub const PAGE_SHEET: UiModalPresentationStyle = UiModalPresentationStyle(1);
+
+    /// `UIKit.UIModalPresentationStyle.formSheet`.
+    pub const FORM_SHEET: UiModalPresentationStyle = UiModalPresentationStyle(2);
+
+    /// `UIKit.UIModalPresentationStyle.currentContext`.
+    pub const CURRENT_CONTEXT: UiModalPresentationStyle = UiModalPresentationStyle(3);
+
+    /// `UIKit.UIModalPresentationStyle.custom`.
+    pub const CUSTOM: UiModalPresentationStyle = UiModalPresentationStyle(4);
+
+    /// `UIKit.UIModalPresentationStyle.overFullScreen`.
+    pub const OVER_FULL_SCREEN: UiModalPresentationStyle = UiModalPresentationStyle(5);
+
+    /// `UIKit.UIModalPresentationStyle.overCurrentContext`.
+    pub const OVER_CURRENT_CONTEXT: UiModalPresentationStyle = UiModalPresentationStyle(6);
+
+    /// `UIKit.UIModalPresentationStyle.popover`.
+    pub const POPOVER: UiModalPresentationStyle = UiModalPresentationStyle(7);
+
+    /// `UIKit.UIModalPresentationStyle.none`.
+    pub const NONE: UiModalPresentationStyle = UiModalPresentationStyle(-1);
+
+    /// `UIKit.UIModalPresentationStyle.automatic`.
+    pub const AUTOMATIC: UiModalPresentationStyle = UiModalPresentationStyle(-2);
 }
 
 /// `UIKit.UIModalTransitionStyle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIModalTransitionStyle"))]
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIModalTransitionStyle"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiModalTransitionStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "coverVertical"))]
-    CoverVertical,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "flipHorizontal"))]
-    FlipHorizontal,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "crossDissolve"))]
-    CrossDissolve,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "partialCurl"))]
-    PartialCurl,
+pub struct UiModalTransitionStyle(pub isize);
+
+impl UiModalTransitionStyle {
+    /// `UIKit.UIModalTransitionStyle.coverVertical`.
+    pub const COVER_VERTICAL: UiModalTransitionStyle = UiModalTransitionStyle(0);
+
+    /// `UIKit.UIModalTransitionStyle.flipHorizontal`.
+    pub const FLIP_HORIZONTAL: UiModalTransitionStyle = UiModalTransitionStyle(1);
+
+    /// `UIKit.UIModalTransitionStyle.crossDissolve`.
+    pub const CROSS_DISSOLVE: UiModalTransitionStyle = UiModalTransitionStyle(2);
+
+    /// `UIKit.UIModalTransitionStyle.partialCurl`.
+    pub const PARTIAL_CURL: UiModalTransitionStyle = UiModalTransitionStyle(3);
 }
 
 /// `UIKit.UIMotionEffect`.
@@ -172,53 +185,6 @@ impl UiMotionEffect {
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIMotionEffectGroup`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIMotionEffectGroup", main_actor)
-)]
-pub struct UiMotionEffectGroup {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiMotionEffectGroup {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiMotionEffectGroup {
-    /// The value as a `UIKit.UIMotionEffect`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_motion_effect(&self) -> UiMotionEffect {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIMotionEffectGroup`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiMotionEffectGroup> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiMotionEffectGroup) -> bool {
-        let _ = other;
         match self.absent {}
     }
 }

@@ -2,6 +2,7 @@
 
 mod call;
 mod conversion;
+mod protocol;
 
 use rustc_hir::def_id::DefId;
 use rustc_infer::infer::TyCtxtInferExt;
@@ -24,13 +25,18 @@ impl Resolver<'_> {
             path,
             isolation: Isolation::MainActor,
             ..
+        }
+        | SwiftHostType::Existential {
+            path,
+            isolation: Isolation::MainActor,
+            ..
         } = &kind
             && self.is_send(def_id)
         {
             self.error(
                 span,
                 format!(
-                    "rydshift: `{}` is a class of the main actor, which no other thread may hold, and `{}` is `Send`",
+                    "rydshift: `{}` is of the main actor, which no other thread may hold, and `{}` is `Send`",
                     path.written(),
                     self.tcx.def_path_str(def_id)
                 ),

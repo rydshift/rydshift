@@ -4,6 +4,85 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl Date {
+    /// `Foundation.Date.ISO8601Format(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ISO8601Format(_:)"))]
+    pub fn iso8601_format(&self, style: &DateIso8601FormatStyle) -> String {
+        let _ = style;
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.formatted(date:time:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formatted(date:time:)"))]
+    pub fn formatted_date_time(
+        &self,
+        date: &DateFormatStyleDateStyle,
+        time: &DateFormatStyleTimeStyle,
+    ) -> String {
+        let _ = (date, time);
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.formatted()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formatted()"))]
+    pub fn formatted(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.timeIntervalBetween1970AndReferenceDate`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "timeIntervalBetween1970AndReferenceDate")
+    )]
+    pub fn time_interval_between1970_and_reference_date(platform: Platform) -> f64 {
+        platform.never()
+    }
+
+    /// `Foundation.Date.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> Date {
+        platform.never()
+    }
+
+    /// `Foundation.Date.init(timeIntervalSinceNow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(timeIntervalSinceNow:)"))]
+    pub fn with_time_interval_since_now(platform: Platform, time_interval_since_now: f64) -> Date {
+        let _ = time_interval_since_now;
+        platform.never()
+    }
+
+    /// `Foundation.Date.init(timeIntervalSince1970:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(timeIntervalSince1970:)"))]
+    pub fn with_time_interval_since1970(platform: Platform, time_interval_since_1970: f64) -> Date {
+        let _ = time_interval_since_1970;
+        platform.never()
+    }
+
+    /// `Foundation.Date.init(timeInterval:since:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(timeInterval:since:)"))]
+    pub fn with_time_interval_since(platform: Platform, time_interval: f64, date: &Date) -> Date {
+        let _ = (time_interval, date);
+        platform.never()
+    }
+
+    /// `Foundation.Date.init(timeIntervalSinceReferenceDate:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(timeIntervalSinceReferenceDate:)")
+    )]
+    pub fn with_time_interval_since_reference_date(platform: Platform, ti: f64) -> Date {
+        let _ = ti;
+        platform.never()
+    }
+
+    /// `Foundation.Date.timeIntervalSince(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "timeIntervalSince(_:)"))]
+    pub fn time_interval_since(&self, date: &Date) -> f64 {
+        let _ = date;
+        match self.absent {}
+    }
+}
+
+impl Date {
     /// `Foundation.Date.timeIntervalSinceNow`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeIntervalSinceNow"))]
     pub fn time_interval_since_now(&self) -> f64 {
@@ -109,76 +188,6 @@ pub struct DateAnchoredRelativeFormatStyle {
 impl Clone for DateAnchoredRelativeFormatStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl DateAnchoredRelativeFormatStyle {
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.anchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchor"))]
-    pub fn anchor(&self) -> Date {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Date.AnchoredRelativeFormatStyle.anchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchor", set))]
-    pub fn set_anchor(&mut self, value: &Date) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.presentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentation"))]
-    pub fn presentation(&self) -> DateRelativeFormatStylePresentation {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Date.AnchoredRelativeFormatStyle.presentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentation", set))]
-    pub fn set_presentation(&mut self, value: &DateRelativeFormatStylePresentation) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.unitsStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle"))]
-    pub fn units_style(&self) -> DateRelativeFormatStyleUnitsStyle {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Date.AnchoredRelativeFormatStyle.unitsStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle", set))]
-    pub fn set_units_style(&mut self, value: &DateRelativeFormatStyleUnitsStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.capitalizationContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capitalizationContext"))]
-    pub fn capitalization_context(&self) -> FormatStyleCapitalizationContext {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Date.AnchoredRelativeFormatStyle.capitalizationContext`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "capitalizationContext", set)
-    )]
-    pub fn set_capitalization_context(&mut self, value: &FormatStyleCapitalizationContext) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Locale {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Date.AnchoredRelativeFormatStyle.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&mut self, value: &Locale) {
-        let _ = value;
         match self.absent {}
     }
 }

@@ -3,192 +3,187 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCalendarView {
-    /// `UIKit.UICalendarView.availableDateRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availableDateRange"))]
-    pub fn available_date_range(&self) -> DateInterval {
-        match self.absent {}
+impl UiBezierPath {
+    /// `UIKit.UIBezierPath.init(rect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rect:)"))]
+    pub fn with_rect(platform: Platform, rect: CgRect) -> UiBezierPath {
+        let _ = rect;
+        platform.never()
     }
 
-    /// Sets `UIKit.UICalendarView.availableDateRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availableDateRange", set))]
-    pub fn set_available_date_range(&self, value: &DateInterval) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIBezierPath.init(ovalIn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(ovalIn:)"))]
+    pub fn with_oval_in(platform: Platform, rect: CgRect) -> UiBezierPath {
+        let _ = rect;
+        platform.never()
     }
 
-    /// `UIKit.UICalendarView.visibleDateComponents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibleDateComponents"))]
-    pub fn visible_date_components(&self) -> DateComponents {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICalendarView.visibleDateComponents`.
+    /// `UIKit.UIBezierPath.init(roundedRect:cornerRadius:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "visibleDateComponents", set)
+        rydshift_tool::apple(init = "init(roundedRect:cornerRadius:)")
     )]
-    pub fn set_visible_date_components(&self, value: &DateComponents) {
-        let _ = value;
-        match self.absent {}
+    pub fn with_rounded_rect_corner_radius(
+        platform: Platform,
+        rect: CgRect,
+        corner_radius: f64,
+    ) -> UiBezierPath {
+        let _ = (rect, corner_radius);
+        platform.never()
     }
 
-    /// `UIKit.UICalendarView.setVisibleDateComponents(_:animated:)`.
+    /// `UIKit.UIBezierPath.init(roundedRect:byRoundingCorners:cornerRadii:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setVisibleDateComponents(_:animated:)")
+        rydshift_tool::apple(init = "init(roundedRect:byRoundingCorners:cornerRadii:)")
     )]
-    pub fn set_visible_date_components_animated(
-        &self,
-        date_components: &DateComponents,
-        animated: bool,
-    ) {
-        let _ = (date_components, animated);
-        match self.absent {}
+    pub fn with_rounded_rect_by_rounding_corners_corner_radii(
+        platform: Platform,
+        rect: CgRect,
+        corners: UiRectCorner,
+        corner_radii: CgSize,
+    ) -> UiBezierPath {
+        let _ = (rect, corners, corner_radii);
+        platform.never()
     }
 
-    /// `UIKit.UICalendarView.wantsDateDecorations`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsDateDecorations"))]
-    pub fn wants_date_decorations(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICalendarView.wantsDateDecorations`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsDateDecorations", set))]
-    pub fn set_wants_date_decorations(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICalendarView.reloadDecorations(forDateComponents:animated:)`.
+    /// `UIKit.UIBezierPath.init(arcCenter:radius:startAngle:endAngle:clockwise:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "reloadDecorations(forDateComponents:animated:)")
+        rydshift_tool::apple(init = "init(arcCenter:radius:startAngle:endAngle:clockwise:)")
     )]
-    pub fn reload_decorations(&self, dates: &[&DateComponents], animated: bool) {
-        let _ = (dates, animated);
-        match self.absent {}
+    pub fn with_arc_center_radius_start_angle_end_angle_clockwise(
+        platform: Platform,
+        center: CgPoint,
+        radius: f64,
+        start_angle: f64,
+        end_angle: f64,
+        clockwise: bool,
+    ) -> UiBezierPath {
+        let _ = (center, radius, start_angle, end_angle, clockwise);
+        platform.never()
     }
 
-    /// `UIKit.UICalendarView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiCalendarView {
-        let _ = frame;
-        main.never()
+    /// `UIKit.UIBezierPath.init(cgPath:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgPath:)"))]
+    pub fn with_cg_path(platform: Platform, cg_path: &CgPath) -> UiBezierPath {
+        let _ = cg_path;
+        platform.never()
     }
 
-    /// `UIKit.UICalendarView.init(coder:)`.
+    /// `UIKit.UIBezierPath.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiBezierPath {
+        platform.never()
+    }
+
+    /// `UIKit.UIBezierPath.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCalendarView> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UiBezierPath> {
         let _ = coder;
-        main.never()
+        platform.never()
     }
-}
 
-impl UiCalendarView {
-    /// `UIKit.UICalendarView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCalendarView {
-        main.never()
+    /// `UIKit.UIBezierPath.cgPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgPath"))]
+    pub fn cg_path(&self) -> CgPath {
+        match self.absent {}
     }
-}
 
-/// `UIKit.UICalendarView.Decoration`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UICalendarView.Decoration", main_actor)
-)]
-pub struct UiCalendarViewDecoration {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiCalendarViewDecoration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// Sets `UIKit.UIBezierPath.cgPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgPath", set))]
+    pub fn set_cg_path(&self, value: &CgPath) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiCalendarViewDecoration {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl UiBezierPath {
+    /// `UIKit.UIBezierPath.move(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "move(to:)"))]
+    pub fn move_(&self, point: CgPoint) {
+        let _ = point;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UICalendarView.Decoration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiCalendarViewDecoration> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiCalendarViewDecoration) -> bool {
-        let _ = other;
+    /// `UIKit.UIBezierPath.addLine(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addLine(to:)"))]
+    pub fn add_line(&self, point: CgPoint) {
+        let _ = point;
         match self.absent {}
     }
-}
 
-impl UiCalendarViewDecoration {
-    /// `UIKit.UICalendarView.Decoration.default(color:size:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "default(color:size:)"))]
-    pub fn default(
-        main: MainThread,
-        color: Option<&UiColor>,
-        size: UiCalendarViewDecorationSize,
-    ) -> UiCalendarViewDecoration {
-        let _ = (color, size);
-        main.never()
-    }
-
-    /// `UIKit.UICalendarView.Decoration.image(_:color:size:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "image(_:color:size:)"))]
-    pub fn image(
-        main: MainThread,
-        image: Option<&UiImage>,
-        color: Option<&UiColor>,
-        size: UiCalendarViewDecorationSize,
-    ) -> UiCalendarViewDecoration {
-        let _ = (image, color, size);
-        main.never()
-    }
-
-    /// `UIKit.UICalendarView.Decoration.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCalendarViewDecoration {
-        main.never()
-    }
-
-    /// `UIKit.UICalendarView.Decoration.customView(_:)`.
+    /// `UIKit.UIBezierPath.addCurve(to:controlPoint1:controlPoint2:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "customView(_:)", callback = "main")
+        rydshift_tool::apple(method = "addCurve(to:controlPoint1:controlPoint2:)")
     )]
-    pub fn custom_view(
-        main: MainThread,
-        custom_view_provider: Box<dyn FnMut() -> UiView>,
-    ) -> UiCalendarViewDecoration {
-        let _ = custom_view_provider;
-        main.never()
+    pub fn add_curve(
+        &self,
+        end_point: CgPoint,
+        control_point_1: CgPoint,
+        control_point_2: CgPoint,
+    ) {
+        let _ = (end_point, control_point_1, control_point_2);
+        match self.absent {}
     }
-}
 
-/// `UIKit.UICalendarView.DecorationSize`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UICalendarView.DecorationSize")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiCalendarViewDecorationSize {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "small"))]
-    Small,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
-    Medium,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "large"))]
-    Large,
+    /// `UIKit.UIBezierPath.addQuadCurve(to:controlPoint:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addQuadCurve(to:controlPoint:)")
+    )]
+    pub fn add_quad_curve(&self, end_point: CgPoint, control_point: CgPoint) {
+        let _ = (end_point, control_point);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.addArc(withCenter:radius:startAngle:endAngle:clockwise:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addArc(withCenter:radius:startAngle:endAngle:clockwise:)")
+    )]
+    pub fn add_arc(
+        &self,
+        center: CgPoint,
+        radius: f64,
+        start_angle: f64,
+        end_angle: f64,
+        clockwise: bool,
+    ) {
+        let _ = (center, radius, start_angle, end_angle, clockwise);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.close()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
+    pub fn close(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.removeAllPoints()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllPoints()"))]
+    pub fn remove_all_points(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.append(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "append(_:)"))]
+    pub fn append(&self, bezier_path: &UiBezierPath) {
+        let _ = bezier_path;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.reversing()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reversing()"))]
+    pub fn reversing(&self) -> UiBezierPath {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBezierPath.apply(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "apply(_:)"))]
+    pub fn apply(&self, transform: CgAffineTransform) {
+        let _ = transform;
+        match self.absent {}
+    }
 }

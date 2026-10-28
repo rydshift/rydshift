@@ -3,190 +3,211 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsToolbar {
-    /// `AppKit.NSToolbar.selectedItemIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItemIdentifier"))]
-    pub fn selected_item_identifier(&self) -> Option<NsToolbarItemIdentifier> {
+impl NsTextField {
+    /// `AppKit.NSTextField.placeholderString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholderString"))]
+    pub fn placeholder_string(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSToolbar.selectedItemIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "selectedItemIdentifier", set)
-    )]
-    pub fn set_selected_item_identifier(&self, value: Option<&NsToolbarItemIdentifier>) {
+    /// Sets `AppKit.NSTextField.placeholderString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholderString", set))]
+    pub fn set_placeholder_string(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSToolbar.allowsUserCustomization`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsUserCustomization"))]
-    pub fn allows_user_customization(&self) -> bool {
+    /// `AppKit.NSTextField.placeholderAttributedString`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "placeholderAttributedString")
+    )]
+    pub fn placeholder_attributed_string(&self) -> Option<NsAttributedString> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSToolbar.allowsUserCustomization`.
+    /// Sets `AppKit.NSTextField.placeholderAttributedString`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsUserCustomization", set)
+        rydshift_tool::apple(property = "placeholderAttributedString", set)
     )]
-    pub fn set_allows_user_customization(&self, value: bool) {
+    pub fn set_placeholder_attributed_string(&self, value: Option<&NsAttributedString>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSToolbar.allowsDisplayModeCustomization`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsDisplayModeCustomization")
-    )]
-    pub fn allows_display_mode_customization(&self) -> bool {
+    /// `AppKit.NSTextField.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<NsColor> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSToolbar.allowsDisplayModeCustomization`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsDisplayModeCustomization", set)
-    )]
-    pub fn set_allows_display_mode_customization(&self, value: bool) {
+    /// Sets `AppKit.NSTextField.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: Option<&NsColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSToolbar.items`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items"))]
-    pub fn items(&self) -> Vec<NsToolbarItem> {
+    /// `AppKit.NSTextField.drawsBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
+    pub fn draws_background(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSToolbar.visibleItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibleItems"))]
-    pub fn visible_items(&self) -> Option<Vec<NsToolbarItem>> {
+    /// Sets `AppKit.NSTextField.drawsBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
+    pub fn set_draws_background(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSToolbar.itemIdentifiers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemIdentifiers"))]
-    pub fn item_identifiers(&self) -> Vec<NsToolbarItemIdentifier> {
+    /// `AppKit.NSTextField.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
+    pub fn text_color(&self) -> Option<NsColor> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSToolbar.itemIdentifiers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemIdentifiers", set))]
-    pub fn set_item_identifiers(&self, value: &[&NsToolbarItemIdentifier]) {
+    /// Sets `AppKit.NSTextField.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
+    pub fn set_text_color(&self, value: Option<&NsColor>) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl NsToolbar {
-    /// `AppKit.NSToolbar.autosavesConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavesConfiguration"))]
-    pub fn autosaves_configuration(&self) -> bool {
+impl NsTextField {
+    /// `AppKit.NSTextField.isBordered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered"))]
+    pub fn is_bordered(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSToolbar.autosavesConfiguration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "autosavesConfiguration", set)
-    )]
-    pub fn set_autosaves_configuration(&self, value: bool) {
+    /// Sets `AppKit.NSTextField.isBordered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered", set))]
+    pub fn set_is_bordered(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSToolbar.validateVisibleItems()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateVisibleItems()"))]
-    pub fn validate_visible_items(&self) {
+    /// `AppKit.NSTextField.isBezeled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBezeled"))]
+    pub fn is_bezeled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSToolbar.allowsExtensionItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsExtensionItems"))]
-    pub fn allows_extension_items(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSToolbar.allowsExtensionItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsExtensionItems", set))]
-    pub fn set_allows_extension_items(&self, value: bool) {
+    /// Sets `AppKit.NSTextField.isBezeled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBezeled", set))]
+    pub fn set_is_bezeled(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSToolbar.willAddItemNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willAddItemNotification")
-    )]
-    pub fn will_add_item_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSTextField.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
+    pub fn is_editable(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSToolbar.didRemoveItemNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didRemoveItemNotification")
-    )]
-    pub fn did_remove_item_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// Sets `AppKit.NSTextField.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
+    pub fn set_is_editable(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSToolbar.DisplayMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSToolbar.DisplayMode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsToolbarDisplayMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "iconAndLabel"))]
-    IconAndLabel,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "iconOnly"))]
-    IconOnly,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "labelOnly"))]
-    LabelOnly,
-}
+    /// `AppKit.NSTextField.isSelectable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable"))]
+    pub fn is_selectable(&self) -> bool {
+        match self.absent {}
+    }
 
-/// `AppKit.NSToolbarItem`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSToolbarItem", main_actor)
-)]
-pub struct NsToolbarItem {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
+    /// Sets `AppKit.NSTextField.isSelectable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable", set))]
+    pub fn set_is_selectable(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl Clone for NsToolbarItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `AppKit.NSTextField.selectText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectText(_:)"))]
+    pub fn select_text(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsTextFieldDelegate> {
         match self.absent {}
     }
 }
 
-impl NsToolbarItem {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsTextField {
+    /// Sets `AppKit.NSTextField.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsTextFieldDelegate>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSToolbarItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsToolbarItem> {
-        let _ = object;
-        None
+    /// `AppKit.NSTextField.textShouldBeginEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textShouldBeginEditing(_:)"))]
+    pub fn text_should_begin_editing(&self, text_object: &NsText) -> bool {
+        let _ = text_object;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsToolbarItem) -> bool {
-        let _ = other;
+    /// `AppKit.NSTextField.textShouldEndEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textShouldEndEditing(_:)"))]
+    pub fn text_should_end_editing(&self, text_object: &NsText) -> bool {
+        let _ = text_object;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.textDidBeginEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textDidBeginEditing(_:)"))]
+    pub fn text_did_begin_editing(&self, notification: &Notification) {
+        let _ = notification;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.textDidEndEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textDidEndEditing(_:)"))]
+    pub fn text_did_end_editing(&self, notification: &Notification) {
+        let _ = notification;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.textDidChange(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textDidChange(_:)"))]
+    pub fn text_did_change(&self, notification: &Notification) {
+        let _ = notification;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.acceptsFirstResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptsFirstResponder"))]
+    pub fn accepts_first_responder(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.bezelStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bezelStyle"))]
+    pub fn bezel_style(&self) -> NsTextFieldBezelStyle {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextField.bezelStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bezelStyle", set))]
+    pub fn set_bezel_style(&self, value: NsTextFieldBezelStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.preferredMaxLayoutWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredMaxLayoutWidth"))]
+    pub fn preferred_max_layout_width(&self) -> f64 {
         match self.absent {}
     }
 }

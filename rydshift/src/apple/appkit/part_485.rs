@@ -3,180 +3,170 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindow {
-    /// `AppKit.NSWindow.enableSnapshotRestoration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableSnapshotRestoration()"))]
-    pub fn enable_snapshot_restoration(&self) {
+impl NsToolbarItem {
+    /// Sets `AppKit.NSToolbarItem.isBordered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered", set))]
+    pub fn set_is_bordered(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.frameRect(forContentRect:styleMask:)`.
+    /// `AppKit.NSToolbarItem.backgroundTintColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "frameRect(forContentRect:styleMask:)")
+        rydshift_tool::apple(property = "backgroundTintColor", available = "macOS 26.0")
     )]
-    pub fn frame_rect_for_content_rect_style_mask(
-        main: MainThread,
-        c_rect: CgRect,
-        style: &NsWindowStyleMask,
-    ) -> CgRect {
-        let _ = (c_rect, style);
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.contentRect(forFrameRect:styleMask:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "contentRect(forFrameRect:styleMask:)")
-    )]
-    pub fn content_rect_for_frame_rect_style_mask(
-        main: MainThread,
-        f_rect: CgRect,
-        style: &NsWindowStyleMask,
-    ) -> CgRect {
-        let _ = (f_rect, style);
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.minFrameWidth(withTitle:styleMask:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "minFrameWidth(withTitle:styleMask:)")
-    )]
-    pub fn min_frame_width(main: MainThread, title: &str, style: &NsWindowStyleMask) -> f64 {
-        let _ = (title, style);
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.defaultDepthLimit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultDepthLimit"))]
-    pub fn default_depth_limit(main: MainThread) -> NsWindowDepth {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.frameRect(forContentRect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frameRect(forContentRect:)"))]
-    pub fn frame_rect_for_content_rect(&self, content_rect: CgRect) -> CgRect {
-        let _ = content_rect;
+    pub fn background_tint_color(&self, since: SinceMacos26_0) -> Option<NsColor> {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.contentRect(forFrameRect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contentRect(forFrameRect:)"))]
-    pub fn content_rect_for_frame_rect(&self, frame_rect: CgRect) -> CgRect {
-        let _ = frame_rect;
+    /// Sets `AppKit.NSToolbarItem.backgroundTintColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "backgroundTintColor", set, available = "macOS 26.0")
+    )]
+    pub fn set_background_tint_color(&self, since: SinceMacos26_0, value: Option<&NsColor>) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.init(contentRect:styleMask:backing:defer:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:)")
-    )]
-    pub fn with_content_rect_style_mask_backing_defer(
-        main: MainThread,
-        content_rect: CgRect,
-        style: &NsWindowStyleMask,
-        backing_store_type: NsWindowBackingStoreType,
-        flag: bool,
-    ) -> NsWindow {
-        let _ = (content_rect, style, backing_store_type, flag);
-        main.never()
+    /// `AppKit.NSToolbarItem.isNavigational`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isNavigational"))]
+    pub fn is_navigational(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.init(contentRect:styleMask:backing:defer:screen:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:screen:)")
-    )]
-    pub fn with_content_rect_style_mask_backing_defer_screen(
-        main: MainThread,
-        content_rect: CgRect,
-        style: &NsWindowStyleMask,
-        backing_store_type: NsWindowBackingStoreType,
-        flag: bool,
-        screen: Option<&NsScreen>,
-    ) -> NsWindow {
-        let _ = (content_rect, style, backing_store_type, flag, screen);
-        main.never()
+    /// Sets `AppKit.NSToolbarItem.isNavigational`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isNavigational", set))]
+    pub fn set_is_navigational(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
+    /// `AppKit.NSToolbarItem.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<NsView> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSToolbarItem.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view", set))]
+    pub fn set_view(&self, value: Option<&NsView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSToolbarItem.isVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVisible"))]
+    pub fn is_visible(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSToolbarItem.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSToolbarItem.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// Sets `AppKit.NSWindow.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: &str) {
+impl NsToolbarItem {
+    /// `AppKit.NSToolbarItem.visibilityPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibilityPriority"))]
+    pub fn visibility_priority(&self) -> NsToolbarItemVisibilityPriority {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSToolbarItem.visibilityPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibilityPriority", set))]
+    pub fn set_visibility_priority(&self, value: &NsToolbarItemVisibilityPriority) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.subtitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle"))]
-    pub fn subtitle(&self) -> String {
+    /// `AppKit.NSToolbarItem.validate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validate()"))]
+    pub fn validate(&self) {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.subtitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle", set))]
-    pub fn set_subtitle(&self, value: &str) {
+    /// `AppKit.NSToolbarItem.autovalidates`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autovalidates"))]
+    pub fn autovalidates(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSToolbarItem.autovalidates`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autovalidates", set))]
+    pub fn set_autovalidates(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.titleVisibility`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleVisibility"))]
-    pub fn title_visibility(&self) -> NsWindowTitleVisibility {
+    /// `AppKit.NSToolbarItem.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsToolbarItem {
+        main.never()
+    }
+
+    /// `AppKit.NSToolbarItem.validateMenuItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateMenuItem(_:)"))]
+    pub fn validate_menu_item(&self, menu_item: &NsMenuItem) -> bool {
+        let _ = menu_item;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSToolbarItemGroup`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSToolbarItemGroup", main_actor)
+)]
+pub struct NsToolbarItemGroup {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsToolbarItemGroup {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsToolbarItemGroup {
+    /// The value as a `AppKit.NSToolbarItem`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_toolbar_item(&self) -> NsToolbarItem {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.titleVisibility`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleVisibility", set))]
-    pub fn set_title_visibility(&self, value: NsWindowTitleVisibility) {
-        let _ = value;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.titlebarAppearsTransparent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titlebarAppearsTransparent")
-    )]
-    pub fn titlebar_appears_transparent(&self) -> bool {
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSToolbarItemGroup`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsToolbarItemGroup> {
+        let _ = object;
+        None
     }
 
-    /// Sets `AppKit.NSWindow.titlebarAppearsTransparent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titlebarAppearsTransparent", set)
-    )]
-    pub fn set_titlebar_appears_transparent(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.toolbarStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbarStyle"))]
-    pub fn toolbar_style(&self) -> NsWindowToolbarStyle {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.toolbarStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbarStyle", set))]
-    pub fn set_toolbar_style(&self, value: NsWindowToolbarStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.contentLayoutRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentLayoutRect"))]
-    pub fn content_layout_rect(&self) -> CgRect {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsToolbarItemGroup) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

@@ -3,207 +3,191 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewKeyframeAnimationOptions {
-    /// `UIKit.UIView.KeyframeAnimationOptions.layoutSubviews`.
+impl UiTextField {
+    /// `UIKit.UITextField.setBaseWritingDirection(_:for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "layoutSubviews", main_actor)
+        rydshift_tool::apple(method = "setBaseWritingDirection(_:for:)")
     )]
-    pub fn layout_subviews(main: MainThread) -> UiViewKeyframeAnimationOptions {
-        main.never()
+    pub fn set_base_writing_direction(
+        &self,
+        writing_direction: NsWritingDirection,
+        range: &UiTextRange,
+    ) {
+        let _ = (writing_direction, range);
+        match self.absent {}
     }
 
-    /// `UIKit.UIView.KeyframeAnimationOptions.allowUserInteraction`.
+    /// `UIKit.UITextField.firstRect(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstRect(for:)"))]
+    pub fn first_rect(&self, range: &UiTextRange) -> CgRect {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.caretRect(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretRect(for:)"))]
+    pub fn caret_rect(&self, position: &UiTextPosition) -> CgRect {
+        let _ = position;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.selectionRects(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectionRects(for:)"))]
+    pub fn selection_rects(&self, range: &UiTextRange) -> Vec<UiTextSelectionRect> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.closestPosition(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closestPosition(to:)"))]
+    pub fn closest_position_to(&self, point: CgPoint) -> Option<UiTextPosition> {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.closestPosition(to:within:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closestPosition(to:within:)"))]
+    pub fn closest_position_to_within(
+        &self,
+        point: CgPoint,
+        range: &UiTextRange,
+    ) -> Option<UiTextPosition> {
+        let _ = (point, range);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.characterRange(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterRange(at:)"))]
+    pub fn character_range_at(&self, point: CgPoint) -> Option<UiTextRange> {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.shouldChangeText(in:replacementText:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "allowUserInteraction", main_actor)
+        rydshift_tool::apple(method = "shouldChangeText(in:replacementText:)")
     )]
-    pub fn allow_user_interaction(main: MainThread) -> UiViewKeyframeAnimationOptions {
-        main.never()
+    pub fn should_change_text(&self, range: &UiTextRange, text: &str) -> bool {
+        let _ = (range, text);
+        match self.absent {}
     }
 
-    /// `UIKit.UIView.KeyframeAnimationOptions.beginFromCurrentState`.
+    /// `UIKit.UITextField.position(within:atCharacterOffset:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "beginFromCurrentState", main_actor)
+        rydshift_tool::apple(method = "position(within:atCharacterOffset:)")
     )]
-    pub fn begin_from_current_state(main: MainThread) -> UiViewKeyframeAnimationOptions {
-        main.never()
+    pub fn position_within_at_character_offset(
+        &self,
+        range: &UiTextRange,
+        offset: isize,
+    ) -> Option<UiTextPosition> {
+        let _ = (range, offset);
+        match self.absent {}
     }
 
-    /// `UIKit.UIView.KeyframeAnimationOptions.repeat`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "repeat", main_actor))]
-    pub fn repeat(main: MainThread) -> UiViewKeyframeAnimationOptions {
-        main.never()
-    }
-
-    /// `UIKit.UIView.KeyframeAnimationOptions.autoreverse`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "autoreverse", main_actor)
-    )]
-    pub fn autoreverse(main: MainThread) -> UiViewKeyframeAnimationOptions {
-        main.never()
-    }
-
-    /// `UIKit.UIView.KeyframeAnimationOptions.overrideInheritedDuration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "overrideInheritedDuration", main_actor)
-    )]
-    pub fn override_inherited_duration(main: MainThread) -> UiViewKeyframeAnimationOptions {
-        main.never()
-    }
-
-    /// `UIKit.UIView.KeyframeAnimationOptions.overrideInheritedOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "overrideInheritedOptions", main_actor)
-    )]
-    pub fn override_inherited_options(main: MainThread) -> UiViewKeyframeAnimationOptions {
-        main.never()
-    }
-
-    /// `UIKit.UIView.KeyframeAnimationOptions.calculationModeLinear`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "calculationModeLinear", main_actor)
-    )]
-    pub fn calculation_mode_linear(main: MainThread) -> UiViewKeyframeAnimationOptions {
-        main.never()
-    }
-
-    /// `UIKit.UIView.KeyframeAnimationOptions.calculationModeDiscrete`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "calculationModeDiscrete", main_actor)
-    )]
-    pub fn calculation_mode_discrete(main: MainThread) -> UiViewKeyframeAnimationOptions {
-        main.never()
-    }
-
-    /// `UIKit.UIView.KeyframeAnimationOptions.calculationModePaced`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "calculationModePaced", main_actor)
-    )]
-    pub fn calculation_mode_paced(main: MainThread) -> UiViewKeyframeAnimationOptions {
-        main.never()
-    }
-}
-
-impl UiViewKeyframeAnimationOptions {
-    /// `UIKit.UIView.KeyframeAnimationOptions.calculationModeCubic`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "calculationModeCubic", main_actor)
-    )]
-    pub fn calculation_mode_cubic(main: MainThread) -> UiViewKeyframeAnimationOptions {
-        main.never()
-    }
-
-    /// `UIKit.UIView.KeyframeAnimationOptions.calculationModeCubicPaced`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "calculationModeCubicPaced", main_actor)
-    )]
-    pub fn calculation_mode_cubic_paced(main: MainThread) -> UiViewKeyframeAnimationOptions {
-        main.never()
-    }
-}
-
-/// `UIKit.UIViewPrintFormatter`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIViewPrintFormatter"))]
-pub struct UiViewPrintFormatter {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiViewPrintFormatter {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UITextField.characterOffset(of:within:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterOffset(of:within:)"))]
+    pub fn character_offset(&self, position: &UiTextPosition, range: &UiTextRange) -> isize {
+        let _ = (position, range);
         match self.absent {}
     }
 }
 
-impl UiViewPrintFormatter {
-    /// The value as a `UIKit.UIPrintFormatter`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_print_formatter(&self) -> UiPrintFormatter {
+impl UiTextField {
+    /// `UIKit.UITextField.textInputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInputView"))]
+    pub fn text_input_view(&self) -> UiView {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UITextField.selectionAffinity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionAffinity"))]
+    pub fn selection_affinity(&self) -> UiTextStorageDirection {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIViewPrintFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiViewPrintFormatter> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiViewPrintFormatter) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiViewPrintFormatter {
-    /// `UIKit.UIViewPrintFormatter.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> UiView {
+    /// Sets `UIKit.UITextField.selectionAffinity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionAffinity", set))]
+    pub fn set_selection_affinity(&self, value: UiTextStorageDirection) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewPrintFormatter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiViewPrintFormatter {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIViewPropertyAnimator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIViewPropertyAnimator", main_actor)
-)]
-pub struct UiViewPropertyAnimator {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiViewPropertyAnimator {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiViewPropertyAnimator {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UITextField.insertDictationResult(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertDictationResult(_:)"))]
+    pub fn insert_dictation_result(&self, dictation_result: &[&UiDictationPhrase]) {
+        let _ = dictation_result;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIViewPropertyAnimator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiViewPropertyAnimator> {
-        let _ = object;
-        None
+    /// `UIKit.UITextField.dictationRecordingDidEnd()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dictationRecordingDidEnd()"))]
+    pub fn dictation_recording_did_end(&self) {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiViewPropertyAnimator) -> bool {
-        let _ = other;
+    /// `UIKit.UITextField.dictationRecognitionFailed()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "dictationRecognitionFailed()")
+    )]
+    pub fn dictation_recognition_failed(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.frame(forDictationResultPlaceholder:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "frame(forDictationResultPlaceholder:)")
+    )]
+    pub fn frame(&self, placeholder: &NsObject) -> CgRect {
+        let _ = placeholder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.removeDictationResultPlaceholder(_:willInsertResult:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeDictationResultPlaceholder(_:willInsertResult:)")
+    )]
+    pub fn remove_dictation_result_placeholder(
+        &self,
+        placeholder: &NsObject,
+        will_insert_result: bool,
+    ) {
+        let _ = (placeholder, will_insert_result);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.insertText(_:alternatives:style:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertText(_:alternatives:style:)")
+    )]
+    pub fn insert_text_alternatives_style(
+        &self,
+        text: &str,
+        alternatives: &[&str],
+        style: UiTextAlternativeStyle,
+    ) {
+        let _ = (text, alternatives, style);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.setAttributedMarkedText(_:selectedRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAttributedMarkedText(_:selectedRange:)")
+    )]
+    pub fn set_attributed_marked_text(
+        &self,
+        marked_text: Option<&NsAttributedString>,
+        selected_range: NsRange,
+    ) {
+        let _ = (marked_text, selected_range);
         match self.absent {}
     }
 }

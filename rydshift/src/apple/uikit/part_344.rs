@@ -3,233 +3,167 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextField {
-    /// `UIKit.UITextField.insert(_:replacementRange:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insert(_:replacementRange:)"))]
-    pub fn insert(
+impl UiSplitViewController {
+    /// `UIKit.UISplitViewController.splitBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "splitBehavior"))]
+    pub fn split_behavior(&self) -> UiSplitViewControllerSplitBehavior {
+        match self.absent {}
+    }
+
+    /// `UIKit.UISplitViewController.setViewController(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setViewController(_:for:)"))]
+    pub fn set_view_controller(
         &self,
-        adaptive_image_glyph: &NsAdaptiveImageGlyph,
-        replacement_range: &UiTextRange,
+        vc: Option<&UiViewController>,
+        column: UiSplitViewControllerColumn,
     ) {
-        let _ = (adaptive_image_glyph, replacement_range);
+        let _ = (vc, column);
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
-    pub fn is_editable(&self) -> bool {
+    /// `UIKit.UISplitViewController.viewController(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewController(for:)"))]
+    pub fn view_controller(&self, column: UiSplitViewControllerColumn) -> Option<UiViewController> {
+        let _ = column;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.insertAttributedText(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertAttributedText(_:)"))]
-    pub fn insert_attributed_text(&self, string: &NsAttributedString) {
-        let _ = string;
+    /// `UIKit.UISplitViewController.hide(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hide(_:)"))]
+    pub fn hide(&self, column: UiSplitViewControllerColumn) {
+        let _ = column;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.attributedText(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedText(in:)"))]
-    pub fn attributed_text_in(&self, range: &UiTextRange) -> NsAttributedString {
-        let _ = range;
+    /// `UIKit.UISplitViewController.show(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "show(_:)"))]
+    pub fn show(&self, column: UiSplitViewControllerColumn) {
+        let _ = column;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.replace(_:withAttributedText:)`.
+    /// `UIKit.UISplitViewController.isShowing(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "replace(_:withAttributedText:)")
+        rydshift_tool::apple(method = "isShowing(_:)", available = "iOS 26.0, macCatalyst 26.0")
     )]
-    pub fn replace_with_attributed_text(
+    pub fn is_showing(
         &self,
-        range: &UiTextRange,
-        attributed_text: &NsAttributedString,
-    ) {
-        let _ = (range, attributed_text);
+        since: SinceIos26_0Catalyst26_0,
+        column: UiSplitViewControllerColumn,
+    ) -> bool {
+        let _ = (since, column);
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.willPresentWritingTools()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willPresentWritingTools()"))]
-    pub fn will_present_writing_tools(&self) {
+    /// `UIKit.UISplitViewController.viewControllers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewControllers"))]
+    pub fn view_controllers(&self) -> Vec<UiViewController> {
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.didDismissWritingTools()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didDismissWritingTools()"))]
-    pub fn did_dismiss_writing_tools(&self) {
+    /// Sets `UIKit.UISplitViewController.viewControllers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewControllers", set))]
+    pub fn set_view_controllers(&self, value: &[&UiViewController]) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.unobscuredContentRect`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "unobscuredContentRect",
-            available = "iOS 26.4, macCatalyst 26.4"
-        )
-    )]
-    pub fn unobscured_content_rect(&self, since: SinceIos26_4Catalyst26_4) -> CgRect {
-        let _ = since;
+    /// `UIKit.UISplitViewController.presentsWithGesture`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentsWithGesture"))]
+    pub fn presents_with_gesture(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.autocapitalizationType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocapitalizationType"))]
-    pub fn autocapitalization_type(&self) -> UiTextAutocapitalizationType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.autocapitalizationType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "autocapitalizationType", set)
-    )]
-    pub fn set_autocapitalization_type(&self, value: UiTextAutocapitalizationType) {
+    /// Sets `UIKit.UISplitViewController.presentsWithGesture`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentsWithGesture", set))]
+    pub fn set_presents_with_gesture(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl UiTextField {
-    /// `UIKit.UITextField.autocorrectionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType"))]
-    pub fn autocorrection_type(&self) -> UiTextAutocorrectionType {
+impl UiSplitViewController {
+    /// `UIKit.UISplitViewController.isCollapsed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCollapsed"))]
+    pub fn is_collapsed(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.autocorrectionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType", set))]
-    pub fn set_autocorrection_type(&self, value: UiTextAutocorrectionType) {
+    /// `UIKit.UISplitViewController.preferredDisplayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredDisplayMode"))]
+    pub fn preferred_display_mode(&self) -> UiSplitViewControllerDisplayMode {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISplitViewController.preferredDisplayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredDisplayMode", set))]
+    pub fn set_preferred_display_mode(&self, value: UiSplitViewControllerDisplayMode) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.spellCheckingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckingType"))]
-    pub fn spell_checking_type(&self) -> UiTextSpellCheckingType {
+    /// `UIKit.UISplitViewController.displayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayMode"))]
+    pub fn display_mode(&self) -> UiSplitViewControllerDisplayMode {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.spellCheckingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckingType", set))]
-    pub fn set_spell_checking_type(&self, value: UiTextSpellCheckingType) {
-        let _ = value;
+    /// `UIKit.UISplitViewController.displayModeButtonItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayModeButtonItem"))]
+    pub fn display_mode_button_item(&self) -> UiBarButtonItem {
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.smartQuotesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartQuotesType"))]
-    pub fn smart_quotes_type(&self) -> UiTextSmartQuotesType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.smartQuotesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartQuotesType", set))]
-    pub fn set_smart_quotes_type(&self, value: UiTextSmartQuotesType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.smartDashesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartDashesType"))]
-    pub fn smart_dashes_type(&self) -> UiTextSmartDashesType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.smartDashesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartDashesType", set))]
-    pub fn set_smart_dashes_type(&self, value: UiTextSmartDashesType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.smartInsertDeleteType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartInsertDeleteType"))]
-    pub fn smart_insert_delete_type(&self) -> UiTextSmartInsertDeleteType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.smartInsertDeleteType`.
+    /// `UIKit.UISplitViewController.displayModeButtonVisibility`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "smartInsertDeleteType", set)
+        rydshift_tool::apple(property = "displayModeButtonVisibility")
     )]
-    pub fn set_smart_insert_delete_type(&self, value: UiTextSmartInsertDeleteType) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiTextField {
-    /// `UIKit.UITextField.inlinePredictionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType"))]
-    pub fn inline_prediction_type(&self) -> UiTextInlinePredictionType {
+    pub fn display_mode_button_visibility(
+        &self,
+    ) -> UiSplitViewControllerDisplayModeButtonVisibility {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.inlinePredictionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType", set))]
-    pub fn set_inline_prediction_type(&self, value: UiTextInlinePredictionType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.mathExpressionCompletionType`.
+    /// Sets `UIKit.UISplitViewController.displayModeButtonVisibility`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "mathExpressionCompletionType")
+        rydshift_tool::apple(property = "displayModeButtonVisibility", set)
     )]
-    pub fn math_expression_completion_type(&self) -> UiTextMathExpressionCompletionType {
+    pub fn set_display_mode_button_visibility(
+        &self,
+        value: UiSplitViewControllerDisplayModeButtonVisibility,
+    ) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.mathExpressionCompletionType`.
+    /// `UIKit.UISplitViewController.preferredPrimaryColumnWidthFraction`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "mathExpressionCompletionType", set)
+        rydshift_tool::apple(property = "preferredPrimaryColumnWidthFraction")
     )]
-    pub fn set_math_expression_completion_type(&self, value: UiTextMathExpressionCompletionType) {
+    pub fn preferred_primary_column_width_fraction(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISplitViewController.preferredPrimaryColumnWidthFraction`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredPrimaryColumnWidthFraction", set)
+    )]
+    pub fn set_preferred_primary_column_width_fraction(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.keyboardType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardType"))]
-    pub fn keyboard_type(&self) -> UiKeyboardType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.keyboardType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardType", set))]
-    pub fn set_keyboard_type(&self, value: UiKeyboardType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.keyboardAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardAppearance"))]
-    pub fn keyboard_appearance(&self) -> UiKeyboardAppearance {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.keyboardAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardAppearance", set))]
-    pub fn set_keyboard_appearance(&self, value: UiKeyboardAppearance) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.returnKeyType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "returnKeyType"))]
-    pub fn return_key_type(&self) -> UiReturnKeyType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.returnKeyType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "returnKeyType", set))]
-    pub fn set_return_key_type(&self, value: UiReturnKeyType) {
-        let _ = value;
+    /// `UIKit.UISplitViewController.preferredPrimaryColumnWidth`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredPrimaryColumnWidth")
+    )]
+    pub fn preferred_primary_column_width(&self) -> f64 {
         match self.absent {}
     }
 }

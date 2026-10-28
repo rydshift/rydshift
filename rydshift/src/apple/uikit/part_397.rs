@@ -3,161 +3,206 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewController {
-    /// `UIKit.UIViewController.definesPresentationContext`.
+impl UiTextContentType {
+    /// `UIKit.UITextContentType.location`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "location"))]
+    pub fn location(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.fullStreetAddress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fullStreetAddress"))]
+    pub fn full_street_address(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.streetAddressLine1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "streetAddressLine1"))]
+    pub fn street_address_line1(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.streetAddressLine2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "streetAddressLine2"))]
+    pub fn street_address_line2(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.addressCity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "addressCity"))]
+    pub fn address_city(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.addressState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "addressState"))]
+    pub fn address_state(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.addressCityAndState`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "definesPresentationContext")
+        rydshift_tool::apple(static_property = "addressCityAndState")
     )]
-    pub fn defines_presentation_context(&self) -> bool {
-        match self.absent {}
+    pub fn address_city_and_state(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// Sets `UIKit.UIViewController.definesPresentationContext`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "definesPresentationContext", set)
-    )]
-    pub fn set_defines_presentation_context(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UITextContentType.sublocality`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sublocality"))]
+    pub fn sublocality(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.providesPresentationContextTransitionStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "providesPresentationContextTransitionStyle")
-    )]
-    pub fn provides_presentation_context_transition_style(&self) -> bool {
-        match self.absent {}
+    /// `UIKit.UITextContentType.countryName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "countryName"))]
+    pub fn country_name(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// Sets `UIKit.UIViewController.providesPresentationContextTransitionStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "providesPresentationContextTransitionStyle", set)
-    )]
-    pub fn set_provides_presentation_context_transition_style(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.restoresFocusAfterTransition`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "restoresFocusAfterTransition")
-    )]
-    pub fn restores_focus_after_transition(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.restoresFocusAfterTransition`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "restoresFocusAfterTransition", set)
-    )]
-    pub fn set_restores_focus_after_transition(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.focusGroupIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusGroupIdentifier"))]
-    pub fn focus_group_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.focusGroupIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusGroupIdentifier", set))]
-    pub fn set_focus_group_identifier(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.interactionActivityTrackingBaseName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "interactionActivityTrackingBaseName")
-    )]
-    pub fn interaction_activity_tracking_base_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.interactionActivityTrackingBaseName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "interactionActivityTrackingBaseName", set)
-    )]
-    pub fn set_interaction_activity_tracking_base_name(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UITextContentType.postalCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "postalCode"))]
+    pub fn postal_code(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 }
 
-impl UiViewController {
-    /// `UIKit.UIViewController.isBeingPresented`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBeingPresented"))]
-    pub fn is_being_presented(&self) -> bool {
-        match self.absent {}
+impl UiTextContentType {
+    /// `UIKit.UITextContentType.telephoneNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "telephoneNumber"))]
+    pub fn telephone_number(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.isBeingDismissed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBeingDismissed"))]
-    pub fn is_being_dismissed(&self) -> bool {
-        match self.absent {}
+    /// `UIKit.UITextContentType.emailAddress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "emailAddress"))]
+    pub fn email_address(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.isMovingToParent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMovingToParent"))]
-    pub fn is_moving_to_parent(&self) -> bool {
-        match self.absent {}
+    /// `UIKit.UITextContentType.URL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "URL"))]
+    pub fn url(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.isMovingFromParent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMovingFromParent"))]
-    pub fn is_moving_from_parent(&self) -> bool {
-        match self.absent {}
+    /// `UIKit.UITextContentType.creditCardNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardNumber"))]
+    pub fn credit_card_number(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.modalTransitionStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modalTransitionStyle"))]
-    pub fn modal_transition_style(&self) -> UiModalTransitionStyle {
-        match self.absent {}
+    /// `UIKit.UITextContentType.username`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "username"))]
+    pub fn username(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// Sets `UIKit.UIViewController.modalTransitionStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modalTransitionStyle", set))]
-    pub fn set_modal_transition_style(&self, value: UiModalTransitionStyle) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UITextContentType.password`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "password"))]
+    pub fn password(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.preferredTransition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredTransition"))]
-    pub fn preferred_transition(&self) -> Option<UiViewControllerTransition> {
-        match self.absent {}
+    /// `UIKit.UITextContentType.newPassword`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "newPassword"))]
+    pub fn new_password(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// Sets `UIKit.UIViewController.preferredTransition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredTransition", set))]
-    pub fn set_preferred_transition(&self, value: Option<&UiViewControllerTransition>) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UITextContentType.oneTimeCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "oneTimeCode"))]
+    pub fn one_time_code(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.modalPresentationStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modalPresentationStyle"))]
-    pub fn modal_presentation_style(&self) -> UiModalPresentationStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.modalPresentationStyle`.
+    /// `UIKit.UITextContentType.shipmentTrackingNumber`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "modalPresentationStyle", set)
+        rydshift_tool::apple(static_property = "shipmentTrackingNumber")
     )]
-    pub fn set_modal_presentation_style(&self, value: UiModalPresentationStyle) {
-        let _ = value;
-        match self.absent {}
+    pub fn shipment_tracking_number(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.flightNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "flightNumber"))]
+    pub fn flight_number(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+}
+
+impl UiTextContentType {
+    /// `UIKit.UITextContentType.dateTime`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dateTime"))]
+    pub fn date_time(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.birthdate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdate"))]
+    pub fn birthdate(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.birthdateDay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateDay"))]
+    pub fn birthdate_day(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.birthdateMonth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateMonth"))]
+    pub fn birthdate_month(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.birthdateYear`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateYear"))]
+    pub fn birthdate_year(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.creditCardSecurityCode`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardSecurityCode")
+    )]
+    pub fn credit_card_security_code(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.creditCardName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardName"))]
+    pub fn credit_card_name(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.creditCardGivenName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardGivenName")
+    )]
+    pub fn credit_card_given_name(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.creditCardMiddleName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardMiddleName")
+    )]
+    pub fn credit_card_middle_name(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+
+    /// `UIKit.UITextContentType.creditCardFamilyName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardFamilyName")
+    )]
+    pub fn credit_card_family_name(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 }

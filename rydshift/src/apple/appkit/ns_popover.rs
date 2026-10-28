@@ -61,6 +61,19 @@ impl NsPopover {
         main.never()
     }
 
+    /// `AppKit.NSPopover.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsPopoverDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPopover.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsPopoverDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
     /// `AppKit.NSPopover.appearance`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "appearance"))]
     pub fn appearance(&self) -> Option<NsAppearance> {
@@ -98,7 +111,9 @@ impl NsPopover {
     pub fn animates(&self) -> bool {
         match self.absent {}
     }
+}
 
+impl NsPopover {
     /// Sets `AppKit.NSPopover.animates`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "animates", set))]
     pub fn set_animates(&self, value: bool) {
@@ -111,9 +126,7 @@ impl NsPopover {
     pub fn content_view_controller(&self) -> Option<NsViewController> {
         match self.absent {}
     }
-}
 
-impl NsPopover {
     /// Sets `AppKit.NSPopover.contentViewController`.
     #[cfg_attr(
         rydshift,
@@ -165,20 +178,6 @@ impl NsPopover {
     /// `AppKit.NSPopover.hasFullSizeContent`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasFullSizeContent"))]
     pub fn has_full_size_content(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPopover.hasFullSizeContent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasFullSizeContent", set))]
-    pub fn set_has_full_size_content(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.show(relativeTo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "show(relativeTo:)"))]
-    pub fn show(&self, toolbar_item: &NsToolbarItem) {
-        let _ = toolbar_item;
         match self.absent {}
     }
 }

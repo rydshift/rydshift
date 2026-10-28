@@ -3,206 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsResponder {
-    /// `AppKit.NSResponder.deleteBackwardByDecomposingPreviousCharacter(_:)`.
+impl NsPopover {
+    /// `AppKit.NSPopover.setAccessibilityWarningValue(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "deleteBackwardByDecomposingPreviousCharacter(_:)")
+        rydshift_tool::apple(method = "setAccessibilityWarningValue(_:)")
     )]
-    pub fn delete_backward_by_decomposing_previous_character(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_warning_value(&self, accessibility_warning_value: Option<&NsObject>) {
+        let _ = accessibility_warning_value;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.deleteWordForward(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteWordForward(_:)"))]
-    pub fn delete_word_forward(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.deleteWordBackward(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteWordBackward(_:)"))]
-    pub fn delete_word_backward(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.deleteToBeginningOfLine(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteToBeginningOfLine(_:)"))]
-    pub fn delete_to_beginning_of_line(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.deleteToEndOfLine(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteToEndOfLine(_:)"))]
-    pub fn delete_to_end_of_line(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.deleteToBeginningOfParagraph(_:)`.
+    /// `AppKit.NSPopover.setAccessibilityCriticalValue(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "deleteToBeginningOfParagraph(_:)")
+        rydshift_tool::apple(method = "setAccessibilityCriticalValue(_:)")
     )]
-    pub fn delete_to_beginning_of_paragraph(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_critical_value(
+        &self,
+        accessibility_critical_value: Option<&NsObject>,
+    ) {
+        let _ = accessibility_critical_value;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.deleteToEndOfParagraph(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteToEndOfParagraph(_:)"))]
-    pub fn delete_to_end_of_paragraph(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.isAccessibilityDisclosed()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityDisclosed()"))]
+    pub fn is_accessibility_disclosed(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.yank(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "yank(_:)"))]
-    pub fn yank(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.setAccessibilityDisclosed(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDisclosed(_:)")
+    )]
+    pub fn set_accessibility_disclosed(&self, accessibility_disclosed: bool) {
+        let _ = accessibility_disclosed;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.complete(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "complete(_:)"))]
-    pub fn complete(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.setAccessibilityDisclosedByRow(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDisclosedByRow(_:)")
+    )]
+    pub fn set_accessibility_disclosed_by_row(
+        &self,
+        accessibility_disclosed_by_row: Option<&NsObject>,
+    ) {
+        let _ = accessibility_disclosed_by_row;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.setMark(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setMark(_:)"))]
-    pub fn set_mark(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.setAccessibilityDisclosedRows(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDisclosedRows(_:)")
+    )]
+    pub fn set_accessibility_disclosed_rows(
+        &self,
+        accessibility_disclosed_rows: Option<&NsObject>,
+    ) {
+        let _ = accessibility_disclosed_rows;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityDisclosureLevel()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityDisclosureLevel()")
+    )]
+    pub fn accessibility_disclosure_level(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityDisclosureLevel(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDisclosureLevel(_:)")
+    )]
+    pub fn set_accessibility_disclosure_level(&self, accessibility_disclosure_level: isize) {
+        let _ = accessibility_disclosure_level;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityMarkerUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMarkerUIElements(_:)")
+    )]
+    pub fn set_accessibility_marker_ui_elements(
+        &self,
+        accessibility_marker_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_marker_ui_elements;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityMarkerValues(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMarkerValues(_:)")
+    )]
+    pub fn set_accessibility_marker_values(&self, accessibility_marker_values: Option<&NsObject>) {
+        let _ = accessibility_marker_values;
         match self.absent {}
     }
 }
 
-impl NsResponder {
-    /// `AppKit.NSResponder.deleteToMark(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteToMark(_:)"))]
-    pub fn delete_to_mark(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.selectToMark(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectToMark(_:)"))]
-    pub fn select_to_mark(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.swapWithMark(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "swapWithMark(_:)"))]
-    pub fn swap_with_mark(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.cancelOperation(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancelOperation(_:)"))]
-    pub fn cancel_operation(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.makeBaseWritingDirectionNatural(_:)`.
+impl NsPopover {
+    /// `AppKit.NSPopover.setAccessibilityMarkerGroupUIElement(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "makeBaseWritingDirectionNatural(_:)")
+        rydshift_tool::apple(method = "setAccessibilityMarkerGroupUIElement(_:)")
     )]
-    pub fn make_base_writing_direction_natural(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_marker_group_ui_element(
+        &self,
+        accessibility_marker_group_ui_element: Option<&NsObject>,
+    ) {
+        let _ = accessibility_marker_group_ui_element;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.makeBaseWritingDirectionLeftToRight(_:)`.
+    /// `AppKit.NSPopover.accessibilityUnits()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityUnits()"))]
+    pub fn accessibility_units(&self) -> NsAccessibilityUnits {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityUnits(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityUnits(_:)"))]
+    pub fn set_accessibility_units(&self, accessibility_units: NsAccessibilityUnits) {
+        let _ = accessibility_units;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityUnitDescription()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "makeBaseWritingDirectionLeftToRight(_:)")
+        rydshift_tool::apple(method = "accessibilityUnitDescription()")
     )]
-    pub fn make_base_writing_direction_left_to_right(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn accessibility_unit_description(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.makeBaseWritingDirectionRightToLeft(_:)`.
+    /// `AppKit.NSPopover.setAccessibilityUnitDescription(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "makeBaseWritingDirectionRightToLeft(_:)")
+        rydshift_tool::apple(method = "setAccessibilityUnitDescription(_:)")
     )]
-    pub fn make_base_writing_direction_right_to_left(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_unit_description(&self, accessibility_unit_description: Option<&str>) {
+        let _ = accessibility_unit_description;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.makeTextWritingDirectionNatural(_:)`.
+    /// `AppKit.NSPopover.accessibilityRulerMarkerType()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "makeTextWritingDirectionNatural(_:)")
+        rydshift_tool::apple(method = "accessibilityRulerMarkerType()")
     )]
-    pub fn make_text_writing_direction_natural(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn accessibility_ruler_marker_type(&self) -> NsAccessibilityRulerMarkerType {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.makeTextWritingDirectionLeftToRight(_:)`.
+    /// `AppKit.NSPopover.setAccessibilityRulerMarkerType(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "makeTextWritingDirectionLeftToRight(_:)")
+        rydshift_tool::apple(method = "setAccessibilityRulerMarkerType(_:)")
     )]
-    pub fn make_text_writing_direction_left_to_right(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_ruler_marker_type(
+        &self,
+        accessibility_ruler_marker_type: NsAccessibilityRulerMarkerType,
+    ) {
+        let _ = accessibility_ruler_marker_type;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.makeTextWritingDirectionRightToLeft(_:)`.
+    /// `AppKit.NSPopover.accessibilityMarkerTypeDescription()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "makeTextWritingDirectionRightToLeft(_:)")
+        rydshift_tool::apple(method = "accessibilityMarkerTypeDescription()")
     )]
-    pub fn make_text_writing_direction_right_to_left(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-}
-
-impl NsResponder {
-    /// `AppKit.NSResponder.quickLookPreviewItems(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "quickLookPreviewItems(_:)"))]
-    pub fn quick_look_preview_items(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn accessibility_marker_type_description(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.showContextMenuForSelection(_:)`.
+    /// `AppKit.NSPopover.setAccessibilityMarkerTypeDescription(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "showContextMenuForSelection(_:)")
+        rydshift_tool::apple(method = "setAccessibilityMarkerTypeDescription(_:)")
     )]
-    pub fn show_context_menu_for_selection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_marker_type_description(
+        &self,
+        accessibility_marker_type_description: Option<&str>,
+    ) {
+        let _ = accessibility_marker_type_description;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.restoreUserActivityState(_:)`.
+    /// `AppKit.NSPopover.setAccessibilityHorizontalScrollBar(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "restoreUserActivityState(_:)")
+        rydshift_tool::apple(method = "setAccessibilityHorizontalScrollBar(_:)")
     )]
-    pub fn restore_user_activity_state(&self, user_activity: &NsUserActivity) {
-        let _ = user_activity;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+    pub fn set_accessibility_horizontal_scroll_bar(
+        &self,
+        accessibility_horizontal_scroll_bar: Option<&NsObject>,
+    ) {
+        let _ = accessibility_horizontal_scroll_bar;
         match self.absent {}
     }
 }

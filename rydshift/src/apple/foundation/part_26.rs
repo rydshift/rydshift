@@ -4,6 +4,73 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl Data {
+    /// `Foundation.Data.advanced(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "advanced(by:)"))]
+    pub fn advanced(&self, amount: isize) -> Vec<u8> {
+        let _ = amount;
+        match self.absent {}
+    }
+
+    /// `Foundation.Data.subscript(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)"))]
+    pub fn get(&self, index: isize) -> u8 {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Data.subscript(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)", set))]
+    pub fn set(&mut self, index: isize, value: u8) {
+        let _ = (index, value);
+        match self.absent {}
+    }
+
+    /// `Foundation.Data.startIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startIndex"))]
+    pub fn start_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.Data.endIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endIndex"))]
+    pub fn end_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.Data.index(before:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(before:)"))]
+    pub fn index_before(&self, i: isize) -> isize {
+        let _ = i;
+        match self.absent {}
+    }
+
+    /// `Foundation.Data.index(after:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(after:)"))]
+    pub fn index_after(&self, i: isize) -> isize {
+        let _ = i;
+        match self.absent {}
+    }
+
+    /// `Foundation.Data.makeIterator()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeIterator()"))]
+    pub fn make_iterator(&self) -> DataIterator {
+        match self.absent {}
+    }
+
+    /// `Foundation.Data.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.Data.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+}
+
+impl Data {
     /// `Foundation.Data.debugDescription`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
     pub fn debug_description(&self) -> String {
@@ -87,85 +154,6 @@ pub struct Date {
 impl Clone for Date {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl Date {
-    /// `Foundation.Date.ISO8601Format(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ISO8601Format(_:)"))]
-    pub fn iso8601_format(&self, style: &DateIso8601FormatStyle) -> String {
-        let _ = style;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.formatted(date:time:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formatted(date:time:)"))]
-    pub fn formatted_date_time(
-        &self,
-        date: &DateFormatStyleDateStyle,
-        time: &DateFormatStyleTimeStyle,
-    ) -> String {
-        let _ = (date, time);
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.formatted()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formatted()"))]
-    pub fn formatted(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.timeIntervalBetween1970AndReferenceDate`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "timeIntervalBetween1970AndReferenceDate")
-    )]
-    pub fn time_interval_between1970_and_reference_date(platform: Platform) -> f64 {
-        platform.never()
-    }
-
-    /// `Foundation.Date.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> Date {
-        platform.never()
-    }
-
-    /// `Foundation.Date.init(timeIntervalSinceNow:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(timeIntervalSinceNow:)"))]
-    pub fn with_time_interval_since_now(platform: Platform, time_interval_since_now: f64) -> Date {
-        let _ = time_interval_since_now;
-        platform.never()
-    }
-
-    /// `Foundation.Date.init(timeIntervalSince1970:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(timeIntervalSince1970:)"))]
-    pub fn with_time_interval_since1970(platform: Platform, time_interval_since_1970: f64) -> Date {
-        let _ = time_interval_since_1970;
-        platform.never()
-    }
-
-    /// `Foundation.Date.init(timeInterval:since:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(timeInterval:since:)"))]
-    pub fn with_time_interval_since(platform: Platform, time_interval: f64, date: &Date) -> Date {
-        let _ = (time_interval, date);
-        platform.never()
-    }
-
-    /// `Foundation.Date.init(timeIntervalSinceReferenceDate:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(timeIntervalSinceReferenceDate:)")
-    )]
-    pub fn with_time_interval_since_reference_date(platform: Platform, ti: f64) -> Date {
-        let _ = ti;
-        platform.never()
-    }
-
-    /// `Foundation.Date.timeIntervalSince(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "timeIntervalSince(_:)"))]
-    pub fn time_interval_since(&self, date: &Date) -> f64 {
-        let _ = date;
         match self.absent {}
     }
 }

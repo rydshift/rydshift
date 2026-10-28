@@ -4,216 +4,205 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsCell {
-    /// `AppKit.NSCell.isAccessibilityOrderedByRow()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "isAccessibilityOrderedByRow()")
-    )]
-    pub fn is_accessibility_ordered_by_row(&self) -> bool {
+    /// Sets `AppKit.NSCell.isScrollable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollable", set))]
+    pub fn set_is_scrollable(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilityOrderedByRow(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityOrderedByRow(_:)")
-    )]
-    pub fn set_accessibility_ordered_by_row(&self, accessibility_ordered_by_row: bool) {
-        let _ = accessibility_ordered_by_row;
+    /// `AppKit.NSCell.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
+    pub fn is_highlighted(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.accessibilityHorizontalUnits()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityHorizontalUnits()")
-    )]
-    pub fn accessibility_horizontal_units(&self) -> NsAccessibilityUnits {
+    /// Sets `AppKit.NSCell.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
+    pub fn set_is_highlighted(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilityHorizontalUnits(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityHorizontalUnits(_:)")
-    )]
-    pub fn set_accessibility_horizontal_units(
-        &self,
-        accessibility_horizontal_units: NsAccessibilityUnits,
-    ) {
-        let _ = accessibility_horizontal_units;
+    /// `AppKit.NSCell.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
+    pub fn alignment(&self) -> NsTextAlignment {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.accessibilityVerticalUnits()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityVerticalUnits()")
-    )]
-    pub fn accessibility_vertical_units(&self) -> NsAccessibilityUnits {
+    /// Sets `AppKit.NSCell.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
+    pub fn set_alignment(&self, value: NsTextAlignment) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilityVerticalUnits(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVerticalUnits(_:)")
-    )]
-    pub fn set_accessibility_vertical_units(
-        &self,
-        accessibility_vertical_units: NsAccessibilityUnits,
-    ) {
-        let _ = accessibility_vertical_units;
+    /// `AppKit.NSCell.wraps`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wraps"))]
+    pub fn wraps(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.accessibilityHorizontalUnitDescription()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityHorizontalUnitDescription()")
-    )]
-    pub fn accessibility_horizontal_unit_description(&self) -> Option<String> {
+    /// Sets `AppKit.NSCell.wraps`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wraps", set))]
+    pub fn set_wraps(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilityHorizontalUnitDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityHorizontalUnitDescription(_:)")
-    )]
-    pub fn set_accessibility_horizontal_unit_description(
-        &self,
-        accessibility_horizontal_unit_description: Option<&str>,
-    ) {
-        let _ = accessibility_horizontal_unit_description;
+    /// `AppKit.NSCell.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
+    pub fn font(&self) -> Option<NsFont> {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.accessibilityVerticalUnitDescription()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityVerticalUnitDescription()")
-    )]
-    pub fn accessibility_vertical_unit_description(&self) -> Option<String> {
+    /// Sets `AppKit.NSCell.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
+    pub fn set_font(&self, value: Option<&NsFont>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilityVerticalUnitDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVerticalUnitDescription(_:)")
-    )]
-    pub fn set_accessibility_vertical_unit_description(
-        &self,
-        accessibility_vertical_unit_description: Option<&str>,
-    ) {
-        let _ = accessibility_vertical_unit_description;
+    /// `AppKit.NSCell.keyEquivalent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalent"))]
+    pub fn key_equivalent(&self) -> String {
         match self.absent {}
     }
 }
 
 impl NsCell {
-    /// `AppKit.NSCell.setAccessibilityHandles(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHandles(_:)"))]
-    pub fn set_accessibility_handles(&self, accessibility_handles: Option<&[&NsObject]>) {
-        let _ = accessibility_handles;
+    /// `AppKit.NSCell.formatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatter"))]
+    pub fn formatter(&self) -> Option<Formatter> {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilityWarningValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityWarningValue(_:)")
-    )]
-    pub fn set_accessibility_warning_value(&self, accessibility_warning_value: Option<&NsObject>) {
-        let _ = accessibility_warning_value;
+    /// Sets `AppKit.NSCell.formatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatter", set))]
+    pub fn set_formatter(&self, value: Option<&Formatter>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilityCriticalValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCriticalValue(_:)")
-    )]
-    pub fn set_accessibility_critical_value(
-        &self,
-        accessibility_critical_value: Option<&NsObject>,
-    ) {
-        let _ = accessibility_critical_value;
+    /// `AppKit.NSCell.hasValidObjectValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasValidObjectValue"))]
+    pub fn has_valid_object_value(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.isAccessibilityDisclosed()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityDisclosed()"))]
-    pub fn is_accessibility_disclosed(&self) -> bool {
+    /// `AppKit.NSCell.stringValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stringValue"))]
+    pub fn string_value(&self) -> String {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilityDisclosed(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosed(_:)")
-    )]
-    pub fn set_accessibility_disclosed(&self, accessibility_disclosed: bool) {
-        let _ = accessibility_disclosed;
+    /// Sets `AppKit.NSCell.stringValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stringValue", set))]
+    pub fn set_string_value(&self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilityDisclosedByRow(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosedByRow(_:)")
-    )]
-    pub fn set_accessibility_disclosed_by_row(
-        &self,
-        accessibility_disclosed_by_row: Option<&NsObject>,
-    ) {
-        let _ = accessibility_disclosed_by_row;
+    /// `AppKit.NSCell.compare(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:)"))]
+    pub fn compare(&self, other_cell: &NsObject) -> ComparisonResult {
+        let _ = other_cell;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilityDisclosedRows(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosedRows(_:)")
-    )]
-    pub fn set_accessibility_disclosed_rows(
-        &self,
-        accessibility_disclosed_rows: Option<&NsObject>,
-    ) {
-        let _ = accessibility_disclosed_rows;
+    /// `AppKit.NSCell.intValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue"))]
+    pub fn int_value(&self) -> i32 {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.accessibilityDisclosureLevel()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityDisclosureLevel()")
-    )]
-    pub fn accessibility_disclosure_level(&self) -> isize {
+    /// Sets `AppKit.NSCell.intValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue", set))]
+    pub fn set_int_value(&self, value: i32) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilityDisclosureLevel(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosureLevel(_:)")
-    )]
-    pub fn set_accessibility_disclosure_level(&self, accessibility_disclosure_level: isize) {
-        let _ = accessibility_disclosure_level;
+    /// `AppKit.NSCell.floatValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue"))]
+    pub fn float_value(&self) -> f32 {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilityMarkerUIElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerUIElements(_:)")
-    )]
-    pub fn set_accessibility_marker_ui_elements(
-        &self,
-        accessibility_marker_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_marker_ui_elements;
+    /// Sets `AppKit.NSCell.floatValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue", set))]
+    pub fn set_float_value(&self, value: f32) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsCell {
+    /// `AppKit.NSCell.doubleValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue"))]
+    pub fn double_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.doubleValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue", set))]
+    pub fn set_double_value(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.integerValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "integerValue"))]
+    pub fn integer_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.integerValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "integerValue", set))]
+    pub fn set_integer_value(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.takeIntValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeIntValueFrom(_:)"))]
+    pub fn take_int_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.takeFloatValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeFloatValueFrom(_:)"))]
+    pub fn take_float_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.takeDoubleValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeDoubleValueFrom(_:)"))]
+    pub fn take_double_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.takeStringValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeStringValueFrom(_:)"))]
+    pub fn take_string_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.takeObjectValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeObjectValueFrom(_:)"))]
+    pub fn take_object_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.takeIntegerValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeIntegerValueFrom(_:)"))]
+    pub fn take_integer_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }

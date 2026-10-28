@@ -3,232 +3,217 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiListContentConfiguration {
-    /// Sets `UIKit.UIListContentConfiguration.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&mut self, value: Option<&UiImage>) {
+impl UiGestureRecognizer {
+    /// `UIKit.UIGestureRecognizer.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
+    pub fn state(&self) -> UiGestureRecognizerState {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIGestureRecognizer.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state", set))]
+    pub fn set_state(&self, value: UiGestureRecognizerState) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIListContentConfiguration.imageProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageProperties"))]
-    pub fn image_properties(&self) -> UiListContentConfigurationImageProperties {
+    /// `UIKit.UIGestureRecognizer.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiGestureRecognizerDelegate> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIListContentConfiguration.imageProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageProperties", set))]
-    pub fn set_image_properties(&mut self, value: &UiListContentConfigurationImageProperties) {
+    /// Sets `UIKit.UIGestureRecognizer.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiGestureRecognizerDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIListContentConfiguration.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
-    pub fn text(&self) -> Option<String> {
+    /// `UIKit.UIGestureRecognizer.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
+    pub fn is_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIListContentConfiguration.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text", set))]
-    pub fn set_text(&mut self, value: Option<&str>) {
+    /// Sets `UIKit.UIGestureRecognizer.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
+    pub fn set_is_enabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIListContentConfiguration.attributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText"))]
-    pub fn attributed_text(&self) -> Option<NsAttributedString> {
+    /// `UIKit.UIGestureRecognizer.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<UiView> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIListContentConfiguration.attributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText", set))]
-    pub fn set_attributed_text(&mut self, value: Option<&NsAttributedString>) {
+    /// `UIKit.UIGestureRecognizer.cancelsTouchesInView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cancelsTouchesInView"))]
+    pub fn cancels_touches_in_view(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIGestureRecognizer.cancelsTouchesInView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cancelsTouchesInView", set))]
+    pub fn set_cancels_touches_in_view(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIListContentConfiguration.textProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textProperties"))]
-    pub fn text_properties(&self) -> UiListContentConfigurationTextProperties {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIListContentConfiguration.textProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textProperties", set))]
-    pub fn set_text_properties(&mut self, value: &UiListContentConfigurationTextProperties) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListContentConfiguration.secondaryText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryText"))]
-    pub fn secondary_text(&self) -> Option<String> {
+    /// `UIKit.UIGestureRecognizer.delaysTouchesBegan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysTouchesBegan"))]
+    pub fn delays_touches_began(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl UiListContentConfiguration {
-    /// Sets `UIKit.UIListContentConfiguration.secondaryText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryText", set))]
-    pub fn set_secondary_text(&mut self, value: Option<&str>) {
+impl UiGestureRecognizer {
+    /// Sets `UIKit.UIGestureRecognizer.delaysTouchesBegan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysTouchesBegan", set))]
+    pub fn set_delays_touches_began(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIListContentConfiguration.secondaryAttributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryAttributedText"))]
-    pub fn secondary_attributed_text(&self) -> Option<NsAttributedString> {
+    /// `UIKit.UIGestureRecognizer.delaysTouchesEnded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysTouchesEnded"))]
+    pub fn delays_touches_ended(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIListContentConfiguration.secondaryAttributedText`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "secondaryAttributedText", set)
-    )]
-    pub fn set_secondary_attributed_text(&mut self, value: Option<&NsAttributedString>) {
+    /// Sets `UIKit.UIGestureRecognizer.delaysTouchesEnded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysTouchesEnded", set))]
+    pub fn set_delays_touches_ended(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIListContentConfiguration.secondaryTextProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryTextProperties"))]
-    pub fn secondary_text_properties(&self) -> UiListContentConfigurationTextProperties {
+    /// `UIKit.UIGestureRecognizer.allowedTouchTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes"))]
+    pub fn allowed_touch_types(&self) -> Vec<NsNumber> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIListContentConfiguration.secondaryTextProperties`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "secondaryTextProperties", set)
-    )]
-    pub fn set_secondary_text_properties(
-        &mut self,
-        value: &UiListContentConfigurationTextProperties,
-    ) {
+    /// Sets `UIKit.UIGestureRecognizer.allowedTouchTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes", set))]
+    pub fn set_allowed_touch_types(&self, value: &[&NsNumber]) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIListContentConfiguration.directionalLayoutMargins`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "directionalLayoutMargins"))]
-    pub fn directional_layout_margins(&self) -> NsDirectionalEdgeInsets {
+    /// `UIKit.UIGestureRecognizer.allowedPressTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedPressTypes"))]
+    pub fn allowed_press_types(&self) -> Vec<NsNumber> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIListContentConfiguration.directionalLayoutMargins`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "directionalLayoutMargins", set)
-    )]
-    pub fn set_directional_layout_margins(&mut self, value: &NsDirectionalEdgeInsets) {
+    /// Sets `UIKit.UIGestureRecognizer.allowedPressTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedPressTypes", set))]
+    pub fn set_allowed_press_types(&self, value: &[&NsNumber]) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIListContentConfiguration.prefersSideBySideTextAndSecondaryText`.
+    /// `UIKit.UIGestureRecognizer.requiresExclusiveTouchType`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "prefersSideBySideTextAndSecondaryText")
+        rydshift_tool::apple(property = "requiresExclusiveTouchType")
     )]
-    pub fn prefers_side_by_side_text_and_secondary_text(&self) -> bool {
+    pub fn requires_exclusive_touch_type(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIListContentConfiguration.prefersSideBySideTextAndSecondaryText`.
+    /// Sets `UIKit.UIGestureRecognizer.requiresExclusiveTouchType`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "prefersSideBySideTextAndSecondaryText", set)
+        rydshift_tool::apple(property = "requiresExclusiveTouchType", set)
     )]
-    pub fn set_prefers_side_by_side_text_and_secondary_text(&mut self, value: bool) {
+    pub fn set_requires_exclusive_touch_type(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIListContentConfiguration.imageToTextPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageToTextPadding"))]
-    pub fn image_to_text_padding(&self) -> f64 {
+    /// `UIKit.UIGestureRecognizer.require(toFail:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "require(toFail:)"))]
+    pub fn require(&self, other_gesture_recognizer: &UiGestureRecognizer) {
+        let _ = other_gesture_recognizer;
         match self.absent {}
     }
 }
 
-impl UiListContentConfiguration {
-    /// Sets `UIKit.UIListContentConfiguration.imageToTextPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageToTextPadding", set))]
-    pub fn set_image_to_text_padding(&mut self, value: f64) {
+impl UiGestureRecognizer {
+    /// `UIKit.UIGestureRecognizer.location(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(in:)"))]
+    pub fn location_in(&self, view: Option<&UiView>) -> CgPoint {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIGestureRecognizer.numberOfTouches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTouches"))]
+    pub fn number_of_touches(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIGestureRecognizer.location(ofTouch:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(ofTouch:in:)"))]
+    pub fn location_of_touch_in(&self, touch_index: isize, view: Option<&UiView>) -> CgPoint {
+        let _ = (touch_index, view);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIGestureRecognizer.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIGestureRecognizer.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
+    pub fn set_name(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIListContentConfiguration.textToSecondaryTextHorizontalPadding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "textToSecondaryTextHorizontalPadding")
-    )]
-    pub fn text_to_secondary_text_horizontal_padding(&self) -> f64 {
+    /// `UIKit.UIGestureRecognizer.modifierFlags`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modifierFlags"))]
+    pub fn modifier_flags(&self) -> UiKeyModifierFlags {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIListContentConfiguration.textToSecondaryTextHorizontalPadding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "textToSecondaryTextHorizontalPadding", set)
-    )]
-    pub fn set_text_to_secondary_text_horizontal_padding(&mut self, value: f64) {
-        let _ = value;
+    /// `UIKit.UIGestureRecognizer.buttonMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonMask"))]
+    pub fn button_mask(&self) -> UiEventButtonMask {
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIListContentConfiguration.textToSecondaryTextVerticalPadding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "textToSecondaryTextVerticalPadding")
-    )]
-    pub fn text_to_secondary_text_vertical_padding(&self) -> f64 {
+/// `any UIKit.UIGestureRecognizerDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIGestureRecognizerDelegate", main_actor)
+)]
+pub struct AnyUiGestureRecognizerDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiGestureRecognizerDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
+}
 
-    /// Sets `UIKit.UIListContentConfiguration.textToSecondaryTextVerticalPadding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "textToSecondaryTextVerticalPadding", set)
-    )]
-    pub fn set_text_to_secondary_text_vertical_padding(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListContentConfiguration.alpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha"))]
-    pub fn alpha(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIListContentConfiguration.alpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha", set))]
-    pub fn set_alpha(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListContentConfiguration.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListContentConfiguration.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListContentConfiguration.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
+impl AnyUiGestureRecognizerDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiGestureRecognizerDelegate) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

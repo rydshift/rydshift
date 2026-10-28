@@ -3,263 +3,174 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTableViewController {
-    /// `UIKit.UITableViewController.tableView(_:leadingSwipeActionsConfigurationForRowAt:)`.
+impl UiSearchController {
+    /// Sets `UIKit.UISearchController.obscuresBackgroundDuringPresentation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:leadingSwipeActionsConfigurationForRowAt:)")
+        rydshift_tool::apple(property = "obscuresBackgroundDuringPresentation", set)
     )]
-    pub fn table_view_leading_swipe_actions_configuration_for_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> Option<UiSwipeActionsConfiguration> {
-        let _ = (table_view, index_path);
+    pub fn set_obscures_background_during_presentation(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:trailingSwipeActionsConfigurationForRowAt:)`.
+    /// `UIKit.UISearchController.hidesNavigationBarDuringPresentation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:trailingSwipeActionsConfigurationForRowAt:)")
+        rydshift_tool::apple(property = "hidesNavigationBarDuringPresentation")
     )]
-    pub fn table_view_trailing_swipe_actions_configuration_for_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> Option<UiSwipeActionsConfiguration> {
-        let _ = (table_view, index_path);
+    pub fn hides_navigation_bar_during_presentation(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:shouldIndentWhileEditingRowAt:)`.
+    /// Sets `UIKit.UISearchController.hidesNavigationBarDuringPresentation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:shouldIndentWhileEditingRowAt:)")
+        rydshift_tool::apple(property = "hidesNavigationBarDuringPresentation", set)
     )]
-    pub fn table_view_should_indent_while_editing_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (table_view, index_path);
+    pub fn set_hides_navigation_bar_during_presentation(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:willBeginEditingRowAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:willBeginEditingRowAt:)")
-    )]
-    pub fn table_view_will_begin_editing_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) {
-        let _ = (table_view, index_path);
+    /// `UIKit.UISearchController.searchResultsController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchResultsController"))]
+    pub fn search_results_controller(&self) -> Option<UiViewController> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:didEndEditingRowAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:didEndEditingRowAt:)")
-    )]
-    pub fn table_view_did_end_editing_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: Option<&IndexPath>,
-    ) {
-        let _ = (table_view, index_path);
+    /// `UIKit.UISearchController.searchBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchBar"))]
+    pub fn search_bar(&self) -> UiSearchBar {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:targetIndexPathForMoveFromRowAt:toProposedIndexPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "tableView(_:targetIndexPathForMoveFromRowAt:toProposedIndexPath:)"
-        )
-    )]
-    pub fn table_view_target_index_path_for_move_from_row_at_to_proposed_index_path(
-        &self,
-        table_view: &UiTableView,
-        source_index_path: &IndexPath,
-        proposed_destination_index_path: &IndexPath,
-    ) -> IndexPath {
-        let _ = (
-            table_view,
-            source_index_path,
-            proposed_destination_index_path,
-        );
+    /// `UIKit.UISearchController.searchBarPlacement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchBarPlacement"))]
+    pub fn search_bar_placement(&self) -> UiNavigationItemSearchBarPlacement {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:indentationLevelForRowAt:)`.
+    /// `UIKit.UISearchController.automaticallyShowsSearchResultsController`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:indentationLevelForRowAt:)")
+        rydshift_tool::apple(property = "automaticallyShowsSearchResultsController")
     )]
-    pub fn table_view_indentation_level_for_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> isize {
-        let _ = (table_view, index_path);
+    pub fn automatically_shows_search_results_controller(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:canFocusRowAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:canFocusRowAt:)"))]
-    pub fn table_view_can_focus_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (table_view, index_path);
+    /// Sets `UIKit.UISearchController.automaticallyShowsSearchResultsController`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallyShowsSearchResultsController", set)
+    )]
+    pub fn set_automatically_shows_search_results_controller(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:shouldUpdateFocusIn:)`.
+    /// `UIKit.UISearchController.showsSearchResultsController`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:shouldUpdateFocusIn:)")
+        rydshift_tool::apple(property = "showsSearchResultsController")
     )]
-    pub fn table_view_should_update_focus_in(
-        &self,
-        table_view: &UiTableView,
-        context: &UiTableViewFocusUpdateContext,
-    ) -> bool {
-        let _ = (table_view, context);
+    pub fn shows_search_results_controller(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:didUpdateFocusIn:with:)`.
+    /// Sets `UIKit.UISearchController.showsSearchResultsController`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:didUpdateFocusIn:with:)")
+        rydshift_tool::apple(property = "showsSearchResultsController", set)
     )]
-    pub fn table_view_did_update_focus_in_with(
-        &self,
-        table_view: &UiTableView,
-        context: &UiTableViewFocusUpdateContext,
-        coordinator: &UiFocusAnimationCoordinator,
-    ) {
-        let _ = (table_view, context, coordinator);
+    pub fn set_shows_search_results_controller(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiTableViewController {
-    /// `UIKit.UITableViewController.indexPathForPreferredFocusedView(in:)`.
+impl UiSearchController {
+    /// `UIKit.UISearchController.automaticallyShowsCancelButton`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "indexPathForPreferredFocusedView(in:)")
+        rydshift_tool::apple(property = "automaticallyShowsCancelButton")
     )]
-    pub fn index_path_for_preferred_focused_view(
-        &self,
-        table_view: &UiTableView,
-    ) -> Option<IndexPath> {
-        let _ = table_view;
+    pub fn automatically_shows_cancel_button(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:selectionFollowsFocusForRowAt:)`.
+    /// Sets `UIKit.UISearchController.automaticallyShowsCancelButton`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:selectionFollowsFocusForRowAt:)")
+        rydshift_tool::apple(property = "automaticallyShowsCancelButton", set)
     )]
-    pub fn table_view_selection_follows_focus_for_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (table_view, index_path);
+    pub fn set_automatically_shows_cancel_button(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:shouldBeginMultipleSelectionInteractionAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:shouldBeginMultipleSelectionInteractionAt:)")
-    )]
-    pub fn table_view_should_begin_multiple_selection_interaction_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (table_view, index_path);
+    /// `UIKit.UISearchController.scopeBarActivation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scopeBarActivation"))]
+    pub fn scope_bar_activation(&self) -> UiSearchControllerScopeBarActivation {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:didBeginMultipleSelectionInteractionAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:didBeginMultipleSelectionInteractionAt:)")
-    )]
-    pub fn table_view_did_begin_multiple_selection_interaction_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) {
-        let _ = (table_view, index_path);
+    /// Sets `UIKit.UISearchController.scopeBarActivation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scopeBarActivation", set))]
+    pub fn set_scope_bar_activation(&self, value: UiSearchControllerScopeBarActivation) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableViewDidEndMultipleSelectionInteraction(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableViewDidEndMultipleSelectionInteraction(_:)")
-    )]
-    pub fn table_view_did_end_multiple_selection_interaction(&self, table_view: &UiTableView) {
-        let _ = table_view;
+    /// `UIKit.UISearchController.searchSuggestions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchSuggestions"))]
+    pub fn search_suggestions(&self) -> Option<Vec<AnyUiSearchSuggestion>> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:contextMenuConfigurationForRowAt:point:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:contextMenuConfigurationForRowAt:point:)")
-    )]
-    pub fn table_view_context_menu_configuration_for_row_at_point(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-        point: CgPoint,
-    ) -> Option<UiContextMenuConfiguration> {
-        let _ = (table_view, index_path, point);
+    /// Sets `UIKit.UISearchController.searchSuggestions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchSuggestions", set))]
+    pub fn set_search_suggestions(&self, value: Option<&[&AnyUiSearchSuggestion]>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:previewForHighlightingContextMenuWithConfiguration:)`.
+    /// `UIKit.UISearchController.ignoresSearchSuggestionsForSearchBarPlacementStacked`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "ignoresSearchSuggestionsForSearchBarPlacementStacked")
+    )]
+    pub fn ignores_search_suggestions_for_search_bar_placement_stacked(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchController.ignoresSearchSuggestionsForSearchBarPlacementStacked`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "tableView(_:previewForHighlightingContextMenuWithConfiguration:)"
+            property = "ignoresSearchSuggestionsForSearchBarPlacementStacked",
+            set
         )
     )]
-    pub fn table_view_preview_for_highlighting_context_menu_with_configuration(
-        &self,
-        table_view: &UiTableView,
-        configuration: &UiContextMenuConfiguration,
-    ) -> Option<UiTargetedPreview> {
-        let _ = (table_view, configuration);
+    pub fn set_ignores_search_suggestions_for_search_bar_placement_stacked(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:previewForDismissingContextMenuWithConfiguration:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "tableView(_:previewForDismissingContextMenuWithConfiguration:)"
-        )
-    )]
-    pub fn table_view_preview_for_dismissing_context_menu_with_configuration(
+    /// `UIKit.UISearchController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiSearchController {
+        main.never()
+    }
+
+    /// `UIKit.UISearchController.transitionDuration(using:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "transitionDuration(using:)"))]
+    pub fn transition_duration(
         &self,
-        table_view: &UiTableView,
-        configuration: &UiContextMenuConfiguration,
-    ) -> Option<UiTargetedPreview> {
-        let _ = (table_view, configuration);
+        transition_context: Option<&AnyUiViewControllerContextTransitioning>,
+    ) -> f64 {
+        let _ = transition_context;
         match self.absent {}
     }
 }

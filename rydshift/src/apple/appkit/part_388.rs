@@ -3,166 +3,203 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTableView {
-    /// `AppKit.NSTableView.drawGrid(inClipRect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawGrid(inClipRect:)"))]
-    pub fn draw_grid(&self, clip_rect: CgRect) {
-        let _ = clip_rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.drawBackground(inClipRect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawBackground(inClipRect:)"))]
-    pub fn draw_background(&self, clip_rect: CgRect) {
-        let _ = clip_rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.view(atColumn:row:makeIfNecessary:)`.
+impl NsSpellChecker {
+    /// `AppKit.NSSpellChecker.language(forWordRange:in:orthography:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "view(atColumn:row:makeIfNecessary:)")
+        rydshift_tool::apple(method = "language(forWordRange:in:orthography:)")
     )]
-    pub fn view(&self, column: isize, row: isize, make_if_necessary: bool) -> Option<NsView> {
-        let _ = (column, row, make_if_necessary);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.rowView(atRow:makeIfNecessary:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "rowView(atRow:makeIfNecessary:)")
-    )]
-    pub fn row_view(&self, row: isize, make_if_necessary: bool) -> Option<NsTableRowView> {
-        let _ = (row, make_if_necessary);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.row(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "row(for:)"))]
-    pub fn row_for(&self, view: &NsView) -> isize {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.column(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "column(for:)"))]
-    pub fn column_for(&self, view: &NsView) -> isize {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.makeView(withIdentifier:owner:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "makeView(withIdentifier:owner:)")
-    )]
-    pub fn make_view(
+    pub fn language_for_word_range_in_orthography(
         &self,
-        identifier: &NsUserInterfaceItemIdentifier,
-        owner: Option<&NsObject>,
-    ) -> Option<NsView> {
-        let _ = (identifier, owner);
+        range: NsRange,
+        string: &str,
+        orthography: Option<&NsOrthography>,
+    ) -> Option<String> {
+        let _ = (range, string, orthography);
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.enumerateAvailableRowViews(_:)`.
+    /// `AppKit.NSSpellChecker.closeSpellDocument(withTag:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "enumerateAvailableRowViews(_:)", callback = "during")
+        rydshift_tool::apple(method = "closeSpellDocument(withTag:)")
     )]
-    pub fn enumerate_available_row_views(&self, handler: Box<dyn FnMut(NsTableRowView, isize)>) {
-        let _ = handler;
+    pub fn close_spell_document(&self, tag: isize) {
+        let _ = tag;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.floatsGroupRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatsGroupRows"))]
-    pub fn floats_group_rows(&self) -> bool {
+    /// `AppKit.NSSpellChecker.record(_:toCorrection:forWord:language:inSpellDocumentWithTag:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "record(_:toCorrection:forWord:language:inSpellDocumentWithTag:)"
+        )
+    )]
+    pub fn record(
+        &self,
+        response: NsSpellCheckerCorrectionResponse,
+        correction: &str,
+        word: &str,
+        language: Option<&str>,
+        tag: isize,
+    ) {
+        let _ = (response, correction, word, language, tag);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableView.floatsGroupRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatsGroupRows", set))]
-    pub fn set_floats_group_rows(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSSpellChecker.dismissCorrectionIndicator(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "dismissCorrectionIndicator(for:)")
+    )]
+    pub fn dismiss_correction_indicator(&self, view: &NsView) {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSpellChecker.showInlinePrediction(forCandidates:client:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "showInlinePrediction(forCandidates:client:)")
+    )]
+    pub fn show_inline_prediction(
+        &self,
+        candidates: &[&NsTextCheckingResult],
+        client: &AnyNsTextInputClient,
+    ) {
+        let _ = (candidates, client);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSpellChecker.preventsAutocorrection(before:language:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "preventsAutocorrection(before:language:)")
+    )]
+    pub fn prevents_autocorrection(&self, string: &str, language: Option<&str>) -> bool {
+        let _ = (string, language);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSpellChecker.deletesAutospaceBetweenString(_:andString:language:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "deletesAutospaceBetweenString(_:andString:language:)")
+    )]
+    pub fn deletes_autospace_between_string(
+        &self,
+        preceding_string: &str,
+        following_string: &str,
+        language: Option<&str>,
+    ) -> bool {
+        let _ = (preceding_string, following_string, language);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSpellChecker.availableLanguages`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availableLanguages"))]
+    pub fn available_languages(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSpellChecker.userPreferredLanguages`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userPreferredLanguages"))]
+    pub fn user_preferred_languages(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSpellChecker.automaticallyIdentifiesLanguages`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallyIdentifiesLanguages")
+    )]
+    pub fn automatically_identifies_languages(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsTableView {
-    /// `AppKit.NSTableView.rowActionsVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowActionsVisible"))]
-    pub fn row_actions_visible(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableView.rowActionsVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowActionsVisible", set))]
-    pub fn set_row_actions_visible(&self, value: bool) {
+impl NsSpellChecker {
+    /// Sets `AppKit.NSSpellChecker.automaticallyIdentifiesLanguages`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallyIdentifiesLanguages", set)
+    )]
+    pub fn set_automatically_identifies_languages(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.beginUpdates()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginUpdates()"))]
-    pub fn begin_updates(&self) {
+    /// `AppKit.NSSpellChecker.setWordFieldStringValue(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setWordFieldStringValue(_:)"))]
+    pub fn set_word_field_string_value(&self, string: &str) {
+        let _ = string;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.endUpdates()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endUpdates()"))]
-    pub fn end_updates(&self) {
+    /// `AppKit.NSSpellChecker.learnWord(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "learnWord(_:)"))]
+    pub fn learn_word(&self, word: &str) {
+        let _ = word;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.insertRows(at:withAnimation:)`.
+    /// `AppKit.NSSpellChecker.hasLearnedWord(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hasLearnedWord(_:)"))]
+    pub fn has_learned_word(&self, word: &str) -> bool {
+        let _ = word;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSpellChecker.unlearnWord(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unlearnWord(_:)"))]
+    pub fn unlearn_word(&self, word: &str) {
+        let _ = word;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSpellChecker.isAutomaticTextReplacementEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertRows(at:withAnimation:)")
+        rydshift_tool::apple(static_property = "isAutomaticTextReplacementEnabled")
     )]
-    pub fn insert_rows(&self, indexes: &IndexSet, animation_options: &NsTableViewAnimationOptions) {
-        let _ = (indexes, animation_options);
-        match self.absent {}
+    pub fn is_automatic_text_replacement_enabled(platform: Platform) -> bool {
+        platform.never()
     }
 
-    /// `AppKit.NSTableView.removeRows(at:withAnimation:)`.
+    /// `AppKit.NSSpellChecker.isAutomaticSpellingCorrectionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "removeRows(at:withAnimation:)")
+        rydshift_tool::apple(static_property = "isAutomaticSpellingCorrectionEnabled")
     )]
-    pub fn remove_rows(&self, indexes: &IndexSet, animation_options: &NsTableViewAnimationOptions) {
-        let _ = (indexes, animation_options);
-        match self.absent {}
+    pub fn is_automatic_spelling_correction_enabled(platform: Platform) -> bool {
+        platform.never()
     }
 
-    /// `AppKit.NSTableView.moveRow(at:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveRow(at:to:)"))]
-    pub fn move_row(&self, old_index: isize, new_index: isize) {
-        let _ = (old_index, new_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.hideRows(at:withAnimation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hideRows(at:withAnimation:)"))]
-    pub fn hide_rows(&self, indexes: &IndexSet, row_animation: &NsTableViewAnimationOptions) {
-        let _ = (indexes, row_animation);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.unhideRows(at:withAnimation:)`.
+    /// `AppKit.NSSpellChecker.isAutomaticQuoteSubstitutionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "unhideRows(at:withAnimation:)")
+        rydshift_tool::apple(static_property = "isAutomaticQuoteSubstitutionEnabled")
     )]
-    pub fn unhide_rows(&self, indexes: &IndexSet, row_animation: &NsTableViewAnimationOptions) {
-        let _ = (indexes, row_animation);
-        match self.absent {}
+    pub fn is_automatic_quote_substitution_enabled(platform: Platform) -> bool {
+        platform.never()
     }
 
-    /// `AppKit.NSTableView.hiddenRowIndexes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hiddenRowIndexes"))]
-    pub fn hidden_row_indexes(&self) -> IndexSet {
-        match self.absent {}
+    /// `AppKit.NSSpellChecker.isAutomaticDashSubstitutionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isAutomaticDashSubstitutionEnabled")
+    )]
+    pub fn is_automatic_dash_substitution_enabled(platform: Platform) -> bool {
+        platform.never()
+    }
+
+    /// `AppKit.NSSpellChecker.isAutomaticCapitalizationEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isAutomaticCapitalizationEnabled")
+    )]
+    pub fn is_automatic_capitalization_enabled(platform: Platform) -> bool {
+        platform.never()
     }
 }

@@ -3,195 +3,226 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextView {
-    /// `AppKit.NSTextView.writingToolsBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior"))]
-    pub fn writing_tools_behavior(&self) -> NsWritingToolsBehavior {
-        match self.absent {}
+impl NsTextBlock {
+    /// `AppKit.NSTextBlock.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextBlock {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSTextView.writingToolsBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior", set))]
-    pub fn set_writing_tools_behavior(&self, value: NsWritingToolsBehavior) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.allowedWritingToolsResultOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowedWritingToolsResultOptions")
-    )]
-    pub fn allowed_writing_tools_result_options(&self) -> NsWritingToolsResultOptions {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.allowedWritingToolsResultOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowedWritingToolsResultOptions", set)
-    )]
-    pub fn set_allowed_writing_tools_result_options(&self, value: &NsWritingToolsResultOptions) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.smartInsertDeleteEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartInsertDeleteEnabled"))]
-    pub fn smart_insert_delete_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.smartInsertDeleteEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "smartInsertDeleteEnabled", set)
-    )]
-    pub fn set_smart_insert_delete_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.smartDeleteRange(forProposedRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "smartDeleteRange(forProposedRange:)")
-    )]
-    pub fn smart_delete_range(&self, proposed_char_range: NsRange) -> NsRange {
-        let _ = proposed_char_range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.toggleSmartInsertDelete(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleSmartInsertDelete(_:)"))]
-    pub fn toggle_smart_insert_delete(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.smartInsert(beforeStringFor:replacing:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "smartInsert(beforeStringFor:replacing:)")
-    )]
-    pub fn smart_insert_before_string_for_replacing(
+    /// `AppKit.NSTextBlock.setValue(_:type:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setValue(_:type:for:)"))]
+    pub fn set_value(
         &self,
-        paste_string: &str,
-        char_range_to_replace: NsRange,
-    ) -> Option<String> {
-        let _ = (paste_string, char_range_to_replace);
+        val: f64,
+        type_: NsTextBlockValueType,
+        dimension: NsTextBlockDimension,
+    ) {
+        let _ = (val, type_, dimension);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.smartInsert(afterStringFor:replacing:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "smartInsert(afterStringFor:replacing:)")
-    )]
-    pub fn smart_insert_after_string_for_replacing(
-        &self,
-        paste_string: &str,
-        char_range_to_replace: NsRange,
-    ) -> Option<String> {
-        let _ = (paste_string, char_range_to_replace);
+    /// `AppKit.NSTextBlock.value(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "value(for:)"))]
+    pub fn value(&self, dimension: NsTextBlockDimension) -> f64 {
+        let _ = dimension;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextBlock.valueType(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "valueType(for:)"))]
+    pub fn value_type(&self, dimension: NsTextBlockDimension) -> NsTextBlockValueType {
+        let _ = dimension;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextBlock.setContentWidth(_:type:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setContentWidth(_:type:)"))]
+    pub fn set_content_width(&self, val: f64, type_: NsTextBlockValueType) {
+        let _ = (val, type_);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextBlock.contentWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentWidth"))]
+    pub fn content_width(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextBlock.contentWidthValueType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentWidthValueType"))]
+    pub fn content_width_value_type(&self) -> NsTextBlockValueType {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextBlock.setWidth(_:type:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setWidth(_:type:for:)"))]
+    pub fn set_width(&self, val: f64, type_: NsTextBlockValueType, layer: NsTextBlockLayer) {
+        let _ = (val, type_, layer);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextBlock.verticalAlignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "verticalAlignment"))]
+    pub fn vertical_alignment(&self) -> NsTextBlockVerticalAlignment {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextBlock.verticalAlignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "verticalAlignment", set))]
+    pub fn set_vertical_alignment(&self, value: NsTextBlockVerticalAlignment) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsTextView {
-    /// `AppKit.NSTextView.isAutomaticQuoteSubstitutionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticQuoteSubstitutionEnabled")
-    )]
-    pub fn is_automatic_quote_substitution_enabled(&self) -> bool {
+impl NsTextBlock {
+    /// `AppKit.NSTextBlock.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<NsColor> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.isAutomaticQuoteSubstitutionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticQuoteSubstitutionEnabled", set)
-    )]
-    pub fn set_is_automatic_quote_substitution_enabled(&self, value: bool) {
+    /// Sets `AppKit.NSTextBlock.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: Option<&NsColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.toggleAutomaticQuoteSubstitution(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticQuoteSubstitution(_:)")
-    )]
-    pub fn toggle_automatic_quote_substitution(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextBlock.setBorderColor(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setBorderColor(_:)"))]
+    pub fn set_border_color(&self, color: Option<&NsColor>) {
+        let _ = color;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.isAutomaticLinkDetectionEnabled`.
+    /// `AppKit.NSTextBlock.rectForLayout(at:in:textContainer:characterRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isAutomaticLinkDetectionEnabled")
+        rydshift_tool::apple(method = "rectForLayout(at:in:textContainer:characterRange:)")
     )]
-    pub fn is_automatic_link_detection_enabled(&self) -> bool {
+    pub fn rect_for_layout(
+        &self,
+        starting_point: CgPoint,
+        rect: CgRect,
+        text_container: &NsTextContainer,
+        char_range: NsRange,
+    ) -> CgRect {
+        let _ = (starting_point, rect, text_container, char_range);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.isAutomaticLinkDetectionEnabled`.
+    /// `AppKit.NSTextBlock.boundsRect(forContentRect:in:textContainer:characterRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isAutomaticLinkDetectionEnabled", set)
+        rydshift_tool::apple(
+            method = "boundsRect(forContentRect:in:textContainer:characterRange:)"
+        )
     )]
-    pub fn set_is_automatic_link_detection_enabled(&self, value: bool) {
-        let _ = value;
+    pub fn bounds_rect(
+        &self,
+        content_rect: CgRect,
+        rect: CgRect,
+        text_container: &NsTextContainer,
+        char_range: NsRange,
+    ) -> CgRect {
+        let _ = (content_rect, rect, text_container, char_range);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.toggleAutomaticLinkDetection(_:)`.
+    /// `AppKit.NSTextBlock.drawBackground(withFrame:in:characterRange:layoutManager:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticLinkDetection(_:)")
+        rydshift_tool::apple(
+            method = "drawBackground(withFrame:in:characterRange:layoutManager:)"
+        )
     )]
-    pub fn toggle_automatic_link_detection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn draw_background(
+        &self,
+        frame_rect: CgRect,
+        control_view: &NsView,
+        char_range: NsRange,
+        layout_manager: &NsLayoutManager,
+    ) {
+        let _ = (frame_rect, control_view, char_range, layout_manager);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.isAutomaticDataDetectionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticDataDetectionEnabled")
-    )]
-    pub fn is_automatic_data_detection_enabled(&self) -> bool {
+    /// `AppKit.NSTextBlock.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextBlock> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSTextBlock.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.isAutomaticDataDetectionEnabled`.
+    /// `AppKit.NSTextBlock.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isAutomaticDataDetectionEnabled", set)
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn set_is_automatic_data_detection_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSTextView.toggleAutomaticDataDetection(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticDataDetection(_:)")
-    )]
-    pub fn toggle_automatic_data_detection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
+/// `AppKit.NSTextBlock.Dimension`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSTextBlock.Dimension"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextBlockDimension(pub usize);
 
-    /// `AppKit.NSTextView.isAutomaticDashSubstitutionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticDashSubstitutionEnabled")
-    )]
-    pub fn is_automatic_dash_substitution_enabled(&self) -> bool {
-        match self.absent {}
-    }
+impl NsTextBlockDimension {
+    /// `AppKit.NSTextBlock.Dimension.width`.
+    pub const WIDTH: NsTextBlockDimension = NsTextBlockDimension(0);
+
+    /// `AppKit.NSTextBlock.Dimension.minimumWidth`.
+    pub const MINIMUM_WIDTH: NsTextBlockDimension = NsTextBlockDimension(1);
+
+    /// `AppKit.NSTextBlock.Dimension.maximumWidth`.
+    pub const MAXIMUM_WIDTH: NsTextBlockDimension = NsTextBlockDimension(2);
+
+    /// `AppKit.NSTextBlock.Dimension.height`.
+    pub const HEIGHT: NsTextBlockDimension = NsTextBlockDimension(4);
+
+    /// `AppKit.NSTextBlock.Dimension.minimumHeight`.
+    pub const MINIMUM_HEIGHT: NsTextBlockDimension = NsTextBlockDimension(5);
+
+    /// `AppKit.NSTextBlock.Dimension.maximumHeight`.
+    pub const MAXIMUM_HEIGHT: NsTextBlockDimension = NsTextBlockDimension(6);
+}
+
+/// `AppKit.NSTextBlock.Layer`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSTextBlock.Layer"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextBlockLayer(pub isize);
+
+impl NsTextBlockLayer {
+    /// `AppKit.NSTextBlock.Layer.padding`.
+    pub const PADDING: NsTextBlockLayer = NsTextBlockLayer(-1);
+
+    /// `AppKit.NSTextBlock.Layer.border`.
+    pub const BORDER: NsTextBlockLayer = NsTextBlockLayer(0);
+
+    /// `AppKit.NSTextBlock.Layer.margin`.
+    pub const MARGIN: NsTextBlockLayer = NsTextBlockLayer(1);
+}
+
+/// `AppKit.NSTextBlock.ValueType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSTextBlock.ValueType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextBlockValueType(pub usize);
+
+impl NsTextBlockValueType {
+    /// `AppKit.NSTextBlock.ValueType.absoluteValueType`.
+    pub const ABSOLUTE_VALUE_TYPE: NsTextBlockValueType = NsTextBlockValueType(0);
+
+    /// `AppKit.NSTextBlock.ValueType.percentageValueType`.
+    pub const PERCENTAGE_VALUE_TYPE: NsTextBlockValueType = NsTextBlockValueType(1);
 }

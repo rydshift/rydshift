@@ -3,166 +3,50 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiNavigationController {
-    /// `UIKit.UINavigationController.interactivePopGestureRecognizer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "interactivePopGestureRecognizer")
-    )]
-    pub fn interactive_pop_gesture_recognizer(&self) -> Option<UiGestureRecognizer> {
-        match self.absent {}
-    }
+impl UiImageSymbolWeight {
+    /// `UIKit.UIImage.SymbolWeight.unspecified`.
+    pub const UNSPECIFIED: UiImageSymbolWeight = UiImageSymbolWeight(0);
 
-    /// `UIKit.UINavigationController.interactiveContentPopGestureRecognizer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "interactiveContentPopGestureRecognizer",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn interactive_content_pop_gesture_recognizer(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> Option<UiGestureRecognizer> {
-        let _ = since;
-        match self.absent {}
-    }
+    /// `UIKit.UIImage.SymbolWeight.ultraLight`.
+    pub const ULTRA_LIGHT: UiImageSymbolWeight = UiImageSymbolWeight(1);
 
-    /// `UIKit.UINavigationController.show(_:sender:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "show(_:sender:)"))]
-    pub fn show(&self, vc: &UiViewController, sender: Option<&NsObject>) {
-        let _ = (vc, sender);
-        match self.absent {}
-    }
+    /// `UIKit.UIImage.SymbolWeight.thin`.
+    pub const THIN: UiImageSymbolWeight = UiImageSymbolWeight(2);
 
-    /// `UIKit.UINavigationController.hidesBarsWhenKeyboardAppears`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "hidesBarsWhenKeyboardAppears")
-    )]
-    pub fn hides_bars_when_keyboard_appears(&self) -> bool {
-        match self.absent {}
-    }
+    /// `UIKit.UIImage.SymbolWeight.light`.
+    pub const LIGHT: UiImageSymbolWeight = UiImageSymbolWeight(3);
 
-    /// Sets `UIKit.UINavigationController.hidesBarsWhenKeyboardAppears`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "hidesBarsWhenKeyboardAppears", set)
-    )]
-    pub fn set_hides_bars_when_keyboard_appears(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIImage.SymbolWeight.regular`.
+    pub const REGULAR: UiImageSymbolWeight = UiImageSymbolWeight(4);
 
-    /// `UIKit.UINavigationController.hidesBarsOnSwipe`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBarsOnSwipe"))]
-    pub fn hides_bars_on_swipe(&self) -> bool {
-        match self.absent {}
-    }
+    /// `UIKit.UIImage.SymbolWeight.medium`.
+    pub const MEDIUM: UiImageSymbolWeight = UiImageSymbolWeight(5);
 
-    /// Sets `UIKit.UINavigationController.hidesBarsOnSwipe`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBarsOnSwipe", set))]
-    pub fn set_hides_bars_on_swipe(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIImage.SymbolWeight.semibold`.
+    pub const SEMIBOLD: UiImageSymbolWeight = UiImageSymbolWeight(6);
 
-    /// `UIKit.UINavigationController.barHideOnSwipeGestureRecognizer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "barHideOnSwipeGestureRecognizer")
-    )]
-    pub fn bar_hide_on_swipe_gesture_recognizer(&self) -> UiPanGestureRecognizer {
-        match self.absent {}
-    }
+    /// `UIKit.UIImage.SymbolWeight.bold`.
+    pub const BOLD: UiImageSymbolWeight = UiImageSymbolWeight(7);
 
-    /// `UIKit.UINavigationController.hidesBarsWhenVerticallyCompact`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "hidesBarsWhenVerticallyCompact")
-    )]
-    pub fn hides_bars_when_vertically_compact(&self) -> bool {
-        match self.absent {}
-    }
+    /// `UIKit.UIImage.SymbolWeight.heavy`.
+    pub const HEAVY: UiImageSymbolWeight = UiImageSymbolWeight(8);
 
-    /// Sets `UIKit.UINavigationController.hidesBarsWhenVerticallyCompact`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "hidesBarsWhenVerticallyCompact", set)
-    )]
-    pub fn set_hides_bars_when_vertically_compact(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIImage.SymbolWeight.black`.
+    pub const BLACK: UiImageSymbolWeight = UiImageSymbolWeight(9);
 }
 
-impl UiNavigationController {
-    /// `UIKit.UINavigationController.hidesBarsOnTap`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBarsOnTap"))]
-    pub fn hides_bars_on_tap(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationController.hidesBarsOnTap`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBarsOnTap", set))]
-    pub fn set_hides_bars_on_tap(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationController.barHideOnTapGestureRecognizer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "barHideOnTapGestureRecognizer")
-    )]
-    pub fn bar_hide_on_tap_gesture_recognizer(&self) -> UiTapGestureRecognizer {
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationController.hideShowBarDuration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "hideShowBarDuration")
-    )]
-    pub fn hide_show_bar_duration(main: MainThread) -> f64 {
-        main.never()
-    }
-
-    /// `UIKit.UINavigationController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiNavigationController {
-        main.never()
-    }
-}
-
-/// `UIKit.UINavigationController.Operation`.
+/// `UIKit.UIImageView`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UINavigationController.Operation")
+    rydshift_tool::apple(class = "UIKit.UIImageView", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiNavigationControllerOperation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "push"))]
-    Push,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pop"))]
-    Pop,
-}
-
-/// `UIKit.UINavigationItem`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UINavigationItem", main_actor)
-)]
-pub struct UiNavigationItem {
+pub struct UiImageView {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiNavigationItem {
+impl Clone for UiImageView {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -170,24 +54,117 @@ impl Clone for UiNavigationItem {
     }
 }
 
-impl UiNavigationItem {
+impl UiImageView {
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UINavigationItem`.
+    /// The value, where `object` is a `UIKit.UIImageView`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiNavigationItem> {
+    pub fn downcast(object: &NsObject) -> Option<UiImageView> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiNavigationItem) -> bool {
+    pub fn identical(&self, other: &UiImageView) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiImageView {
+    /// `UIKit.UIImageView.init(image:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(image:)"))]
+    pub fn with_image(main: MainThread, image: Option<&UiImage>) -> UiImageView {
+        let _ = image;
+        main.never()
+    }
+
+    /// `UIKit.UIImageView.init(image:highlightedImage:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(image:highlightedImage:)"))]
+    pub fn with_image_highlighted_image(
+        main: MainThread,
+        image: Option<&UiImage>,
+        highlighted_image: Option<&UiImage>,
+    ) -> UiImageView {
+        let _ = (image, highlighted_image);
+        main.never()
+    }
+
+    /// `UIKit.UIImageView.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIImageView.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImageView.highlightedImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightedImage"))]
+    pub fn highlighted_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIImageView.highlightedImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightedImage", set))]
+    pub fn set_highlighted_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImageView.preferredSymbolConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredSymbolConfiguration")
+    )]
+    pub fn preferred_symbol_configuration(&self) -> Option<UiImageSymbolConfiguration> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIImageView.preferredSymbolConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredSymbolConfiguration", set)
+    )]
+    pub fn set_preferred_symbol_configuration(&self, value: Option<&UiImageSymbolConfiguration>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImageView.isUserInteractionEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUserInteractionEnabled"))]
+    pub fn is_user_interaction_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIImageView.isUserInteractionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isUserInteractionEnabled", set)
+    )]
+    pub fn set_is_user_interaction_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }

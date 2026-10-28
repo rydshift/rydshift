@@ -3,148 +3,159 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSwitch {
-    /// `UIKit.UISwitch.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
-    pub fn style(&self) -> UiSwitchStyle {
+impl UiResponder {
+    /// `UIKit.UIResponder.inputAccessoryViewController`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "inputAccessoryViewController")
+    )]
+    pub fn input_accessory_view_controller(&self) -> Option<UiInputViewController> {
         match self.absent {}
     }
 
-    /// `UIKit.UISwitch.preferredStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredStyle"))]
-    pub fn preferred_style(&self) -> UiSwitchStyle {
+    /// `UIKit.UIResponder.textInputMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInputMode"))]
+    pub fn text_input_mode(&self) -> Option<UiTextInputMode> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISwitch.preferredStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredStyle", set))]
-    pub fn set_preferred_style(&self, value: UiSwitchStyle) {
+    /// `UIKit.UIResponder.textInputContextIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "textInputContextIdentifier")
+    )]
+    pub fn text_input_context_identifier(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.clearTextInputContextIdentifier(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "clearTextInputContextIdentifier(_:)")
+    )]
+    pub fn clear_text_input_context_identifier(main: MainThread, identifier: &str) {
+        let _ = identifier;
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.reloadInputViews()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadInputViews()"))]
+    pub fn reload_input_views(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.userActivity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity"))]
+    pub fn user_activity(&self) -> Option<NsUserActivity> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIResponder.userActivity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity", set))]
+    pub fn set_user_activity(&self, value: Option<&NsUserActivity>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISwitch.isOn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOn"))]
-    pub fn is_on(&self) -> bool {
+    /// `UIKit.UIResponder.updateUserActivityState(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateUserActivityState(_:)"))]
+    pub fn update_user_activity_state(&self, activity: &NsUserActivity) {
+        let _ = activity;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISwitch.isOn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOn", set))]
-    pub fn set_is_on(&self, value: bool) {
+    /// `UIKit.UIResponder.restoreUserActivityState(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "restoreUserActivityState(_:)")
+    )]
+    pub fn restore_user_activity_state(&self, activity: &NsUserActivity) {
+        let _ = activity;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.captureTextFromCamera(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "captureTextFromCamera(_:)"))]
+    pub fn capture_text_from_camera(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+}
+
+impl UiResponder {
+    /// `UIKit.UIResponder.activityItemsConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "activityItemsConfiguration")
+    )]
+    pub fn activity_items_configuration(&self) -> Option<AnyUiActivityItemsConfigurationReading> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIResponder.activityItemsConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "activityItemsConfiguration", set)
+    )]
+    pub fn set_activity_items_configuration(
+        &self,
+        value: Option<&AnyUiActivityItemsConfigurationReading>,
+    ) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISwitch.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiSwitch {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UISwitch.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiSwitch> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UISwitch.setOn(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setOn(_:animated:)"))]
-    pub fn set_on(&self, on: bool, animated: bool) {
-        let _ = (on, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISwitch.init(frame:primaryAction:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
-    pub fn with_frame_primary_action(
-        main: MainThread,
-        frame: CgRect,
-        primary_action: Option<&UiAction>,
-    ) -> UiSwitch {
-        let _ = (frame, primary_action);
-        main.never()
-    }
-
-    /// `UIKit.UISwitch.init()`.
+    /// `UIKit.UIResponder.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSwitch {
+    pub fn new(main: MainThread) -> UiResponder {
         main.never()
     }
-}
 
-/// `UIKit.UISwitch.Style`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UISwitch.Style"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiSwitchStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "checkbox"))]
-    Checkbox,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sliding"))]
-    Sliding,
-}
-
-/// `UIKit.UISymbolEffectCompletionContext`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UISymbolEffectCompletionContext")
-)]
-pub struct UiSymbolEffectCompletionContext {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiSymbolEffectCompletionContext {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiSymbolEffectCompletionContext {
-    /// `UIKit.UISymbolEffectCompletionContext.isFinished`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFinished", main_actor))]
-    pub fn is_finished(&self, main: MainThread) -> bool {
-        main.never()
-    }
-}
-
-/// `UIKit.UITab`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UITab", main_actor))]
-pub struct UiTab {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTab {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTab {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UIResponder.pasteConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pasteConfiguration"))]
+    pub fn paste_configuration(&self) -> Option<UiPasteConfiguration> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITab`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTab> {
-        let _ = object;
-        None
+    /// Sets `UIKit.UIResponder.pasteConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pasteConfiguration", set))]
+    pub fn set_paste_configuration(&self, value: Option<&UiPasteConfiguration>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTab) -> bool {
-        let _ = other;
+    /// `UIKit.UIResponder.paste(itemProviders:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "paste(itemProviders:)"))]
+    pub fn paste_item_providers(&self, item_providers: &[&NsItemProvider]) {
+        let _ = item_providers;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.canPaste(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canPaste(_:)"))]
+    pub fn can_paste(&self, item_providers: &[&NsItemProvider]) -> bool {
+        let _ = item_providers;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.cut(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cut(_:)"))]
+    pub fn cut(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.copy(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "copy(_:)"))]
+    pub fn copy(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.paste(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "paste(_:)"))]
+    pub fn paste(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }

@@ -3,140 +3,43 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTabGroup {
-    /// `UIKit.UITabGroup.displayOrder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayOrder"))]
-    pub fn display_order(&self) -> Vec<UiTab> {
+impl UiSceneWindowingBehaviors {
+    /// `UIKit.UISceneWindowingBehaviors.isClosable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isClosable"))]
+    pub fn is_closable(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITabGroup.tab(forIdentifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tab(forIdentifier:)"))]
-    pub fn tab(&self, identifier: &str) -> Option<UiTab> {
-        let _ = identifier;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabGroup.managingNavigationController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "managingNavigationController")
-    )]
-    pub fn managing_navigation_controller(&self) -> Option<UiNavigationController> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabGroup.managingNavigationController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "managingNavigationController", set)
-    )]
-    pub fn set_managing_navigation_controller(&self, value: Option<&UiNavigationController>) {
+    /// Sets `UIKit.UISceneWindowingBehaviors.isClosable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isClosable", set))]
+    pub fn set_is_closable(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITabGroup.sidebarActions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sidebarActions"))]
-    pub fn sidebar_actions(&self) -> Vec<UiAction> {
+    /// `UIKit.UISceneWindowingBehaviors.isMiniaturizable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMiniaturizable"))]
+    pub fn is_miniaturizable(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITabGroup.sidebarActions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sidebarActions", set))]
-    pub fn set_sidebar_actions(&self, value: &[&UiAction]) {
+    /// Sets `UIKit.UISceneWindowingBehaviors.isMiniaturizable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMiniaturizable", set))]
+    pub fn set_is_miniaturizable(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
-
-    /// `UIKit.UITabGroup.sidebarAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sidebarAppearance"))]
-    pub fn sidebar_appearance(&self) -> UiTabGroupSidebarAppearance {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabGroup.sidebarAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sidebarAppearance", set))]
-    pub fn set_sidebar_appearance(&self, value: UiTabGroupSidebarAppearance) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabGroup.isSidebarDestination`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "isSidebarDestination",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn is_sidebar_destination(&self, since: SinceIos26_0Catalyst26_0) -> bool {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabGroup.isSidebarDestination`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "isSidebarDestination",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_is_sidebar_destination(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
-        let _ = (since, value);
-        match self.absent {}
-    }
 }
 
-/// `UIKit.UITabGroup.SidebarAppearance`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UITabGroup.SidebarAppearance")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiTabGroupSidebarAppearance {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "inline"))]
-    Inline,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "rootSection"))]
-    RootSection,
-}
-
-/// `UIKit.UITab.Placement`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UITab.Placement"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiTabPlacement {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "optional"))]
-    Optional,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "movable"))]
-    Movable,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pinned"))]
-    Pinned,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fixed"))]
-    Fixed,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sidebarOnly"))]
-    SidebarOnly,
-}
-
-/// `UIKit.UITabSidebarItem`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITabSidebarItem", main_actor)
-)]
-pub struct UiTabSidebarItem {
+/// `UIKit.UIScreen`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIScreen", main_actor))]
+pub struct UiScreen {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiTabSidebarItem {
+impl Clone for UiScreen {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -144,86 +47,158 @@ impl Clone for UiTabSidebarItem {
     }
 }
 
-impl UiTabSidebarItem {
+impl UiScreen {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITabSidebarItem`.
+    /// The value, where `object` is a `UIKit.UIScreen`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTabSidebarItem> {
+    pub fn downcast(object: &NsObject) -> Option<UiScreen> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTabSidebarItem) -> bool {
+    pub fn identical(&self, other: &UiScreen) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiTabSidebarItem {
-    /// `UIKit.UITabSidebarItem.configurationState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configurationState"))]
-    pub fn configuration_state(&self) -> UiCellConfigurationState {
+impl UiScreen {
+    /// `UIKit.UIScreen.bounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
+    pub fn bounds(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `UIKit.UITabSidebarItem.backgroundConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundConfiguration"))]
-    pub fn background_configuration(&self) -> UiBackgroundConfiguration {
+    /// `UIKit.UIScreen.scale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scale"))]
+    pub fn scale(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITabSidebarItem.backgroundConfiguration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "backgroundConfiguration", set)
-    )]
-    pub fn set_background_configuration(&self, value: &UiBackgroundConfiguration) {
+    /// `UIKit.UIScreen.availableModes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availableModes"))]
+    pub fn available_modes(&self) -> Vec<UiScreenMode> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScreen.preferredMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredMode"))]
+    pub fn preferred_mode(&self) -> Option<UiScreenMode> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScreen.currentMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentMode"))]
+    pub fn current_mode(&self) -> Option<UiScreenMode> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScreen.currentMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentMode", set))]
+    pub fn set_current_mode(&self, value: Option<&UiScreenMode>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITabSidebarItem.accessories`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessories"))]
-    pub fn accessories(&self) -> Vec<UiCellAccessory> {
+    /// `UIKit.UIScreen.overscanCompensation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "overscanCompensation"))]
+    pub fn overscan_compensation(&self) -> UiScreenOverscanCompensation {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITabSidebarItem.accessories`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessories", set))]
-    pub fn set_accessories(&self, value: &[&UiCellAccessory]) {
+    /// Sets `UIKit.UIScreen.overscanCompensation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "overscanCompensation", set))]
+    pub fn set_overscan_compensation(&self, value: UiScreenOverscanCompensation) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITabSidebarItem.defaultContentConfiguration()`.
+    /// `UIKit.UIScreen.overscanCompensationInsets`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "defaultContentConfiguration()")
+        rydshift_tool::apple(property = "overscanCompensationInsets")
     )]
-    pub fn default_content_configuration(&self) -> UiListContentConfiguration {
+    pub fn overscan_compensation_insets(&self) -> UiEdgeInsets {
         match self.absent {}
     }
 
-    /// `UIKit.UITabSidebarItem.defaultBackgroundConfiguration()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "defaultBackgroundConfiguration()")
-    )]
-    pub fn default_background_configuration(&self) -> UiBackgroundConfiguration {
+    /// `UIKit.UIScreen.mirrored`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mirrored"))]
+    pub fn mirrored(&self) -> Option<UiScreen> {
+        match self.absent {}
+    }
+}
+
+impl UiScreen {
+    /// `UIKit.UIScreen.brightness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "brightness"))]
+    pub fn brightness(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UITabSidebarItem.init(request:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(request:)"))]
-    pub fn with_request(main: MainThread, request: &UiTabSidebarItemRequest) -> UiTabSidebarItem {
-        let _ = request;
-        main.never()
+    /// Sets `UIKit.UIScreen.brightness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "brightness", set))]
+    pub fn set_brightness(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScreen.wantsSoftwareDimming`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsSoftwareDimming"))]
+    pub fn wants_software_dimming(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScreen.wantsSoftwareDimming`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsSoftwareDimming", set))]
+    pub fn set_wants_software_dimming(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScreen.nativeBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nativeBounds"))]
+    pub fn native_bounds(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScreen.nativeScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nativeScale"))]
+    pub fn native_scale(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScreen.maximumFramesPerSecond`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumFramesPerSecond"))]
+    pub fn maximum_frames_per_second(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScreen.calibratedLatency`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calibratedLatency"))]
+    pub fn calibrated_latency(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScreen.referenceDisplayModeStatus`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "referenceDisplayModeStatus")
+    )]
+    pub fn reference_display_mode_status(&self) -> UiScreenReferenceDisplayModeStatus {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScreen.currentEDRHeadroom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentEDRHeadroom"))]
+    pub fn current_edr_headroom(&self) -> f64 {
+        match self.absent {}
     }
 }

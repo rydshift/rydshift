@@ -3,209 +3,212 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiLabel {
-    /// `UIKit.UILabel.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
-    pub fn text(&self) -> Option<String> {
-        match self.absent {}
-    }
+impl UiFontDescriptorSymbolicTraits {
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.traitItalic`.
+    pub const TRAIT_ITALIC: UiFontDescriptorSymbolicTraits = UiFontDescriptorSymbolicTraits(1);
 
-    /// Sets `UIKit.UILabel.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text", set))]
-    pub fn set_text(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.traitBold`.
+    pub const TRAIT_BOLD: UiFontDescriptorSymbolicTraits = UiFontDescriptorSymbolicTraits(2);
 
-    /// `UIKit.UILabel.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
-    pub fn font(&self) -> Option<UiFont> {
-        match self.absent {}
-    }
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.traitExpanded`.
+    pub const TRAIT_EXPANDED: UiFontDescriptorSymbolicTraits = UiFontDescriptorSymbolicTraits(32);
 
-    /// Sets `UIKit.UILabel.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
-    pub fn set_font(&self, value: Option<&UiFont>) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.traitCondensed`.
+    pub const TRAIT_CONDENSED: UiFontDescriptorSymbolicTraits = UiFontDescriptorSymbolicTraits(64);
 
-    /// `UIKit.UILabel.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
-    pub fn text_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.traitMonoSpace`.
+    pub const TRAIT_MONO_SPACE: UiFontDescriptorSymbolicTraits =
+        UiFontDescriptorSymbolicTraits(1024);
 
-    /// Sets `UIKit.UILabel.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
-    pub fn set_text_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.traitVertical`.
+    pub const TRAIT_VERTICAL: UiFontDescriptorSymbolicTraits = UiFontDescriptorSymbolicTraits(2048);
 
-    /// `UIKit.UILabel.preferredVibrancy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredVibrancy"))]
-    pub fn preferred_vibrancy(&self) -> UiLabelVibrancy {
-        match self.absent {}
-    }
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.traitUIOptimized`.
+    pub const TRAIT_UI_OPTIMIZED: UiFontDescriptorSymbolicTraits =
+        UiFontDescriptorSymbolicTraits(4096);
 
-    /// Sets `UIKit.UILabel.preferredVibrancy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredVibrancy", set))]
-    pub fn set_preferred_vibrancy(&self, value: UiLabelVibrancy) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.traitTightLeading`.
+    pub const TRAIT_TIGHT_LEADING: UiFontDescriptorSymbolicTraits =
+        UiFontDescriptorSymbolicTraits(32768);
 
-    /// `UIKit.UILabel.shadowColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowColor"))]
-    pub fn shadow_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.traitLooseLeading`.
+    pub const TRAIT_LOOSE_LEADING: UiFontDescriptorSymbolicTraits =
+        UiFontDescriptorSymbolicTraits(65536);
 
-    /// Sets `UIKit.UILabel.shadowColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowColor", set))]
-    pub fn set_shadow_color(&self, value: Option<&UiColor>) {
-        let _ = value;
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.classMask`.
+    pub const CLASS_MASK: UiFontDescriptorSymbolicTraits =
+        UiFontDescriptorSymbolicTraits(4026531840);
+
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.classOldStyleSerifs`.
+    pub const CLASS_OLD_STYLE_SERIFS: UiFontDescriptorSymbolicTraits =
+        UiFontDescriptorSymbolicTraits(268435456);
+
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.classTransitionalSerifs`.
+    pub const CLASS_TRANSITIONAL_SERIFS: UiFontDescriptorSymbolicTraits =
+        UiFontDescriptorSymbolicTraits(536870912);
+
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.classModernSerifs`.
+    pub const CLASS_MODERN_SERIFS: UiFontDescriptorSymbolicTraits =
+        UiFontDescriptorSymbolicTraits(805306368);
+
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.classClarendonSerifs`.
+    pub const CLASS_CLARENDON_SERIFS: UiFontDescriptorSymbolicTraits =
+        UiFontDescriptorSymbolicTraits(1073741824);
+
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.classSlabSerifs`.
+    pub const CLASS_SLAB_SERIFS: UiFontDescriptorSymbolicTraits =
+        UiFontDescriptorSymbolicTraits(1342177280);
+
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.classFreeformSerifs`.
+    pub const CLASS_FREEFORM_SERIFS: UiFontDescriptorSymbolicTraits =
+        UiFontDescriptorSymbolicTraits(1879048192);
+
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.classSansSerif`.
+    pub const CLASS_SANS_SERIF: UiFontDescriptorSymbolicTraits =
+        UiFontDescriptorSymbolicTraits(2147483648);
+
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.classOrnamentals`.
+    pub const CLASS_ORNAMENTALS: UiFontDescriptorSymbolicTraits =
+        UiFontDescriptorSymbolicTraits(2415919104);
+
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.classScripts`.
+    pub const CLASS_SCRIPTS: UiFontDescriptorSymbolicTraits =
+        UiFontDescriptorSymbolicTraits(2684354560);
+
+    /// `UIKit.UIFontDescriptor.SymbolicTraits.classSymbolic`.
+    pub const CLASS_SYMBOLIC: UiFontDescriptorSymbolicTraits =
+        UiFontDescriptorSymbolicTraits(3221225472);
+}
+
+/// `UIKit.UIFontDescriptor.SystemDesign`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIFontDescriptor.SystemDesign")
+)]
+pub struct UiFontDescriptorSystemDesign {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiFontDescriptorSystemDesign {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiLabel {
-    /// `UIKit.UILabel.shadowOffset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowOffset"))]
-    pub fn shadow_offset(&self) -> CgSize {
-        match self.absent {}
+impl UiFontDescriptorSystemDesign {
+    /// `UIKit.UIFontDescriptor.SystemDesign.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiFontDescriptorSystemDesign {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// Sets `UIKit.UILabel.shadowOffset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowOffset", set))]
-    pub fn set_shadow_offset(&self, value: CgSize) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIFontDescriptor.SystemDesign.default`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
+    pub fn default(platform: Platform) -> UiFontDescriptorSystemDesign {
+        platform.never()
     }
 
-    /// `UIKit.UILabel.textAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment"))]
-    pub fn text_alignment(&self) -> NsTextAlignment {
-        match self.absent {}
+    /// `UIKit.UIFontDescriptor.SystemDesign.rounded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rounded"))]
+    pub fn rounded(platform: Platform) -> UiFontDescriptorSystemDesign {
+        platform.never()
     }
 
-    /// Sets `UIKit.UILabel.textAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment", set))]
-    pub fn set_text_alignment(&self, value: NsTextAlignment) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIFontDescriptor.SystemDesign.serif`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "serif"))]
+    pub fn serif(platform: Platform) -> UiFontDescriptorSystemDesign {
+        platform.never()
     }
 
-    /// `UIKit.UILabel.lineBreakMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode"))]
-    pub fn line_break_mode(&self) -> NsLineBreakMode {
-        match self.absent {}
+    /// `UIKit.UIFontDescriptor.SystemDesign.monospaced`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "monospaced"))]
+    pub fn monospaced(platform: Platform) -> UiFontDescriptorSystemDesign {
+        platform.never()
     }
+}
 
-    /// Sets `UIKit.UILabel.lineBreakMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode", set))]
-    pub fn set_line_break_mode(&self, value: NsLineBreakMode) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `UIKit.UIFontDescriptor.TraitKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIFontDescriptor.TraitKey")
+)]
+pub struct UiFontDescriptorTraitKey {
+    pub(crate) absent: Absent,
+}
 
-    /// `UIKit.UILabel.attributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText"))]
-    pub fn attributed_text(&self) -> Option<NsAttributedString> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UILabel.attributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText", set))]
-    pub fn set_attributed_text(&self, value: Option<&NsAttributedString>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UILabel.highlightedTextColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightedTextColor"))]
-    pub fn highlighted_text_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UILabel.highlightedTextColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightedTextColor", set))]
-    pub fn set_highlighted_text_color(&self, value: Option<&UiColor>) {
-        let _ = value;
+impl Clone for UiFontDescriptorTraitKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiLabel {
-    /// `UIKit.UILabel.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
-    pub fn is_highlighted(&self) -> bool {
+impl UiFontDescriptorTraitKey {
+    /// `UIKit.UIFontDescriptor.TraitKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiFontDescriptorTraitKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `UIKit.UIFontDescriptor.TraitKey.symbolic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "symbolic"))]
+    pub fn symbolic(platform: Platform) -> UiFontDescriptorTraitKey {
+        platform.never()
+    }
+
+    /// `UIKit.UIFontDescriptor.TraitKey.weight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "weight"))]
+    pub fn weight(platform: Platform) -> UiFontDescriptorTraitKey {
+        platform.never()
+    }
+
+    /// `UIKit.UIFontDescriptor.TraitKey.width`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "width"))]
+    pub fn width(platform: Platform) -> UiFontDescriptorTraitKey {
+        platform.never()
+    }
+
+    /// `UIKit.UIFontDescriptor.TraitKey.slant`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "slant"))]
+    pub fn slant(platform: Platform) -> UiFontDescriptorTraitKey {
+        platform.never()
+    }
+}
+
+/// `UIKit.UIFontMetrics`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIFontMetrics"))]
+pub struct UiFontMetrics {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiFontMetrics {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiFontMetrics {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UILabel.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
-    pub fn set_is_highlighted(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UIFontMetrics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiFontMetrics> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UILabel.isUserInteractionEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUserInteractionEnabled"))]
-    pub fn is_user_interaction_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UILabel.isUserInteractionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isUserInteractionEnabled", set)
-    )]
-    pub fn set_is_user_interaction_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UILabel.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UILabel.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UILabel.numberOfLines`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfLines"))]
-    pub fn number_of_lines(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UILabel.numberOfLines`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfLines", set))]
-    pub fn set_number_of_lines(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UILabel.adjustsFontSizeToFitWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "adjustsFontSizeToFitWidth"))]
-    pub fn adjusts_font_size_to_fit_width(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UILabel.adjustsFontSizeToFitWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "adjustsFontSizeToFitWidth", set)
-    )]
-    pub fn set_adjusts_font_size_to_fit_width(&self, value: bool) {
-        let _ = value;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiFontMetrics) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

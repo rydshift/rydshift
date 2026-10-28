@@ -3,211 +3,207 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsStepperTouchBarItem {
-    /// `AppKit.NSStepperTouchBarItem.init(identifier:formatter:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:formatter:)"))]
-    pub fn with_identifier_formatter(
-        main: MainThread,
-        identifier: &NsTouchBarItemIdentifier,
-        formatter: &Formatter,
-    ) -> NsStepperTouchBarItem {
-        let _ = (identifier, formatter);
-        main.never()
-    }
-
-    /// `AppKit.NSStepperTouchBarItem.init(identifier:drawingHandler:)`.
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.setAccessibilityNextContents(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(identifier:drawingHandler:)", callback = "main")
+        rydshift_tool::apple(method = "setAccessibilityNextContents(_:)")
     )]
-    pub fn with_identifier_drawing_handler(
-        main: MainThread,
-        identifier: &NsTouchBarItemIdentifier,
-        drawing_handler: Box<dyn FnMut(CgRect, f64)>,
-    ) -> NsStepperTouchBarItem {
-        let _ = (identifier, drawing_handler);
-        main.never()
-    }
-
-    /// `AppKit.NSStepperTouchBarItem.maxValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue"))]
-    pub fn max_value(&self) -> f64 {
+    pub fn set_accessibility_next_contents(
+        &self,
+        accessibility_next_contents: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_next_contents;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSStepperTouchBarItem.maxValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue", set))]
-    pub fn set_max_value(&self, value: f64) {
-        let _ = value;
+    /// `AppKit.NSSliderAccessory.accessibilityOrientation()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityOrientation()"))]
+    pub fn accessibility_orientation(&self) -> NsAccessibilityOrientation {
         match self.absent {}
     }
 
-    /// `AppKit.NSStepperTouchBarItem.minValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue"))]
-    pub fn min_value(&self) -> f64 {
+    /// `AppKit.NSSliderAccessory.setAccessibilityOrientation(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityOrientation(_:)")
+    )]
+    pub fn set_accessibility_orientation(
+        &self,
+        accessibility_orientation: NsAccessibilityOrientation,
+    ) {
+        let _ = accessibility_orientation;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSStepperTouchBarItem.minValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue", set))]
-    pub fn set_min_value(&self, value: f64) {
-        let _ = value;
+    /// `AppKit.NSSliderAccessory.setAccessibilityOverflowButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityOverflowButton(_:)")
+    )]
+    pub fn set_accessibility_overflow_button(
+        &self,
+        accessibility_overflow_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_overflow_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSStepperTouchBarItem.increment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "increment"))]
-    pub fn increment(&self) -> f64 {
+    /// `AppKit.NSSliderAccessory.setAccessibilityParent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityParent(_:)"))]
+    pub fn set_accessibility_parent(&self, accessibility_parent: Option<&NsObject>) {
+        let _ = accessibility_parent;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSStepperTouchBarItem.increment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "increment", set))]
-    pub fn set_increment(&self, value: f64) {
-        let _ = value;
+    /// `AppKit.NSSliderAccessory.accessibilityPlaceholderValue()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPlaceholderValue()")
+    )]
+    pub fn accessibility_placeholder_value(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSStepperTouchBarItem.value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value"))]
-    pub fn value(&self) -> f64 {
+    /// `AppKit.NSSliderAccessory.setAccessibilityPlaceholderValue(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityPlaceholderValue(_:)")
+    )]
+    pub fn set_accessibility_placeholder_value(
+        &self,
+        accessibility_placeholder_value: Option<&str>,
+    ) {
+        let _ = accessibility_placeholder_value;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSStepperTouchBarItem.value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value", set))]
-    pub fn set_value(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsStepperTouchBarItem {
-    /// `AppKit.NSStepperTouchBarItem.customizationLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel"))]
-    pub fn customization_label(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSStepperTouchBarItem.customizationLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel", set))]
-    pub fn set_customization_label(&self, value: Option<&str>) {
-        let _ = value;
+    /// `AppKit.NSSliderAccessory.setAccessibilityPreviousContents(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityPreviousContents(_:)")
+    )]
+    pub fn set_accessibility_previous_contents(
+        &self,
+        accessibility_previous_contents: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_previous_contents;
         match self.absent {}
     }
 
-    /// `AppKit.NSStepperTouchBarItem.init(identifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
-    pub fn with_identifier(
-        main: MainThread,
-        identifier: &NsTouchBarItemIdentifier,
-    ) -> NsStepperTouchBarItem {
-        let _ = identifier;
-        main.never()
+    /// `AppKit.NSSliderAccessory.accessibilityRole()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRole()"))]
+    pub fn accessibility_role(&self) -> Option<NsAccessibilityRole> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSStepperTouchBarItem.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsStepperTouchBarItem> {
-        let _ = coder;
-        main.never()
-    }
-}
-
-/// `AppKit.NSStoryboard`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSStoryboard"))]
-pub struct NsStoryboard {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsStoryboard {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSSliderAccessory.setAccessibilityRole(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityRole(_:)"))]
+    pub fn set_accessibility_role(&self, accessibility_role: Option<&NsAccessibilityRole>) {
+        let _ = accessibility_role;
         match self.absent {}
     }
 }
 
-impl NsStoryboard {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.accessibilityRoleDescription()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityRoleDescription()")
+    )]
+    pub fn accessibility_role_description(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSStoryboard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsStoryboard> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsStoryboard) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsStoryboard {
-    /// `AppKit.NSStoryboard.main`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "main"))]
-    pub fn main(platform: Platform) -> Option<NsStoryboard> {
-        platform.never()
-    }
-
-    /// `AppKit.NSStoryboard.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsStoryboard {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSStoryboardSegue`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSStoryboardSegue"))]
-pub struct NsStoryboardSegue {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsStoryboardSegue {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsStoryboardSegue {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSSliderAccessory.setAccessibilityRoleDescription(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRoleDescription(_:)")
+    )]
+    pub fn set_accessibility_role_description(&self, accessibility_role_description: Option<&str>) {
+        let _ = accessibility_role_description;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSStoryboardSegue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsStoryboardSegue> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsStoryboardSegue) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsStoryboardSegue {
-    /// `AppKit.NSStoryboardSegue.perform()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "perform()"))]
-    pub fn perform(&self) {
+    /// `AppKit.NSSliderAccessory.setAccessibilitySearchButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySearchButton(_:)")
+    )]
+    pub fn set_accessibility_search_button(&self, accessibility_search_button: Option<&NsObject>) {
+        let _ = accessibility_search_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSStoryboardSegue.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsStoryboardSegue {
-        platform.never()
+    /// `AppKit.NSSliderAccessory.setAccessibilitySearchMenu(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySearchMenu(_:)")
+    )]
+    pub fn set_accessibility_search_menu(&self, accessibility_search_menu: Option<&NsObject>) {
+        let _ = accessibility_search_menu;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.isAccessibilitySelected()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilitySelected()"))]
+    pub fn is_accessibility_selected(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilitySelected(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelected(_:)")
+    )]
+    pub fn set_accessibility_selected(&self, accessibility_selected: bool) {
+        let _ = accessibility_selected;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilitySelectedChildren(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedChildren(_:)")
+    )]
+    pub fn set_accessibility_selected_children(
+        &self,
+        accessibility_selected_children: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_children;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityServesAsTitleForUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityServesAsTitleForUIElements(_:)")
+    )]
+    pub fn set_accessibility_serves_as_title_for_ui_elements(
+        &self,
+        accessibility_serves_as_title_for_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_serves_as_title_for_ui_elements;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityShownMenu(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityShownMenu(_:)")
+    )]
+    pub fn set_accessibility_shown_menu(&self, accessibility_shown_menu: Option<&NsObject>) {
+        let _ = accessibility_shown_menu;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityMinValue(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMinValue(_:)")
+    )]
+    pub fn set_accessibility_min_value(&self, accessibility_min_value: Option<&NsObject>) {
+        let _ = accessibility_min_value;
+        match self.absent {}
     }
 }

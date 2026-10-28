@@ -3,233 +3,149 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiView {
-    /// `UIKit.UIView.sizeThatFits(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeThatFits(_:)"))]
-    pub fn size_that_fits(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.sizeToFit()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
-    pub fn size_to_fit(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.superview`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "superview"))]
-    pub fn superview(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.subviews`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subviews"))]
-    pub fn subviews(&self) -> Vec<UiView> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.window`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "window"))]
-    pub fn window(&self) -> Option<UiWindow> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.removeFromSuperview()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeFromSuperview()"))]
-    pub fn remove_from_superview(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.insertSubview(_:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertSubview(_:at:)"))]
-    pub fn insert_subview_at(&self, view: &UiView, index: isize) {
-        let _ = (view, index);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.exchangeSubview(at:withSubviewAt:)`.
+impl UiTableViewController {
+    /// `UIKit.UITableViewController.tableView(_:leadingSwipeActionsConfigurationForRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "exchangeSubview(at:withSubviewAt:)")
+        rydshift_tool::apple(method = "tableView(_:leadingSwipeActionsConfigurationForRowAt:)")
     )]
-    pub fn exchange_subview(&self, index_1: isize, index_2: isize) {
-        let _ = (index_1, index_2);
+    pub fn table_view_leading_swipe_actions_configuration_for_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> Option<UiSwipeActionsConfiguration> {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UIView.addSubview(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addSubview(_:)"))]
-    pub fn add_subview(&self, view: &UiView) {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.insertSubview(_:belowSubview:)`.
+    /// `UIKit.UITableViewController.tableView(_:trailingSwipeActionsConfigurationForRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertSubview(_:belowSubview:)")
+        rydshift_tool::apple(method = "tableView(_:trailingSwipeActionsConfigurationForRowAt:)")
     )]
-    pub fn insert_subview_below_subview(&self, view: &UiView, sibling_subview: &UiView) {
-        let _ = (view, sibling_subview);
+    pub fn table_view_trailing_swipe_actions_configuration_for_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> Option<UiSwipeActionsConfiguration> {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
-}
 
-impl UiView {
-    /// `UIKit.UIView.insertSubview(_:aboveSubview:)`.
+    /// `UIKit.UITableViewController.tableView(_:shouldIndentWhileEditingRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertSubview(_:aboveSubview:)")
+        rydshift_tool::apple(method = "tableView(_:shouldIndentWhileEditingRowAt:)")
     )]
-    pub fn insert_subview_above_subview(&self, view: &UiView, sibling_subview: &UiView) {
-        let _ = (view, sibling_subview);
+    pub fn table_view_should_indent_while_editing_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UIView.bringSubviewToFront(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "bringSubviewToFront(_:)"))]
-    pub fn bring_subview_to_front(&self, view: &UiView) {
-        let _ = view;
+    /// `UIKit.UITableViewController.tableView(_:willBeginEditingRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:willBeginEditingRowAt:)")
+    )]
+    pub fn table_view_will_begin_editing_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UIView.sendSubviewToBack(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendSubviewToBack(_:)"))]
-    pub fn send_subview_to_back(&self, view: &UiView) {
-        let _ = view;
+    /// `UIKit.UITableViewController.tableView(_:didEndEditingRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:didEndEditingRowAt:)")
+    )]
+    pub fn table_view_did_end_editing_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: Option<&IndexPath>,
+    ) {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UIView.didAddSubview(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didAddSubview(_:)"))]
-    pub fn did_add_subview(&self, subview: &UiView) {
-        let _ = subview;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.willRemoveSubview(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willRemoveSubview(_:)"))]
-    pub fn will_remove_subview(&self, subview: &UiView) {
-        let _ = subview;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.willMove(toSuperview:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(toSuperview:)"))]
-    pub fn will_move_to_superview(&self, new_superview: Option<&UiView>) {
-        let _ = new_superview;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.didMoveToSuperview()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMoveToSuperview()"))]
-    pub fn did_move_to_superview(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.willMove(toWindow:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(toWindow:)"))]
-    pub fn will_move_to_window(&self, new_window: Option<&UiWindow>) {
-        let _ = new_window;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.didMoveToWindow()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMoveToWindow()"))]
-    pub fn did_move_to_window(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.isDescendant(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDescendant(of:)"))]
-    pub fn is_descendant(&self, view: &UiView) -> bool {
-        let _ = view;
-        match self.absent {}
-    }
-}
-
-impl UiView {
-    /// `UIKit.UIView.viewWithTag(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWithTag(_:)"))]
-    pub fn view_with_tag(&self, tag: isize) -> Option<UiView> {
-        let _ = tag;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.setNeedsUpdateProperties()`.
+    /// `UIKit.UITableViewController.tableView(_:targetIndexPathForMoveFromRowAt:toProposedIndexPath:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "setNeedsUpdateProperties()",
-            available = "iOS 26.0, macCatalyst 26.0"
+            method = "tableView(_:targetIndexPathForMoveFromRowAt:toProposedIndexPath:)"
         )
     )]
-    pub fn set_needs_update_properties(&self, since: SinceIos26_0Catalyst26_0) {
-        let _ = since;
+    pub fn table_view_target_index_path_for_move_from_row_at_to_proposed_index_path(
+        &self,
+        table_view: &UiTableView,
+        source_index_path: &IndexPath,
+        proposed_destination_index_path: &IndexPath,
+    ) -> IndexPath {
+        let _ = (
+            table_view,
+            source_index_path,
+            proposed_destination_index_path,
+        );
         match self.absent {}
     }
 
-    /// `UIKit.UIView.updateProperties()`.
+    /// `UIKit.UITableViewController.tableView(_:indentationLevelForRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "updateProperties()",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(method = "tableView(_:indentationLevelForRowAt:)")
     )]
-    pub fn update_properties(&self, since: SinceIos26_0Catalyst26_0) {
-        let _ = since;
+    pub fn table_view_indentation_level_for_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> isize {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UIView.updatePropertiesIfNeeded()`.
+    /// `UIKit.UITableViewController.tableView(_:canFocusRowAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:canFocusRowAt:)"))]
+    pub fn table_view_can_focus_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:shouldUpdateFocusIn:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "updatePropertiesIfNeeded()",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(method = "tableView(_:shouldUpdateFocusIn:)")
     )]
-    pub fn update_properties_if_needed(&self, since: SinceIos26_0Catalyst26_0) {
-        let _ = since;
+    pub fn table_view_should_update_focus_in(
+        &self,
+        table_view: &UiTableView,
+        context: &UiTableViewFocusUpdateContext,
+    ) -> bool {
+        let _ = (table_view, context);
         match self.absent {}
     }
 
-    /// `UIKit.UIView.setNeedsLayout()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsLayout()"))]
-    pub fn set_needs_layout(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.layoutIfNeeded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutIfNeeded()"))]
-    pub fn layout_if_needed(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.layoutSubviews()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutSubviews()"))]
-    pub fn layout_subviews(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.layoutMargins`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutMargins"))]
-    pub fn layout_margins(&self) -> UiEdgeInsets {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.layoutMargins`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutMargins", set))]
-    pub fn set_layout_margins(&self, value: &UiEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.directionalLayoutMargins`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "directionalLayoutMargins"))]
-    pub fn directional_layout_margins(&self) -> NsDirectionalEdgeInsets {
+    /// `UIKit.UITableViewController.tableView(_:didUpdateFocusIn:with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:didUpdateFocusIn:with:)")
+    )]
+    pub fn table_view_did_update_focus_in_with(
+        &self,
+        table_view: &UiTableView,
+        context: &UiTableViewFocusUpdateContext,
+        coordinator: &UiFocusAnimationCoordinator,
+    ) {
+        let _ = (table_view, context, coordinator);
         match self.absent {}
     }
 }

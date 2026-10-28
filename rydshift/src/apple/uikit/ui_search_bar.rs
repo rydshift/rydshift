@@ -90,6 +90,19 @@ impl UiSearchBar {
         match self.absent {}
     }
 
+    /// `UIKit.UISearchBar.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiSearchBarDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiSearchBarDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
     /// `UIKit.UISearchBar.text`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
     pub fn text(&self) -> Option<String> {
@@ -108,7 +121,9 @@ impl UiSearchBar {
     pub fn prompt(&self) -> Option<String> {
         match self.absent {}
     }
+}
 
+impl UiSearchBar {
     /// Sets `UIKit.UISearchBar.prompt`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "prompt", set))]
     pub fn set_prompt(&self, value: Option<&str>) {
@@ -121,9 +136,7 @@ impl UiSearchBar {
     pub fn placeholder(&self) -> Option<String> {
         match self.absent {}
     }
-}
 
-impl UiSearchBar {
     /// Sets `UIKit.UISearchBar.placeholder`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholder", set))]
     pub fn set_placeholder(&self, value: Option<&str>) {
@@ -175,25 +188,6 @@ impl UiSearchBar {
         rydshift_tool::apple(property = "showsSearchResultsButton", set)
     )]
     pub fn set_shows_search_results_button(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.isSearchResultsButtonSelected`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isSearchResultsButtonSelected")
-    )]
-    pub fn is_search_results_button_selected(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.isSearchResultsButtonSelected`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isSearchResultsButtonSelected", set)
-    )]
-    pub fn set_is_search_results_button_selected(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }

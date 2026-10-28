@@ -3,189 +3,258 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAccessibilityRole {
-    /// `AppKit.NSAccessibility.Role.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsAccessibilityRole {
-        let _ = raw_value;
+impl NsAccessibilityNotification {
+    /// `AppKit.NSAccessibility.Notification.windowResized`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "windowResized"))]
+    pub fn window_resized(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.unknown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unknown"))]
-    pub fn unknown(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.windowMiniaturized`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "windowMiniaturized"))]
+    pub fn window_miniaturized(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.button`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "button"))]
-    pub fn button(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.windowDeminiaturized`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "windowDeminiaturized")
+    )]
+    pub fn window_deminiaturized(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.radioButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "radioButton"))]
-    pub fn radio_button(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.drawerCreated`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "drawerCreated"))]
+    pub fn drawer_created(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.checkBox`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "checkBox"))]
-    pub fn check_box(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.sheetCreated`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sheetCreated"))]
+    pub fn sheet_created(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.slider`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "slider"))]
-    pub fn slider(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.uiElementDestroyed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uiElementDestroyed"))]
+    pub fn ui_element_destroyed(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.tabGroup`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tabGroup"))]
-    pub fn tab_group(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.valueChanged`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "valueChanged"))]
+    pub fn value_changed(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.textField`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textField"))]
-    pub fn text_field(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.titleChanged`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "titleChanged"))]
+    pub fn title_changed(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.staticText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "staticText"))]
-    pub fn static_text(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.resized`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "resized"))]
+    pub fn resized(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.textArea`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textArea"))]
-    pub fn text_area(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-}
-
-impl NsAccessibilityRole {
-    /// `AppKit.NSAccessibility.Role.scrollArea`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "scrollArea"))]
-    pub fn scroll_area(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.popUpButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "popUpButton"))]
-    pub fn pop_up_button(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.menuButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "menuButton"))]
-    pub fn menu_button(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.table`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "table"))]
-    pub fn table(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.application`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "application"))]
-    pub fn application(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.group`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "group"))]
-    pub fn group(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.radioGroup`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "radioGroup"))]
-    pub fn radio_group(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.list`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "list"))]
-    pub fn list(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.scrollBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "scrollBar"))]
-    pub fn scroll_bar(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.valueIndicator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "valueIndicator"))]
-    pub fn value_indicator(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.moved`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "moved"))]
+    pub fn moved(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 }
 
-impl NsAccessibilityRole {
-    /// `AppKit.NSAccessibility.Role.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "image"))]
-    pub fn image(platform: Platform) -> NsAccessibilityRole {
+impl NsAccessibilityNotification {
+    /// `AppKit.NSAccessibility.Notification.created`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "created"))]
+    pub fn created(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.menuBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "menuBar"))]
-    pub fn menu_bar(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.layoutChanged`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "layoutChanged"))]
+    pub fn layout_changed(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.menuBarItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "menuBarItem"))]
-    pub fn menu_bar_item(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.helpTagCreated`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "helpTagCreated"))]
+    pub fn help_tag_created(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "menu"))]
-    pub fn menu(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.selectedTextChanged`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectedTextChanged")
+    )]
+    pub fn selected_text_changed(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.menuItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "menuItem"))]
-    pub fn menu_item(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.rowCountChanged`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rowCountChanged"))]
+    pub fn row_count_changed(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.column`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "column"))]
-    pub fn column(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.selectedChildrenChanged`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectedChildrenChanged")
+    )]
+    pub fn selected_children_changed(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.row`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "row"))]
-    pub fn row(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.selectedRowsChanged`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectedRowsChanged")
+    )]
+    pub fn selected_rows_changed(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.toolbar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toolbar"))]
-    pub fn toolbar(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.selectedColumnsChanged`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectedColumnsChanged")
+    )]
+    pub fn selected_columns_changed(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.busyIndicator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "busyIndicator"))]
-    pub fn busy_indicator(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.rowExpanded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rowExpanded"))]
+    pub fn row_expanded(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.progressIndicator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "progressIndicator"))]
-    pub fn progress_indicator(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.rowCollapsed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rowCollapsed"))]
+    pub fn row_collapsed(platform: Platform) -> NsAccessibilityNotification {
+        platform.never()
+    }
+}
+
+impl NsAccessibilityNotification {
+    /// `AppKit.NSAccessibility.Notification.NSAccessibilityAutocorrectionOccurred`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "NSAccessibilityAutocorrectionOccurred",
+            available = "macOS 26.0"
+        )
+    )]
+    pub fn ns_accessibility_autocorrection_occurred(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilityNotification {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.NSAccessibilityTextInputMarkingSessionBegan`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSAccessibilityTextInputMarkingSessionBegan")
+    )]
+    pub fn ns_accessibility_text_input_marking_session_began(
+        platform: Platform,
+    ) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.NSAccessibilityTextInputMarkingSessionEnded`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSAccessibilityTextInputMarkingSessionEnded")
+    )]
+    pub fn ns_accessibility_text_input_marking_session_ended(
+        platform: Platform,
+    ) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.NSAccessibilityDraggingSourceDragBegan`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSAccessibilityDraggingSourceDragBegan")
+    )]
+    pub fn ns_accessibility_dragging_source_drag_began(
+        platform: Platform,
+    ) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.NSAccessibilityDraggingSourceDragEnded`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSAccessibilityDraggingSourceDragEnded")
+    )]
+    pub fn ns_accessibility_dragging_source_drag_ended(
+        platform: Platform,
+    ) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.NSAccessibilityDraggingDestinationDropAllowed`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSAccessibilityDraggingDestinationDropAllowed")
+    )]
+    pub fn ns_accessibility_dragging_destination_drop_allowed(
+        platform: Platform,
+    ) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.NSAccessibilityDraggingDestinationDropNotAllowed`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSAccessibilityDraggingDestinationDropNotAllowed")
+    )]
+    pub fn ns_accessibility_dragging_destination_drop_not_allowed(
+        platform: Platform,
+    ) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.NSAccessibilityDraggingDestinationDragAccepted`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSAccessibilityDraggingDestinationDragAccepted")
+    )]
+    pub fn ns_accessibility_dragging_destination_drag_accepted(
+        platform: Platform,
+    ) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.NSAccessibilityDraggingDestinationDragNotAccepted`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "NSAccessibilityDraggingDestinationDragNotAccepted"
+        )
+    )]
+    pub fn ns_accessibility_dragging_destination_drag_not_accepted(
+        platform: Platform,
+    ) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.selectedCellsChanged`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectedCellsChanged")
+    )]
+    pub fn selected_cells_changed(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 }

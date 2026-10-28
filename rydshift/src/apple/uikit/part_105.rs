@@ -3,155 +3,173 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCollectionViewController {
-    /// `UIKit.UICollectionViewController.collectionView(_:willDisplay:forItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:willDisplay:forItemAt:)")
-    )]
-    pub fn collection_view_will_display_for_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        cell: &UiCollectionViewCell,
-        index_path: &IndexPath,
-    ) {
-        let _ = (collection_view, cell, index_path);
+impl UiCellAccessoryPopUpMenuOptions {
+    /// `UIKit.UICellAccessory.PopUpMenuOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:willDisplaySupplementaryView:forElementKind:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "collectionView(_:willDisplaySupplementaryView:forElementKind:at:)"
-        )
-    )]
-    pub fn collection_view_will_display_supplementary_view_for_element_kind_at(
-        &self,
-        collection_view: &UiCollectionView,
-        view: &UiCollectionReusableView,
-        element_kind: &str,
-        index_path: &IndexPath,
-    ) {
-        let _ = (collection_view, view, element_kind, index_path);
+    /// Sets `UIKit.UICellAccessory.PopUpMenuOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:didEndDisplaying:forItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:didEndDisplaying:forItemAt:)")
-    )]
-    pub fn collection_view_did_end_displaying_for_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        cell: &UiCollectionViewCell,
-        index_path: &IndexPath,
-    ) {
-        let _ = (collection_view, cell, index_path);
+    /// `UIKit.UICellAccessory.PopUpMenuOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:didEndDisplayingSupplementaryView:forElementOfKind:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "collectionView(_:didEndDisplayingSupplementaryView:forElementOfKind:at:)"
-        )
-    )]
-    pub fn collection_view_did_end_displaying_supplementary_view_for_element_of_kind_at(
-        &self,
-        collection_view: &UiCollectionView,
-        view: &UiCollectionReusableView,
-        element_kind: &str,
-        index_path: &IndexPath,
-    ) {
-        let _ = (collection_view, view, element_kind, index_path);
+    /// Sets `UIKit.UICellAccessory.PopUpMenuOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&mut self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UICellAccessory.ReorderOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UICellAccessory.ReorderOptions")
+)]
+pub struct UiCellAccessoryReorderOptions {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiCellAccessoryReorderOptions {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiCellAccessoryReorderOptions {
+    /// `UIKit.UICellAccessory.ReorderOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:transitionLayoutForOldLayout:newLayout:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:transitionLayoutForOldLayout:newLayout:)")
-    )]
-    pub fn collection_view_transition_layout_for_old_layout_new_layout(
-        &self,
-        collection_view: &UiCollectionView,
-        from_layout: &UiCollectionViewLayout,
-        to_layout: &UiCollectionViewLayout,
-    ) -> UiCollectionViewTransitionLayout {
-        let _ = (collection_view, from_layout, to_layout);
+    /// Sets `UIKit.UICellAccessory.ReorderOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:canFocusItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:canFocusItemAt:)")
-    )]
-    pub fn collection_view_can_focus_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (collection_view, index_path);
+    /// `UIKit.UICellAccessory.ReorderOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:shouldUpdateFocusIn:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:shouldUpdateFocusIn:)")
-    )]
-    pub fn collection_view_should_update_focus_in(
-        &self,
-        collection_view: &UiCollectionView,
-        context: &UiCollectionViewFocusUpdateContext,
-    ) -> bool {
-        let _ = (collection_view, context);
+    /// Sets `UIKit.UICellAccessory.ReorderOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&mut self, value: Option<&UiColor>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:didUpdateFocusIn:with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:didUpdateFocusIn:with:)")
-    )]
-    pub fn collection_view_did_update_focus_in_with(
-        &self,
-        collection_view: &UiCollectionView,
-        context: &UiCollectionViewFocusUpdateContext,
-        coordinator: &UiFocusAnimationCoordinator,
-    ) {
-        let _ = (collection_view, context, coordinator);
+    /// `UIKit.UICellAccessory.ReorderOptions.showsVerticalSeparator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsVerticalSeparator"))]
+    pub fn shows_vertical_separator(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.indexPathForPreferredFocusedView(in:)`.
+    /// Sets `UIKit.UICellAccessory.ReorderOptions.showsVerticalSeparator`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "indexPathForPreferredFocusedView(in:)")
+        rydshift_tool::apple(property = "showsVerticalSeparator", set)
     )]
-    pub fn index_path_for_preferred_focused_view(
-        &self,
-        collection_view: &UiCollectionView,
-    ) -> Option<IndexPath> {
-        let _ = collection_view;
+    pub fn set_shows_vertical_separator(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UICellConfigurationState`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UICellConfigurationState")
+)]
+pub struct UiCellConfigurationState {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiCellConfigurationState {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiCellConfigurationState {
+    /// `UIKit.UICellConfigurationState.traitCollection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection"))]
+    pub fn trait_collection(&self) -> UiTraitCollection {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:selectionFollowsFocusForItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:selectionFollowsFocusForItemAt:)")
-    )]
-    pub fn collection_view_selection_follows_focus_for_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (collection_view, index_path);
+    /// Sets `UIKit.UICellConfigurationState.traitCollection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection", set))]
+    pub fn set_trait_collection(&mut self, value: &UiTraitCollection) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellConfigurationState.isDisabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDisabled"))]
+    pub fn is_disabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellConfigurationState.isDisabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDisabled", set))]
+    pub fn set_is_disabled(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellConfigurationState.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
+    pub fn is_highlighted(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellConfigurationState.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
+    pub fn set_is_highlighted(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellConfigurationState.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
+    pub fn is_selected(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellConfigurationState.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
+    pub fn set_is_selected(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellConfigurationState.isFocused`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFocused"))]
+    pub fn is_focused(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellConfigurationState.isFocused`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFocused", set))]
+    pub fn set_is_focused(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }

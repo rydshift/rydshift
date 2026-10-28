@@ -2,9 +2,12 @@
 //! them. A file that names either imports Foundation, the framework of each type, and
 //! `RydshiftApple`, which stands between the frameworks and the runtime.
 
+mod adapter;
 mod call;
 mod callback;
 mod conversion;
+
+pub(crate) use adapter::ADAPT;
 
 use rydshift_ir::host::swift::{Availability, Since, SwiftHostType, SwiftPath};
 use rydshift_ir::symbol::SpanId;
@@ -30,6 +33,12 @@ impl SwiftCodegen<'_> {
             | SwiftHostType::Structure { path, availability } => {
                 self.present(*availability, &path.written(), span)?;
                 self.framework_type(path, span)?
+            }
+            SwiftHostType::Existential {
+                path, availability, ..
+            } => {
+                self.present(*availability, &path.written(), span)?;
+                SwiftType::Existential(Box::new(self.framework_type(path, span)?))
             }
             SwiftHostType::Error => {
                 SwiftType::Existential(Box::new(SwiftType::named("Swift", &["Error"])))

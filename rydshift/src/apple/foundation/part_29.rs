@@ -4,6 +4,73 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl DateComponents {
+    /// `Foundation.DateComponents.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
+    pub fn calendar(&self) -> Option<Calendar> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponents.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
+    pub fn set_calendar(&mut self, value: Option<&Calendar>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponents.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
+    pub fn time_zone(&self) -> Option<TimeZone> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponents.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone", set))]
+    pub fn set_time_zone(&mut self, value: Option<&TimeZone>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponents.era`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "era"))]
+    pub fn era(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponents.era`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "era", set))]
+    pub fn set_era(&mut self, value: Option<isize>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponents.year`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "year"))]
+    pub fn year(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponents.year`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "year", set))]
+    pub fn set_year(&mut self, value: Option<isize>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponents.month`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "month"))]
+    pub fn month(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponents.month`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "month", set))]
+    pub fn set_month(&mut self, value: Option<isize>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl DateComponents {
     /// `Foundation.DateComponents.day`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "day"))]
     pub fn day(&self) -> Option<isize> {
@@ -133,86 +200,6 @@ impl DateComponents {
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekOfYear", set))]
     pub fn set_week_of_year(&mut self, value: Option<isize>) {
         let _ = value;
-        match self.absent {}
-    }
-}
-
-impl DateComponents {
-    /// `Foundation.DateComponents.dayOfYear`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dayOfYear"))]
-    pub fn day_of_year(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponents.dayOfYear`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dayOfYear", set))]
-    pub fn set_day_of_year(&mut self, value: Option<isize>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateComponents.yearForWeekOfYear`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "yearForWeekOfYear"))]
-    pub fn year_for_week_of_year(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponents.yearForWeekOfYear`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "yearForWeekOfYear", set))]
-    pub fn set_year_for_week_of_year(&mut self, value: Option<isize>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateComponents.isLeapMonth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLeapMonth"))]
-    pub fn is_leap_month(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponents.isLeapMonth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLeapMonth", set))]
-    pub fn set_is_leap_month(&mut self, value: Option<bool>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateComponents.isRepeatedDay`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "isRepeatedDay",
-            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn is_repeated_day(&self, since: Since26_0) -> Option<bool> {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponents.isRepeatedDay`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "isRepeatedDay",
-            set,
-            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_is_repeated_day(&mut self, since: Since26_0, value: Option<bool>) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `Foundation.DateComponents.date`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "date"))]
-    pub fn date(&self) -> Option<Date> {
-        match self.absent {}
-    }
-
-    /// `Foundation.DateComponents.isValidDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isValidDate"))]
-    pub fn is_valid_date(&self) -> bool {
         match self.absent {}
     }
 }

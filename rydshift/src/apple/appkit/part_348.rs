@@ -3,212 +3,203 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSliderAccessory {
-    /// `AppKit.NSSliderAccessory.setAccessibilityFocusedWindow(_:)`.
+impl NsScrubber {
+    /// `AppKit.NSScrubber.selectionOverlayStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionOverlayStyle"))]
+    pub fn selection_overlay_style(&self) -> Option<NsScrubberSelectionStyle> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSScrubber.selectionOverlayStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityFocusedWindow(_:)")
+        rydshift_tool::apple(property = "selectionOverlayStyle", set)
     )]
-    pub fn set_accessibility_focused_window(
-        &self,
-        accessibility_focused_window: Option<&NsObject>,
-    ) {
-        let _ = accessibility_focused_window;
+    pub fn set_selection_overlay_style(&self, value: Option<&NsScrubberSelectionStyle>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityWindows(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindows(_:)"))]
-    pub fn set_accessibility_windows(&self, accessibility_windows: Option<&[&NsObject]>) {
-        let _ = accessibility_windows;
+    /// `AppKit.NSScrubber.showsArrowButtons`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsArrowButtons"))]
+    pub fn shows_arrow_buttons(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityExtrasMenuBar(_:)`.
+    /// Sets `AppKit.NSScrubber.showsArrowButtons`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsArrowButtons", set))]
+    pub fn set_shows_arrow_buttons(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScrubber.showsAdditionalContentIndicators`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityExtrasMenuBar(_:)")
+        rydshift_tool::apple(property = "showsAdditionalContentIndicators")
     )]
-    pub fn set_accessibility_extras_menu_bar(
-        &self,
-        accessibility_extras_menu_bar: Option<&NsObject>,
-    ) {
-        let _ = accessibility_extras_menu_bar;
+    pub fn shows_additional_content_indicators(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityMenuBar(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMenuBar(_:)"))]
-    pub fn set_accessibility_menu_bar(&self, accessibility_menu_bar: Option<&NsObject>) {
-        let _ = accessibility_menu_bar;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityColumnTitles(_:)`.
+    /// Sets `AppKit.NSScrubber.showsAdditionalContentIndicators`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityColumnTitles(_:)")
+        rydshift_tool::apple(property = "showsAdditionalContentIndicators", set)
     )]
-    pub fn set_accessibility_column_titles(
-        &self,
-        accessibility_column_titles: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_column_titles;
+    pub fn set_shows_additional_content_indicators(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.isAccessibilityOrderedByRow()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "isAccessibilityOrderedByRow()")
-    )]
-    pub fn is_accessibility_ordered_by_row(&self) -> bool {
+    /// `AppKit.NSScrubber.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<NsColor> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityOrderedByRow(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityOrderedByRow(_:)")
-    )]
-    pub fn set_accessibility_ordered_by_row(&self, accessibility_ordered_by_row: bool) {
-        let _ = accessibility_ordered_by_row;
+    /// Sets `AppKit.NSScrubber.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: Option<&NsColor>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.accessibilityHorizontalUnits()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityHorizontalUnits()")
-    )]
-    pub fn accessibility_horizontal_units(&self) -> NsAccessibilityUnits {
+    /// `AppKit.NSScrubber.backgroundView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundView"))]
+    pub fn background_view(&self) -> Option<NsView> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityHorizontalUnits(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityHorizontalUnits(_:)")
-    )]
-    pub fn set_accessibility_horizontal_units(
-        &self,
-        accessibility_horizontal_units: NsAccessibilityUnits,
-    ) {
-        let _ = accessibility_horizontal_units;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.accessibilityVerticalUnits()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityVerticalUnits()")
-    )]
-    pub fn accessibility_vertical_units(&self) -> NsAccessibilityUnits {
+    /// Sets `AppKit.NSScrubber.backgroundView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundView", set))]
+    pub fn set_background_view(&self, value: Option<&NsView>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsSliderAccessory {
-    /// `AppKit.NSSliderAccessory.setAccessibilityVerticalUnits(_:)`.
+impl NsScrubber {
+    /// `AppKit.NSScrubber.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsScrubber {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSScrubber.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsScrubber {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSScrubber.reloadData()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadData()"))]
+    pub fn reload_data(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScrubber.performSequentialBatchUpdates(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVerticalUnits(_:)")
+        rydshift_tool::apple(method = "performSequentialBatchUpdates(_:)", callback = "during")
     )]
-    pub fn set_accessibility_vertical_units(
+    pub fn perform_sequential_batch_updates(&self, update_block: Box<dyn FnMut()>) {
+        let _ = update_block;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScrubber.insertItems(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertItems(at:)"))]
+    pub fn insert_items(&self, indexes: &IndexSet) {
+        let _ = indexes;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScrubber.removeItems(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItems(at:)"))]
+    pub fn remove_items(&self, indexes: &IndexSet) {
+        let _ = indexes;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScrubber.reloadItems(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadItems(at:)"))]
+    pub fn reload_items(&self, indexes: &IndexSet) {
+        let _ = indexes;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScrubber.moveItem(at:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveItem(at:to:)"))]
+    pub fn move_item(&self, old_index: isize, new_index: isize) {
+        let _ = (old_index, new_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScrubber.scrollItem(at:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollItem(at:to:)"))]
+    pub fn scroll_item(&self, index: isize, alignment: NsScrubberAlignment) {
+        let _ = (index, alignment);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScrubber.itemViewForItem(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "itemViewForItem(at:)"))]
+    pub fn item_view_for_item(&self, index: isize) -> Option<NsScrubberItemView> {
+        let _ = index;
+        match self.absent {}
+    }
+}
+
+impl NsScrubber {
+    /// `AppKit.NSScrubber.register(_:forItemIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "register(_:forItemIdentifier:)")
+    )]
+    pub fn register(&self, nib: Option<&NsNib>, item_identifier: &NsUserInterfaceItemIdentifier) {
+        let _ = (nib, item_identifier);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScrubber.makeItem(withIdentifier:owner:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeItem(withIdentifier:owner:)")
+    )]
+    pub fn make_item(
         &self,
-        accessibility_vertical_units: NsAccessibilityUnits,
-    ) {
-        let _ = accessibility_vertical_units;
+        item_identifier: &NsUserInterfaceItemIdentifier,
+        owner: Option<&NsObject>,
+    ) -> Option<NsScrubberItemView> {
+        let _ = (item_identifier, owner);
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.accessibilityHorizontalUnitDescription()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityHorizontalUnitDescription()")
-    )]
-    pub fn accessibility_horizontal_unit_description(&self) -> Option<String> {
-        match self.absent {}
+    /// `AppKit.NSScrubber.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsScrubber {
+        main.never()
     }
+}
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityHorizontalUnitDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityHorizontalUnitDescription(_:)")
-    )]
-    pub fn set_accessibility_horizontal_unit_description(
-        &self,
-        accessibility_horizontal_unit_description: Option<&str>,
-    ) {
-        let _ = accessibility_horizontal_unit_description;
-        match self.absent {}
-    }
+/// `AppKit.NSScrubber.Alignment`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSScrubber.Alignment"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsScrubberAlignment(pub isize);
 
-    /// `AppKit.NSSliderAccessory.accessibilityVerticalUnitDescription()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityVerticalUnitDescription()")
-    )]
-    pub fn accessibility_vertical_unit_description(&self) -> Option<String> {
-        match self.absent {}
-    }
+impl NsScrubberAlignment {
+    /// `AppKit.NSScrubber.Alignment.none`.
+    pub const NONE: NsScrubberAlignment = NsScrubberAlignment(0);
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityVerticalUnitDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVerticalUnitDescription(_:)")
-    )]
-    pub fn set_accessibility_vertical_unit_description(
-        &self,
-        accessibility_vertical_unit_description: Option<&str>,
-    ) {
-        let _ = accessibility_vertical_unit_description;
-        match self.absent {}
-    }
+    /// `AppKit.NSScrubber.Alignment.leading`.
+    pub const LEADING: NsScrubberAlignment = NsScrubberAlignment(1);
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityHandles(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHandles(_:)"))]
-    pub fn set_accessibility_handles(&self, accessibility_handles: Option<&[&NsObject]>) {
-        let _ = accessibility_handles;
-        match self.absent {}
-    }
+    /// `AppKit.NSScrubber.Alignment.trailing`.
+    pub const TRAILING: NsScrubberAlignment = NsScrubberAlignment(2);
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityWarningValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityWarningValue(_:)")
-    )]
-    pub fn set_accessibility_warning_value(&self, accessibility_warning_value: Option<&NsObject>) {
-        let _ = accessibility_warning_value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityCriticalValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCriticalValue(_:)")
-    )]
-    pub fn set_accessibility_critical_value(
-        &self,
-        accessibility_critical_value: Option<&NsObject>,
-    ) {
-        let _ = accessibility_critical_value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.isAccessibilityDisclosed()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityDisclosed()"))]
-    pub fn is_accessibility_disclosed(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityDisclosed(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosed(_:)")
-    )]
-    pub fn set_accessibility_disclosed(&self, accessibility_disclosed: bool) {
-        let _ = accessibility_disclosed;
-        match self.absent {}
-    }
+    /// `AppKit.NSScrubber.Alignment.center`.
+    pub const CENTER: NsScrubberAlignment = NsScrubberAlignment(3);
 }

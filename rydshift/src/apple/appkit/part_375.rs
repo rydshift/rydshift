@@ -3,202 +3,195 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSwitch {
-    /// `AppKit.NSSwitch.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
-    pub fn state(&self) -> NsControlStateValue {
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.isAccessibilityProtectedContent()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isAccessibilityProtectedContent()")
+    )]
+    pub fn is_accessibility_protected_content(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSwitch.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state", set))]
-    pub fn set_state(&self, value: &NsControlStateValue) {
-        let _ = value;
+    /// `AppKit.NSSliderAccessory.setAccessibilityProtectedContent(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityProtectedContent(_:)")
+    )]
+    pub fn set_accessibility_protected_content(&self, accessibility_protected_content: bool) {
+        let _ = accessibility_protected_content;
         match self.absent {}
     }
 
-    /// `AppKit.NSSwitch.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsSwitch {
-        let _ = frame_rect;
-        main.never()
+    /// `AppKit.NSSliderAccessory.setAccessibilityContents(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityContents(_:)")
+    )]
+    pub fn set_accessibility_contents(&self, accessibility_contents: Option<&[&NsObject]>) {
+        let _ = accessibility_contents;
+        match self.absent {}
     }
 
-    /// `AppKit.NSSwitch.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsSwitch> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSSwitch.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsSwitch {
-        main.never()
-    }
-
-    /// `AppKit.NSSwitch.accessibilityLabel()`.
+    /// `AppKit.NSSliderAccessory.accessibilityLabel()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
     pub fn accessibility_label(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSwitch.accessibilityPerformPress()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformPress()"))]
-    pub fn accessibility_perform_press(&self) -> bool {
+    /// `AppKit.NSSliderAccessory.setAccessibilityLabel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityLabel(_:)"))]
+    pub fn set_accessibility_label(&self, accessibility_label: Option<&str>) {
+        let _ = accessibility_label;
         match self.absent {}
     }
 
-    /// `AppKit.NSSwitch.accessibilityValue()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityValue()"))]
-    pub fn accessibility_value(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSwitch.accessibilityPerformIncrement()`.
+    /// `AppKit.NSSliderAccessory.isAccessibilityAlternateUIVisible()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformIncrement()")
+        rydshift_tool::apple(method = "isAccessibilityAlternateUIVisible()")
     )]
-    pub fn accessibility_perform_increment(&self) -> bool {
+    pub fn is_accessibility_alternate_ui_visible(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSSwitch.accessibilityPerformDecrement()`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityAlternateUIVisible(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformDecrement()")
+        rydshift_tool::apple(method = "setAccessibilityAlternateUIVisible(_:)")
     )]
-    pub fn accessibility_perform_decrement(&self) -> bool {
+    pub fn set_accessibility_alternate_ui_visible(&self, accessibility_alternate_ui_visible: bool) {
+        let _ = accessibility_alternate_ui_visible;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilitySharedFocusElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySharedFocusElements(_:)")
+    )]
+    pub fn set_accessibility_shared_focus_elements(
+        &self,
+        accessibility_shared_focus_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_shared_focus_elements;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.isAccessibilityRequired()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityRequired()"))]
+    pub fn is_accessibility_required(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityRequired(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRequired(_:)")
+    )]
+    pub fn set_accessibility_required(&self, accessibility_required: bool) {
+        let _ = accessibility_required;
         match self.absent {}
     }
 }
 
-/// `AppKit.NSTabView`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTabView", main_actor))]
-pub struct NsTabView {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsTabView {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsTabView {
-    /// The value as a `AppKit.NSView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.accessibilityCustomRotors()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityCustomRotors()"))]
+    pub fn accessibility_custom_rotors(&self) -> Vec<NsAccessibilityCustomRotor> {
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSTabView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTabView> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTabView) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsTabView {
-    /// `AppKit.NSTabView.selectTabViewItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectTabViewItem(_:)"))]
-    pub fn select_tab_view_item(&self, tab_view_item: Option<&NsTabViewItem>) {
-        let _ = tab_view_item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.selectTabViewItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectTabViewItem(at:)"))]
-    pub fn select_tab_view_item_at(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.selectTabViewItem(withIdentifier:)`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityCustomRotors(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "selectTabViewItem(withIdentifier:)")
+        rydshift_tool::apple(method = "setAccessibilityCustomRotors(_:)")
     )]
-    pub fn select_tab_view_item_with_identifier(&self, identifier: &NsObject) {
-        let _ = identifier;
+    pub fn set_accessibility_custom_rotors(
+        &self,
+        accessibility_custom_rotors: &[&NsAccessibilityCustomRotor],
+    ) {
+        let _ = accessibility_custom_rotors;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabView.takeSelectedTabViewItemFromSender(_:)`.
+    /// `AppKit.NSSliderAccessory.accessibilityUserInputLabels()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "takeSelectedTabViewItemFromSender(_:)")
+        rydshift_tool::apple(method = "accessibilityUserInputLabels()")
     )]
-    pub fn take_selected_tab_view_item_from_sender(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn accessibility_user_input_labels(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTabView.selectFirstTabViewItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectFirstTabViewItem(_:)"))]
-    pub fn select_first_tab_view_item(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.selectLastTabViewItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectLastTabViewItem(_:)"))]
-    pub fn select_last_tab_view_item(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.selectNextTabViewItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectNextTabViewItem(_:)"))]
-    pub fn select_next_tab_view_item(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.selectPreviousTabViewItem(_:)`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityUserInputLabels(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "selectPreviousTabViewItem(_:)")
+        rydshift_tool::apple(method = "setAccessibilityUserInputLabels(_:)")
     )]
-    pub fn select_previous_tab_view_item(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_user_input_labels(
+        &self,
+        accessibility_user_input_labels: Option<&[&str]>,
+    ) {
+        let _ = accessibility_user_input_labels;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabView.selectedTabViewItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedTabViewItem"))]
-    pub fn selected_tab_view_item(&self) -> Option<NsTabViewItem> {
+    /// `AppKit.NSSliderAccessory.accessibilityAttributedUserInputLabels()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityAttributedUserInputLabels()")
+    )]
+    pub fn accessibility_attributed_user_input_labels(&self) -> Option<Vec<NsAttributedString>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTabView.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
-    pub fn font(&self) -> NsFont {
+    /// `AppKit.NSSliderAccessory.setAccessibilityAttributedUserInputLabels(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityAttributedUserInputLabels(_:)")
+    )]
+    pub fn set_accessibility_attributed_user_input_labels(
+        &self,
+        accessibility_attributed_user_input_labels: Option<&[&NsAttributedString]>,
+    ) {
+        let _ = accessibility_attributed_user_input_labels;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityApplicationFocusedUIElement(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityApplicationFocusedUIElement(_:)")
+    )]
+    pub fn set_accessibility_application_focused_ui_element(
+        &self,
+        accessibility_application_focused_ui_element: Option<&NsObject>,
+    ) {
+        let _ = accessibility_application_focused_ui_element;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityMainWindow(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMainWindow(_:)")
+    )]
+    pub fn set_accessibility_main_window(&self, accessibility_main_window: Option<&NsObject>) {
+        let _ = accessibility_main_window;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.isAccessibilityHidden()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityHidden()"))]
+    pub fn is_accessibility_hidden(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityHidden(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHidden(_:)"))]
+    pub fn set_accessibility_hidden(&self, accessibility_hidden: bool) {
+        let _ = accessibility_hidden;
         match self.absent {}
     }
 }

@@ -3,219 +3,210 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindow {
-    /// `AppKit.NSWindow.setFrame(_:display:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFrame(_:display:)"))]
-    pub fn set_frame_display(&self, frame_rect: CgRect, flag: bool) {
-        let _ = (frame_rect, flag);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setContentSize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setContentSize(_:)"))]
-    pub fn set_content_size(&self, size: CgSize) {
-        let _ = size;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setFrameOrigin(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFrameOrigin(_:)"))]
-    pub fn set_frame_origin(&self, point: CgPoint) {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setFrameTopLeftPoint(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFrameTopLeftPoint(_:)"))]
-    pub fn set_frame_top_left_point(&self, point: CgPoint) {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.cascadeTopLeft(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cascadeTopLeft(from:)"))]
-    pub fn cascade_top_left(&self, top_left_point: CgPoint) -> CgPoint {
-        let _ = top_left_point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.cascadingReferenceFrame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cascadingReferenceFrame"))]
-    pub fn cascading_reference_frame(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
-    pub fn frame(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.animationResizeTime(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animationResizeTime(_:)"))]
-    pub fn animation_resize_time(&self, new_frame: CgRect) -> f64 {
-        let _ = new_frame;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setFrame(_:display:animate:)`.
+impl NsToolbarItemIdentifier {
+    /// `AppKit.NSToolbarItem.Identifier.inspectorTrackingSeparator`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setFrame(_:display:animate:)")
+        rydshift_tool::apple(static_property = "inspectorTrackingSeparator", main_actor)
     )]
-    pub fn set_frame_display_animate(
-        &self,
-        frame_rect: CgRect,
-        display_flag: bool,
-        animate_flag: bool,
-    ) {
-        let _ = (frame_rect, display_flag, animate_flag);
-        match self.absent {}
+    pub fn inspector_tracking_separator(main: MainThread) -> NsToolbarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.inLiveResize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inLiveResize"))]
-    pub fn in_live_resize(&self) -> bool {
+    /// `AppKit.NSToolbarItem.Identifier.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
+    pub fn new(main: MainThread, raw_value: &str) -> NsToolbarItemIdentifier {
+        let _ = raw_value;
+        main.never()
+    }
+
+    /// `AppKit.NSToolbarItem.Identifier.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsToolbarItemIdentifier {
+        let _ = raw_value;
+        main.never()
+    }
+}
+
+/// `any AppKit.NSToolbarItemValidation`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSToolbarItemValidation")
+)]
+pub struct AnyNsToolbarItemValidation {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsToolbarItemValidation {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.resizeIncrements`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizeIncrements"))]
-    pub fn resize_increments(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.resizeIncrements`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizeIncrements", set))]
-    pub fn set_resize_increments(&self, value: CgSize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.aspectRatio`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "aspectRatio"))]
-    pub fn aspect_ratio(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.aspectRatio`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "aspectRatio", set))]
-    pub fn set_aspect_ratio(&self, value: CgSize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.contentResizeIncrements`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentResizeIncrements"))]
-    pub fn content_resize_increments(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.contentResizeIncrements`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "contentResizeIncrements", set)
-    )]
-    pub fn set_content_resize_increments(&self, value: CgSize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.contentAspectRatio`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentAspectRatio"))]
-    pub fn content_aspect_ratio(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.contentAspectRatio`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentAspectRatio", set))]
-    pub fn set_content_aspect_ratio(&self, value: CgSize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.viewsNeedDisplay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewsNeedDisplay"))]
-    pub fn views_need_display(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.viewsNeedDisplay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewsNeedDisplay", set))]
-    pub fn set_views_need_display(&self, value: bool) {
-        let _ = value;
+impl AnyNsToolbarItemValidation {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsToolbarItemValidation) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.displayIfNeeded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayIfNeeded()"))]
-    pub fn display_if_needed(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.display()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "display()"))]
-    pub fn display(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.preservesContentDuringLiveResize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preservesContentDuringLiveResize")
-    )]
-    pub fn preserves_content_during_live_resize(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.preservesContentDuringLiveResize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preservesContentDuringLiveResize", set)
-    )]
-    pub fn set_preserves_content_during_live_resize(&self, value: bool) {
+impl AnyNsToolbarItemValidation {
+    /// An object that conforms to `AppKit.NSToolbarItemValidation` by `value`'s impl of `NsToolbarItemValidation`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsToolbarItemValidation>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsToolbarItemValidation {
         let _ = value;
+        main.never()
+    }
+}
+
+/// `AppKit.NSToolbarItemValidation`, which a type conforms to through an adapter: `AnyNsToolbarItemValidation::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "AppKit.NSToolbarItemValidation")
+)]
+pub trait NsToolbarItemValidation: Sized + 'static {
+    /// `AppKit.NSToolbarItemValidation.validateToolbarItem(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "validateToolbarItem(_:)")
+    )]
+    fn validate_toolbar_item(&self, main: MainThread, item: NsToolbarItem) -> bool;
+}
+
+/// `AppKit.NSToolbarItem.VisibilityPriority`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSToolbarItem.VisibilityPriority")
+)]
+pub struct NsToolbarItemVisibilityPriority {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsToolbarItemVisibilityPriority {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsToolbarItemVisibilityPriority {
+    /// `AppKit.NSToolbarItem.VisibilityPriority.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
+    pub fn new(main: MainThread, raw_value: isize) -> NsToolbarItemVisibilityPriority {
+        let _ = raw_value;
+        main.never()
+    }
+
+    /// `AppKit.NSToolbarItem.VisibilityPriority.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(main: MainThread, raw_value: isize) -> NsToolbarItemVisibilityPriority {
+        let _ = raw_value;
+        main.never()
+    }
+
+    /// `AppKit.NSToolbarItem.VisibilityPriority.standard`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "standard", main_actor)
+    )]
+    pub fn standard(main: MainThread) -> NsToolbarItemVisibilityPriority {
+        main.never()
+    }
+
+    /// `AppKit.NSToolbarItem.VisibilityPriority.low`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "low", main_actor))]
+    pub fn low(main: MainThread) -> NsToolbarItemVisibilityPriority {
+        main.never()
+    }
+
+    /// `AppKit.NSToolbarItem.VisibilityPriority.high`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "high", main_actor))]
+    pub fn high(main: MainThread) -> NsToolbarItemVisibilityPriority {
+        main.never()
+    }
+
+    /// `AppKit.NSToolbarItem.VisibilityPriority.user`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "user", main_actor))]
+    pub fn user(main: MainThread) -> NsToolbarItemVisibilityPriority {
+        main.never()
+    }
+}
+
+/// `AppKit.NSToolbarUserInfoKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSToolbarUserInfoKey")
+)]
+pub struct NsToolbarUserInfoKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsToolbarUserInfoKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsToolbarUserInfoKey {
+    /// `AppKit.NSToolbarUserInfoKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsToolbarUserInfoKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSToolbarUserInfoKey.itemKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "itemKey"))]
+    pub fn item_key(platform: Platform) -> NsToolbarUserInfoKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSToolbarUserInfoKey.newIndexKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "newIndexKey"))]
+    pub fn new_index_key(platform: Platform) -> NsToolbarUserInfoKey {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSTouch`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTouch"))]
+pub struct NsTouch {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsTouch {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsTouch {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.update()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update()"))]
-    pub fn update(&self) {
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSTouch`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTouch> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSWindow.makeFirstResponder(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeFirstResponder(_:)"))]
-    pub fn make_first_responder(&self, responder: Option<&NsResponder>) -> bool {
-        let _ = responder;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.firstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstResponder"))]
-    pub fn first_responder(&self) -> Option<NsResponder> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.resizeFlags`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizeFlags"))]
-    pub fn resize_flags(&self) -> NsEventModifierFlags {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.close()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
-    pub fn close(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.isReleasedWhenClosed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReleasedWhenClosed"))]
-    pub fn is_released_when_closed(&self) -> bool {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsTouch) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

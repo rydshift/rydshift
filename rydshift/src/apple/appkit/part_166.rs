@@ -3,213 +3,236 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsFilePromiseProvider {
-    /// `AppKit.NSFilePromiseProvider.fileType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileType"))]
-    pub fn file_type(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSFilePromiseProvider.fileType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileType", set))]
-    pub fn set_file_type(&self, value: &str) {
+impl NsDocument {
+    /// Sets `AppKit.NSDocument.previewRepresentableActivityItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "previewRepresentableActivityItems", set)
+    )]
+    pub fn set_preview_representable_activity_items(
+        &self,
+        value: Option<&[&AnyNsPreviewRepresentableActivityItem]>,
+    ) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSFilePromiseProvider.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsFilePromiseProvider {
-        platform.never()
-    }
-
-    /// `AppKit.NSFilePromiseProvider.writableTypes(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writableTypes(for:)"))]
-    pub fn writable_types(&self, pasteboard: &NsPasteboard) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
+    /// `AppKit.NSDocument.isDocumentEdited`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDocumentEdited"))]
+    pub fn is_document_edited(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSFilePromiseProvider.writingOptions(forType:pasteboard:)`.
+    /// `AppKit.NSDocument.isInViewingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isInViewingMode"))]
+    pub fn is_in_viewing_mode(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.updateChangeCount(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateChangeCount(_:)"))]
+    pub fn update_change_count(&self, change: NsDocumentChangeType) {
+        let _ = change;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.updateChangeCount(withToken:for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "writingOptions(forType:pasteboard:)")
+        rydshift_tool::apple(method = "updateChangeCount(withToken:for:)")
     )]
-    pub fn writing_options(
+    pub fn update_change_count_with_token_for(
         &self,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardWritingOptions {
-        let _ = (type_, pasteboard);
+        change_count_token: &NsObject,
+        save_operation: NsDocumentSaveOperationType,
+    ) {
+        let _ = (change_count_token, save_operation);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.undoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager"))]
+    pub fn undo_manager(&self) -> Option<UndoManager> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDocument.undoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager", set))]
+    pub fn set_undo_manager(&self, value: Option<&UndoManager>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.hasUndoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUndoManager"))]
+    pub fn has_undo_manager(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDocument.hasUndoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUndoManager", set))]
+    pub fn set_has_undo_manager(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.makeWindowControllers()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeWindowControllers()"))]
+    pub fn make_window_controllers(&self) {
         match self.absent {}
     }
 }
 
-/// `AppKit.NSFilePromiseReceiver`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSFilePromiseReceiver"))]
-pub struct NsFilePromiseReceiver {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsFilePromiseReceiver {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsFilePromiseReceiver {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSFilePromiseReceiver`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsFilePromiseReceiver> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsFilePromiseReceiver) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsFilePromiseReceiver {
-    /// `AppKit.NSFilePromiseReceiver.readableDraggedTypes`.
+impl NsDocument {
+    /// `AppKit.NSDocument.windowControllerWillLoadNib(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "readableDraggedTypes")
+        rydshift_tool::apple(method = "windowControllerWillLoadNib(_:)")
     )]
-    pub fn readable_dragged_types(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `AppKit.NSFilePromiseReceiver.fileTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileTypes"))]
-    pub fn file_types(&self) -> Vec<String> {
+    pub fn window_controller_will_load_nib(&self, window_controller: &NsWindowController) {
+        let _ = window_controller;
         match self.absent {}
     }
 
-    /// `AppKit.NSFilePromiseReceiver.fileNames`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileNames"))]
-    pub fn file_names(&self) -> Vec<String> {
+    /// `AppKit.NSDocument.windowControllerDidLoadNib(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "windowControllerDidLoadNib(_:)")
+    )]
+    pub fn window_controller_did_load_nib(&self, window_controller: &NsWindowController) {
+        let _ = window_controller;
         match self.absent {}
     }
 
-    /// `AppKit.NSFilePromiseReceiver.init(pasteboardPropertyList:ofType:)`.
+    /// `AppKit.NSDocument.setWindow(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setWindow(_:)"))]
+    pub fn set_window(&self, window: Option<&NsWindow>) {
+        let _ = window;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.addWindowController(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addWindowController(_:)"))]
+    pub fn add_window_controller(&self, window_controller: &NsWindowController) {
+        let _ = window_controller;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.removeWindowController(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeWindowController(_:)"))]
+    pub fn remove_window_controller(&self, window_controller: &NsWindowController) {
+        let _ = window_controller;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.showWindows()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showWindows()"))]
+    pub fn show_windows(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.windowControllers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowControllers"))]
+    pub fn window_controllers(&self) -> Vec<NsWindowController> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.displayName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayName"))]
+    pub fn display_name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDocument.displayName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayName", set))]
+    pub fn set_display_name(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.defaultDraftName()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "defaultDraftName()"))]
+    pub fn default_draft_name(&self) -> String {
+        match self.absent {}
+    }
+}
+
+impl NsDocument {
+    /// `AppKit.NSDocument.windowForSheet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowForSheet"))]
+    pub fn window_for_sheet(&self) -> Option<NsWindow> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.readableTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "readableTypes"))]
+    pub fn readable_types(main: MainThread) -> Vec<String> {
+        main.never()
+    }
+
+    /// `AppKit.NSDocument.writableTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "writableTypes"))]
+    pub fn writable_types(main: MainThread) -> Vec<String> {
+        main.never()
+    }
+
+    /// `AppKit.NSDocument.isNativeType(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "isNativeType(_:)"))]
+    pub fn is_native_type(main: MainThread, type_: &str) -> bool {
+        let _ = type_;
+        main.never()
+    }
+
+    /// `AppKit.NSDocument.writableTypes(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writableTypes(for:)"))]
+    pub fn writable_types_for(&self, save_operation: NsDocumentSaveOperationType) -> Vec<String> {
+        let _ = save_operation;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.fileNameExtension(forType:saveOperation:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)")
+        rydshift_tool::apple(method = "fileNameExtension(forType:saveOperation:)")
     )]
-    pub fn with_pasteboard_property_list_of_type(
-        platform: Platform,
-        property_list: &NsObject,
-        type_: &NsPasteboardPasteboardType,
-    ) -> Option<NsFilePromiseReceiver> {
-        let _ = (property_list, type_);
-        platform.never()
+    pub fn file_name_extension(
+        &self,
+        type_name: &str,
+        save_operation: NsDocumentSaveOperationType,
+    ) -> Option<String> {
+        let _ = (type_name, save_operation);
+        match self.absent {}
     }
 
-    /// `AppKit.NSFilePromiseReceiver.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsFilePromiseReceiver {
-        platform.never()
-    }
-
-    /// `AppKit.NSFilePromiseReceiver.readableTypes(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "readableTypes(for:)"))]
-    pub fn readable_types(
-        platform: Platform,
-        pasteboard: &NsPasteboard,
-    ) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
-        platform.never()
-    }
-
-    /// `AppKit.NSFilePromiseReceiver.readingOptions(forType:pasteboard:)`.
+    /// `AppKit.NSDocument.validateUserInterfaceItem(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "readingOptions(forType:pasteboard:)")
+        rydshift_tool::apple(method = "validateUserInterfaceItem(_:)")
     )]
-    pub fn reading_options(
-        platform: Platform,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardReadingOptions {
-        let _ = (type_, pasteboard);
-        platform.never()
+    pub fn validate_user_interface_item(&self, item: &AnyNsValidatedUserInterfaceItem) -> bool {
+        let _ = item;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSFindPanelAction`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSFindPanelAction"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsFindPanelAction {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "showFindPanel"))]
-    ShowFindPanel,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "next"))]
-    Next,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "previous"))]
-    Previous,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "replaceAll"))]
-    ReplaceAll,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "replace"))]
-    Replace,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "replaceAndFind"))]
-    ReplaceAndFind,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "setFindString"))]
-    SetFindString,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "replaceAllInSelection"))]
-    ReplaceAllInSelection,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "selectAll"))]
-    SelectAll,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "selectAllInSelection"))]
-    SelectAllInSelection,
-}
+    /// `AppKit.NSDocument.usesUbiquitousStorage`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "usesUbiquitousStorage")
+    )]
+    pub fn uses_ubiquitous_storage(main: MainThread) -> bool {
+        main.never()
+    }
 
-/// `AppKit.NSFindPanelSubstringMatchType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSFindPanelSubstringMatchType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsFindPanelSubstringMatchType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "contains"))]
-    Contains,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "startsWith"))]
-    StartsWith,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fullWord"))]
-    FullWord,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "endsWith"))]
-    EndsWith,
-}
+    /// `AppKit.NSDocument.presentedItemURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentedItemURL"))]
+    pub fn presented_item_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
 
-/// `AppKit.NSFocusRingPlacement`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSFocusRingPlacement"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsFocusRingPlacement {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "only"))]
-    Only,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "below"))]
-    Below,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "above"))]
-    Above,
-}
-
-/// `AppKit.NSFocusRingType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSFocusRingType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsFocusRingType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "exterior"))]
-    Exterior,
+    /// `AppKit.NSDocument.presentedItemDidMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidMove(to:)"))]
+    pub fn presented_item_did_move(&self, new_url: &Url) {
+        let _ = new_url;
+        match self.absent {}
+    }
 }

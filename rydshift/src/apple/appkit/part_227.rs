@@ -3,253 +3,201 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMenu {
-    /// Sets `AppKit.NSMenu.userInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection", set)
-    )]
-    pub fn set_user_interface_layout_direction(&self, value: NsUserInterfaceLayoutDirection) {
-        let _ = value;
-        match self.absent {}
-    }
+impl NsLayoutConstraintFormatOptions {
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllLeft`.
+    pub const ALIGN_ALL_LEFT: NsLayoutConstraintFormatOptions = NsLayoutConstraintFormatOptions(2);
 
-    /// `AppKit.NSMenu.presentationStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentationStyle"))]
-    pub fn presentation_style(&self) -> NsMenuPresentationStyle {
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllRight`.
+    pub const ALIGN_ALL_RIGHT: NsLayoutConstraintFormatOptions = NsLayoutConstraintFormatOptions(4);
 
-    /// Sets `AppKit.NSMenu.presentationStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentationStyle", set))]
-    pub fn set_presentation_style(&self, value: NsMenuPresentationStyle) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllTop`.
+    pub const ALIGN_ALL_TOP: NsLayoutConstraintFormatOptions = NsLayoutConstraintFormatOptions(8);
 
-    /// `AppKit.NSMenu.selectionMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode"))]
-    pub fn selection_mode(&self) -> NsMenuSelectionMode {
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllBottom`.
+    pub const ALIGN_ALL_BOTTOM: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(16);
 
-    /// Sets `AppKit.NSMenu.selectionMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode", set))]
-    pub fn set_selection_mode(&self, value: NsMenuSelectionMode) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllLeading`.
+    pub const ALIGN_ALL_LEADING: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(32);
 
-    /// `AppKit.NSMenu.selectedItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItems"))]
-    pub fn selected_items(&self) -> Vec<NsMenuItem> {
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllTrailing`.
+    pub const ALIGN_ALL_TRAILING: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(64);
 
-    /// Sets `AppKit.NSMenu.selectedItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItems", set))]
-    pub fn set_selected_items(&self, value: &[&NsMenuItem]) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllCenterX`.
+    pub const ALIGN_ALL_CENTER_X: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(512);
 
-    /// `AppKit.NSMenu.submenuAction(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "submenuAction(_:)"))]
-    pub fn submenu_action(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllCenterY`.
+    pub const ALIGN_ALL_CENTER_Y: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(1024);
 
-    /// `AppKit.NSMenu.propertiesToUpdate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "propertiesToUpdate"))]
-    pub fn properties_to_update(&self) -> NsMenuProperties {
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllLastBaseline`.
+    pub const ALIGN_ALL_LAST_BASELINE: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(2048);
 
-    /// `AppKit.NSMenu.willSendActionNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willSendActionNotification")
-    )]
-    pub fn will_send_action_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignAllFirstBaseline`.
+    pub const ALIGN_ALL_FIRST_BASELINE: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(4096);
+
+    /// `AppKit.NSLayoutConstraint.FormatOptions.alignmentMask`.
+    pub const ALIGNMENT_MASK: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(65535);
+
+    /// `AppKit.NSLayoutConstraint.FormatOptions.directionLeadingToTrailing`.
+    pub const DIRECTION_LEADING_TO_TRAILING: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(0);
+
+    /// `AppKit.NSLayoutConstraint.FormatOptions.directionLeftToRight`.
+    pub const DIRECTION_LEFT_TO_RIGHT: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(65536);
+
+    /// `AppKit.NSLayoutConstraint.FormatOptions.directionRightToLeft`.
+    pub const DIRECTION_RIGHT_TO_LEFT: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(131072);
+
+    /// `AppKit.NSLayoutConstraint.FormatOptions.directionMask`.
+    pub const DIRECTION_MASK: NsLayoutConstraintFormatOptions =
+        NsLayoutConstraintFormatOptions(196608);
 }
 
-impl NsMenu {
-    /// `AppKit.NSMenu.didSendActionNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didSendActionNotification")
-    )]
-    pub fn did_send_action_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
+/// `AppKit.NSLayoutConstraint.Orientation`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSLayoutConstraint.Orientation")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsLayoutConstraintOrientation(pub isize);
 
-    /// `AppKit.NSMenu.didAddItemNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didAddItemNotification")
-    )]
-    pub fn did_add_item_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
+impl NsLayoutConstraintOrientation {
+    /// `AppKit.NSLayoutConstraint.Orientation.horizontal`.
+    pub const HORIZONTAL: NsLayoutConstraintOrientation = NsLayoutConstraintOrientation(0);
 
-    /// `AppKit.NSMenu.didRemoveItemNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didRemoveItemNotification")
-    )]
-    pub fn did_remove_item_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
+    /// `AppKit.NSLayoutConstraint.Orientation.vertical`.
+    pub const VERTICAL: NsLayoutConstraintOrientation = NsLayoutConstraintOrientation(1);
+}
 
-    /// `AppKit.NSMenu.didChangeItemNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeItemNotification")
-    )]
-    pub fn did_change_item_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
+/// `AppKit.NSLayoutConstraint.Priority`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSLayoutConstraint.Priority")
+)]
+pub struct NsLayoutConstraintPriority {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSMenu.didBeginTrackingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didBeginTrackingNotification")
-    )]
-    pub fn did_begin_tracking_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSMenu.didEndTrackingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didEndTrackingNotification")
-    )]
-    pub fn did_end_tracking_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSMenu.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsMenu {
-        platform.never()
-    }
-
-    /// `AppKit.NSMenu.accessibilityLayoutPoint(forScreenPoint:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutPoint(forScreenPoint:)")
-    )]
-    pub fn accessibility_layout_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityLayoutSize(forScreenSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutSize(forScreenSize:)")
-    )]
-    pub fn accessibility_layout_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityScreenPoint(forLayoutPoint:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenPoint(forLayoutPoint:)")
-    )]
-    pub fn accessibility_screen_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
+impl Clone for NsLayoutConstraintPriority {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsMenu {
-    /// `AppKit.NSMenu.accessibilityScreenSize(forLayoutSize:)`.
+impl NsLayoutConstraintPriority {
+    /// `AppKit.NSLayoutConstraint.Priority.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: f32) -> NsLayoutConstraintPriority {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSLayoutConstraint.Priority.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: f32) -> NsLayoutConstraintPriority {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSLayoutConstraint.Priority.required`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "required"))]
+    pub fn required(platform: Platform) -> NsLayoutConstraintPriority {
+        platform.never()
+    }
+
+    /// `AppKit.NSLayoutConstraint.Priority.defaultHigh`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultHigh"))]
+    pub fn default_high(platform: Platform) -> NsLayoutConstraintPriority {
+        platform.never()
+    }
+
+    /// `AppKit.NSLayoutConstraint.Priority.dragThatCanResizeWindow`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenSize(forLayoutSize:)")
+        rydshift_tool::apple(static_property = "dragThatCanResizeWindow")
     )]
-    pub fn accessibility_screen_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
+    pub fn drag_that_can_resize_window(platform: Platform) -> NsLayoutConstraintPriority {
+        platform.never()
     }
 
-    /// `AppKit.NSMenu.accessibilityAttributedString(for:)`.
+    /// `AppKit.NSLayoutConstraint.Priority.windowSizeStayPut`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "windowSizeStayPut"))]
+    pub fn window_size_stay_put(platform: Platform) -> NsLayoutConstraintPriority {
+        platform.never()
+    }
+
+    /// `AppKit.NSLayoutConstraint.Priority.dragThatCannotResizeWindow`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
+        rydshift_tool::apple(static_property = "dragThatCannotResizeWindow")
     )]
-    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
-        let _ = range;
-        match self.absent {}
+    pub fn drag_that_cannot_resize_window(platform: Platform) -> NsLayoutConstraintPriority {
+        platform.never()
     }
 
-    /// `AppKit.NSMenu.accessibilityRange(forLine:)`.
+    /// `AppKit.NSLayoutConstraint.Priority.defaultLow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultLow"))]
+    pub fn default_low(platform: Platform) -> NsLayoutConstraintPriority {
+        platform.never()
+    }
+
+    /// `AppKit.NSLayoutConstraint.Priority.fittingSizeCompression`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
+        rydshift_tool::apple(static_property = "fittingSizeCompression")
     )]
-    pub fn accessibility_range_for_line(&self, line: isize) -> NsRange {
-        let _ = line;
+    pub fn fitting_size_compression(platform: Platform) -> NsLayoutConstraintPriority {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSLayoutConstraint.Relation`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSLayoutConstraint.Relation")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsLayoutConstraintRelation(pub isize);
+
+impl NsLayoutConstraintRelation {
+    /// `AppKit.NSLayoutConstraint.Relation.lessThanOrEqual`.
+    pub const LESS_THAN_OR_EQUAL: NsLayoutConstraintRelation = NsLayoutConstraintRelation(-1);
+
+    /// `AppKit.NSLayoutConstraint.Relation.equal`.
+    pub const EQUAL: NsLayoutConstraintRelation = NsLayoutConstraintRelation(0);
+
+    /// `AppKit.NSLayoutConstraint.Relation.greaterThanOrEqual`.
+    pub const GREATER_THAN_OR_EQUAL: NsLayoutConstraintRelation = NsLayoutConstraintRelation(1);
+}
+
+/// `AppKit.NSLayoutDimension`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSLayoutDimension"))]
+pub struct NsLayoutDimension {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsLayoutDimension {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `AppKit.NSMenu.accessibilityString(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
-    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityRange(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRange(for:)"))]
-    pub fn accessibility_range_for(&self, point: CgPoint) -> NsRange {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityFrame(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
-    pub fn accessibility_frame_for(&self, range: NsRange) -> CgRect {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityRTF(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRTF(for:)"))]
-    pub fn accessibility_rtf(&self, range: NsRange) -> Option<Vec<u8>> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityStyleRange(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityStyleRange(for:)")
-    )]
-    pub fn accessibility_style_range(&self, index: isize) -> NsRange {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityLine(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLine(for:)"))]
-    pub fn accessibility_line(&self, index: isize) -> isize {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityPerformCancel()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformCancel()")
-    )]
-    pub fn accessibility_perform_cancel(&self) -> bool {
+impl NsLayoutDimension {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsLayoutDimension) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

@@ -1,6 +1,7 @@
 //! A call of an Apple binding, as Swift calls the operation: each operand evaluated in Rust's
 //! order and held, then converted, then the call, then what it gives converted back.
 
+use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::host::swift::{
     Access, Availability, Conversion, Detection, Isolation, Operand, Since, SwiftCall,
@@ -19,6 +20,7 @@ impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn swift_host_call(
         &mut self,
         call: &'ir SwiftCall,
+        proofs: &'ir [Proof],
         arguments: &'ir [Expression],
         expression: &'ir Expression,
         out: &mut Vec<Statement>,
@@ -66,17 +68,25 @@ impl<'ir> Lowering<'ir, '_> {
                     }
                     SwiftExpression::Tuple(Vec::new())
                 }
-                Operand::Receiver(_) | Operand::Argument { .. } if self.settled(&value) => value,
-                Operand::Receiver(_) | Operand::Argument { .. } => self.spill(value, out),
+                Operand::Receiver(_) | Operand::Argument { .. } | Operand::Conformer
+                    if self.settled(&value) =>
+                {
+                    value
+                }
+                Operand::Receiver(_) | Operand::Argument { .. } | Operand::Conformer => {
+                    self.spill(value, out)
+                }
             });
         }
         let mut receiver = None;
+        let mut conformer = None;
         let mut handed = Vec::new();
         // The closures the platform calls only during the call, dropped once it ends.
         let mut during = Vec::new();
         for ((operand, value), argument) in call.operands.iter().zip(held).zip(arguments) {
             match operand {
                 Operand::Token => {}
+                Operand::Conformer => conformer = Some(value),
                 Operand::Receiver(conversion) => {
                     let value = self.platform_value(conversion, value, &argument.ty, span)?;
                     // A structure written through `&mut` is the place the reference reaches.
@@ -199,6 +209,21 @@ impl<'ir> Lowering<'ir, '_> {
                     .member("detect")
                     .call(Vec::new()),
             ),
+            // The witness the call's proof selects makes the adapter its impl has.
+            SwiftOperation::Adapt(_) => {
+                let (Some(proof), Some(value)) = (proofs.first(), conformer) else {
+                    self.module.error(
+                        span,
+                        "rydshift: an adapter's binding without its value and the proof of its impl",
+                    );
+                    return None;
+                };
+                Lowered::Value(
+                    SwiftExpression::TypeName(self.module.witness_type(proof, span)?)
+                        .member(super::ADAPT)
+                        .call(vec![value]),
+                )
+            }
             SwiftOperation::Detect(Detection::MainThread) => Lowered::Value(
                 SwiftExpression::TypeName(SwiftType::named(APPLE, &["MainThread"]))
                     .member("detect")

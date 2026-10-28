@@ -3,6 +3,115 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+impl DateFormatStyleSymbolDay {
+    /// `Foundation.Date.FormatStyle.Symbol.Day.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.FormatStyle.Symbol.Day.defaultDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultDigits"))]
+    pub fn default_digits(platform: Platform) -> DateFormatStyleSymbolDay {
+        platform.never()
+    }
+
+    /// `Foundation.Date.FormatStyle.Symbol.Day.twoDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "twoDigits"))]
+    pub fn two_digits(platform: Platform) -> DateFormatStyleSymbolDay {
+        platform.never()
+    }
+
+    /// `Foundation.Date.FormatStyle.Symbol.Day.ordinalOfDayInMonth`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "ordinalOfDayInMonth")
+    )]
+    pub fn ordinal_of_day_in_month(platform: Platform) -> DateFormatStyleSymbolDay {
+        platform.never()
+    }
+
+    /// `Foundation.Date.FormatStyle.Symbol.Day.julianModified(minimumLength:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "julianModified(minimumLength:)")
+    )]
+    pub fn julian_modified(platform: Platform, minimum_length: isize) -> DateFormatStyleSymbolDay {
+        let _ = minimum_length;
+        platform.never()
+    }
+
+    /// `Foundation.Date.FormatStyle.Symbol.Day.omitted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "omitted"))]
+    pub fn omitted(platform: Platform) -> DateFormatStyleSymbolDay {
+        platform.never()
+    }
+}
+
+/// `Foundation.Date.FormatStyle.Symbol.DayOfYear`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.DayOfYear")
+)]
+pub struct DateFormatStyleSymbolDayOfYear {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for DateFormatStyleSymbolDayOfYear {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl DateFormatStyleSymbolDayOfYear {
+    /// `Foundation.Date.FormatStyle.Symbol.DayOfYear.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.FormatStyle.Symbol.DayOfYear.defaultDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultDigits"))]
+    pub fn default_digits(platform: Platform) -> DateFormatStyleSymbolDayOfYear {
+        platform.never()
+    }
+
+    /// `Foundation.Date.FormatStyle.Symbol.DayOfYear.twoDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "twoDigits"))]
+    pub fn two_digits(platform: Platform) -> DateFormatStyleSymbolDayOfYear {
+        platform.never()
+    }
+
+    /// `Foundation.Date.FormatStyle.Symbol.DayOfYear.threeDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "threeDigits"))]
+    pub fn three_digits(platform: Platform) -> DateFormatStyleSymbolDayOfYear {
+        platform.never()
+    }
+
+    /// `Foundation.Date.FormatStyle.Symbol.DayOfYear.omitted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "omitted"))]
+    pub fn omitted(platform: Platform) -> DateFormatStyleSymbolDayOfYear {
+        platform.never()
+    }
+}
+
+/// `Foundation.Date.FormatStyle.Symbol.DayPeriod`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.DayPeriod")
+)]
+pub struct DateFormatStyleSymbolDayPeriod {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for DateFormatStyleSymbolDayPeriod {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
 impl DateFormatStyleSymbolDayPeriod {
     /// `Foundation.Date.FormatStyle.Symbol.DayPeriod.hashValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
@@ -107,97 +216,5 @@ impl DateFormatStyleSymbolEra {
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "omitted"))]
     pub fn omitted(platform: Platform) -> DateFormatStyleSymbolEra {
         platform.never()
-    }
-}
-
-/// `Foundation.Date.FormatStyle.Symbol.Hour`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.Hour")
-)]
-pub struct DateFormatStyleSymbolHour {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for DateFormatStyleSymbolHour {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl DateFormatStyleSymbolHour {
-    /// `Foundation.Date.FormatStyle.Symbol.Hour.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.FormatStyle.Symbol.Hour.defaultDigits(amPM:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "defaultDigits(amPM:)"))]
-    pub fn default_digits(
-        platform: Platform,
-        am_pm: &DateFormatStyleSymbolHourAmpmStyle,
-    ) -> DateFormatStyleSymbolHour {
-        let _ = am_pm;
-        platform.never()
-    }
-
-    /// `Foundation.Date.FormatStyle.Symbol.Hour.twoDigits(amPM:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "twoDigits(amPM:)"))]
-    pub fn two_digits(
-        platform: Platform,
-        am_pm: &DateFormatStyleSymbolHourAmpmStyle,
-    ) -> DateFormatStyleSymbolHour {
-        let _ = am_pm;
-        platform.never()
-    }
-
-    /// `Foundation.Date.FormatStyle.Symbol.Hour.conversationalDefaultDigits(amPM:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "conversationalDefaultDigits(amPM:)")
-    )]
-    pub fn conversational_default_digits(
-        platform: Platform,
-        am_pm: &DateFormatStyleSymbolHourAmpmStyle,
-    ) -> DateFormatStyleSymbolHour {
-        let _ = am_pm;
-        platform.never()
-    }
-
-    /// `Foundation.Date.FormatStyle.Symbol.Hour.conversationalTwoDigits(amPM:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "conversationalTwoDigits(amPM:)")
-    )]
-    pub fn conversational_two_digits(
-        platform: Platform,
-        am_pm: &DateFormatStyleSymbolHourAmpmStyle,
-    ) -> DateFormatStyleSymbolHour {
-        let _ = am_pm;
-        platform.never()
-    }
-
-    /// `Foundation.Date.FormatStyle.Symbol.Hour.omitted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "omitted"))]
-    pub fn omitted(platform: Platform) -> DateFormatStyleSymbolHour {
-        platform.never()
-    }
-}
-
-/// `Foundation.Date.FormatStyle.Symbol.Hour.AMPMStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.Hour.AMPMStyle")
-)]
-pub struct DateFormatStyleSymbolHourAmpmStyle {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for DateFormatStyleSymbolHourAmpmStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
     }
 }

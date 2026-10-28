@@ -215,3 +215,11 @@ impl UiCollectionViewPlaceholder {
         main.never()
     }
 }
+
+/// `UIKit.UICollectionView.ReorderingCadence`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UICollectionView.ReorderingCadence")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiCollectionViewReorderingCadence(pub isize);

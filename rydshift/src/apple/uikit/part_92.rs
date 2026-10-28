@@ -3,222 +3,188 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCellConfigurationState {
-    /// `UIKit.UICellConfigurationState.traitCollection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection"))]
-    pub fn trait_collection(&self) -> UiTraitCollection {
+impl UiButton {
+    /// `UIKit.UIButton.image(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "image(for:)"))]
+    pub fn image(&self, state: UiControlState) -> Option<UiImage> {
+        let _ = state;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICellConfigurationState.traitCollection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection", set))]
-    pub fn set_trait_collection(&mut self, value: &UiTraitCollection) {
+    /// `UIKit.UIButton.backgroundImage(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "backgroundImage(for:)"))]
+    pub fn background_image(&self, state: UiControlState) -> Option<UiImage> {
+        let _ = state;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIButton.preferredSymbolConfigurationForImage(in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "preferredSymbolConfigurationForImage(in:)")
+    )]
+    pub fn preferred_symbol_configuration_for_image(
+        &self,
+        state: UiControlState,
+    ) -> Option<UiImageSymbolConfiguration> {
+        let _ = state;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIButton.attributedTitle(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedTitle(for:)"))]
+    pub fn attributed_title(&self, state: UiControlState) -> Option<NsAttributedString> {
+        let _ = state;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIButton.currentTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTitle"))]
+    pub fn current_title(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIButton.currentTitleColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTitleColor"))]
+    pub fn current_title_color(&self) -> UiColor {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIButton.currentTitleShadowColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTitleShadowColor"))]
+    pub fn current_title_shadow_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIButton.currentImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentImage"))]
+    pub fn current_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIButton.currentBackgroundImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentBackgroundImage"))]
+    pub fn current_background_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIButton.currentPreferredSymbolConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "currentPreferredSymbolConfiguration")
+    )]
+    pub fn current_preferred_symbol_configuration(&self) -> Option<UiImageSymbolConfiguration> {
+        match self.absent {}
+    }
+}
+
+impl UiButton {
+    /// `UIKit.UIButton.currentAttributedTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentAttributedTitle"))]
+    pub fn current_attributed_title(&self) -> Option<NsAttributedString> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIButton.titleLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleLabel"))]
+    pub fn title_label(&self) -> Option<UiLabel> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIButton.imageView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageView"))]
+    pub fn image_view(&self) -> Option<UiImageView> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIButton.subtitleLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitleLabel"))]
+    pub fn subtitle_label(&self) -> Option<UiLabel> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIButton.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiButton {
+        main.never()
+    }
+
+    /// `UIKit.UIButton.adjustsImageSizeForAccessibilityContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "adjustsImageSizeForAccessibilityContentSizeCategory")
+    )]
+    pub fn adjusts_image_size_for_accessibility_content_size_category(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIButton.adjustsImageSizeForAccessibilityContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "adjustsImageSizeForAccessibilityContentSizeCategory",
+            set
+        )
+    )]
+    pub fn set_adjusts_image_size_for_accessibility_content_size_category(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICellConfigurationState.isDisabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDisabled"))]
-    pub fn is_disabled(&self) -> bool {
+    /// `UIKit.UIButton.isSpringLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
+    pub fn is_spring_loaded(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICellConfigurationState.isDisabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDisabled", set))]
-    pub fn set_is_disabled(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICellConfigurationState.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
-    pub fn is_highlighted(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICellConfigurationState.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
-    pub fn set_is_highlighted(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICellConfigurationState.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
-    pub fn is_selected(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICellConfigurationState.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
-    pub fn set_is_selected(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICellConfigurationState.isFocused`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFocused"))]
-    pub fn is_focused(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICellConfigurationState.isFocused`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFocused", set))]
-    pub fn set_is_focused(&mut self, value: bool) {
+    /// Sets `UIKit.UIButton.isSpringLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
+    pub fn set_is_spring_loaded(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl UiCellConfigurationState {
-    /// `UIKit.UICellConfigurationState.isPinned`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPinned"))]
-    pub fn is_pinned(&self) -> bool {
-        match self.absent {}
-    }
+/// `UIKit.UIButton.ButtonType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIButton.ButtonType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiButtonButtonType(pub isize);
 
-    /// Sets `UIKit.UICellConfigurationState.isPinned`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPinned", set))]
-    pub fn set_is_pinned(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+impl UiButtonButtonType {
+    /// `UIKit.UIButton.ButtonType.custom`.
+    pub const CUSTOM: UiButtonButtonType = UiButtonButtonType(0);
 
-    /// `UIKit.UICellConfigurationState.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
-    pub fn is_editing(&self) -> bool {
-        match self.absent {}
-    }
+    /// `UIKit.UIButton.ButtonType.system`.
+    pub const SYSTEM: UiButtonButtonType = UiButtonButtonType(1);
 
-    /// Sets `UIKit.UICellConfigurationState.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing", set))]
-    pub fn set_is_editing(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIButton.ButtonType.detailDisclosure`.
+    pub const DETAIL_DISCLOSURE: UiButtonButtonType = UiButtonButtonType(2);
 
-    /// `UIKit.UICellConfigurationState.isExpanded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExpanded"))]
-    pub fn is_expanded(&self) -> bool {
-        match self.absent {}
-    }
+    /// `UIKit.UIButton.ButtonType.infoLight`.
+    pub const INFO_LIGHT: UiButtonButtonType = UiButtonButtonType(3);
 
-    /// Sets `UIKit.UICellConfigurationState.isExpanded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExpanded", set))]
-    pub fn set_is_expanded(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIButton.ButtonType.infoDark`.
+    pub const INFO_DARK: UiButtonButtonType = UiButtonButtonType(4);
 
-    /// `UIKit.UICellConfigurationState.isSwiped`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSwiped"))]
-    pub fn is_swiped(&self) -> bool {
-        match self.absent {}
-    }
+    /// `UIKit.UIButton.ButtonType.contactAdd`.
+    pub const CONTACT_ADD: UiButtonButtonType = UiButtonButtonType(5);
 
-    /// Sets `UIKit.UICellConfigurationState.isSwiped`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSwiped", set))]
-    pub fn set_is_swiped(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICellConfigurationState.isReordering`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReordering"))]
-    pub fn is_reordering(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICellConfigurationState.isReordering`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReordering", set))]
-    pub fn set_is_reordering(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIButton.ButtonType.close`.
+    pub const CLOSE: UiButtonButtonType = UiButtonButtonType(7);
 }
 
-impl UiCellConfigurationState {
-    /// `UIKit.UICellConfigurationState.cellDragState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDragState"))]
-    pub fn cell_drag_state(&self) -> UiCellConfigurationStateDragState {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICellConfigurationState.cellDragState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDragState", set))]
-    pub fn set_cell_drag_state(&mut self, value: UiCellConfigurationStateDragState) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICellConfigurationState.cellDropState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDropState"))]
-    pub fn cell_drop_state(&self) -> UiCellConfigurationStateDropState {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICellConfigurationState.cellDropState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDropState", set))]
-    pub fn set_cell_drop_state(&mut self, value: UiCellConfigurationStateDropState) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICellConfigurationState.init(traitCollection:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(traitCollection:)"))]
-    pub fn with_trait_collection(
-        platform: Platform,
-        trait_collection: &UiTraitCollection,
-    ) -> UiCellConfigurationState {
-        let _ = trait_collection;
-        platform.never()
-    }
-
-    /// `UIKit.UICellConfigurationState.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICellConfigurationState.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICellConfigurationState.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UICellConfigurationState.DragState`.
+/// `UIKit.UIButton.Configuration`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UICellConfigurationState.DragState")
+    rydshift_tool::apple(structure = "UIKit.UIButton.Configuration")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiCellConfigurationStateDragState {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "lifting"))]
-    Lifting,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "dragging"))]
-    Dragging,
+pub struct UiButtonConfiguration {
+    pub(crate) absent: Absent,
 }
 
-/// `UIKit.UICellConfigurationState.DropState`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UICellConfigurationState.DropState")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiCellConfigurationStateDropState {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "notTargeted"))]
-    NotTargeted,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "targeted"))]
-    Targeted,
+impl Clone for UiButtonConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
 }

@@ -3,168 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCollectionLayoutSectionOrthogonalScrollingProperties {
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.decelerationRate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decelerationRate"))]
-    pub fn deceleration_rate(
-        &self,
-    ) -> UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.decelerationRate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decelerationRate", set))]
-    pub fn set_deceleration_rate(
-        &self,
-        value: &UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate,
-    ) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.bounce`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounce"))]
-    pub fn bounce(&self) -> UiCollectionLayoutSectionOrthogonalScrollingPropertiesBounce {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.bounce`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounce", set))]
-    pub fn set_bounce(&self, value: UiCollectionLayoutSectionOrthogonalScrollingPropertiesBounce) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCollectionLayoutSectionOrthogonalScrollingProperties {
-        main.never()
-    }
-}
-
-/// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.Bounce`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        cases = "UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.Bounce"
-    )
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiCollectionLayoutSectionOrthogonalScrollingPropertiesBounce {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "always"))]
-    Always,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "never"))]
-    Never,
-}
-
-/// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.DecelerationRate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.DecelerationRate"
-    )
-)]
-pub struct UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.DecelerationRate.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(
-        main: MainThread,
-        raw_value: f64,
-    ) -> UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.DecelerationRate.automatic`.
+impl UiButtonConfiguration {
+    /// Sets `UIKit.UIButton.Configuration.attributedSubtitle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "automatic", main_actor)
+        rydshift_tool::apple(property = "attributedSubtitle", set, main_actor)
     )]
-    pub fn automatic(
-        main: MainThread,
-    ) -> UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
+    pub fn set_attributed_subtitle(&mut self, main: MainThread, value: Option<&AttributedString>) {
+        let _ = value;
         main.never()
     }
 
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.DecelerationRate.normal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "normal", main_actor))]
-    pub fn normal(
+    /// `UIKit.UIButton.Configuration.subtitleTextAttributesTransformer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "subtitleTextAttributesTransformer", main_actor)
+    )]
+    pub fn subtitle_text_attributes_transformer(
+        &self,
         main: MainThread,
-    ) -> UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
+    ) -> Option<UiConfigurationTextAttributesTransformer> {
         main.never()
     }
 
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.DecelerationRate.fast`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fast", main_actor))]
-    pub fn fast(
+    /// Sets `UIKit.UIButton.Configuration.subtitleTextAttributesTransformer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "subtitleTextAttributesTransformer", set, main_actor)
+    )]
+    pub fn set_subtitle_text_attributes_transformer(
+        &mut self,
         main: MainThread,
-    ) -> UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
+        value: Option<&UiConfigurationTextAttributesTransformer>,
+    ) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.indicator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indicator", main_actor))]
+    pub fn indicator(&self, main: MainThread) -> UiButtonConfigurationIndicator {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.indicator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "indicator", set, main_actor)
+    )]
+    pub fn set_indicator(&mut self, main: MainThread, value: UiButtonConfigurationIndicator) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.indicatorColorTransformer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "indicatorColorTransformer", main_actor)
+    )]
+    pub fn indicator_color_transformer(
+        &self,
+        main: MainThread,
+    ) -> Option<UiConfigurationColorTransformer> {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.indicatorColorTransformer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "indicatorColorTransformer", set, main_actor)
+    )]
+    pub fn set_indicator_color_transformer(
+        &mut self,
+        main: MainThread,
+        value: Option<&UiConfigurationColorTransformer>,
+    ) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.contentInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInsets", main_actor))]
+    pub fn content_insets(&self, main: MainThread) -> NsDirectionalEdgeInsets {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.contentInsets`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "contentInsets", set, main_actor)
+    )]
+    pub fn set_content_insets(&mut self, main: MainThread, value: NsDirectionalEdgeInsets) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.setDefaultContentInsets()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setDefaultContentInsets()", main_actor)
+    )]
+    pub fn set_default_content_insets(&mut self, main: MainThread) {
         main.never()
     }
 }
 
-/// `UIKit.UICollectionReusableView`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UICollectionReusableView", main_actor)
-)]
-pub struct UiCollectionReusableView {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiCollectionReusableView {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiCollectionReusableView {
-    /// The value as a `UIKit.UIView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view(&self) -> UiView {
-        match self.absent {}
+impl UiButtonConfiguration {
+    /// `UIKit.UIButton.Configuration.imagePlacement`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "imagePlacement", main_actor)
+    )]
+    pub fn image_placement(&self, main: MainThread) -> NsDirectionalRectEdge {
+        main.never()
     }
 
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
-        match self.absent {}
+    /// Sets `UIKit.UIButton.Configuration.imagePlacement`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "imagePlacement", set, main_actor)
+    )]
+    pub fn set_image_placement(&mut self, main: MainThread, value: NsDirectionalRectEdge) {
+        let _ = value;
+        main.never()
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `UIKit.UIButton.Configuration.imagePadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imagePadding", main_actor))]
+    pub fn image_padding(&self, main: MainThread) -> f64 {
+        main.never()
     }
 
-    /// The value, where `object` is a `UIKit.UICollectionReusableView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiCollectionReusableView> {
-        let _ = object;
-        None
+    /// Sets `UIKit.UIButton.Configuration.imagePadding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "imagePadding", set, main_actor)
+    )]
+    pub fn set_image_padding(&mut self, main: MainThread, value: f64) {
+        let _ = value;
+        main.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiCollectionReusableView) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `UIKit.UIButton.Configuration.titlePadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titlePadding", main_actor))]
+    pub fn title_padding(&self, main: MainThread) -> f64 {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.titlePadding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "titlePadding", set, main_actor)
+    )]
+    pub fn set_title_padding(&mut self, main: MainThread, value: f64) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.titleAlignment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "titleAlignment", main_actor)
+    )]
+    pub fn title_alignment(&self, main: MainThread) -> UiButtonConfigurationTitleAlignment {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.titleAlignment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "titleAlignment", set, main_actor)
+    )]
+    pub fn set_title_alignment(
+        &mut self,
+        main: MainThread,
+        value: UiButtonConfigurationTitleAlignment,
+    ) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.automaticallyUpdateForSelection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallyUpdateForSelection", main_actor)
+    )]
+    pub fn automatically_update_for_selection(&self, main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.automaticallyUpdateForSelection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallyUpdateForSelection", set, main_actor)
+    )]
+    pub fn set_automatically_update_for_selection(&mut self, main: MainThread, value: bool) {
+        let _ = value;
+        main.never()
     }
 }

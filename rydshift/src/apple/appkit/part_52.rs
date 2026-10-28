@@ -3,244 +3,206 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsApplicationModalResponse {
-    /// `AppKit.NSApplication.ModalResponse.alertFirstButtonReturn`.
+impl NsApplication {
+    /// `AppKit.NSApplication.setAccessibilityHidden(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHidden(_:)"))]
+    pub fn set_accessibility_hidden(&self, accessibility_hidden: bool) {
+        let _ = accessibility_hidden;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.isAccessibilityFrontmost()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityFrontmost()"))]
+    pub fn is_accessibility_frontmost(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityFrontmost(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "alertFirstButtonReturn", main_actor)
+        rydshift_tool::apple(method = "setAccessibilityFrontmost(_:)")
     )]
-    pub fn alert_first_button_return(main: MainThread) -> NsApplicationModalResponse {
-        main.never()
+    pub fn set_accessibility_frontmost(&self, accessibility_frontmost: bool) {
+        let _ = accessibility_frontmost;
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.ModalResponse.alertSecondButtonReturn`.
+    /// `AppKit.NSApplication.setAccessibilityFocusedWindow(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "alertSecondButtonReturn", main_actor)
+        rydshift_tool::apple(method = "setAccessibilityFocusedWindow(_:)")
     )]
-    pub fn alert_second_button_return(main: MainThread) -> NsApplicationModalResponse {
-        main.never()
+    pub fn set_accessibility_focused_window(
+        &self,
+        accessibility_focused_window: Option<&NsObject>,
+    ) {
+        let _ = accessibility_focused_window;
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.ModalResponse.alertThirdButtonReturn`.
+    /// `AppKit.NSApplication.setAccessibilityWindows(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindows(_:)"))]
+    pub fn set_accessibility_windows(&self, accessibility_windows: Option<&[&NsObject]>) {
+        let _ = accessibility_windows;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityExtrasMenuBar(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "alertThirdButtonReturn", main_actor)
+        rydshift_tool::apple(method = "setAccessibilityExtrasMenuBar(_:)")
     )]
-    pub fn alert_third_button_return(main: MainThread) -> NsApplicationModalResponse {
-        main.never()
+    pub fn set_accessibility_extras_menu_bar(
+        &self,
+        accessibility_extras_menu_bar: Option<&NsObject>,
+    ) {
+        let _ = accessibility_extras_menu_bar;
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.ModalResponse.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
-    pub fn new(main: MainThread, raw_value: isize) -> NsApplicationModalResponse {
-        let _ = raw_value;
-        main.never()
+    /// `AppKit.NSApplication.setAccessibilityMenuBar(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMenuBar(_:)"))]
+    pub fn set_accessibility_menu_bar(&self, accessibility_menu_bar: Option<&NsObject>) {
+        let _ = accessibility_menu_bar;
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.ModalResponse.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: isize) -> NsApplicationModalResponse {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.ModalResponse.stop`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "stop", main_actor))]
-    pub fn stop(main: MainThread) -> NsApplicationModalResponse {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.ModalResponse.abort`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "abort", main_actor))]
-    pub fn abort(main: MainThread) -> NsApplicationModalResponse {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.ModalResponse.continue`.
+    /// `AppKit.NSApplication.setAccessibilityColumnTitles(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "continue", main_actor)
+        rydshift_tool::apple(method = "setAccessibilityColumnTitles(_:)")
     )]
-    pub fn continue_(main: MainThread) -> NsApplicationModalResponse {
-        main.never()
+    pub fn set_accessibility_column_titles(
+        &self,
+        accessibility_column_titles: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_column_titles;
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.ModalResponse.OK`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "OK", main_actor))]
-    pub fn ok(main: MainThread) -> NsApplicationModalResponse {
-        main.never()
+    /// `AppKit.NSApplication.isAccessibilityOrderedByRow()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isAccessibilityOrderedByRow()")
+    )]
+    pub fn is_accessibility_ordered_by_row(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.ModalResponse.cancel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cancel", main_actor))]
-    pub fn cancel(main: MainThread) -> NsApplicationModalResponse {
-        main.never()
-    }
-}
-
-/// `AppKit.NSApplication.OcclusionState`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSApplication.OcclusionState")
-)]
-pub struct NsApplicationOcclusionState {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsApplicationOcclusionState {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSApplication.setAccessibilityOrderedByRow(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityOrderedByRow(_:)")
+    )]
+    pub fn set_accessibility_ordered_by_row(&self, accessibility_ordered_by_row: bool) {
+        let _ = accessibility_ordered_by_row;
         match self.absent {}
     }
 }
 
-impl NsApplicationOcclusionState {
-    /// `AppKit.NSApplication.OcclusionState.visible`.
+impl NsApplication {
+    /// `AppKit.NSApplication.accessibilityHorizontalUnits()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "visible", main_actor)
+        rydshift_tool::apple(method = "accessibilityHorizontalUnits()")
     )]
-    pub fn visible(main: MainThread) -> NsApplicationOcclusionState {
-        main.never()
-    }
-}
-
-/// `AppKit.NSApplication.PresentationOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSApplication.PresentationOptions")
-)]
-pub struct NsApplicationPresentationOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsApplicationPresentationOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    pub fn accessibility_horizontal_units(&self) -> NsAccessibilityUnits {
         match self.absent {}
     }
-}
 
-impl NsApplicationPresentationOptions {
-    /// `AppKit.NSApplication.PresentationOptions.autoHideDock`.
+    /// `AppKit.NSApplication.setAccessibilityHorizontalUnits(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "autoHideDock", main_actor)
+        rydshift_tool::apple(method = "setAccessibilityHorizontalUnits(_:)")
     )]
-    pub fn auto_hide_dock(main: MainThread) -> NsApplicationPresentationOptions {
-        main.never()
+    pub fn set_accessibility_horizontal_units(
+        &self,
+        accessibility_horizontal_units: NsAccessibilityUnits,
+    ) {
+        let _ = accessibility_horizontal_units;
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.PresentationOptions.hideDock`.
+    /// `AppKit.NSApplication.accessibilityVerticalUnits()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "hideDock", main_actor)
+        rydshift_tool::apple(method = "accessibilityVerticalUnits()")
     )]
-    pub fn hide_dock(main: MainThread) -> NsApplicationPresentationOptions {
-        main.never()
+    pub fn accessibility_vertical_units(&self) -> NsAccessibilityUnits {
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.PresentationOptions.autoHideMenuBar`.
+    /// `AppKit.NSApplication.setAccessibilityVerticalUnits(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "autoHideMenuBar", main_actor)
+        rydshift_tool::apple(method = "setAccessibilityVerticalUnits(_:)")
     )]
-    pub fn auto_hide_menu_bar(main: MainThread) -> NsApplicationPresentationOptions {
-        main.never()
+    pub fn set_accessibility_vertical_units(
+        &self,
+        accessibility_vertical_units: NsAccessibilityUnits,
+    ) {
+        let _ = accessibility_vertical_units;
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.PresentationOptions.hideMenuBar`.
+    /// `AppKit.NSApplication.accessibilityHorizontalUnitDescription()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "hideMenuBar", main_actor)
+        rydshift_tool::apple(method = "accessibilityHorizontalUnitDescription()")
     )]
-    pub fn hide_menu_bar(main: MainThread) -> NsApplicationPresentationOptions {
-        main.never()
+    pub fn accessibility_horizontal_unit_description(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.PresentationOptions.disableAppleMenu`.
+    /// `AppKit.NSApplication.setAccessibilityHorizontalUnitDescription(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "disableAppleMenu", main_actor)
+        rydshift_tool::apple(method = "setAccessibilityHorizontalUnitDescription(_:)")
     )]
-    pub fn disable_apple_menu(main: MainThread) -> NsApplicationPresentationOptions {
-        main.never()
+    pub fn set_accessibility_horizontal_unit_description(
+        &self,
+        accessibility_horizontal_unit_description: Option<&str>,
+    ) {
+        let _ = accessibility_horizontal_unit_description;
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.PresentationOptions.disableProcessSwitching`.
+    /// `AppKit.NSApplication.accessibilityVerticalUnitDescription()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "disableProcessSwitching", main_actor)
+        rydshift_tool::apple(method = "accessibilityVerticalUnitDescription()")
     )]
-    pub fn disable_process_switching(main: MainThread) -> NsApplicationPresentationOptions {
-        main.never()
+    pub fn accessibility_vertical_unit_description(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.PresentationOptions.disableForceQuit`.
+    /// `AppKit.NSApplication.setAccessibilityVerticalUnitDescription(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "disableForceQuit", main_actor)
+        rydshift_tool::apple(method = "setAccessibilityVerticalUnitDescription(_:)")
     )]
-    pub fn disable_force_quit(main: MainThread) -> NsApplicationPresentationOptions {
-        main.never()
+    pub fn set_accessibility_vertical_unit_description(
+        &self,
+        accessibility_vertical_unit_description: Option<&str>,
+    ) {
+        let _ = accessibility_vertical_unit_description;
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.PresentationOptions.disableSessionTermination`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "disableSessionTermination", main_actor)
-    )]
-    pub fn disable_session_termination(main: MainThread) -> NsApplicationPresentationOptions {
-        main.never()
+    /// `AppKit.NSApplication.setAccessibilityHandles(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHandles(_:)"))]
+    pub fn set_accessibility_handles(&self, accessibility_handles: Option<&[&NsObject]>) {
+        let _ = accessibility_handles;
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.PresentationOptions.disableHideApplication`.
+    /// `AppKit.NSApplication.setAccessibilityWarningValue(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "disableHideApplication", main_actor)
+        rydshift_tool::apple(method = "setAccessibilityWarningValue(_:)")
     )]
-    pub fn disable_hide_application(main: MainThread) -> NsApplicationPresentationOptions {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.PresentationOptions.disableMenuBarTransparency`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "disableMenuBarTransparency", main_actor)
-    )]
-    pub fn disable_menu_bar_transparency(main: MainThread) -> NsApplicationPresentationOptions {
-        main.never()
-    }
-}
-
-impl NsApplicationPresentationOptions {
-    /// `AppKit.NSApplication.PresentationOptions.fullScreen`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fullScreen", main_actor)
-    )]
-    pub fn full_screen(main: MainThread) -> NsApplicationPresentationOptions {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.PresentationOptions.autoHideToolbar`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "autoHideToolbar", main_actor)
-    )]
-    pub fn auto_hide_toolbar(main: MainThread) -> NsApplicationPresentationOptions {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.PresentationOptions.disableCursorLocationAssistance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "disableCursorLocationAssistance", main_actor)
-    )]
-    pub fn disable_cursor_location_assistance(
-        main: MainThread,
-    ) -> NsApplicationPresentationOptions {
-        main.never()
+    pub fn set_accessibility_warning_value(&self, accessibility_warning_value: Option<&NsObject>) {
+        let _ = accessibility_warning_value;
+        match self.absent {}
     }
 }

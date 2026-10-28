@@ -3,217 +3,211 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsEventSpecialKey {
-    /// `AppKit.NSEvent.SpecialKey.clearDisplay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "clearDisplay"))]
-    pub fn clear_display(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
+impl NsDocument {
+    /// `AppKit.NSDocument.scheduleAutosaving()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scheduleAutosaving()"))]
+    pub fn schedule_autosaving(&self) {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.SpecialKey.insertLine`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "insertLine"))]
-    pub fn insert_line(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
+    /// `AppKit.NSDocument.hasUnautosavedChanges`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUnautosavedChanges"))]
+    pub fn has_unautosaved_changes(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.SpecialKey.deleteLine`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "deleteLine"))]
-    pub fn delete_line(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
+    /// `AppKit.NSDocument.autosavesInPlace`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "autosavesInPlace"))]
+    pub fn autosaves_in_place(main: MainThread) -> bool {
+        main.never()
     }
 
-    /// `AppKit.NSEvent.SpecialKey.insertCharacter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "insertCharacter"))]
-    pub fn insert_character(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
+    /// `AppKit.NSDocument.preservesVersions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "preservesVersions"))]
+    pub fn preserves_versions(main: MainThread) -> bool {
+        main.never()
     }
 
-    /// `AppKit.NSEvent.SpecialKey.deleteCharacter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "deleteCharacter"))]
-    pub fn delete_character(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
+    /// `AppKit.NSDocument.browseVersions(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "browseVersions(_:)"))]
+    pub fn browse_versions(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.SpecialKey.prev`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "prev"))]
-    pub fn prev(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
+    /// `AppKit.NSDocument.isBrowsingVersions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBrowsingVersions"))]
+    pub fn is_browsing_versions(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.SpecialKey.next`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "next"))]
-    pub fn next(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
+    /// `AppKit.NSDocument.autosavesDrafts`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "autosavesDrafts"))]
+    pub fn autosaves_drafts(main: MainThread) -> bool {
+        main.never()
     }
 
-    /// `AppKit.NSEvent.SpecialKey.select`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "select"))]
-    pub fn select(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
+    /// `AppKit.NSDocument.autosavingFileType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavingFileType"))]
+    pub fn autosaving_file_type(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.SpecialKey.execute`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "execute"))]
-    pub fn execute(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
+    /// `AppKit.NSDocument.autosavedContentsFileURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavedContentsFileURL"))]
+    pub fn autosaved_contents_file_url(&self) -> Option<Url> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.SpecialKey.undo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "undo"))]
-    pub fn undo(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-}
-
-impl NsEventSpecialKey {
-    /// `AppKit.NSEvent.SpecialKey.redo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "redo"))]
-    pub fn redo(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.find`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "find"))]
-    pub fn find(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.help`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "help"))]
-    pub fn help(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.modeSwitch`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "modeSwitch"))]
-    pub fn mode_switch(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.enter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "enter"))]
-    pub fn enter(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.backspace`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "backspace"))]
-    pub fn backspace(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.tab`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tab"))]
-    pub fn tab(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.newline`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "newline"))]
-    pub fn newline(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.formFeed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "formFeed"))]
-    pub fn form_feed(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.carriageReturn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "carriageReturn"))]
-    pub fn carriage_return(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-}
-
-impl NsEventSpecialKey {
-    /// `AppKit.NSEvent.SpecialKey.backTab`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "backTab"))]
-    pub fn back_tab(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.delete`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "delete"))]
-    pub fn delete(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.lineSeparator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lineSeparator"))]
-    pub fn line_separator(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.paragraphSeparator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "paragraphSeparator"))]
-    pub fn paragraph_separator(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSEvent.SwipeTrackingOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSEvent.SwipeTrackingOptions")
-)]
-pub struct NsEventSwipeTrackingOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsEventSwipeTrackingOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Sets `AppKit.NSDocument.autosavedContentsFileURL`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "autosavedContentsFileURL", set)
+    )]
+    pub fn set_autosaved_contents_file_url(&self, value: Option<&Url>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsEventSwipeTrackingOptions {
-    /// `AppKit.NSEvent.SwipeTrackingOptions.lockDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lockDirection"))]
-    pub fn lock_direction(platform: Platform) -> NsEventSwipeTrackingOptions {
-        platform.never()
+impl NsDocument {
+    /// `AppKit.NSDocument.close()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
+    pub fn close(&self) {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.SwipeTrackingOptions.clampGestureAmount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "clampGestureAmount"))]
-    pub fn clamp_gesture_amount(platform: Platform) -> NsEventSwipeTrackingOptions {
-        platform.never()
+    /// `AppKit.NSDocument.duplicate(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "duplicate(_:)"))]
+    pub fn duplicate_option_ns_object(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSFilePromiseProvider`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSFilePromiseProvider"))]
-pub struct NsFilePromiseProvider {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSDocument.duplicate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "duplicate()", throws))]
+    pub fn duplicate(&self) -> Result<NsDocument, Error> {
+        match self.absent {}
+    }
 
-impl Clone for NsFilePromiseProvider {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSDocument.rename(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rename(_:)"))]
+    pub fn rename(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.moveToUbiquityContainer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToUbiquityContainer(_:)"))]
+    pub fn move_to_ubiquity_container(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.move(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "move(_:)"))]
+    pub fn move_(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.lock(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lock(_:)"))]
+    pub fn lock(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.unlock(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unlock(_:)"))]
+    pub fn unlock(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.isLocked`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLocked"))]
+    pub fn is_locked(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.runPageLayout(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runPageLayout(_:)"))]
+    pub fn run_page_layout(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
 
-impl NsFilePromiseProvider {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsDocument {
+    /// `AppKit.NSDocument.preparePageLayout(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "preparePageLayout(_:)"))]
+    pub fn prepare_page_layout(&self, page_layout: &NsPageLayout) -> bool {
+        let _ = page_layout;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSFilePromiseProvider`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsFilePromiseProvider> {
-        let _ = object;
-        None
+    /// `AppKit.NSDocument.shouldChangePrintInfo(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shouldChangePrintInfo(_:)"))]
+    pub fn should_change_print_info(&self, new_print_info: &NsPrintInfo) -> bool {
+        let _ = new_print_info;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsFilePromiseProvider) -> bool {
-        let _ = other;
+    /// `AppKit.NSDocument.printInfo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo"))]
+    pub fn print_info(&self) -> NsPrintInfo {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDocument.printInfo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo", set))]
+    pub fn set_print_info(&self, value: &NsPrintInfo) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.printDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printDocument(_:)"))]
+    pub fn print_document(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.saveToPDF(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "saveToPDF(_:)"))]
+    pub fn save_to_pdf(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.pdfPrintOperation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pdfPrintOperation"))]
+    pub fn pdf_print_operation(&self) -> NsPrintOperation {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.allowsDocumentSharing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsDocumentSharing"))]
+    pub fn allows_document_sharing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.prepare(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(_:)"))]
+    pub fn prepare(&self, sharing_service_picker: &NsSharingServicePicker) {
+        let _ = sharing_service_picker;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.previewRepresentableActivityItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "previewRepresentableActivityItems")
+    )]
+    pub fn preview_representable_activity_items(
+        &self,
+    ) -> Option<Vec<AnyNsPreviewRepresentableActivityItem>> {
         match self.absent {}
     }
 }

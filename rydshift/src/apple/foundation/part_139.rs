@@ -4,221 +4,173 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsDecimalNumber {
-    /// `Foundation.NSDecimalNumber.init(floatLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(floatLiteral:)"))]
-    pub fn with_float_literal(platform: Platform, value: f64) -> NsDecimalNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.init(booleanLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(booleanLiteral:)"))]
-    pub fn with_boolean_literal(platform: Platform, value: bool) -> NsDecimalNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsDecimalNumber> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.init(range:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(range:)"))]
-    pub fn with_range(platform: Platform, range: NsRange) -> NsDecimalNumber {
-        let _ = range;
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.init(nonretainedObject:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nonretainedObject:)"))]
-    pub fn with_nonretained_object(
+    /// `Foundation.NSDecimalNumber.init(mantissa:exponent:isNegative:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(mantissa:exponent:isNegative:)")
+    )]
+    pub fn with_mantissa_exponent_is_negative(
         platform: Platform,
-        an_object: Option<&NsObject>,
+        mantissa: u64,
+        exponent: i16,
+        flag: bool,
     ) -> NsDecimalNumber {
-        let _ = an_object;
+        let _ = (mantissa, exponent, flag);
         platform.never()
     }
 
-    /// `Foundation.NSDecimalNumber.init(point:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(point:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_point(platform: Platform, point: CgPoint) -> NsDecimalNumber {
-        let _ = point;
+    /// `Foundation.NSDecimalNumber.init(decimal:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(decimal:)"))]
+    pub fn with_decimal(platform: Platform, dcm: &Decimal) -> NsDecimalNumber {
+        let _ = dcm;
         platform.never()
     }
 
-    /// `Foundation.NSDecimalNumber.init(size:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(size:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_size(platform: Platform, size: CgSize) -> NsDecimalNumber {
-        let _ = size;
+    /// `Foundation.NSDecimalNumber.init(string:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
+    pub fn with_string(platform: Platform, number_value: Option<&str>) -> NsDecimalNumber {
+        let _ = number_value;
         platform.never()
     }
 
-    /// `Foundation.NSDecimalNumber.init(rect:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(rect:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_rect(platform: Platform, rect: CgRect) -> NsDecimalNumber {
-        let _ = rect;
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.init(edgeInsets:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(edgeInsets:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_edge_insets(platform: Platform, insets: NsEdgeInsets) -> NsDecimalNumber {
-        let _ = insets;
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsDecimalNumber {
-        platform.never()
-    }
-}
-
-/// `Foundation.NSDecimalNumber.CalculationError`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSDecimalNumber.CalculationError")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsDecimalNumberCalculationError(pub usize);
-
-impl NsDecimalNumberCalculationError {
-    /// `Foundation.NSDecimalNumber.CalculationError.noError`.
-    pub const NO_ERROR: NsDecimalNumberCalculationError = NsDecimalNumberCalculationError(0);
-
-    /// `Foundation.NSDecimalNumber.CalculationError.lossOfPrecision`.
-    pub const LOSS_OF_PRECISION: NsDecimalNumberCalculationError =
-        NsDecimalNumberCalculationError(1);
-
-    /// `Foundation.NSDecimalNumber.CalculationError.underflow`.
-    pub const UNDERFLOW: NsDecimalNumberCalculationError = NsDecimalNumberCalculationError(2);
-
-    /// `Foundation.NSDecimalNumber.CalculationError.overflow`.
-    pub const OVERFLOW: NsDecimalNumberCalculationError = NsDecimalNumberCalculationError(3);
-
-    /// `Foundation.NSDecimalNumber.CalculationError.divideByZero`.
-    pub const DIVIDE_BY_ZERO: NsDecimalNumberCalculationError = NsDecimalNumberCalculationError(4);
-}
-
-/// `Foundation.NSDecimalNumberHandler`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.NSDecimalNumberHandler")
-)]
-pub struct NsDecimalNumberHandler {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsDecimalNumberHandler {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsDecimalNumberHandler {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.NSDecimalNumberHandler`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsDecimalNumberHandler> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsDecimalNumberHandler) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsDecimalNumberHandler {
-    /// `Foundation.NSDecimalNumberHandler.default`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
-    pub fn default(platform: Platform) -> NsDecimalNumberHandler {
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumberHandler.init(roundingMode:scale:raiseOnExactness:raiseOnOverflow:raiseOnUnderflow:raiseOnDivideByZero:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(roundingMode:scale:raiseOnExactness:raiseOnOverflow:raiseOnUnderflow:raiseOnDivideByZero:)"
-        )
-    )]
-    pub fn with_rounding_mode_scale_raise_on_exactness_raise_on_overflow_raise_on_underflow_raise_on_divide_by_zero(
+    /// `Foundation.NSDecimalNumber.init(string:locale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:locale:)"))]
+    pub fn with_string_locale(
         platform: Platform,
-        rounding_mode: NsDecimalNumberRoundingMode,
-        scale: i16,
-        exact: bool,
-        overflow: bool,
-        underflow: bool,
-        divide_by_zero: bool,
-    ) -> NsDecimalNumberHandler {
-        let _ = (
-            rounding_mode,
-            scale,
-            exact,
-            overflow,
-            underflow,
-            divide_by_zero,
-        );
+        number_value: Option<&str>,
+        locale: Option<&NsObject>,
+    ) -> NsDecimalNumber {
+        let _ = (number_value, locale);
         platform.never()
     }
 
-    /// `Foundation.NSDecimalNumberHandler.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsDecimalNumberHandler> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumberHandler.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsDecimalNumberHandler {
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumberHandler.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+    /// `Foundation.NSDecimalNumber.description(withLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "description(withLocale:)"))]
+    pub fn description(&self, locale: Option<&NsObject>) -> String {
+        let _ = locale;
         match self.absent {}
     }
 
-    /// `Foundation.NSDecimalNumberHandler.roundingMode()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "roundingMode()"))]
-    pub fn rounding_mode(&self) -> NsDecimalNumberRoundingMode {
+    /// `Foundation.NSDecimalNumber.decimalValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decimalValue"))]
+    pub fn decimal_value(&self) -> Decimal {
         match self.absent {}
     }
 
-    /// `Foundation.NSDecimalNumberHandler.scale()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scale()"))]
-    pub fn scale(&self) -> i16 {
+    /// `Foundation.NSDecimalNumber.zero`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zero"))]
+    pub fn zero(platform: Platform) -> NsDecimalNumber {
+        platform.never()
+    }
+
+    /// `Foundation.NSDecimalNumber.one`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "one"))]
+    pub fn one(platform: Platform) -> NsDecimalNumber {
+        platform.never()
+    }
+
+    /// `Foundation.NSDecimalNumber.minimum`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "minimum"))]
+    pub fn minimum(platform: Platform) -> NsDecimalNumber {
+        platform.never()
+    }
+
+    /// `Foundation.NSDecimalNumber.maximum`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "maximum"))]
+    pub fn maximum(platform: Platform) -> NsDecimalNumber {
+        platform.never()
+    }
+}
+
+impl NsDecimalNumber {
+    /// `Foundation.NSDecimalNumber.notANumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "notANumber"))]
+    pub fn not_a_number(platform: Platform) -> NsDecimalNumber {
+        platform.never()
+    }
+
+    /// `Foundation.NSDecimalNumber.adding(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "adding(_:)"))]
+    pub fn adding(&self, decimal_number: &NsDecimalNumber) -> NsDecimalNumber {
+        let _ = decimal_number;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDecimalNumber.adding(_:withBehavior:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "adding(_:withBehavior:)"))]
+    pub fn adding_with_behavior(
+        &self,
+        decimal_number: &NsDecimalNumber,
+        behavior: Option<&AnyNsDecimalNumberBehaviors>,
+    ) -> NsDecimalNumber {
+        let _ = (decimal_number, behavior);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDecimalNumber.subtracting(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "subtracting(_:)"))]
+    pub fn subtracting(&self, decimal_number: &NsDecimalNumber) -> NsDecimalNumber {
+        let _ = decimal_number;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDecimalNumber.subtracting(_:withBehavior:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "subtracting(_:withBehavior:)")
+    )]
+    pub fn subtracting_with_behavior(
+        &self,
+        decimal_number: &NsDecimalNumber,
+        behavior: Option<&AnyNsDecimalNumberBehaviors>,
+    ) -> NsDecimalNumber {
+        let _ = (decimal_number, behavior);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDecimalNumber.multiplying(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "multiplying(by:)"))]
+    pub fn multiplying_by(&self, decimal_number: &NsDecimalNumber) -> NsDecimalNumber {
+        let _ = decimal_number;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDecimalNumber.multiplying(by:withBehavior:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "multiplying(by:withBehavior:)")
+    )]
+    pub fn multiplying_by_with_behavior(
+        &self,
+        decimal_number: &NsDecimalNumber,
+        behavior: Option<&AnyNsDecimalNumberBehaviors>,
+    ) -> NsDecimalNumber {
+        let _ = (decimal_number, behavior);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDecimalNumber.dividing(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dividing(by:)"))]
+    pub fn dividing_by(&self, decimal_number: &NsDecimalNumber) -> NsDecimalNumber {
+        let _ = decimal_number;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDecimalNumber.dividing(by:withBehavior:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dividing(by:withBehavior:)"))]
+    pub fn dividing_by_with_behavior(
+        &self,
+        decimal_number: &NsDecimalNumber,
+        behavior: Option<&AnyNsDecimalNumberBehaviors>,
+    ) -> NsDecimalNumber {
+        let _ = (decimal_number, behavior);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDecimalNumber.raising(toPower:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "raising(toPower:)"))]
+    pub fn raising_to_power(&self, power: isize) -> NsDecimalNumber {
+        let _ = power;
         match self.absent {}
     }
 }

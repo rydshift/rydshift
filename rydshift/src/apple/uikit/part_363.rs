@@ -3,176 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextView {
-    /// Sets `UIKit.UITextView.textDragOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragOptions", set))]
-    pub fn set_text_drag_options(&self, value: &UiTextDragOptions) {
+impl UiTabBarController {
+    /// `UIKit.UITabBarController.viewControllers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewControllers"))]
+    pub fn view_controllers(&self) -> Option<Vec<UiViewController>> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBarController.viewControllers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewControllers", set))]
+    pub fn set_view_controllers(&self, value: Option<&[&UiViewController]>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.textDropInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropInteraction"))]
-    pub fn text_drop_interaction(&self) -> Option<UiDropInteraction> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.isTextDropActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTextDropActive"))]
-    pub fn is_text_drop_active(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.text(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "text(in:)"))]
-    pub fn text_in(&self, range: &UiTextRange) -> Option<String> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.replace(_:withText:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replace(_:withText:)"))]
-    pub fn replace_with_text(&self, range: &UiTextRange, text: &str) {
-        let _ = (range, text);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.selectedTextRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedTextRange"))]
-    pub fn selected_text_range(&self) -> Option<UiTextRange> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.selectedTextRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedTextRange", set))]
-    pub fn set_selected_text_range(&self, value: Option<&UiTextRange>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.markedTextRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markedTextRange"))]
-    pub fn marked_text_range(&self) -> Option<UiTextRange> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.setMarkedText(_:selectedRange:)`.
+    /// `UIKit.UITabBarController.setViewControllers(_:animated:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setMarkedText(_:selectedRange:)")
+        rydshift_tool::apple(method = "setViewControllers(_:animated:)")
     )]
-    pub fn set_marked_text(&self, marked_text: Option<&str>, selected_range: NsRange) {
-        let _ = (marked_text, selected_range);
+    pub fn set_view_controllers_animated(
+        &self,
+        view_controllers: Option<&[&UiViewController]>,
+        animated: bool,
+    ) {
+        let _ = (view_controllers, animated);
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.unmarkText()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unmarkText()"))]
-    pub fn unmark_text(&self) {
+    /// `UIKit.UITabBarController.selectedViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedViewController"))]
+    pub fn selected_view_controller(&self) -> Option<UiViewController> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBarController.selectedViewController`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "selectedViewController", set)
+    )]
+    pub fn set_selected_view_controller(&self, value: Option<&UiViewController>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBarController.selectedIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex"))]
+    pub fn selected_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBarController.selectedIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex", set))]
+    pub fn set_selected_index(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBarController.moreNavigationController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "moreNavigationController"))]
+    pub fn more_navigation_controller(&self) -> UiNavigationController {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBarController.customizableViewControllers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "customizableViewControllers")
+    )]
+    pub fn customizable_view_controllers(&self) -> Option<Vec<UiViewController>> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBarController.customizableViewControllers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "customizableViewControllers", set)
+    )]
+    pub fn set_customizable_view_controllers(&self, value: Option<&[&UiViewController]>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiTextView {
-    /// `UIKit.UITextView.beginningOfDocument`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "beginningOfDocument"))]
-    pub fn beginning_of_document(&self) -> UiTextPosition {
+impl UiTabBarController {
+    /// `UIKit.UITabBarController.tabBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabBar"))]
+    pub fn tab_bar(&self) -> UiTabBar {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.endOfDocument`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endOfDocument"))]
-    pub fn end_of_document(&self) -> UiTextPosition {
+    /// `UIKit.UITabBarController.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
+        main: MainThread,
+        nib_name_or_nil: Option<&str>,
+        nib_bundle_or_nil: Option<&Bundle>,
+    ) -> UiTabBarController {
+        let _ = (nib_name_or_nil, nib_bundle_or_nil);
+        main.never()
+    }
+
+    /// `UIKit.UITabBarController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTabBarController> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UITabBarController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTabBarController {
+        main.never()
+    }
+
+    /// `UIKit.UITabBarController.tabBar(_:didSelect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabBar(_:didSelect:)"))]
+    pub fn tab_bar_did_select(&self, tab_bar: &UiTabBar, item: &UiTabBarItem) {
+        let _ = (tab_bar, item);
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.textRange(from:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textRange(from:to:)"))]
-    pub fn text_range(
-        &self,
-        from_position: &UiTextPosition,
-        to_position: &UiTextPosition,
-    ) -> Option<UiTextRange> {
-        let _ = (from_position, to_position);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.position(from:offset:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "position(from:offset:)"))]
-    pub fn position_from_offset(
-        &self,
-        position: &UiTextPosition,
-        offset: isize,
-    ) -> Option<UiTextPosition> {
-        let _ = (position, offset);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.position(from:in:offset:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "position(from:in:offset:)"))]
-    pub fn position_from_in_offset(
-        &self,
-        position: &UiTextPosition,
-        direction: UiTextLayoutDirection,
-        offset: isize,
-    ) -> Option<UiTextPosition> {
-        let _ = (position, direction, offset);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.compare(_:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:to:)"))]
-    pub fn compare(&self, position: &UiTextPosition, other: &UiTextPosition) -> ComparisonResult {
-        let _ = (position, other);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.offset(from:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "offset(from:to:)"))]
-    pub fn offset(&self, from: &UiTextPosition, to_position: &UiTextPosition) -> isize {
-        let _ = (from, to_position);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.position(within:farthestIn:)`.
+    /// `UIKit.UITabBarController.tabBar(_:willBeginCustomizing:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "position(within:farthestIn:)")
+        rydshift_tool::apple(method = "tabBar(_:willBeginCustomizing:)")
     )]
-    pub fn position_within_farthest_in(
-        &self,
-        range: &UiTextRange,
-        direction: UiTextLayoutDirection,
-    ) -> Option<UiTextPosition> {
-        let _ = (range, direction);
+    pub fn tab_bar_will_begin_customizing(&self, tab_bar: &UiTabBar, items: &[&UiTabBarItem]) {
+        let _ = (tab_bar, items);
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.characterRange(byExtending:in:)`.
+    /// `UIKit.UITabBarController.tabBar(_:didBeginCustomizing:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "characterRange(byExtending:in:)")
+        rydshift_tool::apple(method = "tabBar(_:didBeginCustomizing:)")
     )]
-    pub fn character_range_by_extending_in(
-        &self,
-        position: &UiTextPosition,
-        direction: UiTextLayoutDirection,
-    ) -> Option<UiTextRange> {
-        let _ = (position, direction);
+    pub fn tab_bar_did_begin_customizing(&self, tab_bar: &UiTabBar, items: &[&UiTabBarItem]) {
+        let _ = (tab_bar, items);
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.baseWritingDirection(for:in:)`.
+    /// `UIKit.UITabBarController.tabBar(_:willEndCustomizing:changed:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "baseWritingDirection(for:in:)")
+        rydshift_tool::apple(method = "tabBar(_:willEndCustomizing:changed:)")
     )]
-    pub fn base_writing_direction(
+    pub fn tab_bar_will_end_customizing_changed(
         &self,
-        position: &UiTextPosition,
-        direction: UiTextStorageDirection,
-    ) -> NsWritingDirection {
-        let _ = (position, direction);
+        tab_bar: &UiTabBar,
+        items: &[&UiTabBarItem],
+        changed: bool,
+    ) {
+        let _ = (tab_bar, items, changed);
         match self.absent {}
+    }
+
+    /// `UIKit.UITabBarController.tabBar(_:didEndCustomizing:changed:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tabBar(_:didEndCustomizing:changed:)")
+    )]
+    pub fn tab_bar_did_end_customizing_changed(
+        &self,
+        tab_bar: &UiTabBar,
+        items: &[&UiTabBarItem],
+        changed: bool,
+    ) {
+        let _ = (tab_bar, items, changed);
+        match self.absent {}
+    }
+}
+
+/// `any UIKit.UITabBarControllerDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITabBarControllerDelegate", main_actor)
+)]
+pub struct AnyUiTabBarControllerDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTabBarControllerDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTabBarControllerDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTabBarControllerDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTabBarControllerDelegate {
+    /// An object that conforms to `UIKit.UITabBarControllerDelegate` by `value`'s impl of `UiTabBarControllerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiTabBarControllerDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiTabBarControllerDelegate {
+        let _ = value;
+        main.never()
     }
 }

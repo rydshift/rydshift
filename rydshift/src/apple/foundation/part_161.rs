@@ -3,251 +3,211 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsLocale {
-    /// `Foundation.NSLocale.decimalSeparator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decimalSeparator"))]
-    pub fn decimal_separator(&self) -> String {
+impl NsKeyedArchiver {
+    /// `Foundation.NSKeyedArchiver.encode(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(_:forKey:)"))]
+    pub fn encode_for_key_bool(&self, value: bool, key: &str) {
+        let _ = (value, key);
         match self.absent {}
     }
 
-    /// `Foundation.NSLocale.groupingSeparator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingSeparator"))]
-    pub fn grouping_separator(&self) -> String {
+    /// `Foundation.NSKeyedArchiver.encode(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(_:forKey:)"))]
+    pub fn encode_for_key_i32(&self, value: i32, key: &str) {
+        let _ = (value, key);
         match self.absent {}
     }
 
-    /// `Foundation.NSLocale.currencySymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencySymbol"))]
-    pub fn currency_symbol(&self) -> String {
+    /// `Foundation.NSKeyedArchiver.encode(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(_:forKey:)"))]
+    pub fn encode_for_key_i64(&self, value: i64, key: &str) {
+        let _ = (value, key);
         match self.absent {}
     }
 
-    /// `Foundation.NSLocale.currencyCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencyCode"))]
-    pub fn currency_code(&self) -> Option<String> {
+    /// `Foundation.NSKeyedArchiver.encode(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(_:forKey:)"))]
+    pub fn encode_for_key_f32(&self, value: f32, key: &str) {
+        let _ = (value, key);
         match self.absent {}
     }
 
-    /// `Foundation.NSLocale.localizedString(forCurrencyCode:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "localizedString(forCurrencyCode:)")
-    )]
-    pub fn localized_string_for_currency_code(&self, currency_code: &str) -> Option<String> {
-        let _ = currency_code;
+    /// `Foundation.NSKeyedArchiver.encode(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(_:forKey:)"))]
+    pub fn encode_for_key_f64(&self, value: f64, key: &str) {
+        let _ = (value, key);
         match self.absent {}
     }
 
-    /// `Foundation.NSLocale.collatorIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collatorIdentifier"))]
-    pub fn collator_identifier(&self) -> String {
+    /// `Foundation.NSKeyedArchiver.requiresSecureCoding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresSecureCoding"))]
+    pub fn requires_secure_coding(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.NSLocale.localizedString(forCollatorIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "localizedString(forCollatorIdentifier:)")
-    )]
-    pub fn localized_string_for_collator_identifier(
-        &self,
-        collator_identifier: &str,
-    ) -> Option<String> {
-        let _ = collator_identifier;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSLocale.quotationBeginDelimiter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "quotationBeginDelimiter"))]
-    pub fn quotation_begin_delimiter(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSLocale.quotationEndDelimiter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "quotationEndDelimiter"))]
-    pub fn quotation_end_delimiter(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSLocale.alternateQuotationBeginDelimiter`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "alternateQuotationBeginDelimiter")
-    )]
-    pub fn alternate_quotation_begin_delimiter(&self) -> String {
+    /// Sets `Foundation.NSKeyedArchiver.requiresSecureCoding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresSecureCoding", set))]
+    pub fn set_requires_secure_coding(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsLocale {
-    /// `Foundation.NSLocale.alternateQuotationEndDelimiter`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "alternateQuotationEndDelimiter")
-    )]
-    pub fn alternate_quotation_end_delimiter(&self) -> String {
+/// `any Foundation.NSKeyedArchiverDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "Foundation.NSKeyedArchiverDelegate")
+)]
+pub struct AnyNsKeyedArchiverDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsKeyedArchiverDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
-    }
-
-    /// `Foundation.NSLocale.autoupdatingCurrent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "autoupdatingCurrent")
-    )]
-    pub fn autoupdating_current(platform: Platform) -> Locale {
-        platform.never()
-    }
-
-    /// `Foundation.NSLocale.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> Locale {
-        platform.never()
-    }
-
-    /// `Foundation.NSLocale.system`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "system"))]
-    pub fn system(platform: Platform) -> Locale {
-        platform.never()
-    }
-
-    /// `Foundation.NSLocale.availableLocaleIdentifiers`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "availableLocaleIdentifiers")
-    )]
-    pub fn available_locale_identifiers(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `Foundation.NSLocale.isoLanguageCodes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isoLanguageCodes"))]
-    pub fn iso_language_codes(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `Foundation.NSLocale.isoCountryCodes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isoCountryCodes"))]
-    pub fn iso_country_codes(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `Foundation.NSLocale.isoCurrencyCodes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isoCurrencyCodes"))]
-    pub fn iso_currency_codes(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `Foundation.NSLocale.commonISOCurrencyCodes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "commonISOCurrencyCodes")
-    )]
-    pub fn common_iso_currency_codes(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `Foundation.NSLocale.preferredLanguages`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "preferredLanguages"))]
-    pub fn preferred_languages(platform: Platform) -> Vec<String> {
-        platform.never()
     }
 }
 
-impl NsLocale {
-    /// `Foundation.NSLocale.canonicalLocaleIdentifier(from:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "canonicalLocaleIdentifier(from:)")
-    )]
-    pub fn canonical_locale_identifier(platform: Platform, string: &str) -> String {
-        let _ = string;
-        platform.never()
+impl AnyNsKeyedArchiverDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsKeyedArchiverDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
     }
+}
 
-    /// `Foundation.NSLocale.canonicalLanguageIdentifier(from:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "canonicalLanguageIdentifier(from:)")
-    )]
-    pub fn canonical_language_identifier(platform: Platform, string: &str) -> String {
-        let _ = string;
-        platform.never()
+impl AnyNsKeyedArchiverDelegate {
+    /// An object that conforms to `Foundation.NSKeyedArchiverDelegate` by `value`'s impl of `NsKeyedArchiverDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsKeyedArchiverDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsKeyedArchiverDelegate {
+        let _ = value;
+        main.never()
     }
+}
 
-    /// `Foundation.NSLocale.localeIdentifier(fromWindowsLocaleCode:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "localeIdentifier(fromWindowsLocaleCode:)")
-    )]
-    pub fn locale_identifier_from_windows_locale_code(
-        platform: Platform,
-        lcid: u32,
-    ) -> Option<String> {
-        let _ = lcid;
-        platform.never()
+/// `Foundation.NSKeyedArchiverDelegate`, which a type conforms to through an adapter: `AnyNsKeyedArchiverDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "Foundation.NSKeyedArchiverDelegate")
+)]
+pub trait NsKeyedArchiverDelegate: Sized + 'static {}
+
+/// `Foundation.NSKeyedUnarchiver`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSKeyedUnarchiver"))]
+pub struct NsKeyedUnarchiver {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsKeyedUnarchiver {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
+}
 
-    /// `Foundation.NSLocale.windowsLocaleCode(fromLocaleIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "windowsLocaleCode(fromLocaleIdentifier:)")
-    )]
-    pub fn windows_locale_code(platform: Platform, locale_identifier: &str) -> u32 {
-        let _ = locale_identifier;
-        platform.never()
-    }
-
-    /// `Foundation.NSLocale.characterDirection(forLanguage:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "characterDirection(forLanguage:)")
-    )]
-    pub fn character_direction(
-        platform: Platform,
-        iso_lang_code: &str,
-    ) -> NsLocaleLanguageDirection {
-        let _ = iso_lang_code;
-        platform.never()
-    }
-
-    /// `Foundation.NSLocale.lineDirection(forLanguage:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "lineDirection(forLanguage:)")
-    )]
-    pub fn line_direction(platform: Platform, iso_lang_code: &str) -> NsLocaleLanguageDirection {
-        let _ = iso_lang_code;
-        platform.never()
-    }
-
-    /// `Foundation.NSLocale.currentLocaleDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "currentLocaleDidChangeNotification")
-    )]
-    pub fn current_locale_did_change_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `Foundation.NSLocale.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsLocale {
-        platform.never()
-    }
-
-    /// `Foundation.NSLocale.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+impl NsKeyedUnarchiver {
+    /// The value as a `Foundation.NSCoder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_coder(&self) -> NsCoder {
         match self.absent {}
     }
 
-    /// `Foundation.NSLocale.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.NSKeyedUnarchiver`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsKeyedUnarchiver> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsKeyedUnarchiver) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsKeyedUnarchiver {
+    /// `Foundation.NSKeyedUnarchiver.init(forReadingFrom:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forReadingFrom:)", throws))]
+    pub fn with_for_reading_from(
+        platform: Platform,
+        data: &[u8],
+    ) -> Result<NsKeyedUnarchiver, Error> {
+        let _ = data;
         platform.never()
+    }
+
+    /// `Foundation.NSKeyedUnarchiver.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsKeyedUnarchiverDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSKeyedUnarchiver.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsKeyedUnarchiverDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSKeyedUnarchiver.finishDecoding()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "finishDecoding()"))]
+    pub fn finish_decoding(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSKeyedUnarchiver.containsValue(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "containsValue(forKey:)"))]
+    pub fn contains_value(&self, key: &str) -> bool {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSKeyedUnarchiver.decodeBool(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decodeBool(forKey:)"))]
+    pub fn decode_bool(&self, key: &str) -> bool {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSKeyedUnarchiver.decodeInt32(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decodeInt32(forKey:)"))]
+    pub fn decode_int32(&self, key: &str) -> i32 {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSKeyedUnarchiver.decodeInt64(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decodeInt64(forKey:)"))]
+    pub fn decode_int64(&self, key: &str) -> i64 {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSKeyedUnarchiver.decodeFloat(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decodeFloat(forKey:)"))]
+    pub fn decode_float(&self, key: &str) -> f32 {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSKeyedUnarchiver.decodeDouble(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decodeDouble(forKey:)"))]
+    pub fn decode_double(&self, key: &str) -> f64 {
+        let _ = key;
+        match self.absent {}
     }
 }

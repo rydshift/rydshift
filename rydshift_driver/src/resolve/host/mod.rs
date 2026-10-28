@@ -29,11 +29,17 @@ impl<'tcx> Resolver<'tcx> {
         )
     }
 
-    /// Whether `def_id` is a function that is an operation on the platform.
+    /// Whether `def_id` is a function whose body is the platform's: an operation on the platform,
+    /// or a requirement of a protocol, which only the platform calls where an impl leaves it out.
     pub(in crate::resolve) fn is_binding(&self, def_id: DefId) -> bool {
         matches!(
             self.host_item(def_id),
-            Some(HostItem::Web(WebItem::Binding(_)) | HostItem::Apple(AppleItem::Binding(_)))
+            Some(
+                HostItem::Web(WebItem::Binding(_))
+                    | HostItem::Apple(
+                        AppleItem::Binding(_) | AppleItem::Adapting(_) | AppleItem::Requirement(_)
+                    )
+            )
         )
     }
 

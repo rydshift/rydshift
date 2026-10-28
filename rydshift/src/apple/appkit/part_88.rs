@@ -3,201 +3,183 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCell {
-    /// `AppKit.NSCell.accessibilityPlaceholderValue()`.
+impl NsButtonCell {
+    /// `AppKit.NSButtonCell.isOpaque`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque"))]
+    pub fn is_opaque(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButtonCell.imageDimsWhenDisabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageDimsWhenDisabled"))]
+    pub fn image_dims_when_disabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSButtonCell.imageDimsWhenDisabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityPlaceholderValue()")
+        rydshift_tool::apple(property = "imageDimsWhenDisabled", set)
     )]
-    pub fn accessibility_placeholder_value(&self) -> Option<String> {
+    pub fn set_image_dims_when_disabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilityPlaceholderValue(_:)`.
+    /// `AppKit.NSButtonCell.showsBorderOnlyWhileMouseInside`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityPlaceholderValue(_:)")
+        rydshift_tool::apple(property = "showsBorderOnlyWhileMouseInside")
     )]
-    pub fn set_accessibility_placeholder_value(
-        &self,
-        accessibility_placeholder_value: Option<&str>,
-    ) {
-        let _ = accessibility_placeholder_value;
+    pub fn shows_border_only_while_mouse_inside(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilityPreviousContents(_:)`.
+    /// Sets `AppKit.NSButtonCell.showsBorderOnlyWhileMouseInside`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityPreviousContents(_:)")
+        rydshift_tool::apple(property = "showsBorderOnlyWhileMouseInside", set)
     )]
-    pub fn set_accessibility_previous_contents(
-        &self,
-        accessibility_previous_contents: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_previous_contents;
+    pub fn set_shows_border_only_while_mouse_inside(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.accessibilityRole()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRole()"))]
-    pub fn accessibility_role(&self) -> Option<NsAccessibilityRole> {
+    /// `AppKit.NSButtonCell.sound`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sound"))]
+    pub fn sound(&self) -> Option<NsSound> {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilityRole(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityRole(_:)"))]
-    pub fn set_accessibility_role(&self, accessibility_role: Option<&NsAccessibilityRole>) {
-        let _ = accessibility_role;
+    /// Sets `AppKit.NSButtonCell.sound`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sound", set))]
+    pub fn set_sound(&self, value: Option<&NsSound>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.accessibilityRoleDescription()`.
+    /// `AppKit.NSButtonCell.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<NsColor> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSButtonCell.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: Option<&NsColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButtonCell.setPeriodicDelay(_:interval:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityRoleDescription()")
+        rydshift_tool::apple(method = "setPeriodicDelay(_:interval:)")
     )]
-    pub fn accessibility_role_description(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.setAccessibilityRoleDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRoleDescription(_:)")
-    )]
-    pub fn set_accessibility_role_description(&self, accessibility_role_description: Option<&str>) {
-        let _ = accessibility_role_description;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.setAccessibilitySearchButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySearchButton(_:)")
-    )]
-    pub fn set_accessibility_search_button(&self, accessibility_search_button: Option<&NsObject>) {
-        let _ = accessibility_search_button;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.setAccessibilitySearchMenu(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySearchMenu(_:)")
-    )]
-    pub fn set_accessibility_search_menu(&self, accessibility_search_menu: Option<&NsObject>) {
-        let _ = accessibility_search_menu;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.isAccessibilitySelected()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilitySelected()"))]
-    pub fn is_accessibility_selected(&self) -> bool {
+    pub fn set_periodic_delay(&self, delay: f32, interval: f32) {
+        let _ = (delay, interval);
         match self.absent {}
     }
 }
 
-impl NsCell {
-    /// `AppKit.NSCell.setAccessibilitySelected(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelected(_:)")
-    )]
-    pub fn set_accessibility_selected(&self, accessibility_selected: bool) {
-        let _ = accessibility_selected;
+impl NsButtonCell {
+    /// `AppKit.NSButtonCell.performClick(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClick(_:)"))]
+    pub fn perform_click(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilitySelectedChildren(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelectedChildren(_:)")
-    )]
-    pub fn set_accessibility_selected_children(
+    /// `AppKit.NSButtonCell.mouseEntered(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseEntered(with:)"))]
+    pub fn mouse_entered(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButtonCell.mouseExited(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseExited(with:)"))]
+    pub fn mouse_exited(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButtonCell.drawBezel(withFrame:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawBezel(withFrame:in:)"))]
+    pub fn draw_bezel(&self, frame: CgRect, control_view: &NsView) {
+        let _ = (frame, control_view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButtonCell.drawImage(_:withFrame:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawImage(_:withFrame:in:)"))]
+    pub fn draw_image(&self, image: &NsImage, frame: CgRect, control_view: &NsView) {
+        let _ = (image, frame, control_view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButtonCell.drawTitle(_:withFrame:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawTitle(_:withFrame:in:)"))]
+    pub fn draw_title(
         &self,
-        accessibility_selected_children: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_selected_children;
+        title: &NsAttributedString,
+        frame: CgRect,
+        control_view: &NsView,
+    ) -> CgRect {
+        let _ = (title, frame, control_view);
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilityServesAsTitleForUIElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityServesAsTitleForUIElements(_:)")
-    )]
-    pub fn set_accessibility_serves_as_title_for_ui_elements(
-        &self,
-        accessibility_serves_as_title_for_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_serves_as_title_for_ui_elements;
+    /// `AppKit.NSButtonCell.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsButtonCell {
+        main.never()
+    }
+}
+
+/// `AppKit.NSButtonTouchBarItem`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSButtonTouchBarItem", main_actor)
+)]
+pub struct NsButtonTouchBarItem {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsButtonTouchBarItem {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsButtonTouchBarItem {
+    /// The value as a `AppKit.NSTouchBarItem`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_touch_bar_item(&self) -> NsTouchBarItem {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilityShownMenu(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityShownMenu(_:)")
-    )]
-    pub fn set_accessibility_shown_menu(&self, accessibility_shown_menu: Option<&NsObject>) {
-        let _ = accessibility_shown_menu;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.setAccessibilityMinValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMinValue(_:)")
-    )]
-    pub fn set_accessibility_min_value(&self, accessibility_min_value: Option<&NsObject>) {
-        let _ = accessibility_min_value;
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSButtonTouchBarItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsButtonTouchBarItem> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSCell.setAccessibilityMaxValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMaxValue(_:)")
-    )]
-    pub fn set_accessibility_max_value(&self, accessibility_max_value: Option<&NsObject>) {
-        let _ = accessibility_max_value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.setAccessibilityLinkedUIElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityLinkedUIElements(_:)")
-    )]
-    pub fn set_accessibility_linked_ui_elements(
-        &self,
-        accessibility_linked_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_linked_ui_elements;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.setAccessibilityWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindow(_:)"))]
-    pub fn set_accessibility_window(&self, accessibility_window: Option<&NsObject>) {
-        let _ = accessibility_window;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.accessibilityIdentifier()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityIdentifier()"))]
-    pub fn accessibility_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.setAccessibilityIdentifier(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityIdentifier(_:)")
-    )]
-    pub fn set_accessibility_identifier(&self, accessibility_identifier: Option<&str>) {
-        let _ = accessibility_identifier;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsButtonTouchBarItem) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

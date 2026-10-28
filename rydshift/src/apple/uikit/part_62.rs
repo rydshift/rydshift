@@ -3,248 +3,237 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiApplication {
-    /// `UIKit.UIApplication.sendEvent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendEvent(_:)"))]
-    pub fn send_event(&self, event: &UiEvent) {
-        let _ = event;
+impl UiActivityItemProvider {
+    /// `UIKit.UIActivityItemProvider.init(placeholderItem:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(placeholderItem:)"))]
+    pub fn with_placeholder_item(
+        platform: Platform,
+        placeholder_item: &NsObject,
+    ) -> UiActivityItemProvider {
+        let _ = placeholder_item;
+        platform.never()
+    }
+
+    /// `UIKit.UIActivityItemProvider.activityType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activityType"))]
+    pub fn activity_type(&self) -> Option<UiActivityActivityType> {
         match self.absent {}
     }
 
-    /// `UIKit.UIApplication.supportedInterfaceOrientations(for:)`.
+    /// `UIKit.UIActivityItemProvider.activityViewController(_:subjectForActivityType:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "supportedInterfaceOrientations(for:)")
+        rydshift_tool::apple(method = "activityViewController(_:subjectForActivityType:)")
     )]
-    pub fn supported_interface_orientations(
+    pub fn activity_view_controller_subject_for_activity_type(
         &self,
-        window: Option<&UiWindow>,
-    ) -> UiInterfaceOrientationMask {
-        let _ = window;
+        activity_view_controller: &UiActivityViewController,
+        activity_type: Option<&UiActivityActivityType>,
+    ) -> String {
+        let _ = (activity_view_controller, activity_type);
         match self.absent {}
     }
 
-    /// `UIKit.UIApplication.applicationSupportsShakeToEdit`.
+    /// `UIKit.UIActivityItemProvider.activityViewController(_:dataTypeIdentifierForActivityType:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "applicationSupportsShakeToEdit")
+        rydshift_tool::apple(
+            method = "activityViewController(_:dataTypeIdentifierForActivityType:)"
+        )
     )]
-    pub fn application_supports_shake_to_edit(&self) -> bool {
+    pub fn activity_view_controller_data_type_identifier_for_activity_type(
+        &self,
+        activity_view_controller: &UiActivityViewController,
+        activity_type: Option<&UiActivityActivityType>,
+    ) -> String {
+        let _ = (activity_view_controller, activity_type);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIApplication.applicationSupportsShakeToEdit`.
+    /// `UIKit.UIActivityItemProvider.activityViewController(_:thumbnailImageForActivityType:suggestedSize:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "applicationSupportsShakeToEdit", set)
+        rydshift_tool::apple(
+            method = "activityViewController(_:thumbnailImageForActivityType:suggestedSize:)"
+        )
     )]
-    pub fn set_application_supports_shake_to_edit(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.applicationState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "applicationState"))]
-    pub fn application_state(&self) -> UiApplicationState {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.backgroundTimeRemaining`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundTimeRemaining"))]
-    pub fn background_time_remaining(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.endBackgroundTask(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endBackgroundTask(_:)"))]
-    pub fn end_background_task(&self, identifier: &UiBackgroundTaskIdentifier) {
-        let _ = identifier;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.backgroundRefreshStatus`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundRefreshStatus"))]
-    pub fn background_refresh_status(&self) -> UiBackgroundRefreshStatus {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.isProtectedDataAvailable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isProtectedDataAvailable"))]
-    pub fn is_protected_data_available(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.userInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
-    )]
-    pub fn user_interface_layout_direction(&self) -> UiUserInterfaceLayoutDirection {
+    pub fn activity_view_controller_thumbnail_image_for_activity_type_suggested_size(
+        &self,
+        activity_view_controller: &UiActivityViewController,
+        activity_type: Option<&UiActivityActivityType>,
+        size: CgSize,
+    ) -> Option<UiImage> {
+        let _ = (activity_view_controller, activity_type, size);
         match self.absent {}
     }
 }
 
-impl UiApplication {
-    /// `UIKit.UIApplication.preferredContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredContentSizeCategory")
-    )]
-    pub fn preferred_content_size_category(&self) -> UiContentSizeCategory {
-        match self.absent {}
-    }
+/// `any UIKit.UIActivityItemSource`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIActivityItemSource")
+)]
+pub struct AnyUiActivityItemSource {
+    pub(crate) absent: Absent,
+}
 
-    /// `UIKit.UIApplication.supportsMultipleScenes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportsMultipleScenes"))]
-    pub fn supports_multiple_scenes(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.requestSceneSessionRefresh(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "requestSceneSessionRefresh(_:)")
-    )]
-    pub fn request_scene_session_refresh(&self, scene_session: &UiSceneSession) {
-        let _ = scene_session;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.registerForRemoteNotifications()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "registerForRemoteNotifications()")
-    )]
-    pub fn register_for_remote_notifications(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.unregisterForRemoteNotifications()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "unregisterForRemoteNotifications()")
-    )]
-    pub fn unregister_for_remote_notifications(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.isRegisteredForRemoteNotifications`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isRegisteredForRemoteNotifications")
-    )]
-    pub fn is_registered_for_remote_notifications(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.beginReceivingRemoteControlEvents()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "beginReceivingRemoteControlEvents()")
-    )]
-    pub fn begin_receiving_remote_control_events(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.endReceivingRemoteControlEvents()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "endReceivingRemoteControlEvents()")
-    )]
-    pub fn end_receiving_remote_control_events(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplication.shortcutItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shortcutItems"))]
-    pub fn shortcut_items(&self) -> Option<Vec<UiApplicationShortcutItem>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIApplication.shortcutItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shortcutItems", set))]
-    pub fn set_shortcut_items(&self, value: Option<&[&UiApplicationShortcutItem]>) {
-        let _ = value;
+impl Clone for AnyUiActivityItemSource {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiApplication {
-    /// `UIKit.UIApplication.supportsAlternateIcons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportsAlternateIcons"))]
-    pub fn supports_alternate_icons(&self) -> bool {
+impl AnyUiActivityItemSource {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiActivityItemSource) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIActivityItemsConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIActivityItemsConfiguration", main_actor)
+)]
+pub struct UiActivityItemsConfiguration {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiActivityItemsConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiActivityItemsConfiguration {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIApplication.alternateIconName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternateIconName"))]
-    pub fn alternate_icon_name(&self) -> Option<String> {
+    /// The value, where `object` is a `UIKit.UIActivityItemsConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiActivityItemsConfiguration> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiActivityItemsConfiguration) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiActivityItemsConfiguration {
+    /// `UIKit.UIActivityItemsConfiguration.supportedInteractions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportedInteractions"))]
+    pub fn supported_interactions(&self) -> Vec<UiActivityItemsConfigurationInteraction> {
         match self.absent {}
     }
 
-    /// `UIKit.UIApplication.extendStateRestoration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "extendStateRestoration()"))]
-    pub fn extend_state_restoration(&self) {
+    /// Sets `UIKit.UIActivityItemsConfiguration.supportedInteractions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "supportedInteractions", set)
+    )]
+    pub fn set_supported_interactions(&self, value: &[&UiActivityItemsConfigurationInteraction]) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIApplication.completeStateRestoration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "completeStateRestoration()"))]
-    pub fn complete_state_restoration(&self) {
+    /// `UIKit.UIActivityItemsConfiguration.init(objects:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(objects:)"))]
+    pub fn with_objects(
+        main: MainThread,
+        objects: &[&AnyNsItemProviderWriting],
+    ) -> UiActivityItemsConfiguration {
+        let _ = objects;
+        main.never()
+    }
+
+    /// `UIKit.UIActivityItemsConfiguration.init(itemProviders:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(itemProviders:)"))]
+    pub fn with_item_providers(
+        main: MainThread,
+        item_providers: &[&NsItemProvider],
+    ) -> UiActivityItemsConfiguration {
+        let _ = item_providers;
+        main.never()
+    }
+
+    /// `UIKit.UIActivityItemsConfiguration.itemProvidersForActivityItemsConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "itemProvidersForActivityItemsConfiguration")
+    )]
+    pub fn item_providers_for_activity_items_configuration(&self) -> Vec<NsItemProvider> {
         match self.absent {}
     }
 
-    /// `UIKit.UIApplication.ignoreSnapshotOnNextApplicationLaunch()`.
+    /// `UIKit.UIActivityItemsConfiguration.activityItemsConfigurationSupports(interaction:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "ignoreSnapshotOnNextApplicationLaunch()")
+        rydshift_tool::apple(method = "activityItemsConfigurationSupports(interaction:)")
     )]
-    pub fn ignore_snapshot_on_next_application_launch(&self) {
+    pub fn activity_items_configuration_supports(
+        &self,
+        interaction: &UiActivityItemsConfigurationInteraction,
+    ) -> bool {
+        let _ = interaction;
         match self.absent {}
     }
 
-    /// `UIKit.UIApplication.didEnterBackgroundNotification`.
+    /// `UIKit.UIActivityItemsConfiguration.activityItemsConfigurationPreviewForItem(at:intent:suggestedSize:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didEnterBackgroundNotification")
+        rydshift_tool::apple(
+            method = "activityItemsConfigurationPreviewForItem(at:intent:suggestedSize:)"
+        )
     )]
-    pub fn did_enter_background_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn activity_items_configuration_preview_for_item(
+        &self,
+        index: isize,
+        intent: &UiActivityItemsConfigurationPreviewIntent,
+        suggested_size: CgSize,
+    ) -> Option<NsItemProvider> {
+        let _ = (index, intent, suggested_size);
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.willEnterForegroundNotification`.
+    /// `UIKit.UIActivityItemsConfiguration.applicationActivitiesForActivityItemsConfiguration`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "willEnterForegroundNotification")
+        rydshift_tool::apple(property = "applicationActivitiesForActivityItemsConfiguration")
     )]
-    pub fn will_enter_foreground_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn application_activities_for_activity_items_configuration(
+        &self,
+    ) -> Option<Vec<UiActivity>> {
+        match self.absent {}
     }
+}
 
-    /// `UIKit.UIApplication.didFinishLaunchingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didFinishLaunchingNotification")
-    )]
-    pub fn did_finish_launching_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
+/// `UIKit.UIActivityItemsConfigurationInteraction`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIActivityItemsConfigurationInteraction")
+)]
+pub struct UiActivityItemsConfigurationInteraction {
+    pub(crate) absent: Absent,
+}
 
-    /// `UIKit.UIApplication.didBecomeActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didBecomeActiveNotification")
-    )]
-    pub fn did_become_active_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.willResignActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willResignActiveNotification")
-    )]
-    pub fn will_resign_active_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+impl Clone for UiActivityItemsConfigurationInteraction {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }

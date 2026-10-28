@@ -3,232 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPasteboardPasteboardType {
-    /// `AppKit.NSPasteboard.PasteboardType.tabularText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tabularText"))]
-    pub fn tabular_text(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "font"))]
-    pub fn font(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.ruler`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ruler"))]
-    pub fn ruler(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "color"))]
-    pub fn color(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.sound`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sound"))]
-    pub fn sound(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.multipleTextSelection`.
+impl NsMenuItem {
+    /// `AppKit.NSMenuItem.setAccessibilityIncrementButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "multipleTextSelection")
+        rydshift_tool::apple(method = "setAccessibilityIncrementButton(_:)")
     )]
-    pub fn multiple_text_selection(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.textFinderOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textFinderOptions"))]
-    pub fn text_finder_options(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.URL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "URL"))]
-    pub fn url(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.fileURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileURL"))]
-    pub fn file_url(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.fileContents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileContents"))]
-    pub fn file_contents(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-}
-
-impl NsPasteboardPasteboardType {
-    /// `AppKit.NSPasteboard.PasteboardType.fileNameType(forPathExtension:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "fileNameType(forPathExtension:)")
-    )]
-    pub fn file_name_type(
-        platform: Platform,
-        file_type: &str,
-    ) -> Option<NsPasteboardPasteboardType> {
-        let _ = file_type;
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.fileContentsType(forPathExtension:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "fileContentsType(forPathExtension:)")
-    )]
-    pub fn file_contents_type(
-        platform: Platform,
-        file_type: &str,
-    ) -> Option<NsPasteboardPasteboardType> {
-        let _ = file_type;
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.representedPathExtension`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedPathExtension"))]
-    pub fn represented_path_extension(&self) -> Option<String> {
+    pub fn set_accessibility_increment_button(
+        &self,
+        accessibility_increment_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_increment_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSPasteboard.PasteboardType.representedPathExtensions(from:)`.
+    /// `AppKit.NSMenuItem.setAccessibilityTabs(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityTabs(_:)"))]
+    pub fn set_accessibility_tabs(&self, accessibility_tabs: Option<&[&NsObject]>) {
+        let _ = accessibility_tabs;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityHeader(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHeader(_:)"))]
+    pub fn set_accessibility_header(&self, accessibility_header: Option<&NsObject>) {
+        let _ = accessibility_header;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.accessibilityColumnCount()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityColumnCount()"))]
+    pub fn accessibility_column_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityColumnCount(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "representedPathExtensions(from:)")
+        rydshift_tool::apple(method = "setAccessibilityColumnCount(_:)")
     )]
-    pub fn represented_path_extensions(
-        platform: Platform,
-        pboard_types: &[&NsPasteboardPasteboardType],
-    ) -> Option<Vec<String>> {
-        let _ = pboard_types;
-        platform.never()
+    pub fn set_accessibility_column_count(&self, accessibility_column_count: isize) {
+        let _ = accessibility_column_count;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSPasteboard.PasteboardType.FindPanelSearchOptionKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "AppKit.NSPasteboard.PasteboardType.FindPanelSearchOptionKey"
-    )
-)]
-pub struct NsPasteboardPasteboardTypeFindPanelSearchOptionKey {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSMenuItem.accessibilityRowCount()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRowCount()"))]
+    pub fn accessibility_row_count(&self) -> isize {
+        match self.absent {}
+    }
 
-impl Clone for NsPasteboardPasteboardTypeFindPanelSearchOptionKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSMenuItem.setAccessibilityRowCount(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRowCount(_:)")
+    )]
+    pub fn set_accessibility_row_count(&self, accessibility_row_count: isize) {
+        let _ = accessibility_row_count;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.accessibilityIndex()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityIndex()"))]
+    pub fn accessibility_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityIndex(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityIndex(_:)"))]
+    pub fn set_accessibility_index(&self, accessibility_index: isize) {
+        let _ = accessibility_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityColumns(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityColumns(_:)"))]
+    pub fn set_accessibility_columns(&self, accessibility_columns: Option<&[&NsObject]>) {
+        let _ = accessibility_columns;
         match self.absent {}
     }
 }
 
-impl NsPasteboardPasteboardTypeFindPanelSearchOptionKey {
-    /// `AppKit.NSPasteboard.PasteboardType.FindPanelSearchOptionKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(
-        platform: Platform,
-        raw_value: &str,
-    ) -> NsPasteboardPasteboardTypeFindPanelSearchOptionKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.FindPanelSearchOptionKey.findPanelCaseInsensitiveSearch`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "findPanelCaseInsensitiveSearch")
-    )]
-    pub fn find_panel_case_insensitive_search(
-        platform: Platform,
-    ) -> NsPasteboardPasteboardTypeFindPanelSearchOptionKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.FindPanelSearchOptionKey.findPanelSubstringMatch`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "findPanelSubstringMatch")
-    )]
-    pub fn find_panel_substring_match(
-        platform: Platform,
-    ) -> NsPasteboardPasteboardTypeFindPanelSearchOptionKey {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSPasteboard.PasteboardType.TextFinderOptionKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSPasteboard.PasteboardType.TextFinderOptionKey")
-)]
-pub struct NsPasteboardPasteboardTypeTextFinderOptionKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsPasteboardPasteboardTypeTextFinderOptionKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl NsMenuItem {
+    /// `AppKit.NSMenuItem.setAccessibilityRows(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityRows(_:)"))]
+    pub fn set_accessibility_rows(&self, accessibility_rows: Option<&[&NsObject]>) {
+        let _ = accessibility_rows;
         match self.absent {}
     }
-}
 
-impl NsPasteboardPasteboardTypeTextFinderOptionKey {
-    /// `AppKit.NSPasteboard.PasteboardType.TextFinderOptionKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(
-        platform: Platform,
-        raw_value: &str,
-    ) -> NsPasteboardPasteboardTypeTextFinderOptionKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.TextFinderOptionKey.textFinderCaseInsensitiveKey`.
+    /// `AppKit.NSMenuItem.setAccessibilityVisibleRows(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "textFinderCaseInsensitiveKey")
+        rydshift_tool::apple(method = "setAccessibilityVisibleRows(_:)")
     )]
-    pub fn text_finder_case_insensitive_key(
-        platform: Platform,
-    ) -> NsPasteboardPasteboardTypeTextFinderOptionKey {
-        platform.never()
+    pub fn set_accessibility_visible_rows(&self, accessibility_visible_rows: Option<&[&NsObject]>) {
+        let _ = accessibility_visible_rows;
+        match self.absent {}
     }
 
-    /// `AppKit.NSPasteboard.PasteboardType.TextFinderOptionKey.textFinderMatchingTypeKey`.
+    /// `AppKit.NSMenuItem.setAccessibilitySelectedRows(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "textFinderMatchingTypeKey")
+        rydshift_tool::apple(method = "setAccessibilitySelectedRows(_:)")
     )]
-    pub fn text_finder_matching_type_key(
-        platform: Platform,
-    ) -> NsPasteboardPasteboardTypeTextFinderOptionKey {
-        platform.never()
+    pub fn set_accessibility_selected_rows(
+        &self,
+        accessibility_selected_rows: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_rows;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSPasteboard.ReadingOptionKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSPasteboard.ReadingOptionKey")
-)]
-pub struct NsPasteboardReadingOptionKey {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSMenuItem.setAccessibilityVisibleColumns(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleColumns(_:)")
+    )]
+    pub fn set_accessibility_visible_columns(
+        &self,
+        accessibility_visible_columns: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_visible_columns;
+        match self.absent {}
+    }
 
-impl Clone for NsPasteboardReadingOptionKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSMenuItem.setAccessibilitySelectedColumns(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedColumns(_:)")
+    )]
+    pub fn set_accessibility_selected_columns(
+        &self,
+        accessibility_selected_columns: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_columns;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.accessibilitySortDirection()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySortDirection()")
+    )]
+    pub fn accessibility_sort_direction(&self) -> NsAccessibilitySortDirection {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilitySortDirection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySortDirection(_:)")
+    )]
+    pub fn set_accessibility_sort_direction(
+        &self,
+        accessibility_sort_direction: NsAccessibilitySortDirection,
+    ) {
+        let _ = accessibility_sort_direction;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityRowHeaderUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRowHeaderUIElements(_:)")
+    )]
+    pub fn set_accessibility_row_header_ui_elements(
+        &self,
+        accessibility_row_header_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_row_header_ui_elements;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilitySelectedCells(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedCells(_:)")
+    )]
+    pub fn set_accessibility_selected_cells(
+        &self,
+        accessibility_selected_cells: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_cells;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityVisibleCells(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleCells(_:)")
+    )]
+    pub fn set_accessibility_visible_cells(
+        &self,
+        accessibility_visible_cells: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_visible_cells;
         match self.absent {}
     }
 }

@@ -3,148 +3,161 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiFocusSystem {
-    /// `UIKit.UIFocusSystem.updateFocusIfNeeded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFocusIfNeeded()"))]
-    pub fn update_focus_if_needed(&self) {
+impl UiDocument {
+    /// `UIKit.UIDocument.init(fileURL:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(fileURL:)"))]
+    pub fn with_file_url(platform: Platform, url: &Url) -> UiDocument {
+        let _ = url;
+        platform.never()
+    }
+
+    /// `UIKit.UIDocument.fileURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileURL"))]
+    pub fn file_url(&self) -> Url {
         match self.absent {}
     }
 
-    /// `UIKit.UIFocusSystem.didUpdateNotification`.
+    /// `UIKit.UIDocument.localizedName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedName"))]
+    pub fn localized_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.fileType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileType"))]
+    pub fn file_type(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.fileModificationDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileModificationDate"))]
+    pub fn file_modification_date(&self) -> Option<Date> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocument.fileModificationDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileModificationDate", set))]
+    pub fn set_file_modification_date(&self, value: Option<&Date>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.documentState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentState"))]
+    pub fn document_state(&self) -> UiDocumentState {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.progress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progress"))]
+    pub fn progress(&self) -> Option<Progress> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.load(fromContents:ofType:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didUpdateNotification")
+        rydshift_tool::apple(method = "load(fromContents:ofType:)", throws)
     )]
-    pub fn did_update_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn load(&self, contents: &NsObject, type_name: Option<&str>) -> Result<(), Error> {
+        let _ = (contents, type_name);
+        match self.absent {}
     }
 
-    /// `UIKit.UIFocusSystem.movementDidFailNotification`.
+    /// `UIKit.UIDocument.disableEditing()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "disableEditing()"))]
+    pub fn disable_editing(&self) {
+        match self.absent {}
+    }
+}
+
+impl UiDocument {
+    /// `UIKit.UIDocument.enableEditing()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableEditing()"))]
+    pub fn enable_editing(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.undoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager"))]
+    pub fn undo_manager(&self) -> Option<UndoManager> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocument.undoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager", set))]
+    pub fn set_undo_manager(&self, value: Option<&UndoManager>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.hasUnsavedChanges`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUnsavedChanges"))]
+    pub fn has_unsaved_changes(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.updateChangeCount(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateChangeCount(_:)"))]
+    pub fn update_change_count(&self, change: UiDocumentChangeKind) {
+        let _ = change;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.updateChangeCount(withToken:for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "movementDidFailNotification")
+        rydshift_tool::apple(method = "updateChangeCount(withToken:for:)")
     )]
-    pub fn movement_did_fail_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn update_change_count_with_token_for(
+        &self,
+        change_count_token: &NsObject,
+        save_operation: UiDocumentSaveOperation,
+    ) {
+        let _ = (change_count_token, save_operation);
+        match self.absent {}
     }
 
-    /// `UIKit.UIFocusSystem.focusUpdateContextUserInfoKey`.
+    /// `UIKit.UIDocument.savingFileType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "savingFileType"))]
+    pub fn saving_file_type(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.fileNameExtension(forType:saveOperation:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "focusUpdateContextUserInfoKey")
+        rydshift_tool::apple(method = "fileNameExtension(forType:saveOperation:)")
     )]
-    pub fn focus_update_context_user_info_key(main: MainThread) -> String {
-        main.never()
+    pub fn file_name_extension(
+        &self,
+        type_name: Option<&str>,
+        save_operation: UiDocumentSaveOperation,
+    ) -> String {
+        let _ = (type_name, save_operation);
+        match self.absent {}
     }
 
-    /// `UIKit.UIFocusSystem.animationCoordinatorUserInfoKey`.
+    /// `UIKit.UIDocument.writeContents(_:to:for:originalContentsURL:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "animationCoordinatorUserInfoKey")
+        rydshift_tool::apple(method = "writeContents(_:to:for:originalContentsURL:)", throws)
     )]
-    pub fn animation_coordinator_user_info_key(main: MainThread) -> String {
-        main.never()
-    }
-}
-
-/// `UIKit.UIFocusUpdateContext`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIFocusUpdateContext", main_actor)
-)]
-pub struct UiFocusUpdateContext {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiFocusUpdateContext {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiFocusUpdateContext {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    pub fn write_contents(
+        &self,
+        contents: &NsObject,
+        url: &Url,
+        save_operation: UiDocumentSaveOperation,
+        original_contents_url: Option<&Url>,
+    ) -> Result<(), Error> {
+        let _ = (contents, url, save_operation, original_contents_url);
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIFocusUpdateContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiFocusUpdateContext> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiFocusUpdateContext) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiFocusUpdateContext {
-    /// `UIKit.UIFocusUpdateContext.previouslyFocusedView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "previouslyFocusedView"))]
-    pub fn previously_focused_view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFocusUpdateContext.nextFocusedView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextFocusedView"))]
-    pub fn next_focused_view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFocusUpdateContext.focusHeading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusHeading"))]
-    pub fn focus_heading(&self) -> UiFocusHeading {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFocusUpdateContext.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiFocusUpdateContext {
-        main.never()
-    }
-}
-
-/// `UIKit.UIFont`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIFont"))]
-pub struct UiFont {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiFont {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiFont {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIFont`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiFont> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiFont) -> bool {
-        let _ = other;
+    /// `UIKit.UIDocument.read(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:)", throws))]
+    pub fn read(&self, url: &Url) -> Result<(), Error> {
+        let _ = url;
         match self.absent {}
     }
 }

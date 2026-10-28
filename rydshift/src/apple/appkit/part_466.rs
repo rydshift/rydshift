@@ -3,221 +3,226 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsView {
-    /// `AppKit.NSView.locationOfPrintRect(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locationOfPrintRect(_:)"))]
-    pub fn location_of_print_rect(&self, rect: CgRect) -> CgPoint {
-        let _ = rect;
+impl NsTextView {
+    /// `AppKit.NSTextView.invalidateTextContainerOrigin()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "invalidateTextContainerOrigin()")
+    )]
+    pub fn invalidate_text_container_origin(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.drawPageBorder(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawPageBorder(with:)"))]
-    pub fn draw_page_border(&self, border_size: CgSize) {
-        let _ = border_size;
+    /// `AppKit.NSTextView.layoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager"))]
+    pub fn layout_manager(&self) -> Option<NsLayoutManager> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.pageHeader`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageHeader"))]
-    pub fn page_header(&self) -> NsAttributedString {
+    /// `AppKit.NSTextView.textStorage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorage"))]
+    pub fn text_storage(&self) -> Option<NsTextStorage> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.pageFooter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageFooter"))]
-    pub fn page_footer(&self) -> NsAttributedString {
+    /// `AppKit.NSTextView.textLayoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLayoutManager"))]
+    pub fn text_layout_manager(&self) -> Option<NsTextLayoutManager> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.printJobTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printJobTitle"))]
-    pub fn print_job_title(&self) -> String {
+    /// `AppKit.NSTextView.textContentStorage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentStorage"))]
+    pub fn text_content_storage(&self) -> Option<NsTextContentStorage> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.beginDocument()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginDocument()"))]
-    pub fn begin_document(&self) {
+    /// `AppKit.NSTextView.setConstrainedFrameSize(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setConstrainedFrameSize(_:)"))]
+    pub fn set_constrained_frame_size(&self, desired_size: CgSize) {
+        let _ = desired_size;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.endDocument()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endDocument()"))]
-    pub fn end_document(&self) {
+    /// `AppKit.NSTextView.setAlignment(_:range:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAlignment(_:range:)"))]
+    pub fn set_alignment(&self, alignment: NsTextAlignment, range: NsRange) {
+        let _ = (alignment, range);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.beginPage(in:atPlacement:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginPage(in:atPlacement:)"))]
-    pub fn begin_page(&self, rect: CgRect, location: CgPoint) {
-        let _ = (rect, location);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.endPage()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endPage()"))]
-    pub fn end_page(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.registeredDraggedTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "registeredDraggedTypes"))]
-    pub fn registered_dragged_types(&self) -> Vec<NsPasteboardPasteboardType> {
-        match self.absent {}
-    }
-}
-
-impl NsView {
-    /// `AppKit.NSView.registerForDraggedTypes(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "registerForDraggedTypes(_:)"))]
-    pub fn register_for_dragged_types(&self, new_types: &[&NsPasteboardPasteboardType]) {
-        let _ = new_types;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.unregisterDraggedTypes()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unregisterDraggedTypes()"))]
-    pub fn unregister_dragged_types(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.isInFullScreenMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isInFullScreenMode"))]
-    pub fn is_in_full_screen_mode(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.showDefinition(for:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showDefinition(for:at:)"))]
-    pub fn show_definition(
+    /// `AppKit.NSTextView.setBaseWritingDirection(_:range:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setBaseWritingDirection(_:range:)")
+    )]
+    pub fn set_base_writing_direction(
         &self,
-        attr_string: Option<&NsAttributedString>,
-        text_baseline_origin: CgPoint,
+        writing_direction: NsWritingDirection,
+        range: NsRange,
     ) {
-        let _ = (attr_string, text_baseline_origin);
+        let _ = (writing_direction, range);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.isDrawingFindIndicator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDrawingFindIndicator"))]
-    pub fn is_drawing_find_indicator(&self) -> bool {
+    /// `AppKit.NSTextView.turnOffKerning(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "turnOffKerning(_:)"))]
+    pub fn turn_off_kerning(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.gestureRecognizers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers"))]
-    pub fn gesture_recognizers(&self) -> Vec<NsGestureRecognizer> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSView.gestureRecognizers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers", set))]
-    pub fn set_gesture_recognizers(&self, value: &[&NsGestureRecognizer]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.addGestureRecognizer(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addGestureRecognizer(_:)"))]
-    pub fn add_gesture_recognizer(&self, gesture_recognizer: &NsGestureRecognizer) {
-        let _ = gesture_recognizer;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.removeGestureRecognizer(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeGestureRecognizer(_:)"))]
-    pub fn remove_gesture_recognizer(&self, gesture_recognizer: &NsGestureRecognizer) {
-        let _ = gesture_recognizer;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.allowedTouchTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes"))]
-    pub fn allowed_touch_types(&self) -> NsTouchTouchTypeMask {
+    /// `AppKit.NSTextView.tightenKerning(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tightenKerning(_:)"))]
+    pub fn tighten_kerning(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
 
-impl NsView {
-    /// Sets `AppKit.NSView.allowedTouchTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes", set))]
-    pub fn set_allowed_touch_types(&self, value: &NsTouchTouchTypeMask) {
-        let _ = value;
+impl NsTextView {
+    /// `AppKit.NSTextView.loosenKerning(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "loosenKerning(_:)"))]
+    pub fn loosen_kerning(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.safeAreaInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaInsets"))]
-    pub fn safe_area_insets(&self) -> NsEdgeInsets {
+    /// `AppKit.NSTextView.useStandardKerning(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "useStandardKerning(_:)"))]
+    pub fn use_standard_kerning(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.additionalSafeAreaInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "additionalSafeAreaInsets"))]
-    pub fn additional_safe_area_insets(&self) -> NsEdgeInsets {
+    /// `AppKit.NSTextView.turnOffLigatures(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "turnOffLigatures(_:)"))]
+    pub fn turn_off_ligatures(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.additionalSafeAreaInsets`.
+    /// `AppKit.NSTextView.useStandardLigatures(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "useStandardLigatures(_:)"))]
+    pub fn use_standard_ligatures(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.useAllLigatures(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "useAllLigatures(_:)"))]
+    pub fn use_all_ligatures(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.raiseBaseline(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "raiseBaseline(_:)"))]
+    pub fn raise_baseline(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.lowerBaseline(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lowerBaseline(_:)"))]
+    pub fn lower_baseline(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.outline(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "outline(_:)"))]
+    pub fn outline(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.performFindPanelAction(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performFindPanelAction(_:)"))]
+    pub fn perform_find_panel_action(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.alignJustified(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "alignJustified(_:)"))]
+    pub fn align_justified(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+}
+
+impl NsTextView {
+    /// `AppKit.NSTextView.changeColor(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "changeColor(_:)"))]
+    pub fn change_color(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.changeAttributes(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "changeAttributes(_:)"))]
+    pub fn change_attributes(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.changeDocumentBackgroundColor(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "additionalSafeAreaInsets", set)
+        rydshift_tool::apple(method = "changeDocumentBackgroundColor(_:)")
     )]
-    pub fn set_additional_safe_area_insets(&self, value: NsEdgeInsets) {
-        let _ = value;
+    pub fn change_document_background_color(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.safeAreaLayoutGuide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaLayoutGuide"))]
-    pub fn safe_area_layout_guide(&self) -> NsLayoutGuide {
+    /// `AppKit.NSTextView.orderFrontSpacingPanel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontSpacingPanel(_:)"))]
+    pub fn order_front_spacing_panel(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.safeAreaRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaRect"))]
-    pub fn safe_area_rect(&self) -> CgRect {
+    /// `AppKit.NSTextView.orderFrontLinkPanel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontLinkPanel(_:)"))]
+    pub fn order_front_link_panel(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.layoutMarginsGuide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutMarginsGuide"))]
-    pub fn layout_margins_guide(&self) -> NsLayoutGuide {
+    /// `AppKit.NSTextView.orderFrontListPanel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontListPanel(_:)"))]
+    pub fn order_front_list_panel(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.prefersCompactControlSizeMetrics`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "prefersCompactControlSizeMetrics",
-            available = "macOS 26.0"
-        )
-    )]
-    pub fn prefers_compact_control_size_metrics(&self, since: SinceMacos26_0) -> bool {
-        let _ = since;
+    /// `AppKit.NSTextView.orderFrontTablePanel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontTablePanel(_:)"))]
+    pub fn order_front_table_panel(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.prefersCompactControlSizeMetrics`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "prefersCompactControlSizeMetrics",
-            set,
-            available = "macOS 26.0"
-        )
-    )]
-    pub fn set_prefers_compact_control_size_metrics(&self, since: SinceMacos26_0, value: bool) {
-        let _ = (since, value);
+    /// `AppKit.NSTextView.rulerView(_:didMove:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didMove:)"))]
+    pub fn ruler_view_did_move(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
+        let _ = (ruler, marker);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.addTrackingArea(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTrackingArea(_:)"))]
-    pub fn add_tracking_area(&self, tracking_area: &NsTrackingArea) {
-        let _ = tracking_area;
+    /// `AppKit.NSTextView.rulerView(_:didRemove:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didRemove:)"))]
+    pub fn ruler_view_did_remove(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
+        let _ = (ruler, marker);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.rulerView(_:didAdd:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didAdd:)"))]
+    pub fn ruler_view_did_add(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
+        let _ = (ruler, marker);
         match self.absent {}
     }
 }

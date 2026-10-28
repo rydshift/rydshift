@@ -82,6 +82,7 @@ impl<'tcx> Resolver<'tcx> {
         match item {
             AppleItem::Type(
                 SwiftHostType::Class { .. }
+                | SwiftHostType::Existential { .. }
                 | SwiftHostType::Structure { .. }
                 | SwiftHostType::Error,
             ) => Some(Conversion::Same),
@@ -170,9 +171,12 @@ impl<'tcx> Resolver<'tcx> {
                     members,
                 })
             }
-            AppleItem::Case(_) | AppleItem::Member(_) | AppleItem::Binding(_) => {
-                self.crosses_not(ty, span)
-            }
+            AppleItem::Case(_)
+            | AppleItem::Member(_)
+            | AppleItem::Binding(_)
+            | AppleItem::Adapting(_)
+            | AppleItem::Adapter(_)
+            | AppleItem::Requirement(_) => self.crosses_not(ty, span),
         }
     }
 }

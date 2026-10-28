@@ -3,221 +3,221 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NumberFormatter {
-    /// Sets `Foundation.NumberFormatter.positiveFormat`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positiveFormat", set))]
-    pub fn set_positive_format(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.allowsFloats`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFloats"))]
-    pub fn allows_floats(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.allowsFloats`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFloats", set))]
-    pub fn set_allows_floats(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.decimalSeparator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decimalSeparator"))]
-    pub fn decimal_separator(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.decimalSeparator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decimalSeparator", set))]
-    pub fn set_decimal_separator(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.alwaysShowsDecimalSeparator`.
+impl NsurlRequest {
+    /// `Foundation.NSURLRequest.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "alwaysShowsDecimalSeparator")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn always_shows_decimal_separator(&self) -> bool {
-        match self.absent {}
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
 
-    /// Sets `Foundation.NumberFormatter.alwaysShowsDecimalSeparator`.
+    /// `Foundation.NSURLRequest.init(url:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(url:)"))]
+    pub fn with_url(platform: Platform, url: &Url) -> NsurlRequest {
+        let _ = url;
+        platform.never()
+    }
+
+    /// `Foundation.NSURLRequest.init(url:cachePolicy:timeoutInterval:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "alwaysShowsDecimalSeparator", set)
+        rydshift_tool::apple(init = "init(url:cachePolicy:timeoutInterval:)")
     )]
-    pub fn set_always_shows_decimal_separator(&self, value: bool) {
-        let _ = value;
+    pub fn with_url_cache_policy_timeout_interval(
+        platform: Platform,
+        url: &Url,
+        cache_policy: NsurlRequestCachePolicy,
+        timeout_interval: f64,
+    ) -> NsurlRequest {
+        let _ = (url, cache_policy, timeout_interval);
+        platform.never()
+    }
+
+    /// `Foundation.NSURLRequest.url`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
+    pub fn url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.currencyDecimalSeparator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencyDecimalSeparator"))]
-    pub fn currency_decimal_separator(&self) -> Option<String> {
+    /// `Foundation.NSURLRequest.cachePolicy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cachePolicy"))]
+    pub fn cache_policy(&self) -> NsurlRequestCachePolicy {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.currencyDecimalSeparator`.
+    /// `Foundation.NSURLRequest.timeoutInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeoutInterval"))]
+    pub fn timeout_interval(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLRequest.mainDocumentURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mainDocumentURL"))]
+    pub fn main_document_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLRequest.networkServiceType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "networkServiceType"))]
+    pub fn network_service_type(&self) -> NsurlRequestNetworkServiceType {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLRequest.allowsCellularAccess`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCellularAccess"))]
+    pub fn allows_cellular_access(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLRequest.allowsExpensiveNetworkAccess`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "currencyDecimalSeparator", set)
+        rydshift_tool::apple(property = "allowsExpensiveNetworkAccess")
     )]
-    pub fn set_currency_decimal_separator(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.usesGroupingSeparator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesGroupingSeparator"))]
-    pub fn uses_grouping_separator(&self) -> bool {
+    pub fn allows_expensive_network_access(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NumberFormatter {
-    /// Sets `Foundation.NumberFormatter.usesGroupingSeparator`.
+impl NsurlRequest {
+    /// `Foundation.NSURLRequest.allowsConstrainedNetworkAccess`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "usesGroupingSeparator", set)
+        rydshift_tool::apple(property = "allowsConstrainedNetworkAccess")
     )]
-    pub fn set_uses_grouping_separator(&self, value: bool) {
-        let _ = value;
+    pub fn allows_constrained_network_access(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.groupingSeparator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingSeparator"))]
-    pub fn grouping_separator(&self) -> Option<String> {
+    /// `Foundation.NSURLRequest.allowsUltraConstrainedNetworkAccess`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "allowsUltraConstrainedNetworkAccess",
+            available = "macOS 26.1, iOS 26.1, macCatalyst 26.1"
+        )
+    )]
+    pub fn allows_ultra_constrained_network_access(&self, since: Since26_1) -> bool {
+        let _ = since;
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.groupingSeparator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingSeparator", set))]
-    pub fn set_grouping_separator(&self, value: Option<&str>) {
-        let _ = value;
+    /// `Foundation.NSURLRequest.assumesHTTP3Capable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "assumesHTTP3Capable"))]
+    pub fn assumes_http3_capable(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.zeroSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zeroSymbol"))]
-    pub fn zero_symbol(&self) -> Option<String> {
+    /// `Foundation.NSURLRequest.attribution`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attribution"))]
+    pub fn attribution(&self) -> NsurlRequestAttribution {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.zeroSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zeroSymbol", set))]
-    pub fn set_zero_symbol(&self, value: Option<&str>) {
-        let _ = value;
+    /// `Foundation.NSURLRequest.requiresDNSSECValidation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresDNSSECValidation"))]
+    pub fn requires_dnssec_validation(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.nilSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nilSymbol"))]
-    pub fn nil_symbol(&self) -> String {
+    /// `Foundation.NSURLRequest.allowsPersistentDNS`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsPersistentDNS"))]
+    pub fn allows_persistent_dns(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.nilSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nilSymbol", set))]
-    pub fn set_nil_symbol(&self, value: &str) {
-        let _ = value;
+    /// `Foundation.NSURLRequest.cookiePartitionIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "cookiePartitionIdentifier",
+            available = "macOS 15.2, iOS 18.2, macCatalyst 18.2"
+        )
+    )]
+    pub fn cookie_partition_identifier(
+        &self,
+        since: SinceMacos15_2Ios18_2Catalyst18_2,
+    ) -> Option<String> {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.notANumberSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "notANumberSymbol"))]
-    pub fn not_a_number_symbol(&self) -> Option<String> {
+    /// `Foundation.NSURLRequest.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsurlRequest> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSURLRequest.httpMethod`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpMethod"))]
+    pub fn http_method(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.notANumberSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "notANumberSymbol", set))]
-    pub fn set_not_a_number_symbol(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.positiveInfinitySymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positiveInfinitySymbol"))]
-    pub fn positive_infinity_symbol(&self) -> String {
+    /// `Foundation.NSURLRequest.value(forHTTPHeaderField:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "value(forHTTPHeaderField:)"))]
+    pub fn value(&self, field: &str) -> Option<String> {
+        let _ = field;
         match self.absent {}
     }
 }
 
-impl NumberFormatter {
-    /// Sets `Foundation.NumberFormatter.positiveInfinitySymbol`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "positiveInfinitySymbol", set)
-    )]
-    pub fn set_positive_infinity_symbol(&self, value: &str) {
-        let _ = value;
+impl NsurlRequest {
+    /// `Foundation.NSURLRequest.httpBody`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBody"))]
+    pub fn http_body(&self) -> Option<Vec<u8>> {
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.negativeInfinitySymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativeInfinitySymbol"))]
-    pub fn negative_infinity_symbol(&self) -> String {
+    /// `Foundation.NSURLRequest.httpBodyStream`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBodyStream"))]
+    pub fn http_body_stream(&self) -> Option<InputStream> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.negativeInfinitySymbol`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "negativeInfinitySymbol", set)
-    )]
-    pub fn set_negative_infinity_symbol(&self, value: &str) {
-        let _ = value;
+    /// `Foundation.NSURLRequest.httpShouldHandleCookies`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpShouldHandleCookies"))]
+    pub fn http_should_handle_cookies(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.positivePrefix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positivePrefix"))]
-    pub fn positive_prefix(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.NSURLRequest.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsurlRequest {
+        platform.never()
     }
 
-    /// Sets `Foundation.NumberFormatter.positivePrefix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positivePrefix", set))]
-    pub fn set_positive_prefix(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.positiveSuffix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positiveSuffix"))]
-    pub fn positive_suffix(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.positiveSuffix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positiveSuffix", set))]
-    pub fn set_positive_suffix(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.negativePrefix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativePrefix"))]
-    pub fn negative_prefix(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.negativePrefix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativePrefix", set))]
-    pub fn set_negative_prefix(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.negativeSuffix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativeSuffix"))]
-    pub fn negative_suffix(&self) -> Option<String> {
+    /// `Foundation.NSURLRequest.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }
+
+/// `Foundation.NSURLRequest.Attribution`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NSURLRequest.Attribution")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsurlRequestAttribution(pub usize);
+
+impl NsurlRequestAttribution {
+    /// `Foundation.NSURLRequest.Attribution.developer`.
+    pub const DEVELOPER: NsurlRequestAttribution = NsurlRequestAttribution(0);
+
+    /// `Foundation.NSURLRequest.Attribution.user`.
+    pub const USER: NsurlRequestAttribution = NsurlRequestAttribution(1);
+}
+
+/// `Foundation.NSURLRequest.CachePolicy`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NSURLRequest.CachePolicy")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsurlRequestCachePolicy(pub usize);

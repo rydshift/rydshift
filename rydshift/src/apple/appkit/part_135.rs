@@ -3,213 +3,207 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsControl {
-    /// Sets `AppKit.NSControl.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.refusesFirstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "refusesFirstResponder"))]
-    pub fn refuses_first_responder(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSControl.refusesFirstResponder`.
+impl NsColorList {
+    /// `AppKit.NSColorList.availableColorLists`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "refusesFirstResponder", set)
+        rydshift_tool::apple(static_property = "availableColorLists")
     )]
-    pub fn set_refuses_first_responder(&self, value: bool) {
-        let _ = value;
+    pub fn available_color_lists(platform: Platform) -> Vec<NsColorList> {
+        platform.never()
+    }
+
+    /// `AppKit.NSColorList.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
+    pub fn is_editable(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
-    pub fn is_highlighted(&self) -> bool {
+    /// `AppKit.NSColorList.write(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(to:)", throws))]
+    pub fn write(&self, url: Option<&Url>) -> Result<(), Error> {
+        let _ = url;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSControl.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
-    pub fn set_is_highlighted(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSColorList.removeFile()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeFile()"))]
+    pub fn remove_file(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.formatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatter"))]
-    pub fn formatter(&self) -> Option<Formatter> {
+    /// `AppKit.NSColorList.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsColorList> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSColorList.didChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeNotification")
+    )]
+    pub fn did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSColorList.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsColorList {
+        platform.never()
+    }
+
+    /// `AppKit.NSColorList.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSControl.formatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatter", set))]
-    pub fn set_formatter(&self, value: Option<&Formatter>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSColorList.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSControl.stringValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stringValue"))]
-    pub fn string_value(&self) -> String {
-        match self.absent {}
-    }
+/// `AppKit.NSColorPanel`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSColorPanel", main_actor)
+)]
+pub struct NsColorPanel {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// Sets `AppKit.NSControl.stringValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stringValue", set))]
-    pub fn set_string_value(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.attributedStringValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedStringValue"))]
-    pub fn attributed_string_value(&self) -> NsAttributedString {
+impl Clone for NsColorPanel {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsControl {
-    /// Sets `AppKit.NSControl.attributedStringValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "attributedStringValue", set)
-    )]
-    pub fn set_attributed_string_value(&self, value: &NsAttributedString) {
-        let _ = value;
+impl NsColorPanel {
+    /// The value as a `AppKit.NSPanel`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_panel(&self) -> NsPanel {
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.intValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue"))]
-    pub fn int_value(&self) -> i32 {
+    /// The value as a `AppKit.NSWindow`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_window(&self) -> NsWindow {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSControl.intValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue", set))]
-    pub fn set_int_value(&self, value: i32) {
-        let _ = value;
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.integerValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "integerValue"))]
-    pub fn integer_value(&self) -> isize {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSControl.integerValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "integerValue", set))]
-    pub fn set_integer_value(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSColorPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsColorPanel> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSControl.floatValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue"))]
-    pub fn float_value(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSControl.floatValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue", set))]
-    pub fn set_float_value(&self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.doubleValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue"))]
-    pub fn double_value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSControl.doubleValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue", set))]
-    pub fn set_double_value(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.sizeThatFits(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeThatFits(_:)"))]
-    pub fn size_that_fits(&self, size: CgSize) -> CgSize {
-        let _ = size;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsColorPanel) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl NsControl {
-    /// `AppKit.NSControl.sizeToFit()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
-    pub fn size_to_fit(&self) {
-        match self.absent {}
+impl NsColorPanel {
+    /// `AppKit.NSColorPanel.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(main: MainThread) -> NsColorPanel {
+        main.never()
     }
 
-    /// `AppKit.NSControl.sendAction(on:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendAction(on:)"))]
-    pub fn send_action(&self, mask: &NsEventEventTypeMask) -> isize {
+    /// `AppKit.NSColorPanel.sharedColorPanelExists`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "sharedColorPanelExists")
+    )]
+    pub fn shared_color_panel_exists(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `AppKit.NSColorPanel.dragColor(_:with:from:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "dragColor(_:with:from:)")
+    )]
+    pub fn drag_color(
+        main: MainThread,
+        color: &NsColor,
+        event: &NsEvent,
+        source_view: &NsView,
+    ) -> bool {
+        let _ = (color, event, source_view);
+        main.never()
+    }
+
+    /// `AppKit.NSColorPanel.setPickerMask(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "setPickerMask(_:)"))]
+    pub fn set_picker_mask(main: MainThread, mask: NsColorPanelOptions) {
         let _ = mask;
+        main.never()
+    }
+
+    /// `AppKit.NSColorPanel.setPickerMode(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "setPickerMode(_:)"))]
+    pub fn set_picker_mode(main: MainThread, mode: NsColorPanelMode) {
+        let _ = mode;
+        main.never()
+    }
+
+    /// `AppKit.NSColorPanel.accessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
+    pub fn accessory_view(&self) -> Option<NsView> {
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.takeIntValueFrom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeIntValueFrom(_:)"))]
-    pub fn take_int_value_from(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// Sets `AppKit.NSColorPanel.accessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
+    pub fn set_accessory_view(&self, value: Option<&NsView>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.takeFloatValueFrom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeFloatValueFrom(_:)"))]
-    pub fn take_float_value_from(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSColorPanel.isContinuous`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous"))]
+    pub fn is_continuous(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.takeDoubleValueFrom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeDoubleValueFrom(_:)"))]
-    pub fn take_double_value_from(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// Sets `AppKit.NSColorPanel.isContinuous`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous", set))]
+    pub fn set_is_continuous(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.takeStringValueFrom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeStringValueFrom(_:)"))]
-    pub fn take_string_value_from(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.takeObjectValueFrom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeObjectValueFrom(_:)"))]
-    pub fn take_object_value_from(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.takeIntegerValueFrom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeIntegerValueFrom(_:)"))]
-    pub fn take_integer_value_from(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.performClick(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClick(_:)"))]
-    pub fn perform_click(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
-    pub fn font(&self) -> Option<NsFont> {
+    /// `AppKit.NSColorPanel.showsAlpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsAlpha"))]
+    pub fn shows_alpha(&self) -> bool {
         match self.absent {}
     }
 }

@@ -3,245 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindowController {
-    /// `AppKit.NSWindowController.windowTitle(forDocumentDisplayName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "windowTitle(forDocumentDisplayName:)")
-    )]
-    pub fn window_title(&self, display_name: &str) -> String {
-        let _ = display_name;
+impl NsView {
+    /// `AppKit.NSView.focusRingMaskBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusRingMaskBounds"))]
+    pub fn focus_ring_mask_bounds(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowController.contentViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentViewController"))]
-    pub fn content_view_controller(&self) -> Option<NsViewController> {
+    /// `AppKit.NSView.noteFocusRingMaskChanged()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteFocusRingMaskChanged()"))]
+    pub fn note_focus_ring_mask_changed(&self) {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindowController.contentViewController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "contentViewController", set)
-    )]
-    pub fn set_content_view_controller(&self, value: Option<&NsViewController>) {
-        let _ = value;
+    /// `AppKit.NSView.writeEPS(inside:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writeEPS(inside:to:)"))]
+    pub fn write_eps(&self, rect: CgRect, pasteboard: &NsPasteboard) {
+        let _ = (rect, pasteboard);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowController.window`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "window"))]
-    pub fn window(&self) -> Option<NsWindow> {
+    /// `AppKit.NSView.dataWithEPS(inside:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataWithEPS(inside:)"))]
+    pub fn data_with_eps(&self, rect: CgRect) -> Vec<u8> {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindowController.window`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "window", set))]
-    pub fn set_window(&self, value: Option<&NsWindow>) {
-        let _ = value;
+    /// `AppKit.NSView.writePDF(inside:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writePDF(inside:to:)"))]
+    pub fn write_pdf(&self, rect: CgRect, pasteboard: &NsPasteboard) {
+        let _ = (rect, pasteboard);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowController.isWindowLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isWindowLoaded"))]
-    pub fn is_window_loaded(&self) -> bool {
+    /// `AppKit.NSView.dataWithPDF(inside:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataWithPDF(inside:)"))]
+    pub fn data_with_pdf(&self, rect: CgRect) -> Vec<u8> {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowController.windowWillLoad()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "windowWillLoad()"))]
-    pub fn window_will_load(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.windowDidLoad()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "windowDidLoad()"))]
-    pub fn window_did_load(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.loadWindow()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "loadWindow()"))]
-    pub fn load_window(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.close()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
-    pub fn close(&self) {
-        match self.absent {}
-    }
-}
-
-impl NsWindowController {
-    /// `AppKit.NSWindowController.showWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showWindow(_:)"))]
-    pub fn show_window(&self, sender: Option<&NsObject>) {
+    /// `AppKit.NSView.printView(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printView(_:)"))]
+    pub fn print_view(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowController.storyboard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "storyboard"))]
-    pub fn storyboard(&self) -> Option<NsStoryboard> {
+    /// `AppKit.NSView.heightAdjustLimit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "heightAdjustLimit"))]
+    pub fn height_adjust_limit(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowController.dismissController(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismissController(_:)"))]
-    pub fn dismiss_controller(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSView.widthAdjustLimit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "widthAdjustLimit"))]
+    pub fn width_adjust_limit(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsWindowController {
-        main.never()
-    }
-
-    /// `AppKit.NSWindowController.prepare(for:sender:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(for:sender:)"))]
-    pub fn prepare(&self, segue: &NsStoryboardSegue, sender: Option<&NsObject>) {
-        let _ = (segue, sender);
+    /// `AppKit.NSView.rectForPage(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rectForPage(_:)"))]
+    pub fn rect_for_page(&self, page: isize) -> CgRect {
+        let _ = page;
         match self.absent {}
     }
 }
 
-/// `AppKit.NSWindow.Depth`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSWindow.Depth"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsWindowDepth {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "twentyfourBitRGB"))]
-    TwentyfourBitRgb,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sixtyfourBitRGB"))]
-    SixtyfourBitRgb,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "onehundredtwentyeightBitRGB"))]
-    OnehundredtwentyeightBitRgb,
-}
+impl NsView {
+    /// `AppKit.NSView.locationOfPrintRect(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locationOfPrintRect(_:)"))]
+    pub fn location_of_print_rect(&self, rect: CgRect) -> CgPoint {
+        let _ = rect;
+        match self.absent {}
+    }
 
-/// `AppKit.NSWindow.Level`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSWindow.Level"))]
-pub struct NsWindowLevel {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSView.drawPageBorder(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawPageBorder(with:)"))]
+    pub fn draw_page_border(&self, border_size: CgSize) {
+        let _ = border_size;
+        match self.absent {}
+    }
 
-impl Clone for NsWindowLevel {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSView.pageHeader`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageHeader"))]
+    pub fn page_header(&self) -> NsAttributedString {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.pageFooter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageFooter"))]
+    pub fn page_footer(&self) -> NsAttributedString {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.printJobTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printJobTitle"))]
+    pub fn print_job_title(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.beginDocument()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginDocument()"))]
+    pub fn begin_document(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.endDocument()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endDocument()"))]
+    pub fn end_document(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.beginPage(in:atPlacement:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginPage(in:atPlacement:)"))]
+    pub fn begin_page(&self, rect: CgRect, location: CgPoint) {
+        let _ = (rect, location);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.endPage()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endPage()"))]
+    pub fn end_page(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.beginDraggingSession(with:event:source:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "beginDraggingSession(with:event:source:)")
+    )]
+    pub fn begin_dragging_session(
+        &self,
+        items: &[&NsDraggingItem],
+        event: &NsEvent,
+        source: &AnyNsDraggingSource,
+    ) -> NsDraggingSession {
+        let _ = (items, event, source);
         match self.absent {}
     }
 }
 
-impl NsWindowLevel {
-    /// `AppKit.NSWindow.Level.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
-    pub fn new(main: MainThread, raw_value: isize) -> NsWindowLevel {
-        let _ = raw_value;
-        main.never()
+impl NsView {
+    /// `AppKit.NSView.registeredDraggedTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "registeredDraggedTypes"))]
+    pub fn registered_dragged_types(&self) -> Vec<NsPasteboardPasteboardType> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.Level.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: isize) -> NsWindowLevel {
-        let _ = raw_value;
-        main.never()
+    /// `AppKit.NSView.registerForDraggedTypes(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "registerForDraggedTypes(_:)"))]
+    pub fn register_for_dragged_types(&self, new_types: &[&NsPasteboardPasteboardType]) {
+        let _ = new_types;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.Level.normal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "normal", main_actor))]
-    pub fn normal(main: MainThread) -> NsWindowLevel {
-        main.never()
+    /// `AppKit.NSView.unregisterDraggedTypes()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unregisterDraggedTypes()"))]
+    pub fn unregister_dragged_types(&self) {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.Level.floating`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "floating", main_actor)
-    )]
-    pub fn floating(main: MainThread) -> NsWindowLevel {
-        main.never()
+    /// `AppKit.NSView.isInFullScreenMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isInFullScreenMode"))]
+    pub fn is_in_full_screen_mode(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.Level.submenu`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "submenu", main_actor)
-    )]
-    pub fn submenu(main: MainThread) -> NsWindowLevel {
-        main.never()
+    /// `AppKit.NSView.showDefinition(for:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showDefinition(for:at:)"))]
+    pub fn show_definition(
+        &self,
+        attr_string: Option<&NsAttributedString>,
+        text_baseline_origin: CgPoint,
+    ) {
+        let _ = (attr_string, text_baseline_origin);
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.Level.tornOffMenu`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "tornOffMenu", main_actor)
-    )]
-    pub fn torn_off_menu(main: MainThread) -> NsWindowLevel {
-        main.never()
+    /// `AppKit.NSView.isDrawingFindIndicator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDrawingFindIndicator"))]
+    pub fn is_drawing_find_indicator(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.Level.mainMenu`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "mainMenu", main_actor)
-    )]
-    pub fn main_menu(main: MainThread) -> NsWindowLevel {
-        main.never()
+    /// `AppKit.NSView.gestureRecognizers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers"))]
+    pub fn gesture_recognizers(&self) -> Vec<NsGestureRecognizer> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.Level.statusBar`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "statusBar", main_actor)
-    )]
-    pub fn status_bar(main: MainThread) -> NsWindowLevel {
-        main.never()
+    /// Sets `AppKit.NSView.gestureRecognizers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers", set))]
+    pub fn set_gesture_recognizers(&self, value: &[&NsGestureRecognizer]) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.Level.modalPanel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "modalPanel", main_actor)
-    )]
-    pub fn modal_panel(main: MainThread) -> NsWindowLevel {
-        main.never()
+    /// `AppKit.NSView.addGestureRecognizer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addGestureRecognizer(_:)"))]
+    pub fn add_gesture_recognizer(&self, gesture_recognizer: &NsGestureRecognizer) {
+        let _ = gesture_recognizer;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.Level.popUpMenu`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "popUpMenu", main_actor)
-    )]
-    pub fn pop_up_menu(main: MainThread) -> NsWindowLevel {
-        main.never()
-    }
-}
-
-impl NsWindowLevel {
-    /// `AppKit.NSWindow.Level.screenSaver`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "screenSaver", main_actor)
-    )]
-    pub fn screen_saver(main: MainThread) -> NsWindowLevel {
-        main.never()
-    }
-}
-
-/// `AppKit.NSWindow.NumberListOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSWindow.NumberListOptions")
-)]
-pub struct NsWindowNumberListOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsWindowNumberListOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSView.removeGestureRecognizer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeGestureRecognizer(_:)"))]
+    pub fn remove_gesture_recognizer(&self, gesture_recognizer: &NsGestureRecognizer) {
+        let _ = gesture_recognizer;
         match self.absent {}
     }
 }

@@ -3,218 +3,178 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextContainer {
-    /// Sets `UIKit.NSTextContainer.maximumNumberOfLines`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumNumberOfLines", set))]
-    pub fn set_maximum_number_of_lines(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextContainer.isSimpleRectangularTextContainer`.
+impl NsTextAttachmentViewProvider {
+    /// `UIKit.NSTextAttachmentViewProvider.init(textAttachment:parentView:textLayoutManager:location:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isSimpleRectangularTextContainer")
+        rydshift_tool::apple(init = "init(textAttachment:parentView:textLayoutManager:location:)")
     )]
-    pub fn is_simple_rectangular_text_container(&self) -> bool {
+    pub fn with_text_attachment_parent_view_text_layout_manager_location(
+        platform: Platform,
+        text_attachment: &NsTextAttachment,
+        parent_view: Option<&UiView>,
+        text_layout_manager: Option<&NsTextLayoutManager>,
+        location: &AnyNsTextLocation,
+    ) -> NsTextAttachmentViewProvider {
+        let _ = (text_attachment, parent_view, text_layout_manager, location);
+        platform.never()
+    }
+
+    /// `UIKit.NSTextAttachmentViewProvider.textAttachment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAttachment"))]
+    pub fn text_attachment(&self) -> Option<NsTextAttachment> {
         match self.absent {}
     }
 
-    /// `UIKit.NSTextContainer.widthTracksTextView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "widthTracksTextView"))]
-    pub fn width_tracks_text_view(&self) -> bool {
+    /// `UIKit.NSTextAttachmentViewProvider.textLayoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLayoutManager"))]
+    pub fn text_layout_manager(&self) -> Option<NsTextLayoutManager> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.NSTextContainer.widthTracksTextView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "widthTracksTextView", set))]
-    pub fn set_width_tracks_text_view(&self, value: bool) {
+    /// `UIKit.NSTextAttachmentViewProvider.location`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "location"))]
+    pub fn location(&self) -> AnyNsTextLocation {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextAttachmentViewProvider.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSTextAttachmentViewProvider.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view", set))]
+    pub fn set_view(&self, value: Option<&UiView>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.NSTextContainer.heightTracksTextView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "heightTracksTextView"))]
-    pub fn height_tracks_text_view(&self) -> bool {
+    /// `UIKit.NSTextAttachmentViewProvider.loadView()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "loadView()"))]
+    pub fn load_view(&self) {
         match self.absent {}
     }
 
-    /// Sets `UIKit.NSTextContainer.heightTracksTextView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "heightTracksTextView", set))]
-    pub fn set_height_tracks_text_view(&self, value: bool) {
+    /// `UIKit.NSTextAttachmentViewProvider.tracksTextAttachmentViewBounds`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "tracksTextAttachmentViewBounds")
+    )]
+    pub fn tracks_text_attachment_view_bounds(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSTextAttachmentViewProvider.tracksTextAttachmentViewBounds`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "tracksTextAttachmentViewBounds", set)
+    )]
+    pub fn set_tracks_text_attachment_view_bounds(&self, value: bool) {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextContainer.layoutManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager"))]
-    pub fn layout_manager(&self) -> Option<NsLayoutManager> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.NSTextContainer.layoutManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager", set))]
-    pub fn set_layout_manager(&self, value: Option<&NsLayoutManager>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextContainer.replaceLayoutManager(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replaceLayoutManager(_:)"))]
-    pub fn replace_layout_manager(&self, new_layout_manager: &NsLayoutManager) {
-        let _ = new_layout_manager;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextContainer.exclusionPaths`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exclusionPaths"))]
-    pub fn exclusion_paths(&self) -> Vec<UiBezierPath> {
         match self.absent {}
     }
 }
 
-impl NsTextContainer {
-    /// Sets `UIKit.NSTextContainer.exclusionPaths`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exclusionPaths", set))]
-    pub fn set_exclusion_paths(&self, value: &[&UiBezierPath]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextContainer.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTextContainer {
-        platform.never()
-    }
-
-    /// `UIKit.NSTextContainer.layoutOrientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutOrientation"))]
-    pub fn layout_orientation(&self) -> NsLayoutManagerTextLayoutOrientation {
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextContainer.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextContainer.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.NSTextContentManager`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.NSTextContentManager"))]
-pub struct NsTextContentManager {
+/// `UIKit.NSTextContainer`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.NSTextContainer"))]
+pub struct NsTextContainer {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsTextContentManager {
+impl Clone for NsTextContainer {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsTextContentManager {
+impl NsTextContainer {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.NSTextContentManager`.
+    /// The value, where `object` is a `UIKit.NSTextContainer`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTextContentManager> {
+    pub fn downcast(object: &NsObject) -> Option<NsTextContainer> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTextContentManager) -> bool {
+    pub fn identical(&self, other: &NsTextContainer) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsTextContentManager {
-    /// `UIKit.NSTextContentManager.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTextContentManager {
+impl NsTextContainer {
+    /// `UIKit.NSTextContainer.init(size:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(size:)"))]
+    pub fn with_size(platform: Platform, size: CgSize) -> NsTextContainer {
+        let _ = size;
         platform.never()
     }
 
-    /// `UIKit.NSTextContentManager.init(coder:)`.
+    /// `UIKit.NSTextContainer.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextContentManager> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> NsTextContainer {
         let _ = coder;
         platform.never()
     }
 
-    /// `UIKit.NSTextContentManager.textLayoutManagers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLayoutManagers"))]
-    pub fn text_layout_managers(&self) -> Vec<NsTextLayoutManager> {
+    /// `UIKit.NSTextContainer.textLayoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLayoutManager"))]
+    pub fn text_layout_manager(&self) -> Option<NsTextLayoutManager> {
         match self.absent {}
     }
 
-    /// `UIKit.NSTextContentManager.addTextLayoutManager(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTextLayoutManager(_:)"))]
-    pub fn add_text_layout_manager(&self, text_layout_manager: &NsTextLayoutManager) {
-        let _ = text_layout_manager;
+    /// `UIKit.NSTextContainer.size`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size"))]
+    pub fn size(&self) -> CgSize {
         match self.absent {}
     }
 
-    /// `UIKit.NSTextContentManager.removeTextLayoutManager(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeTextLayoutManager(_:)"))]
-    pub fn remove_text_layout_manager(&self, text_layout_manager: &NsTextLayoutManager) {
-        let _ = text_layout_manager;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextContentManager.primaryTextLayoutManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryTextLayoutManager"))]
-    pub fn primary_text_layout_manager(&self) -> Option<NsTextLayoutManager> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.NSTextContentManager.primaryTextLayoutManager`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "primaryTextLayoutManager", set)
-    )]
-    pub fn set_primary_text_layout_manager(&self, value: Option<&NsTextLayoutManager>) {
+    /// Sets `UIKit.NSTextContainer.size`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size", set))]
+    pub fn set_size(&self, value: CgSize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.NSTextContentManager.textElements(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textElements(for:)"))]
-    pub fn text_elements(&self, range: &NsTextRange) -> Vec<NsTextElement> {
-        let _ = range;
+    /// `UIKit.NSTextContainer.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode"))]
+    pub fn line_break_mode(&self) -> NsLineBreakMode {
         match self.absent {}
     }
 
-    /// `UIKit.NSTextContentManager.hasEditingTransaction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasEditingTransaction"))]
-    pub fn has_editing_transaction(&self) -> bool {
+    /// Sets `UIKit.NSTextContainer.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode", set))]
+    pub fn set_line_break_mode(&self, value: NsLineBreakMode) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.NSTextContentManager.performEditingTransaction(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "performEditingTransaction(_:)", callback = "during")
-    )]
-    pub fn perform_editing_transaction(&self, transaction: Box<dyn FnMut()>) {
-        let _ = transaction;
+    /// `UIKit.NSTextContainer.lineFragmentPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineFragmentPadding"))]
+    pub fn line_fragment_padding(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSTextContainer.lineFragmentPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineFragmentPadding", set))]
+    pub fn set_line_fragment_padding(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextContainer.maximumNumberOfLines`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumNumberOfLines"))]
+    pub fn maximum_number_of_lines(&self) -> isize {
         match self.absent {}
     }
 }

@@ -3,224 +3,170 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSearchBar {
-    /// `UIKit.UISearchBar.positionAdjustment(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "positionAdjustment(for:)"))]
-    pub fn position_adjustment(&self, icon: UiSearchBarIcon) -> UiOffset {
-        let _ = icon;
+impl UiPercentDrivenInteractiveTransition {
+    /// `UIKit.UIPercentDrivenInteractiveTransition.duration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration"))]
+    pub fn duration(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.isLookToDictateEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLookToDictateEnabled"))]
-    pub fn is_look_to_dictate_enabled(&self) -> bool {
+    /// `UIKit.UIPercentDrivenInteractiveTransition.percentComplete`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentComplete"))]
+    pub fn percent_complete(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.isLookToDictateEnabled`.
+    /// `UIKit.UIPercentDrivenInteractiveTransition.completionSpeed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completionSpeed"))]
+    pub fn completion_speed(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPercentDrivenInteractiveTransition.completionSpeed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completionSpeed", set))]
+    pub fn set_completion_speed(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPercentDrivenInteractiveTransition.completionCurve`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completionCurve"))]
+    pub fn completion_curve(&self) -> UiViewAnimationCurve {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPercentDrivenInteractiveTransition.completionCurve`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completionCurve", set))]
+    pub fn set_completion_curve(&self, value: UiViewAnimationCurve) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPercentDrivenInteractiveTransition.timingCurve`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timingCurve"))]
+    pub fn timing_curve(&self) -> Option<AnyUiTimingCurveProvider> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPercentDrivenInteractiveTransition.timingCurve`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timingCurve", set))]
+    pub fn set_timing_curve(&self, value: Option<&AnyUiTimingCurveProvider>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPercentDrivenInteractiveTransition.wantsInteractiveStart`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsInteractiveStart"))]
+    pub fn wants_interactive_start(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPercentDrivenInteractiveTransition.wantsInteractiveStart`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isLookToDictateEnabled", set)
+        rydshift_tool::apple(property = "wantsInteractiveStart", set)
     )]
-    pub fn set_is_look_to_dictate_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.barPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barPosition"))]
-    pub fn bar_position(&self) -> UiBarPosition {
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.autocapitalizationType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocapitalizationType"))]
-    pub fn autocapitalization_type(&self) -> UiTextAutocapitalizationType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.autocapitalizationType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "autocapitalizationType", set)
-    )]
-    pub fn set_autocapitalization_type(&self, value: UiTextAutocapitalizationType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.autocorrectionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType"))]
-    pub fn autocorrection_type(&self) -> UiTextAutocorrectionType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.autocorrectionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType", set))]
-    pub fn set_autocorrection_type(&self, value: UiTextAutocorrectionType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.spellCheckingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckingType"))]
-    pub fn spell_checking_type(&self) -> UiTextSpellCheckingType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.spellCheckingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckingType", set))]
-    pub fn set_spell_checking_type(&self, value: UiTextSpellCheckingType) {
+    pub fn set_wants_interactive_start(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl UiSearchBar {
-    /// `UIKit.UISearchBar.smartQuotesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartQuotesType"))]
-    pub fn smart_quotes_type(&self) -> UiTextSmartQuotesType {
+impl UiPercentDrivenInteractiveTransition {
+    /// `UIKit.UIPercentDrivenInteractiveTransition.pause()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pause()"))]
+    pub fn pause(&self) {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.smartQuotesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartQuotesType", set))]
-    pub fn set_smart_quotes_type(&self, value: UiTextSmartQuotesType) {
-        let _ = value;
+    /// `UIKit.UIPercentDrivenInteractiveTransition.update(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update(_:)"))]
+    pub fn update(&self, percent_complete: f64) {
+        let _ = percent_complete;
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.smartDashesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartDashesType"))]
-    pub fn smart_dashes_type(&self) -> UiTextSmartDashesType {
+    /// `UIKit.UIPercentDrivenInteractiveTransition.cancel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancel()"))]
+    pub fn cancel(&self) {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.smartDashesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartDashesType", set))]
-    pub fn set_smart_dashes_type(&self, value: UiTextSmartDashesType) {
-        let _ = value;
+    /// `UIKit.UIPercentDrivenInteractiveTransition.finish()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "finish()"))]
+    pub fn finish(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.smartInsertDeleteType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartInsertDeleteType"))]
-    pub fn smart_insert_delete_type(&self) -> UiTextSmartInsertDeleteType {
-        match self.absent {}
+    /// `UIKit.UIPercentDrivenInteractiveTransition.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiPercentDrivenInteractiveTransition {
+        main.never()
     }
 
-    /// Sets `UIKit.UISearchBar.smartInsertDeleteType`.
+    /// `UIKit.UIPercentDrivenInteractiveTransition.startInteractiveTransition(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "smartInsertDeleteType", set)
+        rydshift_tool::apple(method = "startInteractiveTransition(_:)")
     )]
-    pub fn set_smart_insert_delete_type(&self, value: UiTextSmartInsertDeleteType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.inlinePredictionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType"))]
-    pub fn inline_prediction_type(&self) -> UiTextInlinePredictionType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.inlinePredictionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType", set))]
-    pub fn set_inline_prediction_type(&self, value: UiTextInlinePredictionType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.mathExpressionCompletionType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "mathExpressionCompletionType")
-    )]
-    pub fn math_expression_completion_type(&self) -> UiTextMathExpressionCompletionType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.mathExpressionCompletionType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "mathExpressionCompletionType", set)
-    )]
-    pub fn set_math_expression_completion_type(&self, value: UiTextMathExpressionCompletionType) {
-        let _ = value;
+    pub fn start_interactive_transition(
+        &self,
+        transition_context: &AnyUiViewControllerContextTransitioning,
+    ) {
+        let _ = transition_context;
         match self.absent {}
     }
 }
 
-impl UiSearchBar {
-    /// `UIKit.UISearchBar.keyboardType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardType"))]
-    pub fn keyboard_type(&self) -> UiKeyboardType {
+/// `UIKit.UIPickerView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIPickerView", main_actor)
+)]
+pub struct UiPickerView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiPickerView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiPickerView {
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.keyboardType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardType", set))]
-    pub fn set_keyboard_type(&self, value: UiKeyboardType) {
-        let _ = value;
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.keyboardAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardAppearance"))]
-    pub fn keyboard_appearance(&self) -> UiKeyboardAppearance {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.keyboardAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardAppearance", set))]
-    pub fn set_keyboard_appearance(&self, value: UiKeyboardAppearance) {
-        let _ = value;
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UIPickerView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiPickerView> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UISearchBar.returnKeyType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "returnKeyType"))]
-    pub fn return_key_type(&self) -> UiReturnKeyType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.returnKeyType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "returnKeyType", set))]
-    pub fn set_return_key_type(&self, value: UiReturnKeyType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.enablesReturnKeyAutomatically`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "enablesReturnKeyAutomatically")
-    )]
-    pub fn enables_return_key_automatically(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.enablesReturnKeyAutomatically`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "enablesReturnKeyAutomatically", set)
-    )]
-    pub fn set_enables_return_key_automatically(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.isSecureTextEntry`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecureTextEntry"))]
-    pub fn is_secure_text_entry(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.isSecureTextEntry`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecureTextEntry", set))]
-    pub fn set_is_secure_text_entry(&self, value: bool) {
-        let _ = value;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiPickerView) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

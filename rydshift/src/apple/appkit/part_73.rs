@@ -3,218 +3,240 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsBrowser {
-    /// `AppKit.NSBrowser.validateVisibleColumns()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateVisibleColumns()"))]
-    pub fn validate_visible_columns(&self) {
-        match self.absent {}
+impl NsBindingOption {
+    /// `AppKit.NSBindingOption.displayName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "displayName"))]
+    pub fn display_name(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.scrollColumnsRight(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollColumnsRight(by:)"))]
-    pub fn scroll_columns_right(&self, shift_amount: isize) {
-        let _ = shift_amount;
-        match self.absent {}
+    /// `AppKit.NSBindingOption.displayPattern`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "displayPattern"))]
+    pub fn display_pattern(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.scrollColumnsLeft(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollColumnsLeft(by:)"))]
-    pub fn scroll_columns_left(&self, shift_amount: isize) {
-        let _ = shift_amount;
-        match self.absent {}
+    /// `AppKit.NSBindingOption.contentPlacementTag`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "contentPlacementTag")
+    )]
+    pub fn content_placement_tag(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.scrollColumnToVisible(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollColumnToVisible(_:)"))]
-    pub fn scroll_column_to_visible(&self, column: isize) {
-        let _ = column;
-        match self.absent {}
+    /// `AppKit.NSBindingOption.handlesContentAsCompoundValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "handlesContentAsCompoundValue")
+    )]
+    pub fn handles_content_as_compound_value(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.lastColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastColumn"))]
-    pub fn last_column(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSBindingOption.insertsNullPlaceholder`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "insertsNullPlaceholder")
+    )]
+    pub fn inserts_null_placeholder(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSBrowser.lastColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastColumn", set))]
-    pub fn set_last_column(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingOption.invokesSeparatelyWithArrayObjects`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "invokesSeparatelyWithArrayObjects")
+    )]
+    pub fn invokes_separately_with_array_objects(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.addColumn()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addColumn()"))]
-    pub fn add_column(&self) {
-        match self.absent {}
+    /// `AppKit.NSBindingOption.multipleValuesPlaceholder`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "multipleValuesPlaceholder")
+    )]
+    pub fn multiple_values_placeholder(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.numberOfVisibleColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfVisibleColumns"))]
-    pub fn number_of_visible_columns(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSBindingOption.noSelectionPlaceholder`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "noSelectionPlaceholder")
+    )]
+    pub fn no_selection_placeholder(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.firstVisibleColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstVisibleColumn"))]
-    pub fn first_visible_column(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSBindingOption.notApplicablePlaceholder`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "notApplicablePlaceholder")
+    )]
+    pub fn not_applicable_placeholder(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.lastVisibleColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastVisibleColumn"))]
-    pub fn last_visible_column(&self) -> isize {
+    /// `AppKit.NSBindingOption.nullPlaceholder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nullPlaceholder"))]
+    pub fn null_placeholder(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+}
+
+impl NsBindingOption {
+    /// `AppKit.NSBindingOption.raisesForNotApplicableKeys`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "raisesForNotApplicableKeys")
+    )]
+    pub fn raises_for_not_applicable_keys(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.predicateFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "predicateFormat"))]
+    pub fn predicate_format(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.selectorName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectorName"))]
+    pub fn selector_name(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.selectsAllWhenSettingContent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectsAllWhenSettingContent")
+    )]
+    pub fn selects_all_when_setting_content(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.validatesImmediately`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "validatesImmediately")
+    )]
+    pub fn validates_immediately(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.valueTransformerName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "valueTransformerName")
+    )]
+    pub fn value_transformer_name(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.valueTransformer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "valueTransformer"))]
+    pub fn value_transformer(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSBindingSelectionMarker`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSBindingSelectionMarker")
+)]
+pub struct NsBindingSelectionMarker {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsBindingSelectionMarker {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsBrowser {
-    /// `AppKit.NSBrowser.selectAll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
-    pub fn select_all(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+impl NsBindingSelectionMarker {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSBrowser.tile()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tile()"))]
-    pub fn tile(&self) {
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSBindingSelectionMarker`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsBindingSelectionMarker> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSBrowser.doClick(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "doClick(_:)"))]
-    pub fn do_click(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.doDoubleClick(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "doDoubleClick(_:)"))]
-    pub fn do_double_click(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.sendAction()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendAction()"))]
-    pub fn send_action(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.titleFrame(ofColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "titleFrame(ofColumn:)"))]
-    pub fn title_frame(&self, column: isize) -> CgRect {
-        let _ = column;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.drawTitle(ofColumn:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawTitle(ofColumn:in:)"))]
-    pub fn draw_title(&self, column: isize, rect: CgRect) {
-        let _ = (column, rect);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.titleHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleHeight"))]
-    pub fn title_height(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.frame(ofColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(ofColumn:)"))]
-    pub fn frame_of_column(&self, column: isize) -> CgRect {
-        let _ = column;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.frame(ofInsideOfColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(ofInsideOfColumn:)"))]
-    pub fn frame_of_inside_of_column(&self, column: isize) -> CgRect {
-        let _ = column;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsBindingSelectionMarker) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl NsBrowser {
-    /// `AppKit.NSBrowser.frame(ofRow:inColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(ofRow:inColumn:)"))]
-    pub fn frame_of_row_in_column(&self, row: isize, column: isize) -> CgRect {
-        let _ = (row, column);
+impl NsBindingSelectionMarker {
+    /// `AppKit.NSBindingSelectionMarker.multipleValues`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "multipleValues"))]
+    pub fn multiple_values(platform: Platform) -> NsBindingSelectionMarker {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingSelectionMarker.noSelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "noSelection"))]
+    pub fn no_selection(platform: Platform) -> NsBindingSelectionMarker {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingSelectionMarker.notApplicable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "notApplicable"))]
+    pub fn not_applicable(platform: Platform) -> NsBindingSelectionMarker {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSBitmapImageRep`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSBitmapImageRep"))]
+pub struct NsBitmapImageRep {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsBitmapImageRep {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsBitmapImageRep {
+    /// The value as a `AppKit.NSImageRep`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_image_rep(&self) -> NsImageRep {
         match self.absent {}
     }
 
-    /// `AppKit.NSBrowser.columnWidth(forColumnContentWidth:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "columnWidth(forColumnContentWidth:)")
-    )]
-    pub fn column_width(&self, column_content_width: f64) -> f64 {
-        let _ = column_content_width;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSBrowser.columnContentWidth(forColumnWidth:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "columnContentWidth(forColumnWidth:)")
-    )]
-    pub fn column_content_width(&self, column_width: f64) -> f64 {
-        let _ = column_width;
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSBitmapImageRep`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsBitmapImageRep> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSBrowser.columnResizingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "columnResizingType"))]
-    pub fn column_resizing_type(&self) -> NsBrowserColumnResizingType {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSBrowser.columnResizingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "columnResizingType", set))]
-    pub fn set_column_resizing_type(&self, value: NsBrowserColumnResizingType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.prefersAllColumnUserResizing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "prefersAllColumnUserResizing")
-    )]
-    pub fn prefers_all_column_user_resizing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSBrowser.prefersAllColumnUserResizing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "prefersAllColumnUserResizing", set)
-    )]
-    pub fn set_prefers_all_column_user_resizing(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.setWidth(_:ofColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setWidth(_:ofColumn:)"))]
-    pub fn set_width(&self, column_width: f64, column_index: isize) {
-        let _ = (column_width, column_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.width(ofColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "width(ofColumn:)"))]
-    pub fn width(&self, column: isize) -> f64 {
-        let _ = column;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.rowHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowHeight"))]
-    pub fn row_height(&self) -> f64 {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsBitmapImageRep) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

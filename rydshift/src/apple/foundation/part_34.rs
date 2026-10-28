@@ -4,6 +4,112 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl DateFormatStringStringInterpolation {
+    /// `Foundation.Date.FormatString.StringInterpolation.init(literalCapacity:interpolationCount:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(literalCapacity:interpolationCount:)")
+    )]
+    pub fn with_literal_capacity_interpolation_count(
+        platform: Platform,
+        literal_capacity: isize,
+        interpolation_count: isize,
+    ) -> DateFormatStringStringInterpolation {
+        let _ = (literal_capacity, interpolation_count);
+        platform.never()
+    }
+
+    /// `Foundation.Date.FormatString.StringInterpolation.appendLiteral(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "appendLiteral(_:)"))]
+    pub fn append_literal(&mut self, literal: &str) {
+        let _ = literal;
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.FormatString.StringInterpolation.appendInterpolation(era:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "appendInterpolation(era:)"))]
+    pub fn append_interpolation_era(&mut self, era: &DateFormatStyleSymbolEra) {
+        let _ = era;
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.FormatString.StringInterpolation.appendInterpolation(year:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "appendInterpolation(year:)"))]
+    pub fn append_interpolation_year(&mut self, year: &DateFormatStyleSymbolYear) {
+        let _ = year;
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.FormatString.StringInterpolation.appendInterpolation(yearForWeekOfYear:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "appendInterpolation(yearForWeekOfYear:)")
+    )]
+    pub fn append_interpolation_year_for_week_of_year(
+        &mut self,
+        year_for_week_of_year: &DateFormatStyleSymbolYearForWeekOfYear,
+    ) {
+        let _ = year_for_week_of_year;
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.FormatString.StringInterpolation.appendInterpolation(cyclicYear:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "appendInterpolation(cyclicYear:)")
+    )]
+    pub fn append_interpolation_cyclic_year(
+        &mut self,
+        cyclic_year: &DateFormatStyleSymbolCyclicYear,
+    ) {
+        let _ = cyclic_year;
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.FormatString.StringInterpolation.appendInterpolation(quarter:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "appendInterpolation(quarter:)")
+    )]
+    pub fn append_interpolation_quarter(&mut self, quarter: &DateFormatStyleSymbolQuarter) {
+        let _ = quarter;
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.FormatString.StringInterpolation.appendInterpolation(standaloneQuarter:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "appendInterpolation(standaloneQuarter:)")
+    )]
+    pub fn append_interpolation_standalone_quarter(
+        &mut self,
+        standalone_quarter: &DateFormatStyleSymbolStandaloneQuarter,
+    ) {
+        let _ = standalone_quarter;
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.FormatString.StringInterpolation.appendInterpolation(month:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "appendInterpolation(month:)"))]
+    pub fn append_interpolation_month(&mut self, month: &DateFormatStyleSymbolMonth) {
+        let _ = month;
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.FormatString.StringInterpolation.appendInterpolation(standaloneMonth:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "appendInterpolation(standaloneMonth:)")
+    )]
+    pub fn append_interpolation_standalone_month(
+        &mut self,
+        standalone_month: &DateFormatStyleSymbolStandaloneMonth,
+    ) {
+        let _ = standalone_month;
+        match self.absent {}
+    }
+}
+
+impl DateFormatStringStringInterpolation {
     /// `Foundation.Date.FormatString.StringInterpolation.appendInterpolation(week:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "appendInterpolation(week:)"))]
     pub fn append_interpolation_week(&mut self, week: &DateFormatStyleSymbolWeek) {
@@ -129,96 +235,6 @@ pub struct DateFormatStyle {
 impl Clone for DateFormatStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl DateFormatStyle {
-    /// `Foundation.Date.FormatStyle.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Locale {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Date.FormatStyle.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&mut self, value: &Locale) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.FormatStyle.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
-    pub fn time_zone(&self) -> TimeZone {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Date.FormatStyle.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone", set))]
-    pub fn set_time_zone(&mut self, value: &TimeZone) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.FormatStyle.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
-    pub fn calendar(&self) -> Calendar {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Date.FormatStyle.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
-    pub fn set_calendar(&mut self, value: &Calendar) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.FormatStyle.capitalizationContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capitalizationContext"))]
-    pub fn capitalization_context(&self) -> FormatStyleCapitalizationContext {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Date.FormatStyle.capitalizationContext`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "capitalizationContext", set)
-    )]
-    pub fn set_capitalization_context(&mut self, value: &FormatStyleCapitalizationContext) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.FormatStyle.init(date:time:locale:calendar:timeZone:capitalizationContext:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(date:time:locale:calendar:timeZone:capitalizationContext:)"
-        )
-    )]
-    pub fn with_date_time_locale_calendar_time_zone_capitalization_context(
-        platform: Platform,
-        date: Option<&DateFormatStyleDateStyle>,
-        time: Option<&DateFormatStyleTimeStyle>,
-        locale: &Locale,
-        calendar: &Calendar,
-        time_zone: &TimeZone,
-        capitalization_context: &FormatStyleCapitalizationContext,
-    ) -> DateFormatStyle {
-        let _ = (
-            date,
-            time,
-            locale,
-            calendar,
-            time_zone,
-            capitalization_context,
-        );
-        platform.never()
-    }
-
-    /// `Foundation.Date.FormatStyle.attributedStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedStyle"))]
-    pub fn attributed_style(&self) -> DateFormatStyleAttributed {
         match self.absent {}
     }
 }

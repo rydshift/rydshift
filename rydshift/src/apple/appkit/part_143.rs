@@ -3,161 +3,207 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsDatePicker {
-    /// `AppKit.NSDatePicker.presentsCalendarOverlay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentsCalendarOverlay"))]
-    pub fn presents_calendar_overlay(&self) -> bool {
+impl NsComboBox {
+    /// `AppKit.NSComboBox.completes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completes"))]
+    pub fn completes(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSDatePicker.presentsCalendarOverlay`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "presentsCalendarOverlay", set)
-    )]
-    pub fn set_presents_calendar_overlay(&self, value: bool) {
+    /// Sets `AppKit.NSComboBox.completes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completes", set))]
+    pub fn set_completes(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDatePicker.init(frame:)`.
+    /// `AppKit.NSComboBox.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsComboBoxDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSComboBox.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsComboBoxDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBox.dataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource"))]
+    pub fn data_source(&self) -> Option<AnyNsComboBoxDataSource> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSComboBox.dataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource", set))]
+    pub fn set_data_source(&self, value: Option<&AnyNsComboBoxDataSource>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBox.addItem(withObjectValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addItem(withObjectValue:)"))]
+    pub fn add_item(&self, object: &NsObject) {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBox.addItems(withObjectValues:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addItems(withObjectValues:)"))]
+    pub fn add_items(&self, objects: &[&NsObject]) {
+        let _ = objects;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBox.insertItem(withObjectValue:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertItem(withObjectValue:at:)")
+    )]
+    pub fn insert_item(&self, object: &NsObject, index: isize) {
+        let _ = (object, index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBox.removeItem(withObjectValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeItem(withObjectValue:)")
+    )]
+    pub fn remove_item_with_object_value(&self, object: &NsObject) {
+        let _ = object;
+        match self.absent {}
+    }
+}
+
+impl NsComboBox {
+    /// `AppKit.NSComboBox.removeItem(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItem(at:)"))]
+    pub fn remove_item_at(&self, index: isize) {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBox.removeAllItems()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllItems()"))]
+    pub fn remove_all_items(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBox.selectItem(withObjectValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "selectItem(withObjectValue:)")
+    )]
+    pub fn select_item_with_object_value(&self, object: Option<&NsObject>) {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBox.indexOfItem(withObjectValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "indexOfItem(withObjectValue:)")
+    )]
+    pub fn index_of_item(&self, object: &NsObject) -> isize {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBox.willPopUpNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willPopUpNotification")
+    )]
+    pub fn will_pop_up_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSComboBox.willDismissNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willDismissNotification")
+    )]
+    pub fn will_dismiss_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSComboBox.selectionDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectionDidChangeNotification")
+    )]
+    pub fn selection_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSComboBox.selectionIsChangingNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectionIsChangingNotification")
+    )]
+    pub fn selection_is_changing_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSComboBox.init(labelWithString:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(labelWithString:)"))]
+    pub fn with_label_with_string(main: MainThread, string_value: &str) -> NsComboBox {
+        let _ = string_value;
+        main.never()
+    }
+
+    /// `AppKit.NSComboBox.init(wrappingLabelWithString:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(wrappingLabelWithString:)")
+    )]
+    pub fn with_wrapping_label_with_string(main: MainThread, string_value: &str) -> NsComboBox {
+        let _ = string_value;
+        main.never()
+    }
+}
+
+impl NsComboBox {
+    /// `AppKit.NSComboBox.init(labelWithAttributedString:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(labelWithAttributedString:)")
+    )]
+    pub fn with_label_with_attributed_string(
+        main: MainThread,
+        attributed_string_value: &NsAttributedString,
+    ) -> NsComboBox {
+        let _ = attributed_string_value;
+        main.never()
+    }
+
+    /// `AppKit.NSComboBox.init(string:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
+    pub fn with_string(main: MainThread, string_value: &str) -> NsComboBox {
+        let _ = string_value;
+        main.never()
+    }
+
+    /// `AppKit.NSComboBox.init(frame:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsDatePicker {
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsComboBox {
         let _ = frame_rect;
         main.never()
     }
 
-    /// `AppKit.NSDatePicker.init(coder:)`.
+    /// `AppKit.NSComboBox.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsDatePicker> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsComboBox> {
         let _ = coder;
         main.never()
     }
 
-    /// `AppKit.NSDatePicker.init()`.
+    /// `AppKit.NSComboBox.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsDatePicker {
+    pub fn new(main: MainThread) -> NsComboBox {
         main.never()
-    }
-}
-
-/// `AppKit.NSDatePickerCell`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSDatePickerCell", main_actor)
-)]
-pub struct NsDatePickerCell {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsDatePickerCell {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsDatePickerCell {
-    /// The value as a `AppKit.NSActionCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_action_cell(&self) -> NsActionCell {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_cell(&self) -> NsCell {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSDatePickerCell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsDatePickerCell> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsDatePickerCell) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsDatePickerCell {
-    /// `AppKit.NSDatePickerCell.init(textCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
-    pub fn with_text_cell(main: MainThread, string: &str) -> NsDatePickerCell {
-        let _ = string;
-        main.never()
-    }
-
-    /// `AppKit.NSDatePickerCell.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsDatePickerCell {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSDatePickerCell.datePickerStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerStyle"))]
-    pub fn date_picker_style(&self) -> NsDatePickerStyle {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePickerCell.datePickerStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerStyle", set))]
-    pub fn set_date_picker_style(&self, value: NsDatePickerStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDatePickerCell.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
-    pub fn draws_background(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePickerCell.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
-    pub fn set_draws_background(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDatePickerCell.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> NsColor {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePickerCell.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&self, value: &NsColor) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDatePickerCell.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
-    pub fn text_color(&self) -> NsColor {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePickerCell.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
-    pub fn set_text_color(&self, value: &NsColor) {
-        let _ = value;
-        match self.absent {}
     }
 }

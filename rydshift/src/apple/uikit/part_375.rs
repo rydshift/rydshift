@@ -3,245 +3,178 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTraitCollection {
-    /// `UIKit.UITraitCollection.hdrHeadroomUsageLimit`.
+impl UiTableView {
+    /// Sets `UIKit.UITableView.sectionIndexBackgroundColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "hdrHeadroomUsageLimit",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(property = "sectionIndexBackgroundColor", set)
     )]
-    pub fn hdr_headroom_usage_limit(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> UihdrHeadroomUsageLimit {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITraitCollection.init(hdrHeadroomUsageLimit:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(hdrHeadroomUsageLimit:)",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn with_hdr_headroom_usage_limit(
-        platform: Platform,
-        since: SinceIos26_0Catalyst26_0,
-        hdr_headroom_usage_limit: UihdrHeadroomUsageLimit,
-    ) -> UiTraitCollection {
-        let _ = (since, hdr_headroom_usage_limit);
-        platform.never()
-    }
-
-    /// `UIKit.UITraitCollection.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> UiTraitCollection {
-        platform.never()
-    }
-
-    /// Sets `UIKit.UITraitCollection.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current", set))]
-    pub fn set_current(platform: Platform, value: &UiTraitCollection) {
+    pub fn set_section_index_background_color(&self, value: Option<&UiColor>) {
         let _ = value;
-        platform.never()
-    }
-
-    /// `UIKit.UITraitCollection.performAsCurrent(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "performAsCurrent(_:)", callback = "during")
-    )]
-    pub fn perform_as_current(&self, actions: Box<dyn FnMut()>) {
-        let _ = actions;
         match self.absent {}
     }
 
-    /// `UIKit.UITraitCollection.hasDifferentColorAppearance(comparedTo:)`.
+    /// `UIKit.UITableView.sectionIndexTrackingBackgroundColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "hasDifferentColorAppearance(comparedTo:)")
+        rydshift_tool::apple(property = "sectionIndexTrackingBackgroundColor")
     )]
-    pub fn has_different_color_appearance(
+    pub fn section_index_tracking_background_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.sectionIndexTrackingBackgroundColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "sectionIndexTrackingBackgroundColor", set)
+    )]
+    pub fn set_section_index_tracking_background_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.separatorStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorStyle"))]
+    pub fn separator_style(&self) -> UiTableViewCellSeparatorStyle {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.separatorStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorStyle", set))]
+    pub fn set_separator_style(&self, value: UiTableViewCellSeparatorStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.separatorColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorColor"))]
+    pub fn separator_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.separatorColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorColor", set))]
+    pub fn set_separator_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.separatorEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorEffect"))]
+    pub fn separator_effect(&self) -> Option<UiVisualEffect> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.separatorEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorEffect", set))]
+    pub fn set_separator_effect(&self, value: Option<&UiVisualEffect>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.cellLayoutMarginsFollowReadableWidth`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "cellLayoutMarginsFollowReadableWidth")
+    )]
+    pub fn cell_layout_margins_follow_readable_width(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl UiTableView {
+    /// Sets `UIKit.UITableView.cellLayoutMarginsFollowReadableWidth`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "cellLayoutMarginsFollowReadableWidth", set)
+    )]
+    pub fn set_cell_layout_margins_follow_readable_width(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.insetsContentViewsToSafeArea`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "insetsContentViewsToSafeArea")
+    )]
+    pub fn insets_content_views_to_safe_area(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.insetsContentViewsToSafeArea`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "insetsContentViewsToSafeArea", set)
+    )]
+    pub fn set_insets_content_views_to_safe_area(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.tableHeaderView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableHeaderView"))]
+    pub fn table_header_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.tableHeaderView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableHeaderView", set))]
+    pub fn set_table_header_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.tableFooterView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableFooterView"))]
+    pub fn table_footer_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.tableFooterView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableFooterView", set))]
+    pub fn set_table_footer_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.dequeueReusableCell(withIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "dequeueReusableCell(withIdentifier:)")
+    )]
+    pub fn dequeue_reusable_cell_with_identifier(
         &self,
-        trait_collection: Option<&UiTraitCollection>,
-    ) -> bool {
-        let _ = trait_collection;
+        identifier: &str,
+    ) -> Option<UiTableViewCell> {
+        let _ = identifier;
         match self.absent {}
     }
 
-    /// `UIKit.UITraitCollection.imageConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageConfiguration"))]
-    pub fn image_configuration(&self) -> UiImageConfiguration {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITraitCollection.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITraitCollection.supportsSecureCoding`.
+    /// `UIKit.UITableView.dequeueReusableCell(withIdentifier:for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(method = "dequeueReusableCell(withIdentifier:for:)")
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitDisplayGamut`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitDisplayGamut")
-)]
-pub struct UiTraitDisplayGamut {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitDisplayGamut {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    pub fn dequeue_reusable_cell_with_identifier_for(
+        &self,
+        identifier: &str,
+        index_path: &IndexPath,
+    ) -> UiTableViewCell {
+        let _ = (identifier, index_path);
         match self.absent {}
     }
-}
 
-impl UiTraitDisplayGamut {
-    /// `UIKit.UITraitDisplayGamut.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiDisplayGamut {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitDisplayGamut.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitDisplayGamut.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitDisplayGamut.affectsColorAppearance`.
+    /// `UIKit.UITableView.dequeueReusableHeaderFooterView(withIdentifier:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
+        rydshift_tool::apple(method = "dequeueReusableHeaderFooterView(withIdentifier:)")
     )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitDisplayScale`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitDisplayScale")
-)]
-pub struct UiTraitDisplayScale {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitDisplayScale {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    pub fn dequeue_reusable_header_footer_view(
+        &self,
+        identifier: &str,
+    ) -> Option<UiTableViewHeaderFooterView> {
+        let _ = identifier;
         match self.absent {}
-    }
-}
-
-impl UiTraitDisplayScale {
-    /// `UIKit.UITraitDisplayScale.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> f64 {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitDisplayScale.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitDisplayScale.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitDisplayScale.affectsColorAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
-    )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitEnvironmentLayoutDirection`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UITraitEnvironmentLayoutDirection")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiTraitEnvironmentLayoutDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unspecified"))]
-    Unspecified,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leftToRight"))]
-    LeftToRight,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "rightToLeft"))]
-    RightToLeft,
-}
-
-/// `UIKit.UITraitForceTouchCapability`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitForceTouchCapability")
-)]
-pub struct UiTraitForceTouchCapability {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitForceTouchCapability {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiTraitForceTouchCapability {
-    /// `UIKit.UITraitForceTouchCapability.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiForceTouchCapability {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitForceTouchCapability.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitForceTouchCapability.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitForceTouchCapability.affectsColorAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
-    )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
     }
 }

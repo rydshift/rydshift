@@ -45,6 +45,22 @@ impl UiDropInteraction {
 }
 
 impl UiDropInteraction {
+    /// `UIKit.UIDropInteraction.init(delegate:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(delegate:)"))]
+    pub fn with_delegate(
+        main: MainThread,
+        delegate: &AnyUiDropInteractionDelegate,
+    ) -> UiDropInteraction {
+        let _ = delegate;
+        main.never()
+    }
+
+    /// `UIKit.UIDropInteraction.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiDropInteractionDelegate> {
+        match self.absent {}
+    }
+
     /// `UIKit.UIDropInteraction.allowsSimultaneousDropSessions`.
     #[cfg_attr(
         rydshift,
@@ -85,32 +101,18 @@ impl UiDropInteraction {
     }
 }
 
-/// `UIKit.UIDropOperation`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIDropOperation"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiDropOperation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cancel"))]
-    Cancel,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "forbidden"))]
-    Forbidden,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "copy"))]
-    Copy,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "move"))]
-    Move,
-}
-
-/// `UIKit.UIDropProposal`.
+/// `any UIKit.UIDropInteractionDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIDropProposal", main_actor)
+    rydshift_tool::apple(protocol = "UIKit.UIDropInteractionDelegate", main_actor)
 )]
-pub struct UiDropProposal {
+pub struct AnyUiDropInteractionDelegate {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiDropProposal {
+impl Clone for AnyUiDropInteractionDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -118,81 +120,60 @@ impl Clone for UiDropProposal {
     }
 }
 
-impl UiDropProposal {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIDropProposal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiDropProposal> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiDropInteractionDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiDropProposal) -> bool {
+    pub fn identical(&self, other: &AnyUiDropInteractionDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiDropProposal {
-    /// `UIKit.UIDropProposal.init(operation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(operation:)"))]
-    pub fn with_operation(main: MainThread, operation: UiDropOperation) -> UiDropProposal {
-        let _ = operation;
+impl AnyUiDropInteractionDelegate {
+    /// An object that conforms to `UIKit.UIDropInteractionDelegate` by `value`'s impl of `UiDropInteractionDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiDropInteractionDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiDropInteractionDelegate {
+        let _ = value;
         main.never()
-    }
-
-    /// `UIKit.UIDropProposal.operation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "operation"))]
-    pub fn operation(&self) -> UiDropOperation {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDropProposal.isPrecise`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPrecise"))]
-    pub fn is_precise(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDropProposal.isPrecise`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPrecise", set))]
-    pub fn set_is_precise(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDropProposal.prefersFullSizePreview`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersFullSizePreview"))]
-    pub fn prefers_full_size_preview(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDropProposal.prefersFullSizePreview`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "prefersFullSizePreview", set)
-    )]
-    pub fn set_prefers_full_size_preview(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
     }
 }
 
-/// `UIKit.UIDropSessionProgressIndicatorStyle`.
+/// `UIKit.UIDropInteractionDelegate`, which a type conforms to through an adapter: `AnyUiDropInteractionDelegate::new`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIDropSessionProgressIndicatorStyle")
+    rydshift_tool::apple(adapter = "UIKit.UIDropInteractionDelegate")
 )]
+pub trait UiDropInteractionDelegate: Sized + 'static {
+    optional_requirement!("dropInteraction(_:canHandle:)" fn drop_interaction_can_handle(&self, main: MainThread, interaction: UiDropInteraction, session: AnyUiDropSession) -> bool);
+    optional_requirement!("dropInteraction(_:concludeDrop:)" fn drop_interaction_conclude_drop(&self, main: MainThread, interaction: UiDropInteraction, session: AnyUiDropSession));
+    optional_requirement!("dropInteraction(_:item:willAnimateDropWith:)" fn drop_interaction_item_will_animate_drop_with(&self, main: MainThread, interaction: UiDropInteraction, item: UiDragItem, animator: AnyUiDragAnimating));
+    optional_requirement!("dropInteraction(_:performDrop:)" fn drop_interaction_perform_drop(&self, main: MainThread, interaction: UiDropInteraction, session: AnyUiDropSession));
+    optional_requirement!("dropInteraction(_:previewForDropping:withDefault:)" fn drop_interaction_preview_for_dropping_with_default(&self, main: MainThread, interaction: UiDropInteraction, item: UiDragItem, default_preview: UiTargetedDragPreview) -> Option<UiTargetedDragPreview>);
+    optional_requirement!("dropInteraction(_:sessionDidEnd:)" fn drop_interaction_session_did_end(&self, main: MainThread, interaction: UiDropInteraction, session: AnyUiDropSession));
+    optional_requirement!("dropInteraction(_:sessionDidEnter:)" fn drop_interaction_session_did_enter(&self, main: MainThread, interaction: UiDropInteraction, session: AnyUiDropSession));
+    optional_requirement!("dropInteraction(_:sessionDidExit:)" fn drop_interaction_session_did_exit(&self, main: MainThread, interaction: UiDropInteraction, session: AnyUiDropSession));
+    optional_requirement!("dropInteraction(_:sessionDidUpdate:)" fn drop_interaction_session_did_update(&self, main: MainThread, interaction: UiDropInteraction, session: AnyUiDropSession) -> UiDropProposal);
+}
+
+/// `UIKit.UIDropOperation`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIDropOperation"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiDropSessionProgressIndicatorStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
+pub struct UiDropOperation(pub usize);
+
+impl UiDropOperation {
+    /// `UIKit.UIDropOperation.cancel`.
+    pub const CANCEL: UiDropOperation = UiDropOperation(0);
+
+    /// `UIKit.UIDropOperation.forbidden`.
+    pub const FORBIDDEN: UiDropOperation = UiDropOperation(1);
+
+    /// `UIKit.UIDropOperation.copy`.
+    pub const COPY: UiDropOperation = UiDropOperation(2);
+
+    /// `UIKit.UIDropOperation.move`.
+    pub const MOVE: UiDropOperation = UiDropOperation(3);
 }

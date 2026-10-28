@@ -3,216 +3,166 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiColor {
-    /// `UIKit.UIColor.darkGray`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "darkGray"))]
-    pub fn dark_gray(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.lightGray`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lightGray"))]
-    pub fn light_gray(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.white`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "white"))]
-    pub fn white(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.gray`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gray"))]
-    pub fn gray(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.red`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "red"))]
-    pub fn red(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.green`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "green"))]
-    pub fn green(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.blue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "blue"))]
-    pub fn blue(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.cyan`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cyan"))]
-    pub fn cyan(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.yellow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "yellow"))]
-    pub fn yellow(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.magenta`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "magenta"))]
-    pub fn magenta(platform: Platform) -> UiColor {
-        platform.never()
-    }
-}
-
-impl UiColor {
-    /// `UIKit.UIColor.orange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "orange"))]
-    pub fn orange(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.purple`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "purple"))]
-    pub fn purple(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.brown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "brown"))]
-    pub fn brown(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.clear`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "clear"))]
-    pub fn clear(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.set()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set()"))]
-    pub fn set(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIColor.setFill()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFill()"))]
-    pub fn set_fill(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIColor.setStroke()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setStroke()"))]
-    pub fn set_stroke(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIColor.withAlphaComponent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withAlphaComponent(_:)"))]
-    pub fn with_alpha_component(&self, alpha: f64) -> UiColor {
-        let _ = alpha;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIColor.cgColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgColor"))]
-    pub fn cg_color(&self) -> CgColor {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIColor.linearExposure`.
+impl UiCollectionViewController {
+    /// `UIKit.UICollectionViewController.collectionView(_:targetIndexPathForMoveOfItemFromOriginalIndexPath:atCurrentIndexPath:toProposedIndexPath:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "linearExposure",
-            available = "iOS 26.0, macCatalyst 26.0"
+            method = "collectionView(_:targetIndexPathForMoveOfItemFromOriginalIndexPath:atCurrentIndexPath:toProposedIndexPath:)"
         )
     )]
-    pub fn linear_exposure(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
-        let _ = since;
+    pub fn collection_view_target_index_path_for_move_of_item_from_original_index_path_at_current_index_path_to_proposed_index_path(
+        &self,
+        collection_view: &UiCollectionView,
+        original_index_path: &IndexPath,
+        current_index_path: &IndexPath,
+        proposed_index_path: &IndexPath,
+    ) -> IndexPath {
+        let _ = (
+            collection_view,
+            original_index_path,
+            current_index_path,
+            proposed_index_path,
+        );
         match self.absent {}
     }
-}
 
-impl UiColor {
-    /// `UIKit.UIColor.standardDynamicRange`.
+    /// `UIKit.UICollectionViewController.collectionView(_:targetContentOffsetForProposedContentOffset:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "standardDynamicRange",
-            available = "iOS 26.0, macCatalyst 26.0"
+            method = "collectionView(_:targetContentOffsetForProposedContentOffset:)"
         )
     )]
-    pub fn standard_dynamic_range(&self, since: SinceIos26_0Catalyst26_0) -> UiColor {
-        let _ = since;
+    pub fn collection_view_target_content_offset_for_proposed_content_offset(
+        &self,
+        collection_view: &UiCollectionView,
+        proposed_content_offset: CgPoint,
+    ) -> CgPoint {
+        let _ = (collection_view, proposed_content_offset);
         match self.absent {}
     }
 
-    /// `UIKit.UIColor.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UiColor> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.init(named:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(named:)"))]
-    pub fn with_named(platform: Platform, name: &str) -> Option<UiColor> {
-        let _ = name;
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.init(named:in:compatibleWith:)`.
+    /// `UIKit.UICollectionViewController.collectionView(_:canEditItemAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(named:in:compatibleWith:)")
+        rydshift_tool::apple(method = "collectionView(_:canEditItemAt:)")
     )]
-    pub fn with_named_in_compatible_with(
-        platform: Platform,
-        name: &str,
-        bundle: Option<&Bundle>,
-        trait_collection: Option<&UiTraitCollection>,
-    ) -> Option<UiColor> {
-        let _ = (name, bundle, trait_collection);
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.resolvedColor(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resolvedColor(with:)"))]
-    pub fn resolved_color(&self, trait_collection: &UiTraitCollection) -> UiColor {
-        let _ = trait_collection;
+    pub fn collection_view_can_edit_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (collection_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UIColor.withProminence(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withProminence(_:)"))]
-    pub fn with_prominence(&self, prominence: UiColorProminence) -> UiColor {
-        let _ = prominence;
+    /// `UIKit.UICollectionViewController.collectionView(_:shouldSpringLoadItemAt:with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:shouldSpringLoadItemAt:with:)")
+    )]
+    pub fn collection_view_should_spring_load_item_at_with(
+        &self,
+        collection_view: &UiCollectionView,
+        index_path: &IndexPath,
+        context: &AnyUiSpringLoadedInteractionContext,
+    ) -> bool {
+        let _ = (collection_view, index_path, context);
         match self.absent {}
     }
 
-    /// `UIKit.UIColor.prominence`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prominence"))]
-    pub fn prominence(&self) -> UiColorProminence {
+    /// `UIKit.UICollectionViewController.collectionView(_:shouldBeginMultipleSelectionInteractionAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "collectionView(_:shouldBeginMultipleSelectionInteractionAt:)"
+        )
+    )]
+    pub fn collection_view_should_begin_multiple_selection_interaction_at(
+        &self,
+        collection_view: &UiCollectionView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (collection_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UIColor.systemRed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemRed"))]
-    pub fn system_red(platform: Platform) -> UiColor {
-        platform.never()
+    /// `UIKit.UICollectionViewController.collectionView(_:didBeginMultipleSelectionInteractionAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:didBeginMultipleSelectionInteractionAt:)")
+    )]
+    pub fn collection_view_did_begin_multiple_selection_interaction_at(
+        &self,
+        collection_view: &UiCollectionView,
+        index_path: &IndexPath,
+    ) {
+        let _ = (collection_view, index_path);
+        match self.absent {}
     }
 
-    /// `UIKit.UIColor.systemGreen`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGreen"))]
-    pub fn system_green(platform: Platform) -> UiColor {
-        platform.never()
+    /// `UIKit.UICollectionViewController.collectionViewDidEndMultipleSelectionInteraction(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionViewDidEndMultipleSelectionInteraction(_:)")
+    )]
+    pub fn collection_view_did_end_multiple_selection_interaction(
+        &self,
+        collection_view: &UiCollectionView,
+    ) {
+        let _ = collection_view;
+        match self.absent {}
     }
 
-    /// `UIKit.UIColor.systemBlue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemBlue"))]
-    pub fn system_blue(platform: Platform) -> UiColor {
-        platform.never()
+    /// `UIKit.UICollectionViewController.collectionView(_:contextMenuConfigurationForItemsAt:point:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "collectionView(_:contextMenuConfigurationForItemsAt:point:)"
+        )
+    )]
+    pub fn collection_view_context_menu_configuration_for_items_at_point(
+        &self,
+        collection_view: &UiCollectionView,
+        index_paths: &[&IndexPath],
+        point: CgPoint,
+    ) -> Option<UiContextMenuConfiguration> {
+        let _ = (collection_view, index_paths, point);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewController.collectionView(_:contextMenuConfiguration:highlightPreviewForItemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "collectionView(_:contextMenuConfiguration:highlightPreviewForItemAt:)"
+        )
+    )]
+    pub fn collection_view_context_menu_configuration_highlight_preview_for_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        configuration: &UiContextMenuConfiguration,
+        index_path: &IndexPath,
+    ) -> Option<UiTargetedPreview> {
+        let _ = (collection_view, configuration, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewController.collectionView(_:contextMenuConfiguration:dismissalPreviewForItemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "collectionView(_:contextMenuConfiguration:dismissalPreviewForItemAt:)"
+        )
+    )]
+    pub fn collection_view_context_menu_configuration_dismissal_preview_for_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        configuration: &UiContextMenuConfiguration,
+        index_path: &IndexPath,
+    ) -> Option<UiTargetedPreview> {
+        let _ = (collection_view, configuration, index_path);
+        match self.absent {}
     }
 }

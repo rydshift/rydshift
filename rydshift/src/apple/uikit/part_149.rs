@@ -3,225 +3,222 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiDocumentViewControllerLaunchOptions {
-    /// `UIKit.UIDocumentViewController.LaunchOptions.documentTargetView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentTargetView"))]
-    pub fn document_target_view(&self) -> Option<UiView> {
+impl UiContentUnavailableConfiguration {
+    /// `UIKit.UIContentUnavailableConfiguration.empty()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "empty()"))]
+    pub fn empty(platform: Platform) -> UiContentUnavailableConfiguration {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.loading()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "loading()"))]
+    pub fn loading(platform: Platform) -> UiContentUnavailableConfiguration {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.search()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "search()"))]
+    pub fn search(platform: Platform) -> UiContentUnavailableConfiguration {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<UiImage> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.documentTargetView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentTargetView", set))]
-    pub fn set_document_target_view(&self, value: Option<&UiView>) {
+    /// Sets `UIKit.UIContentUnavailableConfiguration.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&mut self, value: Option<&UiImage>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentViewController.LaunchOptions.foregroundAccessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "foregroundAccessoryView"))]
-    pub fn foreground_accessory_view(&self) -> Option<UiView> {
+    /// `UIKit.UIContentUnavailableConfiguration.imageProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageProperties"))]
+    pub fn image_properties(&self) -> UiContentUnavailableConfigurationImageProperties {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.foregroundAccessoryView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "foregroundAccessoryView", set)
-    )]
-    pub fn set_foreground_accessory_view(&self, value: Option<&UiView>) {
+    /// Sets `UIKit.UIContentUnavailableConfiguration.imageProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageProperties", set))]
+    pub fn set_image_properties(
+        &mut self,
+        value: &UiContentUnavailableConfigurationImageProperties,
+    ) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentViewController.LaunchOptions.backgroundAccessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundAccessoryView"))]
-    pub fn background_accessory_view(&self) -> Option<UiView> {
+    /// `UIKit.UIContentUnavailableConfiguration.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
+    pub fn text(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.backgroundAccessoryView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "backgroundAccessoryView", set)
-    )]
-    pub fn set_background_accessory_view(&self, value: Option<&UiView>) {
+    /// Sets `UIKit.UIContentUnavailableConfiguration.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text", set))]
+    pub fn set_text(&mut self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentViewController.LaunchOptions.createDocumentAction(withIntent:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "createDocumentAction(withIntent:)")
-    )]
-    pub fn create_document_action(main: MainThread, intent: &UiDocumentCreationIntent) -> UiAction {
-        let _ = intent;
-        main.never()
-    }
-
-    /// `UIKit.UIDocumentViewController.LaunchOptions.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiDocumentViewControllerLaunchOptions {
-        main.never()
-    }
-}
-
-/// `UIKit.UIDragInteraction`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIDragInteraction", main_actor)
-)]
-pub struct UiDragInteraction {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiDragInteraction {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `UIKit.UIContentUnavailableConfiguration.attributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText"))]
+    pub fn attributed_text(&self) -> Option<NsAttributedString> {
         match self.absent {}
     }
 }
 
-impl UiDragInteraction {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIDragInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiDragInteraction> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiDragInteraction) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiDragInteraction {
-    /// `UIKit.UIDragInteraction.allowsSimultaneousRecognitionDuringLift`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsSimultaneousRecognitionDuringLift")
-    )]
-    pub fn allows_simultaneous_recognition_during_lift(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDragInteraction.allowsSimultaneousRecognitionDuringLift`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsSimultaneousRecognitionDuringLift", set)
-    )]
-    pub fn set_allows_simultaneous_recognition_during_lift(&self, value: bool) {
+impl UiContentUnavailableConfiguration {
+    /// Sets `UIKit.UIContentUnavailableConfiguration.attributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText", set))]
+    pub fn set_attributed_text(&mut self, value: Option<&NsAttributedString>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIDragInteraction.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
+    /// `UIKit.UIContentUnavailableConfiguration.textProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textProperties"))]
+    pub fn text_properties(&self) -> UiContentUnavailableConfigurationTextProperties {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDragInteraction.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
+    /// Sets `UIKit.UIContentUnavailableConfiguration.textProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textProperties", set))]
+    pub fn set_text_properties(&mut self, value: &UiContentUnavailableConfigurationTextProperties) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIDragInteraction.isEnabledByDefault`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isEnabledByDefault"))]
-    pub fn is_enabled_by_default(main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// `UIKit.UIDragInteraction.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> Option<UiView> {
+    /// `UIKit.UIContentUnavailableConfiguration.secondaryText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryText"))]
+    pub fn secondary_text(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UIDragInteraction.willMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(to:)"))]
-    pub fn will_move(&self, view: Option<&UiView>) {
-        let _ = view;
+    /// Sets `UIKit.UIContentUnavailableConfiguration.secondaryText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryText", set))]
+    pub fn set_secondary_text(&mut self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIDragInteraction.didMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(to:)"))]
-    pub fn did_move(&self, view: Option<&UiView>) {
-        let _ = view;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIDragItem`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIDragItem", main_actor))]
-pub struct UiDragItem {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiDragItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiDragItem {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UIContentUnavailableConfiguration.secondaryAttributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryAttributedText"))]
+    pub fn secondary_attributed_text(&self) -> Option<NsAttributedString> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIDragItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiDragItem> {
-        let _ = object;
-        None
+    /// Sets `UIKit.UIContentUnavailableConfiguration.secondaryAttributedText`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "secondaryAttributedText", set)
+    )]
+    pub fn set_secondary_attributed_text(&mut self, value: Option<&NsAttributedString>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiDragItem) -> bool {
-        let _ = other;
+    /// `UIKit.UIContentUnavailableConfiguration.secondaryTextProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryTextProperties"))]
+    pub fn secondary_text_properties(&self) -> UiContentUnavailableConfigurationTextProperties {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.secondaryTextProperties`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "secondaryTextProperties", set)
+    )]
+    pub fn set_secondary_text_properties(
+        &mut self,
+        value: &UiContentUnavailableConfigurationTextProperties,
+    ) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.button`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "button"))]
+    pub fn button(&self) -> UiButtonConfiguration {
         match self.absent {}
     }
 }
 
-impl UiDragItem {
-    /// `UIKit.UIDragItem.init(itemProvider:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(itemProvider:)"))]
-    pub fn with_item_provider(main: MainThread, item_provider: &NsItemProvider) -> UiDragItem {
-        let _ = item_provider;
-        main.never()
-    }
-
-    /// `UIKit.UIDragItem.itemProvider`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemProvider"))]
-    pub fn item_provider(&self) -> NsItemProvider {
+impl UiContentUnavailableConfiguration {
+    /// Sets `UIKit.UIContentUnavailableConfiguration.button`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "button", set))]
+    pub fn set_button(&mut self, value: &UiButtonConfiguration) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIDragItem.setNeedsDropPreviewUpdate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsDropPreviewUpdate()"))]
-    pub fn set_needs_drop_preview_update(&self) {
+    /// `UIKit.UIContentUnavailableConfiguration.buttonProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonProperties"))]
+    pub fn button_properties(&self) -> UiContentUnavailableConfigurationButtonProperties {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.buttonProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonProperties", set))]
+    pub fn set_button_properties(
+        &mut self,
+        value: &UiContentUnavailableConfigurationButtonProperties,
+    ) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.secondaryButton`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryButton"))]
+    pub fn secondary_button(&self) -> UiButtonConfiguration {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.secondaryButton`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryButton", set))]
+    pub fn set_secondary_button(&mut self, value: &UiButtonConfiguration) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.secondaryButtonProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryButtonProperties"))]
+    pub fn secondary_button_properties(&self) -> UiContentUnavailableConfigurationButtonProperties {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.secondaryButtonProperties`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "secondaryButtonProperties", set)
+    )]
+    pub fn set_secondary_button_properties(
+        &mut self,
+        value: &UiContentUnavailableConfigurationButtonProperties,
+    ) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
+    pub fn alignment(&self) -> UiContentUnavailableConfigurationAlignment {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
+    pub fn set_alignment(&mut self, value: UiContentUnavailableConfigurationAlignment) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.directionalLayoutMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "directionalLayoutMargins"))]
+    pub fn directional_layout_margins(&self) -> NsDirectionalEdgeInsets {
         match self.absent {}
     }
 }

@@ -3,202 +3,222 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiButtonConfiguration {
-    /// Sets `UIKit.UIButton.Configuration.attributedSubtitle`.
+impl UiBarButtonItemGroup {
+    /// `UIKit.UIBarButtonItemGroup.fixedGroup(representativeItem:items:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "attributedSubtitle", set, main_actor)
+        rydshift_tool::apple(static_method = "fixedGroup(representativeItem:items:)")
     )]
-    pub fn set_attributed_subtitle(&mut self, main: MainThread, value: Option<&AttributedString>) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.subtitleTextAttributesTransformer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "subtitleTextAttributesTransformer", main_actor)
-    )]
-    pub fn subtitle_text_attributes_transformer(
-        &self,
+    pub fn fixed_group(
         main: MainThread,
-    ) -> Option<UiConfigurationTextAttributesTransformer> {
+        representative_item: Option<&UiBarButtonItem>,
+        items: &[&UiBarButtonItem],
+    ) -> UiBarButtonItemGroup {
+        let _ = (representative_item, items);
         main.never()
     }
 
-    /// Sets `UIKit.UIButton.Configuration.subtitleTextAttributesTransformer`.
+    /// `UIKit.UIBarButtonItemGroup.movableGroup(customizationIdentifier:representativeItem:items:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "subtitleTextAttributesTransformer", set, main_actor)
+        rydshift_tool::apple(
+            static_method = "movableGroup(customizationIdentifier:representativeItem:items:)"
+        )
     )]
-    pub fn set_subtitle_text_attributes_transformer(
-        &mut self,
+    pub fn movable_group(
         main: MainThread,
-        value: Option<&UiConfigurationTextAttributesTransformer>,
-    ) {
-        let _ = value;
+        customization_identifier: &str,
+        representative_item: Option<&UiBarButtonItem>,
+        items: &[&UiBarButtonItem],
+    ) -> UiBarButtonItemGroup {
+        let _ = (customization_identifier, representative_item, items);
         main.never()
     }
 
-    /// `UIKit.UIButton.Configuration.indicator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indicator", main_actor))]
-    pub fn indicator(&self, main: MainThread) -> UiButtonConfigurationIndicator {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.indicator`.
+    /// `UIKit.UIBarButtonItemGroup.optionalGroup(customizationIdentifier:isInDefaultCustomization:representativeItem:items:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "indicator", set, main_actor)
+        rydshift_tool::apple(
+            static_method = "optionalGroup(customizationIdentifier:isInDefaultCustomization:representativeItem:items:)"
+        )
     )]
-    pub fn set_indicator(&mut self, main: MainThread, value: UiButtonConfigurationIndicator) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.indicatorColorTransformer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "indicatorColorTransformer", main_actor)
-    )]
-    pub fn indicator_color_transformer(
-        &self,
+    pub fn optional_group(
         main: MainThread,
-    ) -> Option<UiConfigurationColorTransformer> {
+        customization_identifier: &str,
+        is_in_default_customization: bool,
+        representative_item: Option<&UiBarButtonItem>,
+        items: &[&UiBarButtonItem],
+    ) -> UiBarButtonItemGroup {
+        let _ = (
+            customization_identifier,
+            is_in_default_customization,
+            representative_item,
+            items,
+        );
         main.never()
     }
 
-    /// Sets `UIKit.UIButton.Configuration.indicatorColorTransformer`.
+    /// `UIKit.UIBarButtonItemGroup.init(barButtonItems:representativeItem:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "indicatorColorTransformer", set, main_actor)
+        rydshift_tool::apple(init = "init(barButtonItems:representativeItem:)")
     )]
-    pub fn set_indicator_color_transformer(
-        &mut self,
+    pub fn with_bar_button_items_representative_item(
         main: MainThread,
-        value: Option<&UiConfigurationColorTransformer>,
-    ) {
-        let _ = value;
+        bar_button_items: &[&UiBarButtonItem],
+        representative_item: Option<&UiBarButtonItem>,
+    ) -> UiBarButtonItemGroup {
+        let _ = (bar_button_items, representative_item);
         main.never()
     }
 
-    /// `UIKit.UIButton.Configuration.contentInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInsets", main_actor))]
-    pub fn content_insets(&self, main: MainThread) -> NsDirectionalEdgeInsets {
+    /// `UIKit.UIBarButtonItemGroup.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiBarButtonItemGroup> {
+        let _ = coder;
         main.never()
     }
 
-    /// Sets `UIKit.UIButton.Configuration.contentInsets`.
+    /// `UIKit.UIBarButtonItemGroup.fixedSpace()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "contentInsets", set, main_actor)
+        rydshift_tool::apple(
+            static_method = "fixedSpace()",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn set_content_insets(&mut self, main: MainThread, value: &NsDirectionalEdgeInsets) {
-        let _ = value;
+    pub fn fixed_space(main: MainThread, since: SinceIos26_0Catalyst26_0) -> UiBarButtonItemGroup {
+        let _ = since;
         main.never()
     }
 
-    /// `UIKit.UIButton.Configuration.setDefaultContentInsets()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setDefaultContentInsets()", main_actor)
-    )]
-    pub fn set_default_content_insets(&mut self, main: MainThread) {
-        main.never()
+    /// `UIKit.UIBarButtonItemGroup.barButtonItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barButtonItems"))]
+    pub fn bar_button_items(&self) -> Vec<UiBarButtonItem> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItemGroup.barButtonItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barButtonItems", set))]
+    pub fn set_bar_button_items(&self, value: &[&UiBarButtonItem]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItemGroup.representativeItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representativeItem"))]
+    pub fn representative_item(&self) -> Option<UiBarButtonItem> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItemGroup.representativeItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representativeItem", set))]
+    pub fn set_representative_item(&self, value: Option<&UiBarButtonItem>) {
+        let _ = value;
+        match self.absent {}
     }
 }
 
-impl UiButtonConfiguration {
-    /// `UIKit.UIButton.Configuration.imagePlacement`.
+impl UiBarButtonItemGroup {
+    /// `UIKit.UIBarButtonItemGroup.isDisplayingRepresentativeItem`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "imagePlacement", main_actor)
+        rydshift_tool::apple(property = "isDisplayingRepresentativeItem")
     )]
-    pub fn image_placement(&self, main: MainThread) -> NsDirectionalRectEdge {
-        main.never()
+    pub fn is_displaying_representative_item(&self) -> bool {
+        match self.absent {}
     }
 
-    /// Sets `UIKit.UIButton.Configuration.imagePlacement`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "imagePlacement", set, main_actor)
-    )]
-    pub fn set_image_placement(&mut self, main: MainThread, value: &NsDirectionalRectEdge) {
+    /// `UIKit.UIBarButtonItemGroup.alwaysAvailable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alwaysAvailable"))]
+    pub fn always_available(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItemGroup.alwaysAvailable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alwaysAvailable", set))]
+    pub fn set_always_available(&self, value: bool) {
         let _ = value;
-        main.never()
+        match self.absent {}
     }
 
-    /// `UIKit.UIButton.Configuration.imagePadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imagePadding", main_actor))]
-    pub fn image_padding(&self, main: MainThread) -> f64 {
-        main.never()
+    /// `UIKit.UIBarButtonItemGroup.menuRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuRepresentation"))]
+    pub fn menu_representation(&self) -> Option<UiMenuElement> {
+        match self.absent {}
     }
 
-    /// Sets `UIKit.UIButton.Configuration.imagePadding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "imagePadding", set, main_actor)
-    )]
-    pub fn set_image_padding(&mut self, main: MainThread, value: f64) {
+    /// Sets `UIKit.UIBarButtonItemGroup.menuRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuRepresentation", set))]
+    pub fn set_menu_representation(&self, value: Option<&UiMenuElement>) {
         let _ = value;
-        main.never()
+        match self.absent {}
     }
 
-    /// `UIKit.UIButton.Configuration.titlePadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titlePadding", main_actor))]
-    pub fn title_padding(&self, main: MainThread) -> f64 {
-        main.never()
+    /// `UIKit.UIBarButtonItemGroup.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
+        match self.absent {}
     }
 
-    /// Sets `UIKit.UIButton.Configuration.titlePadding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titlePadding", set, main_actor)
-    )]
-    pub fn set_title_padding(&mut self, main: MainThread, value: f64) {
+    /// Sets `UIKit.UIBarButtonItemGroup.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&self, value: bool) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItemGroup.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiBarButtonItemGroup {
         main.never()
     }
 
-    /// `UIKit.UIButton.Configuration.titleAlignment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titleAlignment", main_actor)
-    )]
-    pub fn title_alignment(&self, main: MainThread) -> UiButtonConfigurationTitleAlignment {
-        main.never()
+    /// `UIKit.UIBarButtonItemGroup.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIBarButtonItemStateAppearance`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIBarButtonItemStateAppearance", main_actor)
+)]
+pub struct UiBarButtonItemStateAppearance {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiBarButtonItemStateAppearance {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiBarButtonItemStateAppearance {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// Sets `UIKit.UIButton.Configuration.titleAlignment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titleAlignment", set, main_actor)
-    )]
-    pub fn set_title_alignment(
-        &mut self,
-        main: MainThread,
-        value: UiButtonConfigurationTitleAlignment,
-    ) {
-        let _ = value;
-        main.never()
+    /// The value, where `object` is a `UIKit.UIBarButtonItemStateAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiBarButtonItemStateAppearance> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIButton.Configuration.automaticallyUpdateForSelection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyUpdateForSelection", main_actor)
-    )]
-    pub fn automatically_update_for_selection(&self, main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.automaticallyUpdateForSelection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyUpdateForSelection", set, main_actor)
-    )]
-    pub fn set_automatically_update_for_selection(&mut self, main: MainThread, value: bool) {
-        let _ = value;
-        main.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiBarButtonItemStateAppearance) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

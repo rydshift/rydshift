@@ -3,184 +3,194 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPrintPanel {
-    /// `AppKit.NSPrintPanel.accessoryControllers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryControllers"))]
-    pub fn accessory_controllers(&self) -> Vec<NsViewController> {
+impl NsPopUpButton {
+    /// `AppKit.NSPopUpButton.numberOfItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
+    pub fn number_of_items(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.options`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "options"))]
-    pub fn options(&self) -> NsPrintPanelOptions {
+    /// `AppKit.NSPopUpButton.index(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
+    pub fn index_(&self, item: &NsMenuItem) -> isize {
+        let _ = item;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPrintPanel.options`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "options", set))]
-    pub fn set_options(&self, value: &NsPrintPanelOptions) {
-        let _ = value;
+    /// `AppKit.NSPopUpButton.indexOfItem(withTitle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withTitle:)"))]
+    pub fn index_of_item_with_title(&self, title: &str) -> isize {
+        let _ = title;
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.setDefaultButtonTitle(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDefaultButtonTitle(_:)"))]
-    pub fn set_default_button_title(&self, default_button_title: Option<&str>) {
-        let _ = default_button_title;
+    /// `AppKit.NSPopUpButton.indexOfItem(withTag:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withTag:)"))]
+    pub fn index_of_item_with_tag(&self, tag: isize) -> isize {
+        let _ = tag;
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.defaultButtonTitle()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "defaultButtonTitle()"))]
-    pub fn default_button_title(&self) -> Option<String> {
+    /// `AppKit.NSPopUpButton.indexOfItem(withRepresentedObject:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "indexOfItem(withRepresentedObject:)")
+    )]
+    pub fn index_of_item_with_represented_object(&self, obj: Option<&NsObject>) -> isize {
+        let _ = obj;
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.jobStyleHint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "jobStyleHint"))]
-    pub fn job_style_hint(&self) -> Option<NsPrintPanelJobStyleHint> {
+    /// `AppKit.NSPopUpButton.item(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(at:)"))]
+    pub fn item_at(&self, index: isize) -> Option<NsMenuItem> {
+        let _ = index;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPrintPanel.jobStyleHint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "jobStyleHint", set))]
-    pub fn set_job_style_hint(&self, value: Option<&NsPrintPanelJobStyleHint>) {
-        let _ = value;
+    /// `AppKit.NSPopUpButton.item(withTitle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(withTitle:)"))]
+    pub fn item_with_title(&self, title: &str) -> Option<NsMenuItem> {
+        let _ = title;
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.runModal(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runModal(with:)"))]
-    pub fn run_modal_with(&self, print_info: &NsPrintInfo) -> isize {
-        let _ = print_info;
+    /// `AppKit.NSPopUpButton.lastItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastItem"))]
+    pub fn last_item(&self) -> Option<NsMenuItem> {
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.runModal()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runModal()"))]
-    pub fn run_modal(&self) -> isize {
+    /// `AppKit.NSPopUpButton.select(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "select(_:)"))]
+    pub fn select(&self, item: Option<&NsMenuItem>) {
+        let _ = item;
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.printInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo"))]
-    pub fn print_info(&self) -> NsPrintInfo {
+    /// `AppKit.NSPopUpButton.selectItem(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectItem(at:)"))]
+    pub fn select_item_at(&self, index: isize) {
+        let _ = index;
         match self.absent {}
     }
 }
 
-impl NsPrintPanel {
-    /// `AppKit.NSPrintPanel.init()`.
+impl NsPopUpButton {
+    /// `AppKit.NSPopUpButton.selectItem(withTitle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectItem(withTitle:)"))]
+    pub fn select_item_with_title(&self, title: &str) {
+        let _ = title;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.selectItem(withTag:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectItem(withTag:)"))]
+    pub fn select_item_with_tag(&self, tag: isize) -> bool {
+        let _ = tag;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.setTitle(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTitle(_:)"))]
+    pub fn set_title(&self, string: &str) {
+        let _ = string;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.selectedItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItem"))]
+    pub fn selected_item(&self) -> Option<NsMenuItem> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.indexOfSelectedItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexOfSelectedItem"))]
+    pub fn index_of_selected_item(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.synchronizeTitleAndSelectedItem()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "synchronizeTitleAndSelectedItem()")
+    )]
+    pub fn synchronize_title_and_selected_item(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.itemTitle(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "itemTitle(at:)"))]
+    pub fn item_title(&self, index: isize) -> String {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.itemTitles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemTitles"))]
+    pub fn item_titles(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.titleOfSelectedItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleOfSelectedItem"))]
+    pub fn title_of_selected_item(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.selectedTag()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectedTag()"))]
+    pub fn selected_tag(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+impl NsPopUpButton {
+    /// `AppKit.NSPopUpButton.willPopUpNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willPopUpNotification")
+    )]
+    pub fn will_pop_up_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSPopUpButton.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsPopUpButton {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSPopUpButton.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsPopUpButton> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSPopUpButton.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsPrintPanel {
+    pub fn new(main: MainThread) -> NsPopUpButton {
         main.never()
     }
 }
 
-/// `AppKit.NSPrintPanel.AccessorySummaryKey`.
+/// `AppKit.NSPopUpButton.ArrowPosition`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSPrintPanel.AccessorySummaryKey")
+    rydshift_tool::apple(raw = "AppKit.NSPopUpButton.ArrowPosition")
 )]
-pub struct NsPrintPanelAccessorySummaryKey {
-    pub(crate) absent: Absent,
-}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsPopUpButtonArrowPosition(pub usize);
 
-impl Clone for NsPrintPanelAccessorySummaryKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
+impl NsPopUpButtonArrowPosition {
+    /// `AppKit.NSPopUpButton.ArrowPosition.noArrow`.
+    pub const NO_ARROW: NsPopUpButtonArrowPosition = NsPopUpButtonArrowPosition(0);
 
-impl NsPrintPanelAccessorySummaryKey {
-    /// `AppKit.NSPrintPanel.AccessorySummaryKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsPrintPanelAccessorySummaryKey {
-        let _ = raw_value;
-        main.never()
-    }
+    /// `AppKit.NSPopUpButton.ArrowPosition.arrowAtCenter`.
+    pub const ARROW_AT_CENTER: NsPopUpButtonArrowPosition = NsPopUpButtonArrowPosition(1);
 
-    /// `AppKit.NSPrintPanel.AccessorySummaryKey.itemName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "itemName", main_actor)
-    )]
-    pub fn item_name(main: MainThread) -> NsPrintPanelAccessorySummaryKey {
-        main.never()
-    }
-
-    /// `AppKit.NSPrintPanel.AccessorySummaryKey.itemDescription`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "itemDescription", main_actor)
-    )]
-    pub fn item_description(main: MainThread) -> NsPrintPanelAccessorySummaryKey {
-        main.never()
-    }
-}
-
-/// `AppKit.NSPrintPanel.JobStyleHint`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSPrintPanel.JobStyleHint")
-)]
-pub struct NsPrintPanelJobStyleHint {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsPrintPanelJobStyleHint {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsPrintPanelJobStyleHint {
-    /// `AppKit.NSPrintPanel.JobStyleHint.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsPrintPanelJobStyleHint {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `AppKit.NSPrintPanel.JobStyleHint.photo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "photo", main_actor))]
-    pub fn photo(main: MainThread) -> NsPrintPanelJobStyleHint {
-        main.never()
-    }
-
-    /// `AppKit.NSPrintPanel.JobStyleHint.allPresets`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "allPresets", main_actor)
-    )]
-    pub fn all_presets(main: MainThread) -> NsPrintPanelJobStyleHint {
-        main.never()
-    }
-
-    /// `AppKit.NSPrintPanel.JobStyleHint.noPresets`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "noPresets", main_actor)
-    )]
-    pub fn no_presets(main: MainThread) -> NsPrintPanelJobStyleHint {
-        main.never()
-    }
-}
-
-/// `AppKit.NSPrintPanel.Options`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSPrintPanel.Options")
-)]
-pub struct NsPrintPanelOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsPrintPanelOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
+    /// `AppKit.NSPopUpButton.ArrowPosition.arrowAtBottom`.
+    pub const ARROW_AT_BOTTOM: NsPopUpButtonArrowPosition = NsPopUpButtonArrowPosition(2);
 }

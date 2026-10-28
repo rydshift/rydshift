@@ -3,79 +3,117 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsRulerMarker {
-    /// Sets `AppKit.NSRulerMarker.isMovable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMovable", set))]
-    pub fn set_is_movable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+impl NsPopoverBehavior {
+    /// `AppKit.NSPopover.Behavior.applicationDefined`.
+    pub const APPLICATION_DEFINED: NsPopoverBehavior = NsPopoverBehavior(0);
 
-    /// `AppKit.NSRulerMarker.isRemovable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRemovable"))]
-    pub fn is_removable(&self) -> bool {
-        match self.absent {}
-    }
+    /// `AppKit.NSPopover.Behavior.transient`.
+    pub const TRANSIENT: NsPopoverBehavior = NsPopoverBehavior(1);
 
-    /// Sets `AppKit.NSRulerMarker.isRemovable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRemovable", set))]
-    pub fn set_is_removable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSPopover.Behavior.semitransient`.
+    pub const SEMITRANSIENT: NsPopoverBehavior = NsPopoverBehavior(2);
+}
 
-    /// `AppKit.NSRulerMarker.isDragging`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDragging"))]
-    pub fn is_dragging(&self) -> bool {
-        match self.absent {}
-    }
+/// `AppKit.NSPopover.CloseReason`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSPopover.CloseReason")
+)]
+pub struct NsPopoverCloseReason {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSRulerMarker.imageRectInRuler`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageRectInRuler"))]
-    pub fn image_rect_in_ruler(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerMarker.thicknessRequiredInRuler`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "thicknessRequiredInRuler"))]
-    pub fn thickness_required_in_ruler(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerMarker.draw(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(_:)"))]
-    pub fn draw(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerMarker.trackMouse(with:adding:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "trackMouse(with:adding:)"))]
-    pub fn track_mouse(&self, mouse_down_event: &NsEvent, is_adding: bool) -> bool {
-        let _ = (mouse_down_event, is_adding);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerMarker.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+impl Clone for NsPopoverCloseReason {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-/// `AppKit.NSRulerView`.
+impl NsPopoverCloseReason {
+    /// `AppKit.NSPopover.CloseReason.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsPopoverCloseReason {
+        let _ = raw_value;
+        main.never()
+    }
+
+    /// `AppKit.NSPopover.CloseReason.standard`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "standard", main_actor)
+    )]
+    pub fn standard(main: MainThread) -> NsPopoverCloseReason {
+        main.never()
+    }
+
+    /// `AppKit.NSPopover.CloseReason.detachToWindow`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "detachToWindow", main_actor)
+    )]
+    pub fn detach_to_window(main: MainThread) -> NsPopoverCloseReason {
+        main.never()
+    }
+}
+
+/// `any AppKit.NSPopoverDelegate`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSPopoverDelegate"))]
+pub struct AnyNsPopoverDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsPopoverDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsPopoverDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsPopoverDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsPopoverDelegate {
+    /// An object that conforms to `AppKit.NSPopoverDelegate` by `value`'s impl of `NsPopoverDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsPopoverDelegate>(main: MainThread, value: T) -> AnyNsPopoverDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `AppKit.NSPopoverDelegate`, which a type conforms to through an adapter: `AnyNsPopoverDelegate::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSPopoverDelegate"))]
+pub trait NsPopoverDelegate: Sized + 'static {
+    optional_requirement!("detachableWindow(for:)" fn detachable_window(&self, main: MainThread, popover: NsPopover) -> Option<NsWindow>);
+    optional_requirement!("popoverDidClose(_:)" fn popover_did_close(&self, main: MainThread, notification: Notification));
+    optional_requirement!("popoverDidDetach(_:)" fn popover_did_detach(&self, main: MainThread, popover: NsPopover));
+    optional_requirement!("popoverDidShow(_:)" fn popover_did_show(&self, main: MainThread, notification: Notification));
+    optional_requirement!("popoverShouldClose(_:)" fn popover_should_close(&self, main: MainThread, popover: NsPopover) -> bool);
+    optional_requirement!("popoverShouldDetach(_:)" fn popover_should_detach(&self, main: MainThread, popover: NsPopover) -> bool);
+    optional_requirement!("popoverWillClose(_:)" fn popover_will_close(&self, main: MainThread, notification: Notification));
+    optional_requirement!("popoverWillShow(_:)" fn popover_will_show(&self, main: MainThread, notification: Notification));
+}
+
+/// `AppKit.NSPopoverTouchBarItem`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSRulerView", main_actor)
+    rydshift_tool::apple(class = "AppKit.NSPopoverTouchBarItem", main_actor)
 )]
-pub struct NsRulerView {
+pub struct NsPopoverTouchBarItem {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for NsRulerView {
+impl Clone for NsPopoverTouchBarItem {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -83,16 +121,10 @@ impl Clone for NsRulerView {
     }
 }
 
-impl NsRulerView {
-    /// The value as a `AppKit.NSView`, a class it descends from.
+impl NsPopoverTouchBarItem {
+    /// The value as a `AppKit.NSTouchBarItem`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+    pub fn as_ns_touch_bar_item(&self) -> NsTouchBarItem {
         match self.absent {}
     }
 
@@ -102,106 +134,17 @@ impl NsRulerView {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSRulerView`.
+    /// The value, where `object` is a `AppKit.NSPopoverTouchBarItem`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsRulerView> {
+    pub fn downcast(object: &NsObject) -> Option<NsPopoverTouchBarItem> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsRulerView) -> bool {
+    pub fn identical(&self, other: &NsPopoverTouchBarItem) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsRulerView {
-    /// `AppKit.NSRulerView.registerUnit(withName:abbreviation:unitToPointsConversionFactor:stepUpCycle:stepDownCycle:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "registerUnit(withName:abbreviation:unitToPointsConversionFactor:stepUpCycle:stepDownCycle:)"
-        )
-    )]
-    pub fn register_unit(
-        main: MainThread,
-        unit_name: &NsRulerViewUnitName,
-        abbreviation: &str,
-        conversion_factor: f64,
-        step_up_cycle: &[&NsNumber],
-        step_down_cycle: &[&NsNumber],
-    ) {
-        let _ = (
-            unit_name,
-            abbreviation,
-            conversion_factor,
-            step_up_cycle,
-            step_down_cycle,
-        );
-        main.never()
-    }
-
-    /// `AppKit.NSRulerView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsRulerView {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSRulerView.init(scrollView:orientation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(scrollView:orientation:)"))]
-    pub fn with_scroll_view_orientation(
-        main: MainThread,
-        scroll_view: Option<&NsScrollView>,
-        orientation: NsRulerViewOrientation,
-    ) -> NsRulerView {
-        let _ = (scroll_view, orientation);
-        main.never()
-    }
-
-    /// `AppKit.NSRulerView.scrollView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollView"))]
-    pub fn scroll_view(&self) -> Option<NsScrollView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSRulerView.scrollView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollView", set))]
-    pub fn set_scroll_view(&self, value: Option<&NsScrollView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.orientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation"))]
-    pub fn orientation(&self) -> NsRulerViewOrientation {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSRulerView.orientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation", set))]
-    pub fn set_orientation(&self, value: NsRulerViewOrientation) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.baselineLocation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baselineLocation"))]
-    pub fn baseline_location(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.requiredThickness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiredThickness"))]
-    pub fn required_thickness(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.ruleThickness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ruleThickness"))]
-    pub fn rule_thickness(&self) -> f64 {
         match self.absent {}
     }
 }

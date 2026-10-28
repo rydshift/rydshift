@@ -3,134 +3,210 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl XmlElement {
-    /// `Foundation.XMLElement.init(name:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(name:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_name(platform: Platform, name: &str) -> XmlElement {
-        let _ = name;
-        platform.never()
-    }
-
-    /// `Foundation.XMLElement.init(name:uri:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(name:uri:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_name_uri(platform: Platform, name: &str, uri: Option<&str>) -> XmlElement {
-        let _ = (name, uri);
-        platform.never()
-    }
-
-    /// `Foundation.XMLElement.init(name:stringValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(name:stringValue:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_name_string_value(
-        platform: Platform,
-        name: &str,
-        string: Option<&str>,
-    ) -> XmlElement {
-        let _ = (name, string);
-        platform.never()
-    }
-
-    /// `Foundation.XMLElement.init(xmlString:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(xmlString:)",
-            throws,
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_xml_string(platform: Platform, string: &str) -> Result<XmlElement, Error> {
-        let _ = string;
-        platform.never()
-    }
-
-    /// `Foundation.XMLElement.elements(forName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "elements(forName:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn elements_for_name(&self, name: &str) -> Vec<XmlElement> {
-        let _ = name;
+impl UrlSessionTask {
+    /// `Foundation.URLSessionTask.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
+    pub fn state(&self) -> UrlSessionTaskState {
         match self.absent {}
     }
 
-    /// `Foundation.XMLElement.elements(forLocalName:uri:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "elements(forLocalName:uri:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn elements_for_local_name_uri(
-        &self,
-        local_name: &str,
-        uri: Option<&str>,
-    ) -> Vec<XmlElement> {
-        let _ = (local_name, uri);
+    /// `Foundation.URLSessionTask.suspend()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "suspend()"))]
+    pub fn suspend(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.XMLElement.addAttribute(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "addAttribute(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn add_attribute(&self, attribute: &XmlNode) {
-        let _ = attribute;
+    /// `Foundation.URLSessionTask.resume()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resume()"))]
+    pub fn resume(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.XMLElement.removeAttribute(forName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "removeAttribute(forName:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn remove_attribute(&self, name: &str) {
-        let _ = name;
+    /// `Foundation.URLSessionTask.priority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "priority"))]
+    pub fn priority(&self) -> f32 {
         match self.absent {}
     }
 
-    /// `Foundation.XMLElement.attributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "attributes", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn attributes(&self) -> Option<Vec<XmlNode>> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.XMLElement.attributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "attributes",
-            set,
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn set_attributes(&self, value: Option<&[&XmlNode]>) {
+    /// Sets `Foundation.URLSessionTask.priority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "priority", set))]
+    pub fn set_priority(&self, value: f32) {
         let _ = value;
         match self.absent {}
     }
+
+    /// `Foundation.URLSessionTask.prefersIncrementalDelivery`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "prefersIncrementalDelivery")
+    )]
+    pub fn prefers_incremental_delivery(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionTask.prefersIncrementalDelivery`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "prefersIncrementalDelivery", set)
+    )]
+    pub fn set_prefers_incremental_delivery(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.defaultPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultPriority"))]
+    pub fn default_priority(platform: Platform) -> f32 {
+        platform.never()
+    }
+
+    /// `Foundation.URLSessionTask.lowPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lowPriority"))]
+    pub fn low_priority(platform: Platform) -> f32 {
+        platform.never()
+    }
+
+    /// `Foundation.URLSessionTask.highPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "highPriority"))]
+    pub fn high_priority(platform: Platform) -> f32 {
+        platform.never()
+    }
 }
+
+/// `any Foundation.URLSessionTaskDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "Foundation.URLSessionTaskDelegate")
+)]
+pub struct AnyUrlSessionTaskDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyUrlSessionTaskDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyUrlSessionTaskDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUrlSessionTaskDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUrlSessionTaskDelegate {
+    /// An object that conforms to `Foundation.URLSessionTaskDelegate` by `value`'s impl of `UrlSessionTaskDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UrlSessionTaskDelegate>(main: MainThread, value: T) -> AnyUrlSessionTaskDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `Foundation.URLSessionTaskDelegate`, which a type conforms to through an adapter: `AnyUrlSessionTaskDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "Foundation.URLSessionTaskDelegate")
+)]
+pub trait UrlSessionTaskDelegate: Sized + 'static {}
+
+/// `Foundation.URLSessionTaskMetrics`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.URLSessionTaskMetrics")
+)]
+pub struct UrlSessionTaskMetrics {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlSessionTaskMetrics {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UrlSessionTaskMetrics {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.URLSessionTaskMetrics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UrlSessionTaskMetrics> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UrlSessionTaskMetrics) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UrlSessionTaskMetrics {
+    /// `Foundation.URLSessionTaskMetrics.transactionMetrics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transactionMetrics"))]
+    pub fn transaction_metrics(&self) -> Vec<UrlSessionTaskTransactionMetrics> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTaskMetrics.taskInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "taskInterval"))]
+    pub fn task_interval(&self) -> DateInterval {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTaskMetrics.redirectCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redirectCount"))]
+    pub fn redirect_count(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.URLSessionTaskMetrics.DomainResolutionProtocol`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.URLSessionTaskMetrics.DomainResolutionProtocol")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UrlSessionTaskMetricsDomainResolutionProtocol(pub isize);
+
+impl UrlSessionTaskMetricsDomainResolutionProtocol {
+    /// `Foundation.URLSessionTaskMetrics.DomainResolutionProtocol.unknown`.
+    pub const UNKNOWN: UrlSessionTaskMetricsDomainResolutionProtocol =
+        UrlSessionTaskMetricsDomainResolutionProtocol(0);
+
+    /// `Foundation.URLSessionTaskMetrics.DomainResolutionProtocol.udp`.
+    pub const UDP: UrlSessionTaskMetricsDomainResolutionProtocol =
+        UrlSessionTaskMetricsDomainResolutionProtocol(1);
+
+    /// `Foundation.URLSessionTaskMetrics.DomainResolutionProtocol.tcp`.
+    pub const TCP: UrlSessionTaskMetricsDomainResolutionProtocol =
+        UrlSessionTaskMetricsDomainResolutionProtocol(2);
+
+    /// `Foundation.URLSessionTaskMetrics.DomainResolutionProtocol.tls`.
+    pub const TLS: UrlSessionTaskMetricsDomainResolutionProtocol =
+        UrlSessionTaskMetricsDomainResolutionProtocol(3);
+
+    /// `Foundation.URLSessionTaskMetrics.DomainResolutionProtocol.https`.
+    pub const HTTPS: UrlSessionTaskMetricsDomainResolutionProtocol =
+        UrlSessionTaskMetricsDomainResolutionProtocol(4);
+}
+
+/// `Foundation.URLSessionTaskMetrics.ResourceFetchType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.URLSessionTaskMetrics.ResourceFetchType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UrlSessionTaskMetricsResourceFetchType(pub isize);

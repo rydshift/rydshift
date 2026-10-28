@@ -3,270 +3,208 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCollectionViewController {
-    /// `UIKit.UICollectionViewController.collectionView(_:targetIndexPathForMoveOfItemFromOriginalIndexPath:atCurrentIndexPath:toProposedIndexPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "collectionView(_:targetIndexPathForMoveOfItemFromOriginalIndexPath:atCurrentIndexPath:toProposedIndexPath:)"
-        )
-    )]
-    pub fn collection_view_target_index_path_for_move_of_item_from_original_index_path_at_current_index_path_to_proposed_index_path(
-        &self,
-        collection_view: &UiCollectionView,
-        original_index_path: &IndexPath,
-        current_index_path: &IndexPath,
-        proposed_index_path: &IndexPath,
-    ) -> IndexPath {
-        let _ = (
-            collection_view,
-            original_index_path,
-            current_index_path,
-            proposed_index_path,
-        );
+impl UiCellConfigurationState {
+    /// `UIKit.UICellConfigurationState.isPinned`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPinned"))]
+    pub fn is_pinned(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:targetContentOffsetForProposedContentOffset:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "collectionView(_:targetContentOffsetForProposedContentOffset:)"
-        )
-    )]
-    pub fn collection_view_target_content_offset_for_proposed_content_offset(
-        &self,
-        collection_view: &UiCollectionView,
-        proposed_content_offset: CgPoint,
-    ) -> CgPoint {
-        let _ = (collection_view, proposed_content_offset);
+    /// Sets `UIKit.UICellConfigurationState.isPinned`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPinned", set))]
+    pub fn set_is_pinned(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:canEditItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:canEditItemAt:)")
-    )]
-    pub fn collection_view_can_edit_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (collection_view, index_path);
+    /// `UIKit.UICellConfigurationState.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
+    pub fn is_editing(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:shouldBeginMultipleSelectionInteractionAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "collectionView(_:shouldBeginMultipleSelectionInteractionAt:)"
-        )
-    )]
-    pub fn collection_view_should_begin_multiple_selection_interaction_at(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (collection_view, index_path);
+    /// Sets `UIKit.UICellConfigurationState.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing", set))]
+    pub fn set_is_editing(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:didBeginMultipleSelectionInteractionAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:didBeginMultipleSelectionInteractionAt:)")
-    )]
-    pub fn collection_view_did_begin_multiple_selection_interaction_at(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-    ) {
-        let _ = (collection_view, index_path);
+    /// `UIKit.UICellConfigurationState.isExpanded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExpanded"))]
+    pub fn is_expanded(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionViewDidEndMultipleSelectionInteraction(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionViewDidEndMultipleSelectionInteraction(_:)")
-    )]
-    pub fn collection_view_did_end_multiple_selection_interaction(
-        &self,
-        collection_view: &UiCollectionView,
-    ) {
-        let _ = collection_view;
+    /// Sets `UIKit.UICellConfigurationState.isExpanded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExpanded", set))]
+    pub fn set_is_expanded(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:contextMenuConfigurationForItemsAt:point:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "collectionView(_:contextMenuConfigurationForItemsAt:point:)"
-        )
-    )]
-    pub fn collection_view_context_menu_configuration_for_items_at_point(
-        &self,
-        collection_view: &UiCollectionView,
-        index_paths: &[&IndexPath],
-        point: CgPoint,
-    ) -> Option<UiContextMenuConfiguration> {
-        let _ = (collection_view, index_paths, point);
+    /// `UIKit.UICellConfigurationState.isSwiped`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSwiped"))]
+    pub fn is_swiped(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:contextMenuConfiguration:highlightPreviewForItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "collectionView(_:contextMenuConfiguration:highlightPreviewForItemAt:)"
-        )
-    )]
-    pub fn collection_view_context_menu_configuration_highlight_preview_for_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        configuration: &UiContextMenuConfiguration,
-        index_path: &IndexPath,
-    ) -> Option<UiTargetedPreview> {
-        let _ = (collection_view, configuration, index_path);
+    /// Sets `UIKit.UICellConfigurationState.isSwiped`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSwiped", set))]
+    pub fn set_is_swiped(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:contextMenuConfiguration:dismissalPreviewForItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "collectionView(_:contextMenuConfiguration:dismissalPreviewForItemAt:)"
-        )
-    )]
-    pub fn collection_view_context_menu_configuration_dismissal_preview_for_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        configuration: &UiContextMenuConfiguration,
-        index_path: &IndexPath,
-    ) -> Option<UiTargetedPreview> {
-        let _ = (collection_view, configuration, index_path);
+    /// `UIKit.UICellConfigurationState.isReordering`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReordering"))]
+    pub fn is_reordering(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:sceneActivationConfigurationForItemAt:point:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "collectionView(_:sceneActivationConfigurationForItemAt:point:)"
-        )
-    )]
-    pub fn collection_view_scene_activation_configuration_for_item_at_point(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-        point: CgPoint,
-    ) -> Option<UiWindowSceneActivationConfiguration> {
-        let _ = (collection_view, index_path, point);
+    /// Sets `UIKit.UICellConfigurationState.isReordering`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReordering", set))]
+    pub fn set_is_reordering(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiCollectionViewController {
-    /// `UIKit.UICollectionViewController.scrollViewDidScroll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollViewDidScroll(_:)"))]
-    pub fn scroll_view_did_scroll(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
+impl UiCellConfigurationState {
+    /// `UIKit.UICellConfigurationState.cellDragState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDragState"))]
+    pub fn cell_drag_state(&self) -> UiCellConfigurationStateDragState {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.scrollViewDidZoom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollViewDidZoom(_:)"))]
-    pub fn scroll_view_did_zoom(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
+    /// Sets `UIKit.UICellConfigurationState.cellDragState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDragState", set))]
+    pub fn set_cell_drag_state(&mut self, value: UiCellConfigurationStateDragState) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.scrollViewWillBeginDragging(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewWillBeginDragging(_:)")
-    )]
-    pub fn scroll_view_will_begin_dragging(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
+    /// `UIKit.UICellConfigurationState.cellDropState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDropState"))]
+    pub fn cell_drop_state(&self) -> UiCellConfigurationStateDropState {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.scrollViewDidEndDragging(_:willDecelerate:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidEndDragging(_:willDecelerate:)")
-    )]
-    pub fn scroll_view_did_end_dragging(&self, scroll_view: &UiScrollView, decelerate: bool) {
-        let _ = (scroll_view, decelerate);
+    /// Sets `UIKit.UICellConfigurationState.cellDropState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDropState", set))]
+    pub fn set_cell_drop_state(&mut self, value: UiCellConfigurationStateDropState) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.scrollViewWillBeginDecelerating(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewWillBeginDecelerating(_:)")
-    )]
-    pub fn scroll_view_will_begin_decelerating(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
+    /// `UIKit.UICellConfigurationState.init(traitCollection:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(traitCollection:)"))]
+    pub fn with_trait_collection(
+        platform: Platform,
+        trait_collection: &UiTraitCollection,
+    ) -> UiCellConfigurationState {
+        let _ = trait_collection;
+        platform.never()
+    }
+
+    /// `UIKit.UICellConfigurationState.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.scrollViewDidEndDecelerating(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidEndDecelerating(_:)")
-    )]
-    pub fn scroll_view_did_end_decelerating(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
+    /// `UIKit.UICellConfigurationState.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.scrollViewDidEndScrollingAnimation(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidEndScrollingAnimation(_:)")
-    )]
-    pub fn scroll_view_did_end_scrolling_animation(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
+    /// `UIKit.UICellConfigurationState.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UICellConfigurationState.DragState`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UICellConfigurationState.DragState")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiCellConfigurationStateDragState {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "lifting"))]
+    Lifting,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "dragging"))]
+    Dragging,
+}
+
+/// `UIKit.UICellConfigurationState.DropState`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UICellConfigurationState.DropState")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiCellConfigurationStateDropState {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "notTargeted"))]
+    NotTargeted,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "targeted"))]
+    Targeted,
+}
+
+/// `UIKit.UICloudSharingController`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UICloudSharingController", main_actor)
+)]
+pub struct UiCloudSharingController {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiCloudSharingController {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiCloudSharingController {
+    /// The value as a `UIKit.UIViewController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view_controller(&self) -> UiViewController {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.viewForZooming(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewForZooming(in:)"))]
-    pub fn view_for_zooming(&self, scroll_view: &UiScrollView) -> Option<UiView> {
-        let _ = scroll_view;
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.scrollViewWillBeginZooming(_:with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewWillBeginZooming(_:with:)")
-    )]
-    pub fn scroll_view_will_begin_zooming(
-        &self,
-        scroll_view: &UiScrollView,
-        view: Option<&UiView>,
-    ) {
-        let _ = (scroll_view, view);
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.scrollViewDidEndZooming(_:with:atScale:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidEndZooming(_:with:atScale:)")
-    )]
-    pub fn scroll_view_did_end_zooming(
-        &self,
-        scroll_view: &UiScrollView,
-        view: Option<&UiView>,
-        scale: f64,
-    ) {
-        let _ = (scroll_view, view, scale);
+    /// The value, where `object` is a `UIKit.UICloudSharingController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiCloudSharingController> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiCloudSharingController) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

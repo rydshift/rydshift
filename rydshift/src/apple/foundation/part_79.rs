@@ -3,250 +3,219 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Locale {
-    /// `Foundation.Locale.autoupdatingCurrent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "autoupdatingCurrent")
-    )]
-    pub fn autoupdating_current(platform: Platform) -> Locale {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> Locale {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.init(identifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
-    pub fn with_identifier(platform: Platform, identifier: &str) -> Locale {
-        let _ = identifier;
-        platform.never()
-    }
-
-    /// `Foundation.Locale.init(components:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(components:)"))]
-    pub fn with_components(platform: Platform, components: &LocaleComponents) -> Locale {
-        let _ = components;
-        platform.never()
-    }
-
-    /// `Foundation.Locale.init(languageComponents:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(languageComponents:)"))]
-    pub fn with_language_components(
-        platform: Platform,
-        language_components: &LocaleLanguageComponents,
-    ) -> Locale {
-        let _ = language_components;
-        platform.never()
-    }
-
-    /// `Foundation.Locale.init(languageCode:script:languageRegion:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(languageCode:script:languageRegion:)")
-    )]
-    pub fn with_language_code_script_language_region(
-        platform: Platform,
-        language_code: Option<&LocaleLanguageCode>,
-        script: Option<&LocaleScript>,
-        language_region: Option<&LocaleRegion>,
-    ) -> Locale {
-        let _ = (language_code, script, language_region);
-        platform.never()
-    }
-
-    /// `Foundation.Locale.localizedString(forIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "localizedString(forIdentifier:)")
-    )]
-    pub fn localized_string_for_identifier(&self, identifier: &str) -> Option<String> {
-        let _ = identifier;
+impl LengthFormatter {
+    /// `Foundation.LengthFormatter.numberFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberFormatter"))]
+    pub fn number_formatter(&self) -> Option<NumberFormatter> {
         match self.absent {}
     }
 
-    /// `Foundation.Locale.localizedString(forLanguageCode:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "localizedString(forLanguageCode:)")
-    )]
-    pub fn localized_string_for_language_code(&self, language_code: &str) -> Option<String> {
-        let _ = language_code;
+    /// Sets `Foundation.LengthFormatter.numberFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberFormatter", set))]
+    pub fn set_number_formatter(&self, value: Option<&NumberFormatter>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Locale.localizedString(forRegionCode:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "localizedString(forRegionCode:)")
-    )]
-    pub fn localized_string_for_region_code(&self, region_code: &str) -> Option<String> {
-        let _ = region_code;
+    /// `Foundation.LengthFormatter.unitStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitStyle"))]
+    pub fn unit_style(&self) -> FormatterUnitStyle {
         match self.absent {}
     }
 
-    /// `Foundation.Locale.localizedString(forScriptCode:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "localizedString(forScriptCode:)")
-    )]
-    pub fn localized_string_for_script_code(&self, script_code: &str) -> Option<String> {
-        let _ = script_code;
+    /// Sets `Foundation.LengthFormatter.unitStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitStyle", set))]
+    pub fn set_unit_style(&self, value: FormatterUnitStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.LengthFormatter.isForPersonHeightUse`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isForPersonHeightUse"))]
+    pub fn is_for_person_height_use(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.LengthFormatter.isForPersonHeightUse`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isForPersonHeightUse", set))]
+    pub fn set_is_for_person_height_use(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.LengthFormatter.string(fromValue:unit:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(fromValue:unit:)"))]
+    pub fn string_from_value_unit(&self, value: f64, unit: LengthFormatterUnit) -> String {
+        let _ = (value, unit);
+        match self.absent {}
+    }
+
+    /// `Foundation.LengthFormatter.string(fromMeters:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(fromMeters:)"))]
+    pub fn string_from_meters(&self, number_in_meters: f64) -> String {
+        let _ = number_in_meters;
+        match self.absent {}
+    }
+
+    /// `Foundation.LengthFormatter.unitString(fromValue:unit:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unitString(fromValue:unit:)"))]
+    pub fn unit_string(&self, value: f64, unit: LengthFormatterUnit) -> String {
+        let _ = (value, unit);
+        match self.absent {}
+    }
+
+    /// `Foundation.LengthFormatter.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<LengthFormatter> {
+        let _ = coder;
+        platform.never()
+    }
+}
+
+impl LengthFormatter {
+    /// `Foundation.LengthFormatter.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> LengthFormatter {
+        platform.never()
+    }
+}
+
+/// `Foundation.LengthFormatter.Unit`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.LengthFormatter.Unit")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct LengthFormatterUnit(pub isize);
+
+impl LengthFormatterUnit {
+    /// `Foundation.LengthFormatter.Unit.millimeter`.
+    pub const MILLIMETER: LengthFormatterUnit = LengthFormatterUnit(8);
+
+    /// `Foundation.LengthFormatter.Unit.centimeter`.
+    pub const CENTIMETER: LengthFormatterUnit = LengthFormatterUnit(9);
+
+    /// `Foundation.LengthFormatter.Unit.meter`.
+    pub const METER: LengthFormatterUnit = LengthFormatterUnit(11);
+
+    /// `Foundation.LengthFormatter.Unit.kilometer`.
+    pub const KILOMETER: LengthFormatterUnit = LengthFormatterUnit(14);
+
+    /// `Foundation.LengthFormatter.Unit.inch`.
+    pub const INCH: LengthFormatterUnit = LengthFormatterUnit(1281);
+
+    /// `Foundation.LengthFormatter.Unit.foot`.
+    pub const FOOT: LengthFormatterUnit = LengthFormatterUnit(1282);
+
+    /// `Foundation.LengthFormatter.Unit.yard`.
+    pub const YARD: LengthFormatterUnit = LengthFormatterUnit(1283);
+
+    /// `Foundation.LengthFormatter.Unit.mile`.
+    pub const MILE: LengthFormatterUnit = LengthFormatterUnit(1284);
+}
+
+/// `Foundation.ListFormatter`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.ListFormatter"))]
+pub struct ListFormatter {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for ListFormatter {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl Locale {
-    /// `Foundation.Locale.localizedString(forVariantCode:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "localizedString(forVariantCode:)")
-    )]
-    pub fn localized_string_for_variant_code(&self, variant_code: &str) -> Option<String> {
-        let _ = variant_code;
+impl ListFormatter {
+    /// The value as a `Foundation.Formatter`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_formatter(&self) -> Formatter {
         match self.absent {}
     }
 
-    /// `Foundation.Locale.localizedString(forCurrencyCode:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "localizedString(forCurrencyCode:)")
-    )]
-    pub fn localized_string_for_currency_code(&self, currency_code: &str) -> Option<String> {
-        let _ = currency_code;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.Locale.localizedString(forCollationIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "localizedString(forCollationIdentifier:)")
-    )]
-    pub fn localized_string_for_collation_identifier(
-        &self,
-        collation_identifier: &str,
-    ) -> Option<String> {
-        let _ = collation_identifier;
-        match self.absent {}
+    /// The value, where `object` is a `Foundation.ListFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<ListFormatter> {
+        let _ = object;
+        None
     }
 
-    /// `Foundation.Locale.localizedString(forCollatorIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "localizedString(forCollatorIdentifier:)")
-    )]
-    pub fn localized_string_for_collator_identifier(
-        &self,
-        collator_identifier: &str,
-    ) -> Option<String> {
-        let _ = collator_identifier;
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.exemplarCharacterSet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exemplarCharacterSet"))]
-    pub fn exemplar_character_set(&self) -> Option<CharacterSet> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
-    pub fn calendar(&self) -> Calendar {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.decimalSeparator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decimalSeparator"))]
-    pub fn decimal_separator(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.groupingSeparator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingSeparator"))]
-    pub fn grouping_separator(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.currencySymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencySymbol"))]
-    pub fn currency_symbol(&self) -> Option<String> {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &ListFormatter) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl Locale {
-    /// `Foundation.Locale.collatorIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collatorIdentifier"))]
-    pub fn collator_identifier(&self) -> Option<String> {
+impl ListFormatter {
+    /// `Foundation.ListFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Option<Locale> {
         match self.absent {}
     }
 
-    /// `Foundation.Locale.quotationBeginDelimiter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "quotationBeginDelimiter"))]
-    pub fn quotation_begin_delimiter(&self) -> Option<String> {
+    /// Sets `Foundation.ListFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
+    pub fn set_locale(&self, value: Option<&Locale>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Locale.quotationEndDelimiter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "quotationEndDelimiter"))]
-    pub fn quotation_end_delimiter(&self) -> Option<String> {
+    /// `Foundation.ListFormatter.itemFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemFormatter"))]
+    pub fn item_formatter(&self) -> Option<Formatter> {
         match self.absent {}
     }
 
-    /// `Foundation.Locale.alternateQuotationBeginDelimiter`.
+    /// Sets `Foundation.ListFormatter.itemFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemFormatter", set))]
+    pub fn set_item_formatter(&self, value: Option<&Formatter>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.ListFormatter.localizedString(byJoining:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "alternateQuotationBeginDelimiter")
+        rydshift_tool::apple(static_method = "localizedString(byJoining:)")
     )]
-    pub fn alternate_quotation_begin_delimiter(&self) -> Option<String> {
+    pub fn localized_string(platform: Platform, strings: &[&str]) -> String {
+        let _ = strings;
+        platform.never()
+    }
+
+    /// `Foundation.ListFormatter.string(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:)"))]
+    pub fn string_from(&self, items: &[&NsObject]) -> Option<String> {
+        let _ = items;
         match self.absent {}
     }
 
-    /// `Foundation.Locale.alternateQuotationEndDelimiter`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "alternateQuotationEndDelimiter")
-    )]
-    pub fn alternate_quotation_end_delimiter(&self) -> Option<String> {
+    /// `Foundation.ListFormatter.string(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(for:)"))]
+    pub fn string_for(&self, obj: Option<&NsObject>) -> Option<String> {
+        let _ = obj;
         match self.absent {}
     }
 
-    /// `Foundation.Locale.measurementSystem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "measurementSystem"))]
-    pub fn measurement_system(&self) -> LocaleMeasurementSystem {
-        match self.absent {}
+    /// `Foundation.ListFormatter.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<ListFormatter> {
+        let _ = coder;
+        platform.never()
     }
 
-    /// `Foundation.Locale.currency`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currency"))]
-    pub fn currency(&self) -> Option<LocaleCurrency> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.numberingSystem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberingSystem"))]
-    pub fn numbering_system(&self) -> LocaleNumberingSystem {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.availableNumberingSystems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availableNumberingSystems"))]
-    pub fn available_numbering_systems(&self) -> Vec<LocaleNumberingSystem> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.firstDayOfWeek`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstDayOfWeek"))]
-    pub fn first_day_of_week(&self) -> LocaleWeekday {
-        match self.absent {}
+    /// `Foundation.ListFormatter.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> ListFormatter {
+        platform.never()
     }
 }

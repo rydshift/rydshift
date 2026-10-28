@@ -3,171 +3,163 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UnitArea {
-    /// `Foundation.UnitArea.squareMegameters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMegameters"))]
-    pub fn square_megameters(platform: Platform) -> UnitArea {
+impl StringTransform {
+    /// `Foundation.StringTransform.toLatin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toLatin"))]
+    pub fn to_latin(platform: Platform) -> StringTransform {
         platform.never()
     }
 
-    /// `Foundation.UnitArea.squareKilometers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareKilometers"))]
-    pub fn square_kilometers(platform: Platform) -> UnitArea {
+    /// `Foundation.StringTransform.mandarinToLatin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mandarinToLatin"))]
+    pub fn mandarin_to_latin(platform: Platform) -> StringTransform {
         platform.never()
     }
 
-    /// `Foundation.UnitArea.squareMeters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMeters"))]
-    pub fn square_meters(platform: Platform) -> UnitArea {
+    /// `Foundation.StringTransform.hiraganaToKatakana`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hiraganaToKatakana"))]
+    pub fn hiragana_to_katakana(platform: Platform) -> StringTransform {
         platform.never()
     }
 
-    /// `Foundation.UnitArea.squareCentimeters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareCentimeters"))]
-    pub fn square_centimeters(platform: Platform) -> UnitArea {
+    /// `Foundation.StringTransform.fullwidthToHalfwidth`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fullwidthToHalfwidth")
+    )]
+    pub fn fullwidth_to_halfwidth(platform: Platform) -> StringTransform {
         platform.never()
     }
 
-    /// `Foundation.UnitArea.squareMillimeters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMillimeters"))]
-    pub fn square_millimeters(platform: Platform) -> UnitArea {
+    /// `Foundation.StringTransform.toXMLHex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toXMLHex"))]
+    pub fn to_xml_hex(platform: Platform) -> StringTransform {
         platform.never()
     }
 
-    /// `Foundation.UnitArea.squareMicrometers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMicrometers"))]
-    pub fn square_micrometers(platform: Platform) -> UnitArea {
+    /// `Foundation.StringTransform.toUnicodeName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toUnicodeName"))]
+    pub fn to_unicode_name(platform: Platform) -> StringTransform {
         platform.never()
     }
 
-    /// `Foundation.UnitArea.squareNanometers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareNanometers"))]
-    pub fn square_nanometers(platform: Platform) -> UnitArea {
+    /// `Foundation.StringTransform.stripCombiningMarks`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "stripCombiningMarks")
+    )]
+    pub fn strip_combining_marks(platform: Platform) -> StringTransform {
         platform.never()
     }
 
-    /// `Foundation.UnitArea.squareInches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareInches"))]
-    pub fn square_inches(platform: Platform) -> UnitArea {
-        platform.never()
-    }
-
-    /// `Foundation.UnitArea.squareFeet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareFeet"))]
-    pub fn square_feet(platform: Platform) -> UnitArea {
-        platform.never()
-    }
-
-    /// `Foundation.UnitArea.squareYards`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareYards"))]
-    pub fn square_yards(platform: Platform) -> UnitArea {
+    /// `Foundation.StringTransform.stripDiacritics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "stripDiacritics"))]
+    pub fn strip_diacritics(platform: Platform) -> StringTransform {
         platform.never()
     }
 }
 
-impl UnitArea {
-    /// `Foundation.UnitArea.squareMiles`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMiles"))]
-    pub fn square_miles(platform: Platform) -> UnitArea {
-        platform.never()
-    }
-
-    /// `Foundation.UnitArea.acres`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "acres"))]
-    pub fn acres(platform: Platform) -> UnitArea {
-        platform.never()
-    }
-
-    /// `Foundation.UnitArea.ares`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ares"))]
-    pub fn ares(platform: Platform) -> UnitArea {
-        platform.never()
-    }
-
-    /// `Foundation.UnitArea.hectares`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hectares"))]
-    pub fn hectares(platform: Platform) -> UnitArea {
-        platform.never()
-    }
-
-    /// `Foundation.UnitArea.init(forLocale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
-    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitArea {
-        let _ = for_locale;
-        platform.never()
-    }
-
-    /// `Foundation.UnitArea.init(symbol:converter:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
-    pub fn with_symbol_converter(
-        platform: Platform,
-        symbol: &str,
-        converter: &UnitConverter,
-    ) -> UnitArea {
-        let _ = (symbol, converter);
-        platform.never()
-    }
-
-    /// `Foundation.UnitArea.init(symbol:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
-    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitArea {
-        let _ = symbol;
-        platform.never()
-    }
-
-    /// `Foundation.UnitArea.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitArea> {
-        let _ = coder;
-        platform.never()
-    }
-}
-
-/// `Foundation.UnitConcentrationMass`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.UnitConcentrationMass")
-)]
-pub struct UnitConcentrationMass {
+/// `Foundation.TermOfAddress`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.TermOfAddress"))]
+pub struct TermOfAddress {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UnitConcentrationMass {
+impl Clone for TermOfAddress {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UnitConcentrationMass {
-    /// The value as a `Foundation.Dimension`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_dimension(&self) -> Dimension {
+impl TermOfAddress {
+    /// `Foundation.TermOfAddress.language`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "language"))]
+    pub fn language(&self) -> Option<LocaleLanguage> {
         match self.absent {}
     }
 
-    /// The value as a `Foundation.Unit`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_unit(&self) -> Unit {
+    /// `Foundation.TermOfAddress.pronouns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pronouns"))]
+    pub fn pronouns(&self) -> Vec<MorphologyPronoun> {
         match self.absent {}
     }
 
+    /// `Foundation.TermOfAddress.neutral`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "neutral"))]
+    pub fn neutral(platform: Platform) -> TermOfAddress {
+        platform.never()
+    }
+
+    /// `Foundation.TermOfAddress.feminine`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "feminine"))]
+    pub fn feminine(platform: Platform) -> TermOfAddress {
+        platform.never()
+    }
+
+    /// `Foundation.TermOfAddress.masculine`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "masculine"))]
+    pub fn masculine(platform: Platform) -> TermOfAddress {
+        platform.never()
+    }
+
+    /// `Foundation.TermOfAddress.currentUser`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "currentUser"))]
+    pub fn current_user(platform: Platform) -> TermOfAddress {
+        platform.never()
+    }
+
+    /// `Foundation.TermOfAddress.localized(language:pronouns:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "localized(language:pronouns:)")
+    )]
+    pub fn localized(
+        platform: Platform,
+        language: &LocaleLanguage,
+        pronouns: &[&MorphologyPronoun],
+    ) -> TermOfAddress {
+        let _ = (language, pronouns);
+        platform.never()
+    }
+
+    /// `Foundation.TermOfAddress.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.Thread`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Thread"))]
+pub struct Thread {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for Thread {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl Thread {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.UnitConcentrationMass`.
+    /// The value, where `object` is a `Foundation.Thread`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UnitConcentrationMass> {
+    pub fn downcast(object: &NsObject) -> Option<Thread> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UnitConcentrationMass) -> bool {
+    pub fn identical(&self, other: &Thread) -> bool {
         let _ = other;
         match self.absent {}
     }

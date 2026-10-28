@@ -3,215 +3,210 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsExceptionName {
-    /// `Foundation.NSExceptionName.appKitIgnoredException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "appKitIgnoredException", module = "AppKit")
-    )]
-    pub fn app_kit_ignored_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+impl NsViewInvalidationsIntrinsicContentSize {
+    /// `AppKit.NSView.Invalidations.IntrinsicContentSize.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()", main_actor))]
+    pub fn new(main: MainThread) -> NsViewInvalidationsIntrinsicContentSize {
+        main.never()
     }
 
-    /// `Foundation.NSExceptionName.badComparisonException`.
+    /// `AppKit.NSView.Invalidations.IntrinsicContentSize.invalidate(view:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "badComparisonException", module = "AppKit")
+        rydshift_tool::apple(method = "invalidate(view:)", main_actor)
     )]
-    pub fn bad_comparison_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.imageCacheException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "imageCacheException", module = "AppKit")
-    )]
-    pub fn image_cache_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.nibLoadingException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "nibLoadingException", module = "AppKit")
-    )]
-    pub fn nib_loading_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.browserIllegalDelegateException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "browserIllegalDelegateException",
-            module = "AppKit"
-        )
-    )]
-    pub fn browser_illegal_delegate_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.printOperationExistsException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "printOperationExistsException", module = "AppKit")
-    )]
-    pub fn print_operation_exists_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    pub fn invalidate(&self, main: MainThread, view: &NsView) {
+        let _ = view;
+        main.never()
     }
 }
 
-impl NsIndexPath {
-    /// `Foundation.NSIndexPath.init(forItem:inSection:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(forItem:inSection:)", module = "AppKit")
-    )]
-    pub fn with_for_item_in_section(
-        platform: Platform,
-        item: isize,
-        section: isize,
-    ) -> NsIndexPath {
-        let _ = (item, section);
-        platform.never()
-    }
+/// `AppKit.NSView.Invalidations.Layout`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSView.Invalidations.Layout")
+)]
+pub struct NsViewInvalidationsLayout {
+    pub(crate) absent: Absent,
 }
 
-impl NsItemProvider {
-    /// `Foundation.NSItemProvider.sourceFrame`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sourceFrame", module = "AppKit")
-    )]
-    pub fn source_frame(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSItemProvider.containerFrame`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "containerFrame", module = "AppKit")
-    )]
-    pub fn container_frame(&self) -> CgRect {
+impl Clone for NsViewInvalidationsLayout {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsMutableAttributedString {
-    /// `Foundation.NSMutableAttributedString.fixFontAttribute(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fixFontAttribute(in:)", module = "AppKit")
-    )]
-    pub fn fix_font_attribute(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
+impl NsViewInvalidationsLayout {
+    /// `AppKit.NSView.Invalidations.Layout.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()", main_actor))]
+    pub fn new(main: MainThread) -> NsViewInvalidationsLayout {
+        main.never()
     }
 
-    /// `Foundation.NSMutableAttributedString.fixParagraphStyleAttribute(in:)`.
+    /// `AppKit.NSView.Invalidations.Layout.invalidate(view:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "fixParagraphStyleAttribute(in:)", module = "AppKit")
+        rydshift_tool::apple(method = "invalidate(view:)", main_actor)
     )]
-    pub fn fix_paragraph_style_attribute(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
+    pub fn invalidate(&self, main: MainThread, view: &NsView) {
+        let _ = view;
+        main.never()
     }
+}
 
-    /// `Foundation.NSMutableAttributedString.fixAttachmentAttribute(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fixAttachmentAttribute(in:)", module = "AppKit")
-    )]
-    pub fn fix_attachment_attribute(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
+/// `AppKit.NSView.Invalidations.RestorableState`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSView.Invalidations.RestorableState")
+)]
+pub struct NsViewInvalidationsRestorableState {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.NSMutableAttributedString.superscriptRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "superscriptRange(_:)", module = "AppKit")
-    )]
-    pub fn superscript_range(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.subscriptRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "subscriptRange(_:)", module = "AppKit")
-    )]
-    pub fn subscript_range(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.unscriptRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "unscriptRange(_:)", module = "AppKit")
-    )]
-    pub fn unscript_range(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.applyFontTraits(_:range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "applyFontTraits(_:range:)", module = "AppKit")
-    )]
-    pub fn apply_font_traits(&self, trait_mask: &NsFontTraitMask, range: NsRange) {
-        let _ = (trait_mask, range);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.setAlignment(_:range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAlignment(_:range:)", module = "AppKit")
-    )]
-    pub fn set_alignment(&self, alignment: NsTextAlignment, range: NsRange) {
-        let _ = (alignment, range);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.setBaseWritingDirection(_:range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setBaseWritingDirection(_:range:)", module = "AppKit")
-    )]
-    pub fn set_base_writing_direction(
-        &self,
-        writing_direction: NsWritingDirection,
-        range: NsRange,
-    ) {
-        let _ = (writing_direction, range);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.updateAttachments(fromPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "updateAttachments(fromPath:)", module = "AppKit")
-    )]
-    pub fn update_attachments(&self, path: &str) {
-        let _ = path;
+impl Clone for NsViewInvalidationsRestorableState {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsMutableAttributedString {
-    /// `Foundation.NSMutableAttributedString.init(attachment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(attachment:)"))]
-    pub fn with_attachment(
-        platform: Platform,
-        attachment: &NsTextAttachment,
-    ) -> NsMutableAttributedString {
-        let _ = attachment;
-        platform.never()
+impl NsViewInvalidationsRestorableState {
+    /// `AppKit.NSView.Invalidations.RestorableState.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()", main_actor))]
+    pub fn new(main: MainThread) -> NsViewInvalidationsRestorableState {
+        main.never()
     }
+
+    /// `AppKit.NSView.Invalidations.RestorableState.invalidate(view:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "invalidate(view:)", main_actor)
+    )]
+    pub fn invalidate(&self, main: MainThread, view: &NsView) {
+        let _ = view;
+        main.never()
+    }
+}
+
+/// `any AppKit.NSViewLayerContentScaleDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSViewLayerContentScaleDelegate")
+)]
+pub struct AnyNsViewLayerContentScaleDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsViewLayerContentScaleDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsViewLayerContentScaleDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsViewLayerContentScaleDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsViewLayerContentScaleDelegate {
+    /// An object that conforms to `AppKit.NSViewLayerContentScaleDelegate` by `value`'s impl of `NsViewLayerContentScaleDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsViewLayerContentScaleDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsViewLayerContentScaleDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `AppKit.NSViewLayerContentScaleDelegate`, which a type conforms to through an adapter: `AnyNsViewLayerContentScaleDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "AppKit.NSViewLayerContentScaleDelegate")
+)]
+pub trait NsViewLayerContentScaleDelegate: Sized + 'static {}
+
+/// `AppKit.NSView.LayerContentsPlacement`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSView.LayerContentsPlacement")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsViewLayerContentsPlacement(pub isize);
+
+impl NsViewLayerContentsPlacement {
+    /// `AppKit.NSView.LayerContentsPlacement.scaleAxesIndependently`.
+    pub const SCALE_AXES_INDEPENDENTLY: NsViewLayerContentsPlacement =
+        NsViewLayerContentsPlacement(0);
+
+    /// `AppKit.NSView.LayerContentsPlacement.scaleProportionallyToFit`.
+    pub const SCALE_PROPORTIONALLY_TO_FIT: NsViewLayerContentsPlacement =
+        NsViewLayerContentsPlacement(1);
+
+    /// `AppKit.NSView.LayerContentsPlacement.scaleProportionallyToFill`.
+    pub const SCALE_PROPORTIONALLY_TO_FILL: NsViewLayerContentsPlacement =
+        NsViewLayerContentsPlacement(2);
+
+    /// `AppKit.NSView.LayerContentsPlacement.center`.
+    pub const CENTER: NsViewLayerContentsPlacement = NsViewLayerContentsPlacement(3);
+
+    /// `AppKit.NSView.LayerContentsPlacement.top`.
+    pub const TOP: NsViewLayerContentsPlacement = NsViewLayerContentsPlacement(4);
+
+    /// `AppKit.NSView.LayerContentsPlacement.topRight`.
+    pub const TOP_RIGHT: NsViewLayerContentsPlacement = NsViewLayerContentsPlacement(5);
+
+    /// `AppKit.NSView.LayerContentsPlacement.right`.
+    pub const RIGHT: NsViewLayerContentsPlacement = NsViewLayerContentsPlacement(6);
+
+    /// `AppKit.NSView.LayerContentsPlacement.bottomRight`.
+    pub const BOTTOM_RIGHT: NsViewLayerContentsPlacement = NsViewLayerContentsPlacement(7);
+
+    /// `AppKit.NSView.LayerContentsPlacement.bottom`.
+    pub const BOTTOM: NsViewLayerContentsPlacement = NsViewLayerContentsPlacement(8);
+
+    /// `AppKit.NSView.LayerContentsPlacement.bottomLeft`.
+    pub const BOTTOM_LEFT: NsViewLayerContentsPlacement = NsViewLayerContentsPlacement(9);
+
+    /// `AppKit.NSView.LayerContentsPlacement.left`.
+    pub const LEFT: NsViewLayerContentsPlacement = NsViewLayerContentsPlacement(10);
+
+    /// `AppKit.NSView.LayerContentsPlacement.topLeft`.
+    pub const TOP_LEFT: NsViewLayerContentsPlacement = NsViewLayerContentsPlacement(11);
+}
+
+/// `AppKit.NSView.LayerContentsRedrawPolicy`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSView.LayerContentsRedrawPolicy")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsViewLayerContentsRedrawPolicy(pub isize);
+
+impl NsViewLayerContentsRedrawPolicy {
+    /// `AppKit.NSView.LayerContentsRedrawPolicy.never`.
+    pub const NEVER: NsViewLayerContentsRedrawPolicy = NsViewLayerContentsRedrawPolicy(0);
+
+    /// `AppKit.NSView.LayerContentsRedrawPolicy.onSetNeedsDisplay`.
+    pub const ON_SET_NEEDS_DISPLAY: NsViewLayerContentsRedrawPolicy =
+        NsViewLayerContentsRedrawPolicy(1);
+
+    /// `AppKit.NSView.LayerContentsRedrawPolicy.duringViewResize`.
+    pub const DURING_VIEW_RESIZE: NsViewLayerContentsRedrawPolicy =
+        NsViewLayerContentsRedrawPolicy(2);
+
+    /// `AppKit.NSView.LayerContentsRedrawPolicy.beforeViewResize`.
+    pub const BEFORE_VIEW_RESIZE: NsViewLayerContentsRedrawPolicy =
+        NsViewLayerContentsRedrawPolicy(3);
+
+    /// `AppKit.NSView.LayerContentsRedrawPolicy.crossfade`.
+    pub const CROSSFADE: NsViewLayerContentsRedrawPolicy = NsViewLayerContentsRedrawPolicy(4);
 }

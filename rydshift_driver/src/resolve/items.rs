@@ -315,6 +315,9 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
         Some(HostItem::Apple(AppleItem::Binding(binding))) => {
             body.apple_body(def_id.to_def_id(), binding, &params)
         }
+        Some(HostItem::Apple(AppleItem::Adapting(adapting))) => {
+            body.adapting_body(def_id.to_def_id(), adapting, &params)
+        }
         _ => body.expr(root),
     };
     let body = Box::new(body.finish(&params, value));

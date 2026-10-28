@@ -4,6 +4,76 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl DateFormatter {
+    /// Sets `Foundation.DateFormatter.dateFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateFormat", set))]
+    pub fn set_date_format(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateFormatter.dateStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateStyle"))]
+    pub fn date_style(&self) -> DateFormatterStyle {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateFormatter.dateStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateStyle", set))]
+    pub fn set_date_style(&self, value: DateFormatterStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateFormatter.timeStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeStyle"))]
+    pub fn time_style(&self) -> DateFormatterStyle {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateFormatter.timeStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeStyle", set))]
+    pub fn set_time_style(&self, value: DateFormatterStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Option<Locale> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
+    pub fn set_locale(&self, value: Option<&Locale>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateFormatter.generatesCalendarDates`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "generatesCalendarDates"))]
+    pub fn generates_calendar_dates(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateFormatter.generatesCalendarDates`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "generatesCalendarDates", set)
+    )]
+    pub fn set_generates_calendar_dates(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateFormatter.formatterBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatterBehavior"))]
+    pub fn formatter_behavior(&self) -> DateFormatterBehavior {
+        match self.absent {}
+    }
+}
+
+impl DateFormatter {
     /// Sets `Foundation.DateFormatter.formatterBehavior`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatterBehavior", set))]
     pub fn set_formatter_behavior(&self, value: DateFormatterBehavior) {
@@ -133,76 +203,6 @@ impl DateFormatter {
     /// `Foundation.DateFormatter.shortWeekdaySymbols`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "shortWeekdaySymbols"))]
     pub fn short_weekday_symbols(&self) -> Option<Vec<String>> {
-        match self.absent {}
-    }
-}
-
-impl DateFormatter {
-    /// Sets `Foundation.DateFormatter.shortWeekdaySymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shortWeekdaySymbols", set))]
-    pub fn set_short_weekday_symbols(&self, value: Option<&[&str]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateFormatter.amSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "amSymbol"))]
-    pub fn am_symbol(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateFormatter.amSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "amSymbol", set))]
-    pub fn set_am_symbol(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateFormatter.pmSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pmSymbol"))]
-    pub fn pm_symbol(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateFormatter.pmSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pmSymbol", set))]
-    pub fn set_pm_symbol(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateFormatter.longEraSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "longEraSymbols"))]
-    pub fn long_era_symbols(&self) -> Option<Vec<String>> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateFormatter.longEraSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "longEraSymbols", set))]
-    pub fn set_long_era_symbols(&self, value: Option<&[&str]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateFormatter.veryShortMonthSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "veryShortMonthSymbols"))]
-    pub fn very_short_month_symbols(&self) -> Option<Vec<String>> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateFormatter.veryShortMonthSymbols`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "veryShortMonthSymbols", set)
-    )]
-    pub fn set_very_short_month_symbols(&self, value: Option<&[&str]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateFormatter.standaloneMonthSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standaloneMonthSymbols"))]
-    pub fn standalone_month_symbols(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 }

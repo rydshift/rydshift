@@ -4,6 +4,116 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsLayoutManager {
+    /// `UIKit.NSLayoutManager.ensureLayout(forGlyphRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "ensureLayout(forGlyphRange:)")
+    )]
+    pub fn ensure_layout_for_glyph_range(&self, glyph_range: NsRange) {
+        let _ = glyph_range;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.ensureLayout(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ensureLayout(for:)"))]
+    pub fn ensure_layout_for(&self, container: &NsTextContainer) {
+        let _ = container;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.ensureLayout(forBoundingRect:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "ensureLayout(forBoundingRect:in:)")
+    )]
+    pub fn ensure_layout_for_bounding_rect_in(&self, bounds: CgRect, container: &NsTextContainer) {
+        let _ = (bounds, container);
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.numberOfGlyphs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfGlyphs"))]
+    pub fn number_of_glyphs(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.cgGlyph(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cgGlyph(at:)"))]
+    pub fn cg_glyph(&self, glyph_index: isize) -> u16 {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.isValidGlyphIndex(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isValidGlyphIndex(_:)"))]
+    pub fn is_valid_glyph_index(&self, glyph_index: isize) -> bool {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.propertyForGlyph(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "propertyForGlyph(at:)"))]
+    pub fn property_for_glyph(&self, glyph_index: isize) -> NsLayoutManagerGlyphProperty {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.characterIndexForGlyph(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterIndexForGlyph(at:)"))]
+    pub fn character_index_for_glyph(&self, glyph_index: isize) -> isize {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.glyphIndexForCharacter(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "glyphIndexForCharacter(at:)"))]
+    pub fn glyph_index_for_character(&self, char_index: isize) -> isize {
+        let _ = char_index;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.setTextContainer(_:forGlyphRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setTextContainer(_:forGlyphRange:)")
+    )]
+    pub fn set_text_container(&self, container: &NsTextContainer, glyph_range: NsRange) {
+        let _ = (container, glyph_range);
+        match self.absent {}
+    }
+}
+
+impl NsLayoutManager {
+    /// `UIKit.NSLayoutManager.setLineFragmentRect(_:forGlyphRange:usedRect:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setLineFragmentRect(_:forGlyphRange:usedRect:)")
+    )]
+    pub fn set_line_fragment_rect(
+        &self,
+        fragment_rect: CgRect,
+        glyph_range: NsRange,
+        used_rect: CgRect,
+    ) {
+        let _ = (fragment_rect, glyph_range, used_rect);
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.setExtraLineFragmentRect(_:usedRect:textContainer:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setExtraLineFragmentRect(_:usedRect:textContainer:)")
+    )]
+    pub fn set_extra_line_fragment_rect(
+        &self,
+        fragment_rect: CgRect,
+        used_rect: CgRect,
+        container: &NsTextContainer,
+    ) {
+        let _ = (fragment_rect, used_rect, container);
+        match self.absent {}
+    }
+
     /// `UIKit.NSLayoutManager.setLocation(_:forStartOfGlyphRange:)`.
     #[cfg_attr(
         rydshift,
@@ -66,122 +176,6 @@ impl NsLayoutManager {
     /// `UIKit.NSLayoutManager.extraLineFragmentRect`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "extraLineFragmentRect"))]
     pub fn extra_line_fragment_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.extraLineFragmentUsedRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "extraLineFragmentUsedRect"))]
-    pub fn extra_line_fragment_used_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.extraLineFragmentTextContainer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "extraLineFragmentTextContainer")
-    )]
-    pub fn extra_line_fragment_text_container(&self) -> Option<NsTextContainer> {
-        match self.absent {}
-    }
-}
-
-impl NsLayoutManager {
-    /// `UIKit.NSLayoutManager.location(forGlyphAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(forGlyphAt:)"))]
-    pub fn location(&self, glyph_index: isize) -> CgPoint {
-        let _ = glyph_index;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.notShownAttribute(forGlyphAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "notShownAttribute(forGlyphAt:)")
-    )]
-    pub fn not_shown_attribute(&self, glyph_index: isize) -> bool {
-        let _ = glyph_index;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.drawsOutsideLineFragment(forGlyphAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "drawsOutsideLineFragment(forGlyphAt:)")
-    )]
-    pub fn draws_outside_line_fragment(&self, glyph_index: isize) -> bool {
-        let _ = glyph_index;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.attachmentSize(forGlyphAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attachmentSize(forGlyphAt:)"))]
-    pub fn attachment_size(&self, glyph_index: isize) -> CgSize {
-        let _ = glyph_index;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.truncatedGlyphRange(inLineFragmentForGlyphAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "truncatedGlyphRange(inLineFragmentForGlyphAt:)")
-    )]
-    pub fn truncated_glyph_range(&self, glyph_index: isize) -> NsRange {
-        let _ = glyph_index;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.glyphRange(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "glyphRange(for:)"))]
-    pub fn glyph_range_for(&self, container: &NsTextContainer) -> NsRange {
-        let _ = container;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.range(ofNominallySpacedGlyphsContaining:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "range(ofNominallySpacedGlyphsContaining:)")
-    )]
-    pub fn range(&self, glyph_index: isize) -> NsRange {
-        let _ = glyph_index;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.boundingRect(forGlyphRange:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "boundingRect(forGlyphRange:in:)")
-    )]
-    pub fn bounding_rect(&self, glyph_range: NsRange, container: &NsTextContainer) -> CgRect {
-        let _ = (glyph_range, container);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.glyphRange(forBoundingRect:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "glyphRange(forBoundingRect:in:)")
-    )]
-    pub fn glyph_range_for_bounding_rect_in(
-        &self,
-        bounds: CgRect,
-        container: &NsTextContainer,
-    ) -> NsRange {
-        let _ = (bounds, container);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutManager.glyphRange(forBoundingRectWithoutAdditionalLayout:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "glyphRange(forBoundingRectWithoutAdditionalLayout:in:)")
-    )]
-    pub fn glyph_range_for_bounding_rect_without_additional_layout_in(
-        &self,
-        bounds: CgRect,
-        container: &NsTextContainer,
-    ) -> NsRange {
-        let _ = (bounds, container);
         match self.absent {}
     }
 }

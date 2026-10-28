@@ -3,212 +3,187 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMenu {
-    /// `AppKit.NSMenu.setAccessibilityFocusedWindow(_:)`.
+impl NsLayoutManager {
+    /// `AppKit.NSLayoutManager.setLineFragmentRect(_:forGlyphRange:usedRect:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityFocusedWindow(_:)")
+        rydshift_tool::apple(method = "setLineFragmentRect(_:forGlyphRange:usedRect:)")
     )]
-    pub fn set_accessibility_focused_window(
+    pub fn set_line_fragment_rect(
         &self,
-        accessibility_focused_window: Option<&NsObject>,
+        fragment_rect: CgRect,
+        glyph_range: NsRange,
+        used_rect: CgRect,
     ) {
-        let _ = accessibility_focused_window;
+        let _ = (fragment_rect, glyph_range, used_rect);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityWindows(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindows(_:)"))]
-    pub fn set_accessibility_windows(&self, accessibility_windows: Option<&[&NsObject]>) {
-        let _ = accessibility_windows;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityExtrasMenuBar(_:)`.
+    /// `AppKit.NSLayoutManager.setExtraLineFragmentRect(_:usedRect:textContainer:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityExtrasMenuBar(_:)")
+        rydshift_tool::apple(method = "setExtraLineFragmentRect(_:usedRect:textContainer:)")
     )]
-    pub fn set_accessibility_extras_menu_bar(
+    pub fn set_extra_line_fragment_rect(
         &self,
-        accessibility_extras_menu_bar: Option<&NsObject>,
+        fragment_rect: CgRect,
+        used_rect: CgRect,
+        container: &NsTextContainer,
     ) {
-        let _ = accessibility_extras_menu_bar;
+        let _ = (fragment_rect, used_rect, container);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityMenuBar(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMenuBar(_:)"))]
-    pub fn set_accessibility_menu_bar(&self, accessibility_menu_bar: Option<&NsObject>) {
-        let _ = accessibility_menu_bar;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityColumnTitles(_:)`.
+    /// `AppKit.NSLayoutManager.setLocation(_:forStartOfGlyphRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityColumnTitles(_:)")
+        rydshift_tool::apple(method = "setLocation(_:forStartOfGlyphRange:)")
     )]
-    pub fn set_accessibility_column_titles(
-        &self,
-        accessibility_column_titles: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_column_titles;
+    pub fn set_location(&self, location: CgPoint, glyph_range: NsRange) {
+        let _ = (location, glyph_range);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.isAccessibilityOrderedByRow()`.
+    /// `AppKit.NSLayoutManager.setNotShownAttribute(_:forGlyphAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "isAccessibilityOrderedByRow()")
+        rydshift_tool::apple(method = "setNotShownAttribute(_:forGlyphAt:)")
     )]
-    pub fn is_accessibility_ordered_by_row(&self) -> bool {
+    pub fn set_not_shown_attribute(&self, flag: bool, glyph_index: isize) {
+        let _ = (flag, glyph_index);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityOrderedByRow(_:)`.
+    /// `AppKit.NSLayoutManager.setDrawsOutsideLineFragment(_:forGlyphAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityOrderedByRow(_:)")
+        rydshift_tool::apple(method = "setDrawsOutsideLineFragment(_:forGlyphAt:)")
     )]
-    pub fn set_accessibility_ordered_by_row(&self, accessibility_ordered_by_row: bool) {
-        let _ = accessibility_ordered_by_row;
+    pub fn set_draws_outside_line_fragment(&self, flag: bool, glyph_index: isize) {
+        let _ = (flag, glyph_index);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.accessibilityHorizontalUnits()`.
+    /// `AppKit.NSLayoutManager.setAttachmentSize(_:forGlyphRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityHorizontalUnits()")
+        rydshift_tool::apple(method = "setAttachmentSize(_:forGlyphRange:)")
     )]
-    pub fn accessibility_horizontal_units(&self) -> NsAccessibilityUnits {
+    pub fn set_attachment_size(&self, attachment_size: CgSize, glyph_range: NsRange) {
+        let _ = (attachment_size, glyph_range);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityHorizontalUnits(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityHorizontalUnits(_:)")
-    )]
-    pub fn set_accessibility_horizontal_units(
-        &self,
-        accessibility_horizontal_units: NsAccessibilityUnits,
-    ) {
-        let _ = accessibility_horizontal_units;
+    /// `AppKit.NSLayoutManager.firstUnlaidCharacterIndex()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstUnlaidCharacterIndex()"))]
+    pub fn first_unlaid_character_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.accessibilityVerticalUnits()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityVerticalUnits()")
-    )]
-    pub fn accessibility_vertical_units(&self) -> NsAccessibilityUnits {
+    /// `AppKit.NSLayoutManager.firstUnlaidGlyphIndex()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstUnlaidGlyphIndex()"))]
+    pub fn first_unlaid_glyph_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.usedRect(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "usedRect(for:)"))]
+    pub fn used_rect(&self, container: &NsTextContainer) -> CgRect {
+        let _ = container;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.extraLineFragmentRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "extraLineFragmentRect"))]
+    pub fn extra_line_fragment_rect(&self) -> CgRect {
         match self.absent {}
     }
 }
 
-impl NsMenu {
-    /// `AppKit.NSMenu.setAccessibilityVerticalUnits(_:)`.
+impl NsLayoutManager {
+    /// `AppKit.NSLayoutManager.extraLineFragmentUsedRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "extraLineFragmentUsedRect"))]
+    pub fn extra_line_fragment_used_rect(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.extraLineFragmentTextContainer`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVerticalUnits(_:)")
+        rydshift_tool::apple(property = "extraLineFragmentTextContainer")
     )]
-    pub fn set_accessibility_vertical_units(
-        &self,
-        accessibility_vertical_units: NsAccessibilityUnits,
-    ) {
-        let _ = accessibility_vertical_units;
+    pub fn extra_line_fragment_text_container(&self) -> Option<NsTextContainer> {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.accessibilityHorizontalUnitDescription()`.
+    /// `AppKit.NSLayoutManager.location(forGlyphAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(forGlyphAt:)"))]
+    pub fn location(&self, glyph_index: isize) -> CgPoint {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.notShownAttribute(forGlyphAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityHorizontalUnitDescription()")
+        rydshift_tool::apple(method = "notShownAttribute(forGlyphAt:)")
     )]
-    pub fn accessibility_horizontal_unit_description(&self) -> Option<String> {
+    pub fn not_shown_attribute(&self, glyph_index: isize) -> bool {
+        let _ = glyph_index;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityHorizontalUnitDescription(_:)`.
+    /// `AppKit.NSLayoutManager.drawsOutsideLineFragment(forGlyphAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityHorizontalUnitDescription(_:)")
+        rydshift_tool::apple(method = "drawsOutsideLineFragment(forGlyphAt:)")
     )]
-    pub fn set_accessibility_horizontal_unit_description(
-        &self,
-        accessibility_horizontal_unit_description: Option<&str>,
-    ) {
-        let _ = accessibility_horizontal_unit_description;
+    pub fn draws_outside_line_fragment(&self, glyph_index: isize) -> bool {
+        let _ = glyph_index;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.accessibilityVerticalUnitDescription()`.
+    /// `AppKit.NSLayoutManager.attachmentSize(forGlyphAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attachmentSize(forGlyphAt:)"))]
+    pub fn attachment_size(&self, glyph_index: isize) -> CgSize {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.truncatedGlyphRange(inLineFragmentForGlyphAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityVerticalUnitDescription()")
+        rydshift_tool::apple(method = "truncatedGlyphRange(inLineFragmentForGlyphAt:)")
     )]
-    pub fn accessibility_vertical_unit_description(&self) -> Option<String> {
+    pub fn truncated_glyph_range(&self, glyph_index: isize) -> NsRange {
+        let _ = glyph_index;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityVerticalUnitDescription(_:)`.
+    /// `AppKit.NSLayoutManager.glyphRange(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "glyphRange(for:)"))]
+    pub fn glyph_range_for(&self, container: &NsTextContainer) -> NsRange {
+        let _ = container;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.range(ofNominallySpacedGlyphsContaining:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVerticalUnitDescription(_:)")
+        rydshift_tool::apple(method = "range(ofNominallySpacedGlyphsContaining:)")
     )]
-    pub fn set_accessibility_vertical_unit_description(
-        &self,
-        accessibility_vertical_unit_description: Option<&str>,
-    ) {
-        let _ = accessibility_vertical_unit_description;
+    pub fn range(&self, glyph_index: isize) -> NsRange {
+        let _ = glyph_index;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityHandles(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHandles(_:)"))]
-    pub fn set_accessibility_handles(&self, accessibility_handles: Option<&[&NsObject]>) {
-        let _ = accessibility_handles;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityWarningValue(_:)`.
+    /// `AppKit.NSLayoutManager.boundingRect(forGlyphRange:in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityWarningValue(_:)")
+        rydshift_tool::apple(method = "boundingRect(forGlyphRange:in:)")
     )]
-    pub fn set_accessibility_warning_value(&self, accessibility_warning_value: Option<&NsObject>) {
-        let _ = accessibility_warning_value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityCriticalValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCriticalValue(_:)")
-    )]
-    pub fn set_accessibility_critical_value(
-        &self,
-        accessibility_critical_value: Option<&NsObject>,
-    ) {
-        let _ = accessibility_critical_value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.isAccessibilityDisclosed()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityDisclosed()"))]
-    pub fn is_accessibility_disclosed(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityDisclosed(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosed(_:)")
-    )]
-    pub fn set_accessibility_disclosed(&self, accessibility_disclosed: bool) {
-        let _ = accessibility_disclosed;
+    pub fn bounding_rect(&self, glyph_range: NsRange, container: &NsTextContainer) -> CgRect {
+        let _ = (glyph_range, container);
         match self.absent {}
     }
 }

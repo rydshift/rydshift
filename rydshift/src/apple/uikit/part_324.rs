@@ -3,218 +3,198 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTableViewController {
-    /// `UIKit.UITableViewController.scrollViewDidScroll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollViewDidScroll(_:)"))]
-    pub fn scroll_view_did_scroll(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.scrollViewDidZoom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollViewDidZoom(_:)"))]
-    pub fn scroll_view_did_zoom(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.scrollViewWillBeginDragging(_:)`.
+impl UiSearchBar {
+    /// `UIKit.UISearchBar.searchFieldBackgroundImage(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "scrollViewWillBeginDragging(_:)")
+        rydshift_tool::apple(method = "searchFieldBackgroundImage(for:)")
     )]
-    pub fn scroll_view_will_begin_dragging(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
+    pub fn search_field_background_image(&self, state: UiControlState) -> Option<UiImage> {
+        let _ = state;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.scrollViewDidEndDragging(_:willDecelerate:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidEndDragging(_:willDecelerate:)")
-    )]
-    pub fn scroll_view_did_end_dragging(&self, scroll_view: &UiScrollView, decelerate: bool) {
-        let _ = (scroll_view, decelerate);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.scrollViewWillBeginDecelerating(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewWillBeginDecelerating(_:)")
-    )]
-    pub fn scroll_view_will_begin_decelerating(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.scrollViewDidEndDecelerating(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidEndDecelerating(_:)")
-    )]
-    pub fn scroll_view_did_end_decelerating(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.scrollViewDidEndScrollingAnimation(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidEndScrollingAnimation(_:)")
-    )]
-    pub fn scroll_view_did_end_scrolling_animation(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.viewForZooming(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewForZooming(in:)"))]
-    pub fn view_for_zooming(&self, scroll_view: &UiScrollView) -> Option<UiView> {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.scrollViewWillBeginZooming(_:with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewWillBeginZooming(_:with:)")
-    )]
-    pub fn scroll_view_will_begin_zooming(
+    /// `UIKit.UISearchBar.setImage(_:for:state:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setImage(_:for:state:)"))]
+    pub fn set_image(
         &self,
-        scroll_view: &UiScrollView,
-        view: Option<&UiView>,
+        icon_image: Option<&UiImage>,
+        icon: UiSearchBarIcon,
+        state: UiControlState,
     ) {
-        let _ = (scroll_view, view);
+        let _ = (icon_image, icon, state);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.scrollViewDidEndZooming(_:with:atScale:)`.
+    /// `UIKit.UISearchBar.image(for:state:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "image(for:state:)"))]
+    pub fn image(&self, icon: UiSearchBarIcon, state: UiControlState) -> Option<UiImage> {
+        let _ = (icon, state);
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.setScopeBarButtonBackgroundImage(_:for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "scrollViewDidEndZooming(_:with:atScale:)")
+        rydshift_tool::apple(method = "setScopeBarButtonBackgroundImage(_:for:)")
     )]
-    pub fn scroll_view_did_end_zooming(
+    pub fn set_scope_bar_button_background_image(
         &self,
-        scroll_view: &UiScrollView,
-        view: Option<&UiView>,
-        scale: f64,
+        background_image: Option<&UiImage>,
+        state: UiControlState,
     ) {
-        let _ = (scroll_view, view, scale);
+        let _ = (background_image, state);
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.scopeBarButtonBackgroundImage(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scopeBarButtonBackgroundImage(for:)")
+    )]
+    pub fn scope_bar_button_background_image(&self, state: UiControlState) -> Option<UiImage> {
+        let _ = state;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.setScopeBarButtonDividerImage(_:forLeftSegmentState:rightSegmentState:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "setScopeBarButtonDividerImage(_:forLeftSegmentState:rightSegmentState:)"
+        )
+    )]
+    pub fn set_scope_bar_button_divider_image(
+        &self,
+        divider_image: Option<&UiImage>,
+        left_state: UiControlState,
+        right_state: UiControlState,
+    ) {
+        let _ = (divider_image, left_state, right_state);
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.scopeBarButtonDividerImage(forLeftSegmentState:rightSegmentState:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "scopeBarButtonDividerImage(forLeftSegmentState:rightSegmentState:)"
+        )
+    )]
+    pub fn scope_bar_button_divider_image(
+        &self,
+        left_state: UiControlState,
+        right_state: UiControlState,
+    ) -> Option<UiImage> {
+        let _ = (left_state, right_state);
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.searchFieldBackgroundPositionAdjustment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "searchFieldBackgroundPositionAdjustment")
+    )]
+    pub fn search_field_background_position_adjustment(&self) -> UiOffset {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.searchFieldBackgroundPositionAdjustment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "searchFieldBackgroundPositionAdjustment", set)
+    )]
+    pub fn set_search_field_background_position_adjustment(&self, value: UiOffset) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.searchTextPositionAdjustment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "searchTextPositionAdjustment")
+    )]
+    pub fn search_text_position_adjustment(&self) -> UiOffset {
         match self.absent {}
     }
 }
 
-impl UiTableViewController {
-    /// `UIKit.UITableViewController.scrollViewShouldScrollToTop(_:)`.
+impl UiSearchBar {
+    /// Sets `UIKit.UISearchBar.searchTextPositionAdjustment`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "scrollViewShouldScrollToTop(_:)")
+        rydshift_tool::apple(property = "searchTextPositionAdjustment", set)
     )]
-    pub fn scroll_view_should_scroll_to_top(&self, scroll_view: &UiScrollView) -> bool {
-        let _ = scroll_view;
+    pub fn set_search_text_position_adjustment(&self, value: UiOffset) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.scrollViewDidScrollToTop(_:)`.
+    /// `UIKit.UISearchBar.setPositionAdjustment(_:for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "scrollViewDidScrollToTop(_:)")
+        rydshift_tool::apple(method = "setPositionAdjustment(_:for:)")
     )]
-    pub fn scroll_view_did_scroll_to_top(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
+    pub fn set_position_adjustment(&self, adjustment: UiOffset, icon: UiSearchBarIcon) {
+        let _ = (adjustment, icon);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.scrollViewDidChangeAdjustedContentInset(_:)`.
+    /// `UIKit.UISearchBar.positionAdjustment(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "positionAdjustment(for:)"))]
+    pub fn position_adjustment(&self, icon: UiSearchBarIcon) -> UiOffset {
+        let _ = icon;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.isLookToDictateEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLookToDictateEnabled"))]
+    pub fn is_look_to_dictate_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.isLookToDictateEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "scrollViewDidChangeAdjustedContentInset(_:)")
+        rydshift_tool::apple(property = "isLookToDictateEnabled", set)
     )]
-    pub fn scroll_view_did_change_adjusted_content_inset(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
+    pub fn set_is_look_to_dictate_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:numberOfRowsInSection:)`.
+    /// `UIKit.UISearchBar.barPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barPosition"))]
+    pub fn bar_position(&self) -> UiBarPosition {
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.autocapitalizationType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocapitalizationType"))]
+    pub fn autocapitalization_type(&self) -> UiTextAutocapitalizationType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.autocapitalizationType`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:numberOfRowsInSection:)")
+        rydshift_tool::apple(property = "autocapitalizationType", set)
     )]
-    pub fn table_view_number_of_rows_in_section(
-        &self,
-        table_view: &UiTableView,
-        section: isize,
-    ) -> isize {
-        let _ = (table_view, section);
+    pub fn set_autocapitalization_type(&self, value: UiTextAutocapitalizationType) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:cellForRowAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:cellForRowAt:)"))]
-    pub fn table_view_cell_for_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> UiTableViewCell {
-        let _ = (table_view, index_path);
+    /// `UIKit.UISearchBar.autocorrectionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType"))]
+    pub fn autocorrection_type(&self) -> UiTextAutocorrectionType {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.numberOfSections(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "numberOfSections(in:)"))]
-    pub fn number_of_sections(&self, table_view: &UiTableView) -> isize {
-        let _ = table_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:titleForHeaderInSection:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:titleForHeaderInSection:)")
-    )]
-    pub fn table_view_title_for_header_in_section(
-        &self,
-        table_view: &UiTableView,
-        section: isize,
-    ) -> Option<String> {
-        let _ = (table_view, section);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:titleForFooterInSection:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:titleForFooterInSection:)")
-    )]
-    pub fn table_view_title_for_footer_in_section(
-        &self,
-        table_view: &UiTableView,
-        section: isize,
-    ) -> Option<String> {
-        let _ = (table_view, section);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:canEditRowAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:canEditRowAt:)"))]
-    pub fn table_view_can_edit_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (table_view, index_path);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:canMoveRowAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:canMoveRowAt:)"))]
-    pub fn table_view_can_move_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (table_view, index_path);
+    /// Sets `UIKit.UISearchBar.autocorrectionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType", set))]
+    pub fn set_autocorrection_type(&self, value: UiTextAutocorrectionType) {
+        let _ = value;
         match self.absent {}
     }
 }

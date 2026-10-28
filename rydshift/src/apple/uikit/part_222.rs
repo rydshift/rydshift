@@ -3,190 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiNavigationItem {
-    /// `UIKit.UINavigationItem.titleView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleView"))]
-    pub fn title_view(&self) -> Option<UiView> {
+impl UiImpactFeedbackGenerator {
+    /// `UIKit.UIImpactFeedbackGenerator.init(style:view:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:view:)"))]
+    pub fn with_style_view(
+        main: MainThread,
+        style: UiImpactFeedbackGeneratorFeedbackStyle,
+        view: &UiView,
+    ) -> UiImpactFeedbackGenerator {
+        let _ = (style, view);
+        main.never()
+    }
+
+    /// `UIKit.UIImpactFeedbackGenerator.impactOccurred()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "impactOccurred()"))]
+    pub fn impact_occurred(&self) {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UINavigationItem.titleView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleView", set))]
-    pub fn set_title_view(&self, value: Option<&UiView>) {
-        let _ = value;
+    /// `UIKit.UIImpactFeedbackGenerator.impactOccurred(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "impactOccurred(at:)"))]
+    pub fn impact_occurred_at(&self, location: CgPoint) {
+        let _ = location;
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationItem.subtitle`.
+    /// `UIKit.UIImpactFeedbackGenerator.impactOccurred(intensity:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "impactOccurred(intensity:)"))]
+    pub fn impact_occurred_intensity(&self, intensity: f64) {
+        let _ = intensity;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImpactFeedbackGenerator.impactOccurred(intensity:at:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "subtitle", available = "iOS 26.0, macCatalyst 26.0")
+        rydshift_tool::apple(method = "impactOccurred(intensity:at:)")
     )]
-    pub fn subtitle(&self, since: SinceIos26_0Catalyst26_0) -> Option<String> {
-        let _ = since;
+    pub fn impact_occurred_intensity_at(&self, intensity: f64, location: CgPoint) {
+        let _ = (intensity, location);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UINavigationItem.subtitle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "subtitle", set, available = "iOS 26.0, macCatalyst 26.0")
-    )]
-    pub fn set_subtitle(&self, since: SinceIos26_0Catalyst26_0, value: Option<&str>) {
-        let _ = (since, value);
-        match self.absent {}
+    /// `UIKit.UIImpactFeedbackGenerator.init(view:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
+    pub fn with_view(main: MainThread, view: &UiView) -> UiImpactFeedbackGenerator {
+        let _ = view;
+        main.never()
     }
+}
 
-    /// `UIKit.UINavigationItem.subtitleView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "subtitleView", available = "iOS 26.0, macCatalyst 26.0")
-    )]
-    pub fn subtitle_view(&self, since: SinceIos26_0Catalyst26_0) -> Option<UiView> {
-        let _ = since;
-        match self.absent {}
-    }
+/// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UIImpactFeedbackGenerator.FeedbackStyle")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiImpactFeedbackGeneratorFeedbackStyle(pub isize);
 
-    /// Sets `UIKit.UINavigationItem.subtitleView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "subtitleView",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_subtitle_view(&self, since: SinceIos26_0Catalyst26_0, value: Option<&UiView>) {
-        let _ = (since, value);
-        match self.absent {}
-    }
+impl UiImpactFeedbackGeneratorFeedbackStyle {
+    /// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle.light`.
+    pub const LIGHT: UiImpactFeedbackGeneratorFeedbackStyle =
+        UiImpactFeedbackGeneratorFeedbackStyle(0);
 
-    /// `UIKit.UINavigationItem.largeTitle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "largeTitle", available = "iOS 26.0, macCatalyst 26.0")
-    )]
-    pub fn large_title(&self, since: SinceIos26_0Catalyst26_0) -> Option<String> {
-        let _ = since;
-        match self.absent {}
-    }
+    /// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle.medium`.
+    pub const MEDIUM: UiImpactFeedbackGeneratorFeedbackStyle =
+        UiImpactFeedbackGeneratorFeedbackStyle(1);
 
-    /// Sets `UIKit.UINavigationItem.largeTitle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "largeTitle",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_large_title(&self, since: SinceIos26_0Catalyst26_0, value: Option<&str>) {
-        let _ = (since, value);
-        match self.absent {}
-    }
+    /// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle.heavy`.
+    pub const HEAVY: UiImpactFeedbackGeneratorFeedbackStyle =
+        UiImpactFeedbackGeneratorFeedbackStyle(2);
 
-    /// `UIKit.UINavigationItem.largeSubtitle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "largeSubtitle", available = "iOS 26.0, macCatalyst 26.0")
-    )]
-    pub fn large_subtitle(&self, since: SinceIos26_0Catalyst26_0) -> Option<String> {
-        let _ = since;
-        match self.absent {}
-    }
+    /// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle.soft`.
+    pub const SOFT: UiImpactFeedbackGeneratorFeedbackStyle =
+        UiImpactFeedbackGeneratorFeedbackStyle(3);
 
-    /// Sets `UIKit.UINavigationItem.largeSubtitle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "largeSubtitle",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_large_subtitle(&self, since: SinceIos26_0Catalyst26_0, value: Option<&str>) {
-        let _ = (since, value);
+    /// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle.rigid`.
+    pub const RIGID: UiImpactFeedbackGeneratorFeedbackStyle =
+        UiImpactFeedbackGeneratorFeedbackStyle(4);
+}
+
+/// `UIKit.UIInputView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIInputView", main_actor)
+)]
+pub struct UiInputView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiInputView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiNavigationItem {
-    /// `UIKit.UINavigationItem.largeSubtitleView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "largeSubtitleView",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn large_subtitle_view(&self, since: SinceIos26_0Catalyst26_0) -> Option<UiView> {
-        let _ = since;
+impl UiInputView {
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UINavigationItem.largeSubtitleView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "largeSubtitleView",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_large_subtitle_view(&self, since: SinceIos26_0Catalyst26_0, value: Option<&UiView>) {
-        let _ = (since, value);
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationItem.prompt`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prompt"))]
-    pub fn prompt(&self) -> Option<String> {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UINavigationItem.prompt`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prompt", set))]
-    pub fn set_prompt(&self, value: Option<&str>) {
+    /// The value, where `object` is a `UIKit.UIInputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiInputView> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiInputView) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiInputView {
+    /// `UIKit.UIInputView.inputViewStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputViewStyle"))]
+    pub fn input_view_style(&self) -> UiInputViewStyle {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIInputView.allowsSelfSizing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelfSizing"))]
+    pub fn allows_self_sizing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIInputView.allowsSelfSizing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelfSizing", set))]
+    pub fn set_allows_self_sizing(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationItem.backBarButtonItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backBarButtonItem"))]
-    pub fn back_bar_button_item(&self) -> Option<UiBarButtonItem> {
-        match self.absent {}
+    /// `UIKit.UIInputView.init(frame:inputViewStyle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:inputViewStyle:)"))]
+    pub fn with_frame_input_view_style(
+        main: MainThread,
+        frame: CgRect,
+        input_view_style: UiInputViewStyle,
+    ) -> UiInputView {
+        let _ = (frame, input_view_style);
+        main.never()
     }
 
-    /// Sets `UIKit.UINavigationItem.backBarButtonItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backBarButtonItem", set))]
-    pub fn set_back_bar_button_item(&self, value: Option<&UiBarButtonItem>) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIInputView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiInputView> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `UIKit.UINavigationItem.backButtonTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backButtonTitle"))]
-    pub fn back_button_title(&self) -> Option<String> {
-        match self.absent {}
+    /// `UIKit.UIInputView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiInputView {
+        let _ = frame;
+        main.never()
     }
 
-    /// Sets `UIKit.UINavigationItem.backButtonTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backButtonTitle", set))]
-    pub fn set_back_button_title(&self, value: Option<&str>) {
-        let _ = value;
+    /// `UIKit.UIInputView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiInputView {
+        main.never()
+    }
+}
+
+/// `any UIKit.UIInputViewAudioFeedback`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIInputViewAudioFeedback", main_actor)
+)]
+pub struct AnyUiInputViewAudioFeedback {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiInputViewAudioFeedback {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
+}
 
-    /// `UIKit.UINavigationItem.hidesBackButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBackButton"))]
-    pub fn hides_back_button(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationItem.hidesBackButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBackButton", set))]
-    pub fn set_hides_back_button(&self, value: bool) {
-        let _ = value;
+impl AnyUiInputViewAudioFeedback {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiInputViewAudioFeedback) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

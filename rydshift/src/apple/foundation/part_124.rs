@@ -3,8 +3,152 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCloseCommand {
-    /// `Foundation.NSCloseCommand.init(commandDescription:)`.
+impl NsClassDescription {
+    /// `Foundation.NSClassDescription.invalidateClassDescriptionCache()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "invalidateClassDescriptionCache()",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn invalidate_class_description_cache(platform: Platform) {
+        platform.never()
+    }
+
+    /// `Foundation.NSClassDescription.attributeKeys`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "attributeKeys",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn attribute_keys(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSClassDescription.toOneRelationshipKeys`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "toOneRelationshipKeys",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn to_one_relationship_keys(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSClassDescription.toManyRelationshipKeys`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "toManyRelationshipKeys",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn to_many_relationship_keys(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSClassDescription.inverse(forRelationshipKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "inverse(forRelationshipKey:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn inverse(&self, relationship_key: &str) -> Option<String> {
+        let _ = relationship_key;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSClassDescription.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn new(platform: Platform) -> NsClassDescription {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSCloneCommand`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "Foundation.NSCloneCommand",
+        available = "macOS 15.0, macCatalyst 18.0"
+    )
+)]
+pub struct NsCloneCommand {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsCloneCommand {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsCloneCommand {
+    /// The value as a `Foundation.NSScriptCommand`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_script_command(&self) -> NsScriptCommand {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.NSCloneCommand`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsCloneCommand> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsCloneCommand) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsCloneCommand {
+    /// `Foundation.NSCloneCommand.setReceiversSpecifier(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "setReceiversSpecifier(_:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_receivers_specifier(&self, receivers_ref: Option<&NsScriptObjectSpecifier>) {
+        let _ = receivers_ref;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCloneCommand.keySpecifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "keySpecifier",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn key_specifier(&self) -> NsScriptObjectSpecifier {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCloneCommand.init(commandDescription:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
@@ -15,173 +159,74 @@ impl NsCloseCommand {
     pub fn with_command_description(
         platform: Platform,
         command_def: &NsScriptCommandDescription,
-    ) -> NsCloseCommand {
+    ) -> NsCloneCommand {
         let _ = command_def;
         platform.never()
     }
 
-    /// `Foundation.NSCloseCommand.init(coder:)`.
+    /// `Foundation.NSCloneCommand.init(coder:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsCloseCommand> {
+    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsCloneCommand> {
         let _ = in_coder;
         platform.never()
     }
 
-    /// `Foundation.NSCloseCommand.init()`.
+    /// `Foundation.NSCloneCommand.init()`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn new(platform: Platform) -> NsCloseCommand {
+    pub fn new(platform: Platform) -> NsCloneCommand {
         platform.never()
     }
 }
 
-/// `Foundation.NSCoder`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSCoder"))]
-pub struct NsCoder {
+/// `Foundation.NSCloseCommand`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "Foundation.NSCloseCommand",
+        available = "macOS 15.0, macCatalyst 18.0"
+    )
+)]
+pub struct NsCloseCommand {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsCoder {
+impl Clone for NsCloseCommand {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsCoder {
+impl NsCloseCommand {
+    /// The value as a `Foundation.NSScriptCommand`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_script_command(&self) -> NsScriptCommand {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSCoder`.
+    /// The value, where `object` is a `Foundation.NSCloseCommand`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCoder> {
+    pub fn downcast(object: &NsObject) -> Option<NsCloseCommand> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCoder) -> bool {
+    pub fn identical(&self, other: &NsCloseCommand) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsCoder {
-    /// `Foundation.NSCoder.encode(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encode(_:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn encode_cg_point(&self, point: CgPoint) {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.decodePoint()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "decodePoint()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn decode_point(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.encode(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encode(_:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn encode_cg_size(&self, size: CgSize) {
-        let _ = size;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.decodeSize()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "decodeSize()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn decode_size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.encode(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encode(_:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn encode_cg_rect(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.decodeRect()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "decodeRect()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn decode_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "encode(_:forKey:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn encode_for_key_cg_point(&self, point: CgPoint, key: &str) {
-        let _ = (point, key);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "encode(_:forKey:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn encode_for_key_cg_size(&self, size: CgSize, key: &str) {
-        let _ = (size, key);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "encode(_:forKey:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn encode_for_key_cg_rect(&self, rect: CgRect, key: &str) {
-        let _ = (rect, key);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.decodePoint(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "decodePoint(forKey:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn decode_point_for_key(&self, key: &str) -> CgPoint {
-        let _ = key;
         match self.absent {}
     }
 }

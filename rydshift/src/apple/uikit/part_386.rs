@@ -3,221 +3,218 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiView {
-    /// Sets `UIKit.UIView.directionalLayoutMargins`.
+impl UiTableViewController {
+    /// `UIKit.UITableViewController.indexPathForPreferredFocusedView(in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "directionalLayoutMargins", set)
+        rydshift_tool::apple(method = "indexPathForPreferredFocusedView(in:)")
     )]
-    pub fn set_directional_layout_margins(&self, value: &NsDirectionalEdgeInsets) {
-        let _ = value;
+    pub fn index_path_for_preferred_focused_view(
+        &self,
+        table_view: &UiTableView,
+    ) -> Option<IndexPath> {
+        let _ = table_view;
         match self.absent {}
     }
 
-    /// `UIKit.UIView.preservesSuperviewLayoutMargins`.
+    /// `UIKit.UITableViewController.tableView(_:selectionFollowsFocusForRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preservesSuperviewLayoutMargins")
+        rydshift_tool::apple(method = "tableView(_:selectionFollowsFocusForRowAt:)")
     )]
-    pub fn preserves_superview_layout_margins(&self) -> bool {
+    pub fn table_view_selection_follows_focus_for_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIView.preservesSuperviewLayoutMargins`.
+    /// `UIKit.UITableViewController.tableView(_:shouldSpringLoadRowAt:with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preservesSuperviewLayoutMargins", set)
+        rydshift_tool::apple(method = "tableView(_:shouldSpringLoadRowAt:with:)")
     )]
-    pub fn set_preserves_superview_layout_margins(&self, value: bool) {
-        let _ = value;
+    pub fn table_view_should_spring_load_row_at_with(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+        context: &AnyUiSpringLoadedInteractionContext,
+    ) -> bool {
+        let _ = (table_view, index_path, context);
         match self.absent {}
     }
 
-    /// `UIKit.UIView.insetsLayoutMarginsFromSafeArea`.
+    /// `UIKit.UITableViewController.tableView(_:shouldBeginMultipleSelectionInteractionAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "insetsLayoutMarginsFromSafeArea")
+        rydshift_tool::apple(method = "tableView(_:shouldBeginMultipleSelectionInteractionAt:)")
     )]
-    pub fn insets_layout_margins_from_safe_area(&self) -> bool {
+    pub fn table_view_should_begin_multiple_selection_interaction_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIView.insetsLayoutMarginsFromSafeArea`.
+    /// `UIKit.UITableViewController.tableView(_:didBeginMultipleSelectionInteractionAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "insetsLayoutMarginsFromSafeArea", set)
+        rydshift_tool::apple(method = "tableView(_:didBeginMultipleSelectionInteractionAt:)")
     )]
-    pub fn set_insets_layout_margins_from_safe_area(&self, value: bool) {
-        let _ = value;
+    pub fn table_view_did_begin_multiple_selection_interaction_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UIView.layoutMarginsDidChange()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutMarginsDidChange()"))]
-    pub fn layout_margins_did_change(&self) {
+    /// `UIKit.UITableViewController.tableViewDidEndMultipleSelectionInteraction(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableViewDidEndMultipleSelectionInteraction(_:)")
+    )]
+    pub fn table_view_did_end_multiple_selection_interaction(&self, table_view: &UiTableView) {
+        let _ = table_view;
         match self.absent {}
     }
 
-    /// `UIKit.UIView.safeAreaInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaInsets"))]
-    pub fn safe_area_insets(&self) -> UiEdgeInsets {
+    /// `UIKit.UITableViewController.tableView(_:contextMenuConfigurationForRowAt:point:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:contextMenuConfigurationForRowAt:point:)")
+    )]
+    pub fn table_view_context_menu_configuration_for_row_at_point(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+        point: CgPoint,
+    ) -> Option<UiContextMenuConfiguration> {
+        let _ = (table_view, index_path, point);
         match self.absent {}
     }
 
-    /// `UIKit.UIView.safeAreaInsetsDidChange()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "safeAreaInsetsDidChange()"))]
-    pub fn safe_area_insets_did_change(&self) {
+    /// `UIKit.UITableViewController.tableView(_:previewForHighlightingContextMenuWithConfiguration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "tableView(_:previewForHighlightingContextMenuWithConfiguration:)"
+        )
+    )]
+    pub fn table_view_preview_for_highlighting_context_menu_with_configuration(
+        &self,
+        table_view: &UiTableView,
+        configuration: &UiContextMenuConfiguration,
+    ) -> Option<UiTargetedPreview> {
+        let _ = (table_view, configuration);
         match self.absent {}
     }
 
-    /// `UIKit.UIView.layoutMarginsGuide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutMarginsGuide"))]
-    pub fn layout_margins_guide(&self) -> UiLayoutGuide {
+    /// `UIKit.UITableViewController.tableView(_:previewForDismissingContextMenuWithConfiguration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "tableView(_:previewForDismissingContextMenuWithConfiguration:)"
+        )
+    )]
+    pub fn table_view_preview_for_dismissing_context_menu_with_configuration(
+        &self,
+        table_view: &UiTableView,
+        configuration: &UiContextMenuConfiguration,
+    ) -> Option<UiTargetedPreview> {
+        let _ = (table_view, configuration);
         match self.absent {}
     }
 
-    /// `UIKit.UIView.readableContentGuide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "readableContentGuide"))]
-    pub fn readable_content_guide(&self) -> UiLayoutGuide {
+    /// `UIKit.UITableViewController.tableView(_:willPerformPreviewActionForMenuWith:animator:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "tableView(_:willPerformPreviewActionForMenuWith:animator:)"
+        )
+    )]
+    pub fn table_view_will_perform_preview_action_for_menu_with_animator(
+        &self,
+        table_view: &UiTableView,
+        configuration: &UiContextMenuConfiguration,
+        animator: &AnyUiContextMenuInteractionCommitAnimating,
+    ) {
+        let _ = (table_view, configuration, animator);
         match self.absent {}
     }
 }
 
-impl UiView {
-    /// `UIKit.UIView.safeAreaLayoutGuide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaLayoutGuide"))]
-    pub fn safe_area_layout_guide(&self) -> UiLayoutGuide {
+impl UiTableViewController {
+    /// `UIKit.UITableViewController.tableView(_:willDisplayContextMenu:animator:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:willDisplayContextMenu:animator:)")
+    )]
+    pub fn table_view_will_display_context_menu_animator(
+        &self,
+        table_view: &UiTableView,
+        configuration: &UiContextMenuConfiguration,
+        animator: Option<&AnyUiContextMenuInteractionAnimating>,
+    ) {
+        let _ = (table_view, configuration, animator);
         match self.absent {}
     }
 
-    /// `UIKit.UIView.keyboardLayoutGuide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardLayoutGuide"))]
-    pub fn keyboard_layout_guide(&self) -> UiKeyboardLayoutGuide {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.draw(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(_:)"))]
-    pub fn draw(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.setNeedsDisplay()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsDisplay()"))]
-    pub fn set_needs_display(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.setNeedsDisplay(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsDisplay(_:)"))]
-    pub fn set_needs_display_cg_rect(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.clipsToBounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clipsToBounds"))]
-    pub fn clips_to_bounds(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.clipsToBounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clipsToBounds", set))]
-    pub fn set_clips_to_bounds(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.alpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha"))]
-    pub fn alpha(&self) -> f64 {
+    /// `UIKit.UITableViewController.tableView(_:willEndContextMenuInteraction:animator:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:willEndContextMenuInteraction:animator:)")
+    )]
+    pub fn table_view_will_end_context_menu_interaction_animator(
+        &self,
+        table_view: &UiTableView,
+        configuration: &UiContextMenuConfiguration,
+        animator: Option<&AnyUiContextMenuInteractionAnimating>,
+    ) {
+        let _ = (table_view, configuration, animator);
         match self.absent {}
     }
 }
 
-impl UiView {
-    /// Sets `UIKit.UIView.alpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha", set))]
-    pub fn set_alpha(&self, value: f64) {
+/// `any UIKit.UITableViewDataSource`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITableViewDataSource", main_actor)
+)]
+pub struct AnyUiTableViewDataSource {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTableViewDataSource {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTableViewDataSource {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTableViewDataSource) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTableViewDataSource {
+    /// An object that conforms to `UIKit.UITableViewDataSource` by `value`'s impl of `UiTableViewDataSource`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiTableViewDataSource>(main: MainThread, value: T) -> AnyUiTableViewDataSource {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.isOpaque`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque"))]
-    pub fn is_opaque(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.isOpaque`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque", set))]
-    pub fn set_is_opaque(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.clearsContextBeforeDrawing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "clearsContextBeforeDrawing")
-    )]
-    pub fn clears_context_before_drawing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.clearsContextBeforeDrawing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "clearsContextBeforeDrawing", set)
-    )]
-    pub fn set_clears_context_before_drawing(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
-    pub fn is_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
-    pub fn set_is_hidden(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.contentMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentMode"))]
-    pub fn content_mode(&self) -> UiViewContentMode {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.contentMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentMode", set))]
-    pub fn set_content_mode(&self, value: UiViewContentMode) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.mask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mask"))]
-    pub fn mask(&self) -> Option<UiView> {
-        match self.absent {}
+        main.never()
     }
 }

@@ -3,229 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPickerTouchBarItem {
-    /// `AppKit.NSPickerTouchBarItem.controlRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlRepresentation"))]
-    pub fn control_representation(&self) -> NsPickerTouchBarItemControlRepresentation {
+impl NsMutableFontCollection {
+    /// `AppKit.NSMutableFontCollection.removeQuery(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeQuery(for:)"))]
+    pub fn remove_query(&self, descriptors: &[&NsFontDescriptor]) {
+        let _ = descriptors;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPickerTouchBarItem.controlRepresentation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "controlRepresentation", set)
-    )]
-    pub fn set_control_representation(&self, value: NsPickerTouchBarItemControlRepresentation) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.collapsedRepresentationLabel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "collapsedRepresentationLabel")
-    )]
-    pub fn collapsed_representation_label(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPickerTouchBarItem.collapsedRepresentationLabel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "collapsedRepresentationLabel", set)
-    )]
-    pub fn set_collapsed_representation_label(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.collapsedRepresentationImage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "collapsedRepresentationImage")
-    )]
-    pub fn collapsed_representation_image(&self) -> Option<NsImage> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPickerTouchBarItem.collapsedRepresentationImage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "collapsedRepresentationImage", set)
-    )]
-    pub fn set_collapsed_representation_image(&self, value: Option<&NsImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.selectedIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex"))]
-    pub fn selected_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPickerTouchBarItem.selectedIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex", set))]
-    pub fn set_selected_index(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.selectionColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionColor"))]
-    pub fn selection_color(&self) -> Option<NsColor> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPickerTouchBarItem.selectionColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionColor", set))]
-    pub fn set_selection_color(&self, value: Option<&NsColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsPickerTouchBarItem {
-    /// `AppKit.NSPickerTouchBarItem.selectionMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode"))]
-    pub fn selection_mode(&self) -> NsPickerTouchBarItemSelectionMode {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPickerTouchBarItem.selectionMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode", set))]
-    pub fn set_selection_mode(&self, value: NsPickerTouchBarItemSelectionMode) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.numberOfOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfOptions"))]
-    pub fn number_of_options(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPickerTouchBarItem.numberOfOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfOptions", set))]
-    pub fn set_number_of_options(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.setImage(_:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setImage(_:at:)"))]
-    pub fn set_image(&self, image: Option<&NsImage>, index: isize) {
-        let _ = (image, index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.image(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "image(at:)"))]
-    pub fn image(&self, index: isize) -> Option<NsImage> {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.setLabel(_:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setLabel(_:at:)"))]
-    pub fn set_label(&self, label: &str, index: isize) {
-        let _ = (label, index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.label(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "label(at:)"))]
-    pub fn label(&self, index: isize) -> Option<String> {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPickerTouchBarItem.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsPickerTouchBarItem {
-    /// `AppKit.NSPickerTouchBarItem.setEnabled(_:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setEnabled(_:at:)"))]
-    pub fn set_enabled(&self, enabled: bool, index: isize) {
-        let _ = (enabled, index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.isEnabled(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEnabled(at:)"))]
-    pub fn is_enabled_at(&self, index: isize) -> bool {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.customizationLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel"))]
-    pub fn customization_label(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPickerTouchBarItem.customizationLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel", set))]
-    pub fn set_customization_label(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.init(identifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
-    pub fn with_identifier(
-        main: MainThread,
-        identifier: &NsTouchBarItemIdentifier,
-    ) -> NsPickerTouchBarItem {
-        let _ = identifier;
-        main.never()
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.init(coder:)`.
+    /// `AppKit.NSMutableFontCollection.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsPickerTouchBarItem> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsMutableFontCollection> {
         let _ = coder;
-        main.never()
+        platform.never()
+    }
+
+    /// `AppKit.NSMutableFontCollection.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsMutableFontCollection {
+        platform.never()
     }
 }
 
-/// `AppKit.NSPickerTouchBarItem.ControlRepresentation`.
+/// `AppKit.NSMutableParagraphStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSPickerTouchBarItem.ControlRepresentation")
+    rydshift_tool::apple(class = "AppKit.NSMutableParagraphStyle")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsPickerTouchBarItemControlRepresentation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "expanded"))]
-    Expanded,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "collapsed"))]
-    Collapsed,
+pub struct NsMutableParagraphStyle {
+    pub(crate) absent: Absent,
 }
 
-/// `AppKit.NSPickerTouchBarItem.SelectionMode`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSPickerTouchBarItem.SelectionMode")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsPickerTouchBarItemSelectionMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "selectOne"))]
-    SelectOne,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "selectAny"))]
-    SelectAny,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "momentary"))]
-    Momentary,
+impl Clone for NsMutableParagraphStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsMutableParagraphStyle {
+    /// The value as a `AppKit.NSParagraphStyle`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_paragraph_style(&self) -> NsParagraphStyle {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSMutableParagraphStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsMutableParagraphStyle> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsMutableParagraphStyle) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsMutableParagraphStyle {
+    /// `AppKit.NSMutableParagraphStyle.lineSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineSpacing"))]
+    pub fn line_spacing(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.lineSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineSpacing", set))]
+    pub fn set_line_spacing(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.paragraphSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphSpacing"))]
+    pub fn paragraph_spacing(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.paragraphSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphSpacing", set))]
+    pub fn set_paragraph_spacing(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.firstLineHeadIndent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstLineHeadIndent"))]
+    pub fn first_line_head_indent(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.firstLineHeadIndent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstLineHeadIndent", set))]
+    pub fn set_first_line_head_indent(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.headIndent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headIndent"))]
+    pub fn head_indent(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.headIndent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headIndent", set))]
+    pub fn set_head_indent(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.tailIndent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tailIndent"))]
+    pub fn tail_indent(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.tailIndent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tailIndent", set))]
+    pub fn set_tail_indent(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsMutableParagraphStyle {
+    /// `AppKit.NSMutableParagraphStyle.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode"))]
+    pub fn line_break_mode(&self) -> NsLineBreakMode {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode", set))]
+    pub fn set_line_break_mode(&self, value: NsLineBreakMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.minimumLineHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumLineHeight"))]
+    pub fn minimum_line_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.minimumLineHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumLineHeight", set))]
+    pub fn set_minimum_line_height(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.maximumLineHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumLineHeight"))]
+    pub fn maximum_line_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.maximumLineHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumLineHeight", set))]
+    pub fn set_maximum_line_height(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.baseWritingDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection"))]
+    pub fn base_writing_direction(&self) -> NsWritingDirection {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.baseWritingDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection", set))]
+    pub fn set_base_writing_direction(&self, value: NsWritingDirection) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.lineHeightMultiple`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineHeightMultiple"))]
+    pub fn line_height_multiple(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.lineHeightMultiple`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineHeightMultiple", set))]
+    pub fn set_line_height_multiple(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
 }

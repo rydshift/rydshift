@@ -26,6 +26,13 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
     let tcx = resolver.tcx;
     let generics = resolver.generics(def_id.to_def_id());
     let own_trait = resolver.symbol_of(def_id.to_def_id())?;
+    // A trait that stands for a protocol of Swift's has the protocol's requirements, whose
+    // defaults are the platform's: none of them is translated.
+    let host = match resolver.host_protocol(def_id) {
+        Some(None) => return None,
+        Some(Some(host)) => Some(host),
+        None => None,
+    };
     let supertraits = trait_record_supertraits(resolver, def_id);
     let mut methods = Vec::new();
     let mut associated_types = Vec::new();
@@ -50,9 +57,7 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
                         .map(|ty| resolver.resolve_type(*ty, tcx.def_span(local)))
                         .collect(),
                     output: resolver.resolve_type(signature.output(), tcx.def_span(local)),
-                    default: associated
-                        .defaultness(tcx)
-                        .has_value()
+                    default: (associated.defaultness(tcx).has_value() && host.is_none())
                         .then(|| resolve_function(resolver, local))
                         .flatten(),
                 });
@@ -97,6 +102,7 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
         associated_types,
         associated_constants,
         reachable: tcx.effective_visibilities(()).is_reachable(def_id),
+        host,
     })
 }
 
@@ -105,6 +111,7 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
     if resolver.is_set_aside(impl_id.to_def_id()) {
         return None;
     }
+    resolver.check_conformance(impl_id);
     let rust_self_ty = tcx
         .type_of(impl_id)
         .instantiate_identity()

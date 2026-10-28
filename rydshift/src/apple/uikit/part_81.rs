@@ -3,169 +3,214 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiButtonConfiguration {
-    /// `UIKit.UIButton.Configuration.plain()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "plain()", main_actor))]
-    pub fn plain(main: MainThread) -> UiButtonConfiguration {
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.tinted()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "tinted()", main_actor))]
-    pub fn tinted(main: MainThread) -> UiButtonConfiguration {
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.gray()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "gray()", main_actor))]
-    pub fn gray(main: MainThread) -> UiButtonConfiguration {
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.filled()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "filled()", main_actor))]
-    pub fn filled(main: MainThread) -> UiButtonConfiguration {
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.borderless()`.
+impl UiBarButtonItem {
+    /// `UIKit.UIBarButtonItem.backgroundImage(for:barMetrics:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "borderless()", main_actor)
+        rydshift_tool::apple(method = "backgroundImage(for:barMetrics:)")
     )]
-    pub fn borderless(main: MainThread) -> UiButtonConfiguration {
-        main.never()
+    pub fn background_image_for_bar_metrics(
+        &self,
+        state: UiControlState,
+        bar_metrics: UiBarMetrics,
+    ) -> Option<UiImage> {
+        let _ = (state, bar_metrics);
+        match self.absent {}
     }
 
-    /// `UIKit.UIButton.Configuration.bordered()`.
+    /// `UIKit.UIBarButtonItem.setBackgroundImage(_:for:style:barMetrics:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "bordered()", main_actor)
+        rydshift_tool::apple(method = "setBackgroundImage(_:for:style:barMetrics:)")
     )]
-    pub fn bordered(main: MainThread) -> UiButtonConfiguration {
-        main.never()
+    pub fn set_background_image_for_style_bar_metrics(
+        &self,
+        background_image: Option<&UiImage>,
+        state: UiControlState,
+        style: UiBarButtonItemStyle,
+        bar_metrics: UiBarMetrics,
+    ) {
+        let _ = (background_image, state, style, bar_metrics);
+        match self.absent {}
     }
 
-    /// `UIKit.UIButton.Configuration.borderedTinted()`.
+    /// `UIKit.UIBarButtonItem.backgroundImage(for:style:barMetrics:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "borderedTinted()", main_actor)
+        rydshift_tool::apple(method = "backgroundImage(for:style:barMetrics:)")
     )]
-    pub fn bordered_tinted(main: MainThread) -> UiButtonConfiguration {
-        main.never()
+    pub fn background_image_for_style_bar_metrics(
+        &self,
+        state: UiControlState,
+        style: UiBarButtonItemStyle,
+        bar_metrics: UiBarMetrics,
+    ) -> Option<UiImage> {
+        let _ = (state, style, bar_metrics);
+        match self.absent {}
     }
 
-    /// `UIKit.UIButton.Configuration.borderedProminent()`.
+    /// `UIKit.UIBarButtonItem.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItem.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.setBackgroundVerticalPositionAdjustment(_:for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "borderedProminent()", main_actor)
+        rydshift_tool::apple(method = "setBackgroundVerticalPositionAdjustment(_:for:)")
     )]
-    pub fn bordered_prominent(main: MainThread) -> UiButtonConfiguration {
-        main.never()
+    pub fn set_background_vertical_position_adjustment(
+        &self,
+        adjustment: f64,
+        bar_metrics: UiBarMetrics,
+    ) {
+        let _ = (adjustment, bar_metrics);
+        match self.absent {}
     }
 
-    /// `UIKit.UIButton.Configuration.updated(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updated(for:)", main_actor))]
-    pub fn updated(&self, main: MainThread, button: &UiButton) -> UiButtonConfiguration {
-        let _ = button;
-        main.never()
+    /// `UIKit.UIBarButtonItem.backgroundVerticalPositionAdjustment(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "backgroundVerticalPositionAdjustment(for:)")
+    )]
+    pub fn background_vertical_position_adjustment(&self, bar_metrics: UiBarMetrics) -> f64 {
+        let _ = bar_metrics;
+        match self.absent {}
     }
 
-    /// `UIKit.UIButton.Configuration.background`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background", main_actor))]
-    pub fn background(&self, main: MainThread) -> UiBackgroundConfiguration {
-        main.never()
+    /// `UIKit.UIBarButtonItem.setTitlePositionAdjustment(_:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setTitlePositionAdjustment(_:for:)")
+    )]
+    pub fn set_title_position_adjustment(&self, adjustment: UiOffset, bar_metrics: UiBarMetrics) {
+        let _ = (adjustment, bar_metrics);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.titlePositionAdjustment(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "titlePositionAdjustment(for:)")
+    )]
+    pub fn title_position_adjustment(&self, bar_metrics: UiBarMetrics) -> UiOffset {
+        let _ = bar_metrics;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.setBackButtonBackgroundImage(_:for:barMetrics:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setBackButtonBackgroundImage(_:for:barMetrics:)")
+    )]
+    pub fn set_back_button_background_image(
+        &self,
+        background_image: Option<&UiImage>,
+        state: UiControlState,
+        bar_metrics: UiBarMetrics,
+    ) {
+        let _ = (background_image, state, bar_metrics);
+        match self.absent {}
     }
 }
 
-impl UiButtonConfiguration {
-    /// Sets `UIKit.UIButton.Configuration.background`.
+impl UiBarButtonItem {
+    /// `UIKit.UIBarButtonItem.backButtonBackgroundImage(for:barMetrics:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "background", set, main_actor)
+        rydshift_tool::apple(method = "backButtonBackgroundImage(for:barMetrics:)")
     )]
-    pub fn set_background(&mut self, main: MainThread, value: &UiBackgroundConfiguration) {
-        let _ = value;
-        main.never()
+    pub fn back_button_background_image(
+        &self,
+        state: UiControlState,
+        bar_metrics: UiBarMetrics,
+    ) -> Option<UiImage> {
+        let _ = (state, bar_metrics);
+        match self.absent {}
     }
 
-    /// `UIKit.UIButton.Configuration.cornerStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerStyle", main_actor))]
-    pub fn corner_style(&self, main: MainThread) -> UiButtonConfigurationCornerStyle {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.cornerStyle`.
+    /// `UIKit.UIBarButtonItem.setBackButtonTitlePositionAdjustment(_:for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "cornerStyle", set, main_actor)
+        rydshift_tool::apple(method = "setBackButtonTitlePositionAdjustment(_:for:)")
     )]
-    pub fn set_corner_style(&mut self, main: MainThread, value: UiButtonConfigurationCornerStyle) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.buttonSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonSize", main_actor))]
-    pub fn button_size(&self, main: MainThread) -> UiButtonConfigurationSize {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.buttonSize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "buttonSize", set, main_actor)
-    )]
-    pub fn set_button_size(&mut self, main: MainThread, value: UiButtonConfigurationSize) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.macIdiomStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "macIdiomStyle", main_actor))]
-    pub fn mac_idiom_style(&self, main: MainThread) -> UiButtonConfigurationMacIdiomStyle {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.macIdiomStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "macIdiomStyle", set, main_actor)
-    )]
-    pub fn set_mac_idiom_style(
-        &mut self,
-        main: MainThread,
-        value: UiButtonConfigurationMacIdiomStyle,
+    pub fn set_back_button_title_position_adjustment(
+        &self,
+        adjustment: UiOffset,
+        bar_metrics: UiBarMetrics,
     ) {
+        let _ = (adjustment, bar_metrics);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.backButtonTitlePositionAdjustment(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "backButtonTitlePositionAdjustment(for:)")
+    )]
+    pub fn back_button_title_position_adjustment(&self, bar_metrics: UiBarMetrics) -> UiOffset {
+        let _ = bar_metrics;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.setBackButtonBackgroundVerticalPositionAdjustment(_:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setBackButtonBackgroundVerticalPositionAdjustment(_:for:)")
+    )]
+    pub fn set_back_button_background_vertical_position_adjustment(
+        &self,
+        adjustment: f64,
+        bar_metrics: UiBarMetrics,
+    ) {
+        let _ = (adjustment, bar_metrics);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.backButtonBackgroundVerticalPositionAdjustment(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "backButtonBackgroundVerticalPositionAdjustment(for:)")
+    )]
+    pub fn back_button_background_vertical_position_adjustment(
+        &self,
+        bar_metrics: UiBarMetrics,
+    ) -> f64 {
+        let _ = bar_metrics;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.buttonGroup`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonGroup"))]
+    pub fn button_group(&self) -> Option<UiBarButtonItemGroup> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.frame(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(in:)"))]
+    pub fn frame(&self, reference_view: &UiView) -> Option<CgRect> {
+        let _ = reference_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.isSpringLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
+    pub fn is_spring_loaded(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItem.isSpringLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
+    pub fn set_is_spring_loaded(&self, value: bool) {
         let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.baseForegroundColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "baseForegroundColor", main_actor)
-    )]
-    pub fn base_foreground_color(&self, main: MainThread) -> Option<UiColor> {
-        main.never()
-    }
-
-    /// Sets `UIKit.UIButton.Configuration.baseForegroundColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "baseForegroundColor", set, main_actor)
-    )]
-    pub fn set_base_foreground_color(&mut self, main: MainThread, value: Option<&UiColor>) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.Configuration.baseBackgroundColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "baseBackgroundColor", main_actor)
-    )]
-    pub fn base_background_color(&self, main: MainThread) -> Option<UiColor> {
-        main.never()
+        match self.absent {}
     }
 }

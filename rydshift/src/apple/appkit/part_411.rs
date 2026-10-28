@@ -3,122 +3,200 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextFinder {
-    /// `AppKit.NSTextFinder.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTextFinder {
-        platform.never()
+impl NsTableColumn {
+    /// `AppKit.NSTableColumn.init(identifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
+    pub fn with_identifier(
+        main: MainThread,
+        identifier: &NsUserInterfaceItemIdentifier,
+    ) -> NsTableColumn {
+        let _ = identifier;
+        main.never()
     }
 
-    /// `AppKit.NSTextFinder.init(coder:)`.
+    /// `AppKit.NSTableColumn.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> NsTextFinder {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsTableColumn {
         let _ = coder;
-        platform.never()
+        main.never()
     }
 
-    /// `AppKit.NSTextFinder.performAction(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performAction(_:)"))]
-    pub fn perform_action(&self, op: NsTextFinderAction) {
-        let _ = op;
+    /// `AppKit.NSTableColumn.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> NsUserInterfaceItemIdentifier {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextFinder.validateAction(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateAction(_:)"))]
-    pub fn validate_action(&self, op: NsTextFinderAction) -> bool {
-        let _ = op;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextFinder.cancelFindIndicator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancelFindIndicator()"))]
-    pub fn cancel_find_indicator(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextFinder.findIndicatorNeedsUpdate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "findIndicatorNeedsUpdate"))]
-    pub fn find_indicator_needs_update(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextFinder.findIndicatorNeedsUpdate`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "findIndicatorNeedsUpdate", set)
-    )]
-    pub fn set_find_indicator_needs_update(&self, value: bool) {
+    /// Sets `AppKit.NSTableColumn.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
+    pub fn set_identifier(&self, value: &NsUserInterfaceItemIdentifier) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextFinder.isIncrementalSearchingEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isIncrementalSearchingEnabled")
-    )]
-    pub fn is_incremental_searching_enabled(&self) -> bool {
+    /// `AppKit.NSTableColumn.tableView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableView"))]
+    pub fn table_view(&self) -> Option<NsTableView> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextFinder.isIncrementalSearchingEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isIncrementalSearchingEnabled", set)
-    )]
-    pub fn set_is_incremental_searching_enabled(&self, value: bool) {
+    /// Sets `AppKit.NSTableColumn.tableView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableView", set))]
+    pub fn set_table_view(&self, value: Option<&NsTableView>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextFinder.incrementalSearchingShouldDimContentView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "incrementalSearchingShouldDimContentView")
-    )]
-    pub fn incremental_searching_should_dim_content_view(&self) -> bool {
+    /// `AppKit.NSTableColumn.width`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "width"))]
+    pub fn width(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableColumn.width`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "width", set))]
+    pub fn set_width(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableColumn.minWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minWidth"))]
+    pub fn min_width(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableColumn.minWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minWidth", set))]
+    pub fn set_min_width(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsTextFinder {
-    /// Sets `AppKit.NSTextFinder.incrementalSearchingShouldDimContentView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "incrementalSearchingShouldDimContentView", set)
-    )]
-    pub fn set_incremental_searching_should_dim_content_view(&self, value: bool) {
+impl NsTableColumn {
+    /// `AppKit.NSTableColumn.maxWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxWidth"))]
+    pub fn max_width(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableColumn.maxWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxWidth", set))]
+    pub fn set_max_width(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextFinder.incrementalMatchRanges`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "incrementalMatchRanges"))]
-    pub fn incremental_match_ranges(&self) -> Vec<NsValue> {
+    /// `AppKit.NSTableColumn.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> String {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextFinder.drawIncrementalMatchHighlight(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "drawIncrementalMatchHighlight(in:)")
-    )]
-    pub fn draw_incremental_match_highlight(platform: Platform, rect: CgRect) {
-        let _ = rect;
-        platform.never()
-    }
-
-    /// `AppKit.NSTextFinder.noteClientStringWillChange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "noteClientStringWillChange()")
-    )]
-    pub fn note_client_string_will_change(&self) {
+    /// Sets `AppKit.NSTableColumn.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextFinder.encode(with:)`.
+    /// `AppKit.NSTableColumn.headerCell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerCell"))]
+    pub fn header_cell(&self) -> NsTableHeaderCell {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableColumn.headerCell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerCell", set))]
+    pub fn set_header_cell(&self, value: &NsTableHeaderCell) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableColumn.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
+    pub fn is_editable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableColumn.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
+    pub fn set_is_editable(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableColumn.sizeToFit()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
+    pub fn size_to_fit(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableColumn.sortDescriptorPrototype`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortDescriptorPrototype"))]
+    pub fn sort_descriptor_prototype(&self) -> Option<NsSortDescriptor> {
+        match self.absent {}
+    }
+}
+
+impl NsTableColumn {
+    /// Sets `AppKit.NSTableColumn.sortDescriptorPrototype`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "sortDescriptorPrototype", set)
+    )]
+    pub fn set_sort_descriptor_prototype(&self, value: Option<&NsSortDescriptor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableColumn.resizingMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizingMask"))]
+    pub fn resizing_mask(&self) -> NsTableColumnResizingOptions {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableColumn.resizingMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizingMask", set))]
+    pub fn set_resizing_mask(&self, value: NsTableColumnResizingOptions) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableColumn.headerToolTip`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerToolTip"))]
+    pub fn header_tool_tip(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableColumn.headerToolTip`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerToolTip", set))]
+    pub fn set_header_tool_tip(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableColumn.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableColumn.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableColumn.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsTableColumn {
+        main.never()
+    }
+
+    /// `AppKit.NSTableColumn.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
@@ -126,86 +204,18 @@ impl NsTextFinder {
     }
 }
 
-/// `AppKit.NSTextFinder.Action`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSTextFinder.Action"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsTextFinderAction {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "showFindInterface"))]
-    ShowFindInterface,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "nextMatch"))]
-    NextMatch,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "previousMatch"))]
-    PreviousMatch,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "replaceAll"))]
-    ReplaceAll,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "replace"))]
-    Replace,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "replaceAndFind"))]
-    ReplaceAndFind,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "setSearchString"))]
-    SetSearchString,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "replaceAllInSelection"))]
-    ReplaceAllInSelection,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "selectAll"))]
-    SelectAll,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "selectAllInSelection"))]
-    SelectAllInSelection,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "hideFindInterface"))]
-    HideFindInterface,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "showReplaceInterface"))]
-    ShowReplaceInterface,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "hideReplaceInterface"))]
-    HideReplaceInterface,
-}
-
-/// `AppKit.NSTextFinder.MatchingType`.
+/// `AppKit.NSTableColumn.ResizingOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSTextFinder.MatchingType")
+    rydshift_tool::apple(raw = "AppKit.NSTableColumn.ResizingOptions", options)
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsTextFinderMatchingType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "contains"))]
-    Contains,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "startsWith"))]
-    StartsWith,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fullWord"))]
-    FullWord,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "endsWith"))]
-    EndsWith,
-}
+pub struct NsTableColumnResizingOptions(pub usize);
 
-/// `AppKit.NSTextInputContext`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextInputContext"))]
-pub struct NsTextInputContext {
-    pub(crate) absent: Absent,
-}
+impl std::ops::BitOr for NsTableColumnResizingOptions {
+    type Output = NsTableColumnResizingOptions;
 
-impl Clone for NsTextInputContext {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsTextInputContext {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSTextInputContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTextInputContext> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTextInputContext) -> bool {
-        let _ = other;
-        match self.absent {}
+    fn bitor(self, other: NsTableColumnResizingOptions) -> NsTableColumnResizingOptions {
+        NsTableColumnResizingOptions(self.0 | other.0)
     }
 }

@@ -3,161 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsResponder {
-    /// `AppKit.NSResponder.selectParagraph(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectParagraph(_:)"))]
-    pub fn select_paragraph(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+impl NsPopover {
+    /// `AppKit.NSPopover.isAccessibilityHidden()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityHidden()"))]
+    pub fn is_accessibility_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.selectLine(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectLine(_:)"))]
-    pub fn select_line(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.setAccessibilityHidden(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHidden(_:)"))]
+    pub fn set_accessibility_hidden(&self, accessibility_hidden: bool) {
+        let _ = accessibility_hidden;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.selectWord(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectWord(_:)"))]
-    pub fn select_word(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.isAccessibilityFrontmost()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityFrontmost()"))]
+    pub fn is_accessibility_frontmost(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.indent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indent(_:)"))]
-    pub fn indent(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.insertTab(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertTab(_:)"))]
-    pub fn insert_tab(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.insertBacktab(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertBacktab(_:)"))]
-    pub fn insert_backtab(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.insertNewline(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertNewline(_:)"))]
-    pub fn insert_newline(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.insertParagraphSeparator(_:)`.
+    /// `AppKit.NSPopover.setAccessibilityFrontmost(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertParagraphSeparator(_:)")
+        rydshift_tool::apple(method = "setAccessibilityFrontmost(_:)")
     )]
-    pub fn insert_paragraph_separator(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_frontmost(&self, accessibility_frontmost: bool) {
+        let _ = accessibility_frontmost;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.insertNewlineIgnoringFieldEditor(_:)`.
+    /// `AppKit.NSPopover.setAccessibilityFocusedWindow(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertNewlineIgnoringFieldEditor(_:)")
+        rydshift_tool::apple(method = "setAccessibilityFocusedWindow(_:)")
     )]
-    pub fn insert_newline_ignoring_field_editor(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_focused_window(
+        &self,
+        accessibility_focused_window: Option<&NsObject>,
+    ) {
+        let _ = accessibility_focused_window;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.insertTabIgnoringFieldEditor(_:)`.
+    /// `AppKit.NSPopover.setAccessibilityWindows(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindows(_:)"))]
+    pub fn set_accessibility_windows(&self, accessibility_windows: Option<&[&NsObject]>) {
+        let _ = accessibility_windows;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityExtrasMenuBar(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertTabIgnoringFieldEditor(_:)")
+        rydshift_tool::apple(method = "setAccessibilityExtrasMenuBar(_:)")
     )]
-    pub fn insert_tab_ignoring_field_editor(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_extras_menu_bar(
+        &self,
+        accessibility_extras_menu_bar: Option<&NsObject>,
+    ) {
+        let _ = accessibility_extras_menu_bar;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityMenuBar(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMenuBar(_:)"))]
+    pub fn set_accessibility_menu_bar(&self, accessibility_menu_bar: Option<&NsObject>) {
+        let _ = accessibility_menu_bar;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityColumnTitles(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityColumnTitles(_:)")
+    )]
+    pub fn set_accessibility_column_titles(
+        &self,
+        accessibility_column_titles: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_column_titles;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.isAccessibilityOrderedByRow()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isAccessibilityOrderedByRow()")
+    )]
+    pub fn is_accessibility_ordered_by_row(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsResponder {
-    /// `AppKit.NSResponder.insertLineBreak(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertLineBreak(_:)"))]
-    pub fn insert_line_break(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.insertContainerBreak(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertContainerBreak(_:)"))]
-    pub fn insert_container_break(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.insertSingleQuoteIgnoringSubstitution(_:)`.
+impl NsPopover {
+    /// `AppKit.NSPopover.setAccessibilityOrderedByRow(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertSingleQuoteIgnoringSubstitution(_:)")
+        rydshift_tool::apple(method = "setAccessibilityOrderedByRow(_:)")
     )]
-    pub fn insert_single_quote_ignoring_substitution(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_ordered_by_row(&self, accessibility_ordered_by_row: bool) {
+        let _ = accessibility_ordered_by_row;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.insertDoubleQuoteIgnoringSubstitution(_:)`.
+    /// `AppKit.NSPopover.accessibilityHorizontalUnits()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertDoubleQuoteIgnoringSubstitution(_:)")
+        rydshift_tool::apple(method = "accessibilityHorizontalUnits()")
     )]
-    pub fn insert_double_quote_ignoring_substitution(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn accessibility_horizontal_units(&self) -> NsAccessibilityUnits {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.changeCaseOfLetter(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "changeCaseOfLetter(_:)"))]
-    pub fn change_case_of_letter(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.setAccessibilityHorizontalUnits(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityHorizontalUnits(_:)")
+    )]
+    pub fn set_accessibility_horizontal_units(
+        &self,
+        accessibility_horizontal_units: NsAccessibilityUnits,
+    ) {
+        let _ = accessibility_horizontal_units;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.uppercaseWord(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "uppercaseWord(_:)"))]
-    pub fn uppercase_word(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.accessibilityVerticalUnits()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityVerticalUnits()")
+    )]
+    pub fn accessibility_vertical_units(&self) -> NsAccessibilityUnits {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.lowercaseWord(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lowercaseWord(_:)"))]
-    pub fn lowercase_word(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.setAccessibilityVerticalUnits(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVerticalUnits(_:)")
+    )]
+    pub fn set_accessibility_vertical_units(
+        &self,
+        accessibility_vertical_units: NsAccessibilityUnits,
+    ) {
+        let _ = accessibility_vertical_units;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.capitalizeWord(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "capitalizeWord(_:)"))]
-    pub fn capitalize_word(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.accessibilityHorizontalUnitDescription()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityHorizontalUnitDescription()")
+    )]
+    pub fn accessibility_horizontal_unit_description(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.deleteForward(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteForward(_:)"))]
-    pub fn delete_forward(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.setAccessibilityHorizontalUnitDescription(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityHorizontalUnitDescription(_:)")
+    )]
+    pub fn set_accessibility_horizontal_unit_description(
+        &self,
+        accessibility_horizontal_unit_description: Option<&str>,
+    ) {
+        let _ = accessibility_horizontal_unit_description;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.deleteBackward(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteBackward(_:)"))]
-    pub fn delete_backward(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.accessibilityVerticalUnitDescription()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityVerticalUnitDescription()")
+    )]
+    pub fn accessibility_vertical_unit_description(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityVerticalUnitDescription(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVerticalUnitDescription(_:)")
+    )]
+    pub fn set_accessibility_vertical_unit_description(
+        &self,
+        accessibility_vertical_unit_description: Option<&str>,
+    ) {
+        let _ = accessibility_vertical_unit_description;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityHandles(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHandles(_:)"))]
+    pub fn set_accessibility_handles(&self, accessibility_handles: Option<&[&NsObject]>) {
+        let _ = accessibility_handles;
         match self.absent {}
     }
 }

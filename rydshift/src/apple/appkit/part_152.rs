@@ -3,227 +3,203 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsDocument {
-    /// `AppKit.NSDocument.isInViewingMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isInViewingMode"))]
-    pub fn is_in_viewing_mode(&self) -> bool {
-        match self.absent {}
+impl NsController {
+    /// `AppKit.NSController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsController {
+        platform.never()
     }
 
-    /// `AppKit.NSDocument.updateChangeCount(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateChangeCount(_:)"))]
-    pub fn update_change_count(&self, change: NsDocumentChangeType) {
-        let _ = change;
-        match self.absent {}
+    /// `AppKit.NSController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsController> {
+        let _ = coder;
+        platform.never()
     }
 
-    /// `AppKit.NSDocument.updateChangeCount(withToken:for:)`.
+    /// `AppKit.NSController.objectDidBeginEditing(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "updateChangeCount(withToken:for:)")
+        rydshift_tool::apple(method = "objectDidBeginEditing(_:)", main_actor)
     )]
-    pub fn update_change_count_with_token_for(
-        &self,
-        change_count_token: &NsObject,
-        save_operation: NsDocumentSaveOperationType,
-    ) {
-        let _ = (change_count_token, save_operation);
-        match self.absent {}
+    pub fn object_did_begin_editing(&self, main: MainThread, editor: &AnyNsEditor) {
+        let _ = editor;
+        main.never()
     }
 
-    /// `AppKit.NSDocument.undoManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager"))]
-    pub fn undo_manager(&self) -> Option<UndoManager> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDocument.undoManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager", set))]
-    pub fn set_undo_manager(&self, value: Option<&UndoManager>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.hasUndoManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUndoManager"))]
-    pub fn has_undo_manager(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDocument.hasUndoManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUndoManager", set))]
-    pub fn set_has_undo_manager(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.makeWindowControllers()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeWindowControllers()"))]
-    pub fn make_window_controllers(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.windowControllerWillLoadNib(_:)`.
+    /// `AppKit.NSController.objectDidEndEditing(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "windowControllerWillLoadNib(_:)")
+        rydshift_tool::apple(method = "objectDidEndEditing(_:)", main_actor)
     )]
-    pub fn window_controller_will_load_nib(&self, window_controller: &NsWindowController) {
-        let _ = window_controller;
+    pub fn object_did_end_editing(&self, main: MainThread, editor: &AnyNsEditor) {
+        let _ = editor;
+        main.never()
+    }
+
+    /// `AppKit.NSController.discardEditing()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "discardEditing()", main_actor)
+    )]
+    pub fn discard_editing(&self, main: MainThread) {
+        main.never()
+    }
+
+    /// `AppKit.NSController.commitEditing()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "commitEditing()", main_actor))]
+    pub fn commit_editing(&self, main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `AppKit.NSController.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
+    pub fn is_editing(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.windowControllerDidLoadNib(_:)`.
+    /// `AppKit.NSController.commitEditingWithoutPresentingError()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "windowControllerDidLoadNib(_:)")
+        rydshift_tool::apple(method = "commitEditingWithoutPresentingError()", throws, main_actor)
     )]
-    pub fn window_controller_did_load_nib(&self, window_controller: &NsWindowController) {
-        let _ = window_controller;
+    pub fn commit_editing_without_presenting_error(&self, main: MainThread) -> Result<(), Error> {
+        main.never()
+    }
+
+    /// `AppKit.NSController.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }
 
-impl NsDocument {
-    /// `AppKit.NSDocument.setWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setWindow(_:)"))]
-    pub fn set_window(&self, window: Option<&NsWindow>) {
-        let _ = window;
-        match self.absent {}
-    }
+/// `AppKit.NSCursor`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSCursor"))]
+pub struct NsCursor {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSDocument.addWindowController(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addWindowController(_:)"))]
-    pub fn add_window_controller(&self, window_controller: &NsWindowController) {
-        let _ = window_controller;
+impl Clone for NsCursor {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.removeWindowController(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeWindowController(_:)"))]
-    pub fn remove_window_controller(&self, window_controller: &NsWindowController) {
-        let _ = window_controller;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.showWindows()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showWindows()"))]
-    pub fn show_windows(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.windowControllers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowControllers"))]
-    pub fn window_controllers(&self) -> Vec<NsWindowController> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.displayName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayName"))]
-    pub fn display_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDocument.displayName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayName", set))]
-    pub fn set_display_name(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.defaultDraftName()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "defaultDraftName()"))]
-    pub fn default_draft_name(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.windowForSheet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowForSheet"))]
-    pub fn window_for_sheet(&self) -> Option<NsWindow> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.readableTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "readableTypes"))]
-    pub fn readable_types(main: MainThread) -> Vec<String> {
-        main.never()
     }
 }
 
-impl NsDocument {
-    /// `AppKit.NSDocument.writableTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "writableTypes"))]
-    pub fn writable_types(main: MainThread) -> Vec<String> {
-        main.never()
-    }
-
-    /// `AppKit.NSDocument.isNativeType(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "isNativeType(_:)"))]
-    pub fn is_native_type(main: MainThread, type_: &str) -> bool {
-        let _ = type_;
-        main.never()
-    }
-
-    /// `AppKit.NSDocument.writableTypes(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writableTypes(for:)"))]
-    pub fn writable_types_for(&self, save_operation: NsDocumentSaveOperationType) -> Vec<String> {
-        let _ = save_operation;
+impl NsCursor {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.fileNameExtension(forType:saveOperation:)`.
+    /// The value, where `object` is a `AppKit.NSCursor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsCursor> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsCursor) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsCursor {
+    /// `AppKit.NSCursor.columnResize(directions:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "fileNameExtension(forType:saveOperation:)")
+        rydshift_tool::apple(static_method = "columnResize(directions:)")
     )]
-    pub fn file_name_extension(
-        &self,
-        type_name: &str,
-        save_operation: NsDocumentSaveOperationType,
-    ) -> Option<String> {
-        let _ = (type_name, save_operation);
-        match self.absent {}
+    pub fn column_resize_directions(
+        platform: Platform,
+        directions: &NsHorizontalDirectionSet,
+    ) -> NsCursor {
+        let _ = directions;
+        platform.never()
     }
 
-    /// `AppKit.NSDocument.usesUbiquitousStorage`.
+    /// `AppKit.NSCursor.rowResize(directions:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "usesUbiquitousStorage")
+        rydshift_tool::apple(static_method = "rowResize(directions:)")
     )]
-    pub fn uses_ubiquitous_storage(main: MainThread) -> bool {
-        main.never()
+    pub fn row_resize_directions(
+        platform: Platform,
+        directions: &NsVerticalDirectionSet,
+    ) -> NsCursor {
+        let _ = directions;
+        platform.never()
     }
 
-    /// `AppKit.NSDocument.presentedItemURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentedItemURL"))]
-    pub fn presented_item_url(&self) -> Option<Url> {
+    /// `AppKit.NSCursor.frameResize(position:directions:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "frameResize(position:directions:)")
+    )]
+    pub fn frame_resize(
+        platform: Platform,
+        position: NsCursorFrameResizePosition,
+        directions: &NsCursorFrameResizeDirectionSet,
+    ) -> NsCursor {
+        let _ = (position, directions);
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.init(image:hotSpot:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(image:hotSpot:)"))]
+    pub fn with_image_hot_spot(
+        platform: Platform,
+        new_image: &NsImage,
+        point: CgPoint,
+    ) -> NsCursor {
+        let _ = (new_image, point);
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> NsCursor {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSCursor.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> NsImage {
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.presentedItemDidMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidMove(to:)"))]
-    pub fn presented_item_did_move(&self, new_url: &Url) {
-        let _ = new_url;
+    /// `AppKit.NSCursor.hotSpot`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hotSpot"))]
+    pub fn hot_spot(&self) -> CgPoint {
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.presentedItemDidChange()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidChange()"))]
-    pub fn presented_item_did_change(&self) {
-        match self.absent {}
+    /// `AppKit.NSCursor.hide()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "hide()"))]
+    pub fn hide(platform: Platform) {
+        platform.never()
     }
 
-    /// `AppKit.NSDocument.presentedItemDidGain(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidGain(_:)"))]
-    pub fn presented_item_did_gain(&self, version: &NsFileVersion) {
-        let _ = version;
-        match self.absent {}
+    /// `AppKit.NSCursor.unhide()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "unhide()"))]
+    pub fn unhide(platform: Platform) {
+        platform.never()
     }
 
-    /// `AppKit.NSDocument.presentedItemDidLose(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidLose(_:)"))]
-    pub fn presented_item_did_lose(&self, version: &NsFileVersion) {
-        let _ = version;
-        match self.absent {}
+    /// `AppKit.NSCursor.setHiddenUntilMouseMoves(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "setHiddenUntilMouseMoves(_:)")
+    )]
+    pub fn set_hidden_until_mouse_moves(platform: Platform, flag: bool) {
+        let _ = flag;
+        platform.never()
     }
 }

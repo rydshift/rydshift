@@ -3,192 +3,185 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMenu {
-    /// `AppKit.NSMenu.setAccessibilityContents(_:)`.
+impl NsLayoutManager {
+    /// `AppKit.NSLayoutManager.typesetter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typesetter"))]
+    pub fn typesetter(&self) -> NsTypesetter {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLayoutManager.typesetter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typesetter", set))]
+    pub fn set_typesetter(&self, value: &NsTypesetter) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.typesetterBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typesetterBehavior"))]
+    pub fn typesetter_behavior(&self) -> NsLayoutManagerTypesetterBehavior {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLayoutManager.typesetterBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typesetterBehavior", set))]
+    pub fn set_typesetter_behavior(&self, value: NsLayoutManagerTypesetterBehavior) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.invalidateDisplay(forCharacterRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityContents(_:)")
+        rydshift_tool::apple(method = "invalidateDisplay(forCharacterRange:)")
     )]
-    pub fn set_accessibility_contents(&self, accessibility_contents: Option<&[&NsObject]>) {
-        let _ = accessibility_contents;
+    pub fn invalidate_display_for_character_range(&self, char_range: NsRange) {
+        let _ = char_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.accessibilityLabel()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
-    pub fn accessibility_label(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityLabel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityLabel(_:)"))]
-    pub fn set_accessibility_label(&self, accessibility_label: Option<&str>) {
-        let _ = accessibility_label;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.isAccessibilityAlternateUIVisible()`.
+    /// `AppKit.NSLayoutManager.invalidateDisplay(forGlyphRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "isAccessibilityAlternateUIVisible()")
+        rydshift_tool::apple(method = "invalidateDisplay(forGlyphRange:)")
     )]
-    pub fn is_accessibility_alternate_ui_visible(&self) -> bool {
+    pub fn invalidate_display_for_glyph_range(&self, glyph_range: NsRange) {
+        let _ = glyph_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityAlternateUIVisible(_:)`.
+    /// `AppKit.NSLayoutManager.processEditing(for:edited:range:changeInLength:invalidatedRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityAlternateUIVisible(_:)")
+        rydshift_tool::apple(
+            method = "processEditing(for:edited:range:changeInLength:invalidatedRange:)"
+        )
     )]
-    pub fn set_accessibility_alternate_ui_visible(&self, accessibility_alternate_ui_visible: bool) {
-        let _ = accessibility_alternate_ui_visible;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilitySharedFocusElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySharedFocusElements(_:)")
-    )]
-    pub fn set_accessibility_shared_focus_elements(
+    pub fn process_editing(
         &self,
-        accessibility_shared_focus_elements: Option<&[&NsObject]>,
+        text_storage: &NsTextStorage,
+        edit_mask: NsTextStorageEditActions,
+        new_char_range: NsRange,
+        delta: isize,
+        invalidated_char_range: NsRange,
     ) {
-        let _ = accessibility_shared_focus_elements;
+        let _ = (
+            text_storage,
+            edit_mask,
+            new_char_range,
+            delta,
+            invalidated_char_range,
+        );
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.isAccessibilityRequired()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityRequired()"))]
-    pub fn is_accessibility_required(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityRequired(_:)`.
+    /// `AppKit.NSLayoutManager.ensureGlyphs(forCharacterRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRequired(_:)")
+        rydshift_tool::apple(method = "ensureGlyphs(forCharacterRange:)")
     )]
-    pub fn set_accessibility_required(&self, accessibility_required: bool) {
-        let _ = accessibility_required;
+    pub fn ensure_glyphs_for_character_range(&self, char_range: NsRange) {
+        let _ = char_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.accessibilityCustomRotors()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityCustomRotors()"))]
-    pub fn accessibility_custom_rotors(&self) -> Vec<NsAccessibilityCustomRotor> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityCustomRotors(_:)`.
+    /// `AppKit.NSLayoutManager.ensureGlyphs(forGlyphRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCustomRotors(_:)")
+        rydshift_tool::apple(method = "ensureGlyphs(forGlyphRange:)")
     )]
-    pub fn set_accessibility_custom_rotors(
-        &self,
-        accessibility_custom_rotors: &[&NsAccessibilityCustomRotor],
-    ) {
-        let _ = accessibility_custom_rotors;
+    pub fn ensure_glyphs_for_glyph_range(&self, glyph_range: NsRange) {
+        let _ = glyph_range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.ensureLayout(forCharacterRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "ensureLayout(forCharacterRange:)")
+    )]
+    pub fn ensure_layout_for_character_range(&self, char_range: NsRange) {
+        let _ = char_range;
         match self.absent {}
     }
 }
 
-impl NsMenu {
-    /// `AppKit.NSMenu.accessibilityUserInputLabels()`.
+impl NsLayoutManager {
+    /// `AppKit.NSLayoutManager.ensureLayout(forGlyphRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityUserInputLabels()")
+        rydshift_tool::apple(method = "ensureLayout(forGlyphRange:)")
     )]
-    pub fn accessibility_user_input_labels(&self) -> Option<Vec<String>> {
+    pub fn ensure_layout_for_glyph_range(&self, glyph_range: NsRange) {
+        let _ = glyph_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityUserInputLabels(_:)`.
+    /// `AppKit.NSLayoutManager.ensureLayout(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ensureLayout(for:)"))]
+    pub fn ensure_layout_for(&self, container: &NsTextContainer) {
+        let _ = container;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.ensureLayout(forBoundingRect:in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityUserInputLabels(_:)")
+        rydshift_tool::apple(method = "ensureLayout(forBoundingRect:in:)")
     )]
-    pub fn set_accessibility_user_input_labels(
-        &self,
-        accessibility_user_input_labels: Option<&[&str]>,
-    ) {
-        let _ = accessibility_user_input_labels;
+    pub fn ensure_layout_for_bounding_rect_in(&self, bounds: CgRect, container: &NsTextContainer) {
+        let _ = (bounds, container);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.accessibilityAttributedUserInputLabels()`.
+    /// `AppKit.NSLayoutManager.numberOfGlyphs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfGlyphs"))]
+    pub fn number_of_glyphs(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.cgGlyph(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cgGlyph(at:)"))]
+    pub fn cg_glyph(&self, glyph_index: isize) -> u16 {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.isValidGlyphIndex(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isValidGlyphIndex(_:)"))]
+    pub fn is_valid_glyph_index(&self, glyph_index: isize) -> bool {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.propertyForGlyph(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "propertyForGlyph(at:)"))]
+    pub fn property_for_glyph(&self, glyph_index: isize) -> NsLayoutManagerGlyphProperty {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.characterIndexForGlyph(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterIndexForGlyph(at:)"))]
+    pub fn character_index_for_glyph(&self, glyph_index: isize) -> isize {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.glyphIndexForCharacter(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "glyphIndexForCharacter(at:)"))]
+    pub fn glyph_index_for_character(&self, char_index: isize) -> isize {
+        let _ = char_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.setTextContainer(_:forGlyphRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityAttributedUserInputLabels()")
+        rydshift_tool::apple(method = "setTextContainer(_:forGlyphRange:)")
     )]
-    pub fn accessibility_attributed_user_input_labels(&self) -> Option<Vec<NsAttributedString>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityAttributedUserInputLabels(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityAttributedUserInputLabels(_:)")
-    )]
-    pub fn set_accessibility_attributed_user_input_labels(
-        &self,
-        accessibility_attributed_user_input_labels: Option<&[&NsAttributedString]>,
-    ) {
-        let _ = accessibility_attributed_user_input_labels;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityApplicationFocusedUIElement(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityApplicationFocusedUIElement(_:)")
-    )]
-    pub fn set_accessibility_application_focused_ui_element(
-        &self,
-        accessibility_application_focused_ui_element: Option<&NsObject>,
-    ) {
-        let _ = accessibility_application_focused_ui_element;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityMainWindow(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMainWindow(_:)")
-    )]
-    pub fn set_accessibility_main_window(&self, accessibility_main_window: Option<&NsObject>) {
-        let _ = accessibility_main_window;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.isAccessibilityHidden()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityHidden()"))]
-    pub fn is_accessibility_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityHidden(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHidden(_:)"))]
-    pub fn set_accessibility_hidden(&self, accessibility_hidden: bool) {
-        let _ = accessibility_hidden;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.isAccessibilityFrontmost()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityFrontmost()"))]
-    pub fn is_accessibility_frontmost(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityFrontmost(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityFrontmost(_:)")
-    )]
-    pub fn set_accessibility_frontmost(&self, accessibility_frontmost: bool) {
-        let _ = accessibility_frontmost;
+    pub fn set_text_container(&self, container: &NsTextContainer, glyph_range: NsRange) {
+        let _ = (container, glyph_range);
         match self.absent {}
     }
 }

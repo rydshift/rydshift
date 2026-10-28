@@ -3,195 +3,217 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAppKitVersion {
-    /// `AppKit.NSAppKitVersion.macOS13_0`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_0"))]
-    pub fn mac_os13_0(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
+impl NsAlertStyle {
+    /// `AppKit.NSAlert.Style.warning`.
+    pub const WARNING: NsAlertStyle = NsAlertStyle(0);
 
-    /// `AppKit.NSAppKitVersion.macOS13_1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_1"))]
-    pub fn mac_os13_1(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
+    /// `AppKit.NSAlert.Style.informational`.
+    pub const INFORMATIONAL: NsAlertStyle = NsAlertStyle(1);
 
-    /// `AppKit.NSAppKitVersion.macOS13_2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_2"))]
-    pub fn mac_os13_2(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS13_3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_3"))]
-    pub fn mac_os13_3(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS13_4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_4"))]
-    pub fn mac_os13_4(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS13_5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_5"))]
-    pub fn mac_os13_5(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS13_6`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_6"))]
-    pub fn mac_os13_6(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS14_0`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS14_0"))]
-    pub fn mac_os14_0(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS14_1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS14_1"))]
-    pub fn mac_os14_1(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
+    /// `AppKit.NSAlert.Style.critical`.
+    pub const CRITICAL: NsAlertStyle = NsAlertStyle(2);
 }
 
-/// `AppKit.NSAppearance`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSAppearance"))]
-pub struct NsAppearance {
+/// `AppKit.NSAlignmentFeedbackFilter`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSAlignmentFeedbackFilter")
+)]
+pub struct NsAlignmentFeedbackFilter {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsAppearance {
+impl Clone for NsAlignmentFeedbackFilter {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsAppearance {
+impl NsAlignmentFeedbackFilter {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSAppearance`.
+    /// The value, where `object` is a `AppKit.NSAlignmentFeedbackFilter`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsAppearance> {
+    pub fn downcast(object: &NsObject) -> Option<NsAlignmentFeedbackFilter> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsAppearance) -> bool {
+    pub fn identical(&self, other: &NsAlignmentFeedbackFilter) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsAppearance {
-    /// `AppKit.NSAppearance.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> NsAppearanceName {
+impl NsAlignmentFeedbackFilter {
+    /// `AppKit.NSAlignmentFeedbackFilter.inputEventMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inputEventMask"))]
+    pub fn input_event_mask(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSAlignmentFeedbackFilter.update(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update(with:)"))]
+    pub fn update_with(&self, event: &NsEvent) {
+        let _ = event;
         match self.absent {}
     }
 
-    /// `AppKit.NSAppearance.performAsCurrentDrawingAppearance(_:)`.
+    /// `AppKit.NSAlignmentFeedbackFilter.update(withPanRecognizer:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update(withPanRecognizer:)"))]
+    pub fn update_with_pan_recognizer(&self, pan_recognizer: &NsPanGestureRecognizer) {
+        let _ = pan_recognizer;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAlignmentFeedbackFilter.alignmentFeedbackTokenForMovement(in:previousPoint:alignedPoint:defaultPoint:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "performAsCurrentDrawingAppearance(_:)",
-            callback = "during"
+            method = "alignmentFeedbackTokenForMovement(in:previousPoint:alignedPoint:defaultPoint:)"
         )
     )]
-    pub fn perform_as_current_drawing_appearance(&self, block: Box<dyn FnMut()>) {
-        let _ = block;
+    pub fn alignment_feedback_token_for_movement(
+        &self,
+        view: Option<&NsView>,
+        previous_point: CgPoint,
+        aligned_point: CgPoint,
+        default_point: CgPoint,
+    ) -> Option<AnyNsAlignmentFeedbackToken> {
+        let _ = (view, previous_point, aligned_point, default_point);
         match self.absent {}
     }
 
-    /// `AppKit.NSAppearance.init(named:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(named:)"))]
-    pub fn with_named(platform: Platform, name: &NsAppearanceName) -> Option<NsAppearance> {
-        let _ = name;
-        platform.never()
-    }
-
-    /// `AppKit.NSAppearance.init(appearanceNamed:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(appearanceNamed:bundle:)"))]
-    pub fn with_appearance_named_bundle(
-        platform: Platform,
-        name: &NsAppearanceName,
-        bundle: Option<&Bundle>,
-    ) -> Option<NsAppearance> {
-        let _ = (name, bundle);
-        platform.never()
-    }
-
-    /// `AppKit.NSAppearance.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsAppearance> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSAppearance.allowsVibrancy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsVibrancy"))]
-    pub fn allows_vibrancy(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAppearance.bestMatch(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "bestMatch(from:)"))]
-    pub fn best_match(&self, appearances: &[&NsAppearanceName]) -> Option<NsAppearanceName> {
-        let _ = appearances;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAppearance.currentDrawing()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "currentDrawing()"))]
-    pub fn current_drawing(platform: Platform) -> NsAppearance {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppearance.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsAppearance {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppearance.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-}
-
-impl NsAppearance {
-    /// `AppKit.NSAppearance.supportsSecureCoding`.
+    /// `AppKit.NSAlignmentFeedbackFilter.alignmentFeedbackTokenForHorizontalMovement(in:previousX:alignedX:defaultX:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(
+            method = "alignmentFeedbackTokenForHorizontalMovement(in:previousX:alignedX:defaultX:)"
+        )
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
+    pub fn alignment_feedback_token_for_horizontal_movement(
+        &self,
+        view: Option<&NsView>,
+        previous_x: f64,
+        aligned_x: f64,
+        default_x: f64,
+    ) -> Option<AnyNsAlignmentFeedbackToken> {
+        let _ = (view, previous_x, aligned_x, default_x);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAlignmentFeedbackFilter.alignmentFeedbackTokenForVerticalMovement(in:previousY:alignedY:defaultY:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "alignmentFeedbackTokenForVerticalMovement(in:previousY:alignedY:defaultY:)"
+        )
+    )]
+    pub fn alignment_feedback_token_for_vertical_movement(
+        &self,
+        view: Option<&NsView>,
+        previous_y: f64,
+        aligned_y: f64,
+        default_y: f64,
+    ) -> Option<AnyNsAlignmentFeedbackToken> {
+        let _ = (view, previous_y, aligned_y, default_y);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAlignmentFeedbackFilter.performFeedback(_:performanceTime:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "performFeedback(_:performanceTime:)")
+    )]
+    pub fn perform_feedback(
+        &self,
+        alignment_feedback_tokens: &[&AnyNsAlignmentFeedbackToken],
+        performance_time: NsHapticFeedbackManagerPerformanceTime,
+    ) {
+        let _ = (alignment_feedback_tokens, performance_time);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAlignmentFeedbackFilter.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsAlignmentFeedbackFilter {
         platform.never()
     }
 }
 
-/// `AppKit.NSAppearance.Name`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSAppearance.Name"))]
-pub struct NsAppearanceName {
+/// `any AppKit.NSAlignmentFeedbackToken`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSAlignmentFeedbackToken")
+)]
+pub struct AnyNsAlignmentFeedbackToken {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsAppearanceName {
+impl Clone for AnyNsAlignmentFeedbackToken {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsAlignmentFeedbackToken {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsAlignmentFeedbackToken) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsAlignmentFeedbackToken {
+    /// An object that conforms to `AppKit.NSAlignmentFeedbackToken` by `value`'s impl of `NsAlignmentFeedbackToken`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsAlignmentFeedbackToken>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsAlignmentFeedbackToken {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `AppKit.NSAlignmentFeedbackToken`, which a type conforms to through an adapter: `AnyNsAlignmentFeedbackToken::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "AppKit.NSAlignmentFeedbackToken")
+)]
+pub trait NsAlignmentFeedbackToken: Sized + 'static {}
+
+/// `any AppKit.NSAnimatablePropertyContainer`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSAnimatablePropertyContainer")
+)]
+pub struct AnyNsAnimatablePropertyContainer {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsAnimatablePropertyContainer {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsAnimatablePropertyContainer {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsAnimatablePropertyContainer) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

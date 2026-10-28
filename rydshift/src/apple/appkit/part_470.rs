@@ -3,204 +3,179 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsView {
-    /// `AppKit.NSView.accessibilityOrientation()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityOrientation()"))]
-    pub fn accessibility_orientation(&self) -> NsAccessibilityOrientation {
+impl NsTextView {
+    /// Sets `AppKit.NSTextView.isContinuousSpellCheckingEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isContinuousSpellCheckingEnabled", set)
+    )]
+    pub fn set_is_continuous_spell_checking_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityOrientation(_:)`.
+    /// `AppKit.NSTextView.toggleContinuousSpellChecking(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityOrientation(_:)")
+        rydshift_tool::apple(method = "toggleContinuousSpellChecking(_:)")
     )]
-    pub fn set_accessibility_orientation(
+    pub fn toggle_continuous_spell_checking(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.spellCheckerDocumentTag`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckerDocumentTag"))]
+    pub fn spell_checker_document_tag(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.isGrammarCheckingEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isGrammarCheckingEnabled"))]
+    pub fn is_grammar_checking_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.isGrammarCheckingEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isGrammarCheckingEnabled", set)
+    )]
+    pub fn set_is_grammar_checking_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.toggleGrammarChecking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleGrammarChecking(_:)"))]
+    pub fn toggle_grammar_checking(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.setSpellingState(_:range:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSpellingState(_:range:)"))]
+    pub fn set_spelling_state(&self, value: isize, char_range: NsRange) {
+        let _ = (value, char_range);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.shouldChangeText(inRanges:replacementStrings:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "shouldChangeText(inRanges:replacementStrings:)")
+    )]
+    pub fn should_change_text_in_ranges_replacement_strings(
         &self,
-        accessibility_orientation: NsAccessibilityOrientation,
-    ) {
-        let _ = accessibility_orientation;
+        affected_ranges: &[&NsValue],
+        replacement_strings: Option<&[&str]>,
+    ) -> bool {
+        let _ = (affected_ranges, replacement_strings);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityOverflowButton(_:)`.
+    /// `AppKit.NSTextView.rangesForUserTextChange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangesForUserTextChange"))]
+    pub fn ranges_for_user_text_change(&self) -> Option<Vec<NsValue>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.rangesForUserCharacterAttributeChange`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityOverflowButton(_:)")
+        rydshift_tool::apple(property = "rangesForUserCharacterAttributeChange")
     )]
-    pub fn set_accessibility_overflow_button(
-        &self,
-        accessibility_overflow_button: Option<&NsObject>,
-    ) {
-        let _ = accessibility_overflow_button;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.setAccessibilityParent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityParent(_:)"))]
-    pub fn set_accessibility_parent(&self, accessibility_parent: Option<&NsObject>) {
-        let _ = accessibility_parent;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPlaceholderValue()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPlaceholderValue()")
-    )]
-    pub fn accessibility_placeholder_value(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.setAccessibilityPlaceholderValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityPlaceholderValue(_:)")
-    )]
-    pub fn set_accessibility_placeholder_value(
-        &self,
-        accessibility_placeholder_value: Option<&str>,
-    ) {
-        let _ = accessibility_placeholder_value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.setAccessibilityPreviousContents(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityPreviousContents(_:)")
-    )]
-    pub fn set_accessibility_previous_contents(
-        &self,
-        accessibility_previous_contents: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_previous_contents;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityRole()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRole()"))]
-    pub fn accessibility_role(&self) -> Option<NsAccessibilityRole> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.setAccessibilityRole(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityRole(_:)"))]
-    pub fn set_accessibility_role(&self, accessibility_role: Option<&NsAccessibilityRole>) {
-        let _ = accessibility_role;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityRoleDescription()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityRoleDescription()")
-    )]
-    pub fn accessibility_role_description(&self) -> Option<String> {
+    pub fn ranges_for_user_character_attribute_change(&self) -> Option<Vec<NsValue>> {
         match self.absent {}
     }
 }
 
-impl NsView {
-    /// `AppKit.NSView.setAccessibilityRoleDescription(_:)`.
+impl NsTextView {
+    /// `AppKit.NSTextView.rangesForUserParagraphAttributeChange`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRoleDescription(_:)")
+        rydshift_tool::apple(property = "rangesForUserParagraphAttributeChange")
     )]
-    pub fn set_accessibility_role_description(&self, accessibility_role_description: Option<&str>) {
-        let _ = accessibility_role_description;
+    pub fn ranges_for_user_paragraph_attribute_change(&self) -> Option<Vec<NsValue>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilitySearchButton(_:)`.
+    /// `AppKit.NSTextView.shouldChangeText(in:replacementString:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySearchButton(_:)")
+        rydshift_tool::apple(method = "shouldChangeText(in:replacementString:)")
     )]
-    pub fn set_accessibility_search_button(&self, accessibility_search_button: Option<&NsObject>) {
-        let _ = accessibility_search_button;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.setAccessibilitySearchMenu(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySearchMenu(_:)")
-    )]
-    pub fn set_accessibility_search_menu(&self, accessibility_search_menu: Option<&NsObject>) {
-        let _ = accessibility_search_menu;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.isAccessibilitySelected()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilitySelected()"))]
-    pub fn is_accessibility_selected(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.setAccessibilitySelected(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelected(_:)")
-    )]
-    pub fn set_accessibility_selected(&self, accessibility_selected: bool) {
-        let _ = accessibility_selected;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.setAccessibilitySelectedChildren(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelectedChildren(_:)")
-    )]
-    pub fn set_accessibility_selected_children(
+    pub fn should_change_text_in_replacement_string(
         &self,
-        accessibility_selected_children: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_selected_children;
+        affected_char_range: NsRange,
+        replacement_string: Option<&str>,
+    ) -> bool {
+        let _ = (affected_char_range, replacement_string);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityServesAsTitleForUIElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityServesAsTitleForUIElements(_:)")
-    )]
-    pub fn set_accessibility_serves_as_title_for_ui_elements(
-        &self,
-        accessibility_serves_as_title_for_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_serves_as_title_for_ui_elements;
+    /// `AppKit.NSTextView.didChangeText()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didChangeText()"))]
+    pub fn did_change_text(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityShownMenu(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityShownMenu(_:)")
-    )]
-    pub fn set_accessibility_shown_menu(&self, accessibility_shown_menu: Option<&NsObject>) {
-        let _ = accessibility_shown_menu;
+    /// `AppKit.NSTextView.rangeForUserTextChange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeForUserTextChange"))]
+    pub fn range_for_user_text_change(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityMinValue(_:)`.
+    /// `AppKit.NSTextView.rangeForUserCharacterAttributeChange`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMinValue(_:)")
+        rydshift_tool::apple(property = "rangeForUserCharacterAttributeChange")
     )]
-    pub fn set_accessibility_min_value(&self, accessibility_min_value: Option<&NsObject>) {
-        let _ = accessibility_min_value;
+    pub fn range_for_user_character_attribute_change(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityMaxValue(_:)`.
+    /// `AppKit.NSTextView.rangeForUserParagraphAttributeChange`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMaxValue(_:)")
+        rydshift_tool::apple(property = "rangeForUserParagraphAttributeChange")
     )]
-    pub fn set_accessibility_max_value(&self, accessibility_max_value: Option<&NsObject>) {
-        let _ = accessibility_max_value;
+    pub fn range_for_user_paragraph_attribute_change(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.allowsDocumentBackgroundColorChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsDocumentBackgroundColorChange")
+    )]
+    pub fn allows_document_background_color_change(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.allowsDocumentBackgroundColorChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsDocumentBackgroundColorChange", set)
+    )]
+    pub fn set_allows_document_background_color_change(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.defaultParagraphStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultParagraphStyle"))]
+    pub fn default_paragraph_style(&self) -> Option<NsParagraphStyle> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.defaultParagraphStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "defaultParagraphStyle", set)
+    )]
+    pub fn set_default_paragraph_style(&self, value: Option<&NsParagraphStyle>) {
+        let _ = value;
         match self.absent {}
     }
 }

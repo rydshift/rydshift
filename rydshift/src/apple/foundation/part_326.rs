@@ -3,233 +3,228 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlSessionTaskTransactionMetrics {
-    /// `Foundation.URLSessionTaskTransactionMetrics.countOfRequestBodyBytesSent`.
+impl UrlSession {
+    /// `Foundation.URLSession.finishTasksAndInvalidate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "finishTasksAndInvalidate()"))]
+    pub fn finish_tasks_and_invalidate(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.invalidateAndCancel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateAndCancel()"))]
+    pub fn invalidate_and_cancel(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.reset(completionHandler:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "countOfRequestBodyBytesSent")
+        rydshift_tool::apple(method = "reset(completionHandler:)", callback = "hopped")
     )]
-    pub fn count_of_request_body_bytes_sent(&self) -> i64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.countOfRequestBodyBytesBeforeEncoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "countOfRequestBodyBytesBeforeEncoding")
-    )]
-    pub fn count_of_request_body_bytes_before_encoding(&self) -> i64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.countOfResponseHeaderBytesReceived`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "countOfResponseHeaderBytesReceived")
-    )]
-    pub fn count_of_response_header_bytes_received(&self) -> i64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.countOfResponseBodyBytesReceived`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "countOfResponseBodyBytesReceived")
-    )]
-    pub fn count_of_response_body_bytes_received(&self) -> i64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.countOfResponseBodyBytesAfterDecoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "countOfResponseBodyBytesAfterDecoding")
-    )]
-    pub fn count_of_response_body_bytes_after_decoding(&self) -> i64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.localAddress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localAddress"))]
-    pub fn local_address(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.remoteAddress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "remoteAddress"))]
-    pub fn remote_address(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.isCellular`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCellular"))]
-    pub fn is_cellular(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.isExpensive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExpensive"))]
-    pub fn is_expensive(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.isConstrained`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isConstrained"))]
-    pub fn is_constrained(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl UrlSessionTaskTransactionMetrics {
-    /// `Foundation.URLSessionTaskTransactionMetrics.isMultipath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMultipath"))]
-    pub fn is_multipath(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.domainResolutionProtocol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "domainResolutionProtocol"))]
-    pub fn domain_resolution_protocol(&self) -> UrlSessionTaskMetricsDomainResolutionProtocol {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.URLSessionUploadTask`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.URLSessionUploadTask")
-)]
-pub struct UrlSessionUploadTask {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UrlSessionUploadTask {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UrlSessionUploadTask {
-    /// The value as a `Foundation.URLSessionDataTask`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_url_session_data_task(&self) -> UrlSessionDataTask {
-        match self.absent {}
-    }
-
-    /// The value as a `Foundation.URLSessionTask`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_url_session_task(&self) -> UrlSessionTask {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.URLSessionUploadTask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UrlSessionUploadTask> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UrlSessionUploadTask) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UrlSessionUploadTask {
-    /// `Foundation.URLSessionUploadTask.cancel(byProducingResumeData:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "cancel(byProducingResumeData:)", callback = "hopped")
-    )]
-    pub fn cancel(&self, completion_handler: Box<dyn FnMut(Option<Vec<u8>>)>) {
+    pub fn reset(&self, completion_handler: Box<dyn FnMut()>) {
         let _ = completion_handler;
         match self.absent {}
     }
+
+    /// `Foundation.URLSession.flush(completionHandler:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "flush(completionHandler:)", callback = "hopped")
+    )]
+    pub fn flush(&self, completion_handler: Box<dyn FnMut()>) {
+        let _ = completion_handler;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.dataTask(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataTask(with:)"))]
+    pub fn data_task_with_url_request(&self, request: &UrlRequest) -> UrlSessionDataTask {
+        let _ = request;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.dataTask(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataTask(with:)"))]
+    pub fn data_task_with_url(&self, url: &Url) -> UrlSessionDataTask {
+        let _ = url;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.uploadTask(with:fromFile:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "uploadTask(with:fromFile:)"))]
+    pub fn upload_task_with_from_file(
+        &self,
+        request: &UrlRequest,
+        file_url: &Url,
+    ) -> UrlSessionUploadTask {
+        let _ = (request, file_url);
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.uploadTask(with:from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "uploadTask(with:from:)"))]
+    pub fn upload_task_with_from(
+        &self,
+        request: &UrlRequest,
+        body_data: &[u8],
+    ) -> UrlSessionUploadTask {
+        let _ = (request, body_data);
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.uploadTask(withResumeData:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "uploadTask(withResumeData:)"))]
+    pub fn upload_task_with_resume_data(&self, resume_data: &[u8]) -> UrlSessionUploadTask {
+        let _ = resume_data;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.uploadTask(withStreamedRequest:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "uploadTask(withStreamedRequest:)")
+    )]
+    pub fn upload_task_with_streamed_request(&self, request: &UrlRequest) -> UrlSessionUploadTask {
+        let _ = request;
+        match self.absent {}
+    }
 }
 
-/// `Foundation.URLSessionWebSocketTask`.
+impl UrlSession {
+    /// `Foundation.URLSession.downloadTask(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "downloadTask(with:)"))]
+    pub fn download_task_with_url_request(&self, request: &UrlRequest) -> UrlSessionDownloadTask {
+        let _ = request;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.downloadTask(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "downloadTask(with:)"))]
+    pub fn download_task_with_url(&self, url: &Url) -> UrlSessionDownloadTask {
+        let _ = url;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.downloadTask(withResumeData:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "downloadTask(withResumeData:)")
+    )]
+    pub fn download_task_with_resume_data(&self, resume_data: &[u8]) -> UrlSessionDownloadTask {
+        let _ = resume_data;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.streamTask(withHostName:port:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "streamTask(withHostName:port:)")
+    )]
+    pub fn stream_task(&self, hostname: &str, port: isize) -> UrlSessionStreamTask {
+        let _ = (hostname, port);
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.webSocketTask(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "webSocketTask(with:)"))]
+    pub fn web_socket_task_with_url(&self, url: &Url) -> UrlSessionWebSocketTask {
+        let _ = url;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.webSocketTask(with:protocols:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "webSocketTask(with:protocols:)")
+    )]
+    pub fn web_socket_task_with_protocols(
+        &self,
+        url: &Url,
+        protocols: &[&str],
+    ) -> UrlSessionWebSocketTask {
+        let _ = (url, protocols);
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.webSocketTask(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "webSocketTask(with:)"))]
+    pub fn web_socket_task_with_url_request(
+        &self,
+        request: &UrlRequest,
+    ) -> UrlSessionWebSocketTask {
+        let _ = request;
+        match self.absent {}
+    }
+}
+
+/// `Foundation.URLSession.AsyncBytes`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "Foundation.URLSessionWebSocketTask")
+    rydshift_tool::apple(structure = "Foundation.URLSession.AsyncBytes")
 )]
-pub struct UrlSessionWebSocketTask {
+pub struct UrlSessionAsyncBytes {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UrlSessionWebSocketTask {
+impl Clone for UrlSessionAsyncBytes {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UrlSessionWebSocketTask {
-    /// The value as a `Foundation.URLSessionTask`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_url_session_task(&self) -> UrlSessionTask {
+impl UrlSessionAsyncBytes {
+    /// `Foundation.URLSession.AsyncBytes.task`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "task"))]
+    pub fn task(&self) -> UrlSessionDataTask {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.URLSessionWebSocketTask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UrlSessionWebSocketTask> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UrlSessionWebSocketTask) -> bool {
-        let _ = other;
+    /// `Foundation.URLSession.AsyncBytes.makeAsyncIterator()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeAsyncIterator()"))]
+    pub fn make_async_iterator(&self) -> UrlSessionAsyncBytesIterator {
         match self.absent {}
     }
 }
 
-impl UrlSessionWebSocketTask {
-    /// `Foundation.URLSessionWebSocketTask.cancel(with:reason:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancel(with:reason:)"))]
-    pub fn cancel(&self, close_code: UrlSessionWebSocketTaskCloseCode, reason: Option<&[u8]>) {
-        let _ = (close_code, reason);
-        match self.absent {}
-    }
+/// `Foundation.URLSession.AsyncBytes.Iterator`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.URLSession.AsyncBytes.Iterator")
+)]
+pub struct UrlSessionAsyncBytesIterator {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.URLSessionWebSocketTask.maximumMessageSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumMessageSize"))]
-    pub fn maximum_message_size(&self) -> isize {
+impl Clone for UrlSessionAsyncBytesIterator {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// Sets `Foundation.URLSessionWebSocketTask.maximumMessageSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumMessageSize", set))]
-    pub fn set_maximum_message_size(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `Foundation.URLSession.AuthChallengeDisposition`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.URLSession.AuthChallengeDisposition")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UrlSessionAuthChallengeDisposition(pub isize);
 
-    /// `Foundation.URLSessionWebSocketTask.closeCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "closeCode"))]
-    pub fn close_code(&self) -> UrlSessionWebSocketTaskCloseCode {
-        match self.absent {}
-    }
+impl UrlSessionAuthChallengeDisposition {
+    /// `Foundation.URLSession.AuthChallengeDisposition.useCredential`.
+    pub const USE_CREDENTIAL: UrlSessionAuthChallengeDisposition =
+        UrlSessionAuthChallengeDisposition(0);
 
-    /// `Foundation.URLSessionWebSocketTask.closeReason`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "closeReason"))]
-    pub fn close_reason(&self) -> Option<Vec<u8>> {
-        match self.absent {}
-    }
+    /// `Foundation.URLSession.AuthChallengeDisposition.performDefaultHandling`.
+    pub const PERFORM_DEFAULT_HANDLING: UrlSessionAuthChallengeDisposition =
+        UrlSessionAuthChallengeDisposition(1);
+
+    /// `Foundation.URLSession.AuthChallengeDisposition.cancelAuthenticationChallenge`.
+    pub const CANCEL_AUTHENTICATION_CHALLENGE: UrlSessionAuthChallengeDisposition =
+        UrlSessionAuthChallengeDisposition(2);
+
+    /// `Foundation.URLSession.AuthChallengeDisposition.rejectProtectionSpace`.
+    pub const REJECT_PROTECTION_SPACE: UrlSessionAuthChallengeDisposition =
+        UrlSessionAuthChallengeDisposition(3);
 }

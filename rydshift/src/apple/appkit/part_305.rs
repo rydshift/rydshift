@@ -3,170 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsResponder {
-    /// `AppKit.NSResponder.moveParagraphBackwardAndModifySelection(_:)`.
+impl NsPopover {
+    /// `AppKit.NSPopover.setAccessibilityClearButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "moveParagraphBackwardAndModifySelection(_:)")
+        rydshift_tool::apple(method = "setAccessibilityClearButton(_:)")
     )]
-    pub fn move_paragraph_backward_and_modify_selection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_clear_button(&self, accessibility_clear_button: Option<&NsObject>) {
+        let _ = accessibility_clear_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.moveWordRight(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveWordRight(_:)"))]
-    pub fn move_word_right(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.moveWordLeft(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveWordLeft(_:)"))]
-    pub fn move_word_left(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.moveRightAndModifySelection(_:)`.
+    /// `AppKit.NSPopover.setAccessibilityCancelButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "moveRightAndModifySelection(_:)")
+        rydshift_tool::apple(method = "setAccessibilityCancelButton(_:)")
     )]
-    pub fn move_right_and_modify_selection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_cancel_button(&self, accessibility_cancel_button: Option<&NsObject>) {
+        let _ = accessibility_cancel_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.moveLeftAndModifySelection(_:)`.
+    /// `AppKit.NSPopover.isAccessibilityProtectedContent()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "moveLeftAndModifySelection(_:)")
+        rydshift_tool::apple(method = "isAccessibilityProtectedContent()")
     )]
-    pub fn move_left_and_modify_selection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn is_accessibility_protected_content(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.moveWordRightAndModifySelection(_:)`.
+    /// `AppKit.NSPopover.setAccessibilityProtectedContent(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "moveWordRightAndModifySelection(_:)")
+        rydshift_tool::apple(method = "setAccessibilityProtectedContent(_:)")
     )]
-    pub fn move_word_right_and_modify_selection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_protected_content(&self, accessibility_protected_content: bool) {
+        let _ = accessibility_protected_content;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.moveWordLeftAndModifySelection(_:)`.
+    /// `AppKit.NSPopover.setAccessibilityContents(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "moveWordLeftAndModifySelection(_:)")
+        rydshift_tool::apple(method = "setAccessibilityContents(_:)")
     )]
-    pub fn move_word_left_and_modify_selection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_contents(&self, accessibility_contents: Option<&[&NsObject]>) {
+        let _ = accessibility_contents;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.moveToLeftEndOfLine(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToLeftEndOfLine(_:)"))]
-    pub fn move_to_left_end_of_line(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.accessibilityLabel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
+    pub fn accessibility_label(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.moveToRightEndOfLine(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToRightEndOfLine(_:)"))]
-    pub fn move_to_right_end_of_line(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.setAccessibilityLabel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityLabel(_:)"))]
+    pub fn set_accessibility_label(&self, accessibility_label: Option<&str>) {
+        let _ = accessibility_label;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.moveToLeftEndOfLineAndModifySelection(_:)`.
+    /// `AppKit.NSPopover.isAccessibilityAlternateUIVisible()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "moveToLeftEndOfLineAndModifySelection(_:)")
+        rydshift_tool::apple(method = "isAccessibilityAlternateUIVisible()")
     )]
-    pub fn move_to_left_end_of_line_and_modify_selection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn is_accessibility_alternate_ui_visible(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityAlternateUIVisible(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityAlternateUIVisible(_:)")
+    )]
+    pub fn set_accessibility_alternate_ui_visible(&self, accessibility_alternate_ui_visible: bool) {
+        let _ = accessibility_alternate_ui_visible;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilitySharedFocusElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySharedFocusElements(_:)")
+    )]
+    pub fn set_accessibility_shared_focus_elements(
+        &self,
+        accessibility_shared_focus_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_shared_focus_elements;
         match self.absent {}
     }
 }
 
-impl NsResponder {
-    /// `AppKit.NSResponder.moveToRightEndOfLineAndModifySelection(_:)`.
+impl NsPopover {
+    /// `AppKit.NSPopover.isAccessibilityRequired()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityRequired()"))]
+    pub fn is_accessibility_required(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityRequired(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "moveToRightEndOfLineAndModifySelection(_:)")
+        rydshift_tool::apple(method = "setAccessibilityRequired(_:)")
     )]
-    pub fn move_to_right_end_of_line_and_modify_selection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_required(&self, accessibility_required: bool) {
+        let _ = accessibility_required;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.scrollPageUp(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollPageUp(_:)"))]
-    pub fn scroll_page_up(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.accessibilityCustomRotors()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityCustomRotors()"))]
+    pub fn accessibility_custom_rotors(&self) -> Vec<NsAccessibilityCustomRotor> {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.scrollPageDown(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollPageDown(_:)"))]
-    pub fn scroll_page_down(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.scrollLineUp(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollLineUp(_:)"))]
-    pub fn scroll_line_up(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.scrollLineDown(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollLineDown(_:)"))]
-    pub fn scroll_line_down(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.scrollToBeginningOfDocument(_:)`.
+    /// `AppKit.NSPopover.setAccessibilityCustomRotors(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "scrollToBeginningOfDocument(_:)")
+        rydshift_tool::apple(method = "setAccessibilityCustomRotors(_:)")
     )]
-    pub fn scroll_to_beginning_of_document(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_custom_rotors(
+        &self,
+        accessibility_custom_rotors: &[&NsAccessibilityCustomRotor],
+    ) {
+        let _ = accessibility_custom_rotors;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.scrollToEndOfDocument(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollToEndOfDocument(_:)"))]
-    pub fn scroll_to_end_of_document(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.accessibilityUserInputLabels()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityUserInputLabels()")
+    )]
+    pub fn accessibility_user_input_labels(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.transpose(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "transpose(_:)"))]
-    pub fn transpose(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.setAccessibilityUserInputLabels(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityUserInputLabels(_:)")
+    )]
+    pub fn set_accessibility_user_input_labels(
+        &self,
+        accessibility_user_input_labels: Option<&[&str]>,
+    ) {
+        let _ = accessibility_user_input_labels;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.transposeWords(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "transposeWords(_:)"))]
-    pub fn transpose_words(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.accessibilityAttributedUserInputLabels()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityAttributedUserInputLabels()")
+    )]
+    pub fn accessibility_attributed_user_input_labels(&self) -> Option<Vec<NsAttributedString>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.selectAll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
-    pub fn select_all(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSPopover.setAccessibilityAttributedUserInputLabels(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityAttributedUserInputLabels(_:)")
+    )]
+    pub fn set_accessibility_attributed_user_input_labels(
+        &self,
+        accessibility_attributed_user_input_labels: Option<&[&NsAttributedString]>,
+    ) {
+        let _ = accessibility_attributed_user_input_labels;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityApplicationFocusedUIElement(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityApplicationFocusedUIElement(_:)")
+    )]
+    pub fn set_accessibility_application_focused_ui_element(
+        &self,
+        accessibility_application_focused_ui_element: Option<&NsObject>,
+    ) {
+        let _ = accessibility_application_focused_ui_element;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityMainWindow(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMainWindow(_:)")
+    )]
+    pub fn set_accessibility_main_window(&self, accessibility_main_window: Option<&NsObject>) {
+        let _ = accessibility_main_window;
         match self.absent {}
     }
 }

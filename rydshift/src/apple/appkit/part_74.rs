@@ -3,169 +3,177 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsBrowser {
-    /// Sets `AppKit.NSBrowser.rowHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowHeight", set))]
-    pub fn set_row_height(&self, value: f64) {
-        let _ = value;
+impl NsBitmapImageRep {
+    /// `AppKit.NSBitmapImageRep.init(cgImage:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgImage:)"))]
+    pub fn with_cg_image(platform: Platform, cg_image: &CgImage) -> NsBitmapImageRep {
+        let _ = cg_image;
+        platform.never()
+    }
+
+    /// `AppKit.NSBitmapImageRep.imageReps(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "imageReps(with:)"))]
+    pub fn image_reps(platform: Platform, data: &[u8]) -> Vec<NsImageRep> {
+        let _ = data;
+        platform.never()
+    }
+
+    /// `AppKit.NSBitmapImageRep.init(data:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:)"))]
+    pub fn with_data(platform: Platform, data: &[u8]) -> Option<NsBitmapImageRep> {
+        let _ = data;
+        platform.never()
+    }
+
+    /// `AppKit.NSBitmapImageRep.isPlanar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPlanar"))]
+    pub fn is_planar(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSBrowser.noteHeightOfRowsWithIndexesChanged(_:inColumn:)`.
+    /// `AppKit.NSBitmapImageRep.samplesPerPixel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "samplesPerPixel"))]
+    pub fn samples_per_pixel(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.bitsPerPixel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bitsPerPixel"))]
+    pub fn bits_per_pixel(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.bytesPerRow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bytesPerRow"))]
+    pub fn bytes_per_row(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.bytesPerPlane`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bytesPerPlane"))]
+    pub fn bytes_per_plane(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.numberOfPlanes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfPlanes"))]
+    pub fn number_of_planes(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.bitmapFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bitmapFormat"))]
+    pub fn bitmap_format(&self) -> NsBitmapImageRepFormat {
+        match self.absent {}
+    }
+}
+
+impl NsBitmapImageRep {
+    /// `AppKit.NSBitmapImageRep.setCompression(_:factor:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setCompression(_:factor:)"))]
+    pub fn set_compression(&self, compression: NsBitmapImageRepTiffCompression, factor: f32) {
+        let _ = (compression, factor);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.tiffRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tiffRepresentation"))]
+    pub fn tiff_representation(&self) -> Option<Vec<u8>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.tiffRepresentation(using:factor:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "noteHeightOfRowsWithIndexesChanged(_:inColumn:)")
+        rydshift_tool::apple(method = "tiffRepresentation(using:factor:)")
     )]
-    pub fn note_height_of_rows_with_indexes_changed(
+    pub fn tiff_representation_using_factor(
         &self,
-        index_set: &IndexSet,
-        column_index: isize,
+        comp: NsBitmapImageRepTiffCompression,
+        factor: f32,
+    ) -> Option<Vec<u8>> {
+        let _ = (comp, factor);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.tiffRepresentationOfImageReps(in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "tiffRepresentationOfImageReps(in:)")
+    )]
+    pub fn tiff_representation_of_image_reps_in(
+        platform: Platform,
+        array: &[&NsImageRep],
+    ) -> Option<Vec<u8>> {
+        let _ = array;
+        platform.never()
+    }
+
+    /// `AppKit.NSBitmapImageRep.tiffRepresentationOfImageReps(in:using:factor:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "tiffRepresentationOfImageReps(in:using:factor:)")
+    )]
+    pub fn tiff_representation_of_image_reps_in_using_factor(
+        platform: Platform,
+        array: &[&NsImageRep],
+        comp: NsBitmapImageRepTiffCompression,
+        factor: f32,
+    ) -> Option<Vec<u8>> {
+        let _ = (array, comp, factor);
+        platform.never()
+    }
+
+    /// `AppKit.NSBitmapImageRep.localizedName(forTIFFCompressionType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "localizedName(forTIFFCompressionType:)")
+    )]
+    pub fn localized_name(
+        platform: Platform,
+        compression: NsBitmapImageRepTiffCompression,
+    ) -> Option<String> {
+        let _ = compression;
+        platform.never()
+    }
+
+    /// `AppKit.NSBitmapImageRep.canBeCompressed(using:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canBeCompressed(using:)"))]
+    pub fn can_be_compressed(&self, compression: NsBitmapImageRepTiffCompression) -> bool {
+        let _ = compression;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.colorize(byMappingGray:to:blackMapping:whiteMapping:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "colorize(byMappingGray:to:blackMapping:whiteMapping:)")
+    )]
+    pub fn colorize(
+        &self,
+        mid_point: f64,
+        mid_point_color: Option<&NsColor>,
+        shadow_color: Option<&NsColor>,
+        light_color: Option<&NsColor>,
     ) {
-        let _ = (index_set, column_index);
+        let _ = (mid_point, mid_point_color, shadow_color, light_color);
         match self.absent {}
     }
 
-    /// `AppKit.NSBrowser.setDefaultColumnWidth(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDefaultColumnWidth(_:)"))]
-    pub fn set_default_column_width(&self, column_width: f64) {
-        let _ = column_width;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.defaultColumnWidth()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "defaultColumnWidth()"))]
-    pub fn default_column_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.canDragRows(with:inColumn:with:)`.
+    /// `AppKit.NSBitmapImageRep.incrementalLoad(from:complete:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "canDragRows(with:inColumn:with:)")
+        rydshift_tool::apple(method = "incrementalLoad(from:complete:)")
     )]
-    pub fn can_drag_rows(&self, row_indexes: &IndexSet, column: isize, event: &NsEvent) -> bool {
-        let _ = (row_indexes, column, event);
+    pub fn incremental_load(&self, data: &[u8], complete: bool) -> isize {
+        let _ = (data, complete);
         match self.absent {}
     }
 
-    /// `AppKit.NSBrowser.setDraggingSourceOperationMask(_:forLocal:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setDraggingSourceOperationMask(_:forLocal:)")
-    )]
-    pub fn set_dragging_source_operation_mask(&self, mask: &NsDragOperation, is_local: bool) {
-        let _ = (mask, is_local);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.allowsTypeSelect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTypeSelect"))]
-    pub fn allows_type_select(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSBrowser.allowsTypeSelect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTypeSelect", set))]
-    pub fn set_allows_type_select(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> NsColor {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSBrowser.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&self, value: &NsColor) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsBrowser {
-    /// `AppKit.NSBrowser.editItem(at:with:select:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "editItem(at:with:select:)"))]
-    pub fn edit_item(&self, index_path: &IndexPath, event: Option<&NsEvent>, select: bool) {
-        let _ = (index_path, event, select);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.columnConfigurationDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "columnConfigurationDidChangeNotification")
-    )]
-    pub fn column_configuration_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSBrowser.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsBrowser {
-        let _ = frame_rect;
-        main.never()
-    }
-
-    /// `AppKit.NSBrowser.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsBrowser> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSBrowser.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsBrowser {
-        main.never()
-    }
-}
-
-/// `AppKit.NSBrowserCell`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSBrowserCell", main_actor)
-)]
-pub struct NsBrowserCell {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsBrowserCell {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsBrowserCell {
-    /// The value as a `AppKit.NSCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_cell(&self) -> NsCell {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSBrowserCell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsBrowserCell> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsBrowserCell) -> bool {
-        let _ = other;
+    /// `AppKit.NSBitmapImageRep.setColor(_:atX:y:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setColor(_:atX:y:)"))]
+    pub fn set_color(&self, color: &NsColor, x: isize, y: isize) {
+        let _ = (color, x, y);
         match self.absent {}
     }
 }

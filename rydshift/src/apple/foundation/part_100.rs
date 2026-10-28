@@ -3,199 +3,176 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl LocaleVariant {
-    /// `Foundation.Locale.Variant.init(stringLiteral:)`.
+impl LocaleScript {
+    /// `Foundation.Locale.Script.lao`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lao"))]
+    pub fn lao(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.latin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latin"))]
+    pub fn latin(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.malayalam`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "malayalam"))]
+    pub fn malayalam(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.meiteiMayek`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "meiteiMayek"))]
+    pub fn meitei_mayek(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.myanmar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "myanmar"))]
+    pub fn myanmar(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.odia`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "odia"))]
+    pub fn odia(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.olChiki`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "olChiki"))]
+    pub fn ol_chiki(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.sinhala`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sinhala"))]
+    pub fn sinhala(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.syriac`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "syriac"))]
+    pub fn syriac(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.tamil`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tamil"))]
+    pub fn tamil(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+}
+
+impl LocaleScript {
+    /// `Foundation.Locale.Script.telugu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "telugu"))]
+    pub fn telugu(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.thaana`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "thaana"))]
+    pub fn thaana(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.thai`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "thai"))]
+    pub fn thai(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.tibetan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tibetan"))]
+    pub fn tibetan(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.isISOScript`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isISOScript"))]
+    pub fn is_iso_script(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.Locale.Subdivision`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.Locale.Subdivision")
+)]
+pub struct LocaleSubdivision {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for LocaleSubdivision {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl LocaleSubdivision {
+    /// `Foundation.Locale.Subdivision.init(stringLiteral:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(stringLiteral:)"))]
-    pub fn with_string_literal(platform: Platform, value: &str) -> LocaleVariant {
+    pub fn with_string_literal(platform: Platform, value: &str) -> LocaleSubdivision {
         let _ = value;
         platform.never()
     }
 
-    /// `Foundation.Locale.Variant.identifier`.
+    /// `Foundation.Locale.Subdivision.identifier`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
     pub fn identifier(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `Foundation.Locale.Variant.identifier`.
+    /// Sets `Foundation.Locale.Subdivision.identifier`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
     pub fn set_identifier(&mut self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Locale.Variant.debugDescription`.
+    /// `Foundation.Locale.Subdivision.debugDescription`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
     pub fn debug_description(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.Locale.Variant.init(_:)`.
+    /// `Foundation.Locale.Subdivision.init(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, identifier: &str) -> LocaleVariant {
+    pub fn new(platform: Platform, identifier: &str) -> LocaleSubdivision {
         let _ = identifier;
         platform.never()
     }
 
-    /// `Foundation.Locale.Variant.posix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "posix"))]
-    pub fn posix(platform: Platform) -> LocaleVariant {
+    /// `Foundation.Locale.Subdivision.subdivision(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "subdivision(for:)"))]
+    pub fn subdivision(platform: Platform, region: &LocaleRegion) -> LocaleSubdivision {
+        let _ = region;
         platform.never()
     }
 
-    /// `Foundation.Locale.Variant.hashValue`.
+    /// `Foundation.Locale.Subdivision.hashValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
     pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 }
 
-/// `Foundation.Locale.Weekday`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "Foundation.Locale.Weekday"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum LocaleWeekday {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sunday"))]
-    Sunday,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "monday"))]
-    Monday,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "tuesday"))]
-    Tuesday,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "wednesday"))]
-    Wednesday,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "thursday"))]
-    Thursday,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "friday"))]
-    Friday,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "saturday"))]
-    Saturday,
-}
-
-/// `Foundation.LocalizedStringResource`.
+/// `Foundation.Locale.Variant`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "Foundation.LocalizedStringResource")
+    rydshift_tool::apple(structure = "Foundation.Locale.Variant")
 )]
-pub struct LocalizedStringResource {
+pub struct LocaleVariant {
     pub(crate) absent: Absent,
 }
 
-impl Clone for LocalizedStringResource {
+impl Clone for LocaleVariant {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl LocalizedStringResource {
-    /// `Foundation.LocalizedStringResource.key`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "key"))]
-    pub fn key(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.LocalizedStringResource.table`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "table"))]
-    pub fn table(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.LocalizedStringResource.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Locale {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.LocalizedStringResource.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&mut self, value: &Locale) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.LocalizedStringResource.init(stringLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(stringLiteral:)"))]
-    pub fn with_string_literal(platform: Platform, value: &str) -> LocalizedStringResource {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.LocalizedStringResource.localizedStringResource`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedStringResource"))]
-    pub fn localized_string_resource(&self) -> LocalizedStringResource {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.MachError`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.MachError"))]
-pub struct MachError {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for MachError {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl MachError {
-    /// `Foundation.MachError.errorCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "errorCode"))]
-    pub fn error_code(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.MachError.errorDomain`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "errorDomain"))]
-    pub fn error_domain(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `Foundation.MachError.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.MassFormatter`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.MassFormatter"))]
-pub struct MassFormatter {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for MassFormatter {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl MassFormatter {
-    /// The value as a `Foundation.Formatter`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_formatter(&self) -> Formatter {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.MassFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<MassFormatter> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &MassFormatter) -> bool {
-        let _ = other;
         match self.absent {}
     }
 }

@@ -3,212 +3,138 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextStorage {
-    /// `UIKit.NSTextStorage.ensureAttributesAreFixed(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "ensureAttributesAreFixed(in:)")
-    )]
-    pub fn ensure_attributes_are_fixed(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextStorage.willProcessEditingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willProcessEditingNotification")
-    )]
-    pub fn will_process_editing_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `UIKit.NSTextStorage.didProcessEditingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didProcessEditingNotification")
-    )]
-    pub fn did_process_editing_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `UIKit.NSTextStorage.init(contentsOf:options:baseURL:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(contentsOf:options:baseURL:)", throws)
-    )]
-    pub fn with_contents_of_options_base_url(
+impl NsTextSelection {
+    /// `UIKit.NSTextSelection.init(_:affinity:granularity:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:affinity:granularity:)"))]
+    pub fn with_affinity_granularity(
         platform: Platform,
-        url: &Url,
-        options: &AttributedStringMarkdownParsingOptions,
-        base_url: Option<&Url>,
-    ) -> Result<NsTextStorage, Error> {
-        let _ = (url, options, base_url);
+        text_ranges: &[&NsTextRange],
+        affinity: NsTextSelectionAffinity,
+        granularity: NsTextSelectionGranularity,
+    ) -> NsTextSelection {
+        let _ = (text_ranges, affinity, granularity);
         platform.never()
     }
 
-    /// `UIKit.NSTextStorage.init(markdown:options:baseURL:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(markdown:options:baseURL:)", throws)
-    )]
-    pub fn with_markdown_options_base_url(
-        platform: Platform,
-        markdown: &[u8],
-        options: &AttributedStringMarkdownParsingOptions,
-        base_url: Option<&Url>,
-    ) -> Result<NsTextStorage, Error> {
-        let _ = (markdown, options, base_url);
-        platform.never()
-    }
-
-    /// `UIKit.NSTextStorage.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new_attributed_string(platform: Platform, attr_str: &AttributedString) -> NsTextStorage {
-        let _ = attr_str;
-        platform.never()
-    }
-
-    /// `UIKit.NSTextStorage.init(coder:)`.
+    /// `UIKit.NSTextSelection.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextStorage> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextSelection> {
         let _ = coder;
         platform.never()
     }
 
-    /// `UIKit.NSTextStorage.init(string:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
-    pub fn with_string(platform: Platform, str: &str) -> NsTextStorage {
-        let _ = str;
-        platform.never()
-    }
-
-    /// `UIKit.NSTextStorage.init(attributedString:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(attributedString:)"))]
-    pub fn with_attributed_string(
-        platform: Platform,
-        attr_str: &NsAttributedString,
-    ) -> NsTextStorage {
-        let _ = attr_str;
-        platform.never()
-    }
-
-    /// `UIKit.NSTextStorage.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTextStorage {
-        platform.never()
-    }
-}
-
-/// `UIKit.NSTextStorage.EditActions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.NSTextStorage.EditActions")
-)]
-pub struct NsTextStorageEditActions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTextStorageEditActions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsTextStorageEditActions {
-    /// `UIKit.NSTextStorage.EditActions.editedAttributes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "editedAttributes"))]
-    pub fn edited_attributes(platform: Platform) -> NsTextStorageEditActions {
-        platform.never()
-    }
-
-    /// `UIKit.NSTextStorage.EditActions.editedCharacters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "editedCharacters"))]
-    pub fn edited_characters(platform: Platform) -> NsTextStorageEditActions {
-        platform.never()
-    }
-}
-
-/// `UIKit.NSTextTab`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.NSTextTab"))]
-pub struct NsTextTab {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTextTab {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsTextTab {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.NSTextTab`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTextTab> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTextTab) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsTextTab {
-    /// `UIKit.NSTextTab.columnTerminators(for:)`.
+    /// `UIKit.NSTextSelection.init(range:affinity:granularity:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "columnTerminators(for:)")
+        rydshift_tool::apple(init = "init(range:affinity:granularity:)")
     )]
-    pub fn column_terminators(platform: Platform, a_locale: Option<&Locale>) -> CharacterSet {
-        let _ = a_locale;
+    pub fn with_range_affinity_granularity(
+        platform: Platform,
+        range: &NsTextRange,
+        affinity: NsTextSelectionAffinity,
+        granularity: NsTextSelectionGranularity,
+    ) -> NsTextSelection {
+        let _ = (range, affinity, granularity);
         platform.never()
     }
 
-    /// `UIKit.NSTextTab.location`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "location"))]
-    pub fn location(&self) -> f64 {
+    /// `UIKit.NSTextSelection.init(_:affinity:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:affinity:)"))]
+    pub fn with_affinity(
+        platform: Platform,
+        location: &AnyNsTextLocation,
+        affinity: NsTextSelectionAffinity,
+    ) -> NsTextSelection {
+        let _ = (location, affinity);
+        platform.never()
+    }
+
+    /// `UIKit.NSTextSelection.textRanges`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textRanges"))]
+    pub fn text_ranges(&self) -> Vec<NsTextRange> {
         match self.absent {}
     }
 
-    /// `UIKit.NSTextTab.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextTab> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `UIKit.NSTextTab.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
-    pub fn alignment(&self) -> NsTextAlignment {
+    /// `UIKit.NSTextSelection.granularity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "granularity"))]
+    pub fn granularity(&self) -> NsTextSelectionGranularity {
         match self.absent {}
     }
 
-    /// `UIKit.NSTextTab.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTextTab {
-        platform.never()
+    /// `UIKit.NSTextSelection.affinity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "affinity"))]
+    pub fn affinity(&self) -> NsTextSelectionAffinity {
+        match self.absent {}
     }
 
-    /// `UIKit.NSTextTab.encode(with:)`.
+    /// `UIKit.NSTextSelection.isTransient`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTransient"))]
+    pub fn is_transient(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextSelection.anchorPositionOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchorPositionOffset"))]
+    pub fn anchor_position_offset(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSTextSelection.anchorPositionOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchorPositionOffset", set))]
+    pub fn set_anchor_position_offset(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsTextSelection {
+    /// `UIKit.NSTextSelection.isLogical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLogical"))]
+    pub fn is_logical(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSTextSelection.isLogical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLogical", set))]
+    pub fn set_is_logical(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextSelection.secondarySelectionLocation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "secondarySelectionLocation")
+    )]
+    pub fn secondary_selection_location(&self) -> Option<AnyNsTextLocation> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSTextSelection.secondarySelectionLocation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "secondarySelectionLocation", set)
+    )]
+    pub fn set_secondary_selection_location(&self, value: Option<&AnyNsTextLocation>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextSelection.textSelection(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textSelection(_:)"))]
+    pub fn text_selection(&self, text_ranges: &[&NsTextRange]) -> NsTextSelection {
+        let _ = text_ranges;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextSelection.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
         match self.absent {}
     }
 
-    /// `UIKit.NSTextTab.supportsSecureCoding`.
+    /// `UIKit.NSTextSelection.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(static_property = "supportsSecureCoding")
@@ -216,4 +142,67 @@ impl NsTextTab {
     pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
+}
+
+/// `UIKit.NSTextSelection.Affinity`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.NSTextSelection.Affinity"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextSelectionAffinity(pub isize);
+
+impl NsTextSelectionAffinity {
+    /// `UIKit.NSTextSelection.Affinity.upstream`.
+    pub const UPSTREAM: NsTextSelectionAffinity = NsTextSelectionAffinity(0);
+
+    /// `UIKit.NSTextSelection.Affinity.downstream`.
+    pub const DOWNSTREAM: NsTextSelectionAffinity = NsTextSelectionAffinity(1);
+}
+
+/// `any UIKit.NSTextSelectionDataSource`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.NSTextSelectionDataSource")
+)]
+pub struct AnyNsTextSelectionDataSource {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsTextSelectionDataSource {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsTextSelectionDataSource {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsTextSelectionDataSource) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.NSTextSelection.Granularity`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.NSTextSelection.Granularity")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextSelectionGranularity(pub isize);
+
+impl NsTextSelectionGranularity {
+    /// `UIKit.NSTextSelection.Granularity.character`.
+    pub const CHARACTER: NsTextSelectionGranularity = NsTextSelectionGranularity(0);
+
+    /// `UIKit.NSTextSelection.Granularity.word`.
+    pub const WORD: NsTextSelectionGranularity = NsTextSelectionGranularity(1);
+
+    /// `UIKit.NSTextSelection.Granularity.paragraph`.
+    pub const PARAGRAPH: NsTextSelectionGranularity = NsTextSelectionGranularity(2);
+
+    /// `UIKit.NSTextSelection.Granularity.line`.
+    pub const LINE: NsTextSelectionGranularity = NsTextSelectionGranularity(3);
+
+    /// `UIKit.NSTextSelection.Granularity.sentence`.
+    pub const SENTENCE: NsTextSelectionGranularity = NsTextSelectionGranularity(4);
 }

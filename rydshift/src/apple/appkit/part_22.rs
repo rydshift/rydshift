@@ -3,200 +3,177 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAccessibilityRole {
-    /// `AppKit.NSAccessibility.Role.window`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "window"))]
-    pub fn window(platform: Platform) -> NsAccessibilityRole {
+impl NsAccessibilityNotification {
+    /// `AppKit.NSAccessibility.Notification.unitsChanged`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unitsChanged"))]
+    pub fn units_changed(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.drawer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "drawer"))]
-    pub fn drawer(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.selectedChildrenMoved`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectedChildrenMoved")
+    )]
+    pub fn selected_children_moved(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.systemWide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemWide"))]
-    pub fn system_wide(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.outline`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "outline"))]
-    pub fn outline(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.incrementor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "incrementor"))]
-    pub fn incrementor(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.browser`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "browser"))]
-    pub fn browser(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.comboBox`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "comboBox"))]
-    pub fn combo_box(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.splitGroup`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "splitGroup"))]
-    pub fn split_group(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.splitter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "splitter"))]
-    pub fn splitter(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.colorWell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "colorWell"))]
-    pub fn color_well(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Notification.announcementRequested`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "announcementRequested")
+    )]
+    pub fn announcement_requested(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 }
 
-impl NsAccessibilityRole {
-    /// `AppKit.NSAccessibility.Role.growArea`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "growArea"))]
-    pub fn grow_area(platform: Platform) -> NsAccessibilityRole {
+/// `AppKit.NSAccessibility.NotificationUserInfoKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSAccessibility.NotificationUserInfoKey")
+)]
+pub struct NsAccessibilityNotificationUserInfoKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsAccessibilityNotificationUserInfoKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsAccessibilityNotificationUserInfoKey {
+    /// `AppKit.NSAccessibility.NotificationUserInfoKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: &str,
+    ) -> NsAccessibilityNotificationUserInfoKey {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.sheet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sheet"))]
-    pub fn sheet(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.NotificationUserInfoKey.uiElements`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uiElements"))]
+    pub fn ui_elements(platform: Platform) -> NsAccessibilityNotificationUserInfoKey {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.helpTag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "helpTag"))]
-    pub fn help_tag(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.NotificationUserInfoKey.priority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "priority"))]
+    pub fn priority(platform: Platform) -> NsAccessibilityNotificationUserInfoKey {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.matte`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "matte"))]
-    pub fn matte(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.ruler`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ruler"))]
-    pub fn ruler(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.rulerMarker`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rulerMarker"))]
-    pub fn ruler_marker(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.link`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "link"))]
-    pub fn link(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.disclosureTriangle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "disclosureTriangle"))]
-    pub fn disclosure_triangle(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.grid`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "grid"))]
-    pub fn grid(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.relevanceIndicator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "relevanceIndicator"))]
-    pub fn relevance_indicator(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.NotificationUserInfoKey.announcement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "announcement"))]
+    pub fn announcement(platform: Platform) -> NsAccessibilityNotificationUserInfoKey {
         platform.never()
     }
 }
 
-impl NsAccessibilityRole {
-    /// `AppKit.NSAccessibility.Role.dateTimeAreaRole`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dateTimeAreaRole"))]
-    pub fn date_time_area_role(platform: Platform) -> NsAccessibilityRole {
+/// `AppKit.NSAccessibilityOrientation`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSAccessibilityOrientation")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsAccessibilityOrientation(pub isize);
+
+impl NsAccessibilityOrientation {
+    /// `AppKit.NSAccessibilityOrientation.unknown`.
+    pub const UNKNOWN: NsAccessibilityOrientation = NsAccessibilityOrientation(0);
+
+    /// `AppKit.NSAccessibilityOrientation.vertical`.
+    pub const VERTICAL: NsAccessibilityOrientation = NsAccessibilityOrientation(1);
+
+    /// `AppKit.NSAccessibilityOrientation.horizontal`.
+    pub const HORIZONTAL: NsAccessibilityOrientation = NsAccessibilityOrientation(2);
+}
+
+/// `AppKit.NSAccessibility.OrientationValue`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSAccessibility.OrientationValue")
+)]
+pub struct NsAccessibilityOrientationValue {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsAccessibilityOrientationValue {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsAccessibilityOrientationValue {
+    /// `AppKit.NSAccessibility.OrientationValue.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsAccessibilityOrientationValue {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.levelIndicator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "levelIndicator"))]
-    pub fn level_indicator(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.OrientationValue.vertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "vertical"))]
+    pub fn vertical(platform: Platform) -> NsAccessibilityOrientationValue {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.cell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cell"))]
-    pub fn cell(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.OrientationValue.horizontal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "horizontal"))]
+    pub fn horizontal(platform: Platform) -> NsAccessibilityOrientationValue {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.Role.popover`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "popover"))]
-    pub fn popover(platform: Platform) -> NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.OrientationValue.unknown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unknown"))]
+    pub fn unknown(platform: Platform) -> NsAccessibilityOrientationValue {
         platform.never()
     }
+}
 
-    /// `AppKit.NSAccessibility.Role.pageRole`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pageRole"))]
-    pub fn page_role(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+/// `any AppKit.NSAccessibilityOutline`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSAccessibilityOutline")
+)]
+pub struct AnyNsAccessibilityOutline {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsAccessibilityOutline {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
+}
 
-    /// `AppKit.NSAccessibility.Role.headingRole`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "headingRole", available = "macOS 26.0")
-    )]
-    pub fn heading_role(platform: Platform, since: SinceMacos26_0) -> NsAccessibilityRole {
-        let _ = since;
-        platform.never()
+impl AnyNsAccessibilityOutline {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsAccessibilityOutline) -> bool {
+        let _ = other;
+        match self.absent {}
     }
+}
 
-    /// `AppKit.NSAccessibility.Role.listMarkerRole`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "listMarkerRole", available = "macOS 26.0")
-    )]
-    pub fn list_marker_role(platform: Platform, since: SinceMacos26_0) -> NsAccessibilityRole {
-        let _ = since;
-        platform.never()
-    }
+/// `AppKit.NSAccessibility.ParameterizedAttribute`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSAccessibility.ParameterizedAttribute")
+)]
+pub struct NsAccessibilityParameterizedAttribute {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSAccessibility.Role.webAreaRole`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "webAreaRole", available = "macOS 26.0")
-    )]
-    pub fn web_area_role(platform: Platform, since: SinceMacos26_0) -> NsAccessibilityRole {
-        let _ = since;
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.layoutArea`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "layoutArea"))]
-    pub fn layout_area(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.layoutItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "layoutItem"))]
-    pub fn layout_item(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+impl Clone for NsAccessibilityParameterizedAttribute {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }

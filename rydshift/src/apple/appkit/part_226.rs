@@ -3,235 +3,186 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMenu {
-    /// `AppKit.NSMenu.item(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(at:)"))]
-    pub fn item_at(&self, index: isize) -> Option<NsMenuItem> {
-        let _ = index;
+impl NsLayoutConstraint {
+    /// `AppKit.NSLayoutConstraint.priority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "priority"))]
+    pub fn priority(&self) -> NsLayoutConstraintPriority {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.index(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
-    pub fn index_(&self, item: &NsMenuItem) -> isize {
-        let _ = item;
+    /// Sets `AppKit.NSLayoutConstraint.priority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "priority", set))]
+    pub fn set_priority(&self, value: &NsLayoutConstraintPriority) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.indexOfItem(withTitle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withTitle:)"))]
-    pub fn index_of_item_with_title(&self, title: &str) -> isize {
-        let _ = title;
+    /// `AppKit.NSLayoutConstraint.shouldBeArchived`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldBeArchived"))]
+    pub fn should_be_archived(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.indexOfItem(withTag:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withTag:)"))]
-    pub fn index_of_item_with_tag(&self, tag: isize) -> isize {
-        let _ = tag;
+    /// Sets `AppKit.NSLayoutConstraint.shouldBeArchived`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldBeArchived", set))]
+    pub fn set_should_be_archived(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.indexOfItem(withRepresentedObject:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "indexOfItem(withRepresentedObject:)")
-    )]
-    pub fn index_of_item_with_represented_object(&self, object: Option<&NsObject>) -> isize {
-        let _ = object;
+    /// `AppKit.NSLayoutConstraint.firstAttribute`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstAttribute"))]
+    pub fn first_attribute(&self) -> NsLayoutConstraintAttribute {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.indexOfItem(withSubmenu:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withSubmenu:)"))]
-    pub fn index_of_item_with_submenu(&self, submenu: Option<&NsMenu>) -> isize {
-        let _ = submenu;
+    /// `AppKit.NSLayoutConstraint.secondAttribute`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondAttribute"))]
+    pub fn second_attribute(&self) -> NsLayoutConstraintAttribute {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.item(withTitle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(withTitle:)"))]
-    pub fn item_with_title(&self, title: &str) -> Option<NsMenuItem> {
-        let _ = title;
+    /// `AppKit.NSLayoutConstraint.relation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "relation"))]
+    pub fn relation(&self) -> NsLayoutConstraintRelation {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.item(withTag:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(withTag:)"))]
-    pub fn item_with_tag(&self, tag: isize) -> Option<NsMenuItem> {
-        let _ = tag;
+    /// `AppKit.NSLayoutConstraint.multiplier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "multiplier"))]
+    pub fn multiplier(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.autoenablesItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoenablesItems"))]
-    pub fn autoenables_items(&self) -> bool {
+    /// `AppKit.NSLayoutConstraint.constant`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "constant"))]
+    pub fn constant(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMenu.autoenablesItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoenablesItems", set))]
-    pub fn set_autoenables_items(&self, value: bool) {
+    /// Sets `AppKit.NSLayoutConstraint.constant`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "constant", set))]
+    pub fn set_constant(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl NsMenu {
-    /// `AppKit.NSMenu.update()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update()"))]
-    pub fn update(&self) {
+impl NsLayoutConstraint {
+    /// `AppKit.NSLayoutConstraint.isActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive"))]
+    pub fn is_active(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.performKeyEquivalent(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performKeyEquivalent(with:)"))]
-    pub fn perform_key_equivalent(&self, event: &NsEvent) -> bool {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.itemChanged(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "itemChanged(_:)"))]
-    pub fn item_changed(&self, item: &NsMenuItem) {
-        let _ = item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.performActionForItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performActionForItem(at:)"))]
-    pub fn perform_action_for_item(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.menuBarHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuBarHeight"))]
-    pub fn menu_bar_height(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.cancelTracking()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancelTracking()"))]
-    pub fn cancel_tracking(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.cancelTrackingWithoutAnimation()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "cancelTrackingWithoutAnimation()")
-    )]
-    pub fn cancel_tracking_without_animation(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.highlightedItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightedItem"))]
-    pub fn highlighted_item(&self) -> Option<NsMenuItem> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.minimumWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumWidth"))]
-    pub fn minimum_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenu.minimumWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumWidth", set))]
-    pub fn set_minimum_width(&self, value: f64) {
+    /// Sets `AppKit.NSLayoutConstraint.isActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive", set))]
+    pub fn set_is_active(&self, value: bool) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutConstraint.activate(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "activate(_:)"))]
+    pub fn activate(platform: Platform, constraints: &[&NsLayoutConstraint]) {
+        let _ = constraints;
+        platform.never()
+    }
+
+    /// `AppKit.NSLayoutConstraint.deactivate(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "deactivate(_:)"))]
+    pub fn deactivate(platform: Platform, constraints: &[&NsLayoutConstraint]) {
+        let _ = constraints;
+        platform.never()
+    }
+
+    /// `AppKit.NSLayoutConstraint.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLayoutConstraint.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
+    pub fn set_identifier(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutConstraint.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsLayoutConstraint {
+        platform.never()
+    }
+
+    /// `AppKit.NSLayoutConstraint.animator()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animator()"))]
+    pub fn animator(&self) -> NsLayoutConstraint {
         match self.absent {}
     }
 }
 
-impl NsMenu {
-    /// `AppKit.NSMenu.size`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size"))]
-    pub fn size(&self) -> CgSize {
-        match self.absent {}
-    }
+/// `AppKit.NSLayoutConstraint.Attribute`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSLayoutConstraint.Attribute")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsLayoutConstraintAttribute(pub isize);
 
-    /// `AppKit.NSMenu.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
-    pub fn font(&self) -> Option<NsFont> {
-        match self.absent {}
-    }
+impl NsLayoutConstraintAttribute {
+    /// `AppKit.NSLayoutConstraint.Attribute.left`.
+    pub const LEFT: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(1);
 
-    /// Sets `AppKit.NSMenu.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
-    pub fn set_font(&self, value: Option<&NsFont>) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.Attribute.right`.
+    pub const RIGHT: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(2);
 
-    /// `AppKit.NSMenu.allowsContextMenuPlugIns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsContextMenuPlugIns"))]
-    pub fn allows_context_menu_plug_ins(&self) -> bool {
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.Attribute.top`.
+    pub const TOP: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(3);
 
-    /// Sets `AppKit.NSMenu.allowsContextMenuPlugIns`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsContextMenuPlugIns", set)
-    )]
-    pub fn set_allows_context_menu_plug_ins(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.Attribute.bottom`.
+    pub const BOTTOM: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(4);
 
-    /// `AppKit.NSMenu.automaticallyInsertsWritingToolsItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "automaticallyInsertsWritingToolsItems",
-            available = "macOS 15.2"
-        )
-    )]
-    pub fn automatically_inserts_writing_tools_items(&self, since: SinceMacos15_2) -> bool {
-        let _ = since;
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.Attribute.leading`.
+    pub const LEADING: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(5);
 
-    /// Sets `AppKit.NSMenu.automaticallyInsertsWritingToolsItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "automaticallyInsertsWritingToolsItems",
-            set,
-            available = "macOS 15.2"
-        )
-    )]
-    pub fn set_automatically_inserts_writing_tools_items(
-        &self,
-        since: SinceMacos15_2,
-        value: bool,
-    ) {
-        let _ = (since, value);
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.Attribute.trailing`.
+    pub const TRAILING: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(6);
 
-    /// `AppKit.NSMenu.showsStateColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsStateColumn"))]
-    pub fn shows_state_column(&self) -> bool {
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.Attribute.width`.
+    pub const WIDTH: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(7);
 
-    /// Sets `AppKit.NSMenu.showsStateColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsStateColumn", set))]
-    pub fn set_shows_state_column(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSLayoutConstraint.Attribute.height`.
+    pub const HEIGHT: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(8);
 
-    /// `AppKit.NSMenu.userInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
-    )]
-    pub fn user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
-        match self.absent {}
+    /// `AppKit.NSLayoutConstraint.Attribute.centerX`.
+    pub const CENTER_X: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(9);
+
+    /// `AppKit.NSLayoutConstraint.Attribute.centerY`.
+    pub const CENTER_Y: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(10);
+
+    /// `AppKit.NSLayoutConstraint.Attribute.lastBaseline`.
+    pub const LAST_BASELINE: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(11);
+
+    /// `AppKit.NSLayoutConstraint.Attribute.firstBaseline`.
+    pub const FIRST_BASELINE: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(12);
+
+    /// `AppKit.NSLayoutConstraint.Attribute.notAnAttribute`.
+    pub const NOT_AN_ATTRIBUTE: NsLayoutConstraintAttribute = NsLayoutConstraintAttribute(0);
+}
+
+/// `AppKit.NSLayoutConstraint.FormatOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSLayoutConstraint.FormatOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsLayoutConstraintFormatOptions(pub usize);
+
+impl std::ops::BitOr for NsLayoutConstraintFormatOptions {
+    type Output = NsLayoutConstraintFormatOptions;
+
+    fn bitor(self, other: NsLayoutConstraintFormatOptions) -> NsLayoutConstraintFormatOptions {
+        NsLayoutConstraintFormatOptions(self.0 | other.0)
     }
 }

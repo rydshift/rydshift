@@ -3,238 +3,211 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsDiffableDataSourceSnapshotReference {
-    /// `UIKit.NSDiffableDataSourceSnapshotReference.deleteAllItems()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteAllItems()"))]
-    pub fn delete_all_items(&self) {
+impl NsDiffableDataSourceSectionSnapshotReference {
+    /// `UIKit.NSDiffableDataSourceSectionSnapshotReference.insert(_:beforeItem:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insert(_:beforeItem:)"))]
+    pub fn insert(&self, snapshot: &NsDiffableDataSourceSectionSnapshotReference, item: &NsObject) {
+        let _ = (snapshot, item);
         match self.absent {}
     }
 
-    /// `UIKit.NSDiffableDataSourceSnapshotReference.moveItem(withIdentifier:beforeItemWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveItem(withIdentifier:beforeItemWithIdentifier:)")
-    )]
-    pub fn move_item_with_identifier_before_item_with_identifier(
+    /// `UIKit.NSDiffableDataSourceSectionSnapshotReference.isExpanded(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isExpanded(_:)"))]
+    pub fn is_expanded(&self, item: &NsObject) -> bool {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSDiffableDataSourceSectionSnapshotReference.isVisible(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isVisible(_:)"))]
+    pub fn is_visible(&self, item: &NsObject) -> bool {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSDiffableDataSourceSectionSnapshotReference.containsItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "containsItem(_:)"))]
+    pub fn contains_item(&self, item: &NsObject) -> bool {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSDiffableDataSourceSectionSnapshotReference.level(ofItem:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "level(ofItem:)"))]
+    pub fn level(&self, item: &NsObject) -> isize {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSDiffableDataSourceSectionSnapshotReference.index(ofItem:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(ofItem:)"))]
+    pub fn index_(&self, item: &NsObject) -> isize {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSDiffableDataSourceSectionSnapshotReference.ofParentItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ofParentItem(_:)"))]
+    pub fn of_parent_item(
         &self,
-        from_identifier: &NsObject,
-        to_identifier: &NsObject,
-    ) {
-        let _ = (from_identifier, to_identifier);
+        parent_item: &NsObject,
+    ) -> NsDiffableDataSourceSectionSnapshotReference {
+        let _ = parent_item;
         match self.absent {}
     }
 
-    /// `UIKit.NSDiffableDataSourceSnapshotReference.moveItem(withIdentifier:afterItemWithIdentifier:)`.
+    /// `UIKit.NSDiffableDataSourceSectionSnapshotReference.ofParentItem(_:includingParentItem:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "moveItem(withIdentifier:afterItemWithIdentifier:)")
+        rydshift_tool::apple(method = "ofParentItem(_:includingParentItem:)")
     )]
-    pub fn move_item_with_identifier_after_item_with_identifier(
+    pub fn of_parent_item_including_parent_item(
         &self,
-        from_identifier: &NsObject,
-        to_identifier: &NsObject,
-    ) {
-        let _ = (from_identifier, to_identifier);
+        parent_item: &NsObject,
+        including_parent_item: bool,
+    ) -> NsDiffableDataSourceSectionSnapshotReference {
+        let _ = (parent_item, including_parent_item);
         match self.absent {}
     }
 
-    /// `UIKit.NSDiffableDataSourceSnapshotReference.reloadItems(withIdentifiers:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "reloadItems(withIdentifiers:)")
-    )]
-    pub fn reload_items(&self, identifiers: &[&NsObject]) {
-        let _ = identifiers;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSDiffableDataSourceSnapshotReference.reconfigureItems(withIdentifiers:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "reconfigureItems(withIdentifiers:)")
-    )]
-    pub fn reconfigure_items(&self, identifiers: &[&NsObject]) {
-        let _ = identifiers;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSDiffableDataSourceSnapshotReference.appendSections(withIdentifiers:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "appendSections(withIdentifiers:)")
-    )]
-    pub fn append_sections(&self, section_identifiers: &[&NsObject]) {
-        let _ = section_identifiers;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSDiffableDataSourceSnapshotReference.insertSections(withIdentifiers:beforeSectionWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "insertSections(withIdentifiers:beforeSectionWithIdentifier:)"
-        )
-    )]
-    pub fn insert_sections_with_identifiers_before_section_with_identifier(
-        &self,
-        section_identifiers: &[&NsObject],
-        to_section_identifier: &NsObject,
-    ) {
-        let _ = (section_identifiers, to_section_identifier);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSDiffableDataSourceSnapshotReference.insertSections(withIdentifiers:afterSectionWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "insertSections(withIdentifiers:afterSectionWithIdentifier:)"
-        )
-    )]
-    pub fn insert_sections_with_identifiers_after_section_with_identifier(
-        &self,
-        section_identifiers: &[&NsObject],
-        to_section_identifier: &NsObject,
-    ) {
-        let _ = (section_identifiers, to_section_identifier);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSDiffableDataSourceSnapshotReference.deleteSections(withIdentifiers:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "deleteSections(withIdentifiers:)")
-    )]
-    pub fn delete_sections(&self, section_identifiers: &[&NsObject]) {
-        let _ = section_identifiers;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSDiffableDataSourceSnapshotReference.moveSection(withIdentifier:beforeSectionWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveSection(withIdentifier:beforeSectionWithIdentifier:)")
-    )]
-    pub fn move_section_with_identifier_before_section_with_identifier(
-        &self,
-        from_section_identifier: &NsObject,
-        to_section_identifier: &NsObject,
-    ) {
-        let _ = (from_section_identifier, to_section_identifier);
+    /// `UIKit.NSDiffableDataSourceSectionSnapshotReference.visualDescription()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "visualDescription()"))]
+    pub fn visual_description(&self) -> String {
         match self.absent {}
     }
 }
 
-impl NsDiffableDataSourceSnapshotReference {
-    /// `UIKit.NSDiffableDataSourceSnapshotReference.moveSection(withIdentifier:afterSectionWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveSection(withIdentifier:afterSectionWithIdentifier:)")
-    )]
-    pub fn move_section_with_identifier_after_section_with_identifier(
-        &self,
-        from_section_identifier: &NsObject,
-        to_section_identifier: &NsObject,
-    ) {
-        let _ = (from_section_identifier, to_section_identifier);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSDiffableDataSourceSnapshotReference.reloadSections(withIdentifiers:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "reloadSections(withIdentifiers:)")
-    )]
-    pub fn reload_sections(&self, section_identifiers: &[&NsObject]) {
-        let _ = section_identifiers;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSDiffableDataSourceSnapshotReference.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsDiffableDataSourceSnapshotReference {
-        platform.never()
-    }
-}
-
-/// `UIKit.NSDirectionalEdgeInsets`.
+/// `UIKit.NSDiffableDataSourceSnapshotReference`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.NSDirectionalEdgeInsets")
+    rydshift_tool::apple(class = "UIKit.NSDiffableDataSourceSnapshotReference")
 )]
-pub struct NsDirectionalEdgeInsets {
+pub struct NsDiffableDataSourceSnapshotReference {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsDirectionalEdgeInsets {
+impl Clone for NsDiffableDataSourceSnapshotReference {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsDirectionalEdgeInsets {
-    /// `UIKit.NSDirectionalEdgeInsets.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsDirectionalEdgeInsets {
-        platform.never()
-    }
-
-    /// `UIKit.NSDirectionalEdgeInsets.top`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "top"))]
-    pub fn top(&self) -> f64 {
+impl NsDiffableDataSourceSnapshotReference {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `UIKit.NSDirectionalEdgeInsets.top`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "top", set))]
-    pub fn set_top(&mut self, value: f64) {
-        let _ = value;
+    /// The value, where `object` is a `UIKit.NSDiffableDataSourceSnapshotReference`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsDiffableDataSourceSnapshotReference> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsDiffableDataSourceSnapshotReference) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsDiffableDataSourceSnapshotReference {
+    /// `UIKit.NSDiffableDataSourceSnapshotReference.numberOfItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
+    pub fn number_of_items(&self) -> isize {
         match self.absent {}
     }
 
-    /// `UIKit.NSDirectionalEdgeInsets.leading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leading"))]
-    pub fn leading(&self) -> f64 {
+    /// `UIKit.NSDiffableDataSourceSnapshotReference.numberOfSections`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfSections"))]
+    pub fn number_of_sections(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `UIKit.NSDirectionalEdgeInsets.leading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leading", set))]
-    pub fn set_leading(&mut self, value: f64) {
-        let _ = value;
+    /// `UIKit.NSDiffableDataSourceSnapshotReference.numberOfItems(inSection:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "numberOfItems(inSection:)"))]
+    pub fn number_of_items_in_section(&self, section_identifier: &NsObject) -> isize {
+        let _ = section_identifier;
         match self.absent {}
     }
 
-    /// `UIKit.NSDirectionalEdgeInsets.bottom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottom"))]
-    pub fn bottom(&self) -> f64 {
+    /// `UIKit.NSDiffableDataSourceSnapshotReference.index(ofItemIdentifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(ofItemIdentifier:)"))]
+    pub fn index_of_item_identifier(&self, item_identifier: &NsObject) -> isize {
+        let _ = item_identifier;
         match self.absent {}
     }
 
-    /// Sets `UIKit.NSDirectionalEdgeInsets.bottom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottom", set))]
-    pub fn set_bottom(&mut self, value: f64) {
-        let _ = value;
+    /// `UIKit.NSDiffableDataSourceSnapshotReference.index(ofSectionIdentifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(ofSectionIdentifier:)"))]
+    pub fn index_of_section_identifier(&self, section_identifier: &NsObject) -> isize {
+        let _ = section_identifier;
         match self.absent {}
     }
 
-    /// `UIKit.NSDirectionalEdgeInsets.trailing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailing"))]
-    pub fn trailing(&self) -> f64 {
+    /// `UIKit.NSDiffableDataSourceSnapshotReference.appendItems(withIdentifiers:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "appendItems(withIdentifiers:)")
+    )]
+    pub fn append_items_with_identifiers(&self, identifiers: &[&NsObject]) {
+        let _ = identifiers;
         match self.absent {}
     }
 
-    /// Sets `UIKit.NSDirectionalEdgeInsets.trailing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailing", set))]
-    pub fn set_trailing(&mut self, value: f64) {
-        let _ = value;
+    /// `UIKit.NSDiffableDataSourceSnapshotReference.appendItems(withIdentifiers:intoSectionWithIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "appendItems(withIdentifiers:intoSectionWithIdentifier:)")
+    )]
+    pub fn append_items_with_identifiers_into_section_with_identifier(
+        &self,
+        identifiers: &[&NsObject],
+        section_identifier: &NsObject,
+    ) {
+        let _ = (identifiers, section_identifier);
         match self.absent {}
     }
 
-    /// `UIKit.NSDirectionalEdgeInsets.zero`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zero"))]
-    pub fn zero(platform: Platform) -> NsDirectionalEdgeInsets {
-        platform.never()
+    /// `UIKit.NSDiffableDataSourceSnapshotReference.insertItems(withIdentifiers:beforeItemWithIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertItems(withIdentifiers:beforeItemWithIdentifier:)")
+    )]
+    pub fn insert_items_with_identifiers_before_item_with_identifier(
+        &self,
+        identifiers: &[&NsObject],
+        item_identifier: &NsObject,
+    ) {
+        let _ = (identifiers, item_identifier);
+        match self.absent {}
+    }
+
+    /// `UIKit.NSDiffableDataSourceSnapshotReference.insertItems(withIdentifiers:afterItemWithIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertItems(withIdentifiers:afterItemWithIdentifier:)")
+    )]
+    pub fn insert_items_with_identifiers_after_item_with_identifier(
+        &self,
+        identifiers: &[&NsObject],
+        item_identifier: &NsObject,
+    ) {
+        let _ = (identifiers, item_identifier);
+        match self.absent {}
+    }
+
+    /// `UIKit.NSDiffableDataSourceSnapshotReference.deleteItems(withIdentifiers:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "deleteItems(withIdentifiers:)")
+    )]
+    pub fn delete_items(&self, identifiers: &[&NsObject]) {
+        let _ = identifiers;
+        match self.absent {}
     }
 }

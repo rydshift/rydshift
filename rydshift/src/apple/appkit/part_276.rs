@@ -3,203 +3,208 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPopUpButtonCell {
-    /// `AppKit.NSPopUpButtonCell.index(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
-    pub fn index_(&self, item: &NsMenuItem) -> isize {
-        let _ = item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.indexOfItem(withTitle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withTitle:)"))]
-    pub fn index_of_item_with_title(&self, title: &str) -> isize {
-        let _ = title;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.indexOfItem(withTag:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withTag:)"))]
-    pub fn index_of_item_with_tag(&self, tag: isize) -> isize {
-        let _ = tag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.indexOfItem(withRepresentedObject:)`.
+impl NsOpenPanel {
+    /// Sets `AppKit.NSOpenPanel.canResolveUbiquitousConflicts`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "indexOfItem(withRepresentedObject:)")
+        rydshift_tool::apple(property = "canResolveUbiquitousConflicts", set)
     )]
-    pub fn index_of_item_with_represented_object(&self, obj: Option<&NsObject>) -> isize {
-        let _ = obj;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.item(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(at:)"))]
-    pub fn item_at(&self, index: isize) -> Option<NsMenuItem> {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.item(withTitle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(withTitle:)"))]
-    pub fn item_with_title(&self, title: &str) -> Option<NsMenuItem> {
-        let _ = title;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.lastItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastItem"))]
-    pub fn last_item(&self) -> Option<NsMenuItem> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.select(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "select(_:)"))]
-    pub fn select(&self, item: Option<&NsMenuItem>) {
-        let _ = item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.selectItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectItem(at:)"))]
-    pub fn select_item_at(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.selectItem(withTitle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectItem(withTitle:)"))]
-    pub fn select_item_with_title(&self, title: &str) {
-        let _ = title;
-        match self.absent {}
-    }
-}
-
-impl NsPopUpButtonCell {
-    /// `AppKit.NSPopUpButtonCell.selectItem(withTag:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectItem(withTag:)"))]
-    pub fn select_item_with_tag(&self, tag: isize) -> bool {
-        let _ = tag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.setTitle(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTitle(_:)"))]
-    pub fn set_title(&self, string: Option<&str>) {
-        let _ = string;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.selectedItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItem"))]
-    pub fn selected_item(&self) -> Option<NsMenuItem> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.indexOfSelectedItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexOfSelectedItem"))]
-    pub fn index_of_selected_item(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.synchronizeTitleAndSelectedItem()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "synchronizeTitleAndSelectedItem()")
-    )]
-    pub fn synchronize_title_and_selected_item(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.itemTitle(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "itemTitle(at:)"))]
-    pub fn item_title(&self, index: isize) -> String {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.itemTitles`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemTitles"))]
-    pub fn item_titles(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.titleOfSelectedItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleOfSelectedItem"))]
-    pub fn title_of_selected_item(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.attachPopUp(withFrame:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attachPopUp(withFrame:in:)"))]
-    pub fn attach_pop_up(&self, cell_frame: CgRect, control_view: &NsView) {
-        let _ = (cell_frame, control_view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.dismissPopUp()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismissPopUp()"))]
-    pub fn dismiss_pop_up(&self) {
-        match self.absent {}
-    }
-}
-
-impl NsPopUpButtonCell {
-    /// `AppKit.NSPopUpButtonCell.performClick(withFrame:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClick(withFrame:in:)"))]
-    pub fn perform_click(&self, frame: CgRect, control_view: &NsView) {
-        let _ = (frame, control_view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButtonCell.arrowPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrowPosition"))]
-    pub fn arrow_position(&self) -> NsPopUpButtonArrowPosition {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPopUpButtonCell.arrowPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrowPosition", set))]
-    pub fn set_arrow_position(&self, value: NsPopUpButtonArrowPosition) {
+    pub fn set_can_resolve_ubiquitous_conflicts(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButtonCell.willPopUpNotification`.
+    /// `AppKit.NSOpenPanel.canDownloadUbiquitousContents`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "willPopUpNotification")
+        rydshift_tool::apple(property = "canDownloadUbiquitousContents")
     )]
-    pub fn will_pop_up_notification(main: MainThread) -> NsNotificationName {
+    pub fn can_download_ubiquitous_contents(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSOpenPanel.canDownloadUbiquitousContents`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "canDownloadUbiquitousContents", set)
+    )]
+    pub fn set_can_download_ubiquitous_contents(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOpenPanel.isAccessoryViewDisclosed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAccessoryViewDisclosed"))]
+    pub fn is_accessory_view_disclosed(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSOpenPanel.isAccessoryViewDisclosed`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isAccessoryViewDisclosed", set)
+    )]
+    pub fn set_is_accessory_view_disclosed(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOpenPanel.init(contentRect:styleMask:backing:defer:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:)")
+    )]
+    pub fn with_content_rect_style_mask_backing_defer(
+        main: MainThread,
+        content_rect: CgRect,
+        style: NsWindowStyleMask,
+        backing_store_type: NsWindowBackingStoreType,
+        flag: bool,
+    ) -> NsOpenPanel {
+        let _ = (content_rect, style, backing_store_type, flag);
         main.never()
     }
 
-    /// `AppKit.NSPopUpButtonCell.init(textCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
-    pub fn with_text_cell(main: MainThread, string: &str) -> NsPopUpButtonCell {
-        let _ = string;
+    /// `AppKit.NSOpenPanel.init(contentRect:styleMask:backing:defer:screen:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:screen:)")
+    )]
+    pub fn with_content_rect_style_mask_backing_defer_screen(
+        main: MainThread,
+        content_rect: CgRect,
+        style: NsWindowStyleMask,
+        backing_store_type: NsWindowBackingStoreType,
+        flag: bool,
+        screen: Option<&NsScreen>,
+    ) -> NsOpenPanel {
+        let _ = (content_rect, style, backing_store_type, flag, screen);
         main.never()
     }
 
-    /// `AppKit.NSPopUpButtonCell.init(imageCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(imageCell:)"))]
-    pub fn with_image_cell(main: MainThread, image: Option<&NsImage>) -> NsPopUpButtonCell {
-        let _ = image;
+    /// `AppKit.NSOpenPanel.init(contentViewController:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentViewController:)"))]
+    pub fn with_content_view_controller(
+        main: MainThread,
+        content_view_controller: &NsViewController,
+    ) -> NsOpenPanel {
+        let _ = content_view_controller;
         main.never()
     }
 
-    /// `AppKit.NSPopUpButtonCell.init()`.
+    /// `AppKit.NSOpenPanel.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsPopUpButtonCell {
+    pub fn new(main: MainThread) -> NsOpenPanel {
         main.never()
     }
+}
 
-    /// `AppKit.NSPopUpButtonCell.validateMenuItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateMenuItem(_:)"))]
-    pub fn validate_menu_item(&self, menu_item: &NsMenuItem) -> bool {
-        let _ = menu_item;
+/// `any AppKit.NSOpenSavePanelDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSOpenSavePanelDelegate")
+)]
+pub struct AnyNsOpenSavePanelDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsOpenSavePanelDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsOpenSavePanelDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsOpenSavePanelDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsOpenSavePanelDelegate {
+    /// An object that conforms to `AppKit.NSOpenSavePanelDelegate` by `value`'s impl of `NsOpenSavePanelDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsOpenSavePanelDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsOpenSavePanelDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `AppKit.NSOpenSavePanelDelegate`, which a type conforms to through an adapter: `AnyNsOpenSavePanelDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "AppKit.NSOpenSavePanelDelegate")
+)]
+pub trait NsOpenSavePanelDelegate: Sized + 'static {}
+
+/// `AppKit.NSOutlineView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSOutlineView", main_actor)
+)]
+pub struct NsOutlineView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsOutlineView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsOutlineView {
+    /// The value as a `AppKit.NSTableView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_table_view(&self) -> NsTableView {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSControl`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_control(&self) -> NsControl {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view(&self) -> NsView {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSOutlineView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsOutlineView> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsOutlineView) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

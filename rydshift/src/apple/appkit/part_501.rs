@@ -3,212 +3,188 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindow {
-    /// `AppKit.NSWindow.setAccessibilityFocusedWindow(_:)`.
+impl NsView {
+    /// `AppKit.NSView.updateConstraints()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateConstraints()"))]
+    pub fn update_constraints(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.needsUpdateConstraints`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsUpdateConstraints"))]
+    pub fn needs_update_constraints(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.needsUpdateConstraints`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityFocusedWindow(_:)")
+        rydshift_tool::apple(property = "needsUpdateConstraints", set)
     )]
-    pub fn set_accessibility_focused_window(
-        &self,
-        accessibility_focused_window: Option<&NsObject>,
-    ) {
-        let _ = accessibility_focused_window;
+    pub fn set_needs_update_constraints(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityWindows(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindows(_:)"))]
-    pub fn set_accessibility_windows(&self, accessibility_windows: Option<&[&NsObject]>) {
-        let _ = accessibility_windows;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityExtrasMenuBar(_:)`.
+    /// `AppKit.NSView.translatesAutoresizingMaskIntoConstraints`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityExtrasMenuBar(_:)")
+        rydshift_tool::apple(property = "translatesAutoresizingMaskIntoConstraints")
     )]
-    pub fn set_accessibility_extras_menu_bar(
-        &self,
-        accessibility_extras_menu_bar: Option<&NsObject>,
-    ) {
-        let _ = accessibility_extras_menu_bar;
+    pub fn translates_autoresizing_mask_into_constraints(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityMenuBar(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMenuBar(_:)"))]
-    pub fn set_accessibility_menu_bar(&self, accessibility_menu_bar: Option<&NsObject>) {
-        let _ = accessibility_menu_bar;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityColumnTitles(_:)`.
+    /// Sets `AppKit.NSView.translatesAutoresizingMaskIntoConstraints`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityColumnTitles(_:)")
+        rydshift_tool::apple(property = "translatesAutoresizingMaskIntoConstraints", set)
     )]
-    pub fn set_accessibility_column_titles(
-        &self,
-        accessibility_column_titles: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_column_titles;
+    pub fn set_translates_autoresizing_mask_into_constraints(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isAccessibilityOrderedByRow()`.
+    /// `AppKit.NSView.requiresConstraintBasedLayout`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "isAccessibilityOrderedByRow()")
+        rydshift_tool::apple(static_property = "requiresConstraintBasedLayout")
     )]
-    pub fn is_accessibility_ordered_by_row(&self) -> bool {
+    pub fn requires_constraint_based_layout(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `AppKit.NSView.alignmentRect(forFrame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "alignmentRect(forFrame:)"))]
+    pub fn alignment_rect(&self, frame: CgRect) -> CgRect {
+        let _ = frame;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityOrderedByRow(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityOrderedByRow(_:)")
-    )]
-    pub fn set_accessibility_ordered_by_row(&self, accessibility_ordered_by_row: bool) {
-        let _ = accessibility_ordered_by_row;
+    /// `AppKit.NSView.frame(forAlignmentRect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(forAlignmentRect:)"))]
+    pub fn frame_for_alignment_rect(&self, alignment_rect: CgRect) -> CgRect {
+        let _ = alignment_rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityHorizontalUnits()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityHorizontalUnits()")
-    )]
-    pub fn accessibility_horizontal_units(&self) -> NsAccessibilityUnits {
+    /// `AppKit.NSView.alignmentRectInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignmentRectInsets"))]
+    pub fn alignment_rect_insets(&self) -> NsEdgeInsets {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityHorizontalUnits(_:)`.
+    /// `AppKit.NSView.firstBaselineOffsetFromTop`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityHorizontalUnits(_:)")
+        rydshift_tool::apple(property = "firstBaselineOffsetFromTop")
     )]
-    pub fn set_accessibility_horizontal_units(
-        &self,
-        accessibility_horizontal_units: NsAccessibilityUnits,
-    ) {
-        let _ = accessibility_horizontal_units;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityVerticalUnits()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityVerticalUnits()")
-    )]
-    pub fn accessibility_vertical_units(&self) -> NsAccessibilityUnits {
+    pub fn first_baseline_offset_from_top(&self) -> f64 {
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.setAccessibilityVerticalUnits(_:)`.
+impl NsView {
+    /// `AppKit.NSView.lastBaselineOffsetFromBottom`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVerticalUnits(_:)")
+        rydshift_tool::apple(property = "lastBaselineOffsetFromBottom")
     )]
-    pub fn set_accessibility_vertical_units(
+    pub fn last_baseline_offset_from_bottom(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.baselineOffsetFromBottom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baselineOffsetFromBottom"))]
+    pub fn baseline_offset_from_bottom(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.intrinsicContentSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intrinsicContentSize"))]
+    pub fn intrinsic_content_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.invalidateIntrinsicContentSize()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "invalidateIntrinsicContentSize()")
+    )]
+    pub fn invalidate_intrinsic_content_size(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.contentHuggingPriority(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "contentHuggingPriority(for:)")
+    )]
+    pub fn content_hugging_priority(
         &self,
-        accessibility_vertical_units: NsAccessibilityUnits,
-    ) {
-        let _ = accessibility_vertical_units;
+        orientation: NsLayoutConstraintOrientation,
+    ) -> NsLayoutConstraintPriority {
+        let _ = orientation;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityHorizontalUnitDescription()`.
+    /// `AppKit.NSView.setContentHuggingPriority(_:for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityHorizontalUnitDescription()")
+        rydshift_tool::apple(method = "setContentHuggingPriority(_:for:)")
     )]
-    pub fn accessibility_horizontal_unit_description(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityHorizontalUnitDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityHorizontalUnitDescription(_:)")
-    )]
-    pub fn set_accessibility_horizontal_unit_description(
+    pub fn set_content_hugging_priority(
         &self,
-        accessibility_horizontal_unit_description: Option<&str>,
+        priority: &NsLayoutConstraintPriority,
+        orientation: NsLayoutConstraintOrientation,
     ) {
-        let _ = accessibility_horizontal_unit_description;
+        let _ = (priority, orientation);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityVerticalUnitDescription()`.
+    /// `AppKit.NSView.contentCompressionResistancePriority(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityVerticalUnitDescription()")
+        rydshift_tool::apple(method = "contentCompressionResistancePriority(for:)")
     )]
-    pub fn accessibility_vertical_unit_description(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityVerticalUnitDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVerticalUnitDescription(_:)")
-    )]
-    pub fn set_accessibility_vertical_unit_description(
+    pub fn content_compression_resistance_priority(
         &self,
-        accessibility_vertical_unit_description: Option<&str>,
-    ) {
-        let _ = accessibility_vertical_unit_description;
+        orientation: NsLayoutConstraintOrientation,
+    ) -> NsLayoutConstraintPriority {
+        let _ = orientation;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setAccessibilityHandles(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHandles(_:)"))]
-    pub fn set_accessibility_handles(&self, accessibility_handles: Option<&[&NsObject]>) {
-        let _ = accessibility_handles;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityWarningValue(_:)`.
+    /// `AppKit.NSView.setContentCompressionResistancePriority(_:for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityWarningValue(_:)")
+        rydshift_tool::apple(method = "setContentCompressionResistancePriority(_:for:)")
     )]
-    pub fn set_accessibility_warning_value(&self, accessibility_warning_value: Option<&NsObject>) {
-        let _ = accessibility_warning_value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityCriticalValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCriticalValue(_:)")
-    )]
-    pub fn set_accessibility_critical_value(
+    pub fn set_content_compression_resistance_priority(
         &self,
-        accessibility_critical_value: Option<&NsObject>,
+        priority: &NsLayoutConstraintPriority,
+        orientation: NsLayoutConstraintOrientation,
     ) {
-        let _ = accessibility_critical_value;
+        let _ = (priority, orientation);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isAccessibilityDisclosed()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityDisclosed()"))]
-    pub fn is_accessibility_disclosed(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityDisclosed(_:)`.
+    /// `AppKit.NSView.isHorizontalContentSizeConstraintActive`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosed(_:)")
+        rydshift_tool::apple(property = "isHorizontalContentSizeConstraintActive")
     )]
-    pub fn set_accessibility_disclosed(&self, accessibility_disclosed: bool) {
-        let _ = accessibility_disclosed;
+    pub fn is_horizontal_content_size_constraint_active(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.isHorizontalContentSizeConstraintActive`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isHorizontalContentSizeConstraintActive", set)
+    )]
+    pub fn set_is_horizontal_content_size_constraint_active(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }

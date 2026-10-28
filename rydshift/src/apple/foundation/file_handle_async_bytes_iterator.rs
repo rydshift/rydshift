@@ -155,6 +155,19 @@ impl FileManager {
         match self.absent {}
     }
 
+    /// `Foundation.FileManager.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyFileManagerDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.FileManager.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyFileManagerDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
     /// `Foundation.FileManager.contentsOfDirectory(atPath:)`.
     #[cfg_attr(
         rydshift,
@@ -162,30 +175,6 @@ impl FileManager {
     )]
     pub fn contents_of_directory_at_path(&self, path: &str) -> Result<Vec<String>, Error> {
         let _ = path;
-        match self.absent {}
-    }
-
-    /// `Foundation.FileManager.subpathsOfDirectory(atPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "subpathsOfDirectory(atPath:)", throws)
-    )]
-    pub fn subpaths_of_directory(&self, path: &str) -> Result<Vec<String>, Error> {
-        let _ = path;
-        match self.absent {}
-    }
-
-    /// `Foundation.FileManager.createSymbolicLink(atPath:withDestinationPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "createSymbolicLink(atPath:withDestinationPath:)", throws)
-    )]
-    pub fn create_symbolic_link_at_path_with_destination_path(
-        &self,
-        path: &str,
-        dest_path: &str,
-    ) -> Result<(), Error> {
-        let _ = (path, dest_path);
         match self.absent {}
     }
 }

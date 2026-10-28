@@ -3,222 +3,246 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsExpression {
-    /// `Foundation.NSExpression.init(forSubquery:usingIteratorVariable:predicate:)`.
+impl NsExceptionName {
+    /// `Foundation.NSExceptionName.genericException`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "genericException"))]
+    pub fn generic_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.rangeException`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rangeException"))]
+    pub fn range_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.invalidArgumentException`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(forSubquery:usingIteratorVariable:predicate:)")
+        rydshift_tool::apple(static_property = "invalidArgumentException")
     )]
-    pub fn with_for_subquery_using_iterator_variable_predicate(
-        platform: Platform,
-        expression: &NsExpression,
-        variable: &str,
-        predicate: &NsPredicate,
-    ) -> NsExpression {
-        let _ = (expression, variable, predicate);
+    pub fn invalid_argument_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 
-    /// `Foundation.NSExpression.init(forFunction:selectorName:arguments:)`.
+    /// `Foundation.NSExceptionName.internalInconsistencyException`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(forFunction:selectorName:arguments:)")
+        rydshift_tool::apple(static_property = "internalInconsistencyException")
     )]
-    pub fn with_for_function_selector_name_arguments(
-        platform: Platform,
-        target: &NsExpression,
-        name: &str,
-        parameters: Option<&[&NsObject]>,
-    ) -> NsExpression {
-        let _ = (target, name, parameters);
+    pub fn internal_inconsistency_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 
-    /// `Foundation.NSExpression.expressionForAnyKey()`.
+    /// `Foundation.NSExceptionName.mallocException`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mallocException"))]
+    pub fn malloc_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.objectInaccessibleException`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "expressionForAnyKey()")
+        rydshift_tool::apple(static_property = "objectInaccessibleException")
     )]
-    pub fn expression_for_any_key(platform: Platform) -> NsExpression {
+    pub fn object_inaccessible_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 
-    /// `Foundation.NSExpression.init(forConditional:trueExpression:falseExpression:)`.
+    /// `Foundation.NSExceptionName.objectNotAvailableException`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(forConditional:trueExpression:falseExpression:)")
+        rydshift_tool::apple(static_property = "objectNotAvailableException")
     )]
-    pub fn with_for_conditional_true_expression_false_expression(
-        platform: Platform,
-        predicate: &NsPredicate,
-        true_expression: &NsExpression,
-        false_expression: &NsExpression,
-    ) -> NsExpression {
-        let _ = (predicate, true_expression, false_expression);
+    pub fn object_not_available_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 
-    /// `Foundation.NSExpression.init(expressionType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(expressionType:)"))]
-    pub fn with_expression_type(
-        platform: Platform,
-        type_: NsExpressionExpressionType,
-    ) -> NsExpression {
-        let _ = type_;
-        platform.never()
-    }
-
-    /// `Foundation.NSExpression.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsExpression> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSExpression.expressionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "expressionType"))]
-    pub fn expression_type(&self) -> NsExpressionExpressionType {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSExpression.keyPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyPath"))]
-    pub fn key_path(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSExpression.function`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "function"))]
-    pub fn function(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSExpression.variable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "variable"))]
-    pub fn variable(&self) -> String {
-        match self.absent {}
-    }
-}
-
-impl NsExpression {
-    /// `Foundation.NSExpression.operand`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "operand"))]
-    pub fn operand(&self) -> NsExpression {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSExpression.arguments`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arguments"))]
-    pub fn arguments(&self) -> Option<Vec<NsExpression>> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSExpression.predicate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "predicate"))]
-    pub fn predicate(&self) -> NsPredicate {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSExpression.left`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "left"))]
-    pub fn left(&self) -> NsExpression {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSExpression.right`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "right"))]
-    pub fn right(&self) -> NsExpression {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSExpression.true`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "true"))]
-    pub fn true_(&self) -> NsExpression {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSExpression.false`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "false"))]
-    pub fn false_(&self) -> NsExpression {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSExpression.allowEvaluation()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "allowEvaluation()"))]
-    pub fn allow_evaluation(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSExpression.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsExpression {
-        platform.never()
-    }
-
-    /// `Foundation.NSExpression.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-}
-
-impl NsExpression {
-    /// `Foundation.NSExpression.supportsSecureCoding`.
+    /// `Foundation.NSExceptionName.destinationInvalidException`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(static_property = "destinationInvalidException")
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
+    pub fn destination_invalid_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.portTimeoutException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "portTimeoutException")
+    )]
+    pub fn port_timeout_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.invalidSendPortException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "invalidSendPortException")
+    )]
+    pub fn invalid_send_port_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 }
 
-/// `Foundation.NSExpression.ExpressionType`.
+impl NsExceptionName {
+    /// `Foundation.NSExceptionName.invalidReceivePortException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "invalidReceivePortException")
+    )]
+    pub fn invalid_receive_port_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.portSendException`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "portSendException"))]
+    pub fn port_send_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.portReceiveException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "portReceiveException")
+    )]
+    pub fn port_receive_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.oldStyleException`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "oldStyleException"))]
+    pub fn old_style_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.inconsistentArchiveException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "inconsistentArchiveException")
+    )]
+    pub fn inconsistent_archive_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.invocationOperationVoidResultException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "invocationOperationVoidResultException")
+    )]
+    pub fn invocation_operation_void_result_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.invocationOperationCancelledException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "invocationOperationCancelledException")
+    )]
+    pub fn invocation_operation_cancelled_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.undefinedKeyException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "undefinedKeyException")
+    )]
+    pub fn undefined_key_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.fileHandleOperationException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fileHandleOperationException")
+    )]
+    pub fn file_handle_operation_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSExistsCommand`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSExpression.ExpressionType")
+    rydshift_tool::apple(
+        class = "Foundation.NSExistsCommand",
+        available = "macOS 15.0, macCatalyst 18.0"
+    )
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsExpressionExpressionType(pub usize);
+pub struct NsExistsCommand {
+    pub(crate) absent: Absent,
+}
 
-impl NsExpressionExpressionType {
-    /// `Foundation.NSExpression.ExpressionType.constantValue`.
-    pub const CONSTANT_VALUE: NsExpressionExpressionType = NsExpressionExpressionType(0);
+impl Clone for NsExistsCommand {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
 
-    /// `Foundation.NSExpression.ExpressionType.evaluatedObject`.
-    pub const EVALUATED_OBJECT: NsExpressionExpressionType = NsExpressionExpressionType(1);
+impl NsExistsCommand {
+    /// The value as a `Foundation.NSScriptCommand`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_script_command(&self) -> NsScriptCommand {
+        match self.absent {}
+    }
 
-    /// `Foundation.NSExpression.ExpressionType.variable`.
-    pub const VARIABLE: NsExpressionExpressionType = NsExpressionExpressionType(2);
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
 
-    /// `Foundation.NSExpression.ExpressionType.keyPath`.
-    pub const KEY_PATH: NsExpressionExpressionType = NsExpressionExpressionType(3);
+    /// The value, where `object` is a `Foundation.NSExistsCommand`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsExistsCommand> {
+        let _ = object;
+        None
+    }
 
-    /// `Foundation.NSExpression.ExpressionType.function`.
-    pub const FUNCTION: NsExpressionExpressionType = NsExpressionExpressionType(4);
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsExistsCommand) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
 
-    /// `Foundation.NSExpression.ExpressionType.unionSet`.
-    pub const UNION_SET: NsExpressionExpressionType = NsExpressionExpressionType(5);
+impl NsExistsCommand {
+    /// `Foundation.NSExistsCommand.init(commandDescription:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(commandDescription:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn with_command_description(
+        platform: Platform,
+        command_def: &NsScriptCommandDescription,
+    ) -> NsExistsCommand {
+        let _ = command_def;
+        platform.never()
+    }
 
-    /// `Foundation.NSExpression.ExpressionType.intersectSet`.
-    pub const INTERSECT_SET: NsExpressionExpressionType = NsExpressionExpressionType(6);
+    /// `Foundation.NSExistsCommand.init(coder:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsExistsCommand> {
+        let _ = in_coder;
+        platform.never()
+    }
 
-    /// `Foundation.NSExpression.ExpressionType.minusSet`.
-    pub const MINUS_SET: NsExpressionExpressionType = NsExpressionExpressionType(7);
-
-    /// `Foundation.NSExpression.ExpressionType.subquery`.
-    pub const SUBQUERY: NsExpressionExpressionType = NsExpressionExpressionType(13);
-
-    /// `Foundation.NSExpression.ExpressionType.aggregate`.
-    pub const AGGREGATE: NsExpressionExpressionType = NsExpressionExpressionType(14);
-
-    /// `Foundation.NSExpression.ExpressionType.anyKey`.
-    pub const ANY_KEY: NsExpressionExpressionType = NsExpressionExpressionType(15);
-
-    /// `Foundation.NSExpression.ExpressionType.block`.
-    pub const BLOCK: NsExpressionExpressionType = NsExpressionExpressionType(19);
-
-    /// `Foundation.NSExpression.ExpressionType.conditional`.
-    pub const CONDITIONAL: NsExpressionExpressionType = NsExpressionExpressionType(20);
+    /// `Foundation.NSExistsCommand.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn new(platform: Platform) -> NsExistsCommand {
+        platform.never()
+    }
 }

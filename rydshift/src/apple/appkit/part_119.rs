@@ -3,224 +3,140 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsColor {
-    /// `AppKit.NSColor.green`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "green"))]
-    pub fn green(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.blue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "blue"))]
-    pub fn blue(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.cyan`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cyan"))]
-    pub fn cyan(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.yellow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "yellow"))]
-    pub fn yellow(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.magenta`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "magenta"))]
-    pub fn magenta(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.orange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "orange"))]
-    pub fn orange(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.purple`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "purple"))]
-    pub fn purple(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.brown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "brown"))]
-    pub fn brown(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.clear`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "clear"))]
-    pub fn clear(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.labelColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "labelColor"))]
-    pub fn label_color(platform: Platform) -> NsColor {
-        platform.never()
+impl AnyNsCollectionViewDataSource {
+    /// An object that conforms to `AppKit.NSCollectionViewDataSource` by `value`'s impl of `NsCollectionViewDataSource`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsCollectionViewDataSource>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsCollectionViewDataSource {
+        let _ = value;
+        main.never()
     }
 }
 
-impl NsColor {
-    /// `AppKit.NSColor.secondaryLabelColor`.
+/// `AppKit.NSCollectionViewDataSource`, which a type conforms to through an adapter: `AnyNsCollectionViewDataSource::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "AppKit.NSCollectionViewDataSource")
+)]
+pub trait NsCollectionViewDataSource: Sized + 'static {
+    /// `AppKit.NSCollectionViewDataSource.collectionView(_:itemForRepresentedObjectAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "secondaryLabelColor")
+        rydshift_tool::apple(requirement = "collectionView(_:itemForRepresentedObjectAt:)")
     )]
-    pub fn secondary_label_color(platform: Platform) -> NsColor {
-        platform.never()
-    }
+    fn collection_view_item_for_represented_object_at(
+        &self,
+        main: MainThread,
+        collection_view: NsCollectionView,
+        index_path: IndexPath,
+    ) -> NsCollectionViewItem;
 
-    /// `AppKit.NSColor.tertiaryLabelColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tertiaryLabelColor"))]
-    pub fn tertiary_label_color(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.quaternaryLabelColor`.
+    /// `AppKit.NSCollectionViewDataSource.collectionView(_:numberOfItemsInSection:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "quaternaryLabelColor")
+        rydshift_tool::apple(requirement = "collectionView(_:numberOfItemsInSection:)")
     )]
-    pub fn quaternary_label_color(platform: Platform) -> NsColor {
-        platform.never()
-    }
+    fn collection_view_number_of_items_in_section(
+        &self,
+        main: MainThread,
+        collection_view: NsCollectionView,
+        section: isize,
+    ) -> isize;
 
-    /// `AppKit.NSColor.quinaryLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "quinaryLabel"))]
-    pub fn quinary_label(platform: Platform) -> NsColor {
-        platform.never()
-    }
+    optional_requirement!("numberOfSections(in:)" fn number_of_sections(&self, main: MainThread, collection_view: NsCollectionView) -> isize);
+}
 
-    /// `AppKit.NSColor.linkColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "linkColor"))]
-    pub fn link_color(platform: Platform) -> NsColor {
-        platform.never()
-    }
+/// `any AppKit.NSCollectionViewDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSCollectionViewDelegate")
+)]
+pub struct AnyNsCollectionViewDelegate {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSColor.placeholderTextColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "placeholderTextColor")
-    )]
-    pub fn placeholder_text_color(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.windowFrameTextColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "windowFrameTextColor")
-    )]
-    pub fn window_frame_text_color(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.selectedMenuItemTextColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "selectedMenuItemTextColor")
-    )]
-    pub fn selected_menu_item_text_color(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.alternateSelectedControlTextColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "alternateSelectedControlTextColor")
-    )]
-    pub fn alternate_selected_control_text_color(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.headerTextColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "headerTextColor"))]
-    pub fn header_text_color(platform: Platform) -> NsColor {
-        platform.never()
+impl Clone for AnyNsCollectionViewDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }
 
-impl NsColor {
-    /// `AppKit.NSColor.separatorColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "separatorColor"))]
-    pub fn separator_color(platform: Platform) -> NsColor {
-        platform.never()
+impl AnyNsCollectionViewDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsCollectionViewDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
     }
+}
 
-    /// `AppKit.NSColor.gridColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gridColor"))]
-    pub fn grid_color(platform: Platform) -> NsColor {
-        platform.never()
+impl AnyNsCollectionViewDelegate {
+    /// An object that conforms to `AppKit.NSCollectionViewDelegate` by `value`'s impl of `NsCollectionViewDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsCollectionViewDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsCollectionViewDelegate {
+        let _ = value;
+        main.never()
     }
+}
 
-    /// `AppKit.NSColor.windowBackgroundColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "windowBackgroundColor")
-    )]
-    pub fn window_background_color(platform: Platform) -> NsColor {
-        platform.never()
+/// `AppKit.NSCollectionViewDelegate`, which a type conforms to through an adapter: `AnyNsCollectionViewDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "AppKit.NSCollectionViewDelegate")
+)]
+pub trait NsCollectionViewDelegate: Sized + 'static {
+    optional_requirement!("collectionView(_:acceptDrop:index:dropOperation:)" fn collection_view_accept_drop_index_drop_operation(&self, main: MainThread, collection_view: NsCollectionView, dragging_info: AnyNsDraggingInfo, index: isize, drop_operation: NsCollectionViewDropOperation) -> bool);
+    optional_requirement!("collectionView(_:acceptDrop:indexPath:dropOperation:)" fn collection_view_accept_drop_index_path_drop_operation(&self, main: MainThread, collection_view: NsCollectionView, dragging_info: AnyNsDraggingInfo, index_path: IndexPath, drop_operation: NsCollectionViewDropOperation) -> bool);
+    optional_requirement!("collectionView(_:didEndDisplaying:forRepresentedObjectAt:)" fn collection_view_did_end_displaying_for_represented_object_at(&self, main: MainThread, collection_view: NsCollectionView, item: NsCollectionViewItem, index_path: IndexPath));
+    optional_requirement!("collectionView(_:draggingSession:endedAt:dragOperation:)" fn collection_view_dragging_session_ended_at_drag_operation(&self, main: MainThread, collection_view: NsCollectionView, session: NsDraggingSession, screen_point: CgPoint, operation: NsDragOperation));
+    optional_requirement!("collectionView(_:pasteboardWriterForItemAt:)" fn collection_view_pasteboard_writer_for_item_at(&self, main: MainThread, collection_view: NsCollectionView, index_path: IndexPath) -> Option<AnyNsPasteboardWriting>);
+    optional_requirement!("collectionView(_:transitionLayoutForOldLayout:newLayout:)" fn collection_view_transition_layout_for_old_layout_new_layout(&self, main: MainThread, collection_view: NsCollectionView, from_layout: NsCollectionViewLayout, to_layout: NsCollectionViewLayout) -> NsCollectionViewTransitionLayout);
+    optional_requirement!("collectionView(_:updateDraggingItemsForDrag:)" fn collection_view_update_dragging_items_for_drag(&self, main: MainThread, collection_view: NsCollectionView, dragging_info: AnyNsDraggingInfo));
+    optional_requirement!("collectionView(_:willDisplay:forRepresentedObjectAt:)" fn collection_view_will_display_for_represented_object_at(&self, main: MainThread, collection_view: NsCollectionView, item: NsCollectionViewItem, index_path: IndexPath));
+}
+
+/// `any AppKit.NSCollectionViewDelegateFlowLayout`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSCollectionViewDelegateFlowLayout")
+)]
+pub struct AnyNsCollectionViewDelegateFlowLayout {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsCollectionViewDelegateFlowLayout {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
+}
 
-    /// `AppKit.NSColor.underPageBackgroundColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "underPageBackgroundColor")
-    )]
-    pub fn under_page_background_color(platform: Platform) -> NsColor {
-        platform.never()
+impl AnyNsCollectionViewDelegateFlowLayout {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsCollectionViewDelegateFlowLayout) -> bool {
+        let _ = other;
+        match self.absent {}
     }
+}
 
-    /// `AppKit.NSColor.controlBackgroundColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "controlBackgroundColor")
-    )]
-    pub fn control_background_color(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.selectedContentBackgroundColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "selectedContentBackgroundColor")
-    )]
-    pub fn selected_content_background_color(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.unemphasizedSelectedContentBackgroundColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "unemphasizedSelectedContentBackgroundColor")
-    )]
-    pub fn unemphasized_selected_content_background_color(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.alternatingContentBackgroundColors`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "alternatingContentBackgroundColors")
-    )]
-    pub fn alternating_content_background_colors(platform: Platform) -> Vec<NsColor> {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.findHighlightColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "findHighlightColor"))]
-    pub fn find_highlight_color(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textColor"))]
-    pub fn text_color(platform: Platform) -> NsColor {
-        platform.never()
+impl AnyNsCollectionViewDelegateFlowLayout {
+    /// An object that conforms to `AppKit.NSCollectionViewDelegateFlowLayout` by `value`'s impl of `NsCollectionViewDelegateFlowLayout`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsCollectionViewDelegateFlowLayout>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsCollectionViewDelegateFlowLayout {
+        let _ = value;
+        main.never()
     }
 }

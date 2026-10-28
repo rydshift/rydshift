@@ -3,172 +3,218 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSliderAccessory {
-    /// `AppKit.NSSliderAccessory.setAccessibilityMaxValue(_:)`.
+impl NsScroller {
+    /// `AppKit.NSScroller.isCompatibleWithOverlayScrollers`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMaxValue(_:)")
+        rydshift_tool::apple(static_property = "isCompatibleWithOverlayScrollers")
     )]
-    pub fn set_accessibility_max_value(&self, accessibility_max_value: Option<&NsObject>) {
-        let _ = accessibility_max_value;
-        match self.absent {}
+    pub fn is_compatible_with_overlay_scrollers(main: MainThread) -> bool {
+        main.never()
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityLinkedUIElements(_:)`.
+    /// `AppKit.NSScroller.scrollerWidth(for:scrollerStyle:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityLinkedUIElements(_:)")
+        rydshift_tool::apple(static_method = "scrollerWidth(for:scrollerStyle:)")
     )]
-    pub fn set_accessibility_linked_ui_elements(
-        &self,
-        accessibility_linked_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_linked_ui_elements;
-        match self.absent {}
+    pub fn scroller_width(
+        main: MainThread,
+        control_size: NsControlControlSize,
+        scroller_style: NsScrollerStyle,
+    ) -> f64 {
+        let _ = (control_size, scroller_style);
+        main.never()
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindow(_:)"))]
-    pub fn set_accessibility_window(&self, accessibility_window: Option<&NsObject>) {
-        let _ = accessibility_window;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.accessibilityIdentifier()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityIdentifier()"))]
-    pub fn accessibility_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityIdentifier(_:)`.
+    /// `AppKit.NSScroller.preferredScrollerStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityIdentifier(_:)")
+        rydshift_tool::apple(static_property = "preferredScrollerStyle")
     )]
-    pub fn set_accessibility_identifier(&self, accessibility_identifier: Option<&str>) {
-        let _ = accessibility_identifier;
+    pub fn preferred_scroller_style(main: MainThread) -> NsScrollerStyle {
+        main.never()
+    }
+
+    /// `AppKit.NSScroller.scrollerStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollerStyle"))]
+    pub fn scroller_style(&self) -> NsScrollerStyle {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.accessibilityHelp()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityHelp()"))]
-    pub fn accessibility_help(&self) -> Option<String> {
+    /// Sets `AppKit.NSScroller.scrollerStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollerStyle", set))]
+    pub fn set_scroller_style(&self, value: NsScrollerStyle) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityHelp(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHelp(_:)"))]
-    pub fn set_accessibility_help(&self, accessibility_help: Option<&str>) {
-        let _ = accessibility_help;
+    /// `AppKit.NSScroller.knobStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "knobStyle"))]
+    pub fn knob_style(&self) -> NsScrollerKnobStyle {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.accessibilityFilename()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFilename()"))]
-    pub fn accessibility_filename(&self) -> Option<String> {
+    /// Sets `AppKit.NSScroller.knobStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "knobStyle", set))]
+    pub fn set_knob_style(&self, value: NsScrollerKnobStyle) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.setAccessibilityFilename(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityFilename(_:)")
-    )]
-    pub fn set_accessibility_filename(&self, accessibility_filename: Option<&str>) {
-        let _ = accessibility_filename;
+    /// `AppKit.NSScroller.rect(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rect(for:)"))]
+    pub fn rect(&self, part_code: NsScrollerPart) -> CgRect {
+        let _ = part_code;
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderAccessory.isAccessibilityExpanded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityExpanded()"))]
-    pub fn is_accessibility_expanded(&self) -> bool {
+    /// `AppKit.NSScroller.checkSpaceForParts()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "checkSpaceForParts()"))]
+    pub fn check_space_for_parts(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScroller.usableParts`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usableParts"))]
+    pub fn usable_parts(&self) -> NsScrollerUsableParts {
         match self.absent {}
     }
 }
 
-impl NsSliderAccessory {
-    /// `AppKit.NSSliderAccessory.setAccessibilityExpanded(_:)`.
+impl NsScroller {
+    /// `AppKit.NSScroller.controlSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlSize"))]
+    pub fn control_size(&self) -> NsControlControlSize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSScroller.controlSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlSize", set))]
+    pub fn set_control_size(&self, value: NsControlControlSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScroller.drawKnob()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawKnob()"))]
+    pub fn draw_knob(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScroller.drawKnobSlot(in:highlight:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawKnobSlot(in:highlight:)"))]
+    pub fn draw_knob_slot(&self, slot_rect: CgRect, flag: bool) {
+        let _ = (slot_rect, flag);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScroller.testPart(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "testPart(_:)"))]
+    pub fn test_part(&self, point: CgPoint) -> NsScrollerPart {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScroller.trackKnob(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "trackKnob(with:)"))]
+    pub fn track_knob(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScroller.hitPart`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hitPart"))]
+    pub fn hit_part(&self) -> NsScrollerPart {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScroller.knobProportion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "knobProportion"))]
+    pub fn knob_proportion(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSScroller.knobProportion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "knobProportion", set))]
+    pub fn set_knob_proportion(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScroller.preferredScrollerStyleDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityExpanded(_:)")
+        rydshift_tool::apple(static_property = "preferredScrollerStyleDidChangeNotification")
     )]
-    pub fn set_accessibility_expanded(&self, accessibility_expanded: bool) {
-        let _ = accessibility_expanded;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.isAccessibilityEdited()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityEdited()"))]
-    pub fn is_accessibility_edited(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityEdited(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityEdited(_:)"))]
-    pub fn set_accessibility_edited(&self, accessibility_edited: bool) {
-        let _ = accessibility_edited;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.isAccessibilityEnabled()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityEnabled()"))]
-    pub fn is_accessibility_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityEnabled(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityEnabled(_:)"))]
-    pub fn set_accessibility_enabled(&self, accessibility_enabled: bool) {
-        let _ = accessibility_enabled;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityChildren(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityChildren(_:)")
-    )]
-    pub fn set_accessibility_children(&self, accessibility_children: Option<&[&NsObject]>) {
-        let _ = accessibility_children;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityClearButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityClearButton(_:)")
-    )]
-    pub fn set_accessibility_clear_button(&self, accessibility_clear_button: Option<&NsObject>) {
-        let _ = accessibility_clear_button;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityCancelButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCancelButton(_:)")
-    )]
-    pub fn set_accessibility_cancel_button(&self, accessibility_cancel_button: Option<&NsObject>) {
-        let _ = accessibility_cancel_button;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.isAccessibilityProtectedContent()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "isAccessibilityProtectedContent()")
-    )]
-    pub fn is_accessibility_protected_content(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.setAccessibilityProtectedContent(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityProtectedContent(_:)")
-    )]
-    pub fn set_accessibility_protected_content(&self, accessibility_protected_content: bool) {
-        let _ = accessibility_protected_content;
-        match self.absent {}
+    pub fn preferred_scroller_style_did_change_notification(
+        main: MainThread,
+    ) -> NsNotificationName {
+        main.never()
     }
 }
+
+impl NsScroller {
+    /// `AppKit.NSScroller.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsScroller {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSScroller.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsScroller> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSScroller.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsScroller {
+        main.never()
+    }
+}
+
+/// `AppKit.NSScroller.KnobStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSScroller.KnobStyle"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsScrollerKnobStyle(pub isize);
+
+impl NsScrollerKnobStyle {
+    /// `AppKit.NSScroller.KnobStyle.default`.
+    pub const DEFAULT: NsScrollerKnobStyle = NsScrollerKnobStyle(0);
+
+    /// `AppKit.NSScroller.KnobStyle.dark`.
+    pub const DARK: NsScrollerKnobStyle = NsScrollerKnobStyle(1);
+
+    /// `AppKit.NSScroller.KnobStyle.light`.
+    pub const LIGHT: NsScrollerKnobStyle = NsScrollerKnobStyle(2);
+}
+
+/// `AppKit.NSScroller.Part`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSScroller.Part"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsScrollerPart(pub usize);
+
+impl NsScrollerPart {
+    /// `AppKit.NSScroller.Part.noPart`.
+    pub const NO_PART: NsScrollerPart = NsScrollerPart(0);
+
+    /// `AppKit.NSScroller.Part.decrementPage`.
+    pub const DECREMENT_PAGE: NsScrollerPart = NsScrollerPart(1);
+
+    /// `AppKit.NSScroller.Part.knob`.
+    pub const KNOB: NsScrollerPart = NsScrollerPart(2);
+
+    /// `AppKit.NSScroller.Part.incrementPage`.
+    pub const INCREMENT_PAGE: NsScrollerPart = NsScrollerPart(3);
+
+    /// `AppKit.NSScroller.Part.knobSlot`.
+    pub const KNOB_SLOT: NsScrollerPart = NsScrollerPart(6);
+}
+
+/// `AppKit.NSScroller.Style`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSScroller.Style"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsScrollerStyle(pub isize);

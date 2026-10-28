@@ -3,173 +3,219 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPasteboard {
-    /// `UIKit.UIPasteboard.general`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "general"))]
-    pub fn general(platform: Platform) -> UiPasteboard {
-        platform.never()
-    }
-
-    /// `UIKit.UIPasteboard.init(name:create:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:create:)"))]
-    pub fn with_name_create(
-        platform: Platform,
-        pasteboard_name: &UiPasteboardName,
-        create: bool,
-    ) -> Option<UiPasteboard> {
-        let _ = (pasteboard_name, create);
-        platform.never()
-    }
-
-    /// `UIKit.UIPasteboard.withUniqueName()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "withUniqueName()"))]
-    pub fn with_unique_name(platform: Platform) -> UiPasteboard {
-        platform.never()
-    }
-
-    /// `UIKit.UIPasteboard.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> UiPasteboardName {
+impl UiLabel {
+    /// `UIKit.UILabel.shadowOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowOffset"))]
+    pub fn shadow_offset(&self) -> CgSize {
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.remove(withName:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "remove(withName:)"))]
-    pub fn remove(platform: Platform, pasteboard_name: &UiPasteboardName) {
-        let _ = pasteboard_name;
-        platform.never()
-    }
-
-    /// `UIKit.UIPasteboard.isPersistent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPersistent"))]
-    pub fn is_persistent(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.changeCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "changeCount"))]
-    pub fn change_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.itemProviders`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemProviders"))]
-    pub fn item_providers(&self) -> Vec<NsItemProvider> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteboard.itemProviders`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemProviders", set))]
-    pub fn set_item_providers(&self, value: &[&NsItemProvider]) {
+    /// Sets `UIKit.UILabel.shadowOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowOffset", set))]
+    pub fn set_shadow_offset(&self, value: CgSize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.setItemProviders(_:localOnly:expirationDate:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setItemProviders(_:localOnly:expirationDate:)")
-    )]
-    pub fn set_item_providers_local_only_expiration_date(
-        &self,
-        item_providers: &[&NsItemProvider],
-        local_only: bool,
-        expiration_date: Option<&Date>,
-    ) {
-        let _ = (item_providers, local_only, expiration_date);
+    /// `UIKit.UILabel.textAlignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment"))]
+    pub fn text_alignment(&self) -> NsTextAlignment {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UILabel.textAlignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment", set))]
+    pub fn set_text_alignment(&self, value: NsTextAlignment) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UILabel.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode"))]
+    pub fn line_break_mode(&self) -> NsLineBreakMode {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UILabel.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode", set))]
+    pub fn set_line_break_mode(&self, value: NsLineBreakMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UILabel.attributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText"))]
+    pub fn attributed_text(&self) -> Option<NsAttributedString> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UILabel.attributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText", set))]
+    pub fn set_attributed_text(&self, value: Option<&NsAttributedString>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UILabel.highlightedTextColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightedTextColor"))]
+    pub fn highlighted_text_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UILabel.highlightedTextColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightedTextColor", set))]
+    pub fn set_highlighted_text_color(&self, value: Option<&UiColor>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiPasteboard {
-    /// `UIKit.UIPasteboard.types`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "types"))]
-    pub fn types(&self) -> Vec<String> {
+impl UiLabel {
+    /// `UIKit.UILabel.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
+    pub fn is_highlighted(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.contains(pasteboardTypes:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(pasteboardTypes:)"))]
-    pub fn contains_pasteboard_types(&self, pasteboard_types: &[&str]) -> bool {
-        let _ = pasteboard_types;
+    /// Sets `UIKit.UILabel.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
+    pub fn set_is_highlighted(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.data(forPasteboardType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "data(forPasteboardType:)"))]
-    pub fn data_for_pasteboard_type(&self, pasteboard_type: &str) -> Option<Vec<u8>> {
-        let _ = pasteboard_type;
+    /// `UIKit.UILabel.isUserInteractionEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUserInteractionEnabled"))]
+    pub fn is_user_interaction_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.setValue(_:forPasteboardType:)`.
+    /// Sets `UIKit.UILabel.isUserInteractionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setValue(_:forPasteboardType:)")
+        rydshift_tool::apple(property = "isUserInteractionEnabled", set)
     )]
-    pub fn set_value(&self, value: &NsObject, pasteboard_type: &str) {
-        let _ = (value, pasteboard_type);
+    pub fn set_is_user_interaction_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.setData(_:forPasteboardType:)`.
+    /// `UIKit.UILabel.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
+    pub fn is_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UILabel.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
+    pub fn set_is_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UILabel.numberOfLines`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfLines"))]
+    pub fn number_of_lines(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UILabel.numberOfLines`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfLines", set))]
+    pub fn set_number_of_lines(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UILabel.adjustsFontSizeToFitWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "adjustsFontSizeToFitWidth"))]
+    pub fn adjusts_font_size_to_fit_width(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UILabel.adjustsFontSizeToFitWidth`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setData(_:forPasteboardType:)")
+        rydshift_tool::apple(property = "adjustsFontSizeToFitWidth", set)
     )]
-    pub fn set_data(&self, data: &[u8], pasteboard_type: &str) {
-        let _ = (data, pasteboard_type);
+    pub fn set_adjusts_font_size_to_fit_width(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiLabel {
+    /// `UIKit.UILabel.baselineAdjustment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baselineAdjustment"))]
+    pub fn baseline_adjustment(&self) -> UiBaselineAdjustment {
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.numberOfItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
-    pub fn number_of_items(&self) -> isize {
+    /// Sets `UIKit.UILabel.baselineAdjustment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baselineAdjustment", set))]
+    pub fn set_baseline_adjustment(&self, value: UiBaselineAdjustment) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.types(forItemSet:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "types(forItemSet:)"))]
-    pub fn types_for_item_set(&self, item_set: Option<&IndexSet>) -> Option<Vec<Vec<String>>> {
-        let _ = item_set;
+    /// `UIKit.UILabel.minimumScaleFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumScaleFactor"))]
+    pub fn minimum_scale_factor(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.contains(pasteboardTypes:inItemSet:)`.
+    /// Sets `UIKit.UILabel.minimumScaleFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumScaleFactor", set))]
+    pub fn set_minimum_scale_factor(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UILabel.allowsDefaultTighteningForTruncation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "contains(pasteboardTypes:inItemSet:)")
+        rydshift_tool::apple(property = "allowsDefaultTighteningForTruncation")
     )]
-    pub fn contains_pasteboard_types_in_item_set(
-        &self,
-        pasteboard_types: &[&str],
-        item_set: Option<&IndexSet>,
-    ) -> bool {
-        let _ = (pasteboard_types, item_set);
+    pub fn allows_default_tightening_for_truncation(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.itemSet(withPasteboardTypes:)`.
+    /// Sets `UIKit.UILabel.allowsDefaultTighteningForTruncation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "itemSet(withPasteboardTypes:)")
+        rydshift_tool::apple(property = "allowsDefaultTighteningForTruncation", set)
     )]
-    pub fn item_set(&self, pasteboard_types: &[&str]) -> Option<IndexSet> {
-        let _ = pasteboard_types;
+    pub fn set_allows_default_tightening_for_truncation(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.data(forPasteboardType:inItemSet:)`.
+    /// `UIKit.UILabel.lineBreakStrategy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakStrategy"))]
+    pub fn line_break_strategy(&self) -> NsParagraphStyleLineBreakStrategy {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UILabel.lineBreakStrategy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakStrategy", set))]
+    pub fn set_line_break_strategy(&self, value: NsParagraphStyleLineBreakStrategy) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UILabel.textRect(forBounds:limitedToNumberOfLines:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "data(forPasteboardType:inItemSet:)")
+        rydshift_tool::apple(method = "textRect(forBounds:limitedToNumberOfLines:)")
     )]
-    pub fn data_for_pasteboard_type_in_item_set(
-        &self,
-        pasteboard_type: &str,
-        item_set: Option<&IndexSet>,
-    ) -> Option<Vec<Vec<u8>>> {
-        let _ = (pasteboard_type, item_set);
+    pub fn text_rect(&self, bounds: CgRect, number_of_lines: isize) -> CgRect {
+        let _ = (bounds, number_of_lines);
+        match self.absent {}
+    }
+
+    /// `UIKit.UILabel.drawText(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawText(in:)"))]
+    pub fn draw_text(&self, rect: CgRect) {
+        let _ = rect;
         match self.absent {}
     }
 }

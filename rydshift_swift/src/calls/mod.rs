@@ -54,7 +54,9 @@ impl<'ir> Lowering<'ir, '_> {
                 ..
             } => self.trait_method_call(*method, call, arguments, span, out),
             CallItem::Host(host) => match host.as_ref() {
-                HostCall::Swift(call) => self.swift_host_call(call, arguments, expression, out),
+                HostCall::Swift(swift) => {
+                    self.swift_host_call(swift, &call.proofs, arguments, expression, out)
+                }
                 HostCall::Web(_) => {
                     self.module.unreached(Some(span), host.platform());
                     None

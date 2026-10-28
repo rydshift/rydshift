@@ -45,6 +45,12 @@ impl UiContextMenuConfiguration {
 }
 
 impl UiContextMenuConfiguration {
+    /// `UIKit.UIContextMenuConfiguration.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> AnyNsCopying {
+        match self.absent {}
+    }
+
     /// `UIKit.UIContextMenuConfiguration.badgeCount`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "badgeCount"))]
     pub fn badge_count(&self) -> isize {
@@ -84,16 +90,23 @@ impl UiContextMenuConfiguration {
 /// `UIKit.UIContextMenuConfiguration.ElementOrder`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIContextMenuConfiguration.ElementOrder")
+    rydshift_tool::apple(raw = "UIKit.UIContextMenuConfiguration.ElementOrder")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiContextMenuConfigurationElementOrder {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "priority"))]
-    Priority,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fixed"))]
-    Fixed,
+pub struct UiContextMenuConfigurationElementOrder(pub isize);
+
+impl UiContextMenuConfigurationElementOrder {
+    /// `UIKit.UIContextMenuConfiguration.ElementOrder.automatic`.
+    pub const AUTOMATIC: UiContextMenuConfigurationElementOrder =
+        UiContextMenuConfigurationElementOrder(0);
+
+    /// `UIKit.UIContextMenuConfiguration.ElementOrder.priority`.
+    pub const PRIORITY: UiContextMenuConfigurationElementOrder =
+        UiContextMenuConfigurationElementOrder(1);
+
+    /// `UIKit.UIContextMenuConfiguration.ElementOrder.fixed`.
+    pub const FIXED: UiContextMenuConfigurationElementOrder =
+        UiContextMenuConfigurationElementOrder(2);
 }
 
 /// `UIKit.UIContextMenuInteraction`.
@@ -138,10 +151,26 @@ impl UiContextMenuInteraction {
 }
 
 impl UiContextMenuInteraction {
+    /// `UIKit.UIContextMenuInteraction.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiContextMenuInteractionDelegate> {
+        match self.absent {}
+    }
+
     /// `UIKit.UIContextMenuInteraction.menuAppearance`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuAppearance"))]
     pub fn menu_appearance(&self) -> UiContextMenuInteractionAppearance {
         match self.absent {}
+    }
+
+    /// `UIKit.UIContextMenuInteraction.init(delegate:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(delegate:)"))]
+    pub fn with_delegate(
+        main: MainThread,
+        delegate: &AnyUiContextMenuInteractionDelegate,
+    ) -> UiContextMenuInteraction {
+        let _ = delegate;
+        main.never()
     }
 
     /// `UIKit.UIContextMenuInteraction.location(in:)`.
@@ -186,32 +215,4 @@ impl UiContextMenuInteraction {
         let _ = view;
         match self.absent {}
     }
-}
-
-/// `UIKit.UIContextMenuInteraction.appearance`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIContextMenuInteraction.appearance")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiContextMenuInteractionAppearance {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unknown"))]
-    Unknown,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "rich"))]
-    Rich,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "compact"))]
-    Compact,
-}
-
-/// `UIKit.UIContextMenuInteractionCommitStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIContextMenuInteractionCommitStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiContextMenuInteractionCommitStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "dismiss"))]
-    Dismiss,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pop"))]
-    Pop,
 }

@@ -3,189 +3,186 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsLayoutYAxisAnchor {
-    /// `AppKit.NSLayoutYAxisAnchor.anchorWithOffset(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "anchorWithOffset(to:)"))]
-    pub fn anchor_with_offset(&self, other_anchor: &NsLayoutYAxisAnchor) -> NsLayoutDimension {
-        let _ = other_anchor;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutYAxisAnchor.constraint(equalToSystemSpacingBelow:multiplier:)`.
+impl NsImage {
+    /// `AppKit.NSImage.touchBarPauseTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "constraint(equalToSystemSpacingBelow:multiplier:)")
+        rydshift_tool::apple(static_property = "touchBarPauseTemplateName")
     )]
-    pub fn constraint_equal_to_system_spacing_below_multiplier(
-        &self,
-        anchor: &NsLayoutYAxisAnchor,
-        multiplier: f64,
-    ) -> NsLayoutConstraint {
-        let _ = (anchor, multiplier);
-        match self.absent {}
+    pub fn touch_bar_pause_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutYAxisAnchor.constraint(greaterThanOrEqualToSystemSpacingBelow:multiplier:)`.
+    /// `AppKit.NSImage.touchBarPlayPauseTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "constraint(greaterThanOrEqualToSystemSpacingBelow:multiplier:)"
-        )
+        rydshift_tool::apple(static_property = "touchBarPlayPauseTemplateName")
     )]
-    pub fn constraint_greater_than_or_equal_to_system_spacing_below_multiplier(
-        &self,
-        anchor: &NsLayoutYAxisAnchor,
-        multiplier: f64,
-    ) -> NsLayoutConstraint {
-        let _ = (anchor, multiplier);
-        match self.absent {}
+    pub fn touch_bar_play_pause_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutYAxisAnchor.constraint(lessThanOrEqualToSystemSpacingBelow:multiplier:)`.
+    /// `AppKit.NSImage.touchBarPlayTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "constraint(lessThanOrEqualToSystemSpacingBelow:multiplier:)"
-        )
+        rydshift_tool::apple(static_property = "touchBarPlayTemplateName")
     )]
-    pub fn constraint_less_than_or_equal_to_system_spacing_below_multiplier(
-        &self,
-        anchor: &NsLayoutYAxisAnchor,
-        multiplier: f64,
-    ) -> NsLayoutConstraint {
-        let _ = (anchor, multiplier);
-        match self.absent {}
+    pub fn touch_bar_play_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutYAxisAnchor.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsLayoutYAxisAnchor {
+    /// `AppKit.NSImage.touchBarQuickLookTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarQuickLookTemplateName")
+    )]
+    pub fn touch_bar_quick_look_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarRecordStartTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarRecordStartTemplateName")
+    )]
+    pub fn touch_bar_record_start_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarRecordStopTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarRecordStopTemplateName")
+    )]
+    pub fn touch_bar_record_stop_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarRefreshTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarRefreshTemplateName")
+    )]
+    pub fn touch_bar_refresh_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarRemoveTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarRemoveTemplateName")
+    )]
+    pub fn touch_bar_remove_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarRewindTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarRewindTemplateName")
+    )]
+    pub fn touch_bar_rewind_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarRotateLeftTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarRotateLeftTemplateName")
+    )]
+    pub fn touch_bar_rotate_left_template_name(platform: Platform) -> String {
         platform.never()
     }
 }
 
-/// `AppKit.NSLevelIndicator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSLevelIndicator", main_actor)
-)]
-pub struct NsLevelIndicator {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsLevelIndicator {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsLevelIndicator {
-    /// The value as a `AppKit.NSControl`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_control(&self) -> NsControl {
-        match self.absent {}
+impl NsImage {
+    /// `AppKit.NSImage.touchBarRotateRightTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarRotateRightTemplateName")
+    )]
+    pub fn touch_bar_rotate_right_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// The value as a `AppKit.NSView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarSearchTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarSearchTemplateName")
+    )]
+    pub fn touch_bar_search_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarShareTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarShareTemplateName")
+    )]
+    pub fn touch_bar_share_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarSidebarTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarSidebarTemplateName")
+    )]
+    pub fn touch_bar_sidebar_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// The value, where `object` is a `AppKit.NSLevelIndicator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsLevelIndicator> {
-        let _ = object;
-        None
+    /// `AppKit.NSImage.touchBarSkipAhead15SecondsTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarSkipAhead15SecondsTemplateName")
+    )]
+    pub fn touch_bar_skip_ahead15_seconds_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsLevelIndicator) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsLevelIndicator {
-    /// `AppKit.NSLevelIndicator.levelIndicatorStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "levelIndicatorStyle"))]
-    pub fn level_indicator_style(&self) -> NsLevelIndicatorStyle {
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarSkipAhead30SecondsTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarSkipAhead30SecondsTemplateName")
+    )]
+    pub fn touch_bar_skip_ahead30_seconds_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSLevelIndicator.levelIndicatorStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "levelIndicatorStyle", set))]
-    pub fn set_level_indicator_style(&self, value: NsLevelIndicatorStyle) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarSkipAheadTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarSkipAheadTemplateName")
+    )]
+    pub fn touch_bar_skip_ahead_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLevelIndicator.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
-    pub fn is_editable(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarSkipBack15SecondsTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarSkipBack15SecondsTemplateName")
+    )]
+    pub fn touch_bar_skip_back15_seconds_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSLevelIndicator.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
-    pub fn set_is_editable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarSkipBack30SecondsTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarSkipBack30SecondsTemplateName")
+    )]
+    pub fn touch_bar_skip_back30_seconds_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLevelIndicator.minValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue"))]
-    pub fn min_value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLevelIndicator.minValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue", set))]
-    pub fn set_min_value(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLevelIndicator.maxValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue"))]
-    pub fn max_value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLevelIndicator.maxValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue", set))]
-    pub fn set_max_value(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLevelIndicator.warningValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "warningValue"))]
-    pub fn warning_value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLevelIndicator.warningValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "warningValue", set))]
-    pub fn set_warning_value(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarSkipBackTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarSkipBackTemplateName")
+    )]
+    pub fn touch_bar_skip_back_template_name(platform: Platform) -> String {
+        platform.never()
     }
 }

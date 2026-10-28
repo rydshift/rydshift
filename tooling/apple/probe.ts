@@ -12,7 +12,7 @@ export function bindingKey(binding: Binding): string {
 }
 
 /** The module a Swift path is in, where it is not Swift's own. */
-function moduleOf(swift: string): string[] {
+export function moduleOf(swift: string): string[] {
 	return [...swift.matchAll(/(?:^|[<, ])([A-Z][A-Za-z]*)\./g)].flatMap((match) => (match[1] === undefined || match[1] === "Swift" ? [] : [match[1]]));
 }
 
@@ -84,7 +84,7 @@ async function run(command: string, args: readonly string[], cwd?: string): Prom
 }
 
 /** What Swift reports of each probe on `platform`: each diagnostic's file and line. */
-async function typecheckOn(platform: Platform, sdk: Sdk, files: ReadonlyMap<string, string>): Promise<{ file: string; line: number; message: string }[]> {
+export async function typecheckOn(platform: Platform, sdk: Sdk, files: ReadonlyMap<string, string>): Promise<{ file: string; line: number; message: string }[]> {
 	const key = await digest([sdk.target, ...[...files.entries()].map(([name, text]) => `${name}\n${text}`)].join("\n"));
 	const cached = cachePath(`probes/${platform}-${key}.json`);
 	try {

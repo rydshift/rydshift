@@ -3,3 +3,4 @@
 //! `expected/` says the Rust does.
 
 pub mod actions;
+pub mod delegates;

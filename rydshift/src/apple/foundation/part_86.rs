@@ -4,187 +4,187 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl LocaleLanguageCode {
-    /// `Foundation.Locale.LanguageCode.malayalam`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "malayalam"))]
-    pub fn malayalam(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.fula`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fula"))]
+    pub fn fula(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.LanguageCode.maltese`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "maltese"))]
-    pub fn maltese(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.georgian`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "georgian"))]
+    pub fn georgian(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.LanguageCode.manipuri`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "manipuri"))]
-    pub fn manipuri(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.german`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "german"))]
+    pub fn german(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.LanguageCode.māori`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "māori"))]
-    pub fn m_ori(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.greek`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "greek"))]
+    pub fn greek(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.LanguageCode.marathi`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "marathi"))]
-    pub fn marathi(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.gujarati`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gujarati"))]
+    pub fn gujarati(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.LanguageCode.mongolian`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mongolian"))]
-    pub fn mongolian(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.hawaiian`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hawaiian"))]
+    pub fn hawaiian(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.LanguageCode.navajo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "navajo"))]
-    pub fn navajo(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.hebrew`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hebrew"))]
+    pub fn hebrew(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.LanguageCode.nepali`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nepali"))]
-    pub fn nepali(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.hindi`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hindi"))]
+    pub fn hindi(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.LanguageCode.norwegian`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "norwegian"))]
-    pub fn norwegian(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.hungarian`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hungarian"))]
+    pub fn hungarian(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.LanguageCode.norwegianBokmål`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "norwegianBokmål"))]
-    pub fn norwegian_bokm_l(platform: Platform) -> LocaleLanguageCode {
-        platform.never()
-    }
-}
-
-impl LocaleLanguageCode {
-    /// `Foundation.Locale.LanguageCode.norwegianNynorsk`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "norwegianNynorsk"))]
-    pub fn norwegian_nynorsk(platform: Platform) -> LocaleLanguageCode {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.LanguageCode.odia`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "odia"))]
-    pub fn odia(platform: Platform) -> LocaleLanguageCode {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.LanguageCode.pashto`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pashto"))]
-    pub fn pashto(platform: Platform) -> LocaleLanguageCode {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.LanguageCode.persian`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "persian"))]
-    pub fn persian(platform: Platform) -> LocaleLanguageCode {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.LanguageCode.polish`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "polish"))]
-    pub fn polish(platform: Platform) -> LocaleLanguageCode {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.LanguageCode.portuguese`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "portuguese"))]
-    pub fn portuguese(platform: Platform) -> LocaleLanguageCode {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.LanguageCode.punjabi`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "punjabi"))]
-    pub fn punjabi(platform: Platform) -> LocaleLanguageCode {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.LanguageCode.rohingya`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rohingya"))]
-    pub fn rohingya(platform: Platform) -> LocaleLanguageCode {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.LanguageCode.romanian`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "romanian"))]
-    pub fn romanian(platform: Platform) -> LocaleLanguageCode {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.LanguageCode.russian`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "russian"))]
-    pub fn russian(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.icelandic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "icelandic"))]
+    pub fn icelandic(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 }
 
 impl LocaleLanguageCode {
-    /// `Foundation.Locale.LanguageCode.samoan`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "samoan"))]
-    pub fn samoan(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.igbo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "igbo"))]
+    pub fn igbo(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.LanguageCode.sanskrit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sanskrit"))]
-    pub fn sanskrit(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.indonesian`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "indonesian"))]
+    pub fn indonesian(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.LanguageCode.santali`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "santali"))]
-    pub fn santali(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.irish`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "irish"))]
+    pub fn irish(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.LanguageCode.serbian`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "serbian"))]
-    pub fn serbian(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.italian`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "italian"))]
+    pub fn italian(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.LanguageCode.sindhi`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sindhi"))]
-    pub fn sindhi(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.japanese`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "japanese"))]
+    pub fn japanese(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.LanguageCode.sinhala`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sinhala"))]
-    pub fn sinhala(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.kannada`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kannada"))]
+    pub fn kannada(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.LanguageCode.slovak`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "slovak"))]
-    pub fn slovak(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.kashmiri`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kashmiri"))]
+    pub fn kashmiri(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.LanguageCode.slovenian`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "slovenian"))]
-    pub fn slovenian(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.kazakh`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kazakh"))]
+    pub fn kazakh(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.LanguageCode.spanish`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "spanish"))]
-    pub fn spanish(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.khmer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "khmer"))]
+    pub fn khmer(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.LanguageCode.swahili`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "swahili"))]
-    pub fn swahili(platform: Platform) -> LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.konkani`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "konkani"))]
+    pub fn konkani(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+}
+
+impl LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.korean`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "korean"))]
+    pub fn korean(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.kurdish`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kurdish"))]
+    pub fn kurdish(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.kurdishSorani`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kurdishSorani"))]
+    pub fn kurdish_sorani(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.kyrgyz`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kyrgyz"))]
+    pub fn kyrgyz(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.lao`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lao"))]
+    pub fn lao(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.latvian`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latvian"))]
+    pub fn latvian(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.lithuanian`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lithuanian"))]
+    pub fn lithuanian(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.macedonian`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macedonian"))]
+    pub fn macedonian(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.maithili`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "maithili"))]
+    pub fn maithili(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.malay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "malay"))]
+    pub fn malay(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 }

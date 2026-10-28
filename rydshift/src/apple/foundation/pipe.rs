@@ -106,6 +106,19 @@ impl Port {
         match self.absent {}
     }
 
+    /// `Foundation.Port.setDelegate(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDelegate(_:)"))]
+    pub fn set_delegate(&self, an_object: Option<&AnyPortDelegate>) {
+        let _ = an_object;
+        match self.absent {}
+    }
+
+    /// `Foundation.Port.delegate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "delegate()"))]
+    pub fn delegate(&self) -> Option<AnyPortDelegate> {
+        match self.absent {}
+    }
+
     /// `Foundation.Port.schedule(in:forMode:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "schedule(in:forMode:)"))]
     pub fn schedule(&self, run_loop: &RunLoop, mode: &RunLoopMode) {
@@ -171,7 +184,9 @@ impl Port {
         let _ = coder;
         platform.never()
     }
+}
 
+impl Port {
     /// `Foundation.Port.didBecomeInvalidNotification`.
     #[cfg_attr(
         rydshift,
@@ -186,9 +201,7 @@ impl Port {
     pub fn new(platform: Platform) -> Port {
         platform.never()
     }
-}
 
-impl Port {
     /// `Foundation.Port.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {

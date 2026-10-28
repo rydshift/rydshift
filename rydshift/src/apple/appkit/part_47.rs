@@ -4,208 +4,183 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsApplication {
-    /// `AppKit.NSApplication.accessibilityVerticalUnitDescription()`.
+    /// `AppKit.NSApplication.unregisterUserInterfaceItemSearchHandler(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityVerticalUnitDescription()")
+        rydshift_tool::apple(method = "unregisterUserInterfaceItemSearchHandler(_:)")
     )]
-    pub fn accessibility_vertical_unit_description(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.setAccessibilityVerticalUnitDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVerticalUnitDescription(_:)")
-    )]
-    pub fn set_accessibility_vertical_unit_description(
+    pub fn unregister_user_interface_item_search_handler(
         &self,
-        accessibility_vertical_unit_description: Option<&str>,
+        handler: &AnyNsUserInterfaceItemSearching,
     ) {
-        let _ = accessibility_vertical_unit_description;
+        let _ = handler;
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.setAccessibilityHandles(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHandles(_:)"))]
-    pub fn set_accessibility_handles(&self, accessibility_handles: Option<&[&NsObject]>) {
-        let _ = accessibility_handles;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.setAccessibilityWarningValue(_:)`.
+    /// `AppKit.NSApplication.isAutomaticCustomizeTouchBarMenuItemEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityWarningValue(_:)")
+        rydshift_tool::apple(property = "isAutomaticCustomizeTouchBarMenuItemEnabled")
     )]
-    pub fn set_accessibility_warning_value(&self, accessibility_warning_value: Option<&NsObject>) {
-        let _ = accessibility_warning_value;
+    pub fn is_automatic_customize_touch_bar_menu_item_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.setAccessibilityCriticalValue(_:)`.
+    /// Sets `AppKit.NSApplication.isAutomaticCustomizeTouchBarMenuItemEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCriticalValue(_:)")
+        rydshift_tool::apple(property = "isAutomaticCustomizeTouchBarMenuItemEnabled", set)
     )]
-    pub fn set_accessibility_critical_value(
-        &self,
-        accessibility_critical_value: Option<&NsObject>,
-    ) {
-        let _ = accessibility_critical_value;
+    pub fn set_is_automatic_customize_touch_bar_menu_item_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.isAccessibilityDisclosed()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityDisclosed()"))]
-    pub fn is_accessibility_disclosed(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.setAccessibilityDisclosed(_:)`.
+    /// `AppKit.NSApplication.toggleTouchBarCustomizationPalette(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosed(_:)")
+        rydshift_tool::apple(method = "toggleTouchBarCustomizationPalette(_:)")
     )]
-    pub fn set_accessibility_disclosed(&self, accessibility_disclosed: bool) {
-        let _ = accessibility_disclosed;
+    pub fn toggle_touch_bar_customization_palette(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.setAccessibilityDisclosedByRow(_:)`.
+    /// `AppKit.NSApplication.displayWindowRunLoopOrdering`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosedByRow(_:)")
+        rydshift_tool::apple(static_property = "displayWindowRunLoopOrdering")
     )]
-    pub fn set_accessibility_disclosed_by_row(
-        &self,
-        accessibility_disclosed_by_row: Option<&NsObject>,
-    ) {
-        let _ = accessibility_disclosed_by_row;
+    pub fn display_window_run_loop_ordering(main: MainThread) -> isize {
+        main.never()
+    }
+
+    /// `AppKit.NSApplication.resetCursorRectsRunLoopOrdering`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "resetCursorRectsRunLoopOrdering")
+    )]
+    pub fn reset_cursor_rects_run_loop_ordering(main: MainThread) -> isize {
+        main.never()
+    }
+
+    /// `AppKit.NSApplication.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsApplication {
+        main.never()
+    }
+
+    /// `AppKit.NSApplication.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsApplication> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSApplication.accessibilityLayoutPoint(forScreenPoint:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityLayoutPoint(forScreenPoint:)")
+    )]
+    pub fn accessibility_layout_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.setAccessibilityDisclosedRows(_:)`.
+    /// `AppKit.NSApplication.accessibilityLayoutSize(forScreenSize:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosedRows(_:)")
+        rydshift_tool::apple(method = "accessibilityLayoutSize(forScreenSize:)")
     )]
-    pub fn set_accessibility_disclosed_rows(
-        &self,
-        accessibility_disclosed_rows: Option<&NsObject>,
-    ) {
-        let _ = accessibility_disclosed_rows;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.accessibilityDisclosureLevel()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityDisclosureLevel()")
-    )]
-    pub fn accessibility_disclosure_level(&self) -> isize {
+    pub fn accessibility_layout_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
         match self.absent {}
     }
 }
 
 impl NsApplication {
-    /// `AppKit.NSApplication.setAccessibilityDisclosureLevel(_:)`.
+    /// `AppKit.NSApplication.accessibilityScreenPoint(forLayoutPoint:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosureLevel(_:)")
+        rydshift_tool::apple(method = "accessibilityScreenPoint(forLayoutPoint:)")
     )]
-    pub fn set_accessibility_disclosure_level(&self, accessibility_disclosure_level: isize) {
-        let _ = accessibility_disclosure_level;
+    pub fn accessibility_screen_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.setAccessibilityMarkerUIElements(_:)`.
+    /// `AppKit.NSApplication.accessibilityScreenSize(forLayoutSize:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerUIElements(_:)")
+        rydshift_tool::apple(method = "accessibilityScreenSize(forLayoutSize:)")
     )]
-    pub fn set_accessibility_marker_ui_elements(
-        &self,
-        accessibility_marker_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_marker_ui_elements;
+    pub fn accessibility_screen_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.setAccessibilityMarkerValues(_:)`.
+    /// `AppKit.NSApplication.accessibilityAttributedString(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerValues(_:)")
+        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
     )]
-    pub fn set_accessibility_marker_values(&self, accessibility_marker_values: Option<&NsObject>) {
-        let _ = accessibility_marker_values;
+    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
+        let _ = range;
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.setAccessibilityMarkerGroupUIElement(_:)`.
+    /// `AppKit.NSApplication.accessibilityRange(forLine:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerGroupUIElement(_:)")
+        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
     )]
-    pub fn set_accessibility_marker_group_ui_element(
-        &self,
-        accessibility_marker_group_ui_element: Option<&NsObject>,
-    ) {
-        let _ = accessibility_marker_group_ui_element;
+    pub fn accessibility_range_for_line(&self, line: isize) -> NsRange {
+        let _ = line;
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.accessibilityUnits()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityUnits()"))]
-    pub fn accessibility_units(&self) -> NsAccessibilityUnits {
+    /// `AppKit.NSApplication.accessibilityString(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
+    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
+        let _ = range;
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.setAccessibilityUnits(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityUnits(_:)"))]
-    pub fn set_accessibility_units(&self, accessibility_units: NsAccessibilityUnits) {
-        let _ = accessibility_units;
+    /// `AppKit.NSApplication.accessibilityRange(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRange(for:)"))]
+    pub fn accessibility_range_for(&self, point: CgPoint) -> NsRange {
+        let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.accessibilityUnitDescription()`.
+    /// `AppKit.NSApplication.accessibilityFrame(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
+    pub fn accessibility_frame_for(&self, range: NsRange) -> CgRect {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.accessibilityRTF(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRTF(for:)"))]
+    pub fn accessibility_rtf(&self, range: NsRange) -> Option<Vec<u8>> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.accessibilityStyleRange(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityUnitDescription()")
+        rydshift_tool::apple(method = "accessibilityStyleRange(for:)")
     )]
-    pub fn accessibility_unit_description(&self) -> Option<String> {
+    pub fn accessibility_style_range(&self, index: isize) -> NsRange {
+        let _ = index;
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.setAccessibilityUnitDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityUnitDescription(_:)")
-    )]
-    pub fn set_accessibility_unit_description(&self, accessibility_unit_description: Option<&str>) {
-        let _ = accessibility_unit_description;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.accessibilityRulerMarkerType()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityRulerMarkerType()")
-    )]
-    pub fn accessibility_ruler_marker_type(&self) -> NsAccessibilityRulerMarkerType {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.setAccessibilityRulerMarkerType(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRulerMarkerType(_:)")
-    )]
-    pub fn set_accessibility_ruler_marker_type(
-        &self,
-        accessibility_ruler_marker_type: NsAccessibilityRulerMarkerType,
-    ) {
-        let _ = accessibility_ruler_marker_type;
+    /// `AppKit.NSApplication.accessibilityLine(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLine(for:)"))]
+    pub fn accessibility_line(&self, index: isize) -> isize {
+        let _ = index;
         match self.absent {}
     }
 }

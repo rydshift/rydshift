@@ -3,219 +3,231 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPathCell {
-    /// `AppKit.NSPathCell.clickedPathComponentCell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clickedPathComponentCell"))]
-    pub fn clicked_path_component_cell(&self) -> Option<NsPathComponentCell> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPathCell.mouseEntered(with:frame:in:)`.
+impl NsMenuItem {
+    /// `AppKit.NSMenuItem.setAccessibilityToolbarButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "mouseEntered(with:frame:in:)")
+        rydshift_tool::apple(method = "setAccessibilityToolbarButton(_:)")
     )]
-    pub fn mouse_entered(&self, event: &NsEvent, frame: CgRect, view: &NsView) {
-        let _ = (event, frame, view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPathCell.mouseExited(with:frame:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseExited(with:frame:in:)"))]
-    pub fn mouse_exited(&self, event: &NsEvent, frame: CgRect, view: &NsView) {
-        let _ = (event, frame, view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPathCell.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> Option<NsColor> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPathCell.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&self, value: Option<&NsColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPathCell.placeholderString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholderString"))]
-    pub fn placeholder_string(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPathCell.placeholderString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholderString", set))]
-    pub fn set_placeholder_string(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPathCell.placeholderAttributedString`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "placeholderAttributedString")
-    )]
-    pub fn placeholder_attributed_string(&self) -> Option<NsAttributedString> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPathCell.placeholderAttributedString`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "placeholderAttributedString", set)
-    )]
-    pub fn set_placeholder_attributed_string(&self, value: Option<&NsAttributedString>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPathCell.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsPathCell {
-        main.never()
-    }
-}
-
-impl NsPathCell {
-    /// `AppKit.NSPathCell.init(textCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
-    pub fn with_text_cell(main: MainThread, string: &str) -> NsPathCell {
-        let _ = string;
-        main.never()
-    }
-
-    /// `AppKit.NSPathCell.init(imageCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(imageCell:)"))]
-    pub fn with_image_cell(main: MainThread, image: Option<&NsImage>) -> NsPathCell {
-        let _ = image;
-        main.never()
-    }
-
-    /// `AppKit.NSPathCell.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsPathCell {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSPathCell.validateMenuItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateMenuItem(_:)"))]
-    pub fn validate_menu_item(&self, menu_item: &NsMenuItem) -> bool {
-        let _ = menu_item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPathCell.panel(_:shouldEnable:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "panel(_:shouldEnable:)"))]
-    pub fn panel_should_enable(&self, sender: &NsObject, url: &Url) -> bool {
-        let _ = (sender, url);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPathCell.panel(_:validate:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "panel(_:validate:)", throws))]
-    pub fn panel_validate(&self, sender: &NsObject, url: &Url) -> Result<(), Error> {
-        let _ = (sender, url);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPathCell.panel(_:didChangeToDirectoryURL:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "panel(_:didChangeToDirectoryURL:)")
-    )]
-    pub fn panel_did_change_to_directory_url(&self, sender: &NsObject, url: Option<&Url>) {
-        let _ = (sender, url);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPathCell.panel(_:userEnteredFilename:confirmed:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "panel(_:userEnteredFilename:confirmed:)")
-    )]
-    pub fn panel_user_entered_filename_confirmed(
+    pub fn set_accessibility_toolbar_button(
         &self,
-        sender: &NsObject,
-        filename: &str,
-        ok_flag: bool,
-    ) -> Option<String> {
-        let _ = (sender, filename, ok_flag);
+        accessibility_toolbar_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_toolbar_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSPathCell.panel(_:willExpand:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "panel(_:willExpand:)"))]
-    pub fn panel_will_expand(&self, sender: &NsObject, expanding: bool) {
-        let _ = (sender, expanding);
+    /// `AppKit.NSMenuItem.isAccessibilityModal()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityModal()"))]
+    pub fn is_accessibility_modal(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSPathCell.panelSelectionDidChange(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "panelSelectionDidChange(_:)"))]
-    pub fn panel_selection_did_change(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSMenuItem.setAccessibilityModal(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityModal(_:)"))]
+    pub fn set_accessibility_modal(&self, accessibility_modal: bool) {
+        let _ = accessibility_modal;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityProxy(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityProxy(_:)"))]
+    pub fn set_accessibility_proxy(&self, accessibility_proxy: Option<&NsObject>) {
+        let _ = accessibility_proxy;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.isAccessibilityMain()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMain()"))]
+    pub fn is_accessibility_main(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityMain(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMain(_:)"))]
+    pub fn set_accessibility_main(&self, accessibility_main: bool) {
+        let _ = accessibility_main;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityFullScreenButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityFullScreenButton(_:)")
+    )]
+    pub fn set_accessibility_full_screen_button(
+        &self,
+        accessibility_full_screen_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_full_screen_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityGrowArea(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityGrowArea(_:)")
+    )]
+    pub fn set_accessibility_grow_area(&self, accessibility_grow_area: Option<&NsObject>) {
+        let _ = accessibility_grow_area;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.accessibilityDocument()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityDocument()"))]
+    pub fn accessibility_document(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityDocument(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDocument(_:)")
+    )]
+    pub fn set_accessibility_document(&self, accessibility_document: Option<&str>) {
+        let _ = accessibility_document;
         match self.absent {}
     }
 }
 
-/// `AppKit.NSPathComponentCell`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSPathComponentCell", main_actor)
-)]
-pub struct NsPathComponentCell {
+impl NsMenuItem {
+    /// `AppKit.NSMenuItem.setAccessibilityDefaultButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDefaultButton(_:)")
+    )]
+    pub fn set_accessibility_default_button(
+        &self,
+        accessibility_default_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_default_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityCloseButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCloseButton(_:)")
+    )]
+    pub fn set_accessibility_close_button(&self, accessibility_close_button: Option<&NsObject>) {
+        let _ = accessibility_close_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityZoomButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityZoomButton(_:)")
+    )]
+    pub fn set_accessibility_zoom_button(&self, accessibility_zoom_button: Option<&NsObject>) {
+        let _ = accessibility_zoom_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityMinimizeButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMinimizeButton(_:)")
+    )]
+    pub fn set_accessibility_minimize_button(
+        &self,
+        accessibility_minimize_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_minimize_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.isAccessibilityMinimized()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMinimized()"))]
+    pub fn is_accessibility_minimized(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityMinimized(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMinimized(_:)")
+    )]
+    pub fn set_accessibility_minimized(&self, accessibility_minimized: bool) {
+        let _ = accessibility_minimized;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.accessibilityCustomActions()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityCustomActions()")
+    )]
+    pub fn accessibility_custom_actions(&self) -> Option<Vec<NsAccessibilityCustomAction>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityCustomActions(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCustomActions(_:)")
+    )]
+    pub fn set_accessibility_custom_actions(
+        &self,
+        accessibility_custom_actions: Option<&[&NsAccessibilityCustomAction]>,
+    ) {
+        let _ = accessibility_custom_actions;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> Option<NsUserInterfaceItemIdentifier> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMenuItem.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
+    pub fn set_identifier(&self, value: Option<&NsUserInterfaceItemIdentifier>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsMenuItem {
+    /// `AppKit.NSMenuItem.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSMenuItemBadge`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSMenuItemBadge"))]
+pub struct NsMenuItemBadge {
     pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsPathComponentCell {
+impl Clone for NsMenuItemBadge {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsPathComponentCell {
-    /// The value as a `AppKit.NSTextFieldCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_text_field_cell(&self) -> NsTextFieldCell {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSActionCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_action_cell(&self) -> NsActionCell {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_cell(&self) -> NsCell {
-        match self.absent {}
-    }
-
+impl NsMenuItemBadge {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPathComponentCell`.
+    /// The value, where `object` is a `AppKit.NSMenuItemBadge`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsPathComponentCell> {
+    pub fn downcast(object: &NsObject) -> Option<NsMenuItemBadge> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsPathComponentCell) -> bool {
+    pub fn identical(&self, other: &NsMenuItemBadge) -> bool {
         let _ = other;
         match self.absent {}
     }

@@ -3,197 +3,198 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiBarButtonItem {
-    /// `UIKit.UIBarButtonItem.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
-    pub fn is_selected(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarButtonItem.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
-    pub fn set_is_selected(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
-    pub fn is_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarButtonItem.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
-    pub fn set_is_hidden(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.isSymbolAnimationEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSymbolAnimationEnabled"))]
-    pub fn is_symbol_animation_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarButtonItem.isSymbolAnimationEnabled`.
+impl UiApplication {
+    /// `UIKit.UIApplication.didFinishLaunchingNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isSymbolAnimationEnabled", set)
+        rydshift_tool::apple(static_property = "didFinishLaunchingNotification")
     )]
-    pub fn set_is_symbol_animation_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    pub fn did_finish_launching_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `UIKit.UIBarButtonItem.menuRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuRepresentation"))]
-    pub fn menu_representation(&self) -> Option<UiMenuElement> {
-        match self.absent {}
+    /// `UIKit.UIApplication.didBecomeActiveNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didBecomeActiveNotification")
+    )]
+    pub fn did_become_active_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// Sets `UIKit.UIBarButtonItem.menuRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuRepresentation", set))]
-    pub fn set_menu_representation(&self, value: Option<&UiMenuElement>) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIApplication.willResignActiveNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willResignActiveNotification")
+    )]
+    pub fn will_resign_active_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `UIKit.UIBarButtonItem.hidesSharedBackground`.
+    /// `UIKit.UIApplication.didReceiveMemoryWarningNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didReceiveMemoryWarningNotification")
+    )]
+    pub fn did_receive_memory_warning_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.willTerminateNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willTerminateNotification")
+    )]
+    pub fn will_terminate_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.significantTimeChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "significantTimeChangeNotification")
+    )]
+    pub fn significant_time_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.backgroundRefreshStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "backgroundRefreshStatusDidChangeNotification")
+    )]
+    pub fn background_refresh_status_did_change_notification(
+        main: MainThread,
+    ) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.protectedDataWillBecomeUnavailableNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "protectedDataWillBecomeUnavailableNotification")
+    )]
+    pub fn protected_data_will_become_unavailable_notification(
+        main: MainThread,
+    ) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.protectedDataDidBecomeAvailableNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "protectedDataDidBecomeAvailableNotification")
+    )]
+    pub fn protected_data_did_become_available_notification(
+        main: MainThread,
+    ) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.openSettingsURLString`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "openSettingsURLString")
+    )]
+    pub fn open_settings_url_string(main: MainThread) -> String {
+        main.never()
+    }
+}
+
+impl UiApplication {
+    /// `UIKit.UIApplication.openDefaultApplicationsSettingsURLString`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "hidesSharedBackground",
-            available = "iOS 26.0, macCatalyst 26.0"
+            static_property = "openDefaultApplicationsSettingsURLString",
+            available = "iOS 18.3, macCatalyst 18.3"
         )
     )]
-    pub fn hides_shared_background(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+    pub fn open_default_applications_settings_url_string(
+        main: MainThread,
+        since: SinceIos18_3Catalyst18_3,
+    ) -> String {
         let _ = since;
-        match self.absent {}
+        main.never()
     }
 
-    /// Sets `UIKit.UIBarButtonItem.hidesSharedBackground`.
+    /// `UIKit.UIApplication.userDidTakeScreenshotNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "hidesSharedBackground",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(static_property = "userDidTakeScreenshotNotification")
     )]
-    pub fn set_hides_shared_background(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
-        let _ = (since, value);
+    pub fn user_did_take_screenshot_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.invalidInterfaceOrientationException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "invalidInterfaceOrientationException")
+    )]
+    pub fn invalid_interface_orientation_exception(main: MainThread) -> NsExceptionName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.backgroundFetchIntervalMinimum`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "backgroundFetchIntervalMinimum")
+    )]
+    pub fn background_fetch_interval_minimum(main: MainThread) -> f64 {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.backgroundFetchIntervalNever`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "backgroundFetchIntervalNever")
+    )]
+    pub fn background_fetch_interval_never(main: MainThread) -> f64 {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiApplication {
+        main.never()
+    }
+}
+
+/// `any UIKit.UIApplicationDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIApplicationDelegate", main_actor)
+)]
+pub struct AnyUiApplicationDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiApplicationDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiBarButtonItem {
-    /// `UIKit.UIBarButtonItem.sharesBackground`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "sharesBackground",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn shares_background(&self, since: SinceIos26_0Catalyst26_0) -> bool {
-        let _ = since;
+impl AnyUiApplicationDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiApplicationDelegate) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// Sets `UIKit.UIBarButtonItem.sharesBackground`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "sharesBackground",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_shares_background(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.identifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "identifier", available = "iOS 26.0, macCatalyst 26.0")
-    )]
-    pub fn identifier(&self, since: SinceIos26_0Catalyst26_0) -> Option<String> {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarButtonItem.identifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "identifier",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_identifier(&self, since: SinceIos26_0Catalyst26_0, value: Option<&str>) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.creatingFixedGroup()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "creatingFixedGroup()"))]
-    pub fn creating_fixed_group(&self) -> UiBarButtonItemGroup {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.creatingMovableGroup(customizationIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "creatingMovableGroup(customizationIdentifier:)")
-    )]
-    pub fn creating_movable_group(&self, customization_identifier: &str) -> UiBarButtonItemGroup {
-        let _ = customization_identifier;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.setBackgroundImage(_:for:barMetrics:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setBackgroundImage(_:for:barMetrics:)")
-    )]
-    pub fn set_background_image(
-        &self,
-        background_image: Option<&UiImage>,
-        state: &UiControlState,
-        bar_metrics: UiBarMetrics,
-    ) {
-        let _ = (background_image, state, bar_metrics);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.backgroundImage(for:barMetrics:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "backgroundImage(for:barMetrics:)")
-    )]
-    pub fn background_image(
-        &self,
-        state: &UiControlState,
-        bar_metrics: UiBarMetrics,
-    ) -> Option<UiImage> {
-        let _ = (state, bar_metrics);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarButtonItem.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
-    pub fn tint_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarButtonItem.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
-    pub fn set_tint_color(&self, value: Option<&UiColor>) {
+impl AnyUiApplicationDelegate {
+    /// An object that conforms to `UIKit.UIApplicationDelegate` by `value`'s impl of `UiApplicationDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiApplicationDelegate>(main: MainThread, value: T) -> AnyUiApplicationDelegate {
         let _ = value;
-        match self.absent {}
+        main.never()
     }
 }

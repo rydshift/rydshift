@@ -3,215 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsToolbarItem {
-    /// `AppKit.NSToolbarItem.init(itemIdentifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(itemIdentifier:)"))]
-    pub fn with_item_identifier(
-        main: MainThread,
-        item_identifier: &NsToolbarItemIdentifier,
-    ) -> NsToolbarItem {
-        let _ = item_identifier;
-        main.never()
-    }
-
-    /// `AppKit.NSToolbarItem.itemIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemIdentifier"))]
-    pub fn item_identifier(&self) -> NsToolbarItemIdentifier {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSToolbarItem.toolbar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbar"))]
-    pub fn toolbar(&self) -> Option<NsToolbar> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSToolbarItem.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label"))]
-    pub fn label(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSToolbarItem.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label", set))]
-    pub fn set_label(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSToolbarItem.paletteLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paletteLabel"))]
-    pub fn palette_label(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSToolbarItem.paletteLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paletteLabel", set))]
-    pub fn set_palette_label(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSToolbarItem.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip"))]
-    pub fn tool_tip(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSToolbarItem.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip", set))]
-    pub fn set_tool_tip(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSToolbarItem.menuFormRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuFormRepresentation"))]
-    pub fn menu_form_representation(&self) -> Option<NsMenuItem> {
-        match self.absent {}
-    }
-}
-
-impl NsToolbarItem {
-    /// Sets `AppKit.NSToolbarItem.menuFormRepresentation`.
+impl NsTextField {
+    /// Sets `AppKit.NSTextField.preferredMaxLayoutWidth`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "menuFormRepresentation", set)
+        rydshift_tool::apple(property = "preferredMaxLayoutWidth", set)
     )]
-    pub fn set_menu_form_representation(&self, value: Option<&NsMenuItem>) {
+    pub fn set_preferred_max_layout_width(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSToolbarItem.tag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag"))]
-    pub fn tag(&self) -> isize {
+    /// `AppKit.NSTextField.maximumNumberOfLines`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumNumberOfLines"))]
+    pub fn maximum_number_of_lines(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSToolbarItem.tag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag", set))]
-    pub fn set_tag(&self, value: isize) {
+    /// Sets `AppKit.NSTextField.maximumNumberOfLines`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumNumberOfLines", set))]
+    pub fn set_maximum_number_of_lines(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSToolbarItem.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSToolbarItem.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSToolbarItem.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<NsImage> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSToolbarItem.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&NsImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSToolbarItem.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSToolbarItem.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSToolbarItem.isBordered`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered"))]
-    pub fn is_bordered(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl NsToolbarItem {
-    /// Sets `AppKit.NSToolbarItem.isBordered`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered", set))]
-    pub fn set_is_bordered(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSToolbarItem.backgroundTintColor`.
+    /// `AppKit.NSTextField.allowsDefaultTighteningForTruncation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "backgroundTintColor", available = "macOS 26.0")
+        rydshift_tool::apple(property = "allowsDefaultTighteningForTruncation")
     )]
-    pub fn background_tint_color(&self, since: SinceMacos26_0) -> Option<NsColor> {
+    pub fn allows_default_tightening_for_truncation(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextField.allowsDefaultTighteningForTruncation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsDefaultTighteningForTruncation", set)
+    )]
+    pub fn set_allows_default_tightening_for_truncation(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.lineBreakStrategy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakStrategy"))]
+    pub fn line_break_strategy(&self) -> NsParagraphStyleLineBreakStrategy {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextField.lineBreakStrategy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakStrategy", set))]
+    pub fn set_line_break_strategy(&self, value: NsParagraphStyleLineBreakStrategy) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.allowsWritingTools`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsWritingTools", available = "macOS 15.2")
+    )]
+    pub fn allows_writing_tools(&self, since: SinceMacos15_2) -> bool {
         let _ = since;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSToolbarItem.backgroundTintColor`.
+    /// Sets `AppKit.NSTextField.allowsWritingTools`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "backgroundTintColor", set, available = "macOS 26.0")
+        rydshift_tool::apple(property = "allowsWritingTools", set, available = "macOS 15.2")
     )]
-    pub fn set_background_tint_color(&self, since: SinceMacos26_0, value: Option<&NsColor>) {
+    pub fn set_allows_writing_tools(&self, since: SinceMacos15_2, value: bool) {
         let _ = (since, value);
         match self.absent {}
     }
 
-    /// `AppKit.NSToolbarItem.isNavigational`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isNavigational"))]
-    pub fn is_navigational(&self) -> bool {
+    /// `AppKit.NSTextField.allowsWritingToolsAffordance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsWritingToolsAffordance", available = "macOS 15.4")
+    )]
+    pub fn allows_writing_tools_affordance(&self, since: SinceMacos15_4) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+}
+
+impl NsTextField {
+    /// Sets `AppKit.NSTextField.allowsWritingToolsAffordance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "allowsWritingToolsAffordance",
+            set,
+            available = "macOS 15.4"
+        )
+    )]
+    pub fn set_allows_writing_tools_affordance(&self, since: SinceMacos15_4, value: bool) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSToolbarItem.isNavigational`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isNavigational", set))]
-    pub fn set_is_navigational(&self, value: bool) {
+    /// `AppKit.NSTextField.placeholderStrings`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "placeholderStrings", available = "macOS 26.0")
+    )]
+    pub fn placeholder_strings(&self, since: SinceMacos26_0) -> Vec<String> {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextField.placeholderStrings`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "placeholderStrings", set, available = "macOS 26.0")
+    )]
+    pub fn set_placeholder_strings(&self, since: SinceMacos26_0, value: &[&str]) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.placeholderAttributedStrings`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "placeholderAttributedStrings", available = "macOS 26.0")
+    )]
+    pub fn placeholder_attributed_strings(&self, since: SinceMacos26_0) -> Vec<NsAttributedString> {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextField.placeholderAttributedStrings`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "placeholderAttributedStrings",
+            set,
+            available = "macOS 26.0"
+        )
+    )]
+    pub fn set_placeholder_attributed_strings(
+        &self,
+        since: SinceMacos26_0,
+        value: &[&NsAttributedString],
+    ) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.resolvesNaturalAlignmentWithBaseWritingDirection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "resolvesNaturalAlignmentWithBaseWritingDirection",
+            available = "macOS 26.0"
+        )
+    )]
+    pub fn resolves_natural_alignment_with_base_writing_direction(
+        &self,
+        since: SinceMacos26_0,
+    ) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextField.resolvesNaturalAlignmentWithBaseWritingDirection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "resolvesNaturalAlignmentWithBaseWritingDirection",
+            set,
+            available = "macOS 26.0"
+        )
+    )]
+    pub fn set_resolves_natural_alignment_with_base_writing_direction(
+        &self,
+        since: SinceMacos26_0,
+        value: bool,
+    ) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.isAutomaticTextCompletionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isAutomaticTextCompletionEnabled")
+    )]
+    pub fn is_automatic_text_completion_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextField.isAutomaticTextCompletionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isAutomaticTextCompletionEnabled", set)
+    )]
+    pub fn set_is_automatic_text_completion_enabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSToolbarItem.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> Option<NsView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSToolbarItem.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view", set))]
-    pub fn set_view(&self, value: Option<&NsView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSToolbarItem.isVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVisible"))]
-    pub fn is_visible(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSToolbarItem.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
-    pub fn is_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSToolbarItem.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
-    pub fn set_is_hidden(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSTextField.allowsCharacterPickerTouchBarItem`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsCharacterPickerTouchBarItem")
+    )]
+    pub fn allows_character_picker_touch_bar_item(&self) -> bool {
         match self.absent {}
     }
 }

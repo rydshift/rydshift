@@ -3,218 +3,172 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextCheckingKey {
-    /// `Foundation.NSTextCheckingKey.phone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "phone"))]
-    pub fn phone(platform: Platform) -> NsTextCheckingKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSTextCheckingKey.airline`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "airline"))]
-    pub fn airline(platform: Platform) -> NsTextCheckingKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSTextCheckingKey.flight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "flight"))]
-    pub fn flight(platform: Platform) -> NsTextCheckingKey {
-        platform.never()
-    }
-}
-
-/// `Foundation.NSTextCheckingResult`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.NSTextCheckingResult")
-)]
-pub struct NsTextCheckingResult {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTextCheckingResult {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsTextCheckingResult {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsString {
+    /// `Foundation.NSString.substring(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "substring(to:)"))]
+    pub fn substring_to(&self, to: isize) -> String {
+        let _ = to;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSTextCheckingResult`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTextCheckingResult> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTextCheckingResult) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsTextCheckingResult {
-    /// `Foundation.NSTextCheckingResult.resultType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resultType"))]
-    pub fn result_type(&self) -> NsTextCheckingResultCheckingType {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.range`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "range"))]
-    pub fn range(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextCheckingResult> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSTextCheckingResult.orthography`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orthography"))]
-    pub fn orthography(&self) -> Option<NsOrthography> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.date`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "date"))]
-    pub fn date(&self) -> Option<Date> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
-    pub fn time_zone(&self) -> Option<TimeZone> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.duration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration"))]
-    pub fn duration(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
-    pub fn url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.replacementString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "replacementString"))]
-    pub fn replacement_string(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.alternativeStrings`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternativeStrings"))]
-    pub fn alternative_strings(&self) -> Option<Vec<String>> {
-        match self.absent {}
-    }
-}
-
-impl NsTextCheckingResult {
-    /// `Foundation.NSTextCheckingResult.regularExpression`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "regularExpression"))]
-    pub fn regular_expression(&self) -> Option<NsRegularExpression> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.phoneNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "phoneNumber"))]
-    pub fn phone_number(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.numberOfRanges`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfRanges"))]
-    pub fn number_of_ranges(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.range(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(at:)"))]
-    pub fn range_at(&self, idx: isize) -> NsRange {
-        let _ = idx;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.range(withName:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(withName:)"))]
-    pub fn range_with_name(&self, name: &str) -> NsRange {
-        let _ = name;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.adjustingRanges(offset:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "adjustingRanges(offset:)"))]
-    pub fn adjusting_ranges(&self, offset: isize) -> NsTextCheckingResult {
-        let _ = offset;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.orthographyCheckingResult(range:orthography:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "orthographyCheckingResult(range:orthography:)")
-    )]
-    pub fn orthography_checking_result(
-        platform: Platform,
-        range: NsRange,
-        orthography: &NsOrthography,
-    ) -> NsTextCheckingResult {
-        let _ = (range, orthography);
-        platform.never()
-    }
-
-    /// `Foundation.NSTextCheckingResult.spellCheckingResult(range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "spellCheckingResult(range:)")
-    )]
-    pub fn spell_checking_result(platform: Platform, range: NsRange) -> NsTextCheckingResult {
+    /// `Foundation.NSString.substring(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "substring(with:)"))]
+    pub fn substring_with(&self, range: NsRange) -> String {
         let _ = range;
-        platform.never()
+        match self.absent {}
     }
 
-    /// `Foundation.NSTextCheckingResult.dateCheckingResult(range:date:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "dateCheckingResult(range:date:)")
-    )]
-    pub fn date_checking_result_range_date(
-        platform: Platform,
-        range: NsRange,
-        date: &Date,
-    ) -> NsTextCheckingResult {
-        let _ = (range, date);
-        platform.never()
+    /// `Foundation.NSString.compare(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:)"))]
+    pub fn compare(&self, string: &str) -> ComparisonResult {
+        let _ = string;
+        match self.absent {}
     }
 
-    /// `Foundation.NSTextCheckingResult.dateCheckingResult(range:date:timeZone:duration:)`.
+    /// `Foundation.NSString.compare(_:options:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:options:)"))]
+    pub fn compare_options(&self, string: &str, mask: NsStringCompareOptions) -> ComparisonResult {
+        let _ = (string, mask);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.compare(_:options:range:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:options:range:)"))]
+    pub fn compare_options_range(
+        &self,
+        string: &str,
+        mask: NsStringCompareOptions,
+        range_of_receiver_to_compare: NsRange,
+    ) -> ComparisonResult {
+        let _ = (string, mask, range_of_receiver_to_compare);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.compare(_:options:range:locale:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "dateCheckingResult(range:date:timeZone:duration:)")
+        rydshift_tool::apple(method = "compare(_:options:range:locale:)")
     )]
-    pub fn date_checking_result_range_date_time_zone_duration(
-        platform: Platform,
-        range: NsRange,
-        date: &Date,
-        time_zone: &TimeZone,
-        duration: f64,
-    ) -> NsTextCheckingResult {
-        let _ = (range, date, time_zone, duration);
-        platform.never()
+    pub fn compare_options_range_locale(
+        &self,
+        string: &str,
+        mask: NsStringCompareOptions,
+        range_of_receiver_to_compare: NsRange,
+        locale: Option<&NsObject>,
+    ) -> ComparisonResult {
+        let _ = (string, mask, range_of_receiver_to_compare, locale);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.caseInsensitiveCompare(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caseInsensitiveCompare(_:)"))]
+    pub fn case_insensitive_compare(&self, string: &str) -> ComparisonResult {
+        let _ = string;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.localizedCompare(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "localizedCompare(_:)"))]
+    pub fn localized_compare(&self, string: &str) -> ComparisonResult {
+        let _ = string;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.localizedCaseInsensitiveCompare(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "localizedCaseInsensitiveCompare(_:)")
+    )]
+    pub fn localized_case_insensitive_compare(&self, string: &str) -> ComparisonResult {
+        let _ = string;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.localizedStandardCompare(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "localizedStandardCompare(_:)")
+    )]
+    pub fn localized_standard_compare(&self, string: &str) -> ComparisonResult {
+        let _ = string;
+        match self.absent {}
+    }
+}
+
+impl NsString {
+    /// `Foundation.NSString.isEqual(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
+    pub fn is_equal(&self, a_string: &str) -> bool {
+        let _ = a_string;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.hasPrefix(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hasPrefix(_:)"))]
+    pub fn has_prefix(&self, str: &str) -> bool {
+        let _ = str;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.hasSuffix(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hasSuffix(_:)"))]
+    pub fn has_suffix(&self, str: &str) -> bool {
+        let _ = str;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.commonPrefix(with:options:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "commonPrefix(with:options:)"))]
+    pub fn common_prefix(&self, str: &str, mask: NsStringCompareOptions) -> String {
+        let _ = (str, mask);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.contains(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
+    pub fn contains(&self, str: &str) -> bool {
+        let _ = str;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.localizedCaseInsensitiveContains(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "localizedCaseInsensitiveContains(_:)")
+    )]
+    pub fn localized_case_insensitive_contains(&self, str: &str) -> bool {
+        let _ = str;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.localizedStandardContains(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "localizedStandardContains(_:)")
+    )]
+    pub fn localized_standard_contains(&self, str: &str) -> bool {
+        let _ = str;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.localizedStandardRange(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "localizedStandardRange(of:)"))]
+    pub fn localized_standard_range(&self, str: &str) -> NsRange {
+        let _ = str;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.range(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(of:)"))]
+    pub fn range_of(&self, search_string: &str) -> NsRange {
+        let _ = search_string;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.range(of:options:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(of:options:)"))]
+    pub fn range_of_options(&self, search_string: &str, mask: NsStringCompareOptions) -> NsRange {
+        let _ = (search_string, mask);
+        match self.absent {}
     }
 }

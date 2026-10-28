@@ -13,7 +13,7 @@ use rydshift_ir::host::HostPlatform;
 
 use crate::resolve::Resolver;
 pub(in crate::resolve) use apple::AppleItem;
-pub(in crate::resolve) use apple::binding::{AppleBinding, AppleOperation};
+pub(in crate::resolve) use apple::binding::{Adapting, AppleBinding, AppleOperation};
 pub(in crate::resolve) use web::{Binding, HostTypeKind, WebItem};
 
 /// The path of each platform's attribute.

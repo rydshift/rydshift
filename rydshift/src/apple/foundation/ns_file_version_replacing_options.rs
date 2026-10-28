@@ -11,17 +11,17 @@
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct NsFileVersionReplacingOptions(pub usize);
 
-impl NsFileVersionReplacingOptions {
-    /// `Foundation.NSFileVersion.ReplacingOptions.byMoving`.
-    pub const BY_MOVING: NsFileVersionReplacingOptions = NsFileVersionReplacingOptions(1);
-}
-
 impl std::ops::BitOr for NsFileVersionReplacingOptions {
     type Output = NsFileVersionReplacingOptions;
 
     fn bitor(self, other: NsFileVersionReplacingOptions) -> NsFileVersionReplacingOptions {
         NsFileVersionReplacingOptions(self.0 | other.0)
     }
+}
+
+impl NsFileVersionReplacingOptions {
+    /// `Foundation.NSFileVersion.ReplacingOptions.byMoving`.
+    pub const BY_MOVING: NsFileVersionReplacingOptions = NsFileVersionReplacingOptions(1);
 }
 
 /// `Foundation.NSGetCommand`.

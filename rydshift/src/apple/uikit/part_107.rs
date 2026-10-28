@@ -3,53 +3,58 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCollectionViewController {
-    /// `UIKit.UICollectionViewController.scrollViewShouldScrollToTop(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewShouldScrollToTop(_:)")
-    )]
-    pub fn scroll_view_should_scroll_to_top(&self, scroll_view: &UiScrollView) -> bool {
-        let _ = scroll_view;
+impl UiCloudSharingController {
+    /// `UIKit.UICloudSharingController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiCloudSharingControllerDelegate> {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.scrollViewDidScrollToTop(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidScrollToTop(_:)")
-    )]
-    pub fn scroll_view_did_scroll_to_top(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
+    /// Sets `UIKit.UICloudSharingController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiCloudSharingControllerDelegate>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.scrollViewDidChangeAdjustedContentInset(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollViewDidChangeAdjustedContentInset(_:)")
-    )]
-    pub fn scroll_view_did_change_adjusted_content_inset(&self, scroll_view: &UiScrollView) {
-        let _ = scroll_view;
+    /// `UIKit.UICloudSharingController.availablePermissions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availablePermissions"))]
+    pub fn available_permissions(&self) -> UiCloudSharingControllerPermissionOptions {
         match self.absent {}
+    }
+
+    /// Sets `UIKit.UICloudSharingController.availablePermissions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availablePermissions", set))]
+    pub fn set_available_permissions(&self, value: UiCloudSharingControllerPermissionOptions) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICloudSharingController.activityItemSource()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activityItemSource()"))]
+    pub fn activity_item_source(&self) -> AnyUiActivityItemSource {
+        match self.absent {}
+    }
+
+    /// `UIKit.UICloudSharingController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiCloudSharingController {
+        main.never()
     }
 }
 
-/// `UIKit.UICollectionViewDiffableDataSourceReference`.
+/// `any UIKit.UICloudSharingControllerDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(
-        class = "UIKit.UICollectionViewDiffableDataSourceReference",
-        main_actor
-    )
+    rydshift_tool::apple(protocol = "UIKit.UICloudSharingControllerDelegate", main_actor)
 )]
-pub struct UiCollectionViewDiffableDataSourceReference {
+pub struct AnyUiCloudSharingControllerDelegate {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiCollectionViewDiffableDataSourceReference {
+impl Clone for AnyUiCloudSharingControllerDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -57,139 +62,137 @@ impl Clone for UiCollectionViewDiffableDataSourceReference {
     }
 }
 
-impl UiCollectionViewDiffableDataSourceReference {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UICollectionViewDiffableDataSourceReference`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiCollectionViewDiffableDataSourceReference> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiCloudSharingControllerDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiCollectionViewDiffableDataSourceReference) -> bool {
+    pub fn identical(&self, other: &AnyUiCloudSharingControllerDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiCollectionViewDiffableDataSourceReference {
-    /// `UIKit.UICollectionViewDiffableDataSourceReference.snapshot()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "snapshot()"))]
-    pub fn snapshot(&self) -> NsDiffableDataSourceSnapshotReference {
+/// `UIKit.UICloudSharingController.PermissionOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UICloudSharingController.PermissionOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiCloudSharingControllerPermissionOptions(pub usize);
+
+impl std::ops::BitOr for UiCloudSharingControllerPermissionOptions {
+    type Output = UiCloudSharingControllerPermissionOptions;
+
+    fn bitor(
+        self,
+        other: UiCloudSharingControllerPermissionOptions,
+    ) -> UiCloudSharingControllerPermissionOptions {
+        UiCloudSharingControllerPermissionOptions(self.0 | other.0)
+    }
+}
+
+impl UiCloudSharingControllerPermissionOptions {
+    /// `UIKit.UICloudSharingController.PermissionOptions.allowPublic`.
+    pub const ALLOW_PUBLIC: UiCloudSharingControllerPermissionOptions =
+        UiCloudSharingControllerPermissionOptions(1);
+
+    /// `UIKit.UICloudSharingController.PermissionOptions.allowPrivate`.
+    pub const ALLOW_PRIVATE: UiCloudSharingControllerPermissionOptions =
+        UiCloudSharingControllerPermissionOptions(2);
+
+    /// `UIKit.UICloudSharingController.PermissionOptions.allowReadOnly`.
+    pub const ALLOW_READ_ONLY: UiCloudSharingControllerPermissionOptions =
+        UiCloudSharingControllerPermissionOptions(4);
+
+    /// `UIKit.UICloudSharingController.PermissionOptions.allowReadWrite`.
+    pub const ALLOW_READ_WRITE: UiCloudSharingControllerPermissionOptions =
+        UiCloudSharingControllerPermissionOptions(8);
+}
+
+/// `UIKit.UICollectionLayoutListConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UICollectionLayoutListConfiguration")
+)]
+pub struct UiCollectionLayoutListConfiguration {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiCollectionLayoutListConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiCollectionLayoutListConfiguration {
+    /// `UIKit.UICollectionLayoutListConfiguration.init(appearance:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(appearance:)"))]
+    pub fn with_appearance(
+        platform: Platform,
+        appearance: UiCollectionLayoutListConfigurationAppearance,
+    ) -> UiCollectionLayoutListConfiguration {
+        let _ = appearance;
+        platform.never()
+    }
+
+    /// `UIKit.UICollectionLayoutListConfiguration.appearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appearance"))]
+    pub fn appearance(&self) -> UiCollectionLayoutListConfigurationAppearance {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewDiffableDataSourceReference.applySnapshot(_:animatingDifferences:)`.
+    /// `UIKit.UICollectionLayoutListConfiguration.showsSeparators`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsSeparators"))]
+    pub fn shows_separators(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionLayoutListConfiguration.showsSeparators`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsSeparators", set))]
+    pub fn set_shows_separators(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionLayoutListConfiguration.separatorConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorConfiguration"))]
+    pub fn separator_configuration(&self) -> UiListSeparatorConfiguration {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionLayoutListConfiguration.separatorConfiguration`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "applySnapshot(_:animatingDifferences:)")
+        rydshift_tool::apple(property = "separatorConfiguration", set)
     )]
-    pub fn apply_snapshot_animating_differences(
-        &self,
-        snapshot: &NsDiffableDataSourceSnapshotReference,
-        animating_differences: bool,
-    ) {
-        let _ = (snapshot, animating_differences);
+    pub fn set_separator_configuration(&mut self, value: &UiListSeparatorConfiguration) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewDiffableDataSourceReference.applySnapshot(usingReloadData:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "applySnapshot(usingReloadData:)")
-    )]
-    pub fn apply_snapshot_using_reload_data(
-        &self,
-        snapshot: &NsDiffableDataSourceSnapshotReference,
-    ) {
-        let _ = snapshot;
+    /// `UIKit.UICollectionLayoutListConfiguration.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewDiffableDataSourceReference.index(forSectionIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "index(forSectionIdentifier:)")
-    )]
-    pub fn index_(&self, identifier: &NsObject) -> isize {
-        let _ = identifier;
+    /// Sets `UIKit.UICollectionLayoutListConfiguration.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&mut self, value: Option<&UiColor>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewDiffableDataSourceReference.indexPath(forItemIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "indexPath(forItemIdentifier:)")
-    )]
-    pub fn index_path(&self, identifier: &NsObject) -> Option<IndexPath> {
-        let _ = identifier;
+    /// `UIKit.UICollectionLayoutListConfiguration.headerMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerMode"))]
+    pub fn header_mode(&self) -> UiCollectionLayoutListConfigurationHeaderMode {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewDiffableDataSourceReference.applySnapshot(_:toSection:animatingDifferences:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "applySnapshot(_:toSection:animatingDifferences:)")
-    )]
-    pub fn apply_snapshot_to_section_animating_differences(
-        &self,
-        snapshot: &NsDiffableDataSourceSectionSnapshotReference,
-        section_identifier: &NsObject,
-        animating_differences: bool,
-    ) {
-        let _ = (snapshot, section_identifier, animating_differences);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewDiffableDataSourceReference.snapshot(forSection:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "snapshot(forSection:)"))]
-    pub fn snapshot_for_section(
-        &self,
-        section: &NsObject,
-    ) -> NsDiffableDataSourceSectionSnapshotReference {
-        let _ = section;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewDiffableDataSourceReference.collectionView(_:numberOfItemsInSection:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:numberOfItemsInSection:)")
-    )]
-    pub fn collection_view_number_of_items_in_section(
-        &self,
-        collection_view: &UiCollectionView,
-        section: isize,
-    ) -> isize {
-        let _ = (collection_view, section);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewDiffableDataSourceReference.collectionView(_:cellForItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:cellForItemAt:)")
-    )]
-    pub fn collection_view_cell_for_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-    ) -> UiCollectionViewCell {
-        let _ = (collection_view, index_path);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewDiffableDataSourceReference.numberOfSections(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "numberOfSections(in:)"))]
-    pub fn number_of_sections(&self, collection_view: &UiCollectionView) -> isize {
-        let _ = collection_view;
+    /// Sets `UIKit.UICollectionLayoutListConfiguration.headerMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerMode", set))]
+    pub fn set_header_mode(&mut self, value: UiCollectionLayoutListConfigurationHeaderMode) {
+        let _ = value;
         match self.absent {}
     }
 }

@@ -3,180 +3,114 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTabBarAppearance {
-    /// `UIKit.UITabBarAppearance.stackedLayoutAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stackedLayoutAppearance"))]
-    pub fn stacked_layout_appearance(&self) -> UiTabBarItemAppearance {
+impl UiScene {
+    /// `UIKit.UIScene.subtitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle"))]
+    pub fn subtitle(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITabBarAppearance.stackedLayoutAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "stackedLayoutAppearance", set)
-    )]
-    pub fn set_stacked_layout_appearance(&self, value: &UiTabBarItemAppearance) {
+    /// Sets `UIKit.UIScene.subtitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle", set))]
+    pub fn set_subtitle(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITabBarAppearance.inlineLayoutAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlineLayoutAppearance"))]
-    pub fn inline_layout_appearance(&self) -> UiTabBarItemAppearance {
+    /// `UIKit.UIScene.activationConditions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activationConditions"))]
+    pub fn activation_conditions(&self) -> UiSceneActivationConditions {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITabBarAppearance.inlineLayoutAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "inlineLayoutAppearance", set)
-    )]
-    pub fn set_inline_layout_appearance(&self, value: &UiTabBarItemAppearance) {
+    /// Sets `UIKit.UIScene.activationConditions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activationConditions", set))]
+    pub fn set_activation_conditions(&self, value: &UiSceneActivationConditions) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITabBarAppearance.compactInlineLayoutAppearance`.
+    /// `UIKit.UIScene.willConnectNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "compactInlineLayoutAppearance")
+        rydshift_tool::apple(static_property = "willConnectNotification")
     )]
-    pub fn compact_inline_layout_appearance(&self) -> UiTabBarItemAppearance {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabBarAppearance.compactInlineLayoutAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "compactInlineLayoutAppearance", set)
-    )]
-    pub fn set_compact_inline_layout_appearance(&self, value: &UiTabBarItemAppearance) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabBarAppearance.selectionIndicatorTintColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "selectionIndicatorTintColor")
-    )]
-    pub fn selection_indicator_tint_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabBarAppearance.selectionIndicatorTintColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "selectionIndicatorTintColor", set)
-    )]
-    pub fn set_selection_indicator_tint_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabBarAppearance.selectionIndicatorImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndicatorImage"))]
-    pub fn selection_indicator_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabBarAppearance.selectionIndicatorImage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "selectionIndicatorImage", set)
-    )]
-    pub fn set_selection_indicator_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiTabBarAppearance {
-    /// `UIKit.UITabBarAppearance.stackedItemPositioning`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stackedItemPositioning"))]
-    pub fn stacked_item_positioning(&self) -> UiTabBarItemPositioning {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabBarAppearance.stackedItemPositioning`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "stackedItemPositioning", set)
-    )]
-    pub fn set_stacked_item_positioning(&self, value: UiTabBarItemPositioning) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabBarAppearance.stackedItemWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stackedItemWidth"))]
-    pub fn stacked_item_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabBarAppearance.stackedItemWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stackedItemWidth", set))]
-    pub fn set_stacked_item_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabBarAppearance.stackedItemSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stackedItemSpacing"))]
-    pub fn stacked_item_spacing(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabBarAppearance.stackedItemSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stackedItemSpacing", set))]
-    pub fn set_stacked_item_spacing(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabBarAppearance.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTabBarAppearance {
+    pub fn will_connect_notification(main: MainThread) -> NsNotificationName {
         main.never()
     }
 
-    /// `UIKit.UITabBarAppearance.init(idiom:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(idiom:)"))]
-    pub fn with_idiom(main: MainThread, idiom: UiUserInterfaceIdiom) -> UiTabBarAppearance {
-        let _ = idiom;
+    /// `UIKit.UIScene.didDisconnectNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didDisconnectNotification")
+    )]
+    pub fn did_disconnect_notification(main: MainThread) -> NsNotificationName {
         main.never()
     }
 
-    /// `UIKit.UITabBarAppearance.init(barAppearance:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(barAppearance:)"))]
-    pub fn with_bar_appearance(
-        main: MainThread,
-        bar_appearance: &UiBarAppearance,
-    ) -> UiTabBarAppearance {
-        let _ = bar_appearance;
+    /// `UIKit.UIScene.didActivateNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didActivateNotification")
+    )]
+    pub fn did_activate_notification(main: MainThread) -> NsNotificationName {
         main.never()
     }
 
-    /// `UIKit.UITabBarAppearance.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> UiTabBarAppearance {
-        let _ = coder;
+    /// `UIKit.UIScene.willDeactivateNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willDeactivateNotification")
+    )]
+    pub fn will_deactivate_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIScene.willEnterForegroundNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willEnterForegroundNotification")
+    )]
+    pub fn will_enter_foreground_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIScene.didEnterBackgroundNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didEnterBackgroundNotification")
+    )]
+    pub fn did_enter_background_notification(main: MainThread) -> NsNotificationName {
         main.never()
     }
 }
 
-/// `UIKit.UITabBarController`.
+impl UiScene {
+    /// `UIKit.UIScene.extendStateRestoration()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "extendStateRestoration()"))]
+    pub fn extend_state_restoration(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScene.completeStateRestoration()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "completeStateRestoration()"))]
+    pub fn complete_state_restoration(&self) {
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UISceneActivationConditions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UITabBarController", main_actor)
+    rydshift_tool::apple(class = "UIKit.UISceneActivationConditions", main_actor)
 )]
-pub struct UiTabBarController {
+pub struct UiSceneActivationConditions {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiTabBarController {
+impl Clone for UiSceneActivationConditions {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -184,36 +118,102 @@ impl Clone for UiTabBarController {
     }
 }
 
-impl UiTabBarController {
-    /// The value as a `UIKit.UIViewController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view_controller(&self) -> UiViewController {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
-        match self.absent {}
-    }
-
+impl UiSceneActivationConditions {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITabBarController`.
+    /// The value, where `object` is a `UIKit.UISceneActivationConditions`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTabBarController> {
+    pub fn downcast(object: &NsObject) -> Option<UiSceneActivationConditions> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTabBarController) -> bool {
+    pub fn identical(&self, other: &UiSceneActivationConditions) -> bool {
         let _ = other;
         match self.absent {}
+    }
+}
+
+impl UiSceneActivationConditions {
+    /// `UIKit.UISceneActivationConditions.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiSceneActivationConditions {
+        main.never()
+    }
+
+    /// `UIKit.UISceneActivationConditions.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(
+        main: MainThread,
+        a_decoder: &NsCoder,
+    ) -> Option<UiSceneActivationConditions> {
+        let _ = a_decoder;
+        main.never()
+    }
+
+    /// `UIKit.UISceneActivationConditions.canActivateForTargetContentIdentifierPredicate`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "canActivateForTargetContentIdentifierPredicate")
+    )]
+    pub fn can_activate_for_target_content_identifier_predicate(&self) -> NsPredicate {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISceneActivationConditions.canActivateForTargetContentIdentifierPredicate`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "canActivateForTargetContentIdentifierPredicate", set)
+    )]
+    pub fn set_can_activate_for_target_content_identifier_predicate(&self, value: &NsPredicate) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISceneActivationConditions.prefersToActivateForTargetContentIdentifierPredicate`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "prefersToActivateForTargetContentIdentifierPredicate")
+    )]
+    pub fn prefers_to_activate_for_target_content_identifier_predicate(&self) -> NsPredicate {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISceneActivationConditions.prefersToActivateForTargetContentIdentifierPredicate`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "prefersToActivateForTargetContentIdentifierPredicate",
+            set
+        )
+    )]
+    pub fn set_prefers_to_activate_for_target_content_identifier_predicate(
+        &self,
+        value: &NsPredicate,
+    ) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISceneActivationConditions.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISceneActivationConditions.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(main: MainThread) -> bool {
+        main.never()
     }
 }

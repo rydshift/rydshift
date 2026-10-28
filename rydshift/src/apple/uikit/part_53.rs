@@ -3,223 +3,152 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiAction {
-    /// `UIKit.UIAction.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
-        match self.absent {}
-    }
+impl UiAccessibilityCustomRotorSystemRotorType {
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.none`.
+    pub const NONE: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(0);
 
-    /// Sets `UIKit.UIAction.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.link`.
+    pub const LINK: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(1);
 
-    /// `UIKit.UIAction.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.visitedLink`.
+    pub const VISITED_LINK: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(2);
 
-    /// Sets `UIKit.UIAction.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.heading`.
+    pub const HEADING: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(3);
 
-    /// `UIKit.UIAction.discoverabilityTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "discoverabilityTitle"))]
-    pub fn discoverability_title(&self) -> Option<String> {
-        match self.absent {}
-    }
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.headingLevel1`.
+    pub const HEADING_LEVEL_1: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(4);
 
-    /// Sets `UIKit.UIAction.discoverabilityTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "discoverabilityTitle", set))]
-    pub fn set_discoverability_title(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.headingLevel2`.
+    pub const HEADING_LEVEL_2: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(5);
 
-    /// `UIKit.UIAction.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> UiActionIdentifier {
-        match self.absent {}
-    }
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.headingLevel3`.
+    pub const HEADING_LEVEL_3: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(6);
 
-    /// `UIKit.UIAction.attributes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributes"))]
-    pub fn attributes(&self) -> UiMenuElementAttributes {
-        match self.absent {}
-    }
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.headingLevel4`.
+    pub const HEADING_LEVEL_4: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(7);
 
-    /// Sets `UIKit.UIAction.attributes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributes", set))]
-    pub fn set_attributes(&self, value: &UiMenuElementAttributes) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.headingLevel5`.
+    pub const HEADING_LEVEL_5: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(8);
 
-    /// `UIKit.UIAction.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
-    pub fn state(&self) -> UiMenuElementState {
-        match self.absent {}
-    }
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.headingLevel6`.
+    pub const HEADING_LEVEL_6: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(9);
+
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.boldText`.
+    pub const BOLD_TEXT: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(10);
+
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.italicText`.
+    pub const ITALIC_TEXT: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(11);
+
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.underlineText`.
+    pub const UNDERLINE_TEXT: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(12);
+
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.misspelledWord`.
+    pub const MISSPELLED_WORD: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(13);
+
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.image`.
+    pub const IMAGE: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(14);
+
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.textField`.
+    pub const TEXT_FIELD: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(15);
+
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.table`.
+    pub const TABLE: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(16);
+
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.list`.
+    pub const LIST: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(17);
+
+    /// `UIKit.UIAccessibilityCustomRotor.SystemRotorType.landmark`.
+    pub const LANDMARK: UiAccessibilityCustomRotorSystemRotorType =
+        UiAccessibilityCustomRotorSystemRotorType(18);
 }
 
-impl UiAction {
-    /// Sets `UIKit.UIAction.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state", set))]
-    pub fn set_state(&self, value: UiMenuElementState) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIAction.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiAction> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIAction.selectedImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedImage"))]
-    pub fn selected_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIAction.selectedImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedImage", set))]
-    pub fn set_selected_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIAction.performWithSender(_:target:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "performWithSender(_:target:)")
-    )]
-    pub fn perform_with_sender(&self, sender: Option<&NsObject>, target: Option<&NsObject>) {
-        let _ = (sender, target);
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIAction.Identifier`.
+/// `UIKit.UIAccessibility.DirectTouchOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIAction.Identifier")
+    rydshift_tool::apple(raw = "UIKit.UIAccessibility.DirectTouchOptions", options)
 )]
-pub struct UiActionIdentifier {
-    pub(crate) absent: Absent,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiAccessibilityDirectTouchOptions(pub usize);
+
+impl std::ops::BitOr for UiAccessibilityDirectTouchOptions {
+    type Output = UiAccessibilityDirectTouchOptions;
+
+    fn bitor(self, other: UiAccessibilityDirectTouchOptions) -> UiAccessibilityDirectTouchOptions {
+        UiAccessibilityDirectTouchOptions(self.0 | other.0)
+    }
 }
 
-impl Clone for UiActionIdentifier {
+impl UiAccessibilityDirectTouchOptions {
+    /// `UIKit.UIAccessibility.DirectTouchOptions.silentOnTouch`.
+    pub const SILENT_ON_TOUCH: UiAccessibilityDirectTouchOptions =
+        UiAccessibilityDirectTouchOptions(1);
+
+    /// `UIKit.UIAccessibility.DirectTouchOptions.requiresActivation`.
+    pub const REQUIRES_ACTIVATION: UiAccessibilityDirectTouchOptions =
+        UiAccessibilityDirectTouchOptions(2);
+}
+
+/// `UIKit.UIAccessibilityElement`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIAccessibilityElement", main_actor)
+)]
+pub struct UiAccessibilityElement {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiAccessibilityElement {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiActionIdentifier {
-    /// `UIKit.UIAction.Identifier.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
-    pub fn new(main: MainThread, raw_value: &str) -> UiActionIdentifier {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> UiActionIdentifier {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.paste`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "paste", main_actor))]
-    pub fn paste(main: MainThread) -> UiActionIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.pasteAndMatchStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "pasteAndMatchStyle", main_actor)
-    )]
-    pub fn paste_and_match_style(main: MainThread) -> UiActionIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.pasteAndGo`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "pasteAndGo", main_actor)
-    )]
-    pub fn paste_and_go(main: MainThread) -> UiActionIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.pasteAndSearch`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "pasteAndSearch", main_actor)
-    )]
-    pub fn paste_and_search(main: MainThread) -> UiActionIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.newFromPasteboard`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "newFromPasteboard",
-            main_actor,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn new_from_pasteboard(
-        main: MainThread,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> UiActionIdentifier {
-        let _ = since;
-        main.never()
-    }
-}
-
-/// `UIKit.UIActivity`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIActivity"))]
-pub struct UiActivity {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiActivity {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl UiAccessibilityElement {
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
-}
 
-impl UiActivity {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIActivity`.
+    /// The value, where `object` is a `UIKit.UIAccessibilityElement`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiActivity> {
+    pub fn downcast(object: &NsObject) -> Option<UiAccessibilityElement> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiActivity) -> bool {
+    pub fn identical(&self, other: &UiAccessibilityElement) -> bool {
         let _ = other;
         match self.absent {}
     }

@@ -3,188 +3,197 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsScrubberSelectionStyle {
-    /// `AppKit.NSScrubberSelectionStyle.outlineOverlay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "outlineOverlay"))]
-    pub fn outline_overlay(main: MainThread) -> NsScrubberSelectionStyle {
-        main.never()
-    }
-
-    /// `AppKit.NSScrubberSelectionStyle.roundedBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "roundedBackground"))]
-    pub fn rounded_background(main: MainThread) -> NsScrubberSelectionStyle {
-        main.never()
-    }
-
-    /// `AppKit.NSScrubberSelectionStyle.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsScrubberSelectionStyle {
-        main.never()
-    }
-
-    /// `AppKit.NSScrubberSelectionStyle.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsScrubberSelectionStyle {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSScrubberSelectionStyle.makeSelectionView()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeSelectionView()"))]
-    pub fn make_selection_view(&self) -> Option<NsScrubberSelectionView> {
+impl NsResponder {
+    /// `AppKit.NSResponder.moveToEndOfDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToEndOfDocument(_:)"))]
+    pub fn move_to_end_of_document(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubberSelectionStyle.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSScrubberSelectionView`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSScrubberSelectionView", main_actor)
-)]
-pub struct NsScrubberSelectionView {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsScrubberSelectionView {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsScrubberSelectionView {
-    /// The value as a `AppKit.NSScrubberArrangedView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_scrubber_arranged_view(&self) -> NsScrubberArrangedView {
+    /// `AppKit.NSResponder.moveToBeginningOfDocument(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveToBeginningOfDocument(_:)")
+    )]
+    pub fn move_to_beginning_of_document(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
+    /// `AppKit.NSResponder.pageDown(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pageDown(_:)"))]
+    pub fn page_down(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+    /// `AppKit.NSResponder.pageUp(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pageUp(_:)"))]
+    pub fn page_up(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSResponder.centerSelectionInVisibleArea(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "centerSelectionInVisibleArea(_:)")
+    )]
+    pub fn center_selection_in_visible_area(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSScrubberSelectionView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsScrubberSelectionView> {
-        let _ = object;
-        None
+    /// `AppKit.NSResponder.moveBackwardAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveBackwardAndModifySelection(_:)")
+    )]
+    pub fn move_backward_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsScrubberSelectionView) -> bool {
-        let _ = other;
+    /// `AppKit.NSResponder.moveForwardAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveForwardAndModifySelection(_:)")
+    )]
+    pub fn move_forward_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveWordForwardAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveWordForwardAndModifySelection(_:)")
+    )]
+    pub fn move_word_forward_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveWordBackwardAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveWordBackwardAndModifySelection(_:)")
+    )]
+    pub fn move_word_backward_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveUpAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveUpAndModifySelection(_:)")
+    )]
+    pub fn move_up_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
 
-impl NsScrubberSelectionView {
-    /// `AppKit.NSScrubberSelectionView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsScrubberSelectionView {
-        let _ = frame_rect;
-        main.never()
-    }
-
-    /// `AppKit.NSScrubberSelectionView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsScrubberSelectionView> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSScrubberSelectionView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsScrubberSelectionView {
-        main.never()
-    }
-}
-
-/// `AppKit.NSScrubberTextItemView`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSScrubberTextItemView", main_actor)
-)]
-pub struct NsScrubberTextItemView {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsScrubberTextItemView {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsScrubberTextItemView {
-    /// The value as a `AppKit.NSScrubberItemView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_scrubber_item_view(&self) -> NsScrubberItemView {
+impl NsResponder {
+    /// `AppKit.NSResponder.moveDownAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveDownAndModifySelection(_:)")
+    )]
+    pub fn move_down_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSScrubberArrangedView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_scrubber_arranged_view(&self) -> NsScrubberArrangedView {
+    /// `AppKit.NSResponder.moveToBeginningOfLineAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveToBeginningOfLineAndModifySelection(_:)")
+    )]
+    pub fn move_to_beginning_of_line_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
+    /// `AppKit.NSResponder.moveToEndOfLineAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveToEndOfLineAndModifySelection(_:)")
+    )]
+    pub fn move_to_end_of_line_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+    /// `AppKit.NSResponder.moveToBeginningOfParagraphAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveToBeginningOfParagraphAndModifySelection(_:)")
+    )]
+    pub fn move_to_beginning_of_paragraph_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSResponder.moveToEndOfParagraphAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveToEndOfParagraphAndModifySelection(_:)")
+    )]
+    pub fn move_to_end_of_paragraph_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSScrubberTextItemView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsScrubberTextItemView> {
-        let _ = object;
-        None
+    /// `AppKit.NSResponder.moveToEndOfDocumentAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveToEndOfDocumentAndModifySelection(_:)")
+    )]
+    pub fn move_to_end_of_document_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsScrubberTextItemView) -> bool {
-        let _ = other;
+    /// `AppKit.NSResponder.moveToBeginningOfDocumentAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveToBeginningOfDocumentAndModifySelection(_:)")
+    )]
+    pub fn move_to_beginning_of_document_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.pageDownAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "pageDownAndModifySelection(_:)")
+    )]
+    pub fn page_down_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.pageUpAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "pageUpAndModifySelection(_:)")
+    )]
+    pub fn page_up_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveParagraphForwardAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveParagraphForwardAndModifySelection(_:)")
+    )]
+    pub fn move_paragraph_forward_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }

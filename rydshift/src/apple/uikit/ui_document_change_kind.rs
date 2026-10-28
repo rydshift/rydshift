@@ -4,17 +4,22 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 /// `UIKit.UIDocument.ChangeKind`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIDocument.ChangeKind"))]
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIDocument.ChangeKind"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiDocumentChangeKind {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "done"))]
-    Done,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "undone"))]
-    Undone,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "redone"))]
-    Redone,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cleared"))]
-    Cleared,
+pub struct UiDocumentChangeKind(pub isize);
+
+impl UiDocumentChangeKind {
+    /// `UIKit.UIDocument.ChangeKind.done`.
+    pub const DONE: UiDocumentChangeKind = UiDocumentChangeKind(0);
+
+    /// `UIKit.UIDocument.ChangeKind.undone`.
+    pub const UNDONE: UiDocumentChangeKind = UiDocumentChangeKind(1);
+
+    /// `UIKit.UIDocument.ChangeKind.redone`.
+    pub const REDONE: UiDocumentChangeKind = UiDocumentChangeKind(2);
+
+    /// `UIKit.UIDocument.ChangeKind.cleared`.
+    pub const CLEARED: UiDocumentChangeKind = UiDocumentChangeKind(3);
 }
 
 /// `UIKit.UIDocument.CreationIntent`.
@@ -104,6 +109,19 @@ impl UiDocumentInteractionController {
         main.never()
     }
 
+    /// `UIKit.UIDocumentInteractionController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiDocumentInteractionControllerDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentInteractionController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiDocumentInteractionControllerDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
     /// `UIKit.UIDocumentInteractionController.url`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
     pub fn url(&self) -> Option<Url> {
@@ -146,35 +164,6 @@ impl UiDocumentInteractionController {
     /// `UIKit.UIDocumentInteractionController.icons`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "icons"))]
     pub fn icons(&self) -> Vec<UiImage> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentInteractionController.presentOptionsMenu(from:in:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentOptionsMenu(from:in:animated:)")
-    )]
-    pub fn present_options_menu_from_in_animated(
-        &self,
-        rect: CgRect,
-        view: &UiView,
-        animated: bool,
-    ) -> bool {
-        let _ = (rect, view, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentInteractionController.presentOptionsMenu(from:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentOptionsMenu(from:animated:)")
-    )]
-    pub fn present_options_menu_from_animated(
-        &self,
-        item: &UiBarButtonItem,
-        animated: bool,
-    ) -> bool {
-        let _ = (item, animated);
         match self.absent {}
     }
 }

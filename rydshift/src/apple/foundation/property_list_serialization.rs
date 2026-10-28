@@ -89,16 +89,6 @@ impl PropertyListSerialization {
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct PropertyListSerializationMutabilityOptions(pub usize);
 
-impl PropertyListSerializationMutabilityOptions {
-    /// `Foundation.PropertyListSerialization.MutabilityOptions.mutableContainers`.
-    pub const MUTABLE_CONTAINERS: PropertyListSerializationMutabilityOptions =
-        PropertyListSerializationMutabilityOptions(1);
-
-    /// `Foundation.PropertyListSerialization.MutabilityOptions.mutableContainersAndLeaves`.
-    pub const MUTABLE_CONTAINERS_AND_LEAVES: PropertyListSerializationMutabilityOptions =
-        PropertyListSerializationMutabilityOptions(2);
-}
-
 impl std::ops::BitOr for PropertyListSerializationMutabilityOptions {
     type Output = PropertyListSerializationMutabilityOptions;
 
@@ -108,6 +98,16 @@ impl std::ops::BitOr for PropertyListSerializationMutabilityOptions {
     ) -> PropertyListSerializationMutabilityOptions {
         PropertyListSerializationMutabilityOptions(self.0 | other.0)
     }
+}
+
+impl PropertyListSerializationMutabilityOptions {
+    /// `Foundation.PropertyListSerialization.MutabilityOptions.mutableContainers`.
+    pub const MUTABLE_CONTAINERS: PropertyListSerializationMutabilityOptions =
+        PropertyListSerializationMutabilityOptions(1);
+
+    /// `Foundation.PropertyListSerialization.MutabilityOptions.mutableContainersAndLeaves`.
+    pub const MUTABLE_CONTAINERS_AND_LEAVES: PropertyListSerializationMutabilityOptions =
+        PropertyListSerializationMutabilityOptions(2);
 }
 
 /// `Foundation.PropertyListSerialization.PropertyListFormat`.

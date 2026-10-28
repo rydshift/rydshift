@@ -3,225 +3,194 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiBezierPath {
-    /// `UIKit.UIBezierPath.move(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "move(to:)"))]
-    pub fn move_(&self, point: CgPoint) {
-        let _ = point;
+impl UiBackgroundConfiguration {
+    /// `UIKit.UIBackgroundConfiguration.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<UiImage> {
         match self.absent {}
     }
 
-    /// `UIKit.UIBezierPath.addLine(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addLine(to:)"))]
-    pub fn add_line(&self, point: CgPoint) {
-        let _ = point;
+    /// Sets `UIKit.UIBackgroundConfiguration.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&mut self, value: Option<&UiImage>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIBezierPath.addCurve(to:controlPoint1:controlPoint2:)`.
+    /// `UIKit.UIBackgroundConfiguration.imageContentMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageContentMode"))]
+    pub fn image_content_mode(&self) -> UiViewContentMode {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBackgroundConfiguration.imageContentMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageContentMode", set))]
+    pub fn set_image_content_mode(&mut self, value: UiViewContentMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBackgroundConfiguration.strokeColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeColor"))]
+    pub fn stroke_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBackgroundConfiguration.strokeColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeColor", set))]
+    pub fn set_stroke_color(&mut self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBackgroundConfiguration.strokeColorTransformer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeColorTransformer"))]
+    pub fn stroke_color_transformer(&self) -> Option<UiConfigurationColorTransformer> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBackgroundConfiguration.strokeColorTransformer`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "addCurve(to:controlPoint1:controlPoint2:)")
+        rydshift_tool::apple(property = "strokeColorTransformer", set)
     )]
-    pub fn add_curve(
-        &self,
-        end_point: CgPoint,
-        control_point_1: CgPoint,
-        control_point_2: CgPoint,
+    pub fn set_stroke_color_transformer(
+        &mut self,
+        value: Option<&UiConfigurationColorTransformer>,
     ) {
-        let _ = (end_point, control_point_1, control_point_2);
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIBezierPath.addQuadCurve(to:controlPoint:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addQuadCurve(to:controlPoint:)")
-    )]
-    pub fn add_quad_curve(&self, end_point: CgPoint, control_point: CgPoint) {
-        let _ = (end_point, control_point);
+    /// `UIKit.UIBackgroundConfiguration.resolvedStrokeColor(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resolvedStrokeColor(for:)"))]
+    pub fn resolved_stroke_color(&self, tint_color: &UiColor) -> UiColor {
+        let _ = tint_color;
         match self.absent {}
     }
 
-    /// `UIKit.UIBezierPath.addArc(withCenter:radius:startAngle:endAngle:clockwise:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addArc(withCenter:radius:startAngle:endAngle:clockwise:)")
-    )]
-    pub fn add_arc(
-        &self,
-        center: CgPoint,
-        radius: f64,
-        start_angle: f64,
-        end_angle: f64,
-        clockwise: bool,
-    ) {
-        let _ = (center, radius, start_angle, end_angle, clockwise);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.close()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
-    pub fn close(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.removeAllPoints()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllPoints()"))]
-    pub fn remove_all_points(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.append(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "append(_:)"))]
-    pub fn append(&self, bezier_path: &UiBezierPath) {
-        let _ = bezier_path;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.reversing()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reversing()"))]
-    pub fn reversing(&self) -> UiBezierPath {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.apply(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "apply(_:)"))]
-    pub fn apply(&self, transform: CgAffineTransform) {
-        let _ = transform;
+    /// `UIKit.UIBackgroundConfiguration.strokeWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeWidth"))]
+    pub fn stroke_width(&self) -> f64 {
         match self.absent {}
     }
 }
 
-impl UiBezierPath {
-    /// `UIKit.UIBezierPath.isEmpty`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmpty"))]
-    pub fn is_empty(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.bounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
-    pub fn bounds(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.currentPoint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentPoint"))]
-    pub fn current_point(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.contains(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
-    pub fn contains(&self, point: CgPoint) -> bool {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.lineWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineWidth"))]
-    pub fn line_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBezierPath.lineWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineWidth", set))]
-    pub fn set_line_width(&self, value: f64) {
+impl UiBackgroundConfiguration {
+    /// Sets `UIKit.UIBackgroundConfiguration.strokeWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeWidth", set))]
+    pub fn set_stroke_width(&mut self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIBezierPath.lineCapStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineCapStyle"))]
-    pub fn line_cap_style(&self) -> CgLineCap {
+    /// `UIKit.UIBackgroundConfiguration.strokeOutset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeOutset"))]
+    pub fn stroke_outset(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIBezierPath.lineCapStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineCapStyle", set))]
-    pub fn set_line_cap_style(&self, value: CgLineCap) {
+    /// Sets `UIKit.UIBackgroundConfiguration.strokeOutset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeOutset", set))]
+    pub fn set_stroke_outset(&mut self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIBezierPath.lineJoinStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineJoinStyle"))]
-    pub fn line_join_style(&self) -> CgLineJoin {
+    /// `UIKit.UIBackgroundConfiguration.shadowProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowProperties"))]
+    pub fn shadow_properties(&self) -> UiShadowProperties {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIBezierPath.lineJoinStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineJoinStyle", set))]
-    pub fn set_line_join_style(&self, value: CgLineJoin) {
+    /// Sets `UIKit.UIBackgroundConfiguration.shadowProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowProperties", set))]
+    pub fn set_shadow_properties(&mut self, value: &UiShadowProperties) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBackgroundConfiguration.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBackgroundConfiguration.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBackgroundConfiguration.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
         match self.absent {}
     }
 }
 
-impl UiBezierPath {
-    /// `UIKit.UIBezierPath.miterLimit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miterLimit"))]
-    pub fn miter_limit(&self) -> f64 {
+/// `UIKit.UIBackgroundFetchResult`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIBackgroundFetchResult"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiBackgroundFetchResult(pub usize);
+
+impl UiBackgroundFetchResult {
+    /// `UIKit.UIBackgroundFetchResult.newData`.
+    pub const NEW_DATA: UiBackgroundFetchResult = UiBackgroundFetchResult(0);
+
+    /// `UIKit.UIBackgroundFetchResult.noData`.
+    pub const NO_DATA: UiBackgroundFetchResult = UiBackgroundFetchResult(1);
+
+    /// `UIKit.UIBackgroundFetchResult.failed`.
+    pub const FAILED: UiBackgroundFetchResult = UiBackgroundFetchResult(2);
+}
+
+/// `UIKit.UIBackgroundRefreshStatus`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UIBackgroundRefreshStatus")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiBackgroundRefreshStatus(pub isize);
+
+impl UiBackgroundRefreshStatus {
+    /// `UIKit.UIBackgroundRefreshStatus.restricted`.
+    pub const RESTRICTED: UiBackgroundRefreshStatus = UiBackgroundRefreshStatus(0);
+
+    /// `UIKit.UIBackgroundRefreshStatus.denied`.
+    pub const DENIED: UiBackgroundRefreshStatus = UiBackgroundRefreshStatus(1);
+
+    /// `UIKit.UIBackgroundRefreshStatus.available`.
+    pub const AVAILABLE: UiBackgroundRefreshStatus = UiBackgroundRefreshStatus(2);
+}
+
+/// `UIKit.UIBackgroundTaskIdentifier`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIBackgroundTaskIdentifier")
+)]
+pub struct UiBackgroundTaskIdentifier {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiBackgroundTaskIdentifier {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// Sets `UIKit.UIBezierPath.miterLimit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miterLimit", set))]
-    pub fn set_miter_limit(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
+impl UiBackgroundTaskIdentifier {
+    /// `UIKit.UIBackgroundTaskIdentifier.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: isize) -> UiBackgroundTaskIdentifier {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `UIKit.UIBezierPath.flatness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "flatness"))]
-    pub fn flatness(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBezierPath.flatness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "flatness", set))]
-    pub fn set_flatness(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.usesEvenOddFillRule`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesEvenOddFillRule"))]
-    pub fn uses_even_odd_fill_rule(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBezierPath.usesEvenOddFillRule`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesEvenOddFillRule", set))]
-    pub fn set_uses_even_odd_fill_rule(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.fill()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fill()"))]
-    pub fn fill(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.stroke()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stroke()"))]
-    pub fn stroke(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.fill(with:alpha:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fill(with:alpha:)"))]
-    pub fn fill_with_alpha(&self, blend_mode: CgBlendMode, alpha: f64) {
-        let _ = (blend_mode, alpha);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBezierPath.stroke(with:alpha:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stroke(with:alpha:)"))]
-    pub fn stroke_with_alpha(&self, blend_mode: CgBlendMode, alpha: f64) {
-        let _ = (blend_mode, alpha);
-        match self.absent {}
+    /// `UIKit.UIBackgroundTaskIdentifier.invalid`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "invalid"))]
+    pub fn invalid(platform: Platform) -> UiBackgroundTaskIdentifier {
+        platform.never()
     }
 }

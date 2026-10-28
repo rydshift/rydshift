@@ -124,6 +124,14 @@ impl CgColorDataFormat {
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CgColorModel(pub u32);
 
+impl std::ops::BitOr for CgColorModel {
+    type Output = CgColorModel;
+
+    fn bitor(self, other: CgColorModel) -> CgColorModel {
+        CgColorModel(self.0 | other.0)
+    }
+}
+
 impl CgColorModel {
     /// `CoreGraphics.CGColorModel.gray`.
     pub const GRAY: CgColorModel = CgColorModel(1);
@@ -139,14 +147,6 @@ impl CgColorModel {
 
     /// `CoreGraphics.CGColorModel.deviceN`.
     pub const DEVICE_N: CgColorModel = CgColorModel(16);
-}
-
-impl std::ops::BitOr for CgColorModel {
-    type Output = CgColorModel;
-
-    fn bitor(self, other: CgColorModel) -> CgColorModel {
-        CgColorModel(self.0 | other.0)
-    }
 }
 
 /// `CoreGraphics.CGColorRenderingIntent`.

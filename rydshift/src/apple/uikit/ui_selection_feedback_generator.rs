@@ -75,20 +75,26 @@ impl UiSelectionFeedbackGenerator {
 /// `UIKit.UISemanticContentAttribute`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UISemanticContentAttribute")
+    rydshift_tool::apple(raw = "UIKit.UISemanticContentAttribute")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiSemanticContentAttribute {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unspecified"))]
-    Unspecified,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "playback"))]
-    Playback,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "spatial"))]
-    Spatial,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "forceLeftToRight"))]
-    ForceLeftToRight,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "forceRightToLeft"))]
-    ForceRightToLeft,
+pub struct UiSemanticContentAttribute(pub isize);
+
+impl UiSemanticContentAttribute {
+    /// `UIKit.UISemanticContentAttribute.unspecified`.
+    pub const UNSPECIFIED: UiSemanticContentAttribute = UiSemanticContentAttribute(0);
+
+    /// `UIKit.UISemanticContentAttribute.playback`.
+    pub const PLAYBACK: UiSemanticContentAttribute = UiSemanticContentAttribute(1);
+
+    /// `UIKit.UISemanticContentAttribute.spatial`.
+    pub const SPATIAL: UiSemanticContentAttribute = UiSemanticContentAttribute(2);
+
+    /// `UIKit.UISemanticContentAttribute.forceLeftToRight`.
+    pub const FORCE_LEFT_TO_RIGHT: UiSemanticContentAttribute = UiSemanticContentAttribute(3);
+
+    /// `UIKit.UISemanticContentAttribute.forceRightToLeft`.
+    pub const FORCE_RIGHT_TO_LEFT: UiSemanticContentAttribute = UiSemanticContentAttribute(4);
 }
 
 /// `UIKit.UIShadowProperties`.

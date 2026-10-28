@@ -3,139 +3,77 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsValue {
-    /// `Foundation.NSValue.init(range:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(range:)"))]
-    pub fn with_range(platform: Platform, range: NsRange) -> NsValue {
-        let _ = range;
-        platform.never()
-    }
-
-    /// `Foundation.NSValue.rangeValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeValue"))]
-    pub fn range_value(&self) -> NsRange {
+impl NsTimeZone {
+    /// `Foundation.NSTimeZone.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.NSValue.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsValue> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSValue.init(nonretainedObject:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nonretainedObject:)"))]
-    pub fn with_nonretained_object(platform: Platform, an_object: Option<&NsObject>) -> NsValue {
-        let _ = an_object;
-        platform.never()
-    }
-
-    /// `Foundation.NSValue.isEqual(to:)`.
+    /// `Foundation.NSTimeZone.isEqual(to:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
-    pub fn is_equal(&self, value: &NsValue) -> bool {
-        let _ = value;
+    pub fn is_equal(&self, a_time_zone: &TimeZone) -> bool {
+        let _ = a_time_zone;
         match self.absent {}
     }
 
-    /// `Foundation.NSValue.init(point:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(point:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_point(platform: Platform, point: CgPoint) -> NsValue {
-        let _ = point;
+    /// `Foundation.NSTimeZone.localizedName(_:locale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "localizedName(_:locale:)"))]
+    pub fn localized_name(
+        &self,
+        style: NsTimeZoneNameStyle,
+        locale: Option<&Locale>,
+    ) -> Option<String> {
+        let _ = (style, locale);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSTimeZone.init(name:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:)"))]
+    pub fn with_name(platform: Platform, tz_name: &str) -> Option<NsTimeZone> {
+        let _ = tz_name;
         platform.never()
     }
 
-    /// `Foundation.NSValue.init(size:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(size:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_size(platform: Platform, size: CgSize) -> NsValue {
-        let _ = size;
+    /// `Foundation.NSTimeZone.init(name:data:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:data:)"))]
+    pub fn with_name_data(
+        platform: Platform,
+        tz_name: &str,
+        a_data: Option<&[u8]>,
+    ) -> Option<NsTimeZone> {
+        let _ = (tz_name, a_data);
         platform.never()
     }
 
-    /// `Foundation.NSValue.init(rect:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(rect:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_rect(platform: Platform, rect: CgRect) -> NsValue {
-        let _ = rect;
+    /// `Foundation.NSTimeZone.init(forSecondsFromGMT:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forSecondsFromGMT:)"))]
+    pub fn with_for_seconds_from_gmt(platform: Platform, seconds: isize) -> NsTimeZone {
+        let _ = seconds;
         platform.never()
     }
 
-    /// `Foundation.NSValue.init(edgeInsets:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(edgeInsets:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_edge_insets(platform: Platform, insets: NsEdgeInsets) -> NsValue {
-        let _ = insets;
+    /// `Foundation.NSTimeZone.init(abbreviation:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(abbreviation:)"))]
+    pub fn with_abbreviation(platform: Platform, abbreviation: &str) -> Option<NsTimeZone> {
+        let _ = abbreviation;
         platform.never()
     }
 
-    /// `Foundation.NSValue.pointValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "pointValue", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn point_value(&self) -> CgPoint {
-        match self.absent {}
-    }
-}
-
-impl NsValue {
-    /// `Foundation.NSValue.sizeValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sizeValue", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn size_value(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSValue.rectValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "rectValue", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn rect_value(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSValue.edgeInsetsValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "edgeInsetsValue",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn edge_insets_value(&self) -> NsEdgeInsets {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSValue.init()`.
+    /// `Foundation.NSTimeZone.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsValue {
+    pub fn new(platform: Platform) -> NsTimeZone {
         platform.never()
     }
 
-    /// `Foundation.NSValue.encode(with:)`.
+    /// `Foundation.NSTimeZone.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
         match self.absent {}
     }
 
-    /// `Foundation.NSValue.supportsSecureCoding`.
+    /// `Foundation.NSTimeZone.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(static_property = "supportsSecureCoding")
@@ -145,72 +83,139 @@ impl NsValue {
     }
 }
 
-/// `Foundation.NSValueTransformerName`.
+/// `Foundation.NSTimeZone.NameStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "Foundation.NSValueTransformerName")
+    rydshift_tool::apple(raw = "Foundation.NSTimeZone.NameStyle")
 )]
-pub struct NsValueTransformerName {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTimeZoneNameStyle(pub isize);
+
+impl NsTimeZoneNameStyle {
+    /// `Foundation.NSTimeZone.NameStyle.standard`.
+    pub const STANDARD: NsTimeZoneNameStyle = NsTimeZoneNameStyle(0);
+
+    /// `Foundation.NSTimeZone.NameStyle.shortStandard`.
+    pub const SHORT_STANDARD: NsTimeZoneNameStyle = NsTimeZoneNameStyle(1);
+
+    /// `Foundation.NSTimeZone.NameStyle.daylightSaving`.
+    pub const DAYLIGHT_SAVING: NsTimeZoneNameStyle = NsTimeZoneNameStyle(2);
+
+    /// `Foundation.NSTimeZone.NameStyle.shortDaylightSaving`.
+    pub const SHORT_DAYLIGHT_SAVING: NsTimeZoneNameStyle = NsTimeZoneNameStyle(3);
+
+    /// `Foundation.NSTimeZone.NameStyle.generic`.
+    pub const GENERIC: NsTimeZoneNameStyle = NsTimeZoneNameStyle(4);
+
+    /// `Foundation.NSTimeZone.NameStyle.shortGeneric`.
+    pub const SHORT_GENERIC: NsTimeZoneNameStyle = NsTimeZoneNameStyle(5);
+}
+
+/// `Foundation.NSUbiquitousKeyValueStore`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.NSUbiquitousKeyValueStore")
+)]
+pub struct NsUbiquitousKeyValueStore {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsValueTransformerName {
+impl Clone for NsUbiquitousKeyValueStore {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsValueTransformerName {
-    /// `Foundation.NSValueTransformerName.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsValueTransformerName {
-        let _ = raw_value;
+impl NsUbiquitousKeyValueStore {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.NSUbiquitousKeyValueStore`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsUbiquitousKeyValueStore> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsUbiquitousKeyValueStore) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsUbiquitousKeyValueStore {
+    /// `Foundation.NSUbiquitousKeyValueStore.default`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
+    pub fn default(platform: Platform) -> NsUbiquitousKeyValueStore {
         platform.never()
     }
 
-    /// `Foundation.NSValueTransformerName.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsValueTransformerName {
-        let _ = raw_value;
-        platform.never()
+    /// `Foundation.NSUbiquitousKeyValueStore.removeObject(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeObject(forKey:)"))]
+    pub fn remove_object(&self, a_key: &str) {
+        let _ = a_key;
+        match self.absent {}
     }
 
-    /// `Foundation.NSValueTransformerName.negateBooleanTransformerName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "negateBooleanTransformerName")
-    )]
-    pub fn negate_boolean_transformer_name(platform: Platform) -> NsValueTransformerName {
-        platform.never()
+    /// `Foundation.NSUbiquitousKeyValueStore.string(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(forKey:)"))]
+    pub fn string(&self, a_key: &str) -> Option<String> {
+        let _ = a_key;
+        match self.absent {}
     }
 
-    /// `Foundation.NSValueTransformerName.isNilTransformerName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "isNilTransformerName")
-    )]
-    pub fn is_nil_transformer_name(platform: Platform) -> NsValueTransformerName {
-        platform.never()
+    /// `Foundation.NSUbiquitousKeyValueStore.data(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "data(forKey:)"))]
+    pub fn data(&self, a_key: &str) -> Option<Vec<u8>> {
+        let _ = a_key;
+        match self.absent {}
     }
 
-    /// `Foundation.NSValueTransformerName.isNotNilTransformerName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "isNotNilTransformerName")
-    )]
-    pub fn is_not_nil_transformer_name(platform: Platform) -> NsValueTransformerName {
-        platform.never()
+    /// `Foundation.NSUbiquitousKeyValueStore.longLong(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "longLong(forKey:)"))]
+    pub fn long_long(&self, a_key: &str) -> i64 {
+        let _ = a_key;
+        match self.absent {}
     }
 
-    /// `Foundation.NSValueTransformerName.secureUnarchiveFromDataTransformerName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "secureUnarchiveFromDataTransformerName")
-    )]
-    pub fn secure_unarchive_from_data_transformer_name(
-        platform: Platform,
-    ) -> NsValueTransformerName {
-        platform.never()
+    /// `Foundation.NSUbiquitousKeyValueStore.double(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "double(forKey:)"))]
+    pub fn double(&self, a_key: &str) -> f64 {
+        let _ = a_key;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSUbiquitousKeyValueStore.bool(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "bool(forKey:)"))]
+    pub fn bool(&self, a_key: &str) -> bool {
+        let _ = a_key;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSUbiquitousKeyValueStore.set(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
+    pub fn set_for_key_option_str(&self, a_string: Option<&str>, a_key: &str) {
+        let _ = (a_string, a_key);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSUbiquitousKeyValueStore.set(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
+    pub fn set_for_key_option_u8(&self, a_data: Option<&[u8]>, a_key: &str) {
+        let _ = (a_data, a_key);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSUbiquitousKeyValueStore.set(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
+    pub fn set_for_key_i64(&self, value: i64, a_key: &str) {
+        let _ = (value, a_key);
+        match self.absent {}
     }
 }

@@ -112,6 +112,65 @@ impl UiViewControllerTransition {
     }
 }
 
+/// `any UIKit.UIViewControllerTransitionCoordinator`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIViewControllerTransitionCoordinator", main_actor)
+)]
+pub struct AnyUiViewControllerTransitionCoordinator {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiViewControllerTransitionCoordinator {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiViewControllerTransitionCoordinator {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiViewControllerTransitionCoordinator) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `any UIKit.UIViewControllerTransitionCoordinatorContext`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        protocol = "UIKit.UIViewControllerTransitionCoordinatorContext",
+        main_actor
+    )
+)]
+pub struct AnyUiViewControllerTransitionCoordinatorContext {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiViewControllerTransitionCoordinatorContext {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiViewControllerTransitionCoordinatorContext {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiViewControllerTransitionCoordinatorContext) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
 /// `UIKit.UIViewController.Transition.ZoomOptions`.
 #[cfg_attr(
     rydshift,
@@ -150,39 +209,5 @@ impl UiViewControllerTransitionZoomOptions {
     pub fn identical(&self, other: &UiViewControllerTransitionZoomOptions) -> bool {
         let _ = other;
         match self.absent {}
-    }
-}
-
-impl UiViewControllerTransitionZoomOptions {
-    /// `UIKit.UIViewController.Transition.ZoomOptions.dimmingColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingColor"))]
-    pub fn dimming_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.Transition.ZoomOptions.dimmingColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingColor", set))]
-    pub fn set_dimming_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.Transition.ZoomOptions.dimmingVisualEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingVisualEffect"))]
-    pub fn dimming_visual_effect(&self) -> Option<UiBlurEffect> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.Transition.ZoomOptions.dimmingVisualEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingVisualEffect", set))]
-    pub fn set_dimming_visual_effect(&self, value: Option<&UiBlurEffect>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.Transition.ZoomOptions.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiViewControllerTransitionZoomOptions {
-        main.never()
     }
 }

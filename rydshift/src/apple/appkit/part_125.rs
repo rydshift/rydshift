@@ -3,210 +3,221 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsColorPanelOptions {
-    /// `AppKit.NSColorPanel.Options.grayModeMask`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "grayModeMask", main_actor)
-    )]
-    pub fn gray_mode_mask(main: MainThread) -> NsColorPanelOptions {
-        main.never()
-    }
-
-    /// `AppKit.NSColorPanel.Options.rgbModeMask`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "rgbModeMask", main_actor)
-    )]
-    pub fn rgb_mode_mask(main: MainThread) -> NsColorPanelOptions {
-        main.never()
-    }
-
-    /// `AppKit.NSColorPanel.Options.cmykModeMask`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "cmykModeMask", main_actor)
-    )]
-    pub fn cmyk_mode_mask(main: MainThread) -> NsColorPanelOptions {
-        main.never()
-    }
-
-    /// `AppKit.NSColorPanel.Options.hsbModeMask`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "hsbModeMask", main_actor)
-    )]
-    pub fn hsb_mode_mask(main: MainThread) -> NsColorPanelOptions {
-        main.never()
-    }
-
-    /// `AppKit.NSColorPanel.Options.customPaletteModeMask`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "customPaletteModeMask", main_actor)
-    )]
-    pub fn custom_palette_mode_mask(main: MainThread) -> NsColorPanelOptions {
-        main.never()
-    }
-
-    /// `AppKit.NSColorPanel.Options.colorListModeMask`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "colorListModeMask", main_actor)
-    )]
-    pub fn color_list_mode_mask(main: MainThread) -> NsColorPanelOptions {
-        main.never()
-    }
-
-    /// `AppKit.NSColorPanel.Options.wheelModeMask`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "wheelModeMask", main_actor)
-    )]
-    pub fn wheel_mode_mask(main: MainThread) -> NsColorPanelOptions {
-        main.never()
-    }
-
-    /// `AppKit.NSColorPanel.Options.crayonModeMask`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "crayonModeMask", main_actor)
-    )]
-    pub fn crayon_mode_mask(main: MainThread) -> NsColorPanelOptions {
-        main.never()
-    }
-
-    /// `AppKit.NSColorPanel.Options.allModesMask`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "allModesMask", main_actor)
-    )]
-    pub fn all_modes_mask(main: MainThread) -> NsColorPanelOptions {
-        main.never()
-    }
-}
-
-/// `AppKit.NSColorPicker`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSColorPicker"))]
-pub struct NsColorPicker {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsColorPicker {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsColorPicker {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsCollectionViewLayout {
+    /// `AppKit.NSCollectionViewLayout.collectionView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionView"))]
+    pub fn collection_view(&self) -> Option<NsCollectionView> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSColorPicker`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsColorPicker> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsColorPicker) -> bool {
-        let _ = other;
+    /// `AppKit.NSCollectionViewLayout.invalidateLayout()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateLayout()"))]
+    pub fn invalidate_layout(&self) {
         match self.absent {}
     }
-}
 
-impl NsColorPicker {
-    /// `AppKit.NSColorPicker.init(pickerMask:colorPanel:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(pickerMask:colorPanel:)", main_actor)
-    )]
-    pub fn with_picker_mask_color_panel(
-        main: MainThread,
-        mask: isize,
-        owning_color_panel: &NsColorPanel,
-    ) -> Option<NsColorPicker> {
-        let _ = (mask, owning_color_panel);
+    /// `AppKit.NSCollectionViewLayout.invalidateLayout(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateLayout(with:)"))]
+    pub fn invalidate_layout_with(&self, context: &NsCollectionViewLayoutInvalidationContext) {
+        let _ = context;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsCollectionViewLayout> {
+        let _ = coder;
         main.never()
     }
 
-    /// `AppKit.NSColorPicker.colorPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorPanel"))]
-    pub fn color_panel(&self) -> NsColorPanel {
+    /// `AppKit.NSCollectionViewLayout.prepare()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare()"))]
+    pub fn prepare(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSColorPicker.insertNewButtonImage(_:in:)`.
+    /// `AppKit.NSCollectionViewLayout.layoutAttributesForElements(in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertNewButtonImage(_:in:)", main_actor)
+        rydshift_tool::apple(method = "layoutAttributesForElements(in:)")
     )]
-    pub fn insert_new_button_image(
+    pub fn layout_attributes_for_elements(
         &self,
-        main: MainThread,
-        new_button_image: &NsImage,
-        button_cell: &NsButtonCell,
+        rect: CgRect,
+    ) -> Vec<NsCollectionViewLayoutAttributes> {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.layoutAttributesForItem(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "layoutAttributesForItem(at:)")
+    )]
+    pub fn layout_attributes_for_item(
+        &self,
+        index_path: &IndexPath,
+    ) -> Option<NsCollectionViewLayoutAttributes> {
+        let _ = index_path;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.layoutAttributesForDropTarget(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "layoutAttributesForDropTarget(at:)")
+    )]
+    pub fn layout_attributes_for_drop_target(
+        &self,
+        point_in_collection_view: CgPoint,
+    ) -> Option<NsCollectionViewLayoutAttributes> {
+        let _ = point_in_collection_view;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.layoutAttributesForInterItemGap(before:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "layoutAttributesForInterItemGap(before:)")
+    )]
+    pub fn layout_attributes_for_inter_item_gap(
+        &self,
+        index_path: &IndexPath,
+    ) -> Option<NsCollectionViewLayoutAttributes> {
+        let _ = index_path;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.shouldInvalidateLayout(forBoundsChange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "shouldInvalidateLayout(forBoundsChange:)")
+    )]
+    pub fn should_invalidate_layout_for_bounds_change(&self, new_bounds: CgRect) -> bool {
+        let _ = new_bounds;
+        match self.absent {}
+    }
+}
+
+impl NsCollectionViewLayout {
+    /// `AppKit.NSCollectionViewLayout.invalidationContext(forBoundsChange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "invalidationContext(forBoundsChange:)")
+    )]
+    pub fn invalidation_context_for_bounds_change(
+        &self,
+        new_bounds: CgRect,
+    ) -> NsCollectionViewLayoutInvalidationContext {
+        let _ = new_bounds;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.shouldInvalidateLayout(forPreferredLayoutAttributes:withOriginalAttributes:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "shouldInvalidateLayout(forPreferredLayoutAttributes:withOriginalAttributes:)"
+        )
+    )]
+    pub fn should_invalidate_layout_for_preferred_layout_attributes_with_original_attributes(
+        &self,
+        preferred_attributes: &NsCollectionViewLayoutAttributes,
+        original_attributes: &NsCollectionViewLayoutAttributes,
+    ) -> bool {
+        let _ = (preferred_attributes, original_attributes);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.invalidationContext(forPreferredLayoutAttributes:withOriginalAttributes:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "invalidationContext(forPreferredLayoutAttributes:withOriginalAttributes:)"
+        )
+    )]
+    pub fn invalidation_context_for_preferred_layout_attributes_with_original_attributes(
+        &self,
+        preferred_attributes: &NsCollectionViewLayoutAttributes,
+        original_attributes: &NsCollectionViewLayoutAttributes,
+    ) -> NsCollectionViewLayoutInvalidationContext {
+        let _ = (preferred_attributes, original_attributes);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.targetContentOffset(forProposedContentOffset:withScrollingVelocity:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "targetContentOffset(forProposedContentOffset:withScrollingVelocity:)"
+        )
+    )]
+    pub fn target_content_offset_for_proposed_content_offset_with_scrolling_velocity(
+        &self,
+        proposed_content_offset: CgPoint,
+        velocity: CgPoint,
+    ) -> CgPoint {
+        let _ = (proposed_content_offset, velocity);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.targetContentOffset(forProposedContentOffset:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "targetContentOffset(forProposedContentOffset:)")
+    )]
+    pub fn target_content_offset_for_proposed_content_offset(
+        &self,
+        proposed_content_offset: CgPoint,
+    ) -> CgPoint {
+        let _ = proposed_content_offset;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.collectionViewContentSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionViewContentSize"))]
+    pub fn collection_view_content_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.prepare(forCollectionViewUpdates:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "prepare(forCollectionViewUpdates:)")
+    )]
+    pub fn prepare_for_collection_view_updates(
+        &self,
+        update_items: &[&NsCollectionViewUpdateItem],
     ) {
-        let _ = (new_button_image, button_cell);
-        main.never()
+        let _ = update_items;
+        match self.absent {}
     }
 
-    /// `AppKit.NSColorPicker.viewSizeChanged(_:)`.
+    /// `AppKit.NSCollectionViewLayout.finalizeCollectionViewUpdates()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "viewSizeChanged(_:)", main_actor)
+        rydshift_tool::apple(method = "finalizeCollectionViewUpdates()")
     )]
-    pub fn view_size_changed(&self, main: MainThread, sender: Option<&NsObject>) {
-        let _ = sender;
-        main.never()
+    pub fn finalize_collection_view_updates(&self) {
+        match self.absent {}
     }
 
-    /// `AppKit.NSColorPicker.attachColorList(_:)`.
+    /// `AppKit.NSCollectionViewLayout.prepare(forAnimatedBoundsChange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "attachColorList(_:)", main_actor)
+        rydshift_tool::apple(method = "prepare(forAnimatedBoundsChange:)")
     )]
-    pub fn attach_color_list(&self, main: MainThread, color_list: &NsColorList) {
-        let _ = color_list;
-        main.never()
+    pub fn prepare_for_animated_bounds_change(&self, old_bounds: CgRect) {
+        let _ = old_bounds;
+        match self.absent {}
     }
 
-    /// `AppKit.NSColorPicker.detachColorList(_:)`.
+    /// `AppKit.NSCollectionViewLayout.finalizeAnimatedBoundsChange()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "detachColorList(_:)", main_actor)
+        rydshift_tool::apple(method = "finalizeAnimatedBoundsChange()")
     )]
-    pub fn detach_color_list(&self, main: MainThread, color_list: &NsColorList) {
-        let _ = color_list;
-        main.never()
-    }
-
-    /// `AppKit.NSColorPicker.setMode(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setMode(_:)", main_actor))]
-    pub fn set_mode(&self, main: MainThread, mode: NsColorPanelMode) {
-        let _ = mode;
-        main.never()
-    }
-
-    /// `AppKit.NSColorPicker.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsColorPicker {
-        platform.never()
-    }
-
-    /// `AppKit.NSColorPicker.alphaControlAddedOrRemoved(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "alphaControlAddedOrRemoved(_:)", main_actor)
-    )]
-    pub fn alpha_control_added_or_removed(&self, main: MainThread, sender: Option<&NsObject>) {
-        let _ = sender;
-        main.never()
+    pub fn finalize_animated_bounds_change(&self) {
+        match self.absent {}
     }
 }

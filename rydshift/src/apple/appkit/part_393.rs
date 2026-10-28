@@ -3,216 +3,170 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsText {
-    /// `AppKit.NSText.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsText {
-        let _ = frame_rect;
+impl NsSplitViewController {
+    /// `AppKit.NSSplitViewController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsSplitViewController {
         main.never()
     }
 
-    /// `AppKit.NSText.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsText> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSText.string`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "string"))]
-    pub fn string(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.string`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "string", set))]
-    pub fn set_string(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.replaceCharacters(in:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replaceCharacters(in:with:)"))]
-    pub fn replace_characters_in_with(&self, range: NsRange, string: &str) {
-        let _ = (range, string);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.replaceCharacters(in:withRTF:)`.
+    /// `AppKit.NSSplitViewController.splitView(_:constrainMinCoordinate:ofSubviewAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "replaceCharacters(in:withRTF:)")
+        rydshift_tool::apple(method = "splitView(_:constrainMinCoordinate:ofSubviewAt:)")
     )]
-    pub fn replace_characters_in_with_rtf(&self, range: NsRange, rtf_data: &[u8]) {
-        let _ = (range, rtf_data);
+    pub fn split_view_constrain_min_coordinate_of_subview_at(
+        &self,
+        split_view: &NsSplitView,
+        proposed_minimum_position: f64,
+        divider_index: isize,
+    ) -> f64 {
+        let _ = (split_view, proposed_minimum_position, divider_index);
         match self.absent {}
     }
 
-    /// `AppKit.NSText.replaceCharacters(in:withRTFD:)`.
+    /// `AppKit.NSSplitViewController.splitView(_:constrainMaxCoordinate:ofSubviewAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "replaceCharacters(in:withRTFD:)")
+        rydshift_tool::apple(method = "splitView(_:constrainMaxCoordinate:ofSubviewAt:)")
     )]
-    pub fn replace_characters_in_with_rtfd(&self, range: NsRange, rtfd_data: &[u8]) {
-        let _ = (range, rtfd_data);
+    pub fn split_view_constrain_max_coordinate_of_subview_at(
+        &self,
+        split_view: &NsSplitView,
+        proposed_maximum_position: f64,
+        divider_index: isize,
+    ) -> f64 {
+        let _ = (split_view, proposed_maximum_position, divider_index);
         match self.absent {}
     }
 
-    /// `AppKit.NSText.rtf(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rtf(from:)"))]
-    pub fn rtf(&self, range: NsRange) -> Option<Vec<u8>> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.rtfd(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rtfd(from:)"))]
-    pub fn rtfd(&self, range: NsRange) -> Option<Vec<u8>> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.writeRTFD(toFile:atomically:)`.
+    /// `AppKit.NSSplitViewController.splitView(_:constrainSplitPosition:ofSubviewAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "writeRTFD(toFile:atomically:)")
+        rydshift_tool::apple(method = "splitView(_:constrainSplitPosition:ofSubviewAt:)")
     )]
-    pub fn write_rtfd(&self, path: &str, flag: bool) -> bool {
-        let _ = (path, flag);
+    pub fn split_view_constrain_split_position_of_subview_at(
+        &self,
+        split_view: &NsSplitView,
+        proposed_position: f64,
+        divider_index: isize,
+    ) -> f64 {
+        let _ = (split_view, proposed_position, divider_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewController.splitView(_:resizeSubviewsWithOldSize:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "splitView(_:resizeSubviewsWithOldSize:)")
+    )]
+    pub fn split_view_resize_subviews_with_old_size(
+        &self,
+        split_view: &NsSplitView,
+        old_size: CgSize,
+    ) {
+        let _ = (split_view, old_size);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewController.splitView(_:shouldAdjustSizeOfSubview:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "splitView(_:shouldAdjustSizeOfSubview:)")
+    )]
+    pub fn split_view_should_adjust_size_of_subview(
+        &self,
+        split_view: &NsSplitView,
+        view: &NsView,
+    ) -> bool {
+        let _ = (split_view, view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewController.splitViewWillResizeSubviews(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "splitViewWillResizeSubviews(_:)")
+    )]
+    pub fn split_view_will_resize_subviews(&self, notification: &Notification) {
+        let _ = notification;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewController.splitViewDidResizeSubviews(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "splitViewDidResizeSubviews(_:)")
+    )]
+    pub fn split_view_did_resize_subviews(&self, notification: &Notification) {
+        let _ = notification;
         match self.absent {}
     }
 }
 
-impl NsText {
-    /// `AppKit.NSText.readRTFD(fromFile:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "readRTFD(fromFile:)"))]
-    pub fn read_rtfd(&self, path: &str) -> bool {
-        let _ = path;
-        match self.absent {}
-    }
+/// `any AppKit.NSSplitViewDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSSplitViewDelegate")
+)]
+pub struct AnyNsSplitViewDelegate {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSText.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
-    pub fn is_editable(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
-    pub fn set_is_editable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.isSelectable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable"))]
-    pub fn is_selectable(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.isSelectable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable", set))]
-    pub fn set_is_selectable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.isRichText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRichText"))]
-    pub fn is_rich_text(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.isRichText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRichText", set))]
-    pub fn set_is_rich_text(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.importsGraphics`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "importsGraphics"))]
-    pub fn imports_graphics(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.importsGraphics`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "importsGraphics", set))]
-    pub fn set_imports_graphics(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.isFieldEditor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFieldEditor"))]
-    pub fn is_field_editor(&self) -> bool {
+impl Clone for AnyNsSplitViewDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsText {
-    /// Sets `AppKit.NSText.isFieldEditor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFieldEditor", set))]
-    pub fn set_is_field_editor(&self, value: bool) {
+impl AnyNsSplitViewDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsSplitViewDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsSplitViewDelegate {
+    /// An object that conforms to `AppKit.NSSplitViewDelegate` by `value`'s impl of `NsSplitViewDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsSplitViewDelegate>(main: MainThread, value: T) -> AnyNsSplitViewDelegate {
         let _ = value;
-        match self.absent {}
+        main.never()
     }
+}
 
-    /// `AppKit.NSText.usesFontPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontPanel"))]
-    pub fn uses_font_panel(&self) -> bool {
-        match self.absent {}
-    }
+/// `AppKit.NSSplitViewDelegate`, which a type conforms to through an adapter: `AnyNsSplitViewDelegate::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSSplitViewDelegate"))]
+pub trait NsSplitViewDelegate: Sized + 'static {
+    optional_requirement!("splitView(_:additionalEffectiveRectOfDividerAt:)" fn split_view_additional_effective_rect_of_divider_at(&self, main: MainThread, split_view: NsSplitView, divider_index: isize) -> CgRect);
+    optional_requirement!("splitView(_:canCollapseSubview:)" fn split_view_can_collapse_subview(&self, main: MainThread, split_view: NsSplitView, subview: NsView) -> bool);
+    optional_requirement!("splitViewDidResizeSubviews(_:)" fn split_view_did_resize_subviews(&self, main: MainThread, notification: Notification));
+    optional_requirement!("splitView(_:effectiveRect:forDrawnRect:ofDividerAt:)" fn split_view_effective_rect_for_drawn_rect_of_divider_at(&self, main: MainThread, split_view: NsSplitView, proposed_effective_rect: CgRect, drawn_rect: CgRect, divider_index: isize) -> CgRect);
+    optional_requirement!("splitView(_:resizeSubviewsWithOldSize:)" fn split_view_resize_subviews_with_old_size(&self, main: MainThread, split_view: NsSplitView, old_size: CgSize));
+    optional_requirement!("splitView(_:shouldAdjustSizeOfSubview:)" fn split_view_should_adjust_size_of_subview(&self, main: MainThread, split_view: NsSplitView, view: NsView) -> bool);
+    optional_requirement!("splitView(_:shouldHideDividerAt:)" fn split_view_should_hide_divider_at(&self, main: MainThread, split_view: NsSplitView, divider_index: isize) -> bool);
+    optional_requirement!("splitViewWillResizeSubviews(_:)" fn split_view_will_resize_subviews(&self, main: MainThread, notification: Notification));
+}
 
-    /// Sets `AppKit.NSText.usesFontPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontPanel", set))]
-    pub fn set_uses_font_panel(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `AppKit.NSSplitView.DividerStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSSplitView.DividerStyle")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsSplitViewDividerStyle(pub isize);
 
-    /// `AppKit.NSText.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
-    pub fn draws_background(&self) -> bool {
-        match self.absent {}
-    }
+impl NsSplitViewDividerStyle {
+    /// `AppKit.NSSplitView.DividerStyle.thick`.
+    pub const THICK: NsSplitViewDividerStyle = NsSplitViewDividerStyle(1);
 
-    /// Sets `AppKit.NSText.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
-    pub fn set_draws_background(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSSplitView.DividerStyle.thin`.
+    pub const THIN: NsSplitViewDividerStyle = NsSplitViewDividerStyle(2);
 
-    /// `AppKit.NSText.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> Option<NsColor> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&self, value: Option<&NsColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.isRulerVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRulerVisible"))]
-    pub fn is_ruler_visible(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.selectedRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRange"))]
-    pub fn selected_range(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.selectedRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRange", set))]
-    pub fn set_selected_range(&self, value: NsRange) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSSplitView.DividerStyle.paneSplitter`.
+    pub const PANE_SPLITTER: NsSplitViewDividerStyle = NsSplitViewDividerStyle(3);
 }

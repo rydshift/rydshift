@@ -3,183 +3,200 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextView {
-    /// `AppKit.NSTextView.willChangeNotifyingTextViewNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willChangeNotifyingTextViewNotification")
-    )]
-    pub fn will_change_notifying_text_view_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+impl NsTextContainer {
+    /// Sets `AppKit.NSTextContainer.exclusionPaths`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exclusionPaths", set))]
+    pub fn set_exclusion_paths(&self, value: &[&NsBezierPath]) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSTextView.didChangeSelectionNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeSelectionNotification")
-    )]
-    pub fn did_change_selection_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSTextContainer.textView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textView"))]
+    pub fn text_view(&self) -> Option<NsTextView> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSTextView.didChangeTypingAttributesNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeTypingAttributesNotification")
-    )]
-    pub fn did_change_typing_attributes_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// Sets `AppKit.NSTextContainer.textView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textView", set))]
+    pub fn set_text_view(&self, value: Option<&NsTextView>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSTextView.willSwitchToNSLayoutManagerNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willSwitchToNSLayoutManagerNotification")
-    )]
-    pub fn will_switch_to_ns_layout_manager_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSTextContainer.init(containerSize:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(containerSize:)"))]
+    pub fn with_container_size(platform: Platform, a_container_size: CgSize) -> NsTextContainer {
+        let _ = a_container_size;
+        platform.never()
     }
 
-    /// `AppKit.NSTextView.didSwitchToNSLayoutManagerNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didSwitchToNSLayoutManagerNotification")
-    )]
-    pub fn did_switch_to_ns_layout_manager_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSTextContainer.containerSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "containerSize"))]
+    pub fn container_size(&self) -> CgSize {
+        match self.absent {}
     }
 
-    /// `AppKit.NSTextView.init()`.
+    /// Sets `AppKit.NSTextContainer.containerSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "containerSize", set))]
+    pub fn set_container_size(&self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContainer.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTextView {
-        main.never()
+    pub fn new(platform: Platform) -> NsTextContainer {
+        platform.never()
     }
 
-    /// `AppKit.NSTextView.accessibilityString(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
-    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
-        let _ = range;
+    /// `AppKit.NSTextContainer.layoutOrientation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutOrientation"))]
+    pub fn layout_orientation(&self) -> NsLayoutManagerTextLayoutOrientation {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.accessibilityLine(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLine(for:)"))]
-    pub fn accessibility_line(&self, index: isize) -> isize {
-        let _ = index;
+    /// `AppKit.NSTextContainer.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.accessibilityRange(forLine:)`.
+    /// `AppKit.NSTextContainer.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn accessibility_range(&self, line_number: isize) -> NsRange {
-        let _ = line_number;
-        match self.absent {}
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSTextView.accessibilityFrame(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
-    pub fn accessibility_frame(&self, range: NsRange) -> CgRect {
-        let _ = range;
+/// `any AppKit.NSTextContent`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSTextContent"))]
+pub struct AnyNsTextContent {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsTextContent {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsTextView {
-    /// `AppKit.NSTextView.accessibilityValue()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityValue()"))]
-    pub fn accessibility_value(&self) -> Option<String> {
+impl AnyNsTextContent {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsTextContent) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSTextContentManager`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextContentManager"))]
+pub struct NsTextContentManager {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsTextContentManager {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsTextContentManager {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.accessibilityAttributedString(for:)`.
+    /// The value, where `object` is a `AppKit.NSTextContentManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTextContentManager> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsTextContentManager) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsTextContentManager {
+    /// `AppKit.NSTextContentManager.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextContentManager {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentManager.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextContentManager> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentManager.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsTextContentManagerDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextContentManager.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsTextContentManagerDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.textLayoutManagers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLayoutManagers"))]
+    pub fn text_layout_managers(&self) -> Vec<NsTextLayoutManager> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.addTextLayoutManager(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTextLayoutManager(_:)"))]
+    pub fn add_text_layout_manager(&self, text_layout_manager: &NsTextLayoutManager) {
+        let _ = text_layout_manager;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.removeTextLayoutManager(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeTextLayoutManager(_:)"))]
+    pub fn remove_text_layout_manager(&self, text_layout_manager: &NsTextLayoutManager) {
+        let _ = text_layout_manager;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.primaryTextLayoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryTextLayoutManager"))]
+    pub fn primary_text_layout_manager(&self) -> Option<NsTextLayoutManager> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextContentManager.primaryTextLayoutManager`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
+        rydshift_tool::apple(property = "primaryTextLayoutManager", set)
     )]
-    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
+    pub fn set_primary_text_layout_manager(&self, value: Option<&NsTextLayoutManager>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.textElements(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textElements(for:)"))]
+    pub fn text_elements(&self, range: &NsTextRange) -> Vec<NsTextElement> {
         let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.accessibilityVisibleCharacterRange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityVisibleCharacterRange()")
-    )]
-    pub fn accessibility_visible_character_range(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.draggingSession(_:sourceOperationMaskFor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draggingSession(_:sourceOperationMaskFor:)")
-    )]
-    pub fn dragging_session_source_operation_mask_for(
-        &self,
-        session: &NsDraggingSession,
-        context: NsDraggingContext,
-    ) -> NsDragOperation {
-        let _ = (session, context);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.draggingSession(_:willBeginAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draggingSession(_:willBeginAt:)")
-    )]
-    pub fn dragging_session_will_begin_at(
-        &self,
-        session: &NsDraggingSession,
-        screen_point: CgPoint,
-    ) {
-        let _ = (session, screen_point);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.draggingSession(_:movedTo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draggingSession(_:movedTo:)"))]
-    pub fn dragging_session_moved_to(&self, session: &NsDraggingSession, screen_point: CgPoint) {
-        let _ = (session, screen_point);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.draggingSession(_:endedAt:operation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draggingSession(_:endedAt:operation:)")
-    )]
-    pub fn dragging_session_ended_at_operation(
-        &self,
-        session: &NsDraggingSession,
-        screen_point: CgPoint,
-        operation: &NsDragOperation,
-    ) {
-        let _ = (session, screen_point, operation);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.ignoreModifierKeys(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ignoreModifierKeys(for:)"))]
-    pub fn ignore_modifier_keys(&self, session: &NsDraggingSession) -> bool {
-        let _ = session;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.validateMenuItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateMenuItem(_:)"))]
-    pub fn validate_menu_item(&self, menu_item: &NsMenuItem) -> bool {
-        let _ = menu_item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.contentType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentType"))]
-    pub fn content_type(&self) -> Option<NsTextContentType> {
         match self.absent {}
     }
 }

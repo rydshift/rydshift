@@ -3,228 +3,194 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsScrollView {
-    /// `AppKit.NSScrollView.reflectScrolledClipView(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reflectScrolledClipView(_:)"))]
-    pub fn reflect_scrolled_clip_view(&self, c_view: &NsClipView) {
-        let _ = c_view;
-        match self.absent {}
+impl NsPrintOperation {
+    /// `AppKit.NSPrintOperation.init(view:printInfo:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:printInfo:)"))]
+    pub fn with_view_print_info(
+        main: MainThread,
+        view: &NsView,
+        print_info: &NsPrintInfo,
+    ) -> NsPrintOperation {
+        let _ = (view, print_info);
+        main.never()
     }
 
-    /// `AppKit.NSScrollView.scrollWheel(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollWheel(with:)"))]
-    pub fn scroll_wheel(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.scrollerStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollerStyle"))]
-    pub fn scroller_style(&self) -> NsScrollerStyle {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrollView.scrollerStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollerStyle", set))]
-    pub fn set_scroller_style(&self, value: NsScrollerStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.scrollerKnobStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollerKnobStyle"))]
-    pub fn scroller_knob_style(&self) -> NsScrollerKnobStyle {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrollView.scrollerKnobStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollerKnobStyle", set))]
-    pub fn set_scroller_knob_style(&self, value: NsScrollerKnobStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.flashScrollers()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "flashScrollers()"))]
-    pub fn flash_scrollers(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.horizontalScrollElasticity`.
+    /// `AppKit.NSPrintOperation.pdfOperation(with:inside:to:printInfo:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "horizontalScrollElasticity")
+        rydshift_tool::apple(static_method = "pdfOperation(with:inside:to:printInfo:)")
     )]
-    pub fn horizontal_scroll_elasticity(&self) -> NsScrollViewElasticity {
-        match self.absent {}
+    pub fn pdf_operation_with_inside_to_print_info(
+        main: MainThread,
+        view: &NsView,
+        rect: CgRect,
+        data: &NsMutableData,
+        print_info: &NsPrintInfo,
+    ) -> NsPrintOperation {
+        let _ = (view, rect, data, print_info);
+        main.never()
     }
 
-    /// Sets `AppKit.NSScrollView.horizontalScrollElasticity`.
+    /// `AppKit.NSPrintOperation.pdfOperation(with:inside:toPath:printInfo:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "horizontalScrollElasticity", set)
+        rydshift_tool::apple(static_method = "pdfOperation(with:inside:toPath:printInfo:)")
     )]
-    pub fn set_horizontal_scroll_elasticity(&self, value: NsScrollViewElasticity) {
-        let _ = value;
-        match self.absent {}
+    pub fn pdf_operation_with_inside_to_path_print_info(
+        main: MainThread,
+        view: &NsView,
+        rect: CgRect,
+        path: &str,
+        print_info: &NsPrintInfo,
+    ) -> NsPrintOperation {
+        let _ = (view, rect, path, print_info);
+        main.never()
     }
 
-    /// `AppKit.NSScrollView.verticalScrollElasticity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "verticalScrollElasticity"))]
-    pub fn vertical_scroll_elasticity(&self) -> NsScrollViewElasticity {
-        match self.absent {}
+    /// `AppKit.NSPrintOperation.epsOperation(with:inside:to:printInfo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "epsOperation(with:inside:to:printInfo:)")
+    )]
+    pub fn eps_operation_with_inside_to_print_info(
+        main: MainThread,
+        view: &NsView,
+        rect: CgRect,
+        data: &NsMutableData,
+        print_info: &NsPrintInfo,
+    ) -> NsPrintOperation {
+        let _ = (view, rect, data, print_info);
+        main.never()
+    }
+
+    /// `AppKit.NSPrintOperation.epsOperation(with:inside:toPath:printInfo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "epsOperation(with:inside:toPath:printInfo:)")
+    )]
+    pub fn eps_operation_with_inside_to_path_print_info(
+        main: MainThread,
+        view: &NsView,
+        rect: CgRect,
+        path: &str,
+        print_info: &NsPrintInfo,
+    ) -> NsPrintOperation {
+        let _ = (view, rect, path, print_info);
+        main.never()
+    }
+
+    /// `AppKit.NSPrintOperation.init(view:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
+    pub fn with_view(main: MainThread, view: &NsView) -> NsPrintOperation {
+        let _ = view;
+        main.never()
+    }
+
+    /// `AppKit.NSPrintOperation.pdfOperation(with:inside:to:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "pdfOperation(with:inside:to:)")
+    )]
+    pub fn pdf_operation_with_inside_to(
+        main: MainThread,
+        view: &NsView,
+        rect: CgRect,
+        data: &NsMutableData,
+    ) -> NsPrintOperation {
+        let _ = (view, rect, data);
+        main.never()
+    }
+
+    /// `AppKit.NSPrintOperation.epsOperation(with:inside:to:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "epsOperation(with:inside:to:)")
+    )]
+    pub fn eps_operation_with_inside_to(
+        main: MainThread,
+        view: &NsView,
+        rect: CgRect,
+        data: Option<&NsMutableData>,
+    ) -> NsPrintOperation {
+        let _ = (view, rect, data);
+        main.never()
+    }
+
+    /// `AppKit.NSPrintOperation.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
+    pub fn current(main: MainThread) -> Option<NsPrintOperation> {
+        main.never()
+    }
+
+    /// Sets `AppKit.NSPrintOperation.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current", set))]
+    pub fn set_current(main: MainThread, value: Option<&NsPrintOperation>) {
+        let _ = value;
+        main.never()
     }
 }
 
-impl NsScrollView {
-    /// Sets `AppKit.NSScrollView.verticalScrollElasticity`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "verticalScrollElasticity", set)
-    )]
-    pub fn set_vertical_scroll_elasticity(&self, value: NsScrollViewElasticity) {
+impl NsPrintOperation {
+    /// `AppKit.NSPrintOperation.isCopyingOperation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCopyingOperation"))]
+    pub fn is_copying_operation(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintOperation.preferredRenderingQuality`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredRenderingQuality"))]
+    pub fn preferred_rendering_quality(&self) -> NsPrintOperationRenderingQuality {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintOperation.jobTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "jobTitle"))]
+    pub fn job_title(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPrintOperation.jobTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "jobTitle", set))]
+    pub fn set_job_title(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.usesPredominantAxisScrolling`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "usesPredominantAxisScrolling")
-    )]
-    pub fn uses_predominant_axis_scrolling(&self) -> bool {
+    /// `AppKit.NSPrintOperation.showsPrintPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsPrintPanel"))]
+    pub fn shows_print_panel(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrollView.usesPredominantAxisScrolling`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "usesPredominantAxisScrolling", set)
-    )]
-    pub fn set_uses_predominant_axis_scrolling(&self, value: bool) {
+    /// Sets `AppKit.NSPrintOperation.showsPrintPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsPrintPanel", set))]
+    pub fn set_shows_print_panel(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.allowsMagnification`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMagnification"))]
-    pub fn allows_magnification(&self) -> bool {
+    /// `AppKit.NSPrintOperation.showsProgressPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsProgressPanel"))]
+    pub fn shows_progress_panel(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrollView.allowsMagnification`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMagnification", set))]
-    pub fn set_allows_magnification(&self, value: bool) {
+    /// Sets `AppKit.NSPrintOperation.showsProgressPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsProgressPanel", set))]
+    pub fn set_shows_progress_panel(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.magnification`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnification"))]
-    pub fn magnification(&self) -> f64 {
+    /// `AppKit.NSPrintOperation.printPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printPanel"))]
+    pub fn print_panel(&self) -> NsPrintPanel {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrollView.magnification`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnification", set))]
-    pub fn set_magnification(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.maxMagnification`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxMagnification"))]
-    pub fn max_magnification(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrollView.maxMagnification`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxMagnification", set))]
-    pub fn set_max_magnification(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.minMagnification`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minMagnification"))]
-    pub fn min_magnification(&self) -> f64 {
-        match self.absent {}
-    }
-}
-
-impl NsScrollView {
-    /// Sets `AppKit.NSScrollView.minMagnification`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minMagnification", set))]
-    pub fn set_min_magnification(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.magnify(toFit:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "magnify(toFit:)"))]
-    pub fn magnify(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.setMagnification(_:centeredAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setMagnification(_:centeredAt:)")
-    )]
-    pub fn set_magnification_centered_at(&self, magnification: f64, point: CgPoint) {
-        let _ = (magnification, point);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.addFloatingSubview(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addFloatingSubview(_:for:)"))]
-    pub fn add_floating_subview(&self, view: &NsView, axis: NsEventGestureAxis) {
-        let _ = (view, axis);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.automaticallyAdjustsContentInsets`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyAdjustsContentInsets")
-    )]
-    pub fn automatically_adjusts_content_insets(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrollView.automaticallyAdjustsContentInsets`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyAdjustsContentInsets", set)
-    )]
-    pub fn set_automatically_adjusts_content_insets(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.contentInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInsets"))]
-    pub fn content_insets(&self) -> NsEdgeInsets {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrollView.contentInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInsets", set))]
-    pub fn set_content_insets(&self, value: NsEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.scrollerInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollerInsets"))]
-    pub fn scroller_insets(&self) -> NsEdgeInsets {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrollView.scrollerInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollerInsets", set))]
-    pub fn set_scroller_insets(&self, value: NsEdgeInsets) {
+    /// Sets `AppKit.NSPrintOperation.printPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printPanel", set))]
+    pub fn set_print_panel(&self, value: &NsPrintPanel) {
         let _ = value;
         match self.absent {}
     }

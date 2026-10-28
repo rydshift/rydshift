@@ -3,185 +3,241 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiFont {
-    /// `UIKit.UIFont.preferredFont(forTextStyle:)`.
+impl UiDocument {
+    /// `UIKit.UIDocument.userActivity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity"))]
+    pub fn user_activity(&self) -> Option<NsUserActivity> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocument.userActivity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity", set))]
+    pub fn set_user_activity(&self, value: Option<&NsUserActivity>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.updateUserActivityState(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateUserActivityState(_:)"))]
+    pub fn update_user_activity_state(&self, user_activity: &NsUserActivity) {
+        let _ = user_activity;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.restoreUserActivityState(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "preferredFont(forTextStyle:)")
+        rydshift_tool::apple(method = "restoreUserActivityState(_:)")
     )]
-    pub fn preferred_font_for_text_style(platform: Platform, style: &UiFontTextStyle) -> UiFont {
-        let _ = style;
+    pub fn restore_user_activity_state(&self, user_activity: &NsUserActivity) {
+        let _ = user_activity;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.userActivityURLKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userActivityURLKey"))]
+    pub fn user_activity_url_key(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `UIKit.UIFont.preferredFont(forTextStyle:compatibleWith:)`.
+    /// `UIKit.UIDocument.stateChangedNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "preferredFont(forTextStyle:compatibleWith:)")
+        rydshift_tool::apple(static_property = "stateChangedNotification")
     )]
-    pub fn preferred_font_for_text_style_compatible_with(
+    pub fn state_changed_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIDocument.didMoveToWritableLocationNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "didMoveToWritableLocationNotification",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn did_move_to_writable_location_notification(
         platform: Platform,
-        style: &UiFontTextStyle,
-        trait_collection: Option<&UiTraitCollection>,
-    ) -> UiFont {
-        let _ = (style, trait_collection);
+        since: SinceIos26_0Catalyst26_0,
+    ) -> NsNotificationName {
+        let _ = since;
         platform.never()
     }
 
-    /// `UIKit.UIFont.init(name:size:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:size:)"))]
-    pub fn with_name_size(platform: Platform, font_name: &str, font_size: f64) -> Option<UiFont> {
-        let _ = (font_name, font_size);
-        platform.never()
-    }
-
-    /// `UIKit.UIFont.familyNames`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "familyNames"))]
-    pub fn family_names(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `UIKit.UIFont.fontNames(forFamilyName:)`.
+    /// `UIKit.UIDocument.didMoveToWritableLocationOldURLKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "fontNames(forFamilyName:)")
+        rydshift_tool::apple(
+            static_property = "didMoveToWritableLocationOldURLKey",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn font_names(platform: Platform, family_name: &str) -> Vec<String> {
-        let _ = family_name;
-        platform.never()
-    }
-
-    /// `UIKit.UIFont.systemFont(ofSize:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "systemFont(ofSize:)"))]
-    pub fn system_font_of_size(platform: Platform, font_size: f64) -> UiFont {
-        let _ = font_size;
-        platform.never()
-    }
-
-    /// `UIKit.UIFont.boldSystemFont(ofSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "boldSystemFont(ofSize:)")
-    )]
-    pub fn bold_system_font(platform: Platform, font_size: f64) -> UiFont {
-        let _ = font_size;
-        platform.never()
-    }
-
-    /// `UIKit.UIFont.italicSystemFont(ofSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "italicSystemFont(ofSize:)")
-    )]
-    pub fn italic_system_font(platform: Platform, font_size: f64) -> UiFont {
-        let _ = font_size;
-        platform.never()
-    }
-
-    /// `UIKit.UIFont.systemFont(ofSize:weight:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "systemFont(ofSize:weight:)")
-    )]
-    pub fn system_font_of_size_weight(
+    pub fn did_move_to_writable_location_old_url_key(
         platform: Platform,
-        font_size: f64,
-        weight: &UiFontWeight,
-    ) -> UiFont {
-        let _ = (font_size, weight);
+        since: SinceIos26_0Catalyst26_0,
+    ) -> String {
+        let _ = since;
         platform.never()
     }
 
-    /// `UIKit.UIFont.monospacedDigitSystemFont(ofSize:weight:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "monospacedDigitSystemFont(ofSize:weight:)")
-    )]
-    pub fn monospaced_digit_system_font(
-        platform: Platform,
-        font_size: f64,
-        weight: &UiFontWeight,
-    ) -> UiFont {
-        let _ = (font_size, weight);
+    /// `UIKit.UIDocument.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiDocument {
         platform.never()
+    }
+
+    /// `UIKit.UIDocument.presentedItemURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentedItemURL"))]
+    pub fn presented_item_url(&self) -> Option<Url> {
+        match self.absent {}
     }
 }
 
-impl UiFont {
-    /// `UIKit.UIFont.systemFont(ofSize:weight:width:)`.
+impl UiDocument {
+    /// `UIKit.UIDocument.presentedItemOperationQueue`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "systemFont(ofSize:weight:width:)")
+        rydshift_tool::apple(property = "presentedItemOperationQueue")
     )]
-    pub fn system_font_of_size_weight_width(
-        platform: Platform,
-        font_size: f64,
-        weight: &UiFontWeight,
-        width: &UiFontWidth,
-    ) -> UiFont {
-        let _ = (font_size, weight, width);
-        platform.never()
+    pub fn presented_item_operation_queue(&self) -> OperationQueue {
+        match self.absent {}
     }
 
-    /// `UIKit.UIFont.monospacedSystemFont(ofSize:weight:)`.
+    /// `UIKit.UIDocument.presentedItemDidMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidMove(to:)"))]
+    pub fn presented_item_did_move(&self, new_url: &Url) {
+        let _ = new_url;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.presentedItemDidChange()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidChange()"))]
+    pub fn presented_item_did_change(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.presentedItemDidGain(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidGain(_:)"))]
+    pub fn presented_item_did_gain(&self, version: &NsFileVersion) {
+        let _ = version;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.presentedItemDidLose(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidLose(_:)"))]
+    pub fn presented_item_did_lose(&self, version: &NsFileVersion) {
+        let _ = version;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocument.presentedItemDidResolveConflict(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "monospacedSystemFont(ofSize:weight:)")
+        rydshift_tool::apple(method = "presentedItemDidResolveConflict(_:)")
     )]
-    pub fn monospaced_system_font(
-        platform: Platform,
-        font_size: f64,
-        weight: &UiFontWeight,
-    ) -> UiFont {
-        let _ = (font_size, weight);
-        platform.never()
-    }
-
-    /// `UIKit.UIFont.familyName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "familyName"))]
-    pub fn family_name(&self) -> String {
+    pub fn presented_item_did_resolve_conflict(&self, version: &NsFileVersion) {
+        let _ = version;
         match self.absent {}
     }
 
-    /// `UIKit.UIFont.fontName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fontName"))]
-    pub fn font_name(&self) -> String {
+    /// `UIKit.UIDocument.presentedSubitemDidAppear(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentedSubitemDidAppear(at:)")
+    )]
+    pub fn presented_subitem_did_appear(&self, url: &Url) {
+        let _ = url;
         match self.absent {}
     }
 
-    /// `UIKit.UIFont.pointSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pointSize"))]
-    pub fn point_size(&self) -> f64 {
+    /// `UIKit.UIDocument.presentedSubitem(at:didMoveTo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentedSubitem(at:didMoveTo:)")
+    )]
+    pub fn presented_subitem_at_did_move_to(&self, old_url: &Url, new_url: &Url) {
+        let _ = (old_url, new_url);
         match self.absent {}
     }
 
-    /// `UIKit.UIFont.ascender`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ascender"))]
-    pub fn ascender(&self) -> f64 {
+    /// `UIKit.UIDocument.presentedSubitemDidChange(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentedSubitemDidChange(at:)")
+    )]
+    pub fn presented_subitem_did_change(&self, url: &Url) {
+        let _ = url;
         match self.absent {}
     }
 
-    /// `UIKit.UIFont.descender`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "descender"))]
-    pub fn descender(&self) -> f64 {
+    /// `UIKit.UIDocument.presentedSubitem(at:didGain:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentedSubitem(at:didGain:)")
+    )]
+    pub fn presented_subitem_at_did_gain(&self, url: &Url, version: &NsFileVersion) {
+        let _ = (url, version);
+        match self.absent {}
+    }
+}
+
+impl UiDocument {
+    /// `UIKit.UIDocument.presentedSubitem(at:didLose:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentedSubitem(at:didLose:)")
+    )]
+    pub fn presented_subitem_at_did_lose(&self, url: &Url, version: &NsFileVersion) {
+        let _ = (url, version);
         match self.absent {}
     }
 
-    /// `UIKit.UIFont.capHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capHeight"))]
-    pub fn cap_height(&self) -> f64 {
+    /// `UIKit.UIDocument.presentedSubitem(at:didResolve:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentedSubitem(at:didResolve:)")
+    )]
+    pub fn presented_subitem_at_did_resolve(&self, url: &Url, version: &NsFileVersion) {
+        let _ = (url, version);
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIDocumentBrowserAction`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIDocumentBrowserAction")
+)]
+pub struct UiDocumentBrowserAction {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiDocumentBrowserAction {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiDocumentBrowserAction {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIFont.xHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "xHeight"))]
-    pub fn x_height(&self) -> f64 {
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UIDocumentBrowserAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiDocumentBrowserAction> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIFont.lineHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineHeight"))]
-    pub fn line_height(&self) -> f64 {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiDocumentBrowserAction) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

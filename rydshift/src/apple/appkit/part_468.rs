@@ -3,259 +3,187 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsView {
-    /// `AppKit.NSView.rulerView(_:didAdd:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didAdd:)"))]
-    pub fn ruler_view_did_add(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
-        let _ = (ruler, marker);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.rulerView(_:handleMouseDownWith:)`.
+impl NsTextView {
+    /// `AppKit.NSTextView.stronglyReferencesTextStorage`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "rulerView(_:handleMouseDownWith:)")
+        rydshift_tool::apple(static_property = "stronglyReferencesTextStorage")
     )]
-    pub fn ruler_view_handle_mouse_down_with(&self, ruler: &NsRulerView, event: &NsEvent) {
-        let _ = (ruler, event);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.rulerView(_:willSetClientView:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "rulerView(_:willSetClientView:)")
-    )]
-    pub fn ruler_view_will_set_client_view(&self, ruler: &NsRulerView, new_client: &NsView) {
-        let _ = (ruler, new_client);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.rulerView(_:locationFor:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:locationFor:)"))]
-    pub fn ruler_view_location_for(&self, ruler: &NsRulerView, point: CgPoint) -> f64 {
-        let _ = (ruler, point);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.rulerView(_:pointForLocation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "rulerView(_:pointForLocation:)")
-    )]
-    pub fn ruler_view_point_for_location(&self, ruler: &NsRulerView, point: f64) -> CgPoint {
-        let _ = (ruler, point);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsView {
+    pub fn strongly_references_text_storage(main: MainThread) -> bool {
         main.never()
     }
 
-    /// `AppKit.NSView.accessibilityLayoutPoint(forScreenPoint:)`.
+    /// `AppKit.NSTextView.performValidatedReplacement(in:with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutPoint(forScreenPoint:)")
+        rydshift_tool::apple(method = "performValidatedReplacement(in:with:)")
     )]
-    pub fn accessibility_layout_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
+    pub fn perform_validated_replacement(
+        &self,
+        range: NsRange,
+        attributed_string: &NsAttributedString,
+    ) -> bool {
+        let _ = (range, attributed_string);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityLayoutSize(forScreenSize:)`.
+    /// `AppKit.NSTextView.usesAdaptiveColorMappingForDarkAppearance`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutSize(forScreenSize:)")
+        rydshift_tool::apple(property = "usesAdaptiveColorMappingForDarkAppearance")
     )]
-    pub fn accessibility_layout_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
+    pub fn uses_adaptive_color_mapping_for_dark_appearance(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityScreenPoint(forLayoutPoint:)`.
+    /// Sets `AppKit.NSTextView.usesAdaptiveColorMappingForDarkAppearance`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenPoint(forLayoutPoint:)")
+        rydshift_tool::apple(property = "usesAdaptiveColorMappingForDarkAppearance", set)
     )]
-    pub fn accessibility_screen_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
+    pub fn set_uses_adaptive_color_mapping_for_dark_appearance(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityScreenSize(forLayoutSize:)`.
+    /// `AppKit.NSTextView.complete(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "complete(_:)"))]
+    pub fn complete(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.rangeForUserCompletion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeForUserCompletion"))]
+    pub fn range_for_user_completion(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.insertCompletion(_:forPartialWordRange:movement:isFinal:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenSize(forLayoutSize:)")
+        rydshift_tool::apple(method = "insertCompletion(_:forPartialWordRange:movement:isFinal:)")
     )]
-    pub fn accessibility_screen_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
+    pub fn insert_completion(&self, word: &str, char_range: NsRange, movement: isize, flag: bool) {
+        let _ = (word, char_range, movement, flag);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.writablePasteboardTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writablePasteboardTypes"))]
+    pub fn writable_pasteboard_types(&self) -> Vec<NsPasteboardPasteboardType> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.writeSelection(to:type:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writeSelection(to:type:)"))]
+    pub fn write_selection_to_type(
+        &self,
+        pboard: &NsPasteboard,
+        type_: &NsPasteboardPasteboardType,
+    ) -> bool {
+        let _ = (pboard, type_);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.writeSelection(to:types:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writeSelection(to:types:)"))]
+    pub fn write_selection_to_types(
+        &self,
+        pboard: &NsPasteboard,
+        types: &[&NsPasteboardPasteboardType],
+    ) -> bool {
+        let _ = (pboard, types);
         match self.absent {}
     }
 }
 
-impl NsView {
-    /// `AppKit.NSView.accessibilityAttributedString(for:)`.
+impl NsTextView {
+    /// `AppKit.NSTextView.readablePasteboardTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "readablePasteboardTypes"))]
+    pub fn readable_pasteboard_types(&self) -> Vec<NsPasteboardPasteboardType> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.preferredPasteboardType(from:restrictedToTypesFrom:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
+        rydshift_tool::apple(method = "preferredPasteboardType(from:restrictedToTypesFrom:)")
     )]
-    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
-        let _ = range;
+    pub fn preferred_pasteboard_type(
+        &self,
+        available_types: &[&NsPasteboardPasteboardType],
+        allowed_types: Option<&[&NsPasteboardPasteboardType]>,
+    ) -> Option<NsPasteboardPasteboardType> {
+        let _ = (available_types, allowed_types);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityRange(forLine:)`.
+    /// `AppKit.NSTextView.readSelection(from:type:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "readSelection(from:type:)"))]
+    pub fn read_selection_from_type(
+        &self,
+        pboard: &NsPasteboard,
+        type_: &NsPasteboardPasteboardType,
+    ) -> bool {
+        let _ = (pboard, type_);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.readSelection(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "readSelection(from:)"))]
+    pub fn read_selection_from(&self, pboard: &NsPasteboard) -> bool {
+        let _ = pboard;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.registerForServices()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
+        rydshift_tool::apple(static_method = "registerForServices()")
     )]
-    pub fn accessibility_range_for_line(&self, line: isize) -> NsRange {
-        let _ = line;
+    pub fn register_for_services(main: MainThread) {
+        main.never()
+    }
+
+    /// `AppKit.NSTextView.pasteAsPlainText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAsPlainText(_:)"))]
+    pub fn paste_as_plain_text(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityString(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
-    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
-        let _ = range;
+    /// `AppKit.NSTextView.pasteAsRichText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAsRichText(_:)"))]
+    pub fn paste_as_rich_text(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityRange(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRange(for:)"))]
-    pub fn accessibility_range_for(&self, point: CgPoint) -> NsRange {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityFrame(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
-    pub fn accessibility_frame_for(&self, range: NsRange) -> CgRect {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityRTF(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRTF(for:)"))]
-    pub fn accessibility_rtf(&self, range: NsRange) -> Option<Vec<u8>> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityStyleRange(for:)`.
+    /// `AppKit.NSTextView.dragSelection(with:offset:slideBack:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityStyleRange(for:)")
+        rydshift_tool::apple(method = "dragSelection(with:offset:slideBack:)")
     )]
-    pub fn accessibility_style_range(&self, index: isize) -> NsRange {
-        let _ = index;
+    pub fn drag_selection(&self, event: &NsEvent, mouse_offset: CgSize, slide_back: bool) -> bool {
+        let _ = (event, mouse_offset, slide_back);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityLine(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLine(for:)"))]
-    pub fn accessibility_line(&self, index: isize) -> isize {
-        let _ = index;
+    /// `AppKit.NSTextView.acceptableDragTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptableDragTypes"))]
+    pub fn acceptable_drag_types(&self) -> Vec<NsPasteboardPasteboardType> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityPerformCancel()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformCancel()")
-    )]
-    pub fn accessibility_perform_cancel(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformConfirm()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformConfirm()")
-    )]
-    pub fn accessibility_perform_confirm(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl NsView {
-    /// `AppKit.NSView.accessibilityPerformDecrement()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformDecrement()")
-    )]
-    pub fn accessibility_perform_decrement(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformDelete()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformDelete()")
-    )]
-    pub fn accessibility_perform_delete(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformIncrement()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformIncrement()")
-    )]
-    pub fn accessibility_perform_increment(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformPick()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformPick()"))]
-    pub fn accessibility_perform_pick(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformPress()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformPress()"))]
-    pub fn accessibility_perform_press(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformRaise()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformRaise()"))]
-    pub fn accessibility_perform_raise(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformShowAlternateUI()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformShowAlternateUI()")
-    )]
-    pub fn accessibility_perform_show_alternate_ui(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformShowDefaultUI()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformShowDefaultUI()")
-    )]
-    pub fn accessibility_perform_show_default_ui(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformShowMenu()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformShowMenu()")
-    )]
-    pub fn accessibility_perform_show_menu(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.isAccessibilityElement()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityElement()"))]
-    pub fn is_accessibility_element(&self) -> bool {
+    /// `AppKit.NSTextView.dragOperation(for:type:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dragOperation(for:type:)"))]
+    pub fn drag_operation(
+        &self,
+        drag_info: &AnyNsDraggingInfo,
+        type_: &NsPasteboardPasteboardType,
+    ) -> NsDragOperation {
+        let _ = (drag_info, type_);
         match self.absent {}
     }
 }

@@ -10,7 +10,7 @@ use crate::apple::core_graphics::{
     CgColor, CgColorSpace, CgContext, CgEvent, CgImage, CgPath, CgPoint, CgRect, CgSize,
 };
 use crate::apple::foundation::{
-    AffineTransform, AttributeScopesFoundationAttributes, AttributedString,
+    AffineTransform, AnyNsCopying, AttributeScopesFoundationAttributes, AttributedString,
     AttributedStringMarkdownParsingOptions, Bundle, Calendar, CharacterSet, CocoaError,
     CocoaErrorCode, ComparisonResult, Date, FileManager, FileWrapper, Formatter, IndexPath,
     IndexSet, Locale, Notification, NotificationCenter, NsAffineTransform, NsAppleEventDescriptor,
@@ -23,7 +23,7 @@ use crate::apple::foundation::{
     NsString, NsTextCheckingResult, NsUserActivity, NsValue, Nsurl, OperationQueue, Progress,
     RunLoopMode, TimeZone, UndoManager, Url, UrlResourceValues, UserDefaults,
 };
-use crate::apple::host::{Absent, Error, MainThread, Platform};
+use crate::apple::host::{Absent, Error, MainThread, Platform, optional_requirement};
 
 include!("includes_1.rs");
 include!("includes_2.rs");

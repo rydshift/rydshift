@@ -3,234 +3,251 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsLayoutManager {
-    /// `AppKit.NSLayoutManager.setBoundsRect(_:for:glyphRange:)`.
+impl NsImage {
+    /// `AppKit.NSImage.userAccountsName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userAccountsName"))]
+    pub fn user_accounts_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.preferencesGeneralName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setBoundsRect(_:for:glyphRange:)")
+        rydshift_tool::apple(static_property = "preferencesGeneralName")
     )]
-    pub fn set_bounds_rect(&self, rect: CgRect, block: &NsTextBlock, glyph_range: NsRange) {
-        let _ = (rect, block, glyph_range);
-        match self.absent {}
+    pub fn preferences_general_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.layoutRect(for:glyphRange:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutRect(for:glyphRange:)"))]
-    pub fn layout_rect(&self, block: &NsTextBlock, glyph_range: NsRange) -> CgRect {
-        let _ = (block, glyph_range);
-        match self.absent {}
+    /// `AppKit.NSImage.advancedName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "advancedName"))]
+    pub fn advanced_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.boundsRect(for:glyphRange:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "boundsRect(for:glyphRange:)"))]
-    pub fn bounds_rect(&self, block: &NsTextBlock, glyph_range: NsRange) -> CgRect {
-        let _ = (block, glyph_range);
-        match self.absent {}
+    /// `AppKit.NSImage.infoName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "infoName"))]
+    pub fn info_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.removeTemporaryAttribute(_:forCharacterRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "removeTemporaryAttribute(_:forCharacterRange:)")
-    )]
-    pub fn remove_temporary_attribute(
-        &self,
-        attr_name: &NsAttributedStringKey,
-        char_range: NsRange,
-    ) {
-        let _ = (attr_name, char_range);
-        match self.absent {}
+    /// `AppKit.NSImage.fontPanelName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fontPanelName"))]
+    pub fn font_panel_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.addTemporaryAttribute(_:value:forCharacterRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addTemporaryAttribute(_:value:forCharacterRange:)")
-    )]
-    pub fn add_temporary_attribute(
-        &self,
-        attr_name: &NsAttributedStringKey,
-        value: &NsObject,
-        char_range: NsRange,
-    ) {
-        let _ = (attr_name, value, char_range);
-        match self.absent {}
+    /// `AppKit.NSImage.colorPanelName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "colorPanelName"))]
+    pub fn color_panel_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.defaultLineHeight(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "defaultLineHeight(for:)"))]
-    pub fn default_line_height(&self, the_font: &NsFont) -> f64 {
-        let _ = the_font;
-        match self.absent {}
+    /// `AppKit.NSImage.userName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userName"))]
+    pub fn user_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.defaultBaselineOffset(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "defaultBaselineOffset(for:)"))]
-    pub fn default_baseline_offset(&self, the_font: &NsFont) -> f64 {
-        let _ = the_font;
-        match self.absent {}
+    /// `AppKit.NSImage.userGroupName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userGroupName"))]
+    pub fn user_group_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.rulerMarkers(for:paragraphStyle:ruler:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "rulerMarkers(for:paragraphStyle:ruler:)")
-    )]
-    pub fn ruler_markers(
-        &self,
-        view: &NsTextView,
-        style: &NsParagraphStyle,
-        ruler: &NsRulerView,
-    ) -> Vec<NsRulerMarker> {
-        let _ = (view, style, ruler);
-        match self.absent {}
+    /// `AppKit.NSImage.everyoneName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "everyoneName"))]
+    pub fn everyone_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.rulerAccessoryView(for:paragraphStyle:ruler:enabled:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "rulerAccessoryView(for:paragraphStyle:ruler:enabled:)")
-    )]
-    pub fn ruler_accessory_view(
-        &self,
-        view: &NsTextView,
-        style: &NsParagraphStyle,
-        ruler: &NsRulerView,
-        is_enabled: bool,
-    ) -> Option<NsView> {
-        let _ = (view, style, ruler, is_enabled);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.layoutManagerOwnsFirstResponder(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "layoutManagerOwnsFirstResponder(in:)")
-    )]
-    pub fn layout_manager_owns_first_responder(&self, window: &NsWindow) -> bool {
-        let _ = window;
-        match self.absent {}
-    }
-}
-
-impl NsLayoutManager {
-    /// `AppKit.NSLayoutManager.firstTextView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstTextView"))]
-    pub fn first_text_view(&self) -> Option<NsTextView> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.textViewForBeginningOfSelection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "textViewForBeginningOfSelection")
-    )]
-    pub fn text_view_for_beginning_of_selection(&self) -> Option<NsTextView> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.glyphGenerator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "glyphGenerator"))]
-    pub fn glyph_generator(&self) -> NsGlyphGenerator {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLayoutManager.glyphGenerator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "glyphGenerator", set))]
-    pub fn set_glyph_generator(&self, value: &NsGlyphGenerator) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.attributedString()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedString()"))]
-    pub fn attributed_string(&self) -> NsAttributedString {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.layoutOptions()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutOptions()"))]
-    pub fn layout_options(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
+    /// `AppKit.NSImage.userGuestName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userGuestName"))]
+    pub fn user_guest_name(platform: Platform) -> String {
         platform.never()
     }
 }
 
-/// `AppKit.NSLayoutManager.ControlCharacterAction`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSLayoutManager.ControlCharacterAction")
-)]
-pub struct NsLayoutManagerControlCharacterAction {
-    pub(crate) absent: Absent,
+impl NsImage {
+    /// `AppKit.NSImage.menuOnStateTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "menuOnStateTemplateName")
+    )]
+    pub fn menu_on_state_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.menuMixedStateTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "menuMixedStateTemplateName")
+    )]
+    pub fn menu_mixed_state_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.applicationIconName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "applicationIconName")
+    )]
+    pub fn application_icon_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarAddDetailTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarAddDetailTemplateName")
+    )]
+    pub fn touch_bar_add_detail_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarAddTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarAddTemplateName")
+    )]
+    pub fn touch_bar_add_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarAlarmTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarAlarmTemplateName")
+    )]
+    pub fn touch_bar_alarm_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarAudioInputMuteTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarAudioInputMuteTemplateName")
+    )]
+    pub fn touch_bar_audio_input_mute_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarAudioInputTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarAudioInputTemplateName")
+    )]
+    pub fn touch_bar_audio_input_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarAudioOutputMuteTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarAudioOutputMuteTemplateName")
+    )]
+    pub fn touch_bar_audio_output_mute_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarAudioOutputVolumeHighTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarAudioOutputVolumeHighTemplateName")
+    )]
+    pub fn touch_bar_audio_output_volume_high_template_name(platform: Platform) -> String {
+        platform.never()
+    }
 }
 
-impl Clone for NsLayoutManagerControlCharacterAction {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsLayoutManagerControlCharacterAction {
-    /// `AppKit.NSLayoutManager.ControlCharacterAction.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(
-        platform: Platform,
-        raw_value: isize,
-    ) -> NsLayoutManagerControlCharacterAction {
-        let _ = raw_value;
+impl NsImage {
+    /// `AppKit.NSImage.touchBarAudioOutputVolumeLowTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarAudioOutputVolumeLowTemplateName")
+    )]
+    pub fn touch_bar_audio_output_volume_low_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.ControlCharacterAction.zeroAdvancement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zeroAdvancement"))]
-    pub fn zero_advancement(platform: Platform) -> NsLayoutManagerControlCharacterAction {
+    /// `AppKit.NSImage.touchBarAudioOutputVolumeMediumTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarAudioOutputVolumeMediumTemplateName")
+    )]
+    pub fn touch_bar_audio_output_volume_medium_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.ControlCharacterAction.whitespace`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "whitespace"))]
-    pub fn whitespace(platform: Platform) -> NsLayoutManagerControlCharacterAction {
+    /// `AppKit.NSImage.touchBarAudioOutputVolumeOffTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarAudioOutputVolumeOffTemplateName")
+    )]
+    pub fn touch_bar_audio_output_volume_off_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.ControlCharacterAction.horizontalTab`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "horizontalTab"))]
-    pub fn horizontal_tab(platform: Platform) -> NsLayoutManagerControlCharacterAction {
+    /// `AppKit.NSImage.touchBarBookmarksTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarBookmarksTemplateName")
+    )]
+    pub fn touch_bar_bookmarks_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.ControlCharacterAction.lineBreak`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lineBreak"))]
-    pub fn line_break(platform: Platform) -> NsLayoutManagerControlCharacterAction {
+    /// `AppKit.NSImage.touchBarColorPickerFillName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarColorPickerFillName")
+    )]
+    pub fn touch_bar_color_picker_fill_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.ControlCharacterAction.paragraphBreak`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "paragraphBreak"))]
-    pub fn paragraph_break(platform: Platform) -> NsLayoutManagerControlCharacterAction {
+    /// `AppKit.NSImage.touchBarColorPickerFontName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarColorPickerFontName")
+    )]
+    pub fn touch_bar_color_picker_font_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.ControlCharacterAction.containerBreak`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "containerBreak"))]
-    pub fn container_break(platform: Platform) -> NsLayoutManagerControlCharacterAction {
+    /// `AppKit.NSImage.touchBarColorPickerStrokeName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarColorPickerStrokeName")
+    )]
+    pub fn touch_bar_color_picker_stroke_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarCommunicationAudioTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarCommunicationAudioTemplateName")
+    )]
+    pub fn touch_bar_communication_audio_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarCommunicationVideoTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarCommunicationVideoTemplateName")
+    )]
+    pub fn touch_bar_communication_video_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarComposeTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarComposeTemplateName")
+    )]
+    pub fn touch_bar_compose_template_name(platform: Platform) -> String {
         platform.never()
     }
 }

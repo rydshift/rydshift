@@ -64,17 +64,22 @@ impl UiSceneError {
 }
 
 /// `UIKit.UISceneError.Code`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UISceneError.Code"))]
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UISceneError.Code"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiSceneErrorCode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "multipleScenesNotSupported"))]
-    MultipleScenesNotSupported,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "requestDenied"))]
-    RequestDenied,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "geometryRequestUnsupported"))]
-    GeometryRequestUnsupported,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "geometryRequestDenied"))]
-    GeometryRequestDenied,
+pub struct UiSceneErrorCode(pub isize);
+
+impl UiSceneErrorCode {
+    /// `UIKit.UISceneError.Code.multipleScenesNotSupported`.
+    pub const MULTIPLE_SCENES_NOT_SUPPORTED: UiSceneErrorCode = UiSceneErrorCode(0);
+
+    /// `UIKit.UISceneError.Code.requestDenied`.
+    pub const REQUEST_DENIED: UiSceneErrorCode = UiSceneErrorCode(1);
+
+    /// `UIKit.UISceneError.Code.geometryRequestUnsupported`.
+    pub const GEOMETRY_REQUEST_UNSUPPORTED: UiSceneErrorCode = UiSceneErrorCode(100);
+
+    /// `UIKit.UISceneError.Code.geometryRequestDenied`.
+    pub const GEOMETRY_REQUEST_DENIED: UiSceneErrorCode = UiSceneErrorCode(101);
 }
 
 /// `UIKit.UIScene.OpenExternalURLOptions`.

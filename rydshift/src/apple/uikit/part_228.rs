@@ -3,176 +3,124 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPageControl {
-    /// `UIKit.UIPageControl.init(frame:primaryAction:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
-    pub fn with_frame_primary_action(
-        main: MainThread,
-        frame: CgRect,
-        primary_action: Option<&UiAction>,
-    ) -> UiPageControl {
-        let _ = (frame, primary_action);
-        main.never()
-    }
+impl UiKeyboardHidUsage {
+    /// `UIKit.UIKeyboardHIDUsage.keyboardErrorRollOver`.
+    pub const KEYBOARD_ERROR_ROLL_OVER: UiKeyboardHidUsage = UiKeyboardHidUsage(1);
 
-    /// `UIKit.UIPageControl.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiPageControl {
-        main.never()
-    }
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardPOSTFail`.
+    pub const KEYBOARD_POST_FAIL: UiKeyboardHidUsage = UiKeyboardHidUsage(2);
 
-/// `UIKit.UIPageControl.BackgroundStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIPageControl.BackgroundStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiPageControlBackgroundStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "prominent"))]
-    Prominent,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "minimal"))]
-    Minimal,
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardErrorUndefined`.
+    pub const KEYBOARD_ERROR_UNDEFINED: UiKeyboardHidUsage = UiKeyboardHidUsage(3);
 
-/// `UIKit.UIPageControl.Direction`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIPageControl.Direction")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiPageControlDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "natural"))]
-    Natural,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leftToRight"))]
-    LeftToRight,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "rightToLeft"))]
-    RightToLeft,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "topToBottom"))]
-    TopToBottom,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottomToTop"))]
-    BottomToTop,
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardA`.
+    pub const KEYBOARD_A: UiKeyboardHidUsage = UiKeyboardHidUsage(4);
 
-/// `UIKit.UIPageControl.InteractionState`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIPageControl.InteractionState")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiPageControlInteractionState {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "discrete"))]
-    Discrete,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "continuous"))]
-    Continuous,
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardB`.
+    pub const KEYBOARD_B: UiKeyboardHidUsage = UiKeyboardHidUsage(5);
 
-/// `UIKit.UIPageControlProgress`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIPageControlProgress"))]
-pub struct UiPageControlProgress {
-    pub(crate) absent: Absent,
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardC`.
+    pub const KEYBOARD_C: UiKeyboardHidUsage = UiKeyboardHidUsage(6);
 
-impl Clone for UiPageControlProgress {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardD`.
+    pub const KEYBOARD_D: UiKeyboardHidUsage = UiKeyboardHidUsage(7);
 
-impl UiPageControlProgress {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardE`.
+    pub const KEYBOARD_E: UiKeyboardHidUsage = UiKeyboardHidUsage(8);
 
-    /// The value, where `object` is a `UIKit.UIPageControlProgress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPageControlProgress> {
-        let _ = object;
-        None
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardF`.
+    pub const KEYBOARD_F: UiKeyboardHidUsage = UiKeyboardHidUsage(9);
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPageControlProgress) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardG`.
+    pub const KEYBOARD_G: UiKeyboardHidUsage = UiKeyboardHidUsage(10);
 
-impl UiPageControlProgress {
-    /// `UIKit.UIPageControlProgress.currentProgress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentProgress"))]
-    pub fn current_progress(&self) -> f32 {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardH`.
+    pub const KEYBOARD_H: UiKeyboardHidUsage = UiKeyboardHidUsage(11);
 
-    /// Sets `UIKit.UIPageControlProgress.currentProgress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentProgress", set))]
-    pub fn set_current_progress(&self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardI`.
+    pub const KEYBOARD_I: UiKeyboardHidUsage = UiKeyboardHidUsage(12);
 
-    /// `UIKit.UIPageControlProgress.isProgressVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isProgressVisible"))]
-    pub fn is_progress_visible(&self) -> bool {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardJ`.
+    pub const KEYBOARD_J: UiKeyboardHidUsage = UiKeyboardHidUsage(13);
 
-    /// `UIKit.UIPageControlProgress.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiPageControlProgress {
-        platform.never()
-    }
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardK`.
+    pub const KEYBOARD_K: UiKeyboardHidUsage = UiKeyboardHidUsage(14);
 
-/// `UIKit.UIPageControlTimerProgress`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIPageControlTimerProgress")
-)]
-pub struct UiPageControlTimerProgress {
-    pub(crate) absent: Absent,
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardL`.
+    pub const KEYBOARD_L: UiKeyboardHidUsage = UiKeyboardHidUsage(15);
 
-impl Clone for UiPageControlTimerProgress {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
+    /// `UIKit.UIKeyboardHIDUsage.keyboardM`.
+    pub const KEYBOARD_M: UiKeyboardHidUsage = UiKeyboardHidUsage(16);
 
-impl UiPageControlTimerProgress {
-    /// The value as a `UIKit.UIPageControlProgress`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_page_control_progress(&self) -> UiPageControlProgress {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardN`.
+    pub const KEYBOARD_N: UiKeyboardHidUsage = UiKeyboardHidUsage(17);
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardO`.
+    pub const KEYBOARD_O: UiKeyboardHidUsage = UiKeyboardHidUsage(18);
 
-    /// The value, where `object` is a `UIKit.UIPageControlTimerProgress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPageControlTimerProgress> {
-        let _ = object;
-        None
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardP`.
+    pub const KEYBOARD_P: UiKeyboardHidUsage = UiKeyboardHidUsage(19);
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPageControlTimerProgress) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
+    /// `UIKit.UIKeyboardHIDUsage.keyboardQ`.
+    pub const KEYBOARD_Q: UiKeyboardHidUsage = UiKeyboardHidUsage(20);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardR`.
+    pub const KEYBOARD_R: UiKeyboardHidUsage = UiKeyboardHidUsage(21);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardS`.
+    pub const KEYBOARD_S: UiKeyboardHidUsage = UiKeyboardHidUsage(22);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardT`.
+    pub const KEYBOARD_T: UiKeyboardHidUsage = UiKeyboardHidUsage(23);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardU`.
+    pub const KEYBOARD_U: UiKeyboardHidUsage = UiKeyboardHidUsage(24);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardV`.
+    pub const KEYBOARD_V: UiKeyboardHidUsage = UiKeyboardHidUsage(25);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardW`.
+    pub const KEYBOARD_W: UiKeyboardHidUsage = UiKeyboardHidUsage(26);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardX`.
+    pub const KEYBOARD_X: UiKeyboardHidUsage = UiKeyboardHidUsage(27);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardY`.
+    pub const KEYBOARD_Y: UiKeyboardHidUsage = UiKeyboardHidUsage(28);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardZ`.
+    pub const KEYBOARD_Z: UiKeyboardHidUsage = UiKeyboardHidUsage(29);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboard1`.
+    pub const KEYBOARD_1: UiKeyboardHidUsage = UiKeyboardHidUsage(30);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboard2`.
+    pub const KEYBOARD_2: UiKeyboardHidUsage = UiKeyboardHidUsage(31);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboard3`.
+    pub const KEYBOARD_3: UiKeyboardHidUsage = UiKeyboardHidUsage(32);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboard4`.
+    pub const KEYBOARD_4: UiKeyboardHidUsage = UiKeyboardHidUsage(33);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboard5`.
+    pub const KEYBOARD_5: UiKeyboardHidUsage = UiKeyboardHidUsage(34);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboard6`.
+    pub const KEYBOARD_6: UiKeyboardHidUsage = UiKeyboardHidUsage(35);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboard7`.
+    pub const KEYBOARD_7: UiKeyboardHidUsage = UiKeyboardHidUsage(36);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboard8`.
+    pub const KEYBOARD_8: UiKeyboardHidUsage = UiKeyboardHidUsage(37);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboard9`.
+    pub const KEYBOARD_9: UiKeyboardHidUsage = UiKeyboardHidUsage(38);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboard0`.
+    pub const KEYBOARD_0: UiKeyboardHidUsage = UiKeyboardHidUsage(39);
+
+    /// `UIKit.UIKeyboardHIDUsage.keyboardReturnOrEnter`.
+    pub const KEYBOARD_RETURN_OR_ENTER: UiKeyboardHidUsage = UiKeyboardHidUsage(40);
 }

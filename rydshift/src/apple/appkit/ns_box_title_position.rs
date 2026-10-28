@@ -4,23 +4,31 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 /// `AppKit.NSBox.TitlePosition`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSBox.TitlePosition"))]
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSBox.TitlePosition"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsBoxTitlePosition {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "noTitle"))]
-    NoTitle,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "aboveTop"))]
-    AboveTop,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "atTop"))]
-    AtTop,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "belowTop"))]
-    BelowTop,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "aboveBottom"))]
-    AboveBottom,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "atBottom"))]
-    AtBottom,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "belowBottom"))]
-    BelowBottom,
+pub struct NsBoxTitlePosition(pub usize);
+
+impl NsBoxTitlePosition {
+    /// `AppKit.NSBox.TitlePosition.noTitle`.
+    pub const NO_TITLE: NsBoxTitlePosition = NsBoxTitlePosition(0);
+
+    /// `AppKit.NSBox.TitlePosition.aboveTop`.
+    pub const ABOVE_TOP: NsBoxTitlePosition = NsBoxTitlePosition(1);
+
+    /// `AppKit.NSBox.TitlePosition.atTop`.
+    pub const AT_TOP: NsBoxTitlePosition = NsBoxTitlePosition(2);
+
+    /// `AppKit.NSBox.TitlePosition.belowTop`.
+    pub const BELOW_TOP: NsBoxTitlePosition = NsBoxTitlePosition(3);
+
+    /// `AppKit.NSBox.TitlePosition.aboveBottom`.
+    pub const ABOVE_BOTTOM: NsBoxTitlePosition = NsBoxTitlePosition(4);
+
+    /// `AppKit.NSBox.TitlePosition.atBottom`.
+    pub const AT_BOTTOM: NsBoxTitlePosition = NsBoxTitlePosition(5);
+
+    /// `AppKit.NSBox.TitlePosition.belowBottom`.
+    pub const BELOW_BOTTOM: NsBoxTitlePosition = NsBoxTitlePosition(6);
 }
 
 /// `AppKit.NSBrowser`.
@@ -92,6 +100,19 @@ impl NsBrowser {
         match self.absent {}
     }
 
+    /// `AppKit.NSBrowser.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsBrowserDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSBrowser.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsBrowserDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
     /// `AppKit.NSBrowser.reusesColumns`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "reusesColumns"))]
     pub fn reuses_columns(&self) -> bool {
@@ -130,92 +151,6 @@ impl NsBrowser {
     /// Sets `AppKit.NSBrowser.autohidesScroller`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "autohidesScroller", set))]
     pub fn set_autohides_scroller(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.separatesColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatesColumns"))]
-    pub fn separates_columns(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSBrowser.separatesColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatesColumns", set))]
-    pub fn set_separates_columns(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsBrowser {
-    /// `AppKit.NSBrowser.isTitled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTitled"))]
-    pub fn is_titled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSBrowser.isTitled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTitled", set))]
-    pub fn set_is_titled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.minColumnWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minColumnWidth"))]
-    pub fn min_column_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSBrowser.minColumnWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minColumnWidth", set))]
-    pub fn set_min_column_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.maxVisibleColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxVisibleColumns"))]
-    pub fn max_visible_columns(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSBrowser.maxVisibleColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxVisibleColumns", set))]
-    pub fn set_max_visible_columns(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.allowsMultipleSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMultipleSelection"))]
-    pub fn allows_multiple_selection(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSBrowser.allowsMultipleSelection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsMultipleSelection", set)
-    )]
-    pub fn set_allows_multiple_selection(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.allowsBranchSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsBranchSelection"))]
-    pub fn allows_branch_selection(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSBrowser.allowsBranchSelection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsBranchSelection", set)
-    )]
-    pub fn set_allows_branch_selection(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }

@@ -3,204 +3,160 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTitlebarAccessoryViewController {
-    /// `AppKit.NSTitlebarAccessoryViewController.layoutAttribute`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutAttribute"))]
-    pub fn layout_attribute(&self) -> NsLayoutConstraintAttribute {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTitlebarAccessoryViewController.layoutAttribute`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutAttribute", set))]
-    pub fn set_layout_attribute(&self, value: NsLayoutConstraintAttribute) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTitlebarAccessoryViewController.fullScreenMinHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fullScreenMinHeight"))]
-    pub fn full_screen_min_height(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTitlebarAccessoryViewController.fullScreenMinHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fullScreenMinHeight", set))]
-    pub fn set_full_screen_min_height(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTitlebarAccessoryViewController.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
-    pub fn is_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTitlebarAccessoryViewController.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
-    pub fn set_is_hidden(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTitlebarAccessoryViewController.automaticallyAdjustsSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "automaticallyAdjustsSize"))]
-    pub fn automatically_adjusts_size(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTitlebarAccessoryViewController.automaticallyAdjustsSize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyAdjustsSize", set)
-    )]
-    pub fn set_automatically_adjusts_size(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTitlebarAccessoryViewController.viewWillAppear()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillAppear()"))]
-    pub fn view_will_appear(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTitlebarAccessoryViewController.viewDidAppear()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidAppear()"))]
-    pub fn view_did_appear(&self) {
-        match self.absent {}
-    }
-}
-
-impl NsTitlebarAccessoryViewController {
-    /// `AppKit.NSTitlebarAccessoryViewController.viewDidDisappear()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidDisappear()"))]
-    pub fn view_did_disappear(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTitlebarAccessoryViewController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(
+impl AnyNsTextContentStorageDelegate {
+    /// An object that conforms to `AppKit.NSTextContentStorageDelegate` by `value`'s impl of `NsTextContentStorageDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsTextContentStorageDelegate>(
         main: MainThread,
-        coder: &NsCoder,
-    ) -> Option<NsTitlebarAccessoryViewController> {
-        let _ = coder;
+        value: T,
+    ) -> AnyNsTextContentStorageDelegate {
+        let _ = value;
         main.never()
-    }
-
-    /// `AppKit.NSTitlebarAccessoryViewController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTitlebarAccessoryViewController {
-        main.never()
-    }
-
-    /// `AppKit.NSTitlebarAccessoryViewController.animator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animator()"))]
-    pub fn animator(&self) -> NsTitlebarAccessoryViewController {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTitlebarAccessoryViewController.animationShouldStart(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animationShouldStart(_:)"))]
-    pub fn animation_should_start(&self, animation: &NsAnimation) -> bool {
-        let _ = animation;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTitlebarAccessoryViewController.animationDidStop(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animationDidStop(_:)"))]
-    pub fn animation_did_stop(&self, animation: &NsAnimation) {
-        let _ = animation;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTitlebarAccessoryViewController.animationDidEnd(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animationDidEnd(_:)"))]
-    pub fn animation_did_end(&self, animation: &NsAnimation) {
-        let _ = animation;
-        match self.absent {}
     }
 }
 
-/// `AppKit.NSTitlebarSeparatorStyle`.
+/// `AppKit.NSTextContentStorageDelegate`, which a type conforms to through an adapter: `AnyNsTextContentStorageDelegate::new`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSTitlebarSeparatorStyle")
+    rydshift_tool::apple(adapter = "AppKit.NSTextContentStorageDelegate")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsTitlebarSeparatorStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "line"))]
-    Line,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "shadow"))]
-    Shadow,
-}
+pub trait NsTextContentStorageDelegate: Sized + 'static {}
 
-/// `AppKit.NSTokenField`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSTokenField", main_actor)
-)]
-pub struct NsTokenField {
+/// `AppKit.NSTextContentType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSTextContentType"))]
+pub struct NsTextContentType {
     pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsTokenField {
+impl Clone for NsTextContentType {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsTokenField {
-    /// The value as a `AppKit.NSTextField`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_text_field(&self) -> NsTextField {
-        match self.absent {}
+impl NsTextContentType {
+    /// `AppKit.NSTextContentType.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsTextContentType {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// The value as a `AppKit.NSControl`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_control(&self) -> NsControl {
-        match self.absent {}
+    /// `AppKit.NSTextContentType.username`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "username"))]
+    pub fn username(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// The value as a `AppKit.NSView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
-        match self.absent {}
+    /// `AppKit.NSTextContentType.password`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "password"))]
+    pub fn password(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
-        match self.absent {}
+    /// `AppKit.NSTextContentType.oneTimeCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "oneTimeCode"))]
+    pub fn one_time_code(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `AppKit.NSTextContentType.newPassword`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "newPassword"))]
+    pub fn new_password(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// The value, where `object` is a `AppKit.NSTokenField`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTokenField> {
-        let _ = object;
-        None
+    /// `AppKit.NSTextContentType.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTokenField) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `AppKit.NSTextContentType.namePrefix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "namePrefix"))]
+    pub fn name_prefix(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.givenName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "givenName"))]
+    pub fn given_name(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.middleName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "middleName"))]
+    pub fn middle_name(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.familyName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "familyName"))]
+    pub fn family_name(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+}
+
+impl NsTextContentType {
+    /// `AppKit.NSTextContentType.nameSuffix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nameSuffix"))]
+    pub fn name_suffix(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.nickname`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nickname"))]
+    pub fn nickname(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.jobTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "jobTitle"))]
+    pub fn job_title(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.organizationName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "organizationName"))]
+    pub fn organization_name(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.location`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "location"))]
+    pub fn location(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.fullStreetAddress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fullStreetAddress"))]
+    pub fn full_street_address(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.streetAddressLine1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "streetAddressLine1"))]
+    pub fn street_address_line1(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.streetAddressLine2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "streetAddressLine2"))]
+    pub fn street_address_line2(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.addressCity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "addressCity"))]
+    pub fn address_city(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.addressState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "addressState"))]
+    pub fn address_state(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 }

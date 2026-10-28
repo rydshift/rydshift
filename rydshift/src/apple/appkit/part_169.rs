@@ -3,220 +3,198 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsFont {
-    /// `AppKit.NSFont.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsFont> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSFont.printer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printer"))]
-    pub fn printer(&self) -> NsFont {
+impl NsDocumentController {
+    /// `AppKit.NSDocumentController.newDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "newDocument(_:)"))]
+    pub fn new_document(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSFont.screen`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "screen"))]
-    pub fn screen(&self) -> NsFont {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.screenFont(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "screenFont(with:)"))]
-    pub fn screen_font(&self, rendering_mode: NsFontRenderingMode) -> NsFont {
-        let _ = rendering_mode;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.renderingMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "renderingMode"))]
-    pub fn rendering_mode(&self) -> NsFontRenderingMode {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.antialiasThresholdChangedNotification`.
+    /// `AppKit.NSDocumentController.openUntitledDocumentAndDisplay(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "antialiasThresholdChangedNotification")
+        rydshift_tool::apple(method = "openUntitledDocumentAndDisplay(_:)", throws)
     )]
-    pub fn antialias_threshold_changed_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn open_untitled_document_and_display(
+        &self,
+        display_document: bool,
+    ) -> Result<NsDocument, Error> {
+        let _ = display_document;
+        match self.absent {}
     }
 
-    /// `AppKit.NSFont.fontSetChangedNotification`.
+    /// `AppKit.NSDocumentController.makeUntitledDocument(ofType:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "fontSetChangedNotification")
+        rydshift_tool::apple(method = "makeUntitledDocument(ofType:)", throws)
     )]
-    pub fn font_set_changed_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSFont.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsFont {
-        platform.never()
-    }
-
-    /// `AppKit.NSFont.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+    pub fn make_untitled_document(&self, type_name: &str) -> Result<NsDocument, Error> {
+        let _ = type_name;
         match self.absent {}
     }
 
-    /// `AppKit.NSFont.supportsSecureCoding`.
+    /// `AppKit.NSDocumentController.openDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "openDocument(_:)"))]
+    pub fn open_document(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.urlsFromRunningOpenPanel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "urlsFromRunningOpenPanel()"))]
+    pub fn urls_from_running_open_panel(&self) -> Option<Vec<Url>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.runModalOpenPanel(_:forTypes:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(method = "runModalOpenPanel(_:forTypes:)")
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSFontAction`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSFontAction"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsFontAction {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "noFontChangeAction"))]
-    NoFontChangeAction,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "viaPanelFontAction"))]
-    ViaPanelFontAction,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "addTraitFontAction"))]
-    AddTraitFontAction,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sizeUpFontAction"))]
-    SizeUpFontAction,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sizeDownFontAction"))]
-    SizeDownFontAction,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "heavierFontAction"))]
-    HeavierFontAction,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "lighterFontAction"))]
-    LighterFontAction,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "removeTraitFontAction"))]
-    RemoveTraitFontAction,
-}
-
-/// `AppKit.NSFontAssetRequest`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSFontAssetRequest"))]
-pub struct NsFontAssetRequest {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsFontAssetRequest {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsFontAssetRequest {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    pub fn run_modal_open_panel(&self, open_panel: &NsOpenPanel, types: Option<&[&str]>) -> isize {
+        let _ = (open_panel, types);
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSFontAssetRequest`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsFontAssetRequest> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsFontAssetRequest) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsFontAssetRequest {
-    /// `AppKit.NSFontAssetRequest.init(fontDescriptors:options:)`.
+    /// `AppKit.NSDocumentController.beginOpenPanel(completionHandler:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(fontDescriptors:options:)")
+        rydshift_tool::apple(method = "beginOpenPanel(completionHandler:)", callback = "main")
     )]
-    pub fn with_font_descriptors_options(
-        platform: Platform,
-        font_descriptors: &[&NsFontDescriptor],
-        options: &NsFontAssetRequestOptions,
-    ) -> NsFontAssetRequest {
-        let _ = (font_descriptors, options);
-        platform.never()
-    }
-
-    /// `AppKit.NSFontAssetRequest.downloadedFontDescriptors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "downloadedFontDescriptors"))]
-    pub fn downloaded_font_descriptors(&self) -> Vec<NsFontDescriptor> {
+    pub fn begin_open_panel_completion_handler(
+        &self,
+        completion_handler: Box<dyn FnMut(Option<Vec<Url>>)>,
+    ) {
+        let _ = completion_handler;
         match self.absent {}
     }
 
-    /// `AppKit.NSFontAssetRequest.progress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progress"))]
-    pub fn progress(&self) -> Progress {
+    /// `AppKit.NSDocumentController.beginOpenPanel(_:forTypes:completionHandler:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "beginOpenPanel(_:forTypes:completionHandler:)",
+            callback = "main"
+        )
+    )]
+    pub fn begin_open_panel_for_types_completion_handler(
+        &self,
+        open_panel: &NsOpenPanel,
+        in_types: Option<&[&str]>,
+        completion_handler: Box<dyn FnMut(isize)>,
+    ) {
+        let _ = (open_panel, in_types, completion_handler);
         match self.absent {}
     }
-}
 
-/// `AppKit.NSFontAssetRequest.Options`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSFontAssetRequest.Options")
-)]
-pub struct NsFontAssetRequestOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsFontAssetRequestOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSDocumentController.makeDocument(withContentsOf:ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeDocument(withContentsOf:ofType:)", throws)
+    )]
+    pub fn make_document_with_contents_of_of_type(
+        &self,
+        url: &Url,
+        type_name: &str,
+    ) -> Result<NsDocument, Error> {
+        let _ = (url, type_name);
         match self.absent {}
     }
-}
 
-impl NsFontAssetRequestOptions {
-    /// `AppKit.NSFontAssetRequest.Options.usesStandardUI`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "usesStandardUI"))]
-    pub fn uses_standard_ui(platform: Platform) -> NsFontAssetRequestOptions {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSFontCollection`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSFontCollection"))]
-pub struct NsFontCollection {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsFontCollection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSDocumentController.makeDocument(for:withContentsOf:ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeDocument(for:withContentsOf:ofType:)", throws)
+    )]
+    pub fn make_document_for_with_contents_of_of_type(
+        &self,
+        url_or_nil: Option<&Url>,
+        contents_url: &Url,
+        type_name: &str,
+    ) -> Result<NsDocument, Error> {
+        let _ = (url_or_nil, contents_url, type_name);
         match self.absent {}
     }
 }
 
-impl NsFontCollection {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsDocumentController {
+    /// `AppKit.NSDocumentController.autosavingDelay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavingDelay"))]
+    pub fn autosaving_delay(&self) -> f64 {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSFontCollection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsFontCollection> {
-        let _ = object;
-        None
+    /// Sets `AppKit.NSDocumentController.autosavingDelay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavingDelay", set))]
+    pub fn set_autosaving_delay(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsFontCollection) -> bool {
-        let _ = other;
+    /// `AppKit.NSDocumentController.saveAllDocuments(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "saveAllDocuments(_:)"))]
+    pub fn save_all_documents(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.hasEditedDocuments`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasEditedDocuments"))]
+    pub fn has_edited_documents(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.duplicateDocument(withContentsOf:copying:displayName:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "duplicateDocument(withContentsOf:copying:displayName:)",
+            throws
+        )
+    )]
+    pub fn duplicate_document(
+        &self,
+        url: &Url,
+        duplicate_by_copying: bool,
+        display_name_or_nil: Option<&str>,
+    ) -> Result<NsDocument, Error> {
+        let _ = (url, duplicate_by_copying, display_name_or_nil);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.allowsAutomaticShareMenu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsAutomaticShareMenu"))]
+    pub fn allows_automatic_share_menu(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.standardShareMenuItem()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "standardShareMenuItem()"))]
+    pub fn standard_share_menu_item(&self) -> NsMenuItem {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.maximumRecentDocumentCount`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "maximumRecentDocumentCount")
+    )]
+    pub fn maximum_recent_document_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.clearRecentDocuments(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clearRecentDocuments(_:)"))]
+    pub fn clear_recent_documents(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.noteNewRecentDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteNewRecentDocument(_:)"))]
+    pub fn note_new_recent_document(&self, document: &NsDocument) {
+        let _ = document;
         match self.absent {}
     }
 }

@@ -3,249 +3,240 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAccessibilityNotification {
-    /// `AppKit.NSAccessibility.Notification.NSAccessibilityAutocorrectionOccurred`.
+impl NsAccessibilityElement {
+    /// `AppKit.NSAccessibilityElement.setAccessibilityGrowArea(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "NSAccessibilityAutocorrectionOccurred",
-            available = "macOS 26.0"
-        )
+        rydshift_tool::apple(method = "setAccessibilityGrowArea(_:)")
     )]
-    pub fn ns_accessibility_autocorrection_occurred(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAccessibilityNotification {
-        let _ = since;
-        platform.never()
+    pub fn set_accessibility_grow_area(&self, accessibility_grow_area: Option<&NsObject>) {
+        let _ = accessibility_grow_area;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Notification.NSAccessibilityTextInputMarkingSessionBegan`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "NSAccessibilityTextInputMarkingSessionBegan")
-    )]
-    pub fn ns_accessibility_text_input_marking_session_began(
-        platform: Platform,
-    ) -> NsAccessibilityNotification {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.accessibilityDocument()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityDocument()"))]
+    pub fn accessibility_document(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Notification.NSAccessibilityTextInputMarkingSessionEnded`.
+    /// `AppKit.NSAccessibilityElement.setAccessibilityDocument(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "NSAccessibilityTextInputMarkingSessionEnded")
+        rydshift_tool::apple(method = "setAccessibilityDocument(_:)")
     )]
-    pub fn ns_accessibility_text_input_marking_session_ended(
-        platform: Platform,
-    ) -> NsAccessibilityNotification {
-        platform.never()
+    pub fn set_accessibility_document(&self, accessibility_document: Option<&str>) {
+        let _ = accessibility_document;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Notification.NSAccessibilityDraggingSourceDragBegan`.
+    /// `AppKit.NSAccessibilityElement.setAccessibilityDefaultButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "NSAccessibilityDraggingSourceDragBegan")
+        rydshift_tool::apple(method = "setAccessibilityDefaultButton(_:)")
     )]
-    pub fn ns_accessibility_dragging_source_drag_began(
-        platform: Platform,
-    ) -> NsAccessibilityNotification {
-        platform.never()
+    pub fn set_accessibility_default_button(
+        &self,
+        accessibility_default_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_default_button;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Notification.NSAccessibilityDraggingSourceDragEnded`.
+    /// `AppKit.NSAccessibilityElement.setAccessibilityCloseButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "NSAccessibilityDraggingSourceDragEnded")
+        rydshift_tool::apple(method = "setAccessibilityCloseButton(_:)")
     )]
-    pub fn ns_accessibility_dragging_source_drag_ended(
-        platform: Platform,
-    ) -> NsAccessibilityNotification {
-        platform.never()
+    pub fn set_accessibility_close_button(&self, accessibility_close_button: Option<&NsObject>) {
+        let _ = accessibility_close_button;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Notification.NSAccessibilityDraggingDestinationDropAllowed`.
+    /// `AppKit.NSAccessibilityElement.setAccessibilityZoomButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "NSAccessibilityDraggingDestinationDropAllowed")
+        rydshift_tool::apple(method = "setAccessibilityZoomButton(_:)")
     )]
-    pub fn ns_accessibility_dragging_destination_drop_allowed(
-        platform: Platform,
-    ) -> NsAccessibilityNotification {
-        platform.never()
+    pub fn set_accessibility_zoom_button(&self, accessibility_zoom_button: Option<&NsObject>) {
+        let _ = accessibility_zoom_button;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Notification.NSAccessibilityDraggingDestinationDropNotAllowed`.
+    /// `AppKit.NSAccessibilityElement.setAccessibilityMinimizeButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "NSAccessibilityDraggingDestinationDropNotAllowed")
+        rydshift_tool::apple(method = "setAccessibilityMinimizeButton(_:)")
     )]
-    pub fn ns_accessibility_dragging_destination_drop_not_allowed(
-        platform: Platform,
-    ) -> NsAccessibilityNotification {
-        platform.never()
+    pub fn set_accessibility_minimize_button(
+        &self,
+        accessibility_minimize_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_minimize_button;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Notification.NSAccessibilityDraggingDestinationDragAccepted`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "NSAccessibilityDraggingDestinationDragAccepted")
-    )]
-    pub fn ns_accessibility_dragging_destination_drag_accepted(
-        platform: Platform,
-    ) -> NsAccessibilityNotification {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.isAccessibilityMinimized()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMinimized()"))]
+    pub fn is_accessibility_minimized(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Notification.NSAccessibilityDraggingDestinationDragNotAccepted`.
+    /// `AppKit.NSAccessibilityElement.setAccessibilityMinimized(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "NSAccessibilityDraggingDestinationDragNotAccepted"
-        )
+        rydshift_tool::apple(method = "setAccessibilityMinimized(_:)")
     )]
-    pub fn ns_accessibility_dragging_destination_drag_not_accepted(
-        platform: Platform,
-    ) -> NsAccessibilityNotification {
-        platform.never()
+    pub fn set_accessibility_minimized(&self, accessibility_minimized: bool) {
+        let _ = accessibility_minimized;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Notification.selectedCellsChanged`.
+    /// `AppKit.NSAccessibilityElement.accessibilityCustomActions()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "selectedCellsChanged")
+        rydshift_tool::apple(method = "accessibilityCustomActions()")
     )]
-    pub fn selected_cells_changed(platform: Platform) -> NsAccessibilityNotification {
-        platform.never()
+    pub fn accessibility_custom_actions(&self) -> Option<Vec<NsAccessibilityCustomAction>> {
+        match self.absent {}
     }
 }
 
-impl NsAccessibilityNotification {
-    /// `AppKit.NSAccessibility.Notification.unitsChanged`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unitsChanged"))]
-    pub fn units_changed(platform: Platform) -> NsAccessibilityNotification {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Notification.selectedChildrenMoved`.
+impl NsAccessibilityElement {
+    /// `AppKit.NSAccessibilityElement.setAccessibilityCustomActions(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "selectedChildrenMoved")
+        rydshift_tool::apple(method = "setAccessibilityCustomActions(_:)")
     )]
-    pub fn selected_children_moved(platform: Platform) -> NsAccessibilityNotification {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Notification.announcementRequested`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "announcementRequested")
-    )]
-    pub fn announcement_requested(platform: Platform) -> NsAccessibilityNotification {
-        platform.never()
+    pub fn set_accessibility_custom_actions(
+        &self,
+        accessibility_custom_actions: Option<&[&NsAccessibilityCustomAction]>,
+    ) {
+        let _ = accessibility_custom_actions;
+        match self.absent {}
     }
 }
 
-/// `AppKit.NSAccessibility.NotificationUserInfoKey`.
+/// `any AppKit.NSAccessibilityElementLoading`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSAccessibility.NotificationUserInfoKey")
+    rydshift_tool::apple(protocol = "AppKit.NSAccessibilityElementLoading")
 )]
-pub struct NsAccessibilityNotificationUserInfoKey {
+pub struct AnyNsAccessibilityElementLoading {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsAccessibilityNotificationUserInfoKey {
+impl Clone for AnyNsAccessibilityElementLoading {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsAccessibilityNotificationUserInfoKey {
-    /// `AppKit.NSAccessibility.NotificationUserInfoKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(
-        platform: Platform,
-        raw_value: &str,
-    ) -> NsAccessibilityNotificationUserInfoKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.NotificationUserInfoKey.uiElements`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uiElements"))]
-    pub fn ui_elements(platform: Platform) -> NsAccessibilityNotificationUserInfoKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.NotificationUserInfoKey.priority`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "priority"))]
-    pub fn priority(platform: Platform) -> NsAccessibilityNotificationUserInfoKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.NotificationUserInfoKey.announcement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "announcement"))]
-    pub fn announcement(platform: Platform) -> NsAccessibilityNotificationUserInfoKey {
-        platform.never()
+impl AnyNsAccessibilityElementLoading {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsAccessibilityElementLoading) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }
 
-/// `AppKit.NSAccessibilityOrientation`.
+/// `any AppKit.NSAccessibilityElementProtocol`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSAccessibilityOrientation")
+    rydshift_tool::apple(protocol = "AppKit.NSAccessibilityElementProtocol")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsAccessibilityOrientation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unknown"))]
-    Unknown,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "vertical"))]
-    Vertical,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "horizontal"))]
-    Horizontal,
-}
-
-/// `AppKit.NSAccessibility.OrientationValue`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSAccessibility.OrientationValue")
-)]
-pub struct NsAccessibilityOrientationValue {
+pub struct AnyNsAccessibilityElementProtocol {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsAccessibilityOrientationValue {
+impl Clone for AnyNsAccessibilityElementProtocol {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsAccessibilityOrientationValue {
-    /// `AppKit.NSAccessibility.OrientationValue.init(rawValue:)`.
+impl AnyNsAccessibilityElementProtocol {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsAccessibilityElementProtocol) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSAccessibility.FontAttributeKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSAccessibility.FontAttributeKey")
+)]
+pub struct NsAccessibilityFontAttributeKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsAccessibilityFontAttributeKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsAccessibilityFontAttributeKey {
+    /// `AppKit.NSAccessibility.FontAttributeKey.init(rawValue:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsAccessibilityOrientationValue {
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsAccessibilityFontAttributeKey {
         let _ = raw_value;
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.OrientationValue.vertical`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "vertical"))]
-    pub fn vertical(platform: Platform) -> NsAccessibilityOrientationValue {
+    /// `AppKit.NSAccessibility.FontAttributeKey.fontName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fontName"))]
+    pub fn font_name(platform: Platform) -> NsAccessibilityFontAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.OrientationValue.horizontal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "horizontal"))]
-    pub fn horizontal(platform: Platform) -> NsAccessibilityOrientationValue {
+    /// `AppKit.NSAccessibility.FontAttributeKey.fontFamily`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fontFamily"))]
+    pub fn font_family(platform: Platform) -> NsAccessibilityFontAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.OrientationValue.unknown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unknown"))]
-    pub fn unknown(platform: Platform) -> NsAccessibilityOrientationValue {
+    /// `AppKit.NSAccessibility.FontAttributeKey.visibleName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "visibleName"))]
+    pub fn visible_name(platform: Platform) -> NsAccessibilityFontAttributeKey {
         platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.FontAttributeKey.fontSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fontSize"))]
+    pub fn font_size(platform: Platform) -> NsAccessibilityFontAttributeKey {
+        platform.never()
+    }
+}
+
+/// `any AppKit.NSAccessibilityGroup`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSAccessibilityGroup")
+)]
+pub struct AnyNsAccessibilityGroup {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsAccessibilityGroup {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsAccessibilityGroup {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsAccessibilityGroup) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

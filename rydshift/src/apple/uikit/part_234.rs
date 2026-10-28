@@ -3,220 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPasteboard {
-    /// `UIKit.UIPasteboard.string`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "string"))]
-    pub fn string(&self) -> Option<String> {
+impl UiLabel {
+    /// `UIKit.UILabel.preferredMaxLayoutWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredMaxLayoutWidth"))]
+    pub fn preferred_max_layout_width(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPasteboard.string`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "string", set))]
-    pub fn set_string(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.strings`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strings"))]
-    pub fn strings(&self) -> Option<Vec<String>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteboard.strings`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strings", set))]
-    pub fn set_strings(&self, value: Option<&[&str]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
-    pub fn url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteboard.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url", set))]
-    pub fn set_url(&self, value: Option<&Url>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.urls`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "urls"))]
-    pub fn urls(&self) -> Option<Vec<Url>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteboard.urls`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "urls", set))]
-    pub fn set_urls(&self, value: Option<&[&Url]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteboard.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiPasteboard {
-    /// `UIKit.UIPasteboard.images`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "images"))]
-    pub fn images(&self) -> Option<Vec<UiImage>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteboard.images`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "images", set))]
-    pub fn set_images(&self, value: Option<&[&UiImage]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
-    pub fn color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteboard.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
-    pub fn set_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.colors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colors"))]
-    pub fn colors(&self) -> Option<Vec<UiColor>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteboard.colors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colors", set))]
-    pub fn set_colors(&self, value: Option<&[&UiColor]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.hasStrings`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasStrings"))]
-    pub fn has_strings(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.hasURLs`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasURLs"))]
-    pub fn has_ur_ls(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.hasImages`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasImages"))]
-    pub fn has_images(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.hasColors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasColors"))]
-    pub fn has_colors(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl UiPasteboard {
-    /// `UIKit.UIPasteboard.changedNotification`.
+    /// Sets `UIKit.UILabel.preferredMaxLayoutWidth`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "changedNotification")
+        rydshift_tool::apple(property = "preferredMaxLayoutWidth", set)
     )]
-    pub fn changed_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn set_preferred_max_layout_width(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.changedTypesAddedUserInfoKey`.
+    /// `UIKit.UILabel.showsExpansionTextWhenTruncated`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "changedTypesAddedUserInfoKey")
+        rydshift_tool::apple(property = "showsExpansionTextWhenTruncated")
     )]
-    pub fn changed_types_added_user_info_key(platform: Platform) -> String {
-        platform.never()
+    pub fn shows_expansion_text_when_truncated(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.changedTypesRemovedUserInfoKey`.
+    /// Sets `UIKit.UILabel.showsExpansionTextWhenTruncated`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "changedTypesRemovedUserInfoKey")
+        rydshift_tool::apple(property = "showsExpansionTextWhenTruncated", set)
     )]
-    pub fn changed_types_removed_user_info_key(platform: Platform) -> String {
-        platform.never()
+    pub fn set_shows_expansion_text_when_truncated(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.removedNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "removedNotification")
-    )]
-    pub fn removed_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// `UIKit.UILabel.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiLabel {
+        let _ = frame;
+        main.never()
     }
 
-    /// `UIKit.UIPasteboard.typeAutomatic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeAutomatic"))]
-    pub fn type_automatic(platform: Platform) -> String {
-        platform.never()
+    /// `UIKit.UILabel.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiLabel> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `UIKit.UIPasteboard.init()`.
+    /// `UIKit.UILabel.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiPasteboard {
-        platform.never()
+    pub fn new(main: MainThread) -> UiLabel {
+        main.never()
+    }
+
+    /// `UIKit.UILabel.adjustsFontForContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory")
+    )]
+    pub fn adjusts_font_for_content_size_category(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UILabel.adjustsFontForContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory", set)
+    )]
+    pub fn set_adjusts_font_for_content_size_category(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UILabel.sizingRule`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizingRule"))]
+    pub fn sizing_rule(&self) -> UiLetterformAwareSizingRule {
+        match self.absent {}
     }
 }
 
-/// `UIKit.UIPasteboard.DetectedValues`.
+impl UiLabel {
+    /// Sets `UIKit.UILabel.sizingRule`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizingRule", set))]
+    pub fn set_sizing_rule(&self, value: UiLetterformAwareSizingRule) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UILabelVibrancy`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UILabelVibrancy"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiLabelVibrancy(pub isize);
+
+impl UiLabelVibrancy {
+    /// `UIKit.UILabelVibrancy.none`.
+    pub const NONE: UiLabelVibrancy = UiLabelVibrancy(0);
+
+    /// `UIKit.UILabelVibrancy.automatic`.
+    pub const AUTOMATIC: UiLabelVibrancy = UiLabelVibrancy(1);
+}
+
+/// `UIKit.UILargeContentViewerInteraction`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIPasteboard.DetectedValues")
+    rydshift_tool::apple(class = "UIKit.UILargeContentViewerInteraction", main_actor)
 )]
-pub struct UiPasteboardDetectedValues {
+pub struct UiLargeContentViewerInteraction {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiPasteboardDetectedValues {
+impl Clone for UiLargeContentViewerInteraction {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiPasteboardDetectedValues {
-    /// `UIKit.UIPasteboard.DetectedValues.probableWebURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "probableWebURL"))]
-    pub fn probable_web_url(&self) -> String {
+impl UiLargeContentViewerInteraction {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.DetectedValues.probableWebSearch`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "probableWebSearch"))]
-    pub fn probable_web_search(&self) -> String {
+    /// The value, where `object` is a `UIKit.UILargeContentViewerInteraction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiLargeContentViewerInteraction> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiLargeContentViewerInteraction) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiLargeContentViewerInteraction {
+    /// `UIKit.UILargeContentViewerInteraction.init(delegate:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(delegate:)"))]
+    pub fn with_delegate(
+        main: MainThread,
+        delegate: Option<&AnyUiLargeContentViewerInteractionDelegate>,
+    ) -> UiLargeContentViewerInteraction {
+        let _ = delegate;
+        main.never()
+    }
+
+    /// `UIKit.UILargeContentViewerInteraction.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiLargeContentViewerInteractionDelegate> {
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.DetectedValues.number`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "number"))]
-    pub fn number(&self) -> Option<f64> {
+    /// `UIKit.UILargeContentViewerInteraction.gestureRecognizerForExclusionRelationship`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "gestureRecognizerForExclusionRelationship")
+    )]
+    pub fn gesture_recognizer_for_exclusion_relationship(&self) -> UiGestureRecognizer {
+        match self.absent {}
+    }
+
+    /// `UIKit.UILargeContentViewerInteraction.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isEnabled"))]
+    pub fn is_enabled(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UILargeContentViewerInteraction.enabledStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "enabledStatusDidChangeNotification")
+    )]
+    pub fn enabled_status_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UILargeContentViewerInteraction.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiLargeContentViewerInteraction {
+        main.never()
+    }
+
+    /// `UIKit.UILargeContentViewerInteraction.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UILargeContentViewerInteraction.willMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(to:)"))]
+    pub fn will_move(&self, view: Option<&UiView>) {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UILargeContentViewerInteraction.didMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(to:)"))]
+    pub fn did_move(&self, view: Option<&UiView>) {
+        let _ = view;
         match self.absent {}
     }
 }

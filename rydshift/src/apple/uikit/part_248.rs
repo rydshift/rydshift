@@ -3,52 +3,192 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPrintFormatter {
-    /// `UIKit.UIPrintFormatter.pageCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageCount"))]
-    pub fn page_count(&self) -> isize {
-        match self.absent {}
+impl UiMenuIdentifier {
+    /// `UIKit.UIMenu.Identifier.substitutionsPanel`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "substitutionsPanel", main_actor)
+    )]
+    pub fn substitutions_panel(main: MainThread) -> UiMenuIdentifier {
+        main.never()
     }
 
-    /// `UIKit.UIPrintFormatter.requiresMainThread`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresMainThread"))]
-    pub fn requires_main_thread(&self) -> bool {
-        match self.absent {}
+    /// `UIKit.UIMenu.Identifier.substitutionOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "substitutionOptions", main_actor)
+    )]
+    pub fn substitution_options(main: MainThread) -> UiMenuIdentifier {
+        main.never()
     }
 
-    /// `UIKit.UIPrintFormatter.rectForPage(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rectForPage(at:)"))]
-    pub fn rect_for_page(&self, page_index: isize) -> CgRect {
-        let _ = page_index;
-        match self.absent {}
+    /// `UIKit.UIMenu.Identifier.transformations`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "transformations", main_actor)
+    )]
+    pub fn transformations(main: MainThread) -> UiMenuIdentifier {
+        main.never()
     }
 
-    /// `UIKit.UIPrintFormatter.draw(in:forPageAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(in:forPageAt:)"))]
-    pub fn draw(&self, rect: CgRect, page_index: isize) {
-        let _ = (rect, page_index);
-        match self.absent {}
+    /// `UIKit.UIMenu.Identifier.speech`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "speech", main_actor))]
+    pub fn speech(main: MainThread) -> UiMenuIdentifier {
+        main.never()
     }
 
-    /// `UIKit.UIPrintFormatter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiPrintFormatter {
-        platform.never()
+    /// `UIKit.UIMenu.Identifier.lookup`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lookup", main_actor))]
+    pub fn lookup(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.learn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "learn", main_actor))]
+    pub fn learn(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.format`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "format", main_actor))]
+    pub fn format(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.autoFill`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "autoFill", main_actor)
+    )]
+    pub fn auto_fill(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "font", main_actor))]
+    pub fn font(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.textSize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textSize", main_actor)
+    )]
+    pub fn text_size(main: MainThread) -> UiMenuIdentifier {
+        main.never()
     }
 }
 
-/// `UIKit.UIPrintInfo`.
+impl UiMenuIdentifier {
+    /// `UIKit.UIMenu.Identifier.textColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textColor", main_actor)
+    )]
+    pub fn text_color(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.textStylePasteboard`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textStylePasteboard", main_actor)
+    )]
+    pub fn text_style_pasteboard(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "text", main_actor))]
+    pub fn text(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.writingDirection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "writingDirection", main_actor)
+    )]
+    pub fn writing_direction(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.alignment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "alignment", main_actor)
+    )]
+    pub fn alignment(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.toolbar`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "toolbar", main_actor)
+    )]
+    pub fn toolbar(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.sidebar`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "sidebar", main_actor)
+    )]
+    pub fn sidebar(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.fullscreen`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fullscreen", main_actor)
+    )]
+    pub fn fullscreen(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.minimizeAndZoom`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "minimizeAndZoom", main_actor)
+    )]
+    pub fn minimize_and_zoom(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.bringAllToFront`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "bringAllToFront", main_actor)
+    )]
+    pub fn bring_all_to_front(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+}
+
+impl UiMenuIdentifier {
+    /// `UIKit.UIMenu.Identifier.root`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "root", main_actor))]
+    pub fn root(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+}
+
+/// `any UIKit.UIMenuLeaf`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIPrintInfo", main_actor)
+    rydshift_tool::apple(protocol = "UIKit.UIMenuLeaf", main_actor)
 )]
-pub struct UiPrintInfo {
+pub struct AnyUiMenuLeaf {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiPrintInfo {
+impl Clone for AnyUiMenuLeaf {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -56,152 +196,38 @@ impl Clone for UiPrintInfo {
     }
 }
 
-impl UiPrintInfo {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIPrintInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPrintInfo> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiMenuLeaf {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPrintInfo) -> bool {
+    pub fn identical(&self, other: &AnyUiMenuLeaf) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiPrintInfo {
-    /// `UIKit.UIPrintInfo.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPrintInfo> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIPrintInfo.printInfo()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "printInfo()"))]
-    pub fn print_info(main: MainThread) -> UiPrintInfo {
-        main.never()
-    }
-
-    /// `UIKit.UIPrintInfo.printerID`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printerID"))]
-    pub fn printer_id(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPrintInfo.printerID`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printerID", set))]
-    pub fn set_printer_id(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintInfo.jobName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "jobName"))]
-    pub fn job_name(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPrintInfo.jobName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "jobName", set))]
-    pub fn set_job_name(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintInfo.outputType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "outputType"))]
-    pub fn output_type(&self) -> UiPrintInfoOutputType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPrintInfo.outputType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "outputType", set))]
-    pub fn set_output_type(&self, value: UiPrintInfoOutputType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintInfo.orientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation"))]
-    pub fn orientation(&self) -> UiPrintInfoOrientation {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPrintInfo.orientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation", set))]
-    pub fn set_orientation(&self, value: UiPrintInfoOrientation) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiPrintInfo {
-    /// `UIKit.UIPrintInfo.duplex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duplex"))]
-    pub fn duplex(&self) -> UiPrintInfoDuplex {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPrintInfo.duplex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duplex", set))]
-    pub fn set_duplex(&self, value: UiPrintInfoDuplex) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintInfo.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIPrintInfo.Duplex`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIPrintInfo.Duplex"))]
+/// `UIKit.UIMenu.Options`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIMenu.Options", options))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiPrintInfoDuplex {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "longEdge"))]
-    LongEdge,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "shortEdge"))]
-    ShortEdge,
+pub struct UiMenuOptions(pub usize);
+
+impl std::ops::BitOr for UiMenuOptions {
+    type Output = UiMenuOptions;
+
+    fn bitor(self, other: UiMenuOptions) -> UiMenuOptions {
+        UiMenuOptions(self.0 | other.0)
+    }
 }
 
-/// `UIKit.UIPrintInfo.Orientation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIPrintInfo.Orientation")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiPrintInfoOrientation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "portrait"))]
-    Portrait,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "landscape"))]
-    Landscape,
-}
+impl UiMenuOptions {
+    /// `UIKit.UIMenu.Options.displayInline`.
+    pub const DISPLAY_INLINE: UiMenuOptions = UiMenuOptions(1);
 
-/// `UIKit.UIPrintInfo.OutputType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIPrintInfo.OutputType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiPrintInfoOutputType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "general"))]
-    General,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "photo"))]
-    Photo,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "grayscale"))]
-    Grayscale,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "photoGrayscale"))]
-    PhotoGrayscale,
+    /// `UIKit.UIMenu.Options.destructive`.
+    pub const DESTRUCTIVE: UiMenuOptions = UiMenuOptions(2);
+
+    /// `UIKit.UIMenu.Options.singleSelection`.
+    pub const SINGLE_SELECTION: UiMenuOptions = UiMenuOptions(32);
+
+    /// `UIKit.UIMenu.Options.displayAsPalette`.
+    pub const DISPLAY_AS_PALETTE: UiMenuOptions = UiMenuOptions(128);
 }

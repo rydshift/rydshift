@@ -150,10 +150,10 @@ impl Undo {
 }
 
 impl Shared {
-//~^ ERROR rydshift: `Foundation.UndoManager` is a class of the main actor, which no other thread may hold, and `Shared` is `Send`
+//~^ ERROR rydshift: `Foundation.UndoManager` is of the main actor, which no other thread may hold, and `Shared` is `Send`
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "canUndo"))]
     pub fn can_undo(&self) -> bool {
-    //~^ ERROR rydshift: `Foundation.UndoManager` is a class of the main actor, which no other thread may hold, and `Shared` is `Send`
+    //~^ ERROR rydshift: `Foundation.UndoManager` is of the main actor, which no other thread may hold, and `Shared` is `Send`
         match self.absent {}
     }
 }

@@ -3,183 +3,180 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextField {
-    /// `UIKit.UITextField.characterOffset(of:within:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterOffset(of:within:)"))]
-    pub fn character_offset(&self, position: &UiTextPosition, range: &UiTextRange) -> isize {
-        let _ = (position, range);
+impl UiSnapBehavior {
+    /// `UIKit.UISnapBehavior.init(item:snapTo:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(item:snapTo:)"))]
+    pub fn with_item_snap_to(
+        main: MainThread,
+        item: &AnyUiDynamicItem,
+        point: CgPoint,
+    ) -> UiSnapBehavior {
+        let _ = (item, point);
+        main.never()
+    }
+
+    /// `UIKit.UISnapBehavior.snapPoint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "snapPoint"))]
+    pub fn snap_point(&self) -> CgPoint {
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.textInputView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInputView"))]
-    pub fn text_input_view(&self) -> UiView {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.selectionAffinity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionAffinity"))]
-    pub fn selection_affinity(&self) -> UiTextStorageDirection {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.selectionAffinity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionAffinity", set))]
-    pub fn set_selection_affinity(&self, value: UiTextStorageDirection) {
+    /// Sets `UIKit.UISnapBehavior.snapPoint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "snapPoint", set))]
+    pub fn set_snap_point(&self, value: CgPoint) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.insertDictationResult(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertDictationResult(_:)"))]
-    pub fn insert_dictation_result(&self, dictation_result: &[&UiDictationPhrase]) {
-        let _ = dictation_result;
+    /// `UIKit.UISnapBehavior.damping`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "damping"))]
+    pub fn damping(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.dictationRecordingDidEnd()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dictationRecordingDidEnd()"))]
-    pub fn dictation_recording_did_end(&self) {
+    /// Sets `UIKit.UISnapBehavior.damping`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "damping", set))]
+    pub fn set_damping(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.dictationRecognitionFailed()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "dictationRecognitionFailed()")
-    )]
-    pub fn dictation_recognition_failed(&self) {
-        match self.absent {}
+    /// `UIKit.UISnapBehavior.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiSnapBehavior {
+        main.never()
     }
+}
 
-    /// `UIKit.UITextField.frame(forDictationResultPlaceholder:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "frame(forDictationResultPlaceholder:)")
-    )]
-    pub fn frame(&self, placeholder: &NsObject) -> CgRect {
-        let _ = placeholder;
-        match self.absent {}
-    }
+/// `UIKit.UISplitViewController`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UISplitViewController", main_actor)
+)]
+pub struct UiSplitViewController {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `UIKit.UITextField.removeDictationResultPlaceholder(_:willInsertResult:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "removeDictationResultPlaceholder(_:willInsertResult:)")
-    )]
-    pub fn remove_dictation_result_placeholder(
-        &self,
-        placeholder: &NsObject,
-        will_insert_result: bool,
-    ) {
-        let _ = (placeholder, will_insert_result);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.insertText(_:alternatives:style:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "insertText(_:alternatives:style:)")
-    )]
-    pub fn insert_text_alternatives_style(
-        &self,
-        text: &str,
-        alternatives: &[&str],
-        style: UiTextAlternativeStyle,
-    ) {
-        let _ = (text, alternatives, style);
+impl Clone for UiSplitViewController {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiTextField {
-    /// `UIKit.UITextField.setAttributedMarkedText(_:selectedRange:)`.
+impl UiSplitViewController {
+    /// The value as a `UIKit.UIViewController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view_controller(&self) -> UiViewController {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UISplitViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiSplitViewController> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiSplitViewController) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiSplitViewController {
+    /// `UIKit.UISplitViewController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiSplitViewController> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UISplitViewController.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
+        main: MainThread,
+        nib_name_or_nil: Option<&str>,
+        nib_bundle_or_nil: Option<&Bundle>,
+    ) -> UiSplitViewController {
+        let _ = (nib_name_or_nil, nib_bundle_or_nil);
+        main.never()
+    }
+
+    /// `UIKit.UISplitViewController.init(style:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:)"))]
+    pub fn with_style(
+        main: MainThread,
+        style: UiSplitViewControllerStyle,
+    ) -> UiSplitViewController {
+        let _ = style;
+        main.never()
+    }
+
+    /// `UIKit.UISplitViewController.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
+    pub fn style(&self) -> UiSplitViewControllerStyle {
+        match self.absent {}
+    }
+
+    /// `UIKit.UISplitViewController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiSplitViewControllerDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISplitViewController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiSplitViewControllerDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISplitViewController.showsSecondaryOnlyButton`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsSecondaryOnlyButton"))]
+    pub fn shows_secondary_only_button(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISplitViewController.showsSecondaryOnlyButton`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAttributedMarkedText(_:selectedRange:)")
+        rydshift_tool::apple(property = "showsSecondaryOnlyButton", set)
     )]
-    pub fn set_attributed_marked_text(
-        &self,
-        marked_text: Option<&NsAttributedString>,
-        selected_range: NsRange,
-    ) {
-        let _ = (marked_text, selected_range);
+    pub fn set_shows_secondary_only_button(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.insertTextPlaceholder(with:)`.
+    /// `UIKit.UISplitViewController.preferredSplitBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredSplitBehavior"))]
+    pub fn preferred_split_behavior(&self) -> UiSplitViewControllerSplitBehavior {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISplitViewController.preferredSplitBehavior`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertTextPlaceholder(with:)")
+        rydshift_tool::apple(property = "preferredSplitBehavior", set)
     )]
-    pub fn insert_text_placeholder(&self, size: CgSize) -> UiTextPlaceholder {
-        let _ = size;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.remove(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
-    pub fn remove(&self, text_placeholder: &UiTextPlaceholder) {
-        let _ = text_placeholder;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.beginFloatingCursor(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginFloatingCursor(at:)"))]
-    pub fn begin_floating_cursor(&self, point: CgPoint) {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.updateFloatingCursor(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFloatingCursor(at:)"))]
-    pub fn update_floating_cursor(&self, point: CgPoint) {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.endFloatingCursor()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endFloatingCursor()"))]
-    pub fn end_floating_cursor(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.caretTransform(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretTransform(for:)"))]
-    pub fn caret_transform(&self, position: &UiTextPosition) -> CgAffineTransform {
-        let _ = position;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.editMenu(for:suggestedActions:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "editMenu(for:suggestedActions:)")
-    )]
-    pub fn edit_menu(
-        &self,
-        text_range: &UiTextRange,
-        suggested_actions: &[&UiMenuElement],
-    ) -> Option<UiMenu> {
-        let _ = (text_range, suggested_actions);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.supportsAdaptiveImageGlyph`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph")
-    )]
-    pub fn supports_adaptive_image_glyph(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.supportsAdaptiveImageGlyph`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph", set)
-    )]
-    pub fn set_supports_adaptive_image_glyph(&self, value: bool) {
+    pub fn set_preferred_split_behavior(&self, value: UiSplitViewControllerSplitBehavior) {
         let _ = value;
         match self.absent {}
     }

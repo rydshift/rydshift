@@ -3,177 +3,218 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsStatusItem {
-    /// `AppKit.NSStatusItem.variableLength`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "variableLength"))]
-    pub fn variable_length(platform: Platform) -> f64 {
-        platform.never()
-    }
-
-    /// `AppKit.NSStatusItem.squareLength`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareLength"))]
-    pub fn square_length(platform: Platform) -> f64 {
-        platform.never()
-    }
-
-    /// `AppKit.NSStatusItem.statusBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "statusBar"))]
-    pub fn status_bar(&self) -> Option<NsStatusBar> {
+impl NsSlider {
+    /// `AppKit.NSSlider.sliderType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sliderType"))]
+    pub fn slider_type(&self) -> NsSliderSliderType {
         match self.absent {}
     }
 
-    /// `AppKit.NSStatusItem.length`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "length"))]
-    pub fn length(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSStatusItem.length`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "length", set))]
-    pub fn set_length(&self, value: f64) {
+    /// Sets `AppKit.NSSlider.sliderType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sliderType", set))]
+    pub fn set_slider_type(&self, value: NsSliderSliderType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSStatusItem.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu"))]
-    pub fn menu(&self) -> Option<NsMenu> {
+    /// `AppKit.NSSlider.minValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue"))]
+    pub fn min_value(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSStatusItem.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu", set))]
-    pub fn set_menu(&self, value: Option<&NsMenu>) {
+    /// Sets `AppKit.NSSlider.minValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue", set))]
+    pub fn set_min_value(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSStatusItem.button`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "button"))]
-    pub fn button(&self) -> Option<NsStatusBarButton> {
+    /// `AppKit.NSSlider.maxValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue"))]
+    pub fn max_value(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSStatusItem.behavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "behavior"))]
-    pub fn behavior(&self) -> NsStatusItemBehavior {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSStatusItem.behavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "behavior", set))]
-    pub fn set_behavior(&self, value: &NsStatusItemBehavior) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsStatusItem {
-    /// `AppKit.NSStatusItem.isVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVisible"))]
-    pub fn is_visible(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSStatusItem.isVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVisible", set))]
-    pub fn set_is_visible(&self, value: bool) {
+    /// Sets `AppKit.NSSlider.maxValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue", set))]
+    pub fn set_max_value(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSStatusItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsStatusItem {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSStatusItem.Behavior`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSStatusItem.Behavior")
-)]
-pub struct NsStatusItemBehavior {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsStatusItemBehavior {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsStatusItemBehavior {
-    /// `AppKit.NSStatusItem.Behavior.removalAllowed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "removalAllowed"))]
-    pub fn removal_allowed(platform: Platform) -> NsStatusItemBehavior {
-        platform.never()
-    }
-
-    /// `AppKit.NSStatusItem.Behavior.terminationOnRemoval`.
+    /// `AppKit.NSSlider.neutralValue`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "terminationOnRemoval")
+        rydshift_tool::apple(property = "neutralValue", available = "macOS 26.0")
     )]
-    pub fn termination_on_removal(platform: Platform) -> NsStatusItemBehavior {
-        platform.never()
+    pub fn neutral_value(&self, since: SinceMacos26_0) -> f64 {
+        let _ = since;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSStepper`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSStepper", main_actor))]
-pub struct NsStepper {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
+    /// Sets `AppKit.NSSlider.neutralValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "neutralValue", set, available = "macOS 26.0")
+    )]
+    pub fn set_neutral_value(&self, since: SinceMacos26_0, value: f64) {
+        let _ = (since, value);
+        match self.absent {}
+    }
 
-impl Clone for NsStepper {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `AppKit.NSSlider.altIncrementValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "altIncrementValue"))]
+    pub fn alt_increment_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSlider.altIncrementValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "altIncrementValue", set))]
+    pub fn set_alt_increment_value(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsStepper {
-    /// The value as a `AppKit.NSControl`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_control(&self) -> NsControl {
+impl NsSlider {
+    /// `AppKit.NSSlider.knobThickness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "knobThickness"))]
+    pub fn knob_thickness(&self) -> f64 {
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
+    /// `AppKit.NSSlider.acceptsFirstMouse(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "acceptsFirstMouse(for:)"))]
+    pub fn accepts_first_mouse(&self, event: Option<&NsEvent>) -> bool {
+        let _ = event;
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+    /// `AppKit.NSSlider.isVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVertical"))]
+    pub fn is_vertical(&self) -> bool {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// Sets `AppKit.NSSlider.isVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVertical", set))]
+    pub fn set_is_vertical(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSStepper`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsStepper> {
-        let _ = object;
-        None
+    /// `AppKit.NSSlider.trackFillColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackFillColor"))]
+    pub fn track_fill_color(&self) -> Option<NsColor> {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsStepper) -> bool {
-        let _ = other;
+    /// Sets `AppKit.NSSlider.trackFillColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackFillColor", set))]
+    pub fn set_track_fill_color(&self, value: Option<&NsColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.numberOfTickMarks`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTickMarks"))]
+    pub fn number_of_tick_marks(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSlider.numberOfTickMarks`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTickMarks", set))]
+    pub fn set_number_of_tick_marks(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.tickMarkPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tickMarkPosition"))]
+    pub fn tick_mark_position(&self) -> NsSliderTickMarkPosition {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSlider.tickMarkPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tickMarkPosition", set))]
+    pub fn set_tick_mark_position(&self, value: NsSliderTickMarkPosition) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsSlider {
+    /// `AppKit.NSSlider.allowsTickMarkValuesOnly`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTickMarkValuesOnly"))]
+    pub fn allows_tick_mark_values_only(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSlider.allowsTickMarkValuesOnly`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsTickMarkValuesOnly", set)
+    )]
+    pub fn set_allows_tick_mark_values_only(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.tickMarkValue(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tickMarkValue(at:)"))]
+    pub fn tick_mark_value(&self, index: isize) -> f64 {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.rectOfTickMark(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rectOfTickMark(at:)"))]
+    pub fn rect_of_tick_mark(&self, index: isize) -> CgRect {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.indexOfTickMark(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfTickMark(at:)"))]
+    pub fn index_of_tick_mark(&self, point: CgPoint) -> isize {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.closestTickMarkValue(toValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "closestTickMarkValue(toValue:)")
+    )]
+    pub fn closest_tick_mark_value(&self, value: f64) -> f64 {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsSlider {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSSlider.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsSlider> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSSlider.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsSlider {
+        main.never()
+    }
+
+    /// `AppKit.NSSlider.accessibilityLabel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
+    pub fn accessibility_label(&self) -> Option<String> {
         match self.absent {}
     }
 }

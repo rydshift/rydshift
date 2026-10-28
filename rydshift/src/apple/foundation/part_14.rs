@@ -128,6 +128,14 @@ impl ByteCountFormatterCountStyle {
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ByteCountFormatterUnits(pub usize);
 
+impl std::ops::BitOr for ByteCountFormatterUnits {
+    type Output = ByteCountFormatterUnits;
+
+    fn bitor(self, other: ByteCountFormatterUnits) -> ByteCountFormatterUnits {
+        ByteCountFormatterUnits(self.0 | other.0)
+    }
+}
+
 impl ByteCountFormatterUnits {
     /// `Foundation.ByteCountFormatter.Units.useBytes`.
     pub const USE_BYTES: ByteCountFormatterUnits = ByteCountFormatterUnits(1);
@@ -158,14 +166,6 @@ impl ByteCountFormatterUnits {
 
     /// `Foundation.ByteCountFormatter.Units.useAll`.
     pub const USE_ALL: ByteCountFormatterUnits = ByteCountFormatterUnits(65535);
-}
-
-impl std::ops::BitOr for ByteCountFormatterUnits {
-    type Output = ByteCountFormatterUnits;
-
-    fn bitor(self, other: ByteCountFormatterUnits) -> ByteCountFormatterUnits {
-        ByteCountFormatterUnits(self.0 | other.0)
-    }
 }
 
 /// `Foundation.CachedURLResponse`.

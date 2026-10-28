@@ -3,162 +3,137 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiToolbar {
-    /// Sets `UIKit.UIToolbar.barTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barTintColor", set))]
-    pub fn set_bar_tint_color(&self, value: Option<&UiColor>) {
+impl UiTabBarItemStateAppearance {
+    /// `UIKit.UITabBarItemStateAppearance.titlePositionAdjustment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titlePositionAdjustment"))]
+    pub fn title_position_adjustment(&self) -> UiOffset {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBarItemStateAppearance.titlePositionAdjustment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "titlePositionAdjustment", set)
+    )]
+    pub fn set_title_position_adjustment(&self, value: UiOffset) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIToolbar.setBackgroundImage(_:forToolbarPosition:barMetrics:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setBackgroundImage(_:forToolbarPosition:barMetrics:)")
-    )]
-    pub fn set_background_image(
-        &self,
-        background_image: Option<&UiImage>,
-        top_or_bottom: UiBarPosition,
-        bar_metrics: UiBarMetrics,
-    ) {
-        let _ = (background_image, top_or_bottom, bar_metrics);
+    /// `UIKit.UITabBarItemStateAppearance.iconColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "iconColor"))]
+    pub fn icon_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// `UIKit.UIToolbar.backgroundImage(forToolbarPosition:barMetrics:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "backgroundImage(forToolbarPosition:barMetrics:)")
-    )]
-    pub fn background_image(
-        &self,
-        top_or_bottom: UiBarPosition,
-        bar_metrics: UiBarMetrics,
-    ) -> Option<UiImage> {
-        let _ = (top_or_bottom, bar_metrics);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIToolbar.setShadowImage(_:forToolbarPosition:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setShadowImage(_:forToolbarPosition:)")
-    )]
-    pub fn set_shadow_image(&self, shadow_image: Option<&UiImage>, top_or_bottom: UiBarPosition) {
-        let _ = (shadow_image, top_or_bottom);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIToolbar.shadowImage(forToolbarPosition:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "shadowImage(forToolbarPosition:)")
-    )]
-    pub fn shadow_image(&self, top_or_bottom: UiBarPosition) -> Option<UiImage> {
-        let _ = top_or_bottom;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIToolbar.standardAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardAppearance"))]
-    pub fn standard_appearance(&self) -> UiToolbarAppearance {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIToolbar.standardAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardAppearance", set))]
-    pub fn set_standard_appearance(&self, value: &UiToolbarAppearance) {
+    /// Sets `UIKit.UITabBarItemStateAppearance.iconColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "iconColor", set))]
+    pub fn set_icon_color(&self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIToolbar.compactAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compactAppearance"))]
-    pub fn compact_appearance(&self) -> Option<UiToolbarAppearance> {
+    /// `UIKit.UITabBarItemStateAppearance.badgePositionAdjustment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badgePositionAdjustment"))]
+    pub fn badge_position_adjustment(&self) -> UiOffset {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIToolbar.compactAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compactAppearance", set))]
-    pub fn set_compact_appearance(&self, value: Option<&UiToolbarAppearance>) {
+    /// Sets `UIKit.UITabBarItemStateAppearance.badgePositionAdjustment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "badgePositionAdjustment", set)
+    )]
+    pub fn set_badge_position_adjustment(&self, value: UiOffset) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIToolbar.scrollEdgeAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollEdgeAppearance"))]
-    pub fn scroll_edge_appearance(&self) -> Option<UiToolbarAppearance> {
+    /// `UIKit.UITabBarItemStateAppearance.badgeBackgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badgeBackgroundColor"))]
+    pub fn badge_background_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBarItemStateAppearance.badgeBackgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badgeBackgroundColor", set))]
+    pub fn set_badge_background_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBarItemStateAppearance.badgeTitlePositionAdjustment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "badgeTitlePositionAdjustment")
+    )]
+    pub fn badge_title_position_adjustment(&self) -> UiOffset {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBarItemStateAppearance.badgeTitlePositionAdjustment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "badgeTitlePositionAdjustment", set)
+    )]
+    pub fn set_badge_title_position_adjustment(&self, value: UiOffset) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiToolbar {
-    /// Sets `UIKit.UIToolbar.scrollEdgeAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollEdgeAppearance", set))]
-    pub fn set_scroll_edge_appearance(&self, value: Option<&UiToolbarAppearance>) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `UIKit.UITabBarItem.SystemItem`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITabBarItem.SystemItem"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTabBarItemSystemItem(pub isize);
 
-    /// `UIKit.UIToolbar.compactScrollEdgeAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "compactScrollEdgeAppearance")
-    )]
-    pub fn compact_scroll_edge_appearance(&self) -> Option<UiToolbarAppearance> {
-        match self.absent {}
-    }
+impl UiTabBarItemSystemItem {
+    /// `UIKit.UITabBarItem.SystemItem.more`.
+    pub const MORE: UiTabBarItemSystemItem = UiTabBarItemSystemItem(0);
 
-    /// Sets `UIKit.UIToolbar.compactScrollEdgeAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "compactScrollEdgeAppearance", set)
-    )]
-    pub fn set_compact_scroll_edge_appearance(&self, value: Option<&UiToolbarAppearance>) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UITabBarItem.SystemItem.favorites`.
+    pub const FAVORITES: UiTabBarItemSystemItem = UiTabBarItemSystemItem(1);
 
-    /// `UIKit.UIToolbar.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiToolbar {
-        let _ = frame;
-        main.never()
-    }
+    /// `UIKit.UITabBarItem.SystemItem.featured`.
+    pub const FEATURED: UiTabBarItemSystemItem = UiTabBarItemSystemItem(2);
 
-    /// `UIKit.UIToolbar.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiToolbar> {
-        let _ = coder;
-        main.never()
-    }
+    /// `UIKit.UITabBarItem.SystemItem.topRated`.
+    pub const TOP_RATED: UiTabBarItemSystemItem = UiTabBarItemSystemItem(3);
 
-    /// `UIKit.UIToolbar.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiToolbar {
-        main.never()
-    }
+    /// `UIKit.UITabBarItem.SystemItem.recents`.
+    pub const RECENTS: UiTabBarItemSystemItem = UiTabBarItemSystemItem(4);
 
-    /// `UIKit.UIToolbar.barPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barPosition"))]
-    pub fn bar_position(&self) -> UiBarPosition {
-        match self.absent {}
-    }
+    /// `UIKit.UITabBarItem.SystemItem.contacts`.
+    pub const CONTACTS: UiTabBarItemSystemItem = UiTabBarItemSystemItem(5);
+
+    /// `UIKit.UITabBarItem.SystemItem.history`.
+    pub const HISTORY: UiTabBarItemSystemItem = UiTabBarItemSystemItem(6);
+
+    /// `UIKit.UITabBarItem.SystemItem.bookmarks`.
+    pub const BOOKMARKS: UiTabBarItemSystemItem = UiTabBarItemSystemItem(7);
+
+    /// `UIKit.UITabBarItem.SystemItem.search`.
+    pub const SEARCH: UiTabBarItemSystemItem = UiTabBarItemSystemItem(8);
+
+    /// `UIKit.UITabBarItem.SystemItem.downloads`.
+    pub const DOWNLOADS: UiTabBarItemSystemItem = UiTabBarItemSystemItem(9);
+
+    /// `UIKit.UITabBarItem.SystemItem.mostRecent`.
+    pub const MOST_RECENT: UiTabBarItemSystemItem = UiTabBarItemSystemItem(10);
+
+    /// `UIKit.UITabBarItem.SystemItem.mostViewed`.
+    pub const MOST_VIEWED: UiTabBarItemSystemItem = UiTabBarItemSystemItem(11);
 }
 
-/// `UIKit.UIToolbarAppearance`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIToolbarAppearance", main_actor)
-)]
-pub struct UiToolbarAppearance {
+/// `UIKit.UITabGroup`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UITabGroup", main_actor))]
+pub struct UiTabGroup {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiToolbarAppearance {
+impl Clone for UiTabGroup {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -166,10 +141,10 @@ impl Clone for UiToolbarAppearance {
     }
 }
 
-impl UiToolbarAppearance {
-    /// The value as a `UIKit.UIBarAppearance`, a class it descends from.
+impl UiTabGroup {
+    /// The value as a `UIKit.UITab`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_bar_appearance(&self) -> UiBarAppearance {
+    pub fn as_ui_tab(&self) -> UiTab {
         match self.absent {}
     }
 
@@ -179,16 +154,16 @@ impl UiToolbarAppearance {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIToolbarAppearance`.
+    /// The value, where `object` is a `UIKit.UITabGroup`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiToolbarAppearance> {
+    pub fn downcast(object: &NsObject) -> Option<UiTabGroup> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiToolbarAppearance) -> bool {
+    pub fn identical(&self, other: &UiTabGroup) -> bool {
         let _ = other;
         match self.absent {}
     }

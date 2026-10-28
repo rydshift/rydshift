@@ -65,6 +65,14 @@ pub(in crate::resolve) enum AppleOperation {
     DetectAvailable,
 }
 
+/// A function that makes an adapter of the value it is handed, of the type its type parameter
+/// is: an object that conforms to the protocol the parameter's bound stands for.
+#[derive(Clone, Debug)]
+pub(in crate::resolve) struct Adapting {
+    pub availability: Availability,
+    pub module: Option<String>,
+}
+
 impl Resolver<'_> {
     pub(super) fn apple_binding(&self, entries: &[Entry], span: Span) -> Option<AppleItem> {
         let mut operation = None;
@@ -74,6 +82,7 @@ impl Resolver<'_> {
         let mut availability = Availability::ALWAYS;
         let mut module = None;
         let mut delivery = None;
+        let mut adapt = None;
         for entry in entries {
             let read = match (entry.key.as_str(), &entry.value) {
                 ("throws", Value::Word) => {
@@ -189,12 +198,35 @@ impl Resolver<'_> {
                     AppleOperation::Detect(Detection::MainThread)
                 }
                 ("detect_available", Value::Word) => AppleOperation::DetectAvailable,
+                ("adapt", Value::Word) => {
+                    adapt = Some(entry);
+                    continue;
+                }
                 _ => return self.unknown(entry, "a function"),
             };
             if operation.replace(read).is_some() {
                 self.error(entry.span, "rydshift: a host binding has one operation");
                 return None;
             }
+        }
+        // An adapter's binding is said to be one, and what it makes is the platform's alone.
+        if let Some(entry) = adapt {
+            if operation.is_some()
+                || throws
+                || access == Access::Set
+                || isolation.is_some()
+                || delivery.is_some()
+            {
+                self.error(
+                    entry.span,
+                    "rydshift: an adapter's binding says only `adapt`, and where and since when it is",
+                );
+                return None;
+            }
+            return Some(AppleItem::Adapting(Adapting {
+                availability,
+                module,
+            }));
         }
         let Some(operation) = operation else {
             self.error(span, "rydshift: a host binding names its operation");
@@ -244,7 +276,7 @@ impl Resolver<'_> {
     }
 
     /// `name(label:_:)`: a name and the label of each argument.
-    fn spelled(&self, text: &str, span: Span) -> Option<Spelled> {
+    pub(super) fn spelled(&self, text: &str, span: Span) -> Option<Spelled> {
         let parsed = text
             .strip_suffix(')')
             .and_then(|rest| rest.split_once('('))

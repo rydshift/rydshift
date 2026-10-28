@@ -3,166 +3,183 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSplitViewController {
-    /// Sets `UIKit.UISplitViewController.viewControllers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewControllers", set))]
-    pub fn set_view_controllers(&self, value: &[&UiViewController]) {
+impl UiPrintInfo {
+    /// `UIKit.UIPrintInfo.duplex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duplex"))]
+    pub fn duplex(&self) -> UiPrintInfoDuplex {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPrintInfo.duplex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duplex", set))]
+    pub fn set_duplex(&self, value: UiPrintInfoDuplex) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.presentsWithGesture`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentsWithGesture"))]
-    pub fn presents_with_gesture(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISplitViewController.presentsWithGesture`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentsWithGesture", set))]
-    pub fn set_presents_with_gesture(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISplitViewController.isCollapsed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCollapsed"))]
-    pub fn is_collapsed(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UISplitViewController.preferredDisplayMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredDisplayMode"))]
-    pub fn preferred_display_mode(&self) -> UiSplitViewControllerDisplayMode {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISplitViewController.preferredDisplayMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredDisplayMode", set))]
-    pub fn set_preferred_display_mode(&self, value: UiSplitViewControllerDisplayMode) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISplitViewController.displayMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayMode"))]
-    pub fn display_mode(&self) -> UiSplitViewControllerDisplayMode {
-        match self.absent {}
-    }
-
-    /// `UIKit.UISplitViewController.displayModeButtonItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayModeButtonItem"))]
-    pub fn display_mode_button_item(&self) -> UiBarButtonItem {
-        match self.absent {}
-    }
-
-    /// `UIKit.UISplitViewController.displayModeButtonVisibility`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "displayModeButtonVisibility")
-    )]
-    pub fn display_mode_button_visibility(
-        &self,
-    ) -> UiSplitViewControllerDisplayModeButtonVisibility {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISplitViewController.displayModeButtonVisibility`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "displayModeButtonVisibility", set)
-    )]
-    pub fn set_display_mode_button_visibility(
-        &self,
-        value: UiSplitViewControllerDisplayModeButtonVisibility,
-    ) {
-        let _ = value;
+    /// `UIKit.UIPrintInfo.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }
 
-impl UiSplitViewController {
-    /// `UIKit.UISplitViewController.preferredPrimaryColumnWidthFraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredPrimaryColumnWidthFraction")
-    )]
-    pub fn preferred_primary_column_width_fraction(&self) -> f64 {
+/// `UIKit.UIPrintInfo.Duplex`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIPrintInfo.Duplex"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiPrintInfoDuplex(pub isize);
+
+impl UiPrintInfoDuplex {
+    /// `UIKit.UIPrintInfo.Duplex.none`.
+    pub const NONE: UiPrintInfoDuplex = UiPrintInfoDuplex(0);
+
+    /// `UIKit.UIPrintInfo.Duplex.longEdge`.
+    pub const LONG_EDGE: UiPrintInfoDuplex = UiPrintInfoDuplex(1);
+
+    /// `UIKit.UIPrintInfo.Duplex.shortEdge`.
+    pub const SHORT_EDGE: UiPrintInfoDuplex = UiPrintInfoDuplex(2);
+}
+
+/// `UIKit.UIPrintInfo.Orientation`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIPrintInfo.Orientation"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiPrintInfoOrientation(pub isize);
+
+impl UiPrintInfoOrientation {
+    /// `UIKit.UIPrintInfo.Orientation.portrait`.
+    pub const PORTRAIT: UiPrintInfoOrientation = UiPrintInfoOrientation(0);
+
+    /// `UIKit.UIPrintInfo.Orientation.landscape`.
+    pub const LANDSCAPE: UiPrintInfoOrientation = UiPrintInfoOrientation(1);
+}
+
+/// `UIKit.UIPrintInfo.OutputType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIPrintInfo.OutputType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiPrintInfoOutputType(pub isize);
+
+impl UiPrintInfoOutputType {
+    /// `UIKit.UIPrintInfo.OutputType.general`.
+    pub const GENERAL: UiPrintInfoOutputType = UiPrintInfoOutputType(0);
+
+    /// `UIKit.UIPrintInfo.OutputType.photo`.
+    pub const PHOTO: UiPrintInfoOutputType = UiPrintInfoOutputType(1);
+
+    /// `UIKit.UIPrintInfo.OutputType.grayscale`.
+    pub const GRAYSCALE: UiPrintInfoOutputType = UiPrintInfoOutputType(2);
+
+    /// `UIKit.UIPrintInfo.OutputType.photoGrayscale`.
+    pub const PHOTO_GRAYSCALE: UiPrintInfoOutputType = UiPrintInfoOutputType(3);
+}
+
+/// `UIKit.UIPrintInteractionController`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIPrintInteractionController", main_actor)
+)]
+pub struct UiPrintInteractionController {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiPrintInteractionController {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiPrintInteractionController {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.preferredPrimaryColumnWidthFraction`.
+    /// The value, where `object` is a `UIKit.UIPrintInteractionController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiPrintInteractionController> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiPrintInteractionController) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiPrintInteractionController {
+    /// `UIKit.UIPrintInteractionController.isPrintingAvailable`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preferredPrimaryColumnWidthFraction", set)
+        rydshift_tool::apple(static_property = "isPrintingAvailable")
     )]
-    pub fn set_preferred_primary_column_width_fraction(&self, value: f64) {
+    pub fn is_printing_available(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIPrintInteractionController.canPrint(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canPrint(_:)"))]
+    pub fn can_print_url(main: MainThread, url: &Url) -> bool {
+        let _ = url;
+        main.never()
+    }
+
+    /// `UIKit.UIPrintInteractionController.canPrint(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canPrint(_:)"))]
+    pub fn can_print_u8(main: MainThread, data: &[u8]) -> bool {
+        let _ = data;
+        main.never()
+    }
+
+    /// `UIKit.UIPrintInteractionController.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(main: MainThread) -> UiPrintInteractionController {
+        main.never()
+    }
+
+    /// `UIKit.UIPrintInteractionController.printInfo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo"))]
+    pub fn print_info(&self) -> Option<UiPrintInfo> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPrintInteractionController.printInfo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo", set))]
+    pub fn set_print_info(&self, value: Option<&UiPrintInfo>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.preferredPrimaryColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredPrimaryColumnWidth")
-    )]
-    pub fn preferred_primary_column_width(&self) -> f64 {
+    /// `UIKit.UIPrintInteractionController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiPrintInteractionControllerDelegate> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.preferredPrimaryColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredPrimaryColumnWidth", set)
-    )]
-    pub fn set_preferred_primary_column_width(&self, value: f64) {
+    /// Sets `UIKit.UIPrintInteractionController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiPrintInteractionControllerDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.minimumPrimaryColumnWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumPrimaryColumnWidth"))]
-    pub fn minimum_primary_column_width(&self) -> f64 {
+    /// `UIKit.UIPrintInteractionController.showsNumberOfCopies`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsNumberOfCopies"))]
+    pub fn shows_number_of_copies(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.minimumPrimaryColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "minimumPrimaryColumnWidth", set)
-    )]
-    pub fn set_minimum_primary_column_width(&self, value: f64) {
+    /// Sets `UIKit.UIPrintInteractionController.showsNumberOfCopies`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsNumberOfCopies", set))]
+    pub fn set_shows_number_of_copies(&self, value: bool) {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISplitViewController.maximumPrimaryColumnWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumPrimaryColumnWidth"))]
-    pub fn maximum_primary_column_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISplitViewController.maximumPrimaryColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "maximumPrimaryColumnWidth", set)
-    )]
-    pub fn set_maximum_primary_column_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISplitViewController.primaryColumnWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryColumnWidth"))]
-    pub fn primary_column_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UISplitViewController.preferredSupplementaryColumnWidthFraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredSupplementaryColumnWidthFraction")
-    )]
-    pub fn preferred_supplementary_column_width_fraction(&self) -> f64 {
         match self.absent {}
     }
 }

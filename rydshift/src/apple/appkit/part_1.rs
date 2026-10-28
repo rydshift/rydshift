@@ -36,16 +36,20 @@ impl NsAccessibilityAnnotationAttributeKey {
 /// `AppKit.NSAccessibilityAnnotationPosition`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSAccessibilityAnnotationPosition")
+    rydshift_tool::apple(raw = "AppKit.NSAccessibilityAnnotationPosition")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsAccessibilityAnnotationPosition {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fullRange"))]
-    FullRange,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "start"))]
-    Start,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "end"))]
-    End,
+pub struct NsAccessibilityAnnotationPosition(pub isize);
+
+impl NsAccessibilityAnnotationPosition {
+    /// `AppKit.NSAccessibilityAnnotationPosition.fullRange`.
+    pub const FULL_RANGE: NsAccessibilityAnnotationPosition = NsAccessibilityAnnotationPosition(0);
+
+    /// `AppKit.NSAccessibilityAnnotationPosition.start`.
+    pub const START: NsAccessibilityAnnotationPosition = NsAccessibilityAnnotationPosition(1);
+
+    /// `AppKit.NSAccessibilityAnnotationPosition.end`.
+    pub const END: NsAccessibilityAnnotationPosition = NsAccessibilityAnnotationPosition(2);
 }
 
 /// `AppKit.NSAccessibility.Attribute`.

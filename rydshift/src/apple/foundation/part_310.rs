@@ -3,233 +3,238 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlResourceKey {
-    /// `Foundation.URLResourceKey.linkCountKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "linkCountKey"))]
-    pub fn link_count_key(platform: Platform) -> UrlResourceKey {
+impl UrlErrorCode {
+    /// `Foundation.URLError.Code.cannotMoveFile`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotMoveFile"))]
+    pub fn cannot_move_file(platform: Platform) -> UrlErrorCode {
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.parentDirectoryURLKey`.
+    /// `Foundation.URLError.Code.downloadDecodingFailedMidStream`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "parentDirectoryURLKey")
+        rydshift_tool::apple(static_property = "downloadDecodingFailedMidStream")
     )]
-    pub fn parent_directory_url_key(platform: Platform) -> UrlResourceKey {
+    pub fn download_decoding_failed_mid_stream(platform: Platform) -> UrlErrorCode {
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.volumeURLKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "volumeURLKey"))]
-    pub fn volume_url_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.contentTypeKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentTypeKey"))]
-    pub fn content_type_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.localizedTypeDescriptionKey`.
+    /// `Foundation.URLError.Code.downloadDecodingFailedToComplete`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "localizedTypeDescriptionKey")
+        rydshift_tool::apple(static_property = "downloadDecodingFailedToComplete")
     )]
-    pub fn localized_type_description_key(platform: Platform) -> UrlResourceKey {
+    pub fn download_decoding_failed_to_complete(platform: Platform) -> UrlErrorCode {
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.labelNumberKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "labelNumberKey"))]
-    pub fn label_number_key(platform: Platform) -> UrlResourceKey {
+    /// `Foundation.URLError.Code.internationalRoamingOff`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "internationalRoamingOff")
+    )]
+    pub fn international_roaming_off(platform: Platform) -> UrlErrorCode {
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.labelColorKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "labelColorKey"))]
-    pub fn label_color_key(platform: Platform) -> UrlResourceKey {
+    /// `Foundation.URLError.Code.callIsActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "callIsActive"))]
+    pub fn call_is_active(platform: Platform) -> UrlErrorCode {
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.localizedLabelKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "localizedLabelKey"))]
-    pub fn localized_label_key(platform: Platform) -> UrlResourceKey {
+    /// `Foundation.URLError.Code.dataNotAllowed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dataNotAllowed"))]
+    pub fn data_not_allowed(platform: Platform) -> UrlErrorCode {
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.effectiveIconKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "effectiveIconKey"))]
-    pub fn effective_icon_key(platform: Platform) -> UrlResourceKey {
+    /// `Foundation.URLError.Code.requestBodyStreamExhausted`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "requestBodyStreamExhausted")
+    )]
+    pub fn request_body_stream_exhausted(platform: Platform) -> UrlErrorCode {
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.customIconKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "customIconKey"))]
-    pub fn custom_icon_key(platform: Platform) -> UrlResourceKey {
+    /// `Foundation.URLError.Code.backgroundSessionRequiresSharedContainer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "backgroundSessionRequiresSharedContainer")
+    )]
+    pub fn background_session_requires_shared_container(platform: Platform) -> UrlErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.URLError.Code.backgroundSessionInUseByAnotherProcess`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "backgroundSessionInUseByAnotherProcess")
+    )]
+    pub fn background_session_in_use_by_another_process(platform: Platform) -> UrlErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.URLError.Code.backgroundSessionWasDisconnected`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "backgroundSessionWasDisconnected")
+    )]
+    pub fn background_session_was_disconnected(platform: Platform) -> UrlErrorCode {
         platform.never()
     }
 }
 
-impl UrlResourceKey {
-    /// `Foundation.URLResourceKey.fileResourceIdentifierKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileResourceIdentifierKey")
-    )]
-    pub fn file_resource_identifier_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
+/// `Foundation.URLFileProtection`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.URLFileProtection")
+)]
+pub struct UrlFileProtection {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.URLResourceKey.volumeIdentifierKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeIdentifierKey")
-    )]
-    pub fn volume_identifier_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.preferredIOBlockSizeKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "preferredIOBlockSizeKey")
-    )]
-    pub fn preferred_io_block_size_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.isReadableKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isReadableKey"))]
-    pub fn is_readable_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.isWritableKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isWritableKey"))]
-    pub fn is_writable_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.isExecutableKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isExecutableKey"))]
-    pub fn is_executable_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.fileSecurityKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileSecurityKey"))]
-    pub fn file_security_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.isExcludedFromBackupKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "isExcludedFromBackupKey")
-    )]
-    pub fn is_excluded_from_backup_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.tagNamesKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "tagNamesKey", available = "macOS 15.0")
-    )]
-    pub fn tag_names_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.pathKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pathKey"))]
-    pub fn path_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
+impl Clone for UrlFileProtection {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }
 
-impl UrlResourceKey {
-    /// `Foundation.URLResourceKey.canonicalPathKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "canonicalPathKey"))]
-    pub fn canonical_path_key(platform: Platform) -> UrlResourceKey {
+impl UrlFileProtection {
+    /// `Foundation.URLFileProtection.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UrlFileProtection {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.isMountTriggerKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isMountTriggerKey"))]
-    pub fn is_mount_trigger_key(platform: Platform) -> UrlResourceKey {
+    /// `Foundation.URLFileProtection.none`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "none"))]
+    pub fn none(platform: Platform) -> UrlFileProtection {
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.generationIdentifierKey`.
+    /// `Foundation.URLFileProtection.complete`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "complete"))]
+    pub fn complete(platform: Platform) -> UrlFileProtection {
+        platform.never()
+    }
+
+    /// `Foundation.URLFileProtection.completeUnlessOpen`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "completeUnlessOpen"))]
+    pub fn complete_unless_open(platform: Platform) -> UrlFileProtection {
+        platform.never()
+    }
+
+    /// `Foundation.URLFileProtection.completeUntilFirstUserAuthentication`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "generationIdentifierKey")
+        rydshift_tool::apple(static_property = "completeUntilFirstUserAuthentication")
     )]
-    pub fn generation_identifier_key(platform: Platform) -> UrlResourceKey {
+    pub fn complete_until_first_user_authentication(platform: Platform) -> UrlFileProtection {
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.documentIdentifierKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "documentIdentifierKey")
-    )]
-    pub fn document_identifier_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.addedToDirectoryDateKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "addedToDirectoryDateKey")
-    )]
-    pub fn added_to_directory_date_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.quarantinePropertiesKey`.
+    /// `Foundation.URLFileProtection.completeWhenUserInactive`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "quarantinePropertiesKey",
-            available = "macOS 15.0"
+            static_property = "completeWhenUserInactive",
+            available = "iOS 18.0, macCatalyst 18.0"
         )
     )]
-    pub fn quarantine_properties_key(platform: Platform) -> UrlResourceKey {
+    pub fn complete_when_user_inactive(platform: Platform) -> UrlFileProtection {
+        platform.never()
+    }
+}
+
+/// `Foundation.URLFileResourceType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.URLFileResourceType")
+)]
+pub struct UrlFileResourceType {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlFileResourceType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UrlFileResourceType {
+    /// `Foundation.URLFileResourceType.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UrlFileResourceType {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.fileResourceTypeKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileResourceTypeKey")
-    )]
-    pub fn file_resource_type_key(platform: Platform) -> UrlResourceKey {
+    /// `Foundation.URLFileResourceType.namedPipe`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "namedPipe"))]
+    pub fn named_pipe(platform: Platform) -> UrlFileResourceType {
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.fileIdentifierKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileIdentifierKey"))]
-    pub fn file_identifier_key(platform: Platform) -> UrlResourceKey {
+    /// `Foundation.URLFileResourceType.characterSpecial`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "characterSpecial"))]
+    pub fn character_special(platform: Platform) -> UrlFileResourceType {
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.fileContentIdentifierKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileContentIdentifierKey")
-    )]
-    pub fn file_content_identifier_key(platform: Platform) -> UrlResourceKey {
+    /// `Foundation.URLFileResourceType.directory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "directory"))]
+    pub fn directory(platform: Platform) -> UrlFileResourceType {
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.mayShareFileContentKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "mayShareFileContentKey")
-    )]
-    pub fn may_share_file_content_key(platform: Platform) -> UrlResourceKey {
+    /// `Foundation.URLFileResourceType.blockSpecial`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "blockSpecial"))]
+    pub fn block_special(platform: Platform) -> UrlFileResourceType {
         platform.never()
+    }
+
+    /// `Foundation.URLFileResourceType.regular`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "regular"))]
+    pub fn regular(platform: Platform) -> UrlFileResourceType {
+        platform.never()
+    }
+
+    /// `Foundation.URLFileResourceType.symbolicLink`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "symbolicLink"))]
+    pub fn symbolic_link(platform: Platform) -> UrlFileResourceType {
+        platform.never()
+    }
+
+    /// `Foundation.URLFileResourceType.socket`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "socket"))]
+    pub fn socket(platform: Platform) -> UrlFileResourceType {
+        platform.never()
+    }
+
+    /// `Foundation.URLFileResourceType.unknown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unknown"))]
+    pub fn unknown(platform: Platform) -> UrlFileResourceType {
+        platform.never()
+    }
+}
+
+/// `Foundation.URL.FormatStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.URL.FormatStyle")
+)]
+pub struct UrlFormatStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlFormatStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }

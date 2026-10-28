@@ -3,186 +3,196 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiControl {
-    /// `UIKit.UIControl.isContextMenuInteractionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isContextMenuInteractionEnabled")
-    )]
-    pub fn is_context_menu_interaction_enabled(&self) -> bool {
+impl UiCollectionViewLayoutAttributes {
+    /// `UIKit.UICollectionViewLayoutAttributes.frame`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
+    pub fn frame(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIControl.isContextMenuInteractionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isContextMenuInteractionEnabled", set)
-    )]
-    pub fn set_is_context_menu_interaction_enabled(&self, value: bool) {
+    /// Sets `UIKit.UICollectionViewLayoutAttributes.frame`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame", set))]
+    pub fn set_frame(&self, value: CgRect) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.showsMenuAsPrimaryAction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsMenuAsPrimaryAction"))]
-    pub fn shows_menu_as_primary_action(&self) -> bool {
+    /// `UIKit.UICollectionViewLayoutAttributes.center`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "center"))]
+    pub fn center(&self) -> CgPoint {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIControl.showsMenuAsPrimaryAction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsMenuAsPrimaryAction", set)
-    )]
-    pub fn set_shows_menu_as_primary_action(&self, value: bool) {
+    /// Sets `UIKit.UICollectionViewLayoutAttributes.center`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "center", set))]
+    pub fn set_center(&self, value: CgPoint) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.menuAttachmentPoint(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "menuAttachmentPoint(for:)"))]
-    pub fn menu_attachment_point(&self, configuration: &UiContextMenuConfiguration) -> CgPoint {
-        let _ = configuration;
+    /// `UIKit.UICollectionViewLayoutAttributes.size`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size"))]
+    pub fn size(&self) -> CgSize {
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip"))]
-    pub fn tool_tip(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIControl.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip", set))]
-    pub fn set_tool_tip(&self, value: Option<&str>) {
+    /// Sets `UIKit.UICollectionViewLayoutAttributes.size`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size", set))]
+    pub fn set_size(&self, value: CgSize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.toolTipInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTipInteraction"))]
-    pub fn tool_tip_interaction(&self) -> Option<UiToolTipInteraction> {
+    /// `UIKit.UICollectionViewLayoutAttributes.bounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
+    pub fn bounds(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.isSymbolAnimationEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSymbolAnimationEnabled"))]
-    pub fn is_symbol_animation_enabled(&self) -> bool {
+    /// Sets `UIKit.UICollectionViewLayoutAttributes.bounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds", set))]
+    pub fn set_bounds(&self, value: CgRect) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIControl.isSymbolAnimationEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isSymbolAnimationEnabled", set)
-    )]
-    pub fn set_is_symbol_animation_enabled(&self, value: bool) {
+    /// `UIKit.UICollectionViewLayoutAttributes.transform`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transform"))]
+    pub fn transform(&self) -> CgAffineTransform {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionViewLayoutAttributes.transform`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transform", set))]
+    pub fn set_transform(&self, value: CgAffineTransform) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl UiControl {
-    /// `UIKit.UIControl.contextMenuInteraction(_:configurationForMenuAtLocation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "contextMenuInteraction(_:configurationForMenuAtLocation:)")
-    )]
-    pub fn context_menu_interaction_configuration_for_menu_at_location(
-        &self,
-        interaction: &UiContextMenuInteraction,
-        location: CgPoint,
-    ) -> Option<UiContextMenuConfiguration> {
-        let _ = (interaction, location);
+impl UiCollectionViewLayoutAttributes {
+    /// `UIKit.UICollectionViewLayoutAttributes.alpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha"))]
+    pub fn alpha(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.contextMenuInteraction(_:previewForHighlightingMenuWithConfiguration:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "contextMenuInteraction(_:previewForHighlightingMenuWithConfiguration:)"
-        )
-    )]
-    pub fn context_menu_interaction_preview_for_highlighting_menu_with_configuration(
-        &self,
-        interaction: &UiContextMenuInteraction,
-        configuration: &UiContextMenuConfiguration,
-    ) -> Option<UiTargetedPreview> {
-        let _ = (interaction, configuration);
+    /// Sets `UIKit.UICollectionViewLayoutAttributes.alpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha", set))]
+    pub fn set_alpha(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.contextMenuInteraction(_:previewForDismissingMenuWithConfiguration:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "contextMenuInteraction(_:previewForDismissingMenuWithConfiguration:)"
-        )
-    )]
-    pub fn context_menu_interaction_preview_for_dismissing_menu_with_configuration(
-        &self,
-        interaction: &UiContextMenuInteraction,
-        configuration: &UiContextMenuConfiguration,
-    ) -> Option<UiTargetedPreview> {
-        let _ = (interaction, configuration);
+    /// `UIKit.UICollectionViewLayoutAttributes.zIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zIndex"))]
+    pub fn z_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiControl {
+    /// Sets `UIKit.UICollectionViewLayoutAttributes.zIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zIndex", set))]
+    pub fn set_z_index(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewLayoutAttributes.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionViewLayoutAttributes.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewLayoutAttributes.indexPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexPath"))]
+    pub fn index_path(&self) -> IndexPath {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionViewLayoutAttributes.indexPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexPath", set))]
+    pub fn set_index_path(&self, value: &IndexPath) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewLayoutAttributes.representedElementCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "representedElementCategory")
+    )]
+    pub fn represented_element_category(&self) -> UiCollectionViewElementCategory {
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewLayoutAttributes.representedElementKind`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedElementKind"))]
+    pub fn represented_element_kind(&self) -> Option<String> {
+        match self.absent {}
+    }
+}
+
+impl UiCollectionViewLayoutAttributes {
+    /// `UIKit.UICollectionViewLayoutAttributes.init(forCellWith:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forCellWith:)"))]
+    pub fn with_for_cell_with(
+        main: MainThread,
+        index_path: &IndexPath,
+    ) -> UiCollectionViewLayoutAttributes {
+        let _ = index_path;
         main.never()
     }
-}
 
-/// `UIKit.UIControl.ContentHorizontalAlignment`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIControl.ContentHorizontalAlignment")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiControlContentHorizontalAlignment {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "center"))]
-    Center,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "left"))]
-    Left,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "right"))]
-    Right,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fill"))]
-    Fill,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leading"))]
-    Leading,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "trailing"))]
-    Trailing,
-}
+    /// `UIKit.UICollectionViewLayoutAttributes.init(forSupplementaryViewOfKind:with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(forSupplementaryViewOfKind:with:)")
+    )]
+    pub fn with_for_supplementary_view_of_kind_with(
+        main: MainThread,
+        element_kind: &str,
+        index_path: &IndexPath,
+    ) -> UiCollectionViewLayoutAttributes {
+        let _ = (element_kind, index_path);
+        main.never()
+    }
 
-/// `UIKit.UIControl.ContentVerticalAlignment`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIControl.ContentVerticalAlignment")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiControlContentVerticalAlignment {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "center"))]
-    Center,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "top"))]
-    Top,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottom"))]
-    Bottom,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fill"))]
-    Fill,
-}
+    /// `UIKit.UICollectionViewLayoutAttributes.init(forDecorationViewOfKind:with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(forDecorationViewOfKind:with:)")
+    )]
+    pub fn with_for_decoration_view_of_kind_with(
+        main: MainThread,
+        decoration_view_kind: &str,
+        index_path: &IndexPath,
+    ) -> UiCollectionViewLayoutAttributes {
+        let _ = (decoration_view_kind, index_path);
+        main.never()
+    }
 
-/// `UIKit.UIControl.Event`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UIControl.Event"))]
-pub struct UiControlEvent {
-    pub(crate) absent: Absent,
-}
+    /// `UIKit.UICollectionViewLayoutAttributes.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiCollectionViewLayoutAttributes {
+        main.never()
+    }
 
-impl Clone for UiControlEvent {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UICollectionViewLayoutAttributes.collisionBoundsType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collisionBoundsType"))]
+    pub fn collision_bounds_type(&self) -> UiDynamicItemCollisionBoundsType {
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewLayoutAttributes.collisionBoundingPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collisionBoundingPath"))]
+    pub fn collision_bounding_path(&self) -> UiBezierPath {
         match self.absent {}
     }
 }

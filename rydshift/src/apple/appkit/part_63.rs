@@ -3,202 +3,186 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsBindingName {
-    /// `AppKit.NSBindingName.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsBindingName {
-        let _ = raw_value;
+impl NsAttributedStringDocumentAttributeKey {
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.readOnly`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "readOnly", module = "AppKit")
+    )]
+    pub fn read_only(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsBindingName {
-        let _ = raw_value;
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.backgroundColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "backgroundColor", module = "AppKit")
+    )]
+    pub fn background_color(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "alignment"))]
-    pub fn alignment(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.hyphenationFactor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "hyphenationFactor", module = "AppKit")
+    )]
+    pub fn hyphenation_factor(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.alternateImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "alternateImage"))]
-    pub fn alternate_image(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.defaultTabInterval`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "defaultTabInterval", module = "AppKit")
+    )]
+    pub fn default_tab_interval(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.alternateTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "alternateTitle"))]
-    pub fn alternate_title(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.textLayoutSections`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textLayoutSections", module = "AppKit")
+    )]
+    pub fn text_layout_sections(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.animate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "animate"))]
-    pub fn animate(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.textScaling`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textScaling", module = "AppKit")
+    )]
+    pub fn text_scaling(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.animationDelay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "animationDelay"))]
-    pub fn animation_delay(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.sourceTextScaling`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "sourceTextScaling", module = "AppKit")
+    )]
+    pub fn source_text_scaling(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.argument`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "argument"))]
-    pub fn argument(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.cocoaVersion`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "cocoaVersion", module = "AppKit")
+    )]
+    pub fn cocoa_version(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.attributedString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "attributedString"))]
-    pub fn attributed_string(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.converted`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "converted", module = "AppKit")
+    )]
+    pub fn converted(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.contentArray`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentArray"))]
-    pub fn content_array(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.fileType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fileType", module = "AppKit")
+    )]
+    pub fn file_type(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 }
 
-impl NsBindingName {
-    /// `AppKit.NSBindingName.contentArrayForMultipleSelection`.
+impl NsAttributedStringDocumentAttributeKey {
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.title`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "contentArrayForMultipleSelection")
+        rydshift_tool::apple(static_property = "title", module = "AppKit")
     )]
-    pub fn content_array_for_multiple_selection(platform: Platform) -> NsBindingName {
+    pub fn title(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.content`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "content"))]
-    pub fn content(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.contentDictionary`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentDictionary"))]
-    pub fn content_dictionary(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.contentHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentHeight"))]
-    pub fn content_height(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.contentObject`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentObject"))]
-    pub fn content_object(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.contentObjects`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentObjects"))]
-    pub fn content_objects(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.contentSet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentSet"))]
-    pub fn content_set(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.contentValues`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentValues"))]
-    pub fn content_values(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.contentWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentWidth"))]
-    pub fn content_width(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.criticalValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "criticalValue"))]
-    pub fn critical_value(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-}
-
-impl NsBindingName {
-    /// `AppKit.NSBindingName.data`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "data"))]
-    pub fn data(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.displayPatternTitle`.
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.company`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "displayPatternTitle")
+        rydshift_tool::apple(static_property = "company", module = "AppKit")
     )]
-    pub fn display_pattern_title(platform: Platform) -> NsBindingName {
+    pub fn company(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.displayPatternValue`.
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.copyright`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "displayPatternValue")
+        rydshift_tool::apple(static_property = "copyright", module = "AppKit")
     )]
-    pub fn display_pattern_value(platform: Platform) -> NsBindingName {
+    pub fn copyright(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.documentEdited`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "documentEdited"))]
-    pub fn document_edited(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.doubleClickArgument`.
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.subject`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "doubleClickArgument")
+        rydshift_tool::apple(static_property = "subject", module = "AppKit")
     )]
-    pub fn double_click_argument(platform: Platform) -> NsBindingName {
+    pub fn subject(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.doubleClickTarget`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "doubleClickTarget"))]
-    pub fn double_click_target(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.author`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "author", module = "AppKit")
+    )]
+    pub fn author(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.editable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "editable"))]
-    pub fn editable(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.keywords`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keywords", module = "AppKit")
+    )]
+    pub fn keywords(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.enabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "enabled"))]
-    pub fn enabled(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.comment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "comment", module = "AppKit")
+    )]
+    pub fn comment(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.excludedKeys`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "excludedKeys"))]
-    pub fn excluded_keys(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.editor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "editor", module = "AppKit")
+    )]
+    pub fn editor(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.filterPredicate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "filterPredicate"))]
-    pub fn filter_predicate(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.creationTime`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creationTime", module = "AppKit")
+    )]
+    pub fn creation_time(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.modificationTime`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "modificationTime", module = "AppKit")
+    )]
+    pub fn modification_time(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
         platform.never()
     }
 }

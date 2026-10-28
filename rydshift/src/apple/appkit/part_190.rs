@@ -3,222 +3,220 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsGridView {
-    /// `AppKit.NSGridView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsGridView {
-        let _ = frame_rect;
-        main.never()
+impl NsFontDescriptor {
+    /// `AppKit.NSFontDescriptor.withFace(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withFace(_:)"))]
+    pub fn with_face(&self, new_face: &str) -> NsFontDescriptor {
+        let _ = new_face;
+        match self.absent {}
     }
 
-    /// `AppKit.NSGridView.init(coder:)`.
+    /// `AppKit.NSFontDescriptor.withFamily(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withFamily(_:)"))]
+    pub fn with_family(&self, new_family: &str) -> NsFontDescriptor {
+        let _ = new_family;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFontDescriptor.withDesign(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withDesign(_:)"))]
+    pub fn with_design(&self, design: &NsFontDescriptorSystemDesign) -> Option<NsFontDescriptor> {
+        let _ = design;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFontDescriptor.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsGridView> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsFontDescriptor> {
         let _ = coder;
-        main.never()
+        platform.never()
     }
 
-    /// `AppKit.NSGridView.init(numberOfColumns:rows:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(numberOfColumns:rows:)"))]
-    pub fn with_number_of_columns_rows(
-        main: MainThread,
-        column_count: isize,
-        row_count: isize,
-    ) -> NsGridView {
-        let _ = (column_count, row_count);
-        main.never()
+    /// `AppKit.NSFontDescriptor.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsFontDescriptor {
+        platform.never()
     }
 
-    /// `AppKit.NSGridView.init(views:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(views:)"))]
-    pub fn with_views(main: MainThread, rows: &[&[&NsView]]) -> NsGridView {
-        let _ = rows;
-        main.never()
-    }
-
-    /// `AppKit.NSGridView.numberOfRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfRows"))]
-    pub fn number_of_rows(&self) -> isize {
+    /// `AppKit.NSFontDescriptor.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// `AppKit.NSGridView.numberOfColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfColumns"))]
-    pub fn number_of_columns(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.row(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "row(at:)"))]
-    pub fn row(&self, index: isize) -> NsGridRow {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.index(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
-    pub fn index_of_ns_grid_row(&self, row: &NsGridRow) -> isize {
-        let _ = row;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.column(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "column(at:)"))]
-    pub fn column(&self, index: isize) -> NsGridColumn {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.index(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
-    pub fn index_of_ns_grid_column(&self, column: &NsGridColumn) -> isize {
-        let _ = column;
-        match self.absent {}
-    }
-}
-
-impl NsGridView {
-    /// `AppKit.NSGridView.cell(atColumnIndex:rowIndex:)`.
+    /// `AppKit.NSFontDescriptor.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "cell(atColumnIndex:rowIndex:)")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn cell_at_column_index_row_index(
-        &self,
-        column_index: isize,
-        row_index: isize,
-    ) -> NsGridCell {
-        let _ = (column_index, row_index);
-        match self.absent {}
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSGridView.cell(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cell(for:)"))]
-    pub fn cell_for(&self, view: &NsView) -> Option<NsGridCell> {
-        let _ = view;
-        match self.absent {}
-    }
+/// `AppKit.NSFontDescriptor.AttributeName`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSFontDescriptor.AttributeName")
+)]
+pub struct NsFontDescriptorAttributeName {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSGridView.addRow(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRow(with:)"))]
-    pub fn add_row(&self, views: &[&NsView]) -> NsGridRow {
-        let _ = views;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.insertRow(at:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertRow(at:with:)"))]
-    pub fn insert_row(&self, index: isize, views: &[&NsView]) -> NsGridRow {
-        let _ = (index, views);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.moveRow(at:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveRow(at:to:)"))]
-    pub fn move_row(&self, from_index: isize, to_index: isize) {
-        let _ = (from_index, to_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.removeRow(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeRow(at:)"))]
-    pub fn remove_row(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.addColumn(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addColumn(with:)"))]
-    pub fn add_column(&self, views: &[&NsView]) -> NsGridColumn {
-        let _ = views;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.insertColumn(at:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertColumn(at:with:)"))]
-    pub fn insert_column(&self, index: isize, views: &[&NsView]) -> NsGridColumn {
-        let _ = (index, views);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.moveColumn(at:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveColumn(at:to:)"))]
-    pub fn move_column(&self, from_index: isize, to_index: isize) {
-        let _ = (from_index, to_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.removeColumn(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeColumn(at:)"))]
-    pub fn remove_column(&self, index: isize) {
-        let _ = index;
+impl Clone for NsFontDescriptorAttributeName {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsGridView {
-    /// `AppKit.NSGridView.xPlacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "xPlacement"))]
-    pub fn x_placement(&self) -> NsGridCellPlacement {
-        match self.absent {}
+impl NsFontDescriptorAttributeName {
+    /// `AppKit.NSFontDescriptor.AttributeName.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsFontDescriptorAttributeName {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// Sets `AppKit.NSGridView.xPlacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "xPlacement", set))]
-    pub fn set_x_placement(&self, value: NsGridCellPlacement) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.AttributeName.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontDescriptorAttributeName {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSGridView.yPlacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "yPlacement"))]
-    pub fn y_placement(&self) -> NsGridCellPlacement {
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.AttributeName.family`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "family"))]
+    pub fn family(platform: Platform) -> NsFontDescriptorAttributeName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSGridView.yPlacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "yPlacement", set))]
-    pub fn set_y_placement(&self, value: NsGridCellPlacement) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.AttributeName.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> NsFontDescriptorAttributeName {
+        platform.never()
     }
 
-    /// `AppKit.NSGridView.rowAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowAlignment"))]
-    pub fn row_alignment(&self) -> NsGridRowAlignment {
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.AttributeName.face`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "face"))]
+    pub fn face(platform: Platform) -> NsFontDescriptorAttributeName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSGridView.rowAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowAlignment", set))]
-    pub fn set_row_alignment(&self, value: NsGridRowAlignment) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.AttributeName.size`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "size"))]
+    pub fn size(platform: Platform) -> NsFontDescriptorAttributeName {
+        platform.never()
     }
 
-    /// `AppKit.NSGridView.rowSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowSpacing"))]
-    pub fn row_spacing(&self) -> f64 {
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.AttributeName.visibleName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "visibleName"))]
+    pub fn visible_name(platform: Platform) -> NsFontDescriptorAttributeName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSGridView.rowSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowSpacing", set))]
-    pub fn set_row_spacing(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.AttributeName.matrix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "matrix"))]
+    pub fn matrix(platform: Platform) -> NsFontDescriptorAttributeName {
+        platform.never()
     }
 
-    /// `AppKit.NSGridView.columnSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "columnSpacing"))]
-    pub fn column_spacing(&self) -> f64 {
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.AttributeName.variation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "variation"))]
+    pub fn variation(platform: Platform) -> NsFontDescriptorAttributeName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSGridView.columnSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "columnSpacing", set))]
-    pub fn set_column_spacing(&self, value: f64) {
-        let _ = value;
+    /// `AppKit.NSFontDescriptor.AttributeName.characterSet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "characterSet"))]
+    pub fn character_set(platform: Platform) -> NsFontDescriptorAttributeName {
+        platform.never()
+    }
+}
+
+impl NsFontDescriptorAttributeName {
+    /// `AppKit.NSFontDescriptor.AttributeName.cascadeList`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cascadeList"))]
+    pub fn cascade_list(platform: Platform) -> NsFontDescriptorAttributeName {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontDescriptor.AttributeName.traits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "traits"))]
+    pub fn traits(platform: Platform) -> NsFontDescriptorAttributeName {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontDescriptor.AttributeName.fixedAdvance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fixedAdvance"))]
+    pub fn fixed_advance(platform: Platform) -> NsFontDescriptorAttributeName {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontDescriptor.AttributeName.featureSettings`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "featureSettings"))]
+    pub fn feature_settings(platform: Platform) -> NsFontDescriptorAttributeName {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSFontDescriptor.FeatureKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSFontDescriptor.FeatureKey")
+)]
+pub struct NsFontDescriptorFeatureKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsFontDescriptorFeatureKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
+    }
+}
+
+impl NsFontDescriptorFeatureKey {
+    /// `AppKit.NSFontDescriptor.FeatureKey.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsFontDescriptorFeatureKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSFontDescriptor.FeatureKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontDescriptorFeatureKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSFontDescriptor.FeatureKey.typeIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeIdentifier"))]
+    pub fn type_identifier(platform: Platform) -> NsFontDescriptorFeatureKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontDescriptor.FeatureKey.selectorIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectorIdentifier"))]
+    pub fn selector_identifier(platform: Platform) -> NsFontDescriptorFeatureKey {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSFontDescriptor.SymbolicTraits`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSFontDescriptor.SymbolicTraits", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsFontDescriptorSymbolicTraits(pub u32);
+
+impl std::ops::BitOr for NsFontDescriptorSymbolicTraits {
+    type Output = NsFontDescriptorSymbolicTraits;
+
+    fn bitor(self, other: NsFontDescriptorSymbolicTraits) -> NsFontDescriptorSymbolicTraits {
+        NsFontDescriptorSymbolicTraits(self.0 | other.0)
     }
 }

@@ -3,182 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCell {
-    /// `AppKit.NSCell.edit(withFrame:in:editor:delegate:event:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "edit(withFrame:in:editor:delegate:event:)")
-    )]
-    pub fn edit(
-        &self,
-        rect: CgRect,
-        control_view: &NsView,
-        text_obj: &NsText,
-        delegate: Option<&NsObject>,
-        event: Option<&NsEvent>,
-    ) {
-        let _ = (rect, control_view, text_obj, delegate, event);
+impl NsButton {
+    /// `AppKit.NSButton.setButtonType(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setButtonType(_:)"))]
+    pub fn set_button_type(&self, type_: NsButtonButtonType) {
+        let _ = type_;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.select(withFrame:in:editor:delegate:start:length:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "select(withFrame:in:editor:delegate:start:length:)")
-    )]
-    pub fn select(
-        &self,
-        rect: CgRect,
-        control_view: &NsView,
-        text_obj: &NsText,
-        delegate: Option<&NsObject>,
-        sel_start: isize,
-        sel_length: isize,
-    ) {
-        let _ = (
-            rect,
-            control_view,
-            text_obj,
-            delegate,
-            sel_start,
-            sel_length,
-        );
+    /// `AppKit.NSButton.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> String {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.endEditing(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endEditing(_:)"))]
-    pub fn end_editing(&self, text_obj: &NsText) {
-        let _ = text_obj;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.resetCursorRect(_:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetCursorRect(_:in:)"))]
-    pub fn reset_cursor_rect(&self, cell_frame: CgRect, control_view: &NsView) {
-        let _ = (cell_frame, control_view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu"))]
-    pub fn menu(&self) -> Option<NsMenu> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu", set))]
-    pub fn set_menu(&self, value: Option<&NsMenu>) {
+    /// Sets `AppKit.NSButton.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.menu(for:in:of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "menu(for:in:of:)"))]
-    pub fn menu_for_in_of(
-        &self,
-        event: &NsEvent,
-        cell_frame: CgRect,
-        view: &NsView,
-    ) -> Option<NsMenu> {
-        let _ = (event, cell_frame, view);
+    /// `AppKit.NSButton.attributedTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedTitle"))]
+    pub fn attributed_title(&self) -> NsAttributedString {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.defaultMenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultMenu"))]
-    pub fn default_menu(main: MainThread) -> Option<NsMenu> {
-        main.never()
-    }
-
-    /// `AppKit.NSCell.sendsActionOnEndEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sendsActionOnEndEditing"))]
-    pub fn sends_action_on_end_editing(&self) -> bool {
+    /// Sets `AppKit.NSButton.attributedTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedTitle", set))]
+    pub fn set_attributed_title(&self, value: &NsAttributedString) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCell.sendsActionOnEndEditing`.
+    /// `AppKit.NSButton.alternateTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternateTitle"))]
+    pub fn alternate_title(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSButton.alternateTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternateTitle", set))]
+    pub fn set_alternate_title(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButton.attributedAlternateTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedAlternateTitle"))]
+    pub fn attributed_alternate_title(&self) -> NsAttributedString {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSButton.attributedAlternateTitle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "sendsActionOnEndEditing", set)
+        rydshift_tool::apple(property = "attributedAlternateTitle", set)
     )]
-    pub fn set_sends_action_on_end_editing(&self, value: bool) {
+    pub fn set_attributed_alternate_title(&self, value: &NsAttributedString) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButton.hasDestructiveAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasDestructiveAction"))]
+    pub fn has_destructive_action(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl NsButton {
+    /// Sets `AppKit.NSButton.hasDestructiveAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasDestructiveAction", set))]
+    pub fn set_has_destructive_action(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButton.sound`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sound"))]
+    pub fn sound(&self) -> Option<NsSound> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSButton.sound`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sound", set))]
+    pub fn set_sound(&self, value: Option<&NsSound>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButton.isSpringLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
+    pub fn is_spring_loaded(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSButton.isSpringLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
+    pub fn set_is_spring_loaded(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButton.maxAcceleratorLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxAcceleratorLevel"))]
+    pub fn max_accelerator_level(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSButton.maxAcceleratorLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxAcceleratorLevel", set))]
+    pub fn set_max_accelerator_level(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButton.setPeriodicDelay(_:interval:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setPeriodicDelay(_:interval:)")
+    )]
+    pub fn set_periodic_delay(&self, delay: f32, interval: f32) {
+        let _ = (delay, interval);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButton.bezelStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bezelStyle"))]
+    pub fn bezel_style(&self) -> NsButtonBezelStyle {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSButton.bezelStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bezelStyle", set))]
+    pub fn set_bezel_style(&self, value: NsButtonBezelStyle) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl NsCell {
-    /// `AppKit.NSCell.baseWritingDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection"))]
-    pub fn base_writing_direction(&self) -> NsWritingDirection {
+impl NsButton {
+    /// `AppKit.NSButton.isBordered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered"))]
+    pub fn is_bordered(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCell.baseWritingDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection", set))]
-    pub fn set_base_writing_direction(&self, value: NsWritingDirection) {
+    /// Sets `AppKit.NSButton.isBordered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered", set))]
+    pub fn set_is_bordered(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.lineBreakMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode"))]
-    pub fn line_break_mode(&self) -> NsLineBreakMode {
+    /// `AppKit.NSButton.isTransparent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTransparent"))]
+    pub fn is_transparent(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCell.lineBreakMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode", set))]
-    pub fn set_line_break_mode(&self, value: NsLineBreakMode) {
+    /// Sets `AppKit.NSButton.isTransparent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTransparent", set))]
+    pub fn set_is_transparent(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.allowsUndo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsUndo"))]
-    pub fn allows_undo(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.allowsUndo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsUndo", set))]
-    pub fn set_allows_undo(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.truncatesLastVisibleLine`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "truncatesLastVisibleLine"))]
-    pub fn truncates_last_visible_line(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.truncatesLastVisibleLine`.
+    /// `AppKit.NSButton.showsBorderOnlyWhileMouseInside`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "truncatesLastVisibleLine", set)
+        rydshift_tool::apple(property = "showsBorderOnlyWhileMouseInside")
     )]
-    pub fn set_truncates_last_visible_line(&self, value: bool) {
+    pub fn shows_border_only_while_mouse_inside(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSButton.showsBorderOnlyWhileMouseInside`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "showsBorderOnlyWhileMouseInside", set)
+    )]
+    pub fn set_shows_border_only_while_mouse_inside(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.userInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
-    )]
-    pub fn user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
+    /// `AppKit.NSButton.bezelColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bezelColor"))]
+    pub fn bezel_color(&self) -> Option<NsColor> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCell.userInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection", set)
-    )]
-    pub fn set_user_interface_layout_direction(&self, value: NsUserInterfaceLayoutDirection) {
+    /// Sets `AppKit.NSButton.bezelColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bezelColor", set))]
+    pub fn set_bezel_color(&self, value: Option<&NsColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButton.contentTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentTintColor"))]
+    pub fn content_tint_color(&self) -> Option<NsColor> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSButton.contentTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentTintColor", set))]
+    pub fn set_content_tint_color(&self, value: Option<&NsColor>) {
         let _ = value;
         match self.absent {}
     }

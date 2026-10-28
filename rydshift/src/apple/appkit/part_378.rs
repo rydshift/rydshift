@@ -3,235 +3,193 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTabViewController {
-    /// `AppKit.NSTabViewController.toolbar(_:itemForItemIdentifier:willBeInsertedIntoToolbar:)`.
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.setAccessibilityAllowedValues(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "toolbar(_:itemForItemIdentifier:willBeInsertedIntoToolbar:)"
-        )
+        rydshift_tool::apple(method = "setAccessibilityAllowedValues(_:)")
     )]
-    pub fn toolbar_item_for_item_identifier_will_be_inserted_into_toolbar(
+    pub fn set_accessibility_allowed_values(
         &self,
-        toolbar: &NsToolbar,
-        item_identifier: &NsToolbarItemIdentifier,
-        flag: bool,
-    ) -> Option<NsToolbarItem> {
-        let _ = (toolbar, item_identifier, flag);
+        accessibility_allowed_values: Option<&[&NsNumber]>,
+    ) {
+        let _ = accessibility_allowed_values;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewController.toolbarDefaultItemIdentifiers(_:)`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityLabelUIElements(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "toolbarDefaultItemIdentifiers(_:)")
+        rydshift_tool::apple(method = "setAccessibilityLabelUIElements(_:)")
     )]
-    pub fn toolbar_default_item_identifiers(
+    pub fn set_accessibility_label_ui_elements(
         &self,
-        toolbar: &NsToolbar,
-    ) -> Vec<NsToolbarItemIdentifier> {
-        let _ = toolbar;
+        accessibility_label_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_label_ui_elements;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewController.toolbarAllowedItemIdentifiers(_:)`.
+    /// `AppKit.NSSliderAccessory.accessibilityLabelValue()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabelValue()"))]
+    pub fn accessibility_label_value(&self) -> f32 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityLabelValue(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "toolbarAllowedItemIdentifiers(_:)")
+        rydshift_tool::apple(method = "setAccessibilityLabelValue(_:)")
     )]
-    pub fn toolbar_allowed_item_identifiers(
+    pub fn set_accessibility_label_value(&self, accessibility_label_value: f32) {
+        let _ = accessibility_label_value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilitySplitters(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySplitters(_:)")
+    )]
+    pub fn set_accessibility_splitters(&self, accessibility_splitters: Option<&[&NsObject]>) {
+        let _ = accessibility_splitters;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityDecrementButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDecrementButton(_:)")
+    )]
+    pub fn set_accessibility_decrement_button(
         &self,
-        toolbar: &NsToolbar,
-    ) -> Vec<NsToolbarItemIdentifier> {
-        let _ = toolbar;
+        accessibility_decrement_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_decrement_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewController.toolbarSelectableItemIdentifiers(_:)`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityIncrementButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "toolbarSelectableItemIdentifiers(_:)")
+        rydshift_tool::apple(method = "setAccessibilityIncrementButton(_:)")
     )]
-    pub fn toolbar_selectable_item_identifiers(
+    pub fn set_accessibility_increment_button(
         &self,
-        toolbar: &NsToolbar,
-    ) -> Vec<NsToolbarItemIdentifier> {
-        let _ = toolbar;
+        accessibility_increment_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_increment_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTabViewController> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSTabViewController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTabViewController {
-        main.never()
-    }
-
-    /// `AppKit.NSTabViewController.tabViewDidChangeNumberOfTabViewItems(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tabViewDidChangeNumberOfTabViewItems(_:)")
-    )]
-    pub fn tab_view_did_change_number_of_tab_view_items(&self, tab_view: &NsTabView) {
-        let _ = tab_view;
+    /// `AppKit.NSSliderAccessory.setAccessibilityTabs(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityTabs(_:)"))]
+    pub fn set_accessibility_tabs(&self, accessibility_tabs: Option<&[&NsObject]>) {
+        let _ = accessibility_tabs;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewController.toolbar(_:itemIdentifier:canBeInsertedAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toolbar(_:itemIdentifier:canBeInsertedAt:)")
-    )]
-    pub fn toolbar_item_identifier_can_be_inserted_at(
-        &self,
-        toolbar: &NsToolbar,
-        item_identifier: &NsToolbarItemIdentifier,
-        index: isize,
-    ) -> bool {
-        let _ = (toolbar, item_identifier, index);
+    /// `AppKit.NSSliderAccessory.setAccessibilityHeader(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHeader(_:)"))]
+    pub fn set_accessibility_header(&self, accessibility_header: Option<&NsObject>) {
+        let _ = accessibility_header;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewController.toolbarWillAddItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toolbarWillAddItem(_:)"))]
-    pub fn toolbar_will_add_item(&self, notification: &Notification) {
-        let _ = notification;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabViewController.toolbarDidRemoveItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toolbarDidRemoveItem(_:)"))]
-    pub fn toolbar_did_remove_item(&self, notification: &Notification) {
-        let _ = notification;
+    /// `AppKit.NSSliderAccessory.accessibilityColumnCount()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityColumnCount()"))]
+    pub fn accessibility_column_count(&self) -> isize {
         match self.absent {}
     }
 }
 
-/// `AppKit.NSTabViewController.TabStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSTabViewController.TabStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsTabViewControllerTabStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "segmentedControlOnTop"))]
-    SegmentedControlOnTop,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "segmentedControlOnBottom"))]
-    SegmentedControlOnBottom,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "toolbar"))]
-    Toolbar,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unspecified"))]
-    Unspecified,
-}
-
-/// `AppKit.NSTabViewItem`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTabViewItem"))]
-pub struct NsTabViewItem {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTabViewItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsTabViewItem {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.setAccessibilityColumnCount(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityColumnCount(_:)")
+    )]
+    pub fn set_accessibility_column_count(&self, accessibility_column_count: isize) {
+        let _ = accessibility_column_count;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSTabViewItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTabViewItem> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTabViewItem) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsTabViewItem {
-    /// `AppKit.NSTabViewItem.init(viewController:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(viewController:)"))]
-    pub fn with_view_controller(
-        platform: Platform,
-        view_controller: &NsViewController,
-    ) -> NsTabViewItem {
-        let _ = view_controller;
-        platform.never()
-    }
-
-    /// `AppKit.NSTabViewItem.init(identifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
-    pub fn with_identifier(platform: Platform, identifier: Option<&NsObject>) -> NsTabViewItem {
-        let _ = identifier;
-        platform.never()
-    }
-
-    /// `AppKit.NSTabViewItem.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
-    pub fn color(&self) -> NsColor {
+    /// `AppKit.NSSliderAccessory.accessibilityRowCount()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRowCount()"))]
+    pub fn accessibility_row_count(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTabViewItem.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
-    pub fn set_color(&self, value: &NsColor) {
-        let _ = value;
+    /// `AppKit.NSSliderAccessory.setAccessibilityRowCount(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRowCount(_:)")
+    )]
+    pub fn set_accessibility_row_count(&self, accessibility_row_count: isize) {
+        let _ = accessibility_row_count;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewItem.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label"))]
-    pub fn label(&self) -> String {
+    /// `AppKit.NSSliderAccessory.accessibilityIndex()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityIndex()"))]
+    pub fn accessibility_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTabViewItem.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label", set))]
-    pub fn set_label(&self, value: &str) {
-        let _ = value;
+    /// `AppKit.NSSliderAccessory.setAccessibilityIndex(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityIndex(_:)"))]
+    pub fn set_accessibility_index(&self, accessibility_index: isize) {
+        let _ = accessibility_index;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewItem.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<NsImage> {
+    /// `AppKit.NSSliderAccessory.setAccessibilityColumns(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityColumns(_:)"))]
+    pub fn set_accessibility_columns(&self, accessibility_columns: Option<&[&NsObject]>) {
+        let _ = accessibility_columns;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTabViewItem.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&NsImage>) {
-        let _ = value;
+    /// `AppKit.NSSliderAccessory.setAccessibilityRows(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityRows(_:)"))]
+    pub fn set_accessibility_rows(&self, accessibility_rows: Option<&[&NsObject]>) {
+        let _ = accessibility_rows;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewItem.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> Option<NsView> {
+    /// `AppKit.NSSliderAccessory.setAccessibilityVisibleRows(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleRows(_:)")
+    )]
+    pub fn set_accessibility_visible_rows(&self, accessibility_visible_rows: Option<&[&NsObject]>) {
+        let _ = accessibility_visible_rows;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTabViewItem.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view", set))]
-    pub fn set_view(&self, value: Option<&NsView>) {
-        let _ = value;
+    /// `AppKit.NSSliderAccessory.setAccessibilitySelectedRows(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedRows(_:)")
+    )]
+    pub fn set_accessibility_selected_rows(
+        &self,
+        accessibility_selected_rows: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_rows;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityVisibleColumns(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleColumns(_:)")
+    )]
+    pub fn set_accessibility_visible_columns(
+        &self,
+        accessibility_visible_columns: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_visible_columns;
         match self.absent {}
     }
 }

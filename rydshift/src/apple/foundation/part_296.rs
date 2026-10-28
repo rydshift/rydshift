@@ -3,166 +3,163 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlCache {
-    /// `Foundation.URLCache.diskCapacity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "diskCapacity"))]
-    pub fn disk_capacity(&self) -> isize {
-        match self.absent {}
+impl UnitTemperature {
+    /// `Foundation.UnitTemperature.kelvin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kelvin"))]
+    pub fn kelvin(platform: Platform) -> UnitTemperature {
+        platform.never()
     }
 
-    /// Sets `Foundation.URLCache.diskCapacity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "diskCapacity", set))]
-    pub fn set_disk_capacity(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.UnitTemperature.celsius`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "celsius"))]
+    pub fn celsius(platform: Platform) -> UnitTemperature {
+        platform.never()
     }
 
-    /// `Foundation.URLCache.currentMemoryUsage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentMemoryUsage"))]
-    pub fn current_memory_usage(&self) -> isize {
-        match self.absent {}
+    /// `Foundation.UnitTemperature.fahrenheit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fahrenheit"))]
+    pub fn fahrenheit(platform: Platform) -> UnitTemperature {
+        platform.never()
     }
 
-    /// `Foundation.URLCache.currentDiskUsage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentDiskUsage"))]
-    pub fn current_disk_usage(&self) -> isize {
-        match self.absent {}
+    /// `Foundation.UnitTemperature.init(forLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
+    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitTemperature {
+        let _ = for_locale;
+        platform.never()
     }
 
-    /// `Foundation.URLCache.storeCachedResponse(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "storeCachedResponse(_:for:)"))]
-    pub fn store_cached_response_for_url_session_data_task(
-        &self,
-        cached_response: &CachedUrlResponse,
-        data_task: &UrlSessionDataTask,
-    ) {
-        let _ = (cached_response, data_task);
-        match self.absent {}
+    /// `Foundation.UnitTemperature.init(symbol:converter:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
+    pub fn with_symbol_converter(
+        platform: Platform,
+        symbol: &str,
+        converter: &UnitConverter,
+    ) -> UnitTemperature {
+        let _ = (symbol, converter);
+        platform.never()
     }
 
-    /// `Foundation.URLCache.removeCachedResponse(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeCachedResponse(for:)"))]
-    pub fn remove_cached_response_for_url_session_data_task(&self, data_task: &UrlSessionDataTask) {
-        let _ = data_task;
-        match self.absent {}
+    /// `Foundation.UnitTemperature.init(symbol:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitTemperature {
+        let _ = symbol;
+        platform.never()
     }
 
-    /// `Foundation.URLCache.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UrlCache {
+    /// `Foundation.UnitTemperature.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitTemperature> {
+        let _ = coder;
         platform.never()
     }
 }
 
-/// `Foundation.URLCache.StoragePolicy`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.URLCache.StoragePolicy")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UrlCacheStoragePolicy(pub usize);
-
-impl UrlCacheStoragePolicy {
-    /// `Foundation.URLCache.StoragePolicy.allowed`.
-    pub const ALLOWED: UrlCacheStoragePolicy = UrlCacheStoragePolicy(0);
-
-    /// `Foundation.URLCache.StoragePolicy.allowedInMemoryOnly`.
-    pub const ALLOWED_IN_MEMORY_ONLY: UrlCacheStoragePolicy = UrlCacheStoragePolicy(1);
-
-    /// `Foundation.URLCache.StoragePolicy.notAllowed`.
-    pub const NOT_ALLOWED: UrlCacheStoragePolicy = UrlCacheStoragePolicy(2);
-}
-
-/// `Foundation.URLComponents`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.URLComponents"))]
-pub struct UrlComponents {
+/// `Foundation.UnitVolume`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitVolume"))]
+pub struct UnitVolume {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UrlComponents {
+impl Clone for UnitVolume {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UrlComponents {
-    /// `Foundation.URLComponents.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UrlComponents {
+impl UnitVolume {
+    /// The value as a `Foundation.Dimension`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_dimension(&self) -> Dimension {
+        match self.absent {}
+    }
+
+    /// The value as a `Foundation.Unit`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_unit(&self) -> Unit {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.UnitVolume`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UnitVolume> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UnitVolume) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UnitVolume {
+    /// `Foundation.UnitVolume.megaliters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "megaliters"))]
+    pub fn megaliters(platform: Platform) -> UnitVolume {
         platform.never()
     }
 
-    /// `Foundation.URLComponents.init(url:resolvingAgainstBaseURL:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(url:resolvingAgainstBaseURL:)")
-    )]
-    pub fn with_url_resolving_against_base_url(
-        platform: Platform,
-        url: &Url,
-        resolve: bool,
-    ) -> Option<UrlComponents> {
-        let _ = (url, resolve);
+    /// `Foundation.UnitVolume.kiloliters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kiloliters"))]
+    pub fn kiloliters(platform: Platform) -> UnitVolume {
         platform.never()
     }
 
-    /// `Foundation.URLComponents.init(string:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
-    pub fn with_string(platform: Platform, string: &str) -> Option<UrlComponents> {
-        let _ = string;
+    /// `Foundation.UnitVolume.liters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "liters"))]
+    pub fn liters(platform: Platform) -> UnitVolume {
         platform.never()
     }
 
-    /// `Foundation.URLComponents.init(string:encodingInvalidCharacters:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(string:encodingInvalidCharacters:)")
-    )]
-    pub fn with_string_encoding_invalid_characters(
-        platform: Platform,
-        string: &str,
-        encoding_invalid_characters: bool,
-    ) -> Option<UrlComponents> {
-        let _ = (string, encoding_invalid_characters);
+    /// `Foundation.UnitVolume.deciliters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "deciliters"))]
+    pub fn deciliters(platform: Platform) -> UnitVolume {
         platform.never()
     }
 
-    /// `Foundation.URLComponents.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
-    pub fn url(&self) -> Option<Url> {
-        match self.absent {}
+    /// `Foundation.UnitVolume.centiliters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "centiliters"))]
+    pub fn centiliters(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// `Foundation.URLComponents.url(relativeTo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "url(relativeTo:)"))]
-    pub fn url_relative_to(&self, base: Option<&Url>) -> Option<Url> {
-        let _ = base;
-        match self.absent {}
+    /// `Foundation.UnitVolume.milliliters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "milliliters"))]
+    pub fn milliliters(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// `Foundation.URLComponents.string`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "string"))]
-    pub fn string(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.UnitVolume.cubicKilometers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicKilometers"))]
+    pub fn cubic_kilometers(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// `Foundation.URLComponents.scheme`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scheme"))]
-    pub fn scheme(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.UnitVolume.cubicMeters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicMeters"))]
+    pub fn cubic_meters(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// Sets `Foundation.URLComponents.scheme`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scheme", set))]
-    pub fn set_scheme(&mut self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.UnitVolume.cubicDecimeters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicDecimeters"))]
+    pub fn cubic_decimeters(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// `Foundation.URLComponents.user`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "user"))]
-    pub fn user(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.UnitVolume.cubicCentimeters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicCentimeters"))]
+    pub fn cubic_centimeters(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 }

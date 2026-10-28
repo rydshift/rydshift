@@ -39,6 +39,7 @@ pub(crate) struct CrateIndex<'ir> {
     impls: BTreeMap<SymbolId, &'ir Impl>,
     /// Each method a trait of the crate declares, by its symbol.
     trait_methods: BTreeMap<SymbolId, &'ir TraitMethod>,
+    traits: BTreeMap<SymbolId, &'ir Trait>,
 }
 
 /// The namespace of a trait impl's methods, named for the impl.
@@ -53,6 +54,7 @@ impl<'ir> CrateIndex<'ir> {
         let mut functions = BTreeMap::new();
         let mut impls = BTreeMap::new();
         let mut trait_methods = BTreeMap::new();
+        let mut traits = BTreeMap::new();
         for item in krate.all_modules().flat_map(|module| &module.items) {
             match item {
                 Item::Adt(adt) => {
@@ -77,6 +79,7 @@ impl<'ir> CrateIndex<'ir> {
                     }
                 }
                 Item::Trait(trait_item) => {
+                    traits.insert(trait_item.symbol, trait_item);
                     for method in &trait_item.methods {
                         trait_methods.insert(method.symbol, method);
                     }
@@ -114,6 +117,7 @@ impl<'ir> CrateIndex<'ir> {
             functions,
             impls,
             trait_methods,
+            traits,
         })
     }
 
@@ -203,6 +207,11 @@ impl<'ir> CrateIndex<'ir> {
 
     pub(crate) fn implementation(&self, symbol: SymbolId) -> Option<&'ir Impl> {
         self.impls.get(&symbol).copied()
+    }
+
+    /// The trait `symbol` names, of the crate or a crate it links.
+    pub(crate) fn trait_item(&self, symbol: SymbolId) -> Option<&'ir Trait> {
+        self.traits.get(&symbol).copied()
     }
 
     /// The method of a trait of the crate's `symbol` names, as the trait declares it.

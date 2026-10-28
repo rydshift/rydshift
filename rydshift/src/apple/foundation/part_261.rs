@@ -3,195 +3,211 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl RelativeDateTimeFormatter {
-    /// `Foundation.RelativeDateTimeFormatter.dateTimeStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateTimeStyle"))]
-    pub fn date_time_style(&self) -> RelativeDateTimeFormatterDateTimeStyle {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.RelativeDateTimeFormatter.dateTimeStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateTimeStyle", set))]
-    pub fn set_date_time_style(&self, value: RelativeDateTimeFormatterDateTimeStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.RelativeDateTimeFormatter.unitsStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle"))]
-    pub fn units_style(&self) -> RelativeDateTimeFormatterUnitsStyle {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.RelativeDateTimeFormatter.unitsStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle", set))]
-    pub fn set_units_style(&self, value: RelativeDateTimeFormatterUnitsStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.RelativeDateTimeFormatter.formattingContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext"))]
-    pub fn formatting_context(&self) -> FormatterContext {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.RelativeDateTimeFormatter.formattingContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext", set))]
-    pub fn set_formatting_context(&self, value: FormatterContext) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.RelativeDateTimeFormatter.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
-    pub fn calendar(&self) -> Option<Calendar> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.RelativeDateTimeFormatter.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
-    pub fn set_calendar(&self, value: Option<&Calendar>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.RelativeDateTimeFormatter.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Option<Locale> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.RelativeDateTimeFormatter.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&self, value: Option<&Locale>) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl RelativeDateTimeFormatter {
-    /// `Foundation.RelativeDateTimeFormatter.localizedString(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "localizedString(from:)"))]
-    pub fn localized_string_from(&self, date_components: &DateComponents) -> String {
-        let _ = date_components;
-        match self.absent {}
-    }
-
-    /// `Foundation.RelativeDateTimeFormatter.localizedString(fromTimeInterval:)`.
+impl Process {
+    /// `Foundation.Process.didTerminateNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "localizedString(fromTimeInterval:)")
+        rydshift_tool::apple(
+            static_property = "didTerminateNotification",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
     )]
-    pub fn localized_string_from_time_interval(&self, time_interval: f64) -> String {
-        let _ = time_interval;
-        match self.absent {}
-    }
-
-    /// `Foundation.RelativeDateTimeFormatter.localizedString(for:relativeTo:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "localizedString(for:relativeTo:)")
-    )]
-    pub fn localized_string_for_relative_to(&self, date: &Date, reference_date: &Date) -> String {
-        let _ = (date, reference_date);
-        match self.absent {}
-    }
-
-    /// `Foundation.RelativeDateTimeFormatter.string(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(for:)"))]
-    pub fn string(&self, obj: Option<&NsObject>) -> Option<String> {
-        let _ = obj;
-        match self.absent {}
-    }
-
-    /// `Foundation.RelativeDateTimeFormatter.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<RelativeDateTimeFormatter> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.RelativeDateTimeFormatter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> RelativeDateTimeFormatter {
+    pub fn did_terminate_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 }
 
-/// `Foundation.RelativeDateTimeFormatter.DateTimeStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.RelativeDateTimeFormatter.DateTimeStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct RelativeDateTimeFormatterDateTimeStyle(pub isize);
-
-impl RelativeDateTimeFormatterDateTimeStyle {
-    /// `Foundation.RelativeDateTimeFormatter.DateTimeStyle.numeric`.
-    pub const NUMERIC: RelativeDateTimeFormatterDateTimeStyle =
-        RelativeDateTimeFormatterDateTimeStyle(0);
-
-    /// `Foundation.RelativeDateTimeFormatter.DateTimeStyle.named`.
-    pub const NAMED: RelativeDateTimeFormatterDateTimeStyle =
-        RelativeDateTimeFormatterDateTimeStyle(1);
-}
-
-/// `Foundation.RelativeDateTimeFormatter.UnitsStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.RelativeDateTimeFormatter.UnitsStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct RelativeDateTimeFormatterUnitsStyle(pub isize);
-
-impl RelativeDateTimeFormatterUnitsStyle {
-    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.full`.
-    pub const FULL: RelativeDateTimeFormatterUnitsStyle = RelativeDateTimeFormatterUnitsStyle(0);
-
-    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.spellOut`.
-    pub const SPELL_OUT: RelativeDateTimeFormatterUnitsStyle =
-        RelativeDateTimeFormatterUnitsStyle(1);
-
-    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.short`.
-    pub const SHORT: RelativeDateTimeFormatterUnitsStyle = RelativeDateTimeFormatterUnitsStyle(2);
-
-    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.abbreviated`.
-    pub const ABBREVIATED: RelativeDateTimeFormatterUnitsStyle =
-        RelativeDateTimeFormatterUnitsStyle(3);
-}
-
-/// `Foundation.RunLoop`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.RunLoop"))]
-pub struct RunLoop {
+/// `Foundation.ProcessInfo`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.ProcessInfo"))]
+pub struct ProcessInfo {
     pub(crate) absent: Absent,
 }
 
-impl Clone for RunLoop {
+impl Clone for ProcessInfo {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl RunLoop {
+impl ProcessInfo {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.RunLoop`.
+    /// The value, where `object` is a `Foundation.ProcessInfo`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<RunLoop> {
+    pub fn downcast(object: &NsObject) -> Option<ProcessInfo> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &RunLoop) -> bool {
+    pub fn identical(&self, other: &ProcessInfo) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl ProcessInfo {
+    /// `Foundation.ProcessInfo.processInfo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "processInfo"))]
+    pub fn the_process_info(platform: Platform) -> ProcessInfo {
+        platform.never()
+    }
+
+    /// `Foundation.ProcessInfo.arguments`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arguments"))]
+    pub fn arguments(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.hostName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hostName"))]
+    pub fn host_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.processName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "processName"))]
+    pub fn process_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.ProcessInfo.processName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "processName", set))]
+    pub fn set_process_name(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.processIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "processIdentifier"))]
+    pub fn process_identifier(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.globallyUniqueString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "globallyUniqueString"))]
+    pub fn globally_unique_string(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.operatingSystemVersionString`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "operatingSystemVersionString")
+    )]
+    pub fn operating_system_version_string(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.operatingSystemVersion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "operatingSystemVersion"))]
+    pub fn operating_system_version(&self) -> OperatingSystemVersion {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.processorCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "processorCount"))]
+    pub fn processor_count(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+impl ProcessInfo {
+    /// `Foundation.ProcessInfo.activeProcessorCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activeProcessorCount"))]
+    pub fn active_processor_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.physicalMemory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "physicalMemory"))]
+    pub fn physical_memory(&self) -> u64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.isOperatingSystemAtLeast(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isOperatingSystemAtLeast(_:)")
+    )]
+    pub fn is_operating_system_at_least(&self, version: OperatingSystemVersion) -> bool {
+        let _ = version;
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.systemUptime`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "systemUptime"))]
+    pub fn system_uptime(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.disableSuddenTermination()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "disableSuddenTermination()", available = "macOS 15.0")
+    )]
+    pub fn disable_sudden_termination(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.enableSuddenTermination()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "enableSuddenTermination()", available = "macOS 15.0")
+    )]
+    pub fn enable_sudden_termination(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.disableAutomaticTermination(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "disableAutomaticTermination(_:)", available = "macOS 15.0")
+    )]
+    pub fn disable_automatic_termination(&self, reason: &str) {
+        let _ = reason;
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.enableAutomaticTermination(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "enableAutomaticTermination(_:)", available = "macOS 15.0")
+    )]
+    pub fn enable_automatic_termination(&self, reason: &str) {
+        let _ = reason;
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.automaticTerminationSupportEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "automaticTerminationSupportEnabled",
+            available = "macOS 15.0"
+        )
+    )]
+    pub fn automatic_termination_support_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.ProcessInfo.automaticTerminationSupportEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "automaticTerminationSupportEnabled",
+            set,
+            available = "macOS 15.0"
+        )
+    )]
+    pub fn set_automatic_termination_support_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }

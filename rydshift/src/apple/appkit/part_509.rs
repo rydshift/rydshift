@@ -3,246 +3,156 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindowNumberListOptions {
-    /// `AppKit.NSWindow.NumberListOptions.allApplications`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "allApplications", main_actor)
-    )]
-    pub fn all_applications(main: MainThread) -> NsWindowNumberListOptions {
-        main.never()
+impl NsView {
+    /// `AppKit.NSView.allowedTouchTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes"))]
+    pub fn allowed_touch_types(&self) -> NsTouchTouchTypeMask {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.NumberListOptions.allSpaces`.
+    /// Sets `AppKit.NSView.allowedTouchTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes", set))]
+    pub fn set_allowed_touch_types(&self, value: NsTouchTouchTypeMask) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.safeAreaInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaInsets"))]
+    pub fn safe_area_insets(&self) -> NsEdgeInsets {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.additionalSafeAreaInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "additionalSafeAreaInsets"))]
+    pub fn additional_safe_area_insets(&self) -> NsEdgeInsets {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.additionalSafeAreaInsets`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "allSpaces", main_actor)
+        rydshift_tool::apple(property = "additionalSafeAreaInsets", set)
     )]
-    pub fn all_spaces(main: MainThread) -> NsWindowNumberListOptions {
-        main.never()
+    pub fn set_additional_safe_area_insets(&self, value: NsEdgeInsets) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSWindow.OcclusionState`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSWindow.OcclusionState")
-)]
-pub struct NsWindowOcclusionState {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSView.safeAreaLayoutGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaLayoutGuide"))]
+    pub fn safe_area_layout_guide(&self) -> NsLayoutGuide {
+        match self.absent {}
+    }
 
-impl Clone for NsWindowOcclusionState {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSView.safeAreaRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaRect"))]
+    pub fn safe_area_rect(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.layoutMarginsGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutMarginsGuide"))]
+    pub fn layout_margins_guide(&self) -> NsLayoutGuide {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.prefersCompactControlSizeMetrics`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "prefersCompactControlSizeMetrics",
+            available = "macOS 26.0"
+        )
+    )]
+    pub fn prefers_compact_control_size_metrics(&self, since: SinceMacos26_0) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.prefersCompactControlSizeMetrics`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "prefersCompactControlSizeMetrics",
+            set,
+            available = "macOS 26.0"
+        )
+    )]
+    pub fn set_prefers_compact_control_size_metrics(&self, since: SinceMacos26_0, value: bool) {
+        let _ = (since, value);
         match self.absent {}
     }
 }
 
-impl NsWindowOcclusionState {
-    /// `AppKit.NSWindow.OcclusionState.visible`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "visible", main_actor)
-    )]
-    pub fn visible(main: MainThread) -> NsWindowOcclusionState {
-        main.never()
-    }
-}
-
-/// `AppKit.NSWindow.OrderingMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSWindow.OrderingMode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsWindowOrderingMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "above"))]
-    Above,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "below"))]
-    Below,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "out"))]
-    Out,
-}
-
-/// `AppKit.NSWindow.SelectionDirection`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSWindow.SelectionDirection")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsWindowSelectionDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "directSelection"))]
-    DirectSelection,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "selectingNext"))]
-    SelectingNext,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "selectingPrevious"))]
-    SelectingPrevious,
-}
-
-/// `AppKit.NSWindow.SharingType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSWindow.SharingType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsWindowSharingType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "readOnly"))]
-    ReadOnly,
-}
-
-/// `AppKit.NSWindow.StyleMask`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSWindow.StyleMask")
-)]
-pub struct NsWindowStyleMask {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsWindowStyleMask {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsWindowStyleMask {
-    /// `AppKit.NSWindow.StyleMask.borderless`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "borderless", main_actor)
-    )]
-    pub fn borderless(main: MainThread) -> NsWindowStyleMask {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.StyleMask.titled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "titled", main_actor))]
-    pub fn titled(main: MainThread) -> NsWindowStyleMask {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.StyleMask.closable`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "closable", main_actor)
-    )]
-    pub fn closable(main: MainThread) -> NsWindowStyleMask {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.StyleMask.miniaturizable`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "miniaturizable", main_actor)
-    )]
-    pub fn miniaturizable(main: MainThread) -> NsWindowStyleMask {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.StyleMask.resizable`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "resizable", main_actor)
-    )]
-    pub fn resizable(main: MainThread) -> NsWindowStyleMask {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.StyleMask.unifiedTitleAndToolbar`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "unifiedTitleAndToolbar", main_actor)
-    )]
-    pub fn unified_title_and_toolbar(main: MainThread) -> NsWindowStyleMask {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.StyleMask.fullScreen`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fullScreen", main_actor)
-    )]
-    pub fn full_screen(main: MainThread) -> NsWindowStyleMask {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.StyleMask.fullSizeContentView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fullSizeContentView", main_actor)
-    )]
-    pub fn full_size_content_view(main: MainThread) -> NsWindowStyleMask {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.StyleMask.utilityWindow`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "utilityWindow", main_actor)
-    )]
-    pub fn utility_window(main: MainThread) -> NsWindowStyleMask {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.StyleMask.docModalWindow`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "docModalWindow", main_actor)
-    )]
-    pub fn doc_modal_window(main: MainThread) -> NsWindowStyleMask {
-        main.never()
-    }
-}
-
-impl NsWindowStyleMask {
-    /// `AppKit.NSWindow.StyleMask.nonactivatingPanel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "nonactivatingPanel", main_actor)
-    )]
-    pub fn nonactivating_panel(main: MainThread) -> NsWindowStyleMask {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.StyleMask.hudWindow`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "hudWindow", main_actor)
-    )]
-    pub fn hud_window(main: MainThread) -> NsWindowStyleMask {
-        main.never()
-    }
-}
-
-/// `AppKit.NSWindowTab`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSWindowTab"))]
-pub struct NsWindowTab {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsWindowTab {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsWindowTab {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsView {
+    /// `AppKit.NSView.addTrackingArea(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTrackingArea(_:)"))]
+    pub fn add_tracking_area(&self, tracking_area: &NsTrackingArea) {
+        let _ = tracking_area;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSWindowTab`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsWindowTab> {
-        let _ = object;
-        None
+    /// `AppKit.NSView.removeTrackingArea(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeTrackingArea(_:)"))]
+    pub fn remove_tracking_area(&self, tracking_area: &NsTrackingArea) {
+        let _ = tracking_area;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsWindowTab) -> bool {
-        let _ = other;
+    /// `AppKit.NSView.trackingAreas`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackingAreas"))]
+    pub fn tracking_areas(&self) -> Vec<NsTrackingArea> {
         match self.absent {}
+    }
+
+    /// `AppKit.NSView.updateTrackingAreas()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateTrackingAreas()"))]
+    pub fn update_tracking_areas(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.addCursorRect(_:cursor:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addCursorRect(_:cursor:)"))]
+    pub fn add_cursor_rect(&self, rect: CgRect, object: &NsCursor) {
+        let _ = (rect, object);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.removeCursorRect(_:cursor:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeCursorRect(_:cursor:)"))]
+    pub fn remove_cursor_rect(&self, rect: CgRect, object: &NsCursor) {
+        let _ = (rect, object);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.discardCursorRects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "discardCursorRects()"))]
+    pub fn discard_cursor_rects(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.resetCursorRects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetCursorRects()"))]
+    pub fn reset_cursor_rects(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.frameDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "frameDidChangeNotification")
+    )]
+    pub fn frame_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSView.boundsDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "boundsDidChangeNotification")
+    )]
+    pub fn bounds_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 }

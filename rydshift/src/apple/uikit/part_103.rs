@@ -3,202 +3,219 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCollectionViewController {
-    /// `UIKit.UICollectionViewController.init(collectionViewLayout:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(collectionViewLayout:)"))]
-    pub fn with_collection_view_layout(
-        main: MainThread,
-        layout: &UiCollectionViewLayout,
-    ) -> UiCollectionViewController {
-        let _ = layout;
-        main.never()
-    }
-
-    /// `UIKit.UICollectionViewController.init(nibName:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
-    pub fn with_nib_name_bundle(
-        main: MainThread,
-        nib_name_or_nil: Option<&str>,
-        nib_bundle_or_nil: Option<&Bundle>,
-    ) -> UiCollectionViewController {
-        let _ = (nib_name_or_nil, nib_bundle_or_nil);
-        main.never()
-    }
-
-    /// `UIKit.UICollectionViewController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCollectionViewController> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UICollectionViewController.collectionView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionView"))]
-    pub fn collection_view(&self) -> Option<UiCollectionView> {
+impl UiCellAccessoryDeleteOptions {
+    /// `UIKit.UICellAccessory.DeleteOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionViewController.collectionView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionView", set))]
-    pub fn set_collection_view(&self, value: Option<&UiCollectionView>) {
+    /// Sets `UIKit.UICellAccessory.DeleteOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.clearsSelectionOnViewWillAppear`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "clearsSelectionOnViewWillAppear")
-    )]
-    pub fn clears_selection_on_view_will_appear(&self) -> bool {
+    /// `UIKit.UICellAccessory.DeleteOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionViewController.clearsSelectionOnViewWillAppear`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "clearsSelectionOnViewWillAppear", set)
-    )]
-    pub fn set_clears_selection_on_view_will_appear(&self, value: bool) {
+    /// Sets `UIKit.UICellAccessory.DeleteOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&mut self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.useLayoutToLayoutNavigationTransitions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "useLayoutToLayoutNavigationTransitions")
-    )]
-    pub fn use_layout_to_layout_navigation_transitions(&self) -> bool {
+    /// `UIKit.UICellAccessory.DeleteOptions.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionViewController.useLayoutToLayoutNavigationTransitions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "useLayoutToLayoutNavigationTransitions", set)
-    )]
-    pub fn set_use_layout_to_layout_navigation_transitions(&self, value: bool) {
+    /// Sets `UIKit.UICellAccessory.DeleteOptions.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&mut self, value: Option<&UiColor>) {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewController.collectionViewLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionViewLayout"))]
-    pub fn collection_view_layout(&self) -> UiCollectionViewLayout {
         match self.absent {}
     }
 }
 
-impl UiCollectionViewController {
-    /// `UIKit.UICollectionViewController.installsStandardGestureForInteractiveMovement`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "installsStandardGestureForInteractiveMovement")
-    )]
-    pub fn installs_standard_gesture_for_interactive_movement(&self) -> bool {
+/// `UIKit.UICellAccessory.DetailOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UICellAccessory.DetailOptions")
+)]
+pub struct UiCellAccessoryDetailOptions {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiCellAccessoryDetailOptions {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiCellAccessoryDetailOptions {
+    /// `UIKit.UICellAccessory.DetailOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionViewController.installsStandardGestureForInteractiveMovement`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "installsStandardGestureForInteractiveMovement", set)
-    )]
-    pub fn set_installs_standard_gesture_for_interactive_movement(&self, value: bool) {
+    /// Sets `UIKit.UICellAccessory.DetailOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCollectionViewController {
-        main.never()
-    }
-
-    /// `UIKit.UICollectionViewController.collectionView(_:numberOfItemsInSection:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:numberOfItemsInSection:)")
-    )]
-    pub fn collection_view_number_of_items_in_section(
-        &self,
-        collection_view: &UiCollectionView,
-        section: isize,
-    ) -> isize {
-        let _ = (collection_view, section);
+    /// `UIKit.UICellAccessory.DetailOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:cellForItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:cellForItemAt:)")
-    )]
-    pub fn collection_view_cell_for_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-    ) -> UiCollectionViewCell {
-        let _ = (collection_view, index_path);
+    /// Sets `UIKit.UICellAccessory.DetailOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&mut self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UICellAccessory.DisclosureIndicatorOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UICellAccessory.DisclosureIndicatorOptions")
+)]
+pub struct UiCellAccessoryDisclosureIndicatorOptions {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiCellAccessoryDisclosureIndicatorOptions {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiCellAccessoryDisclosureIndicatorOptions {
+    /// `UIKit.UICellAccessory.DisclosureIndicatorOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.numberOfSections(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "numberOfSections(in:)"))]
-    pub fn number_of_sections(&self, collection_view: &UiCollectionView) -> isize {
-        let _ = collection_view;
+    /// Sets `UIKit.UICellAccessory.DisclosureIndicatorOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:viewForSupplementaryElementOfKind:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:viewForSupplementaryElementOfKind:at:)")
-    )]
-    pub fn collection_view_view_for_supplementary_element_of_kind_at(
-        &self,
-        collection_view: &UiCollectionView,
-        kind: &str,
-        index_path: &IndexPath,
-    ) -> UiCollectionReusableView {
-        let _ = (collection_view, kind, index_path);
+    /// `UIKit.UICellAccessory.DisclosureIndicatorOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:canMoveItemAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:canMoveItemAt:)")
-    )]
-    pub fn collection_view_can_move_item_at(
-        &self,
-        collection_view: &UiCollectionView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (collection_view, index_path);
+    /// Sets `UIKit.UICellAccessory.DisclosureIndicatorOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&mut self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UICellAccessory.DisplayedState`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UICellAccessory.DisplayedState")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiCellAccessoryDisplayedState {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "always"))]
+    Always,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "whenEditing"))]
+    WhenEditing,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "whenNotEditing"))]
+    WhenNotEditing,
+}
+
+/// `UIKit.UICellAccessory.InsertOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UICellAccessory.InsertOptions")
+)]
+pub struct UiCellAccessoryInsertOptions {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiCellAccessoryInsertOptions {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiCellAccessoryInsertOptions {
+    /// `UIKit.UICellAccessory.InsertOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.collectionView(_:moveItemAt:to:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collectionView(_:moveItemAt:to:)")
-    )]
-    pub fn collection_view_move_item_at_to(
-        &self,
-        collection_view: &UiCollectionView,
-        source_index_path: &IndexPath,
-        destination_index_path: &IndexPath,
-    ) {
-        let _ = (collection_view, source_index_path, destination_index_path);
+    /// Sets `UIKit.UICellAccessory.InsertOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewController.indexTitles(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexTitles(for:)"))]
-    pub fn index_titles(&self, collection_view: &UiCollectionView) -> Option<Vec<String>> {
-        let _ = collection_view;
+    /// `UIKit.UICellAccessory.InsertOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellAccessory.InsertOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&mut self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellAccessory.InsertOptions.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellAccessory.InsertOptions.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&mut self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UICellAccessory.LabelOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UICellAccessory.LabelOptions")
+)]
+pub struct UiCellAccessoryLabelOptions {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiCellAccessoryLabelOptions {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

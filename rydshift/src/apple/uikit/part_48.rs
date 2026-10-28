@@ -3,175 +3,194 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiAccessibilityCustomRotorItemResult {
-    /// `UIKit.UIAccessibilityCustomRotorItemResult.targetRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "targetRange"))]
-    pub fn target_range(&self) -> Option<UiTextRange> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIAccessibilityCustomRotorItemResult.targetRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "targetRange", set))]
-    pub fn set_target_range(&self, value: Option<&UiTextRange>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIAccessibilityCustomRotorItemResult.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiAccessibilityCustomRotorItemResult {
+impl UiAccessibility {
+    /// `UIKit.UIAccessibility.isGuidedAccessEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isGuidedAccessEnabled", main_actor)
+    )]
+    pub fn is_guided_access_enabled(main: MainThread) -> bool {
         main.never()
     }
-}
 
-/// `UIKit.UIAccessibilityCustomRotorSearchPredicate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIAccessibilityCustomRotorSearchPredicate", main_actor)
-)]
-pub struct UiAccessibilityCustomRotorSearchPredicate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiAccessibilityCustomRotorSearchPredicate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiAccessibilityCustomRotorSearchPredicate {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIAccessibilityCustomRotorSearchPredicate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiAccessibilityCustomRotorSearchPredicate> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiAccessibilityCustomRotorSearchPredicate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiAccessibilityCustomRotorSearchPredicate {
-    /// `UIKit.UIAccessibilityCustomRotorSearchPredicate.currentItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentItem"))]
-    pub fn current_item(&self) -> UiAccessibilityCustomRotorItemResult {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIAccessibilityCustomRotorSearchPredicate.currentItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentItem", set))]
-    pub fn set_current_item(&self, value: &UiAccessibilityCustomRotorItemResult) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIAccessibilityCustomRotorSearchPredicate.searchDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchDirection"))]
-    pub fn search_direction(&self) -> UiAccessibilityCustomRotorDirection {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIAccessibilityCustomRotorSearchPredicate.searchDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchDirection", set))]
-    pub fn set_search_direction(&self, value: UiAccessibilityCustomRotorDirection) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIAccessibilityCustomRotorSearchPredicate.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiAccessibilityCustomRotorSearchPredicate {
-        main.never()
-    }
-}
-
-/// `UIKit.UIAccessibilityCustomRotor.SystemRotorType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIAccessibilityCustomRotor.SystemRotorType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiAccessibilityCustomRotorSystemRotorType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "link"))]
-    Link,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "visitedLink"))]
-    VisitedLink,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "heading"))]
-    Heading,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "headingLevel1"))]
-    HeadingLevel1,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "headingLevel2"))]
-    HeadingLevel2,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "headingLevel3"))]
-    HeadingLevel3,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "headingLevel4"))]
-    HeadingLevel4,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "headingLevel5"))]
-    HeadingLevel5,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "headingLevel6"))]
-    HeadingLevel6,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "boldText"))]
-    BoldText,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "italicText"))]
-    ItalicText,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "underlineText"))]
-    UnderlineText,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "misspelledWord"))]
-    MisspelledWord,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "image"))]
-    Image,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "textField"))]
-    TextField,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "table"))]
-    Table,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "list"))]
-    List,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "landmark"))]
-    Landmark,
-}
-
-/// `UIKit.UIAccessibility.DirectTouchOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIAccessibility.DirectTouchOptions")
-)]
-pub struct UiAccessibilityDirectTouchOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiAccessibilityDirectTouchOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiAccessibilityDirectTouchOptions {
-    /// `UIKit.UIAccessibility.DirectTouchOptions.silentOnTouch`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "silentOnTouch"))]
-    pub fn silent_on_touch(platform: Platform) -> UiAccessibilityDirectTouchOptions {
+    /// `UIKit.UIAccessibility.guidedAccessStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "guidedAccessStatusDidChangeNotification")
+    )]
+    pub fn guided_access_status_did_change_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `UIKit.UIAccessibility.DirectTouchOptions.requiresActivation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "requiresActivation"))]
-    pub fn requires_activation(platform: Platform) -> UiAccessibilityDirectTouchOptions {
+    /// `UIKit.UIAccessibility.isBoldTextEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isBoldTextEnabled", main_actor)
+    )]
+    pub fn is_bold_text_enabled(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.boldTextStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "boldTextStatusDidChangeNotification")
+    )]
+    pub fn bold_text_status_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isGrayscaleEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isGrayscaleEnabled", main_actor)
+    )]
+    pub fn is_grayscale_enabled(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.grayscaleStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "grayscaleStatusDidChangeNotification")
+    )]
+    pub fn grayscale_status_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isReduceTransparencyEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isReduceTransparencyEnabled", main_actor)
+    )]
+    pub fn is_reduce_transparency_enabled(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.reduceTransparencyStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "reduceTransparencyStatusDidChangeNotification")
+    )]
+    pub fn reduce_transparency_status_did_change_notification(
+        platform: Platform,
+    ) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isReduceMotionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isReduceMotionEnabled", main_actor)
+    )]
+    pub fn is_reduce_motion_enabled(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.reduceMotionStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "reduceMotionStatusDidChangeNotification")
+    )]
+    pub fn reduce_motion_status_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+}
+
+impl UiAccessibility {
+    /// `UIKit.UIAccessibility.prefersCrossFadeTransitions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "prefersCrossFadeTransitions", main_actor)
+    )]
+    pub fn prefers_cross_fade_transitions(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.prefersCrossFadeTransitionsStatusDidChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "prefersCrossFadeTransitionsStatusDidChange")
+    )]
+    pub fn prefers_cross_fade_transitions_status_did_change(
+        platform: Platform,
+    ) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isVideoAutoplayEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isVideoAutoplayEnabled", main_actor)
+    )]
+    pub fn is_video_autoplay_enabled(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.videoAutoplayStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "videoAutoplayStatusDidChangeNotification")
+    )]
+    pub fn video_autoplay_status_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isDarkerSystemColorsEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isDarkerSystemColorsEnabled", main_actor)
+    )]
+    pub fn is_darker_system_colors_enabled(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.darkerSystemColorsStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "darkerSystemColorsStatusDidChangeNotification")
+    )]
+    pub fn darker_system_colors_status_did_change_notification(
+        platform: Platform,
+    ) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isSwitchControlRunning`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isSwitchControlRunning", main_actor)
+    )]
+    pub fn is_switch_control_running(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.switchControlStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "switchControlStatusDidChangeNotification")
+    )]
+    pub fn switch_control_status_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isSpeakSelectionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isSpeakSelectionEnabled", main_actor)
+    )]
+    pub fn is_speak_selection_enabled(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.speakSelectionStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "speakSelectionStatusDidChangeNotification")
+    )]
+    pub fn speak_selection_status_did_change_notification(
+        platform: Platform,
+    ) -> NsNotificationName {
         platform.never()
     }
 }

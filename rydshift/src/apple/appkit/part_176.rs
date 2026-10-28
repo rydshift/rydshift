@@ -3,183 +3,200 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsFontManager {
-    /// `AppKit.NSFontManager.availableFonts`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availableFonts"))]
-    pub fn available_fonts(&self) -> Vec<String> {
+impl NsEvent {
+    /// `AppKit.NSEvent.isEnteringProximity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnteringProximity"))]
+    pub fn is_entering_proximity(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSFontManager.availableFontFamilies`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availableFontFamilies"))]
-    pub fn available_font_families(&self) -> Vec<String> {
+    /// `AppKit.NSEvent.coalescedTouches(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "coalescedTouches(for:)"))]
+    pub fn coalesced_touches(&self, touch: &NsTouch) -> Vec<NsTouch> {
+        let _ = touch;
         match self.absent {}
     }
 
-    /// `AppKit.NSFontManager.convert(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:)"))]
-    pub fn convert(&self, font_obj: &NsFont) -> NsFont {
-        let _ = font_obj;
+    /// `AppKit.NSEvent.phase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "phase"))]
+    pub fn phase(&self) -> NsEventPhase {
         match self.absent {}
     }
 
-    /// `AppKit.NSFontManager.convert(_:toSize:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:toSize:)"))]
-    pub fn convert_to_size(&self, font_obj: &NsFont, size: f64) -> NsFont {
-        let _ = (font_obj, size);
+    /// `AppKit.NSEvent.stage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stage"))]
+    pub fn stage(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSFontManager.convert(_:toFace:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:toFace:)"))]
-    pub fn convert_to_face(&self, font_obj: &NsFont, typeface: &str) -> Option<NsFont> {
-        let _ = (font_obj, typeface);
+    /// `AppKit.NSEvent.stageTransition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stageTransition"))]
+    pub fn stage_transition(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSFontManager.convert(_:toFamily:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:toFamily:)"))]
-    pub fn convert_to_family(&self, font_obj: &NsFont, family: &str) -> NsFont {
-        let _ = (font_obj, family);
+    /// `AppKit.NSEvent.associatedEventsMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "associatedEventsMask"))]
+    pub fn associated_events_mask(&self) -> NsEventEventTypeMask {
         match self.absent {}
     }
 
-    /// `AppKit.NSFontManager.convert(_:toHaveTrait:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:toHaveTrait:)"))]
-    pub fn convert_to_have_trait(&self, font_obj: &NsFont, trait_: &NsFontTraitMask) -> NsFont {
-        let _ = (font_obj, trait_);
+    /// `AppKit.NSEvent.pressureBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pressureBehavior"))]
+    pub fn pressure_behavior(&self) -> NsEventPressureBehavior {
         match self.absent {}
     }
 
-    /// `AppKit.NSFontManager.convert(_:toNotHaveTrait:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:toNotHaveTrait:)"))]
-    pub fn convert_to_not_have_trait(&self, font_obj: &NsFont, trait_: &NsFontTraitMask) -> NsFont {
-        let _ = (font_obj, trait_);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontManager.convertWeight(_:of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertWeight(_:of:)"))]
-    pub fn convert_weight(&self, up_flag: bool, font_obj: &NsFont) -> NsFont {
-        let _ = (up_flag, font_obj);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontManager.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl NsFontManager {
-    /// Sets `AppKit.NSFontManager.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontManager.sendAction()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendAction()"))]
-    pub fn send_action(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontManager.localizedName(forFamily:face:)`.
+    /// `AppKit.NSEvent.isSwipeTrackingFromScrollEventsEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "localizedName(forFamily:face:)")
+        rydshift_tool::apple(static_property = "isSwipeTrackingFromScrollEventsEnabled")
     )]
-    pub fn localized_name(&self, family: &str, face_key: Option<&str>) -> String {
-        let _ = (family, face_key);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontManager.currentFontAction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentFontAction"))]
-    pub fn current_font_action(&self) -> NsFontAction {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontManager.convertFontTraits(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFontTraits(_:)"))]
-    pub fn convert_font_traits(&self, traits: &NsFontTraitMask) -> NsFontTraitMask {
-        let _ = traits;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontManager.fontNamed(_:hasTraits:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fontNamed(_:hasTraits:)"))]
-    pub fn font_named(&self, f_name: &str, some_traits: &NsFontTraitMask) -> bool {
-        let _ = (f_name, some_traits);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontManager.availableFontNames(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "availableFontNames(with:)"))]
-    pub fn available_font_names(&self, some_traits: &NsFontTraitMask) -> Option<Vec<String>> {
-        let _ = some_traits;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontManager.addFontTrait(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addFontTrait(_:)"))]
-    pub fn add_font_trait(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontManager.removeFontTrait(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeFontTrait(_:)"))]
-    pub fn remove_font_trait(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontManager.modifyFontViaPanel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "modifyFontViaPanel(_:)"))]
-    pub fn modify_font_via_panel(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-}
-
-impl NsFontManager {
-    /// `AppKit.NSFontManager.modifyFont(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "modifyFont(_:)"))]
-    pub fn modify_font(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontManager.orderFrontFontPanel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontFontPanel(_:)"))]
-    pub fn order_front_font_panel(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontManager.orderFrontStylesPanel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontStylesPanel(_:)"))]
-    pub fn order_front_styles_panel(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontManager.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsFontManager {
+    pub fn is_swipe_tracking_from_scroll_events_enabled(platform: Platform) -> bool {
         platform.never()
     }
 
-    /// `AppKit.NSFontManager.validateMenuItem(_:)`.
+    /// `AppKit.NSEvent.startPeriodicEvents(afterDelay:withPeriod:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "validateMenuItem(_:)", main_actor)
+        rydshift_tool::apple(static_method = "startPeriodicEvents(afterDelay:withPeriod:)")
     )]
-    pub fn validate_menu_item(&self, main: MainThread, menu_item: &NsMenuItem) -> bool {
-        let _ = menu_item;
-        main.never()
+    pub fn start_periodic_events(platform: Platform, delay: f64, period: f64) {
+        let _ = (delay, period);
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.stopPeriodicEvents()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "stopPeriodicEvents()"))]
+    pub fn stop_periodic_events(platform: Platform) {
+        platform.never()
     }
 }
+
+impl NsEvent {
+    /// `AppKit.NSEvent.mouseLocation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mouseLocation"))]
+    pub fn mouse_location(platform: Platform) -> CgPoint {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.pressedMouseButtons`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "pressedMouseButtons")
+    )]
+    pub fn pressed_mouse_buttons(platform: Platform) -> isize {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.doubleClickInterval`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "doubleClickInterval")
+    )]
+    pub fn double_click_interval(platform: Platform) -> f64 {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.keyRepeatDelay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "keyRepeatDelay"))]
+    pub fn key_repeat_delay(platform: Platform) -> f64 {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.keyRepeatInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "keyRepeatInterval"))]
+    pub fn key_repeat_interval(platform: Platform) -> f64 {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.removeMonitor(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "removeMonitor(_:)"))]
+    pub fn remove_monitor(platform: Platform, event_monitor: &NsObject) {
+        let _ = event_monitor;
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsEvent> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.foreverDuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "foreverDuration"))]
+    pub fn forever_duration(platform: Platform) -> f64 {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsEvent {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSEvent.ButtonMask`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSEvent.ButtonMask", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsEventButtonMask(pub usize);
+
+impl std::ops::BitOr for NsEventButtonMask {
+    type Output = NsEventButtonMask;
+
+    fn bitor(self, other: NsEventButtonMask) -> NsEventButtonMask {
+        NsEventButtonMask(self.0 | other.0)
+    }
+}
+
+impl NsEventButtonMask {
+    /// `AppKit.NSEvent.ButtonMask.penTip`.
+    pub const PEN_TIP: NsEventButtonMask = NsEventButtonMask(1);
+
+    /// `AppKit.NSEvent.ButtonMask.penLowerSide`.
+    pub const PEN_LOWER_SIDE: NsEventButtonMask = NsEventButtonMask(2);
+
+    /// `AppKit.NSEvent.ButtonMask.penUpperSide`.
+    pub const PEN_UPPER_SIDE: NsEventButtonMask = NsEventButtonMask(4);
+}
+
+/// `AppKit.NSEvent.EventSubtype`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSEvent.EventSubtype"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsEventEventSubtype(pub i16);
+
+impl NsEventEventSubtype {
+    /// `AppKit.NSEvent.EventSubtype.windowExposed`.
+    pub const WINDOW_EXPOSED: NsEventEventSubtype = NsEventEventSubtype(0);
+
+    /// `AppKit.NSEvent.EventSubtype.applicationActivated`.
+    pub const APPLICATION_ACTIVATED: NsEventEventSubtype = NsEventEventSubtype(1);
+
+    /// `AppKit.NSEvent.EventSubtype.applicationDeactivated`.
+    pub const APPLICATION_DEACTIVATED: NsEventEventSubtype = NsEventEventSubtype(2);
+
+    /// `AppKit.NSEvent.EventSubtype.windowMoved`.
+    pub const WINDOW_MOVED: NsEventEventSubtype = NsEventEventSubtype(4);
+
+    /// `AppKit.NSEvent.EventSubtype.screenChanged`.
+    pub const SCREEN_CHANGED: NsEventEventSubtype = NsEventEventSubtype(8);
+
+    /// `AppKit.NSEvent.EventSubtype.touch`.
+    pub const TOUCH: NsEventEventSubtype = NsEventEventSubtype(3);
+}
+
+/// `AppKit.NSEvent.EventType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSEvent.EventType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsEventEventType(pub usize);

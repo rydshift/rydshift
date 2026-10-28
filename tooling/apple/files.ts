@@ -4,9 +4,10 @@
 import type { Binding } from "./bindings.ts";
 import { XCODE_BUILD } from "./inputs.ts";
 import type { Availability } from "./model.ts";
-import { type BoundType, type RustModule, RUST_MODULES } from "./plan.ts";
+import { type BoundType, existentialName, type RustModule, RUST_MODULES } from "./plan.ts";
 import { bindingKey } from "./probe.ts";
-import { renderBinding, renderCasts, renderToken, renderType } from "./render.ts";
+import type { Requirement } from "./protocols.ts";
+import { renderAdapting, renderBinding, renderCasts, renderConstants, renderToken, renderTrait, renderType } from "./render.ts";
 import { grouped, includes, type Item, parts } from "../bindings/files.ts";
 import { codeUnitOrder } from "../bindings/order.ts";
 
@@ -22,6 +23,11 @@ function note(marker: string): string {
 export type Generated = {
 	readonly types: ReadonlyMap<string, BoundType>;
 	readonly bindings: readonly Binding[];
+	/** The requirements of each protocol a type conforms to through an adapter. */
+	readonly requirements: readonly Requirement[];
+	/** The protocols a type can conform to through an adapter. */
+	readonly adoptable: ReadonlySet<string>;
+	/** Each binding's and requirement's name, by its key. */
 	readonly names: ReadonlyMap<string, string>;
 	readonly tokens: ReadonlyMap<string, Availability>;
 	readonly values: ReadonlyMap<string, bigint>;
@@ -49,9 +55,11 @@ class Uses {
 
 	constructor(readonly module: RustModule) {}
 
+	/** `type`, as what names it: a protocol's handle, `any` of it. */
 	type(type: BoundType): void {
 		if (type.module === this.module) return;
-		this.others.set(type.module, new Set([...(this.others.get(type.module) ?? []), type.rust]));
+		const name = type.kind.kind === "protocol" ? existentialName(type.rust) : type.rust;
+		this.others.set(type.module, new Set([...(this.others.get(type.module) ?? []), name]));
 	}
 
 	text(): string {
@@ -85,9 +93,29 @@ function bindingUses(binding: Binding, types: ReadonlyMap<string, BoundType>, us
 	}
 }
 
+/** A protocol's items: the handle of `any` of it and, where a type can conform to it, what makes
+ * an adapter and its trait. */
+function protocolItems(type: BoundType, requirements: readonly Requirement[], adoptable: ReadonlySet<string>, names: ReadonlyMap<string, string>, types: ReadonlyMap<string, BoundType>, uses: Uses): Item[] {
+	uses.host.add("Absent");
+	if (type.kind.kind === "protocol" && type.kind.mainActor) uses.phantom = true;
+	const handle = existentialName(type.rust);
+	const items: Item[] = [{ text: renderType(type, types), defines: [handle] }];
+	if (!adoptable.has(type.precise)) return items;
+	uses.host.add("MainThread");
+	const own = requirements
+		.filter((requirement) => requirement.owner === type.precise)
+		.map((requirement) => ({ requirement, name: names.get(bindingKey(requirement)) ?? "" }))
+		.sort((first, second) => codeUnitOrder(first.name, second.name));
+	for (const { requirement } of own) bindingUses(requirement, types, uses);
+	if (own.some(({ requirement }) => requirement.optional)) uses.host.add("optional_requirement");
+	items.push({ text: renderAdapting(type), defines: [] });
+	items.push({ text: renderTrait(type, own), defines: [type.rust] });
+	return items;
+}
+
 /** Every file of the generated modules, by its path under `rydshift/src/apple/`. */
 export function rustFiles(generated: Generated): Map<string, string> {
-	const { types, bindings, names, tokens, values } = generated;
+	const { types, bindings, requirements, adoptable, names, tokens, values } = generated;
 	const files = new Map<string, string>();
 	for (const config of RUST_MODULES) {
 		const uses = new Uses(config.name);
@@ -103,7 +131,11 @@ export function rustFiles(generated: Generated): Map<string, string> {
 		const rendered = (binding: Binding, indent: string) => renderBinding(binding, names.get(bindingKey(binding)) ?? "", indent);
 		const owned = [...types.values()].filter((type) => type.module === config.name).sort((first, second) => codeUnitOrder(first.rust, second.rust));
 		for (const type of owned) {
-			let text = renderType(type, types, values);
+			if (type.kind.kind === "protocol") {
+				items.push(...protocolItems(type, requirements, adoptable, names, types, uses));
+				continue;
+			}
+			let text = renderType(type, types);
 			if (type.kind.kind === "class" || type.kind.kind === "structure") uses.host.add("Absent");
 			if (type.kind.kind === "class" && type.kind.mainActor) uses.phantom = true;
 			for (const field of type.kind.kind === "record" ? type.kind.fields : []) {
@@ -116,6 +148,7 @@ export function rustFiles(generated: Generated): Map<string, string> {
 				text += `impl ${type.rust} {\n${renderCasts(type, above).join("\n")}}\n\n`;
 			}
 			items.push({ text, defines: [type.rust] });
+			items.push(...renderConstants(type, values).map((block) => ({ text: block, defines: [] })));
 			items.push(...implBlocks(type.rust, (byOwner.get(type.precise) ?? []).map((binding) => rendered(binding, "    "))));
 			byOwner.delete(type.precise);
 		}

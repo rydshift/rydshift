@@ -3,237 +3,198 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAttributedStringKey {
-    /// `Foundation.NSAttributedString.Key.textItemTag`.
+impl UiTextFormattingViewControllerTextAlignment {
+    /// `UIKit.UITextFormattingViewController.TextAlignment.init(nsTextAlignment:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "textItemTag", module = "UIKit")
+        rydshift_tool::apple(init = "init(nsTextAlignment:)", main_actor, available = "iOS 18.0")
     )]
-    pub fn text_item_tag(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    pub fn with_ns_text_alignment(
+        main: MainThread,
+        ns_text_alignment: NsTextAlignment,
+    ) -> UiTextFormattingViewControllerTextAlignment {
+        let _ = ns_text_alignment;
+        main.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.writingToolsExclusionAttributeName`.
+    /// `UIKit.UITextFormattingViewController.TextAlignment.nsTextAlignment`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "writingToolsExclusionAttributeName",
-            available = "iOS 18.2, macCatalyst 18.2",
-            module = "UIKit"
-        )
+        rydshift_tool::apple(property = "nsTextAlignment", main_actor, available = "iOS 18.0")
     )]
-    pub fn writing_tools_exclusion_attribute_name(
-        platform: Platform,
-        since: SinceIos18_2Catalyst18_2,
-    ) -> NsAttributedStringKey {
-        let _ = since;
-        platform.never()
+    pub fn ns_text_alignment(&self, main: MainThread) -> NsTextAlignment {
+        main.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechPunctuation`.
+    /// `UIKit.UITextFormattingViewController.TextAlignment.init(rawValue:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "accessibilitySpeechPunctuation", module = "UIKit")
+        rydshift_tool::apple(init = "init(rawValue:)", main_actor, available = "iOS 18.0")
     )]
-    pub fn accessibility_speech_punctuation(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    pub fn with_raw_value(
+        main: MainThread,
+        raw_value: &str,
+    ) -> UiTextFormattingViewControllerTextAlignment {
+        let _ = raw_value;
+        main.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechLanguage`.
+    /// `UIKit.UITextFormattingViewController.TextAlignment.left`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "accessibilitySpeechLanguage", module = "UIKit")
+        rydshift_tool::apple(static_property = "left", main_actor, available = "iOS 18.0")
     )]
-    pub fn accessibility_speech_language(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    pub fn left(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
+        main.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechPitch`.
+    /// `UIKit.UITextFormattingViewController.TextAlignment.center`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "accessibilitySpeechPitch", module = "UIKit")
+        rydshift_tool::apple(static_property = "center", main_actor, available = "iOS 18.0")
     )]
-    pub fn accessibility_speech_pitch(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    pub fn center(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
+        main.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechQueueAnnouncement`.
+    /// `UIKit.UITextFormattingViewController.TextAlignment.right`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "accessibilitySpeechQueueAnnouncement",
-            module = "UIKit"
-        )
+        rydshift_tool::apple(static_property = "right", main_actor, available = "iOS 18.0")
     )]
-    pub fn accessibility_speech_queue_announcement(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    pub fn right(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
+        main.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechAnnouncementPriority`.
+    /// `UIKit.UITextFormattingViewController.TextAlignment.justified`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "accessibilitySpeechAnnouncementPriority",
-            module = "UIKit"
-        )
+        rydshift_tool::apple(static_property = "justified", main_actor, available = "iOS 18.0")
     )]
-    pub fn accessibility_speech_announcement_priority(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    pub fn justified(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
+        main.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechIPANotation`.
+    /// `UIKit.UITextFormattingViewController.TextAlignment.natural`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "accessibilitySpeechIPANotation", module = "UIKit")
+        rydshift_tool::apple(static_property = "natural", main_actor, available = "iOS 18.0")
     )]
-    pub fn accessibility_speech_ipa_notation(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilitySpeechSpellOut`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilitySpeechSpellOut", module = "UIKit")
-    )]
-    pub fn accessibility_speech_spell_out(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.accessibilityTextHeadingLevel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityTextHeadingLevel", module = "UIKit")
-    )]
-    pub fn accessibility_text_heading_level(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    pub fn natural(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
+        main.never()
     }
 }
 
-impl NsAttributedStringKey {
-    /// `Foundation.NSAttributedString.Key.accessibilityTextCustom`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityTextCustom", module = "UIKit")
-    )]
-    pub fn accessibility_text_custom(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
+/// `UIKit.UITextFormattingViewController.TextList`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        structure = "UIKit.UITextFormattingViewController.TextList",
+        available = "iOS 18.0"
+    )
+)]
+pub struct UiTextFormattingViewControllerTextList {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.NSAttributedString.Key.UIAccessibilityTextAttributeContext`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "UIAccessibilityTextAttributeContext",
-            module = "UIKit"
-        )
-    )]
-    pub fn ui_accessibility_text_attribute_context(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+impl Clone for UiTextFormattingViewControllerTextList {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }
 
-impl NsCoder {
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
+impl UiTextFormattingViewControllerTextList {
+    /// `UIKit.UITextFormattingViewController.TextList.init(rawValue:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
+        rydshift_tool::apple(init = "init(rawValue:)", main_actor, available = "iOS 18.0")
     )]
-    pub fn encode_for_key_cg_vector(&self, vector: CgVector, key: &str) {
-        let _ = (vector, key);
-        match self.absent {}
+    pub fn with_raw_value(
+        main: MainThread,
+        raw_value: &str,
+    ) -> UiTextFormattingViewControllerTextList {
+        let _ = raw_value;
+        main.never()
     }
 
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
+    /// `UIKit.UITextFormattingViewController.TextList.disc`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
+        rydshift_tool::apple(static_property = "disc", main_actor, available = "iOS 18.0")
     )]
-    pub fn encode_for_key_cg_affine_transform(&self, transform: CgAffineTransform, key: &str) {
-        let _ = (transform, key);
-        match self.absent {}
+    pub fn disc(main: MainThread) -> UiTextFormattingViewControllerTextList {
+        main.never()
     }
 
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
+    /// `UIKit.UITextFormattingViewController.TextList.hyphen`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
+        rydshift_tool::apple(static_property = "hyphen", main_actor, available = "iOS 18.0")
     )]
-    pub fn encode_for_key_ui_edge_insets(&self, insets: &UiEdgeInsets, key: &str) {
-        let _ = (insets, key);
-        match self.absent {}
+    pub fn hyphen(main: MainThread) -> UiTextFormattingViewControllerTextList {
+        main.never()
     }
 
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
+    /// `UIKit.UITextFormattingViewController.TextList.decimal`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
+        rydshift_tool::apple(static_property = "decimal", main_actor, available = "iOS 18.0")
     )]
-    pub fn encode_for_key_ns_directional_edge_insets(
-        &self,
-        insets: &NsDirectionalEdgeInsets,
-        key: &str,
-    ) {
-        let _ = (insets, key);
-        match self.absent {}
+    pub fn decimal(main: MainThread) -> UiTextFormattingViewControllerTextList {
+        main.never()
     }
 
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
+    /// `UIKit.UITextFormattingViewController.TextList.other`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
+        rydshift_tool::apple(static_property = "other", main_actor, available = "iOS 18.0")
     )]
-    pub fn encode_for_key_ui_offset(&self, offset: &UiOffset, key: &str) {
-        let _ = (offset, key);
-        match self.absent {}
+    pub fn other(main: MainThread) -> UiTextFormattingViewControllerTextList {
+        main.never()
     }
+}
 
-    /// `Foundation.NSCoder.decodeCGPoint(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "decodeCGPoint(forKey:)", module = "UIKit")
-    )]
-    pub fn decode_cg_point(&self, key: &str) -> CgPoint {
-        let _ = key;
-        match self.absent {}
-    }
+/// `UIKit.UITextGranularity`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITextGranularity"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextGranularity(pub isize);
 
-    /// `Foundation.NSCoder.decodeCGVector(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "decodeCGVector(forKey:)", module = "UIKit")
-    )]
-    pub fn decode_cg_vector(&self, key: &str) -> CgVector {
-        let _ = key;
-        match self.absent {}
-    }
+impl UiTextGranularity {
+    /// `UIKit.UITextGranularity.character`.
+    pub const CHARACTER: UiTextGranularity = UiTextGranularity(0);
 
-    /// `Foundation.NSCoder.decodeCGSize(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "decodeCGSize(forKey:)", module = "UIKit")
-    )]
-    pub fn decode_cg_size(&self, key: &str) -> CgSize {
-        let _ = key;
-        match self.absent {}
-    }
+    /// `UIKit.UITextGranularity.word`.
+    pub const WORD: UiTextGranularity = UiTextGranularity(1);
 
-    /// `Foundation.NSCoder.decodeCGRect(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "decodeCGRect(forKey:)", module = "UIKit")
-    )]
-    pub fn decode_cg_rect(&self, key: &str) -> CgRect {
-        let _ = key;
-        match self.absent {}
-    }
+    /// `UIKit.UITextGranularity.sentence`.
+    pub const SENTENCE: UiTextGranularity = UiTextGranularity(2);
 
-    /// `Foundation.NSCoder.decodeCGAffineTransform(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "decodeCGAffineTransform(forKey:)", module = "UIKit")
-    )]
-    pub fn decode_cg_affine_transform(&self, key: &str) -> CgAffineTransform {
-        let _ = key;
-        match self.absent {}
-    }
+    /// `UIKit.UITextGranularity.paragraph`.
+    pub const PARAGRAPH: UiTextGranularity = UiTextGranularity(3);
+
+    /// `UIKit.UITextGranularity.line`.
+    pub const LINE: UiTextGranularity = UiTextGranularity(4);
+
+    /// `UIKit.UITextGranularity.document`.
+    pub const DOCUMENT: UiTextGranularity = UiTextGranularity(5);
+}
+
+/// `UIKit.UITextInlinePredictionType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UITextInlinePredictionType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextInlinePredictionType(pub isize);
+
+impl UiTextInlinePredictionType {
+    /// `UIKit.UITextInlinePredictionType.default`.
+    pub const DEFAULT: UiTextInlinePredictionType = UiTextInlinePredictionType(0);
+
+    /// `UIKit.UITextInlinePredictionType.no`.
+    pub const NO: UiTextInlinePredictionType = UiTextInlinePredictionType(1);
+
+    /// `UIKit.UITextInlinePredictionType.yes`.
+    pub const YES: UiTextInlinePredictionType = UiTextInlinePredictionType(2);
 }

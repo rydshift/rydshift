@@ -3,186 +3,180 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsImage {
-    /// `AppKit.NSImage.touchBarShareTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarShareTemplateName")
-    )]
-    pub fn touch_bar_share_template_name(platform: Platform) -> String {
-        platform.never()
+impl NsGestureRecognizer {
+    /// `AppKit.NSGestureRecognizer.rightMouseDragged(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDragged(with:)"))]
+    pub fn right_mouse_dragged(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarSidebarTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarSidebarTemplateName")
-    )]
-    pub fn touch_bar_sidebar_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.otherMouseDragged(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDragged(with:)"))]
+    pub fn other_mouse_dragged(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarSkipAhead15SecondsTemplateName`.
+    /// `AppKit.NSGestureRecognizer.mouseCancelled(with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarSkipAhead15SecondsTemplateName")
+        rydshift_tool::apple(method = "mouseCancelled(with:)", available = "macOS 26.0")
     )]
-    pub fn touch_bar_skip_ahead15_seconds_template_name(platform: Platform) -> String {
-        platform.never()
+    pub fn mouse_cancelled(&self, since: SinceMacos26_0, event: &NsEvent) {
+        let _ = (since, event);
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarSkipAhead30SecondsTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarSkipAhead30SecondsTemplateName")
-    )]
-    pub fn touch_bar_skip_ahead30_seconds_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.keyDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyDown(with:)"))]
+    pub fn key_down(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarSkipAheadTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarSkipAheadTemplateName")
-    )]
-    pub fn touch_bar_skip_ahead_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.keyUp(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyUp(with:)"))]
+    pub fn key_up(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarSkipBack15SecondsTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarSkipBack15SecondsTemplateName")
-    )]
-    pub fn touch_bar_skip_back15_seconds_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.flagsChanged(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "flagsChanged(with:)"))]
+    pub fn flags_changed(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarSkipBack30SecondsTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarSkipBack30SecondsTemplateName")
-    )]
-    pub fn touch_bar_skip_back30_seconds_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.tabletPoint(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabletPoint(with:)"))]
+    pub fn tablet_point(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarSkipBackTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarSkipBackTemplateName")
-    )]
-    pub fn touch_bar_skip_back_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.magnify(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "magnify(with:)"))]
+    pub fn magnify(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarSkipToEndTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarSkipToEndTemplateName")
-    )]
-    pub fn touch_bar_skip_to_end_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.rotate(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rotate(with:)"))]
+    pub fn rotate(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarSkipToStartTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarSkipToStartTemplateName")
-    )]
-    pub fn touch_bar_skip_to_start_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.pressureChange(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pressureChange(with:)"))]
+    pub fn pressure_change(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 }
 
-impl NsImage {
-    /// `AppKit.NSImage.touchBarSlideshowTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarSlideshowTemplateName")
-    )]
-    pub fn touch_bar_slideshow_template_name(platform: Platform) -> String {
-        platform.never()
+impl NsGestureRecognizer {
+    /// `AppKit.NSGestureRecognizer.touchesBegan(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesBegan(with:)"))]
+    pub fn touches_began(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarTagIconTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarTagIconTemplateName")
-    )]
-    pub fn touch_bar_tag_icon_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.touchesMoved(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesMoved(with:)"))]
+    pub fn touches_moved(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarTextBoldTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextBoldTemplateName")
-    )]
-    pub fn touch_bar_text_bold_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.touchesEnded(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesEnded(with:)"))]
+    pub fn touches_ended(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarTextBoxTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextBoxTemplateName")
-    )]
-    pub fn touch_bar_text_box_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.touchesCancelled(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesCancelled(with:)"))]
+    pub fn touches_cancelled(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarTextCenterAlignTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextCenterAlignTemplateName")
-    )]
-    pub fn touch_bar_text_center_align_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsGestureRecognizer {
+        main.never()
     }
 
-    /// `AppKit.NSImage.touchBarTextItalicTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextItalicTemplateName")
-    )]
-    pub fn touch_bar_text_italic_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.touchBarTextJustifiedAlignTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextJustifiedAlignTemplateName")
-    )]
-    pub fn touch_bar_text_justified_align_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.touchBarTextLeftAlignTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextLeftAlignTemplateName")
-    )]
-    pub fn touch_bar_text_left_align_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.touchBarTextListTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextListTemplateName")
-    )]
-    pub fn touch_bar_text_list_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.touchBarTextRightAlignTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextRightAlignTemplateName")
-    )]
-    pub fn touch_bar_text_right_align_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSGestureRecognizer.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
     }
 }
+
+/// `any AppKit.NSGestureRecognizerDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSGestureRecognizerDelegate")
+)]
+pub struct AnyNsGestureRecognizerDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsGestureRecognizerDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsGestureRecognizerDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsGestureRecognizerDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsGestureRecognizerDelegate {
+    /// An object that conforms to `AppKit.NSGestureRecognizerDelegate` by `value`'s impl of `NsGestureRecognizerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsGestureRecognizerDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsGestureRecognizerDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `AppKit.NSGestureRecognizerDelegate`, which a type conforms to through an adapter: `AnyNsGestureRecognizerDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "AppKit.NSGestureRecognizerDelegate")
+)]
+pub trait NsGestureRecognizerDelegate: Sized + 'static {
+    optional_requirement!("gestureRecognizer(_:shouldAttemptToRecognizeWith:)" fn gesture_recognizer_should_attempt_to_recognize_with(&self, main: MainThread, gesture_recognizer: NsGestureRecognizer, event: NsEvent) -> bool);
+    optional_requirement!("gestureRecognizer(_:shouldBeRequiredToFailBy:)" fn gesture_recognizer_should_be_required_to_fail_by(&self, main: MainThread, gesture_recognizer: NsGestureRecognizer, other_gesture_recognizer: NsGestureRecognizer) -> bool);
+    optional_requirement!("gestureRecognizerShouldBegin(_:)" fn gesture_recognizer_should_begin(&self, main: MainThread, gesture_recognizer: NsGestureRecognizer) -> bool);
+    optional_requirement!("gestureRecognizer(_:shouldReceive:)" fn gesture_recognizer_should_receive(&self, main: MainThread, gesture_recognizer: NsGestureRecognizer, touch: NsTouch) -> bool);
+    optional_requirement!("gestureRecognizer(_:shouldRecognizeSimultaneouslyWith:)" fn gesture_recognizer_should_recognize_simultaneously_with(&self, main: MainThread, gesture_recognizer: NsGestureRecognizer, other_gesture_recognizer: NsGestureRecognizer) -> bool);
+    optional_requirement!("gestureRecognizer(_:shouldRequireFailureOf:)" fn gesture_recognizer_should_require_failure_of(&self, main: MainThread, gesture_recognizer: NsGestureRecognizer, other_gesture_recognizer: NsGestureRecognizer) -> bool);
+}
+
+/// `AppKit.NSGestureRecognizer.State`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSGestureRecognizer.State")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsGestureRecognizerState(pub isize);

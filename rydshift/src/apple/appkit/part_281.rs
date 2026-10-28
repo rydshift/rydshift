@@ -3,172 +3,165 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPopover {
-    /// `AppKit.NSPopover.setAccessibilityMaxValue(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMaxValue(_:)")
-    )]
-    pub fn set_accessibility_max_value(&self, accessibility_max_value: Option<&NsObject>) {
-        let _ = accessibility_max_value;
-        match self.absent {}
-    }
+impl NsPageControllerTransitionStyle {
+    /// `AppKit.NSPageController.TransitionStyle.stackHistory`.
+    pub const STACK_HISTORY: NsPageControllerTransitionStyle = NsPageControllerTransitionStyle(0);
 
-    /// `AppKit.NSPopover.setAccessibilityLinkedUIElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityLinkedUIElements(_:)")
-    )]
-    pub fn set_accessibility_linked_ui_elements(
-        &self,
-        accessibility_linked_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_linked_ui_elements;
-        match self.absent {}
-    }
+    /// `AppKit.NSPageController.TransitionStyle.stackBook`.
+    pub const STACK_BOOK: NsPageControllerTransitionStyle = NsPageControllerTransitionStyle(1);
 
-    /// `AppKit.NSPopover.setAccessibilityWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindow(_:)"))]
-    pub fn set_accessibility_window(&self, accessibility_window: Option<&NsObject>) {
-        let _ = accessibility_window;
-        match self.absent {}
-    }
+    /// `AppKit.NSPageController.TransitionStyle.horizontalStrip`.
+    pub const HORIZONTAL_STRIP: NsPageControllerTransitionStyle =
+        NsPageControllerTransitionStyle(2);
+}
 
-    /// `AppKit.NSPopover.accessibilityIdentifier()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityIdentifier()"))]
-    pub fn accessibility_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
+/// `AppKit.NSPageLayout`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSPageLayout", main_actor)
+)]
+pub struct NsPageLayout {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `AppKit.NSPopover.setAccessibilityIdentifier(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityIdentifier(_:)")
-    )]
-    pub fn set_accessibility_identifier(&self, accessibility_identifier: Option<&str>) {
-        let _ = accessibility_identifier;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityHelp()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityHelp()"))]
-    pub fn accessibility_help(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.setAccessibilityHelp(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHelp(_:)"))]
-    pub fn set_accessibility_help(&self, accessibility_help: Option<&str>) {
-        let _ = accessibility_help;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityFilename()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFilename()"))]
-    pub fn accessibility_filename(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.setAccessibilityFilename(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityFilename(_:)")
-    )]
-    pub fn set_accessibility_filename(&self, accessibility_filename: Option<&str>) {
-        let _ = accessibility_filename;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.isAccessibilityExpanded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityExpanded()"))]
-    pub fn is_accessibility_expanded(&self) -> bool {
+impl Clone for NsPageLayout {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsPopover {
-    /// `AppKit.NSPopover.setAccessibilityExpanded(_:)`.
+impl NsPageLayout {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSPageLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsPageLayout> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsPageLayout) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsPageLayout {
+    /// `AppKit.NSPageLayout.addAccessoryController(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addAccessoryController(_:)"))]
+    pub fn add_accessory_controller(&self, accessory_controller: &NsViewController) {
+        let _ = accessory_controller;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPageLayout.removeAccessoryController(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityExpanded(_:)")
+        rydshift_tool::apple(method = "removeAccessoryController(_:)")
     )]
-    pub fn set_accessibility_expanded(&self, accessibility_expanded: bool) {
-        let _ = accessibility_expanded;
+    pub fn remove_accessory_controller(&self, accessory_controller: &NsViewController) {
+        let _ = accessory_controller;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.isAccessibilityEdited()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityEdited()"))]
-    pub fn is_accessibility_edited(&self) -> bool {
+    /// `AppKit.NSPageLayout.accessoryControllers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryControllers"))]
+    pub fn accessory_controllers(&self) -> Vec<NsViewController> {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityEdited(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityEdited(_:)"))]
-    pub fn set_accessibility_edited(&self, accessibility_edited: bool) {
-        let _ = accessibility_edited;
+    /// `AppKit.NSPageLayout.runModal(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runModal(with:)"))]
+    pub fn run_modal_with(&self, print_info: &NsPrintInfo) -> isize {
+        let _ = print_info;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.isAccessibilityEnabled()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityEnabled()"))]
-    pub fn is_accessibility_enabled(&self) -> bool {
+    /// `AppKit.NSPageLayout.runModal()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runModal()"))]
+    pub fn run_modal(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityEnabled(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityEnabled(_:)"))]
-    pub fn set_accessibility_enabled(&self, accessibility_enabled: bool) {
-        let _ = accessibility_enabled;
+    /// `AppKit.NSPageLayout.printInfo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo"))]
+    pub fn print_info(&self) -> Option<NsPrintInfo> {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityChildren(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityChildren(_:)")
-    )]
-    pub fn set_accessibility_children(&self, accessibility_children: Option<&[&NsObject]>) {
-        let _ = accessibility_children;
+    /// `AppKit.NSPageLayout.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsPageLayout {
+        main.never()
+    }
+}
+
+/// `AppKit.NSPageLayout.Result`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSPageLayout.Result"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsPageLayoutResult(pub isize);
+
+impl NsPageLayoutResult {
+    /// `AppKit.NSPageLayout.Result.cancelled`.
+    pub const CANCELLED: NsPageLayoutResult = NsPageLayoutResult(0);
+
+    /// `AppKit.NSPageLayout.Result.changed`.
+    pub const CHANGED: NsPageLayoutResult = NsPageLayoutResult(1);
+}
+
+/// `AppKit.NSPanGestureRecognizer`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSPanGestureRecognizer", main_actor)
+)]
+pub struct NsPanGestureRecognizer {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsPanGestureRecognizer {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsPanGestureRecognizer {
+    /// The value as a `AppKit.NSGestureRecognizer`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_gesture_recognizer(&self) -> NsGestureRecognizer {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityClearButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityClearButton(_:)")
-    )]
-    pub fn set_accessibility_clear_button(&self, accessibility_clear_button: Option<&NsObject>) {
-        let _ = accessibility_clear_button;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.setAccessibilityCancelButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCancelButton(_:)")
-    )]
-    pub fn set_accessibility_cancel_button(&self, accessibility_cancel_button: Option<&NsObject>) {
-        let _ = accessibility_cancel_button;
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSPanGestureRecognizer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsPanGestureRecognizer> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSPopover.isAccessibilityProtectedContent()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "isAccessibilityProtectedContent()")
-    )]
-    pub fn is_accessibility_protected_content(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.setAccessibilityProtectedContent(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityProtectedContent(_:)")
-    )]
-    pub fn set_accessibility_protected_content(&self, accessibility_protected_content: bool) {
-        let _ = accessibility_protected_content;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsPanGestureRecognizer) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

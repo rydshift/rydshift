@@ -3,224 +3,177 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMenu {
-    /// `AppKit.NSMenu.setAccessibilityDisclosedByRow(_:)`.
+impl NsLayoutManager {
+    /// `AppKit.NSLayoutManager.glyphRange(forBoundingRect:in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosedByRow(_:)")
+        rydshift_tool::apple(method = "glyphRange(forBoundingRect:in:)")
     )]
-    pub fn set_accessibility_disclosed_by_row(
+    pub fn glyph_range_for_bounding_rect_in(
         &self,
-        accessibility_disclosed_by_row: Option<&NsObject>,
-    ) {
-        let _ = accessibility_disclosed_by_row;
+        bounds: CgRect,
+        container: &NsTextContainer,
+    ) -> NsRange {
+        let _ = (bounds, container);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityDisclosedRows(_:)`.
+    /// `AppKit.NSLayoutManager.glyphRange(forBoundingRectWithoutAdditionalLayout:in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosedRows(_:)")
+        rydshift_tool::apple(method = "glyphRange(forBoundingRectWithoutAdditionalLayout:in:)")
     )]
-    pub fn set_accessibility_disclosed_rows(
+    pub fn glyph_range_for_bounding_rect_without_additional_layout_in(
         &self,
-        accessibility_disclosed_rows: Option<&NsObject>,
-    ) {
-        let _ = accessibility_disclosed_rows;
+        bounds: CgRect,
+        container: &NsTextContainer,
+    ) -> NsRange {
+        let _ = (bounds, container);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.accessibilityDisclosureLevel()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityDisclosureLevel()")
-    )]
-    pub fn accessibility_disclosure_level(&self) -> isize {
+    /// `AppKit.NSLayoutManager.glyphIndex(for:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "glyphIndex(for:in:)"))]
+    pub fn glyph_index(&self, point: CgPoint, container: &NsTextContainer) -> isize {
+        let _ = (point, container);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityDisclosureLevel(_:)`.
+    /// `AppKit.NSLayoutManager.fractionOfDistanceThroughGlyph(for:in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosureLevel(_:)")
+        rydshift_tool::apple(method = "fractionOfDistanceThroughGlyph(for:in:)")
     )]
-    pub fn set_accessibility_disclosure_level(&self, accessibility_disclosure_level: isize) {
-        let _ = accessibility_disclosure_level;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityMarkerUIElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerUIElements(_:)")
-    )]
-    pub fn set_accessibility_marker_ui_elements(
+    pub fn fraction_of_distance_through_glyph(
         &self,
-        accessibility_marker_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_marker_ui_elements;
+        point: CgPoint,
+        container: &NsTextContainer,
+    ) -> f64 {
+        let _ = (point, container);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityMarkerValues(_:)`.
+    /// `AppKit.NSLayoutManager.drawBackground(forGlyphRange:at:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerValues(_:)")
+        rydshift_tool::apple(method = "drawBackground(forGlyphRange:at:)")
     )]
-    pub fn set_accessibility_marker_values(&self, accessibility_marker_values: Option<&NsObject>) {
-        let _ = accessibility_marker_values;
+    pub fn draw_background(&self, glyphs_to_show: NsRange, origin: CgPoint) {
+        let _ = (glyphs_to_show, origin);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityMarkerGroupUIElement(_:)`.
+    /// `AppKit.NSLayoutManager.drawGlyphs(forGlyphRange:at:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerGroupUIElement(_:)")
+        rydshift_tool::apple(method = "drawGlyphs(forGlyphRange:at:)")
     )]
-    pub fn set_accessibility_marker_group_ui_element(
+    pub fn draw_glyphs(&self, glyphs_to_show: NsRange, origin: CgPoint) {
+        let _ = (glyphs_to_show, origin);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.drawUnderline(forGlyphRange:underlineType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "drawUnderline(forGlyphRange:underlineType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)"
+        )
+    )]
+    pub fn draw_underline(
         &self,
-        accessibility_marker_group_ui_element: Option<&NsObject>,
+        glyph_range: NsRange,
+        underline_val: NsUnderlineStyle,
+        baseline_offset: f64,
+        line_rect: CgRect,
+        line_glyph_range: NsRange,
+        container_origin: CgPoint,
     ) {
-        let _ = accessibility_marker_group_ui_element;
+        let _ = (
+            glyph_range,
+            underline_val,
+            baseline_offset,
+            line_rect,
+            line_glyph_range,
+            container_origin,
+        );
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.accessibilityUnits()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityUnits()"))]
-    pub fn accessibility_units(&self) -> NsAccessibilityUnits {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityUnits(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityUnits(_:)"))]
-    pub fn set_accessibility_units(&self, accessibility_units: NsAccessibilityUnits) {
-        let _ = accessibility_units;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityUnitDescription()`.
+    /// `AppKit.NSLayoutManager.underlineGlyphRange(_:underlineType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityUnitDescription()")
+        rydshift_tool::apple(
+            method = "underlineGlyphRange(_:underlineType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)"
+        )
     )]
-    pub fn accessibility_unit_description(&self) -> Option<String> {
-        match self.absent {}
-    }
-}
-
-impl NsMenu {
-    /// `AppKit.NSMenu.setAccessibilityUnitDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityUnitDescription(_:)")
-    )]
-    pub fn set_accessibility_unit_description(&self, accessibility_unit_description: Option<&str>) {
-        let _ = accessibility_unit_description;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityRulerMarkerType()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityRulerMarkerType()")
-    )]
-    pub fn accessibility_ruler_marker_type(&self) -> NsAccessibilityRulerMarkerType {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityRulerMarkerType(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRulerMarkerType(_:)")
-    )]
-    pub fn set_accessibility_ruler_marker_type(
+    pub fn underline_glyph_range(
         &self,
-        accessibility_ruler_marker_type: NsAccessibilityRulerMarkerType,
+        glyph_range: NsRange,
+        underline_val: NsUnderlineStyle,
+        line_rect: CgRect,
+        line_glyph_range: NsRange,
+        container_origin: CgPoint,
     ) {
-        let _ = accessibility_ruler_marker_type;
+        let _ = (
+            glyph_range,
+            underline_val,
+            line_rect,
+            line_glyph_range,
+            container_origin,
+        );
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.accessibilityMarkerTypeDescription()`.
+    /// `AppKit.NSLayoutManager.drawStrikethrough(forGlyphRange:strikethroughType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityMarkerTypeDescription()")
+        rydshift_tool::apple(
+            method = "drawStrikethrough(forGlyphRange:strikethroughType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)"
+        )
     )]
-    pub fn accessibility_marker_type_description(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityMarkerTypeDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerTypeDescription(_:)")
-    )]
-    pub fn set_accessibility_marker_type_description(
+    pub fn draw_strikethrough(
         &self,
-        accessibility_marker_type_description: Option<&str>,
+        glyph_range: NsRange,
+        strikethrough_val: NsUnderlineStyle,
+        baseline_offset: f64,
+        line_rect: CgRect,
+        line_glyph_range: NsRange,
+        container_origin: CgPoint,
     ) {
-        let _ = accessibility_marker_type_description;
+        let _ = (
+            glyph_range,
+            strikethrough_val,
+            baseline_offset,
+            line_rect,
+            line_glyph_range,
+            container_origin,
+        );
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityHorizontalScrollBar(_:)`.
+    /// `AppKit.NSLayoutManager.strikethroughGlyphRange(_:strikethroughType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityHorizontalScrollBar(_:)")
+        rydshift_tool::apple(
+            method = "strikethroughGlyphRange(_:strikethroughType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)"
+        )
     )]
-    pub fn set_accessibility_horizontal_scroll_bar(
+    pub fn strikethrough_glyph_range(
         &self,
-        accessibility_horizontal_scroll_bar: Option<&NsObject>,
+        glyph_range: NsRange,
+        strikethrough_val: NsUnderlineStyle,
+        line_rect: CgRect,
+        line_glyph_range: NsRange,
+        container_origin: CgPoint,
     ) {
-        let _ = accessibility_horizontal_scroll_bar;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityVerticalScrollBar(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVerticalScrollBar(_:)")
-    )]
-    pub fn set_accessibility_vertical_scroll_bar(
-        &self,
-        accessibility_vertical_scroll_bar: Option<&NsObject>,
-    ) {
-        let _ = accessibility_vertical_scroll_bar;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityAllowedValues()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityAllowedValues()")
-    )]
-    pub fn accessibility_allowed_values(&self) -> Option<Vec<NsNumber>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityAllowedValues(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityAllowedValues(_:)")
-    )]
-    pub fn set_accessibility_allowed_values(
-        &self,
-        accessibility_allowed_values: Option<&[&NsNumber]>,
-    ) {
-        let _ = accessibility_allowed_values;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityLabelUIElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityLabelUIElements(_:)")
-    )]
-    pub fn set_accessibility_label_ui_elements(
-        &self,
-        accessibility_label_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_label_ui_elements;
+        let _ = (
+            glyph_range,
+            strikethrough_val,
+            line_rect,
+            line_glyph_range,
+            container_origin,
+        );
         match self.absent {}
     }
 }

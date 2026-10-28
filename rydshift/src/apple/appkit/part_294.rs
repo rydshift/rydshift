@@ -3,177 +3,110 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPrintInfoAttributeKey {
-    /// `AppKit.NSPrintInfo.AttributeKey.reversePageOrder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "reversePageOrder"))]
-    pub fn reverse_page_order(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.jobDisposition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "jobDisposition"))]
-    pub fn job_disposition(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.pagesAcross`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pagesAcross"))]
-    pub fn pages_across(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.pagesDown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pagesDown"))]
-    pub fn pages_down(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.time`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "time"))]
-    pub fn time(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.detailedErrorReporting`.
+impl NsPersistentDocument {
+    /// `AppKit.NSPersistentDocument.persistentStoreType(forFileType:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "detailedErrorReporting")
+        rydshift_tool::apple(method = "persistentStoreType(forFileType:)")
     )]
-    pub fn detailed_error_reporting(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.faxNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "faxNumber"))]
-    pub fn fax_number(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.printerName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "printerName"))]
-    pub fn printer_name(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.selectionOnly`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectionOnly"))]
-    pub fn selection_only(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.jobSavingURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "jobSavingURL"))]
-    pub fn job_saving_url(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-}
-
-impl NsPrintInfoAttributeKey {
-    /// `AppKit.NSPrintInfo.AttributeKey.jobSavingFileNameExtensionHidden`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "jobSavingFileNameExtensionHidden")
-    )]
-    pub fn job_saving_file_name_extension_hidden(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.AttributeKey.headerAndFooter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "headerAndFooter"))]
-    pub fn header_and_footer(platform: Platform) -> NsPrintInfoAttributeKey {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSPrintInfo.JobDisposition`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSPrintInfo.JobDisposition")
-)]
-pub struct NsPrintInfoJobDisposition {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsPrintInfoJobDisposition {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    pub fn persistent_store_type(&self, file_type: &str) -> String {
+        let _ = file_type;
         match self.absent {}
     }
+
+    /// `AppKit.NSPersistentDocument.write(to:ofType:for:originalContentsURL:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "write(to:ofType:for:originalContentsURL:)", throws)
+    )]
+    pub fn write(
+        &self,
+        absolute_url: &Url,
+        type_name: &str,
+        save_operation: NsDocumentSaveOperationType,
+        absolute_original_contents_url: Option<&Url>,
+    ) -> Result<(), Error> {
+        let _ = (
+            absolute_url,
+            type_name,
+            save_operation,
+            absolute_original_contents_url,
+        );
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPersistentDocument.read(from:ofType:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:ofType:)", throws))]
+    pub fn read(&self, absolute_url: &Url, type_name: &str) -> Result<(), Error> {
+        let _ = (absolute_url, type_name);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPersistentDocument.revert(toContentsOf:ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "revert(toContentsOf:ofType:)", throws)
+    )]
+    pub fn revert(&self, in_absolute_url: &Url, in_type_name: &str) -> Result<(), Error> {
+        let _ = (in_absolute_url, in_type_name);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPersistentDocument.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsPersistentDocument {
+        main.never()
+    }
+
+    /// `AppKit.NSPersistentDocument.init(type:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(type:)", throws))]
+    pub fn with_type(main: MainThread, type_name: &str) -> Result<NsPersistentDocument, Error> {
+        let _ = type_name;
+        main.never()
+    }
+
+    /// `AppKit.NSPersistentDocument.init(contentsOf:ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentsOf:ofType:)", throws)
+    )]
+    pub fn with_contents_of_of_type(
+        main: MainThread,
+        url: &Url,
+        type_name: &str,
+    ) -> Result<NsPersistentDocument, Error> {
+        let _ = (url, type_name);
+        main.never()
+    }
+
+    /// `AppKit.NSPersistentDocument.init(for:withContentsOf:ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(for:withContentsOf:ofType:)", throws)
+    )]
+    pub fn with_for_with_contents_of_of_type(
+        main: MainThread,
+        url_or_nil: Option<&Url>,
+        contents_url: &Url,
+        type_name: &str,
+    ) -> Result<NsPersistentDocument, Error> {
+        let _ = (url_or_nil, contents_url, type_name);
+        main.never()
+    }
 }
 
-impl NsPrintInfoJobDisposition {
-    /// `AppKit.NSPrintInfo.JobDisposition.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsPrintInfoJobDisposition {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.JobDisposition.spool`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "spool"))]
-    pub fn spool(platform: Platform) -> NsPrintInfoJobDisposition {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.JobDisposition.preview`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "preview"))]
-    pub fn preview(platform: Platform) -> NsPrintInfoJobDisposition {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.JobDisposition.save`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "save"))]
-    pub fn save(platform: Platform) -> NsPrintInfoJobDisposition {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrintInfo.JobDisposition.cancel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cancel"))]
-    pub fn cancel(platform: Platform) -> NsPrintInfoJobDisposition {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSPrintInfo.PaginationMode`.
+/// `AppKit.NSPickerTouchBarItem`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSPrintInfo.PaginationMode")
+    rydshift_tool::apple(class = "AppKit.NSPickerTouchBarItem", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsPrintInfoPaginationMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fit"))]
-    Fit,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "clip"))]
-    Clip,
-}
-
-/// `AppKit.NSPrintInfo.PaperOrientation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSPrintInfo.PaperOrientation")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsPrintInfoPaperOrientation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "portrait"))]
-    Portrait,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "landscape"))]
-    Landscape,
-}
-
-/// `AppKit.NSPrintOperation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSPrintOperation", main_actor)
-)]
-pub struct NsPrintOperation {
+pub struct NsPickerTouchBarItem {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for NsPrintOperation {
+impl Clone for NsPickerTouchBarItem {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -181,24 +114,112 @@ impl Clone for NsPrintOperation {
     }
 }
 
-impl NsPrintOperation {
+impl NsPickerTouchBarItem {
+    /// The value as a `AppKit.NSTouchBarItem`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_touch_bar_item(&self) -> NsTouchBarItem {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPrintOperation`.
+    /// The value, where `object` is a `AppKit.NSPickerTouchBarItem`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsPrintOperation> {
+    pub fn downcast(object: &NsObject) -> Option<NsPickerTouchBarItem> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsPrintOperation) -> bool {
+    pub fn identical(&self, other: &NsPickerTouchBarItem) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsPickerTouchBarItem {
+    /// `AppKit.NSPickerTouchBarItem.controlRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlRepresentation"))]
+    pub fn control_representation(&self) -> NsPickerTouchBarItemControlRepresentation {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPickerTouchBarItem.controlRepresentation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "controlRepresentation", set)
+    )]
+    pub fn set_control_representation(&self, value: NsPickerTouchBarItemControlRepresentation) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPickerTouchBarItem.collapsedRepresentationLabel`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "collapsedRepresentationLabel")
+    )]
+    pub fn collapsed_representation_label(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPickerTouchBarItem.collapsedRepresentationLabel`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "collapsedRepresentationLabel", set)
+    )]
+    pub fn set_collapsed_representation_label(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPickerTouchBarItem.collapsedRepresentationImage`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "collapsedRepresentationImage")
+    )]
+    pub fn collapsed_representation_image(&self) -> Option<NsImage> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPickerTouchBarItem.collapsedRepresentationImage`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "collapsedRepresentationImage", set)
+    )]
+    pub fn set_collapsed_representation_image(&self, value: Option<&NsImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPickerTouchBarItem.selectedIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex"))]
+    pub fn selected_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPickerTouchBarItem.selectedIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex", set))]
+    pub fn set_selected_index(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPickerTouchBarItem.selectionColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionColor"))]
+    pub fn selection_color(&self) -> Option<NsColor> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPickerTouchBarItem.selectionColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionColor", set))]
+    pub fn set_selection_color(&self, value: Option<&NsColor>) {
+        let _ = value;
         match self.absent {}
     }
 }

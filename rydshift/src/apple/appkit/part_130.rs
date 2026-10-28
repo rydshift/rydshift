@@ -3,221 +3,223 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsComboBox {
-    /// `AppKit.NSComboBox.hasVerticalScroller`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasVerticalScroller"))]
-    pub fn has_vertical_scroller(&self) -> bool {
+impl NsColor {
+    /// `AppKit.NSColor.init(deviceRed:green:blue:alpha:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(deviceRed:green:blue:alpha:)")
+    )]
+    pub fn with_device_red_green_blue_alpha(
+        platform: Platform,
+        red: f64,
+        green: f64,
+        blue: f64,
+        alpha: f64,
+    ) -> NsColor {
+        let _ = (red, green, blue, alpha);
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.init(deviceHue:saturation:brightness:alpha:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(deviceHue:saturation:brightness:alpha:)")
+    )]
+    pub fn with_device_hue_saturation_brightness_alpha(
+        platform: Platform,
+        hue: f64,
+        saturation: f64,
+        brightness: f64,
+        alpha: f64,
+    ) -> NsColor {
+        let _ = (hue, saturation, brightness, alpha);
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.init(deviceCyan:magenta:yellow:black:alpha:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(deviceCyan:magenta:yellow:black:alpha:)")
+    )]
+    pub fn with_device_cyan_magenta_yellow_black_alpha(
+        platform: Platform,
+        cyan: f64,
+        magenta: f64,
+        yellow: f64,
+        black: f64,
+        alpha: f64,
+    ) -> NsColor {
+        let _ = (cyan, magenta, yellow, black, alpha);
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.init(calibratedWhite:alpha:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(calibratedWhite:alpha:)"))]
+    pub fn with_calibrated_white_alpha(platform: Platform, white: f64, alpha: f64) -> NsColor {
+        let _ = (white, alpha);
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.init(calibratedRed:green:blue:alpha:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(calibratedRed:green:blue:alpha:)")
+    )]
+    pub fn with_calibrated_red_green_blue_alpha(
+        platform: Platform,
+        red: f64,
+        green: f64,
+        blue: f64,
+        alpha: f64,
+    ) -> NsColor {
+        let _ = (red, green, blue, alpha);
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.init(calibratedHue:saturation:brightness:alpha:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(calibratedHue:saturation:brightness:alpha:)")
+    )]
+    pub fn with_calibrated_hue_saturation_brightness_alpha(
+        platform: Platform,
+        hue: f64,
+        saturation: f64,
+        brightness: f64,
+        alpha: f64,
+    ) -> NsColor {
+        let _ = (hue, saturation, brightness, alpha);
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.init(patternImage:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(patternImage:)"))]
+    pub fn with_pattern_image(platform: Platform, image: &NsImage) -> NsColor {
+        let _ = image;
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.type`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "type"))]
+    pub fn type_(&self) -> NsColorColorType {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSComboBox.hasVerticalScroller`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasVerticalScroller", set))]
-    pub fn set_has_vertical_scroller(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSColor.usingType(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "usingType(_:)"))]
+    pub fn using_type(&self, type_: NsColorColorType) -> Option<NsColor> {
+        let _ = type_;
         match self.absent {}
     }
 
-    /// `AppKit.NSComboBox.intercellSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intercellSpacing"))]
-    pub fn intercell_spacing(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSComboBox.intercellSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intercellSpacing", set))]
-    pub fn set_intercell_spacing(&self, value: CgSize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSComboBox.itemHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemHeight"))]
-    pub fn item_height(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSComboBox.itemHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemHeight", set))]
-    pub fn set_item_height(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSComboBox.numberOfVisibleItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfVisibleItems"))]
-    pub fn number_of_visible_items(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSComboBox.numberOfVisibleItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfVisibleItems", set))]
-    pub fn set_number_of_visible_items(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSComboBox.isButtonBordered`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isButtonBordered"))]
-    pub fn is_button_bordered(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSComboBox.isButtonBordered`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isButtonBordered", set))]
-    pub fn set_is_button_bordered(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSColor.usingColorSpace(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "usingColorSpace(_:)"))]
+    pub fn using_color_space(&self, space: &NsColorSpace) -> Option<NsColor> {
+        let _ = space;
         match self.absent {}
     }
 }
 
-impl NsComboBox {
-    /// `AppKit.NSComboBox.reloadData()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadData()"))]
-    pub fn reload_data(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSComboBox.noteNumberOfItemsChanged()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteNumberOfItemsChanged()"))]
-    pub fn note_number_of_items_changed(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSComboBox.usesDataSource`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesDataSource"))]
-    pub fn uses_data_source(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSComboBox.usesDataSource`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesDataSource", set))]
-    pub fn set_uses_data_source(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSComboBox.scrollItemAtIndexToTop(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollItemAtIndexToTop(_:)"))]
-    pub fn scroll_item_at_index_to_top(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSComboBox.scrollItemAtIndexToVisible(_:)`.
+impl NsColor {
+    /// `AppKit.NSColor.init(red:green:blue:alpha:exposure:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "scrollItemAtIndexToVisible(_:)")
+        rydshift_tool::apple(
+            init = "init(red:green:blue:alpha:exposure:)",
+            available = "macOS 26.0"
+        )
     )]
-    pub fn scroll_item_at_index_to_visible(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
+    pub fn with_red_green_blue_alpha_exposure(
+        platform: Platform,
+        since: SinceMacos26_0,
+        red: f64,
+        green: f64,
+        blue: f64,
+        alpha: f64,
+        exposure: f64,
+    ) -> NsColor {
+        let _ = (since, red, green, blue, alpha, exposure);
+        platform.never()
     }
 
-    /// `AppKit.NSComboBox.selectItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectItem(at:)"))]
-    pub fn select_item_at(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSComboBox.deselectItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectItem(at:)"))]
-    pub fn deselect_item(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSComboBox.indexOfSelectedItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexOfSelectedItem"))]
-    pub fn index_of_selected_item(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSComboBox.numberOfItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
-    pub fn number_of_items(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-impl NsComboBox {
-    /// `AppKit.NSComboBox.completes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completes"))]
-    pub fn completes(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSComboBox.completes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completes", set))]
-    pub fn set_completes(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSComboBox.addItem(withObjectValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addItem(withObjectValue:)"))]
-    pub fn add_item(&self, object: &NsObject) {
-        let _ = object;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSComboBox.addItems(withObjectValues:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addItems(withObjectValues:)"))]
-    pub fn add_items(&self, objects: &[&NsObject]) {
-        let _ = objects;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSComboBox.insertItem(withObjectValue:at:)`.
+    /// `AppKit.NSColor.init(red:green:blue:alpha:linearExposure:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertItem(withObjectValue:at:)")
+        rydshift_tool::apple(
+            init = "init(red:green:blue:alpha:linearExposure:)",
+            available = "macOS 26.0"
+        )
     )]
-    pub fn insert_item(&self, object: &NsObject, index: isize) {
-        let _ = (object, index);
-        match self.absent {}
+    pub fn with_red_green_blue_alpha_linear_exposure(
+        platform: Platform,
+        since: SinceMacos26_0,
+        red: f64,
+        green: f64,
+        blue: f64,
+        alpha: f64,
+        linear_exposure: f64,
+    ) -> NsColor {
+        let _ = (since, red, green, blue, alpha, linear_exposure);
+        platform.never()
     }
 
-    /// `AppKit.NSComboBox.removeItem(withObjectValue:)`.
+    /// `AppKit.NSColor.applyingContentHeadroom(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "removeItem(withObjectValue:)")
+        rydshift_tool::apple(method = "applyingContentHeadroom(_:)", available = "macOS 26.0")
     )]
-    pub fn remove_item_with_object_value(&self, object: &NsObject) {
-        let _ = object;
+    pub fn applying_content_headroom(
+        &self,
+        since: SinceMacos26_0,
+        content_headroom: f64,
+    ) -> NsColor {
+        let _ = (since, content_headroom);
         match self.absent {}
     }
 
-    /// `AppKit.NSComboBox.removeItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItem(at:)"))]
-    pub fn remove_item_at(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSComboBox.removeAllItems()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllItems()"))]
-    pub fn remove_all_items(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSComboBox.selectItem(withObjectValue:)`.
+    /// `AppKit.NSColor.standardDynamicRange`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "selectItem(withObjectValue:)")
+        rydshift_tool::apple(property = "standardDynamicRange", available = "macOS 26.0")
     )]
-    pub fn select_item_with_object_value(&self, object: Option<&NsObject>) {
-        let _ = object;
+    pub fn standard_dynamic_range(&self, since: SinceMacos26_0) -> NsColor {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `AppKit.NSComboBox.indexOfItem(withObjectValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "indexOfItem(withObjectValue:)")
-    )]
-    pub fn index_of_item(&self, object: &NsObject) -> isize {
-        let _ = object;
-        match self.absent {}
+    /// `AppKit.NSColor.black`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "black"))]
+    pub fn black(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.darkGray`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "darkGray"))]
+    pub fn dark_gray(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.lightGray`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lightGray"))]
+    pub fn light_gray(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.white`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "white"))]
+    pub fn white(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.gray`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gray"))]
+    pub fn gray(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.red`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "red"))]
+    pub fn red(platform: Platform) -> NsColor {
+        platform.never()
     }
 }

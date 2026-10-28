@@ -3,171 +3,223 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindowCollectionBehavior {
-    /// `AppKit.NSWindow.CollectionBehavior.fullScreenAllowsTiling`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fullScreenAllowsTiling", main_actor)
-    )]
-    pub fn full_screen_allows_tiling(main: MainThread) -> NsWindowCollectionBehavior {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.CollectionBehavior.fullScreenDisallowsTiling`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fullScreenDisallowsTiling", main_actor)
-    )]
-    pub fn full_screen_disallows_tiling(main: MainThread) -> NsWindowCollectionBehavior {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.CollectionBehavior.primary`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "primary", main_actor)
-    )]
-    pub fn primary(main: MainThread) -> NsWindowCollectionBehavior {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.CollectionBehavior.auxiliary`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "auxiliary", main_actor)
-    )]
-    pub fn auxiliary(main: MainThread) -> NsWindowCollectionBehavior {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.CollectionBehavior.canJoinAllApplications`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "canJoinAllApplications", main_actor)
-    )]
-    pub fn can_join_all_applications(main: MainThread) -> NsWindowCollectionBehavior {
-        main.never()
-    }
-}
-
-/// `AppKit.NSWindowController`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSWindowController", main_actor)
-)]
-pub struct NsWindowController {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsWindowController {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsWindowController {
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+impl NsView {
+    /// `AppKit.NSView.toolTip`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip"))]
+    pub fn tool_tip(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSWindowController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsWindowController> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsWindowController) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsWindowController {
-    /// `AppKit.NSWindowController.init(window:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(window:)"))]
-    pub fn with_window(main: MainThread, window: Option<&NsWindow>) -> NsWindowController {
-        let _ = window;
-        main.never()
-    }
-
-    /// `AppKit.NSWindowController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsWindowController> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSWindowController.init(windowNibPath:owner:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(windowNibPath:owner:)"))]
-    pub fn with_window_nib_path_owner(
-        main: MainThread,
-        window_nib_path: &str,
-        owner: &NsObject,
-    ) -> NsWindowController {
-        let _ = (window_nib_path, owner);
-        main.never()
-    }
-
-    /// `AppKit.NSWindowController.windowNibPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowNibPath"))]
-    pub fn window_nib_path(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.shouldCascadeWindows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCascadeWindows"))]
-    pub fn should_cascade_windows(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindowController.shouldCascadeWindows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCascadeWindows", set))]
-    pub fn set_should_cascade_windows(&self, value: bool) {
+    /// Sets `AppKit.NSView.toolTip`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip", set))]
+    pub fn set_tool_tip(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowController.setDocumentEdited(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDocumentEdited(_:)"))]
-    pub fn set_document_edited(&self, dirty_flag: bool) {
-        let _ = dirty_flag;
+    /// `AppKit.NSView.removeAllToolTips()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllToolTips()"))]
+    pub fn remove_all_tool_tips(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowController.shouldCloseDocument`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCloseDocument"))]
-    pub fn should_close_document(&self) -> bool {
+    /// `AppKit.NSView.viewWillStartLiveResize()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillStartLiveResize()"))]
+    pub fn view_will_start_live_resize(&self) {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindowController.shouldCloseDocument`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCloseDocument", set))]
-    pub fn set_should_close_document(&self, value: bool) {
+    /// `AppKit.NSView.viewDidEndLiveResize()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidEndLiveResize()"))]
+    pub fn view_did_end_live_resize(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.inLiveResize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inLiveResize"))]
+    pub fn in_live_resize(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.preservesContentDuringLiveResize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preservesContentDuringLiveResize")
+    )]
+    pub fn preserves_content_during_live_resize(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.rectPreservedDuringLiveResize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "rectPreservedDuringLiveResize")
+    )]
+    pub fn rect_preserved_during_live_resize(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.inputContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputContext"))]
+    pub fn input_context(&self) -> Option<NsTextInputContext> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.rectForSmartMagnification(at:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "rectForSmartMagnification(at:in:)")
+    )]
+    pub fn rect_for_smart_magnification(&self, location: CgPoint, visible_rect: CgRect) -> CgRect {
+        let _ = (location, visible_rect);
+        match self.absent {}
+    }
+}
+
+impl NsView {
+    /// `AppKit.NSView.userInterfaceLayoutDirection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
+    )]
+    pub fn user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.userInterfaceLayoutDirection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "userInterfaceLayoutDirection", set)
+    )]
+    pub fn set_user_interface_layout_direction(&self, value: NsUserInterfaceLayoutDirection) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowController.synchronizeWindowTitleWithDocumentName()`.
+    /// `AppKit.NSView.prepareForReuse()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepareForReuse()"))]
+    pub fn prepare_for_reuse(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.isCompatibleWithResponsiveScrolling`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "synchronizeWindowTitleWithDocumentName()")
+        rydshift_tool::apple(static_property = "isCompatibleWithResponsiveScrolling")
     )]
-    pub fn synchronize_window_title_with_document_name(&self) {
+    pub fn is_compatible_with_responsive_scrolling(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `AppKit.NSView.prepareContent(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepareContent(in:)"))]
+    pub fn prepare_content(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.preparedContentRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preparedContentRect"))]
+    pub fn prepared_content_rect(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.preparedContentRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preparedContentRect", set))]
+    pub fn set_prepared_content_rect(&self, value: CgRect) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.allowsVibrancy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsVibrancy"))]
+    pub fn allows_vibrancy(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.viewDidChangeEffectiveAppearance()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "viewDidChangeEffectiveAppearance()")
+    )]
+    pub fn view_did_change_effective_appearance(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.nextKeyView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextKeyView"))]
+    pub fn next_key_view(&self) -> Option<NsView> {
+        match self.absent {}
+    }
+}
+
+impl NsView {
+    /// Sets `AppKit.NSView.nextKeyView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextKeyView", set))]
+    pub fn set_next_key_view(&self, value: Option<&NsView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.previousKeyView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "previousKeyView"))]
+    pub fn previous_key_view(&self) -> Option<NsView> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.nextValidKeyView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextValidKeyView"))]
+    pub fn next_valid_key_view(&self) -> Option<NsView> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.previousValidKeyView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "previousValidKeyView"))]
+    pub fn previous_valid_key_view(&self) -> Option<NsView> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.canBecomeKeyView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canBecomeKeyView"))]
+    pub fn can_become_key_view(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setKeyboardFocusRingNeedsDisplay(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setKeyboardFocusRingNeedsDisplay(_:)")
+    )]
+    pub fn set_keyboard_focus_ring_needs_display(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.focusRingType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusRingType"))]
+    pub fn focus_ring_type(&self) -> NsFocusRingType {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.focusRingType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusRingType", set))]
+    pub fn set_focus_ring_type(&self, value: NsFocusRingType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.defaultFocusRingType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "defaultFocusRingType")
+    )]
+    pub fn default_focus_ring_type(main: MainThread) -> NsFocusRingType {
+        main.never()
+    }
+
+    /// `AppKit.NSView.drawFocusRingMask()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawFocusRingMask()"))]
+    pub fn draw_focus_ring_mask(&self) {
         match self.absent {}
     }
 }

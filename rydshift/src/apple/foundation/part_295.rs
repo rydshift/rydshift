@@ -3,176 +3,188 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlAuthenticationChallenge {
-    /// `Foundation.URLAuthenticationChallenge.protectionSpace`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "protectionSpace"))]
-    pub fn protection_space(&self) -> UrlProtectionSpace {
-        match self.absent {}
+impl UnitPressure {
+    /// `Foundation.UnitPressure.init(forLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
+    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitPressure {
+        let _ = for_locale;
+        platform.never()
     }
 
-    /// `Foundation.URLAuthenticationChallenge.proposedCredential`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "proposedCredential"))]
-    pub fn proposed_credential(&self) -> Option<UrlCredential> {
-        match self.absent {}
+    /// `Foundation.UnitPressure.init(symbol:converter:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
+    pub fn with_symbol_converter(
+        platform: Platform,
+        symbol: &str,
+        converter: &UnitConverter,
+    ) -> UnitPressure {
+        let _ = (symbol, converter);
+        platform.never()
     }
 
-    /// `Foundation.URLAuthenticationChallenge.previousFailureCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "previousFailureCount"))]
-    pub fn previous_failure_count(&self) -> isize {
-        match self.absent {}
+    /// `Foundation.UnitPressure.init(symbol:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitPressure {
+        let _ = symbol;
+        platform.never()
     }
 
-    /// `Foundation.URLAuthenticationChallenge.failureResponse`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "failureResponse"))]
-    pub fn failure_response(&self) -> Option<UrlResponse> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLAuthenticationChallenge.init(coder:)`.
+    /// `Foundation.UnitPressure.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UrlAuthenticationChallenge> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitPressure> {
         let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.URLAuthenticationChallenge.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UrlAuthenticationChallenge {
-        platform.never()
-    }
-
-    /// `Foundation.URLAuthenticationChallenge.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLAuthenticationChallenge.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
 }
 
-/// `Foundation.URLCache`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.URLCache"))]
-pub struct UrlCache {
+/// `Foundation.UnitSpeed`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitSpeed"))]
+pub struct UnitSpeed {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UrlCache {
+impl Clone for UnitSpeed {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UrlCache {
+impl UnitSpeed {
+    /// The value as a `Foundation.Dimension`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_dimension(&self) -> Dimension {
+        match self.absent {}
+    }
+
+    /// The value as a `Foundation.Unit`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_unit(&self) -> Unit {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.URLCache`.
+    /// The value, where `object` is a `Foundation.UnitSpeed`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UrlCache> {
+    pub fn downcast(object: &NsObject) -> Option<UnitSpeed> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UrlCache) -> bool {
+    pub fn identical(&self, other: &UnitSpeed) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UrlCache {
-    /// `Foundation.URLCache.init(memoryCapacity:diskCapacity:directory:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(memoryCapacity:diskCapacity:directory:)")
-    )]
-    pub fn with_memory_capacity_disk_capacity_directory(
+impl UnitSpeed {
+    /// `Foundation.UnitSpeed.metersPerSecond`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "metersPerSecond"))]
+    pub fn meters_per_second(platform: Platform) -> UnitSpeed {
+        platform.never()
+    }
+
+    /// `Foundation.UnitSpeed.kilometersPerHour`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kilometersPerHour"))]
+    pub fn kilometers_per_hour(platform: Platform) -> UnitSpeed {
+        platform.never()
+    }
+
+    /// `Foundation.UnitSpeed.milesPerHour`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "milesPerHour"))]
+    pub fn miles_per_hour(platform: Platform) -> UnitSpeed {
+        platform.never()
+    }
+
+    /// `Foundation.UnitSpeed.knots`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "knots"))]
+    pub fn knots(platform: Platform) -> UnitSpeed {
+        platform.never()
+    }
+
+    /// `Foundation.UnitSpeed.init(forLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
+    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitSpeed {
+        let _ = for_locale;
+        platform.never()
+    }
+
+    /// `Foundation.UnitSpeed.init(symbol:converter:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
+    pub fn with_symbol_converter(
         platform: Platform,
-        memory_capacity: isize,
-        disk_capacity: isize,
-        directory: Option<&Url>,
-    ) -> UrlCache {
-        let _ = (memory_capacity, disk_capacity, directory);
+        symbol: &str,
+        converter: &UnitConverter,
+    ) -> UnitSpeed {
+        let _ = (symbol, converter);
         platform.never()
     }
 
-    /// `Foundation.URLCache.shared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
-    pub fn shared(platform: Platform) -> UrlCache {
+    /// `Foundation.UnitSpeed.init(symbol:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitSpeed {
+        let _ = symbol;
         platform.never()
     }
 
-    /// Sets `Foundation.URLCache.shared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared", set))]
-    pub fn set_shared(platform: Platform, value: &UrlCache) {
-        let _ = value;
+    /// `Foundation.UnitSpeed.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitSpeed> {
+        let _ = coder;
         platform.never()
     }
+}
 
-    /// `Foundation.URLCache.cachedResponse(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cachedResponse(for:)"))]
-    pub fn cached_response(&self, request: &UrlRequest) -> Option<CachedUrlResponse> {
-        let _ = request;
+/// `Foundation.UnitTemperature`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitTemperature"))]
+pub struct UnitTemperature {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UnitTemperature {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UnitTemperature {
+    /// The value as a `Foundation.Dimension`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_dimension(&self) -> Dimension {
         match self.absent {}
     }
 
-    /// `Foundation.URLCache.storeCachedResponse(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "storeCachedResponse(_:for:)"))]
-    pub fn store_cached_response_for_url_request(
-        &self,
-        cached_response: &CachedUrlResponse,
-        request: &UrlRequest,
-    ) {
-        let _ = (cached_response, request);
+    /// The value as a `Foundation.Unit`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_unit(&self) -> Unit {
         match self.absent {}
     }
 
-    /// `Foundation.URLCache.removeCachedResponse(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeCachedResponse(for:)"))]
-    pub fn remove_cached_response_for_url_request(&self, request: &UrlRequest) {
-        let _ = request;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.URLCache.removeAllCachedResponses()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllCachedResponses()"))]
-    pub fn remove_all_cached_responses(&self) {
-        match self.absent {}
+    /// The value, where `object` is a `Foundation.UnitTemperature`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UnitTemperature> {
+        let _ = object;
+        None
     }
 
-    /// `Foundation.URLCache.removeCachedResponses(since:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "removeCachedResponses(since:)")
-    )]
-    pub fn remove_cached_responses(&self, date: &Date) {
-        let _ = date;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLCache.memoryCapacity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "memoryCapacity"))]
-    pub fn memory_capacity(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLCache.memoryCapacity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "memoryCapacity", set))]
-    pub fn set_memory_capacity(&self, value: isize) {
-        let _ = value;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UnitTemperature) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

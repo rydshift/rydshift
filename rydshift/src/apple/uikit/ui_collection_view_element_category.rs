@@ -6,16 +6,21 @@
 /// `UIKit.UICollectionView.ElementCategory`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UICollectionView.ElementCategory")
+    rydshift_tool::apple(raw = "UIKit.UICollectionView.ElementCategory")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiCollectionViewElementCategory {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cell"))]
-    Cell,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "supplementaryView"))]
-    SupplementaryView,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "decorationView"))]
-    DecorationView,
+pub struct UiCollectionViewElementCategory(pub usize);
+
+impl UiCollectionViewElementCategory {
+    /// `UIKit.UICollectionView.ElementCategory.cell`.
+    pub const CELL: UiCollectionViewElementCategory = UiCollectionViewElementCategory(0);
+
+    /// `UIKit.UICollectionView.ElementCategory.supplementaryView`.
+    pub const SUPPLEMENTARY_VIEW: UiCollectionViewElementCategory =
+        UiCollectionViewElementCategory(1);
+
+    /// `UIKit.UICollectionView.ElementCategory.decorationView`.
+    pub const DECORATION_VIEW: UiCollectionViewElementCategory = UiCollectionViewElementCategory(2);
 }
 
 /// `UIKit.UICollectionViewFlowLayout`.
@@ -170,7 +175,7 @@ impl UiCollectionViewFlowLayout {
 
     /// Sets `UIKit.UICollectionViewFlowLayout.sectionInset`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionInset", set))]
-    pub fn set_section_inset(&self, value: &UiEdgeInsets) {
+    pub fn set_section_inset(&self, value: UiEdgeInsets) {
         let _ = value;
         match self.absent {}
     }

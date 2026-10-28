@@ -3,237 +3,234 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsBindingName {
-    /// `AppKit.NSBindingName.selectedIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedIndex"))]
-    pub fn selected_index(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.selectedLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedLabel"))]
-    pub fn selected_label(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.selectedObject`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedObject"))]
-    pub fn selected_object(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.selectedObjects`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedObjects"))]
-    pub fn selected_objects(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.selectedTag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedTag"))]
-    pub fn selected_tag(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.selectedValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedValue"))]
-    pub fn selected_value(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.selectedValues`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedValues"))]
-    pub fn selected_values(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.selectionIndexes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectionIndexes"))]
-    pub fn selection_indexes(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.selectionIndexPaths`.
+impl NsAttributedStringDocumentReadingOptionKey {
+    /// `AppKit.NSAttributedString.DocumentReadingOptionKey.timeout`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "selectionIndexPaths")
+        rydshift_tool::apple(static_property = "timeout", module = "AppKit")
     )]
-    pub fn selection_index_paths(platform: Platform) -> NsBindingName {
+    pub fn timeout(platform: Platform) -> NsAttributedStringDocumentReadingOptionKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.sortDescriptors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sortDescriptors"))]
-    pub fn sort_descriptors(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-}
-
-impl NsBindingName {
-    /// `AppKit.NSBindingName.target`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "target"))]
-    pub fn target(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSAttributedString.DocumentReadingOptionKey.webPreferences`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "webPreferences", module = "AppKit")
+    )]
+    pub fn web_preferences(platform: Platform) -> NsAttributedStringDocumentReadingOptionKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textColor"))]
-    pub fn text_color(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSAttributedString.DocumentReadingOptionKey.webResourceLoadDelegate`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "webResourceLoadDelegate", module = "AppKit")
+    )]
+    pub fn web_resource_load_delegate(
+        platform: Platform,
+    ) -> NsAttributedStringDocumentReadingOptionKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "title"))]
-    pub fn title(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSAttributedString.DocumentReadingOptionKey.textSizeMultiplier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textSizeMultiplier", module = "AppKit")
+    )]
+    pub fn text_size_multiplier(platform: Platform) -> NsAttributedStringDocumentReadingOptionKey {
         platform.never()
     }
 
-    /// `AppKit.NSBindingName.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toolTip"))]
-    pub fn tool_tip(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.transparent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "transparent"))]
-    pub fn transparent(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "value"))]
-    pub fn value(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.valuePath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "valuePath"))]
-    pub fn value_path(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.valueURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "valueURL"))]
-    pub fn value_url(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.visible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "visible"))]
-    pub fn visible(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.warningValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "warningValue"))]
-    pub fn warning_value(platform: Platform) -> NsBindingName {
+    /// `AppKit.NSAttributedString.DocumentReadingOptionKey.fileType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fileType", module = "AppKit")
+    )]
+    pub fn file_type(platform: Platform) -> NsAttributedStringDocumentReadingOptionKey {
         platform.never()
     }
 }
 
-impl NsBindingName {
-    /// `AppKit.NSBindingName.width`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "width"))]
-    pub fn width(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSBindingOption`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSBindingOption"))]
-pub struct NsBindingOption {
+/// `Foundation.NSAttributedString.DocumentType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.NSAttributedString.DocumentType")
+)]
+pub struct NsAttributedStringDocumentType {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsBindingOption {
+impl Clone for NsAttributedStringDocumentType {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsBindingOption {
-    /// `AppKit.NSBindingOption.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsBindingOption {
+impl NsAttributedStringDocumentType {
+    /// `AppKit.NSAttributedString.DocumentType.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", module = "AppKit"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsAttributedStringDocumentType {
         let _ = raw_value;
         platform.never()
     }
 
-    /// `AppKit.NSBindingOption.allowsEditingMultipleValuesSelection`.
+    /// `AppKit.NSAttributedString.DocumentType.init(rawValue:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "allowsEditingMultipleValuesSelection")
+        rydshift_tool::apple(init = "init(rawValue:)", module = "AppKit")
     )]
-    pub fn allows_editing_multiple_values_selection(platform: Platform) -> NsBindingOption {
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsAttributedStringDocumentType {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `AppKit.NSBindingOption.allowsNullArgument`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allowsNullArgument"))]
-    pub fn allows_null_argument(platform: Platform) -> NsBindingOption {
+    /// `AppKit.NSAttributedString.DocumentType.plain`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "plain", module = "AppKit")
+    )]
+    pub fn plain(platform: Platform) -> NsAttributedStringDocumentType {
         platform.never()
     }
 
-    /// `AppKit.NSBindingOption.alwaysPresentsApplicationModalAlerts`.
+    /// `AppKit.NSAttributedString.DocumentType.rtf`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "alwaysPresentsApplicationModalAlerts")
+        rydshift_tool::apple(static_property = "rtf", module = "AppKit")
     )]
-    pub fn always_presents_application_modal_alerts(platform: Platform) -> NsBindingOption {
+    pub fn rtf(platform: Platform) -> NsAttributedStringDocumentType {
         platform.never()
     }
 
-    /// `AppKit.NSBindingOption.conditionallySetsEditable`.
+    /// `AppKit.NSAttributedString.DocumentType.rtfd`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "conditionallySetsEditable")
+        rydshift_tool::apple(static_property = "rtfd", module = "AppKit")
     )]
-    pub fn conditionally_sets_editable(platform: Platform) -> NsBindingOption {
+    pub fn rtfd(platform: Platform) -> NsAttributedStringDocumentType {
         platform.never()
     }
 
-    /// `AppKit.NSBindingOption.conditionallySetsEnabled`.
+    /// `AppKit.NSAttributedString.DocumentType.html`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "conditionallySetsEnabled")
+        rydshift_tool::apple(static_property = "html", module = "AppKit")
     )]
-    pub fn conditionally_sets_enabled(platform: Platform) -> NsBindingOption {
+    pub fn html(platform: Platform) -> NsAttributedStringDocumentType {
         platform.never()
     }
 
-    /// `AppKit.NSBindingOption.conditionallySetsHidden`.
+    /// `AppKit.NSAttributedString.DocumentType.macSimpleText`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "conditionallySetsHidden")
+        rydshift_tool::apple(static_property = "macSimpleText", module = "AppKit")
     )]
-    pub fn conditionally_sets_hidden(platform: Platform) -> NsBindingOption {
+    pub fn mac_simple_text(platform: Platform) -> NsAttributedStringDocumentType {
         platform.never()
     }
 
-    /// `AppKit.NSBindingOption.continuouslyUpdatesValue`.
+    /// `AppKit.NSAttributedString.DocumentType.docFormat`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "continuouslyUpdatesValue")
+        rydshift_tool::apple(static_property = "docFormat", module = "AppKit")
     )]
-    pub fn continuously_updates_value(platform: Platform) -> NsBindingOption {
+    pub fn doc_format(platform: Platform) -> NsAttributedStringDocumentType {
         platform.never()
     }
 
-    /// `AppKit.NSBindingOption.createsSortDescriptor`.
+    /// `AppKit.NSAttributedString.DocumentType.wordML`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "createsSortDescriptor")
+        rydshift_tool::apple(static_property = "wordML", module = "AppKit")
     )]
-    pub fn creates_sort_descriptor(platform: Platform) -> NsBindingOption {
+    pub fn word_ml(platform: Platform) -> NsAttributedStringDocumentType {
         platform.never()
     }
 
-    /// `AppKit.NSBindingOption.deletesObjectsOnRemove`.
+    /// `AppKit.NSAttributedString.DocumentType.webArchive`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "deletesObjectsOnRemove")
+        rydshift_tool::apple(static_property = "webArchive", module = "AppKit")
     )]
-    pub fn deletes_objects_on_remove(platform: Platform) -> NsBindingOption {
+    pub fn web_archive(platform: Platform) -> NsAttributedStringDocumentType {
+        platform.never()
+    }
+}
+
+impl NsAttributedStringDocumentType {
+    /// `AppKit.NSAttributedString.DocumentType.officeOpenXML`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "officeOpenXML", module = "AppKit")
+    )]
+    pub fn office_open_xml(platform: Platform) -> NsAttributedStringDocumentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSAttributedString.DocumentType.openDocument`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "openDocument", module = "AppKit")
+    )]
+    pub fn open_document(platform: Platform) -> NsAttributedStringDocumentType {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSAttributedString.SpellingState`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NSAttributedString.SpellingState")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsAttributedStringSpellingState(pub isize);
+
+impl NsAttributedStringSpellingState {
+    /// `Foundation.NSAttributedString.SpellingState.spelling`.
+    pub const SPELLING: NsAttributedStringSpellingState = NsAttributedStringSpellingState(1);
+
+    /// `Foundation.NSAttributedString.SpellingState.grammar`.
+    pub const GRAMMAR: NsAttributedStringSpellingState = NsAttributedStringSpellingState(2);
+}
+
+/// `Foundation.NSAttributedString.TextEffectStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.NSAttributedString.TextEffectStyle")
+)]
+pub struct NsAttributedStringTextEffectStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsAttributedStringTextEffectStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsAttributedStringTextEffectStyle {
+    /// `AppKit.NSAttributedString.TextEffectStyle.init(rawValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(rawValue:)", module = "AppKit")
+    )]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: &str,
+    ) -> NsAttributedStringTextEffectStyle {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSAttributedString.TextEffectStyle.letterpressStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "letterpressStyle", module = "AppKit")
+    )]
+    pub fn letterpress_style(platform: Platform) -> NsAttributedStringTextEffectStyle {
         platform.never()
     }
 }

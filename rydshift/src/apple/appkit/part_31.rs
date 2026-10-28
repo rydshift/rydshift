@@ -3,191 +3,235 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAlert {
-    /// `AppKit.NSAlert.showsHelp`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsHelp"))]
-    pub fn shows_help(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSAlert.showsHelp`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsHelp", set))]
-    pub fn set_shows_help(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAlert.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
-    pub fn accessory_view(&self) -> Option<NsView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSAlert.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
-    pub fn set_accessory_view(&self, value: Option<&NsView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAlert.layout()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layout()"))]
-    pub fn layout(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAlert.runModal()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runModal()"))]
-    pub fn run_modal(&self) -> NsApplicationModalResponse {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAlert.showsSuppressionButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsSuppressionButton"))]
-    pub fn shows_suppression_button(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSAlert.showsSuppressionButton`.
+impl NsAccessibilitySearchKey {
+    /// `AppKit.NSAccessibilitySearchKey.plainTextSearchKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "showsSuppressionButton", set)
+        rydshift_tool::apple(static_property = "plainTextSearchKey", available = "macOS 26.0")
     )]
-    pub fn set_shows_suppression_button(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    pub fn plain_text_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
+        platform.never()
     }
 
-    /// `AppKit.NSAlert.suppressionButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "suppressionButton"))]
-    pub fn suppression_button(&self) -> Option<NsButton> {
-        match self.absent {}
+    /// `AppKit.NSAccessibilitySearchKey.radioGroupSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "radioGroupSearchKey", available = "macOS 26.0")
+    )]
+    pub fn radio_group_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
+        platform.never()
     }
 
-    /// `AppKit.NSAlert.window`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "window"))]
-    pub fn window(&self) -> NsWindow {
-        match self.absent {}
+    /// `AppKit.NSAccessibilitySearchKey.sameTypeSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "sameTypeSearchKey", available = "macOS 26.0")
+    )]
+    pub fn same_type_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibilitySearchKey.staticTextSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "staticTextSearchKey", available = "macOS 26.0")
+    )]
+    pub fn static_text_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibilitySearchKey.styleChangeSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "styleChangeSearchKey", available = "macOS 26.0")
+    )]
+    pub fn style_change_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibilitySearchKey.tableSameLevelSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "tableSameLevelSearchKey",
+            available = "macOS 26.0"
+        )
+    )]
+    pub fn table_same_level_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibilitySearchKey.tableSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "tableSearchKey", available = "macOS 26.0")
+    )]
+    pub fn table_search_key(platform: Platform, since: SinceMacos26_0) -> NsAccessibilitySearchKey {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibilitySearchKey.textFieldSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textFieldSearchKey", available = "macOS 26.0")
+    )]
+    pub fn text_field_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibilitySearchKey.textStateChangeTypeKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textStateChangeTypeKey", available = "macOS 26.0")
+    )]
+    pub fn text_state_change_type_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibilitySearchKey.textStateSyncKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textStateSyncKey", available = "macOS 26.0")
+    )]
+    pub fn text_state_sync_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
+        platform.never()
     }
 }
 
-impl NsAlert {
-    /// `AppKit.NSAlert.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsAlert {
-        main.never()
+impl NsAccessibilitySearchKey {
+    /// `AppKit.NSAccessibilitySearchKey.underlineSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "underlineSearchKey", available = "macOS 26.0")
+    )]
+    pub fn underline_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibilitySearchKey.unvisitedLinkSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "unvisitedLinkSearchKey", available = "macOS 26.0")
+    )]
+    pub fn unvisited_link_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibilitySearchKey.visitedLinkSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "visitedLinkSearchKey", available = "macOS 26.0")
+    )]
+    pub fn visited_link_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
+        platform.never()
     }
 }
 
-/// `AppKit.NSAlert.Style`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSAlert.Style"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsAlertStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "warning"))]
-    Warning,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "informational"))]
-    Informational,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "critical"))]
-    Critical,
-}
-
-/// `AppKit.NSAlignmentFeedbackFilter`.
+/// `any AppKit.NSAccessibilitySlider`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSAlignmentFeedbackFilter")
+    rydshift_tool::apple(protocol = "AppKit.NSAccessibilitySlider")
 )]
-pub struct NsAlignmentFeedbackFilter {
+pub struct AnyNsAccessibilitySlider {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsAlignmentFeedbackFilter {
+impl Clone for AnyNsAccessibilitySlider {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsAlignmentFeedbackFilter {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSAlignmentFeedbackFilter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsAlignmentFeedbackFilter> {
-        let _ = object;
-        None
-    }
-
+impl AnyNsAccessibilitySlider {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsAlignmentFeedbackFilter) -> bool {
+    pub fn identical(&self, other: &AnyNsAccessibilitySlider) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsAlignmentFeedbackFilter {
-    /// `AppKit.NSAlignmentFeedbackFilter.inputEventMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inputEventMask"))]
-    pub fn input_event_mask(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
+/// `AppKit.NSAccessibilitySortDirection`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSAccessibilitySortDirection")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsAccessibilitySortDirection(pub isize);
 
-    /// `AppKit.NSAlignmentFeedbackFilter.update(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update(with:)"))]
-    pub fn update_with(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
+impl NsAccessibilitySortDirection {
+    /// `AppKit.NSAccessibilitySortDirection.unknown`.
+    pub const UNKNOWN: NsAccessibilitySortDirection = NsAccessibilitySortDirection(0);
 
-    /// `AppKit.NSAlignmentFeedbackFilter.update(withPanRecognizer:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update(withPanRecognizer:)"))]
-    pub fn update_with_pan_recognizer(&self, pan_recognizer: &NsPanGestureRecognizer) {
-        let _ = pan_recognizer;
-        match self.absent {}
-    }
+    /// `AppKit.NSAccessibilitySortDirection.ascending`.
+    pub const ASCENDING: NsAccessibilitySortDirection = NsAccessibilitySortDirection(1);
 
-    /// `AppKit.NSAlignmentFeedbackFilter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsAlignmentFeedbackFilter {
-        platform.never()
-    }
+    /// `AppKit.NSAccessibilitySortDirection.descending`.
+    pub const DESCENDING: NsAccessibilitySortDirection = NsAccessibilitySortDirection(2);
 }
 
-/// `AppKit.NSAnimation`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSAnimation"))]
-pub struct NsAnimation {
+/// `AppKit.NSAccessibility.SortDirectionValue`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSAccessibility.SortDirectionValue")
+)]
+pub struct NsAccessibilitySortDirectionValue {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsAnimation {
+impl Clone for NsAccessibilitySortDirectionValue {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsAnimation {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSAnimation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsAnimation> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsAnimation) -> bool {
-        let _ = other;
         match self.absent {}
     }
 }

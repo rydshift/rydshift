@@ -3,217 +3,171 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiScrollView {
-    /// Sets `UIKit.UIScrollView.indexDisplayMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexDisplayMode", set))]
-    pub fn set_index_display_mode(&self, value: UiScrollViewIndexDisplayMode) {
+impl UiPasteboard {
+    /// `UIKit.UIPasteboard.general`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "general"))]
+    pub fn general(platform: Platform) -> UiPasteboard {
+        platform.never()
+    }
+
+    /// `UIKit.UIPasteboard.init(name:create:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:create:)"))]
+    pub fn with_name_create(
+        platform: Platform,
+        pasteboard_name: &UiPasteboardName,
+        create: bool,
+    ) -> Option<UiPasteboard> {
+        let _ = (pasteboard_name, create);
+        platform.never()
+    }
+
+    /// `UIKit.UIPasteboard.withUniqueName()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "withUniqueName()"))]
+    pub fn with_unique_name(platform: Platform) -> UiPasteboard {
+        platform.never()
+    }
+
+    /// `UIKit.UIPasteboard.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> UiPasteboardName {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.remove(withName:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "remove(withName:)"))]
+    pub fn remove(platform: Platform, pasteboard_name: &UiPasteboardName) {
+        let _ = pasteboard_name;
+        platform.never()
+    }
+
+    /// `UIKit.UIPasteboard.isPersistent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPersistent"))]
+    pub fn is_persistent(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.changeCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "changeCount"))]
+    pub fn change_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.itemProviders`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemProviders"))]
+    pub fn item_providers(&self) -> Vec<NsItemProvider> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPasteboard.itemProviders`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemProviders", set))]
+    pub fn set_item_providers(&self, value: &[&NsItemProvider]) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIScrollView.setContentOffset(_:animated:)`.
+    /// `UIKit.UIPasteboard.setItemProviders(_:localOnly:expirationDate:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setContentOffset(_:animated:)")
+        rydshift_tool::apple(method = "setItemProviders(_:localOnly:expirationDate:)")
     )]
-    pub fn set_content_offset_animated(&self, content_offset: CgPoint, animated: bool) {
-        let _ = (content_offset, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.scrollRectToVisible(_:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scrollRectToVisible(_:animated:)")
-    )]
-    pub fn scroll_rect_to_visible(&self, rect: CgRect, animated: bool) {
-        let _ = (rect, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.flashScrollIndicators()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "flashScrollIndicators()"))]
-    pub fn flash_scroll_indicators(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.withScrollIndicatorsShown(forContentOffsetChanges:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "withScrollIndicatorsShown(forContentOffsetChanges:)",
-            callback = "during"
-        )
-    )]
-    pub fn with_scroll_indicators_shown(&self, changes: Box<dyn FnMut()>) {
-        let _ = changes;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.isTracking`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTracking"))]
-    pub fn is_tracking(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.isDragging`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDragging"))]
-    pub fn is_dragging(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.isDecelerating`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDecelerating"))]
-    pub fn is_decelerating(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.isScrollAnimating`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollAnimating"))]
-    pub fn is_scroll_animating(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.delaysContentTouches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysContentTouches"))]
-    pub fn delays_content_touches(&self) -> bool {
+    pub fn set_item_providers_local_only_expiration_date(
+        &self,
+        item_providers: &[&NsItemProvider],
+        local_only: bool,
+        expiration_date: Option<&Date>,
+    ) {
+        let _ = (item_providers, local_only, expiration_date);
         match self.absent {}
     }
 }
 
-impl UiScrollView {
-    /// Sets `UIKit.UIScrollView.delaysContentTouches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysContentTouches", set))]
-    pub fn set_delays_content_touches(&self, value: bool) {
-        let _ = value;
+impl UiPasteboard {
+    /// `UIKit.UIPasteboard.setObjects(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setObjects(_:)"))]
+    pub fn set_objects(&self, objects: &[&AnyNsItemProviderWriting]) {
+        let _ = objects;
         match self.absent {}
     }
 
-    /// `UIKit.UIScrollView.canCancelContentTouches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canCancelContentTouches"))]
-    pub fn can_cancel_content_touches(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIScrollView.canCancelContentTouches`.
+    /// `UIKit.UIPasteboard.setObjects(_:localOnly:expirationDate:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "canCancelContentTouches", set)
+        rydshift_tool::apple(method = "setObjects(_:localOnly:expirationDate:)")
     )]
-    pub fn set_can_cancel_content_touches(&self, value: bool) {
-        let _ = value;
+    pub fn set_objects_local_only_expiration_date(
+        &self,
+        objects: &[&AnyNsItemProviderWriting],
+        local_only: bool,
+        expiration_date: Option<&Date>,
+    ) {
+        let _ = (objects, local_only, expiration_date);
         match self.absent {}
     }
 
-    /// `UIKit.UIScrollView.touchesShouldCancel(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesShouldCancel(in:)"))]
-    pub fn touches_should_cancel(&self, view: &UiView) -> bool {
-        let _ = view;
+    /// `UIKit.UIPasteboard.types`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "types"))]
+    pub fn types(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UIScrollView.minimumZoomScale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumZoomScale"))]
-    pub fn minimum_zoom_scale(&self) -> f64 {
+    /// `UIKit.UIPasteboard.contains(pasteboardTypes:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(pasteboardTypes:)"))]
+    pub fn contains_pasteboard_types(&self, pasteboard_types: &[&str]) -> bool {
+        let _ = pasteboard_types;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIScrollView.minimumZoomScale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumZoomScale", set))]
-    pub fn set_minimum_zoom_scale(&self, value: f64) {
-        let _ = value;
+    /// `UIKit.UIPasteboard.data(forPasteboardType:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "data(forPasteboardType:)"))]
+    pub fn data_for_pasteboard_type(&self, pasteboard_type: &str) -> Option<Vec<u8>> {
+        let _ = pasteboard_type;
         match self.absent {}
     }
 
-    /// `UIKit.UIScrollView.maximumZoomScale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumZoomScale"))]
-    pub fn maximum_zoom_scale(&self) -> f64 {
+    /// `UIKit.UIPasteboard.setValue(_:forPasteboardType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setValue(_:forPasteboardType:)")
+    )]
+    pub fn set_value(&self, value: &NsObject, pasteboard_type: &str) {
+        let _ = (value, pasteboard_type);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIScrollView.maximumZoomScale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumZoomScale", set))]
-    pub fn set_maximum_zoom_scale(&self, value: f64) {
-        let _ = value;
+    /// `UIKit.UIPasteboard.setData(_:forPasteboardType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setData(_:forPasteboardType:)")
+    )]
+    pub fn set_data(&self, data: &[u8], pasteboard_type: &str) {
+        let _ = (data, pasteboard_type);
         match self.absent {}
     }
 
-    /// `UIKit.UIScrollView.zoomScale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zoomScale"))]
-    pub fn zoom_scale(&self) -> f64 {
+    /// `UIKit.UIPasteboard.numberOfItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
+    pub fn number_of_items(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIScrollView.zoomScale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zoomScale", set))]
-    pub fn set_zoom_scale(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiScrollView {
-    /// `UIKit.UIScrollView.setZoomScale(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setZoomScale(_:animated:)"))]
-    pub fn set_zoom_scale_animated(&self, scale: f64, animated: bool) {
-        let _ = (scale, animated);
+    /// `UIKit.UIPasteboard.types(forItemSet:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "types(forItemSet:)"))]
+    pub fn types_for_item_set(&self, item_set: Option<&IndexSet>) -> Option<Vec<Vec<String>>> {
+        let _ = item_set;
         match self.absent {}
     }
 
-    /// `UIKit.UIScrollView.zoom(to:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "zoom(to:animated:)"))]
-    pub fn zoom(&self, rect: CgRect, animated: bool) {
-        let _ = (rect, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.bouncesZoom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesZoom"))]
-    pub fn bounces_zoom(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIScrollView.bouncesZoom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesZoom", set))]
-    pub fn set_bounces_zoom(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.isZooming`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isZooming"))]
-    pub fn is_zooming(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.isZoomBouncing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isZoomBouncing"))]
-    pub fn is_zoom_bouncing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.isZoomAnimating`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isZoomAnimating"))]
-    pub fn is_zoom_animating(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.scrollsToTop`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollsToTop"))]
-    pub fn scrolls_to_top(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIScrollView.scrollsToTop`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollsToTop", set))]
-    pub fn set_scrolls_to_top(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScrollView.stopScrollingAndZooming()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopScrollingAndZooming()"))]
-    pub fn stop_scrolling_and_zooming(&self) {
+    /// `UIKit.UIPasteboard.contains(pasteboardTypes:inItemSet:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "contains(pasteboardTypes:inItemSet:)")
+    )]
+    pub fn contains_pasteboard_types_in_item_set(
+        &self,
+        pasteboard_types: &[&str],
+        item_set: Option<&IndexSet>,
+    ) -> bool {
+        let _ = (pasteboard_types, item_set);
         match self.absent {}
     }
 }

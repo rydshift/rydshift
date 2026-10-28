@@ -3,152 +3,213 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsView {
-    /// `AppKit.NSView.centerXAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerXAnchor"))]
-    pub fn center_x_anchor(&self) -> NsLayoutXAxisAnchor {
+impl NsTextParagraph {
+    /// `AppKit.NSTextParagraph.init(attributedString:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(attributedString:)"))]
+    pub fn with_attributed_string(
+        platform: Platform,
+        attributed_string: Option<&NsAttributedString>,
+    ) -> NsTextParagraph {
+        let _ = attributed_string;
+        platform.never()
+    }
+
+    /// `AppKit.NSTextParagraph.attributedString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString"))]
+    pub fn attributed_string(&self) -> NsAttributedString {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.centerYAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerYAnchor"))]
-    pub fn center_y_anchor(&self) -> NsLayoutYAxisAnchor {
+    /// `AppKit.NSTextParagraph.paragraphContentRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphContentRange"))]
+    pub fn paragraph_content_range(&self) -> Option<NsTextRange> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.firstBaselineAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstBaselineAnchor"))]
-    pub fn first_baseline_anchor(&self) -> NsLayoutYAxisAnchor {
+    /// `AppKit.NSTextParagraph.paragraphSeparatorRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphSeparatorRange"))]
+    pub fn paragraph_separator_range(&self) -> Option<NsTextRange> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.lastBaselineAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastBaselineAnchor"))]
-    pub fn last_baseline_anchor(&self) -> NsLayoutYAxisAnchor {
-        match self.absent {}
+    /// `AppKit.NSTextParagraph.init(textContentManager:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textContentManager:)"))]
+    pub fn with_text_content_manager(
+        platform: Platform,
+        text_content_manager: Option<&NsTextContentManager>,
+    ) -> NsTextParagraph {
+        let _ = text_content_manager;
+        platform.never()
     }
 
-    /// `AppKit.NSView.constraints`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "constraints"))]
-    pub fn constraints(&self) -> Vec<NsLayoutConstraint> {
-        match self.absent {}
+    /// `AppKit.NSTextParagraph.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextParagraph {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSView.addConstraint(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addConstraint(_:)"))]
-    pub fn add_constraint(&self, constraint: &NsLayoutConstraint) {
-        let _ = constraint;
-        match self.absent {}
-    }
+/// `AppKit.NSTextRange`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextRange"))]
+pub struct NsTextRange {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSView.addConstraints(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addConstraints(_:)"))]
-    pub fn add_constraints(&self, constraints: &[&NsLayoutConstraint]) {
-        let _ = constraints;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.removeConstraint(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeConstraint(_:)"))]
-    pub fn remove_constraint(&self, constraint: &NsLayoutConstraint) {
-        let _ = constraint;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.removeConstraints(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeConstraints(_:)"))]
-    pub fn remove_constraints(&self, constraints: &[&NsLayoutConstraint]) {
-        let _ = constraints;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.updateConstraintsForSubtreeIfNeeded()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "updateConstraintsForSubtreeIfNeeded()")
-    )]
-    pub fn update_constraints_for_subtree_if_needed(&self) {
+impl Clone for NsTextRange {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsView {
-    /// `AppKit.NSView.updateConstraints()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateConstraints()"))]
-    pub fn update_constraints(&self) {
+impl NsTextRange {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.needsUpdateConstraints`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsUpdateConstraints"))]
-    pub fn needs_update_constraints(&self) -> bool {
+    /// The value, where `object` is a `AppKit.NSTextRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTextRange> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsTextRange) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsTextRange {
+    /// `AppKit.NSTextRange.init(location:end:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(location:end:)"))]
+    pub fn with_location_end(
+        platform: Platform,
+        location: &AnyNsTextLocation,
+        end_location: Option<&AnyNsTextLocation>,
+    ) -> Option<NsTextRange> {
+        let _ = (location, end_location);
+        platform.never()
+    }
+
+    /// `AppKit.NSTextRange.init(location:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(location:)"))]
+    pub fn with_location(platform: Platform, location: &AnyNsTextLocation) -> NsTextRange {
+        let _ = location;
+        platform.never()
+    }
+
+    /// `AppKit.NSTextRange.isEmpty`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmpty"))]
+    pub fn is_empty(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.needsUpdateConstraints`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "needsUpdateConstraints", set)
-    )]
-    pub fn set_needs_update_constraints(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSTextRange.location`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "location"))]
+    pub fn location(&self) -> AnyNsTextLocation {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.translatesAutoresizingMaskIntoConstraints`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "translatesAutoresizingMaskIntoConstraints")
-    )]
-    pub fn translates_autoresizing_mask_into_constraints(&self) -> bool {
+    /// `AppKit.NSTextRange.endLocation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endLocation"))]
+    pub fn end_location(&self) -> AnyNsTextLocation {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.translatesAutoresizingMaskIntoConstraints`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "translatesAutoresizingMaskIntoConstraints", set)
-    )]
-    pub fn set_translates_autoresizing_mask_into_constraints(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSTextRange.isEqual(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
+    pub fn is_equal(&self, text_range: &NsTextRange) -> bool {
+        let _ = text_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.requiresConstraintBasedLayout`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "requiresConstraintBasedLayout")
-    )]
-    pub fn requires_constraint_based_layout(main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// `AppKit.NSView.alignmentRect(forFrame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "alignmentRect(forFrame:)"))]
-    pub fn alignment_rect(&self, frame: CgRect) -> CgRect {
-        let _ = frame;
+    /// `AppKit.NSTextRange.contains(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
+    pub fn contains_any_ns_text_location(&self, location: &AnyNsTextLocation) -> bool {
+        let _ = location;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.frame(forAlignmentRect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(forAlignmentRect:)"))]
-    pub fn frame_for_alignment_rect(&self, alignment_rect: CgRect) -> CgRect {
-        let _ = alignment_rect;
+    /// `AppKit.NSTextRange.contains(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
+    pub fn contains_ns_text_range(&self, text_range: &NsTextRange) -> bool {
+        let _ = text_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.alignmentRectInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignmentRectInsets"))]
-    pub fn alignment_rect_insets(&self) -> NsEdgeInsets {
+    /// `AppKit.NSTextRange.intersects(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersects(_:)"))]
+    pub fn intersects(&self, text_range: &NsTextRange) -> bool {
+        let _ = text_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.firstBaselineOffsetFromTop`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "firstBaselineOffsetFromTop")
-    )]
-    pub fn first_baseline_offset_from_top(&self) -> f64 {
+    /// `AppKit.NSTextRange.intersection(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersection(_:)"))]
+    pub fn intersection(&self, text_range: &NsTextRange) -> Option<NsTextRange> {
+        let _ = text_range;
+        match self.absent {}
+    }
+}
+
+impl NsTextRange {
+    /// `AppKit.NSTextRange.union(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "union(_:)"))]
+    pub fn union_(&self, text_range: &NsTextRange) -> NsTextRange {
+        let _ = text_range;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSTextScalingType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSTextScalingType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextScalingType(pub isize);
+
+impl NsTextScalingType {
+    /// `AppKit.NSTextScalingType.standard`.
+    pub const STANDARD: NsTextScalingType = NsTextScalingType(0);
+
+    /// `AppKit.NSTextScalingType.iOS`.
+    pub const I_OS: NsTextScalingType = NsTextScalingType(1);
+}
+
+/// `AppKit.NSTextSelection`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextSelection"))]
+pub struct NsTextSelection {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsTextSelection {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsTextSelection {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSTextSelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTextSelection> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsTextSelection) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

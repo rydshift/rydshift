@@ -3,174 +3,237 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl RunLoopSchedulerTimeType {
-    /// `Foundation.RunLoop.SchedulerTimeType.date`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "date"))]
-    pub fn date(&self) -> Date {
+impl Progress {
+    /// `Foundation.Progress.estimatedTimeRemaining`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "estimatedTimeRemaining"))]
+    pub fn estimated_time_remaining(&self) -> Option<f64> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.RunLoop.SchedulerTimeType.date`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "date", set))]
-    pub fn set_date(&mut self, value: &Date) {
+    /// Sets `Foundation.Progress.estimatedTimeRemaining`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "estimatedTimeRemaining", set)
+    )]
+    pub fn set_estimated_time_remaining(&self, value: Option<f64>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.RunLoop.SchedulerTimeType.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, date: &Date) -> RunLoopSchedulerTimeType {
-        let _ = date;
-        platform.never()
-    }
-
-    /// `Foundation.RunLoop.SchedulerTimeType.distance(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "distance(to:)"))]
-    pub fn distance(&self, other: &RunLoopSchedulerTimeType) -> RunLoopSchedulerTimeTypeStride {
-        let _ = other;
+    /// `Foundation.Progress.throughput`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "throughput"))]
+    pub fn throughput(&self) -> Option<isize> {
         match self.absent {}
     }
 
-    /// `Foundation.RunLoop.SchedulerTimeType.advanced(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "advanced(by:)"))]
-    pub fn advanced(&self, n: &RunLoopSchedulerTimeTypeStride) -> RunLoopSchedulerTimeType {
-        let _ = n;
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.SchedulerTimeType.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.RunLoop.SchedulerTimeType.Stride`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.RunLoop.SchedulerTimeType.Stride")
-)]
-pub struct RunLoopSchedulerTimeTypeStride {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for RunLoopSchedulerTimeTypeStride {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl RunLoopSchedulerTimeTypeStride {
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.magnitude`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnitude"))]
-    pub fn magnitude(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.RunLoop.SchedulerTimeType.Stride.magnitude`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnitude", set))]
-    pub fn set_magnitude(&mut self, value: f64) {
+    /// Sets `Foundation.Progress.throughput`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "throughput", set))]
+    pub fn set_throughput(&self, value: Option<isize>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.timeInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeInterval"))]
-    pub fn time_interval(&self) -> f64 {
+    /// `Foundation.Progress.fileTotalCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileTotalCount"))]
+    pub fn file_total_count(&self) -> Option<isize> {
         match self.absent {}
     }
 
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.init(integerLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(integerLiteral:)"))]
-    pub fn with_integer_literal(platform: Platform, value: f64) -> RunLoopSchedulerTimeTypeStride {
+    /// Sets `Foundation.Progress.fileTotalCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileTotalCount", set))]
+    pub fn set_file_total_count(&self, value: Option<isize>) {
         let _ = value;
-        platform.never()
+        match self.absent {}
     }
 
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.init(floatLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(floatLiteral:)"))]
-    pub fn with_float_literal(platform: Platform, value: f64) -> RunLoopSchedulerTimeTypeStride {
+    /// `Foundation.Progress.fileCompletedCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileCompletedCount"))]
+    pub fn file_completed_count(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Progress.fileCompletedCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileCompletedCount", set))]
+    pub fn set_file_completed_count(&self, value: Option<isize>) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.current()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "current()"))]
+    pub fn current(platform: Platform) -> Option<Progress> {
         platform.never()
     }
 
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, time_interval: f64) -> RunLoopSchedulerTimeTypeStride {
-        let _ = time_interval;
-        platform.never()
-    }
-
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.seconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "seconds(_:)"))]
-    pub fn seconds_isize(platform: Platform, s: isize) -> RunLoopSchedulerTimeTypeStride {
-        let _ = s;
-        platform.never()
-    }
-
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.seconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "seconds(_:)"))]
-    pub fn seconds_f64(platform: Platform, s: f64) -> RunLoopSchedulerTimeTypeStride {
-        let _ = s;
-        platform.never()
-    }
-
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.milliseconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "milliseconds(_:)"))]
-    pub fn milliseconds(platform: Platform, ms: isize) -> RunLoopSchedulerTimeTypeStride {
-        let _ = ms;
-        platform.never()
-    }
-
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.microseconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "microseconds(_:)"))]
-    pub fn microseconds(platform: Platform, us: isize) -> RunLoopSchedulerTimeTypeStride {
-        let _ = us;
+    /// `Foundation.Progress.init(totalUnitCount:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(totalUnitCount:)"))]
+    pub fn with_total_unit_count(platform: Platform, unit_count: i64) -> Progress {
+        let _ = unit_count;
         platform.never()
     }
 }
 
-impl RunLoopSchedulerTimeTypeStride {
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.nanoseconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "nanoseconds(_:)"))]
-    pub fn nanoseconds(platform: Platform, ns: isize) -> RunLoopSchedulerTimeTypeStride {
-        let _ = ns;
+impl Progress {
+    /// `Foundation.Progress.discreteProgress(totalUnitCount:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "discreteProgress(totalUnitCount:)")
+    )]
+    pub fn discrete_progress(platform: Platform, unit_count: i64) -> Progress {
+        let _ = unit_count;
         platform.never()
     }
-}
 
-/// `Foundation.Scanner`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Scanner"))]
-pub struct Scanner {
-    pub(crate) absent: Absent,
-}
+    /// `Foundation.Progress.init(totalUnitCount:parent:pendingUnitCount:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(totalUnitCount:parent:pendingUnitCount:)")
+    )]
+    pub fn with_total_unit_count_parent_pending_unit_count(
+        platform: Platform,
+        unit_count: i64,
+        parent: &Progress,
+        portion_of_parent_total_unit_count: i64,
+    ) -> Progress {
+        let _ = (unit_count, parent, portion_of_parent_total_unit_count);
+        platform.never()
+    }
 
-impl Clone for Scanner {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.Progress.becomeCurrent(withPendingUnitCount:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "becomeCurrent(withPendingUnitCount:)")
+    )]
+    pub fn become_current(&self, unit_count: i64) {
+        let _ = unit_count;
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.resignCurrent()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resignCurrent()"))]
+    pub fn resign_current(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.addChild(_:withPendingUnitCount:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addChild(_:withPendingUnitCount:)")
+    )]
+    pub fn add_child(&self, child: &Progress, in_unit_count: i64) {
+        let _ = (child, in_unit_count);
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.totalUnitCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "totalUnitCount"))]
+    pub fn total_unit_count(&self) -> i64 {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Progress.totalUnitCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "totalUnitCount", set))]
+    pub fn set_total_unit_count(&self, value: i64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.completedUnitCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completedUnitCount"))]
+    pub fn completed_unit_count(&self) -> i64 {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Progress.completedUnitCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completedUnitCount", set))]
+    pub fn set_completed_unit_count(&self, value: i64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.localizedDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedDescription"))]
+    pub fn localized_description(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
-impl Scanner {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl Progress {
+    /// Sets `Foundation.Progress.localizedDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedDescription", set))]
+    pub fn set_localized_description(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.Scanner`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<Scanner> {
-        let _ = object;
-        None
+    /// `Foundation.Progress.localizedAdditionalDescription`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "localizedAdditionalDescription")
+    )]
+    pub fn localized_additional_description(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &Scanner) -> bool {
-        let _ = other;
+    /// Sets `Foundation.Progress.localizedAdditionalDescription`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "localizedAdditionalDescription", set)
+    )]
+    pub fn set_localized_additional_description(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.isCancellable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCancellable"))]
+    pub fn is_cancellable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Progress.isCancellable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCancellable", set))]
+    pub fn set_is_cancellable(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.isPausable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPausable"))]
+    pub fn is_pausable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Progress.isPausable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPausable", set))]
+    pub fn set_is_pausable(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.isCancelled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCancelled"))]
+    pub fn is_cancelled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.isPaused`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPaused"))]
+    pub fn is_paused(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.setUserInfoObject(_:forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setUserInfoObject(_:forKey:)")
+    )]
+    pub fn set_user_info_object(
+        &self,
+        object_or_nil: Option<&NsObject>,
+        key: &ProgressUserInfoKey,
+    ) {
+        let _ = (object_or_nil, key);
         match self.absent {}
     }
 }

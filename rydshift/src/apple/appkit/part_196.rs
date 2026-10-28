@@ -3,248 +3,178 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsImage {
-    /// `AppKit.NSImage.folderSmartName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "folderSmartName"))]
-    pub fn folder_smart_name(platform: Platform) -> String {
+impl NsFontTraitMask {
+    /// `AppKit.NSFontTraitMask.italicFontMask`.
+    pub const ITALIC_FONT_MASK: NsFontTraitMask = NsFontTraitMask(1);
+
+    /// `AppKit.NSFontTraitMask.boldFontMask`.
+    pub const BOLD_FONT_MASK: NsFontTraitMask = NsFontTraitMask(2);
+
+    /// `AppKit.NSFontTraitMask.unboldFontMask`.
+    pub const UNBOLD_FONT_MASK: NsFontTraitMask = NsFontTraitMask(4);
+
+    /// `AppKit.NSFontTraitMask.nonStandardCharacterSetFontMask`.
+    pub const NON_STANDARD_CHARACTER_SET_FONT_MASK: NsFontTraitMask = NsFontTraitMask(8);
+
+    /// `AppKit.NSFontTraitMask.narrowFontMask`.
+    pub const NARROW_FONT_MASK: NsFontTraitMask = NsFontTraitMask(16);
+
+    /// `AppKit.NSFontTraitMask.expandedFontMask`.
+    pub const EXPANDED_FONT_MASK: NsFontTraitMask = NsFontTraitMask(32);
+
+    /// `AppKit.NSFontTraitMask.condensedFontMask`.
+    pub const CONDENSED_FONT_MASK: NsFontTraitMask = NsFontTraitMask(64);
+
+    /// `AppKit.NSFontTraitMask.smallCapsFontMask`.
+    pub const SMALL_CAPS_FONT_MASK: NsFontTraitMask = NsFontTraitMask(128);
+
+    /// `AppKit.NSFontTraitMask.posterFontMask`.
+    pub const POSTER_FONT_MASK: NsFontTraitMask = NsFontTraitMask(256);
+
+    /// `AppKit.NSFontTraitMask.compressedFontMask`.
+    pub const COMPRESSED_FONT_MASK: NsFontTraitMask = NsFontTraitMask(512);
+
+    /// `AppKit.NSFontTraitMask.fixedPitchFontMask`.
+    pub const FIXED_PITCH_FONT_MASK: NsFontTraitMask = NsFontTraitMask(1024);
+
+    /// `AppKit.NSFontTraitMask.unitalicFontMask`.
+    pub const UNITALIC_FONT_MASK: NsFontTraitMask = NsFontTraitMask(16777216);
+}
+
+/// `AppKit.NSFont.Weight`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSFont.Weight"))]
+pub struct NsFontWeight {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsFontWeight {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsFontWeight {
+    /// `AppKit.NSFont.Weight.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: f64) -> NsFontWeight {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `AppKit.NSImage.followLinkFreestandingTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "followLinkFreestandingTemplateName")
-    )]
-    pub fn follow_link_freestanding_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFont.Weight.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: f64) -> NsFontWeight {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `AppKit.NSImage.homeTemplateName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "homeTemplateName"))]
-    pub fn home_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFont.Weight.ultraLight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ultraLight"))]
+    pub fn ultra_light(platform: Platform) -> NsFontWeight {
         platform.never()
     }
 
-    /// `AppKit.NSImage.iChatTheaterTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "iChatTheaterTemplateName")
-    )]
-    pub fn i_chat_theater_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFont.Weight.thin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "thin"))]
+    pub fn thin(platform: Platform) -> NsFontWeight {
         platform.never()
     }
 
-    /// `AppKit.NSImage.lockLockedTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "lockLockedTemplateName")
-    )]
-    pub fn lock_locked_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFont.Weight.light`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "light"))]
+    pub fn light(platform: Platform) -> NsFontWeight {
         platform.never()
     }
 
-    /// `AppKit.NSImage.lockUnlockedTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "lockUnlockedTemplateName")
-    )]
-    pub fn lock_unlocked_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFont.Weight.regular`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "regular"))]
+    pub fn regular(platform: Platform) -> NsFontWeight {
         platform.never()
     }
 
-    /// `AppKit.NSImage.networkName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "networkName"))]
-    pub fn network_name(platform: Platform) -> String {
+    /// `AppKit.NSFont.Weight.medium`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "medium"))]
+    pub fn medium(platform: Platform) -> NsFontWeight {
         platform.never()
     }
 
-    /// `AppKit.NSImage.pathTemplateName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pathTemplateName"))]
-    pub fn path_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFont.Weight.semibold`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "semibold"))]
+    pub fn semibold(platform: Platform) -> NsFontWeight {
         platform.never()
     }
 
-    /// `AppKit.NSImage.quickLookTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "quickLookTemplateName")
-    )]
-    pub fn quick_look_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFont.Weight.bold`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bold"))]
+    pub fn bold(platform: Platform) -> NsFontWeight {
         platform.never()
     }
 
-    /// `AppKit.NSImage.refreshFreestandingTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "refreshFreestandingTemplateName")
-    )]
-    pub fn refresh_freestanding_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFont.Weight.heavy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "heavy"))]
+    pub fn heavy(platform: Platform) -> NsFontWeight {
         platform.never()
     }
 }
 
-impl NsImage {
-    /// `AppKit.NSImage.refreshTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "refreshTemplateName")
-    )]
-    pub fn refresh_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.removeTemplateName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "removeTemplateName"))]
-    pub fn remove_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.revealFreestandingTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "revealFreestandingTemplateName")
-    )]
-    pub fn reveal_freestanding_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.shareTemplateName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shareTemplateName"))]
-    pub fn share_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.slideshowTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "slideshowTemplateName")
-    )]
-    pub fn slideshow_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.statusAvailableName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "statusAvailableName")
-    )]
-    pub fn status_available_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.statusNoneName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "statusNoneName"))]
-    pub fn status_none_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.statusPartiallyAvailableName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "statusPartiallyAvailableName")
-    )]
-    pub fn status_partially_available_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.statusUnavailableName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "statusUnavailableName")
-    )]
-    pub fn status_unavailable_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.stopProgressFreestandingTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "stopProgressFreestandingTemplateName")
-    )]
-    pub fn stop_progress_freestanding_template_name(platform: Platform) -> String {
+impl NsFontWeight {
+    /// `AppKit.NSFont.Weight.black`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "black"))]
+    pub fn black(platform: Platform) -> NsFontWeight {
         platform.never()
     }
 }
 
-impl NsImage {
-    /// `AppKit.NSImage.stopProgressTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "stopProgressTemplateName")
-    )]
-    pub fn stop_progress_template_name(platform: Platform) -> String {
+/// `AppKit.NSFont.Width`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSFont.Width"))]
+pub struct NsFontWidth {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsFontWidth {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsFontWidth {
+    /// `AppKit.NSFont.Width.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: f64) -> NsFontWidth {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `AppKit.NSImage.trashEmptyName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "trashEmptyName"))]
-    pub fn trash_empty_name(platform: Platform) -> String {
+    /// `AppKit.NSFont.Width.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: f64) -> NsFontWidth {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `AppKit.NSImage.trashFullName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "trashFullName"))]
-    pub fn trash_full_name(platform: Platform) -> String {
+    /// `AppKit.NSFont.Width.compressed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "compressed"))]
+    pub fn compressed(platform: Platform) -> NsFontWidth {
         platform.never()
     }
 
-    /// `AppKit.NSImage.actionTemplateName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "actionTemplateName"))]
-    pub fn action_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFont.Width.condensed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "condensed"))]
+    pub fn condensed(platform: Platform) -> NsFontWidth {
         platform.never()
     }
 
-    /// `AppKit.NSImage.smartBadgeTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "smartBadgeTemplateName")
-    )]
-    pub fn smart_badge_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFont.Width.standard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "standard"))]
+    pub fn standard(platform: Platform) -> NsFontWidth {
         platform.never()
     }
 
-    /// `AppKit.NSImage.iconViewTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "iconViewTemplateName")
-    )]
-    pub fn icon_view_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.listViewTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "listViewTemplateName")
-    )]
-    pub fn list_view_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.columnViewTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "columnViewTemplateName")
-    )]
-    pub fn column_view_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.flowViewTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "flowViewTemplateName")
-    )]
-    pub fn flow_view_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.invalidDataFreestandingTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "invalidDataFreestandingTemplateName")
-    )]
-    pub fn invalid_data_freestanding_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFont.Width.expanded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "expanded"))]
+    pub fn expanded(platform: Platform) -> NsFontWidth {
         platform.never()
     }
 }

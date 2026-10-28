@@ -3,229 +3,222 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextFormattingCoordinator {
-    /// `UIKit.UITextFormattingCoordinator.isFontPanelVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isFontPanelVisible"))]
-    pub fn is_font_panel_visible(main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingCoordinator.init(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:)"))]
-    pub fn with_for(main: MainThread, window_scene: &UiWindowScene) -> UiTextFormattingCoordinator {
-        let _ = window_scene;
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingCoordinator.init(windowScene:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(windowScene:)"))]
-    pub fn with_window_scene(
-        main: MainThread,
-        window_scene: &UiWindowScene,
-    ) -> UiTextFormattingCoordinator {
-        let _ = window_scene;
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingCoordinator.toggleFontPanel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "toggleFontPanel(_:)"))]
-    pub fn toggle_font_panel(main: MainThread, sender: &NsObject) {
-        let _ = sender;
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingCoordinator.fontPickerViewControllerDidCancel(_:)`.
+impl UiSplitViewController {
+    /// Sets `UIKit.UISplitViewController.minimumSecondaryColumnWidth`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "fontPickerViewControllerDidCancel(_:)")
+        rydshift_tool::apple(
+            property = "minimumSecondaryColumnWidth",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn font_picker_view_controller_did_cancel(
+    pub fn set_minimum_secondary_column_width(&self, since: SinceIos26_0Catalyst26_0, value: f64) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `UIKit.UISplitViewController.preferredInspectorColumnWidthFraction`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "preferredInspectorColumnWidthFraction",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn preferred_inspector_column_width_fraction(
         &self,
-        view_controller: &UiFontPickerViewController,
+        since: SinceIos26_0Catalyst26_0,
+    ) -> f64 {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISplitViewController.preferredInspectorColumnWidthFraction`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "preferredInspectorColumnWidthFraction",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_preferred_inspector_column_width_fraction(
+        &self,
+        since: SinceIos26_0Catalyst26_0,
+        value: f64,
     ) {
-        let _ = view_controller;
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingCoordinator.fontPickerViewControllerDidPickFont(_:)`.
+    /// `UIKit.UISplitViewController.preferredInspectorColumnWidth`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "fontPickerViewControllerDidPickFont(_:)")
+        rydshift_tool::apple(
+            property = "preferredInspectorColumnWidth",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn font_picker_view_controller_did_pick_font(
+    pub fn preferred_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISplitViewController.preferredInspectorColumnWidth`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "preferredInspectorColumnWidth",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_preferred_inspector_column_width(
         &self,
-        view_controller: &UiFontPickerViewController,
+        since: SinceIos26_0Catalyst26_0,
+        value: f64,
     ) {
-        let _ = view_controller;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UITextFormattingViewController`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        class = "UIKit.UITextFormattingViewController",
-        main_actor,
-        available = "iOS 18.0"
-    )
-)]
-pub struct UiTextFormattingViewController {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextFormattingViewController {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextFormattingViewController {
-    /// The value as a `UIKit.UIViewController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view_controller(&self) -> UiViewController {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UITextFormattingViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextFormattingViewController> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextFormattingViewController) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTextFormattingViewController {
-    /// `UIKit.UITextFormattingViewController.formattingDescriptor`.
+    /// `UIKit.UISplitViewController.minimumInspectorColumnWidth`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "formattingDescriptor", available = "iOS 18.0")
+        rydshift_tool::apple(
+            property = "minimumInspectorColumnWidth",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn formatting_descriptor(
-        &self,
-    ) -> Option<UiTextFormattingViewControllerFormattingDescriptor> {
+    pub fn minimum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
+        let _ = since;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextFormattingViewController.formattingDescriptor`.
+    /// Sets `UIKit.UISplitViewController.minimumInspectorColumnWidth`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "formattingDescriptor", set, available = "iOS 18.0")
+        rydshift_tool::apple(
+            property = "minimumInspectorColumnWidth",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn set_formatting_descriptor(
-        &self,
-        value: Option<&UiTextFormattingViewControllerFormattingDescriptor>,
-    ) {
+    pub fn set_minimum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0, value: f64) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `UIKit.UISplitViewController.maximumInspectorColumnWidth`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "maximumInspectorColumnWidth",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn maximum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISplitViewController.maximumInspectorColumnWidth`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "maximumInspectorColumnWidth",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_maximum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0, value: f64) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `UIKit.UISplitViewController.primaryEdge`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryEdge"))]
+    pub fn primary_edge(&self) -> UiSplitViewControllerPrimaryEdge {
+        match self.absent {}
+    }
+}
+
+impl UiSplitViewController {
+    /// Sets `UIKit.UISplitViewController.primaryEdge`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryEdge", set))]
+    pub fn set_primary_edge(&self, value: UiSplitViewControllerPrimaryEdge) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.configuration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "configuration", available = "iOS 18.0")
-    )]
-    pub fn configuration(&self) -> UiTextFormattingViewControllerConfiguration {
+    /// `UIKit.UISplitViewController.show(_:sender:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "show(_:sender:)"))]
+    pub fn show_sender(&self, vc: &UiViewController, sender: Option<&NsObject>) {
+        let _ = (vc, sender);
         match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.init()`.
+    /// `UIKit.UISplitViewController.showDetailViewController(_:sender:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init()", available = "iOS 18.0")
+        rydshift_tool::apple(method = "showDetailViewController(_:sender:)")
     )]
-    pub fn new(main: MainThread) -> UiTextFormattingViewController {
+    pub fn show_detail_view_controller(&self, vc: &UiViewController, sender: Option<&NsObject>) {
+        let _ = (vc, sender);
+        match self.absent {}
+    }
+
+    /// `UIKit.UISplitViewController.primaryBackgroundStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryBackgroundStyle"))]
+    pub fn primary_background_style(&self) -> UiSplitViewControllerBackgroundStyle {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISplitViewController.primaryBackgroundStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "primaryBackgroundStyle", set)
+    )]
+    pub fn set_primary_background_style(&self, value: UiSplitViewControllerBackgroundStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISplitViewController.automaticDimension`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automaticDimension"))]
+    pub fn automatic_dimension(main: MainThread) -> f64 {
         main.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.init(configuration:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(configuration:)", available = "iOS 18.0")
-    )]
-    pub fn with_configuration(
-        main: MainThread,
-        configuration: &UiTextFormattingViewControllerConfiguration,
-    ) -> UiTextFormattingViewController {
-        let _ = configuration;
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.init(coder:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(coder:)", available = "iOS 18.0")
-    )]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTextFormattingViewController> {
-        let _ = coder;
+    /// `UIKit.UISplitViewController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiSplitViewController {
         main.never()
     }
 }
 
-/// `UIKit.UITextFormattingViewController.Component`.
+/// `UIKit.UISplitViewController.BackgroundStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(
-        class = "UIKit.UITextFormattingViewController.Component",
-        main_actor,
-        available = "iOS 18.0"
-    )
+    rydshift_tool::apple(raw = "UIKit.UISplitViewController.BackgroundStyle")
 )]
-pub struct UiTextFormattingViewControllerComponent {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiSplitViewControllerBackgroundStyle(pub isize);
+
+impl UiSplitViewControllerBackgroundStyle {
+    /// `UIKit.UISplitViewController.BackgroundStyle.none`.
+    pub const NONE: UiSplitViewControllerBackgroundStyle = UiSplitViewControllerBackgroundStyle(0);
+
+    /// `UIKit.UISplitViewController.BackgroundStyle.sidebar`.
+    pub const SIDEBAR: UiSplitViewControllerBackgroundStyle =
+        UiSplitViewControllerBackgroundStyle(1);
 }
 
-impl Clone for UiTextFormattingViewControllerComponent {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextFormattingViewControllerComponent {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UITextFormattingViewController.Component`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextFormattingViewControllerComponent> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextFormattingViewControllerComponent) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
+/// `UIKit.UISplitViewController.Column`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UISplitViewController.Column")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiSplitViewControllerColumn(pub isize);

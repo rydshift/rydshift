@@ -206,3 +206,28 @@ impl NsAccessibilityAttribute {
         platform.never()
     }
 }
+
+/// `any AppKit.NSAccessibilityButton`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSAccessibilityButton")
+)]
+pub struct AnyNsAccessibilityButton {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsAccessibilityButton {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsAccessibilityButton {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsAccessibilityButton) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}

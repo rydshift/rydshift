@@ -3,215 +3,220 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UnitAcceleration {
-    /// `Foundation.UnitAcceleration.metersPerSecondSquared`.
+impl StreamStatus {
+    /// `Foundation.Stream.Status.notOpen`.
+    pub const NOT_OPEN: StreamStatus = StreamStatus(0);
+
+    /// `Foundation.Stream.Status.opening`.
+    pub const OPENING: StreamStatus = StreamStatus(1);
+
+    /// `Foundation.Stream.Status.open`.
+    pub const OPEN: StreamStatus = StreamStatus(2);
+
+    /// `Foundation.Stream.Status.reading`.
+    pub const READING: StreamStatus = StreamStatus(3);
+
+    /// `Foundation.Stream.Status.writing`.
+    pub const WRITING: StreamStatus = StreamStatus(4);
+
+    /// `Foundation.Stream.Status.atEnd`.
+    pub const AT_END: StreamStatus = StreamStatus(5);
+
+    /// `Foundation.Stream.Status.closed`.
+    pub const CLOSED: StreamStatus = StreamStatus(6);
+
+    /// `Foundation.Stream.Status.error`.
+    pub const ERROR: StreamStatus = StreamStatus(7);
+}
+
+/// `Foundation.StringEncodingDetectionOptionsKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.StringEncodingDetectionOptionsKey")
+)]
+pub struct StringEncodingDetectionOptionsKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for StringEncodingDetectionOptionsKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl StringEncodingDetectionOptionsKey {
+    /// `Foundation.StringEncodingDetectionOptionsKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: &str,
+    ) -> StringEncodingDetectionOptionsKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.StringEncodingDetectionOptionsKey.suggestedEncodingsKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "metersPerSecondSquared")
+        rydshift_tool::apple(static_property = "suggestedEncodingsKey")
     )]
-    pub fn meters_per_second_squared(platform: Platform) -> UnitAcceleration {
+    pub fn suggested_encodings_key(platform: Platform) -> StringEncodingDetectionOptionsKey {
         platform.never()
     }
 
-    /// `Foundation.UnitAcceleration.gravity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gravity"))]
-    pub fn gravity(platform: Platform) -> UnitAcceleration {
+    /// `Foundation.StringEncodingDetectionOptionsKey.disallowedEncodingsKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "disallowedEncodingsKey")
+    )]
+    pub fn disallowed_encodings_key(platform: Platform) -> StringEncodingDetectionOptionsKey {
         platform.never()
     }
 
-    /// `Foundation.UnitAcceleration.init(forLocale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
-    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitAcceleration {
-        let _ = for_locale;
-        platform.never()
-    }
-
-    /// `Foundation.UnitAcceleration.init(symbol:converter:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
-    pub fn with_symbol_converter(
+    /// `Foundation.StringEncodingDetectionOptionsKey.useOnlySuggestedEncodingsKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "useOnlySuggestedEncodingsKey")
+    )]
+    pub fn use_only_suggested_encodings_key(
         platform: Platform,
-        symbol: &str,
-        converter: &UnitConverter,
-    ) -> UnitAcceleration {
-        let _ = (symbol, converter);
+    ) -> StringEncodingDetectionOptionsKey {
         platform.never()
     }
 
-    /// `Foundation.UnitAcceleration.init(symbol:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
-    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitAcceleration {
-        let _ = symbol;
+    /// `Foundation.StringEncodingDetectionOptionsKey.allowLossyKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allowLossyKey"))]
+    pub fn allow_lossy_key(platform: Platform) -> StringEncodingDetectionOptionsKey {
         platform.never()
     }
 
-    /// `Foundation.UnitAcceleration.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitAcceleration> {
-        let _ = coder;
+    /// `Foundation.StringEncodingDetectionOptionsKey.fromWindowsKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fromWindowsKey"))]
+    pub fn from_windows_key(platform: Platform) -> StringEncodingDetectionOptionsKey {
+        platform.never()
+    }
+
+    /// `Foundation.StringEncodingDetectionOptionsKey.lossySubstitutionKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "lossySubstitutionKey")
+    )]
+    pub fn lossy_substitution_key(platform: Platform) -> StringEncodingDetectionOptionsKey {
+        platform.never()
+    }
+
+    /// `Foundation.StringEncodingDetectionOptionsKey.likelyLanguageKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "likelyLanguageKey"))]
+    pub fn likely_language_key(platform: Platform) -> StringEncodingDetectionOptionsKey {
         platform.never()
     }
 }
 
-/// `Foundation.UnitAngle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitAngle"))]
-pub struct UnitAngle {
+/// `Foundation.StringStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.StringStyle"))]
+pub struct StringStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UnitAngle {
+impl Clone for StringStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UnitAngle {
-    /// The value as a `Foundation.Dimension`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_dimension(&self) -> Dimension {
+impl StringStyle {
+    /// `Foundation.StringStyle.format(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
+    pub fn format(&self, value: &str) -> String {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value as a `Foundation.Unit`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_unit(&self) -> Unit {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.UnitAngle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UnitAngle> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UnitAngle) -> bool {
-        let _ = other;
+    /// `Foundation.StringStyle.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 }
 
-impl UnitAngle {
-    /// `Foundation.UnitAngle.degrees`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "degrees"))]
-    pub fn degrees(platform: Platform) -> UnitAngle {
-        platform.never()
-    }
-
-    /// `Foundation.UnitAngle.arcMinutes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "arcMinutes"))]
-    pub fn arc_minutes(platform: Platform) -> UnitAngle {
-        platform.never()
-    }
-
-    /// `Foundation.UnitAngle.arcSeconds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "arcSeconds"))]
-    pub fn arc_seconds(platform: Platform) -> UnitAngle {
-        platform.never()
-    }
-
-    /// `Foundation.UnitAngle.radians`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "radians"))]
-    pub fn radians(platform: Platform) -> UnitAngle {
-        platform.never()
-    }
-
-    /// `Foundation.UnitAngle.gradians`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gradians"))]
-    pub fn gradians(platform: Platform) -> UnitAngle {
-        platform.never()
-    }
-
-    /// `Foundation.UnitAngle.revolutions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "revolutions"))]
-    pub fn revolutions(platform: Platform) -> UnitAngle {
-        platform.never()
-    }
-
-    /// `Foundation.UnitAngle.init(forLocale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
-    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitAngle {
-        let _ = for_locale;
-        platform.never()
-    }
-
-    /// `Foundation.UnitAngle.init(symbol:converter:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
-    pub fn with_symbol_converter(
-        platform: Platform,
-        symbol: &str,
-        converter: &UnitConverter,
-    ) -> UnitAngle {
-        let _ = (symbol, converter);
-        platform.never()
-    }
-
-    /// `Foundation.UnitAngle.init(symbol:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
-    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitAngle {
-        let _ = symbol;
-        platform.never()
-    }
-
-    /// `Foundation.UnitAngle.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitAngle> {
-        let _ = coder;
-        platform.never()
-    }
-}
-
-/// `Foundation.UnitArea`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitArea"))]
-pub struct UnitArea {
+/// `Foundation.StringTransform`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.StringTransform")
+)]
+pub struct StringTransform {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UnitArea {
+impl Clone for StringTransform {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UnitArea {
-    /// The value as a `Foundation.Dimension`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_dimension(&self) -> Dimension {
-        match self.absent {}
+impl StringTransform {
+    /// `Foundation.StringTransform.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> StringTransform {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// The value as a `Foundation.Unit`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_unit(&self) -> Unit {
-        match self.absent {}
+    /// `Foundation.StringTransform.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> StringTransform {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `Foundation.StringTransform.latinToKatakana`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToKatakana"))]
+    pub fn latin_to_katakana(platform: Platform) -> StringTransform {
+        platform.never()
     }
 
-    /// The value, where `object` is a `Foundation.UnitArea`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UnitArea> {
-        let _ = object;
-        None
+    /// `Foundation.StringTransform.latinToHiragana`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToHiragana"))]
+    pub fn latin_to_hiragana(platform: Platform) -> StringTransform {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UnitArea) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `Foundation.StringTransform.latinToHangul`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToHangul"))]
+    pub fn latin_to_hangul(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToArabic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToArabic"))]
+    pub fn latin_to_arabic(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToHebrew`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToHebrew"))]
+    pub fn latin_to_hebrew(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToThai`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToThai"))]
+    pub fn latin_to_thai(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToCyrillic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToCyrillic"))]
+    pub fn latin_to_cyrillic(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToGreek`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToGreek"))]
+    pub fn latin_to_greek(platform: Platform) -> StringTransform {
+        platform.never()
     }
 }

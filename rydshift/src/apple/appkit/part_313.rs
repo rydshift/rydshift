@@ -3,217 +3,210 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsRulerViewUnitName {
-    /// `AppKit.NSRulerView.UnitName.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
-    pub fn new(main: MainThread, raw_value: &str) -> NsRulerViewUnitName {
-        let _ = raw_value;
+impl NsPredicateEditor {
+    /// `AppKit.NSPredicateEditor.rowTemplates`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowTemplates"))]
+    pub fn row_templates(&self) -> Vec<NsPredicateEditorRowTemplate> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPredicateEditor.rowTemplates`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowTemplates", set))]
+    pub fn set_row_templates(&self, value: &[&NsPredicateEditorRowTemplate]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPredicateEditor.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsPredicateEditor {
+        let _ = frame_rect;
         main.never()
     }
 
-    /// `AppKit.NSRulerView.UnitName.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsRulerViewUnitName {
-        let _ = raw_value;
+    /// `AppKit.NSPredicateEditor.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsPredicateEditor> {
+        let _ = coder;
         main.never()
     }
 
-    /// `AppKit.NSRulerView.UnitName.inches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inches", main_actor))]
-    pub fn inches(main: MainThread) -> NsRulerViewUnitName {
-        main.never()
-    }
-
-    /// `AppKit.NSRulerView.UnitName.centimeters`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "centimeters", main_actor)
-    )]
-    pub fn centimeters(main: MainThread) -> NsRulerViewUnitName {
-        main.never()
-    }
-
-    /// `AppKit.NSRulerView.UnitName.points`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "points", main_actor))]
-    pub fn points(main: MainThread) -> NsRulerViewUnitName {
-        main.never()
-    }
-
-    /// `AppKit.NSRulerView.UnitName.picas`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "picas", main_actor))]
-    pub fn picas(main: MainThread) -> NsRulerViewUnitName {
+    /// `AppKit.NSPredicateEditor.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsPredicateEditor {
         main.never()
     }
 }
 
-/// `AppKit.NSRunningApplication`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSRunningApplication"))]
-pub struct NsRunningApplication {
+/// `AppKit.NSPredicateEditorRowTemplate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSPredicateEditorRowTemplate")
+)]
+pub struct NsPredicateEditorRowTemplate {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsRunningApplication {
+impl Clone for NsPredicateEditorRowTemplate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsRunningApplication {
+impl NsPredicateEditorRowTemplate {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSRunningApplication`.
+    /// The value, where `object` is a `AppKit.NSPredicateEditorRowTemplate`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsRunningApplication> {
+    pub fn downcast(object: &NsObject) -> Option<NsPredicateEditorRowTemplate> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsRunningApplication) -> bool {
+    pub fn identical(&self, other: &NsPredicateEditorRowTemplate) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsRunningApplication {
-    /// `AppKit.NSRunningApplication.isTerminated`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTerminated"))]
-    pub fn is_terminated(&self) -> bool {
+impl NsPredicateEditorRowTemplate {
+    /// `AppKit.NSPredicateEditorRowTemplate.match(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "match(for:)"))]
+    pub fn match_(&self, predicate: &NsPredicate) -> f64 {
+        let _ = predicate;
         match self.absent {}
     }
 
-    /// `AppKit.NSRunningApplication.isFinishedLaunching`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFinishedLaunching"))]
-    pub fn is_finished_launching(&self) -> bool {
+    /// `AppKit.NSPredicateEditorRowTemplate.templateViews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "templateViews"))]
+    pub fn template_views(&self) -> Vec<NsView> {
         match self.absent {}
     }
 
-    /// `AppKit.NSRunningApplication.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
-    pub fn is_hidden(&self) -> bool {
+    /// `AppKit.NSPredicateEditorRowTemplate.setPredicate(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setPredicate(_:)"))]
+    pub fn set_predicate(&self, predicate: &NsPredicate) {
+        let _ = predicate;
         match self.absent {}
     }
 
-    /// `AppKit.NSRunningApplication.isActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive"))]
-    pub fn is_active(&self) -> bool {
+    /// `AppKit.NSPredicateEditorRowTemplate.predicate(withSubpredicates:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "predicate(withSubpredicates:)")
+    )]
+    pub fn predicate(&self, subpredicates: Option<&[&NsPredicate]>) -> NsPredicate {
+        let _ = subpredicates;
         match self.absent {}
     }
 
-    /// `AppKit.NSRunningApplication.ownsMenuBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ownsMenuBar"))]
-    pub fn owns_menu_bar(&self) -> bool {
+    /// `AppKit.NSPredicateEditorRowTemplate.displayableSubpredicates(of:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "displayableSubpredicates(of:)")
+    )]
+    pub fn displayable_subpredicates(&self, predicate: &NsPredicate) -> Option<Vec<NsPredicate>> {
+        let _ = predicate;
         match self.absent {}
     }
 
-    /// `AppKit.NSRunningApplication.activationPolicy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activationPolicy"))]
-    pub fn activation_policy(&self) -> NsApplicationActivationPolicy {
+    /// `AppKit.NSPredicateEditorRowTemplate.init(leftExpressions:rightExpressions:modifier:operators:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(leftExpressions:rightExpressions:modifier:operators:options:)"
+        )
+    )]
+    pub fn with_left_expressions_right_expressions_modifier_operators_options(
+        platform: Platform,
+        left_expressions: &[&NsExpression],
+        right_expressions: &[&NsExpression],
+        modifier: NsComparisonPredicateModifier,
+        operators: &[&NsNumber],
+        options: isize,
+    ) -> NsPredicateEditorRowTemplate {
+        let _ = (
+            left_expressions,
+            right_expressions,
+            modifier,
+            operators,
+            options,
+        );
+        platform.never()
+    }
+
+    /// `AppKit.NSPredicateEditorRowTemplate.init(compoundTypes:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(compoundTypes:)"))]
+    pub fn with_compound_types(
+        platform: Platform,
+        compound_types: &[&NsNumber],
+    ) -> NsPredicateEditorRowTemplate {
+        let _ = compound_types;
+        platform.never()
+    }
+
+    /// `AppKit.NSPredicateEditorRowTemplate.leftExpressions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftExpressions"))]
+    pub fn left_expressions(&self) -> Option<Vec<NsExpression>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSRunningApplication.localizedName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedName"))]
-    pub fn localized_name(&self) -> Option<String> {
+    /// `AppKit.NSPredicateEditorRowTemplate.rightExpressions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightExpressions"))]
+    pub fn right_expressions(&self) -> Option<Vec<NsExpression>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSRunningApplication.bundleIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bundleIdentifier"))]
-    pub fn bundle_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRunningApplication.bundleURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bundleURL"))]
-    pub fn bundle_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRunningApplication.executableURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "executableURL"))]
-    pub fn executable_url(&self) -> Option<Url> {
+    /// `AppKit.NSPredicateEditorRowTemplate.modifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modifier"))]
+    pub fn modifier(&self) -> NsComparisonPredicateModifier {
         match self.absent {}
     }
 }
 
-impl NsRunningApplication {
-    /// `AppKit.NSRunningApplication.launchDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "launchDate"))]
-    pub fn launch_date(&self) -> Option<Date> {
+impl NsPredicateEditorRowTemplate {
+    /// `AppKit.NSPredicateEditorRowTemplate.operators`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "operators"))]
+    pub fn operators(&self) -> Option<Vec<NsNumber>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSRunningApplication.icon`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "icon"))]
-    pub fn icon(&self) -> Option<NsImage> {
+    /// `AppKit.NSPredicateEditorRowTemplate.options`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "options"))]
+    pub fn options(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSRunningApplication.executableArchitecture`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "executableArchitecture"))]
-    pub fn executable_architecture(&self) -> isize {
+    /// `AppKit.NSPredicateEditorRowTemplate.compoundTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compoundTypes"))]
+    pub fn compound_types(&self) -> Option<Vec<NsNumber>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSRunningApplication.hide()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hide()"))]
-    pub fn hide(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRunningApplication.unhide()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unhide()"))]
-    pub fn unhide(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRunningApplication.activate(from:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activate(from:options:)"))]
-    pub fn activate_from_options(
-        &self,
-        application: &NsRunningApplication,
-        options: &NsApplicationActivationOptions,
-    ) -> bool {
-        let _ = (application, options);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRunningApplication.activate(options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activate(options:)"))]
-    pub fn activate_options(&self, options: &NsApplicationActivationOptions) -> bool {
-        let _ = options;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRunningApplication.terminate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "terminate()"))]
-    pub fn terminate(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRunningApplication.forceTerminate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "forceTerminate()"))]
-    pub fn force_terminate(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRunningApplication.runningApplications(withBundleIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "runningApplications(withBundleIdentifier:)")
-    )]
-    pub fn running_applications(
-        platform: Platform,
-        bundle_identifier: &str,
-    ) -> Vec<NsRunningApplication> {
-        let _ = bundle_identifier;
+    /// `AppKit.NSPredicateEditorRowTemplate.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsPredicateEditorRowTemplate> {
+        let _ = coder;
         platform.never()
+    }
+
+    /// `AppKit.NSPredicateEditorRowTemplate.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsPredicateEditorRowTemplate {
+        platform.never()
+    }
+
+    /// `AppKit.NSPredicateEditorRowTemplate.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
     }
 }

@@ -218,3 +218,11 @@ impl CgFont {
         match self.absent {}
     }
 }
+
+/// `CoreGraphics.CGFontPostScriptFormat`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "CoreGraphics.CGFontPostScriptFormat")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct CgFontPostScriptFormat(pub i32);

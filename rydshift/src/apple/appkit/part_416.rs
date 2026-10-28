@@ -3,239 +3,224 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextLayoutManager {
-    /// `AppKit.NSTextLayoutManager.invalidateLayout(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateLayout(for:)"))]
-    pub fn invalidate_layout(&self, range: &NsTextRange) {
-        let _ = range;
+impl NsTableView {
+    /// `AppKit.NSTableView.usesAlternatingRowBackgroundColors`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "usesAlternatingRowBackgroundColors")
+    )]
+    pub fn uses_alternating_row_background_colors(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextLayoutManager.textLayoutFragment(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textLayoutFragment(for:)"))]
-    pub fn text_layout_fragment(&self, position: CgPoint) -> Option<NsTextLayoutFragment> {
-        let _ = position;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutManager.textSelections`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textSelections"))]
-    pub fn text_selections(&self) -> Vec<NsTextSelection> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextLayoutManager.textSelections`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textSelections", set))]
-    pub fn set_text_selections(&self, value: &[&NsTextSelection]) {
+    /// Sets `AppKit.NSTableView.usesAlternatingRowBackgroundColors`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "usesAlternatingRowBackgroundColors", set)
+    )]
+    pub fn set_uses_alternating_row_background_colors(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextLayoutManager.textSelectionNavigation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textSelectionNavigation"))]
-    pub fn text_selection_navigation(&self) -> NsTextSelectionNavigation {
+    /// `AppKit.NSTableView.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> NsColor {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextLayoutManager.textSelectionNavigation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "textSelectionNavigation", set)
-    )]
-    pub fn set_text_selection_navigation(&self, value: &NsTextSelectionNavigation) {
+    /// Sets `AppKit.NSTableView.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: &NsColor) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextLayoutManager.addRenderingAttribute(_:value:for:)`.
+    /// `AppKit.NSTableView.gridColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gridColor"))]
+    pub fn grid_color(&self) -> NsColor {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableView.gridColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gridColor", set))]
+    pub fn set_grid_color(&self, value: &NsColor) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.rowSizeStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowSizeStyle"))]
+    pub fn row_size_style(&self) -> NsTableViewRowSizeStyle {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableView.rowSizeStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowSizeStyle", set))]
+    pub fn set_row_size_style(&self, value: NsTableViewRowSizeStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.effectiveRowSizeStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "effectiveRowSizeStyle"))]
+    pub fn effective_row_size_style(&self) -> NsTableViewRowSizeStyle {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.rowHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowHeight"))]
+    pub fn row_height(&self) -> f64 {
+        match self.absent {}
+    }
+}
+
+impl NsTableView {
+    /// Sets `AppKit.NSTableView.rowHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowHeight", set))]
+    pub fn set_row_height(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.noteHeightOfRows(withIndexesChanged:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "addRenderingAttribute(_:value:for:)")
+        rydshift_tool::apple(method = "noteHeightOfRows(withIndexesChanged:)")
     )]
-    pub fn add_rendering_attribute(
+    pub fn note_height_of_rows(&self, index_set: &IndexSet) {
+        let _ = index_set;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.tableColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableColumns"))]
+    pub fn table_columns(&self) -> Vec<NsTableColumn> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.numberOfColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfColumns"))]
+    pub fn number_of_columns(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.numberOfRows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfRows"))]
+    pub fn number_of_rows(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.addTableColumn(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTableColumn(_:)"))]
+    pub fn add_table_column(&self, table_column: &NsTableColumn) {
+        let _ = table_column;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.removeTableColumn(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeTableColumn(_:)"))]
+    pub fn remove_table_column(&self, table_column: &NsTableColumn) {
+        let _ = table_column;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.moveColumn(_:toColumn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveColumn(_:toColumn:)"))]
+    pub fn move_column(&self, old_index: isize, new_index: isize) {
+        let _ = (old_index, new_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.column(withIdentifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "column(withIdentifier:)"))]
+    pub fn column_with_identifier(&self, identifier: &NsUserInterfaceItemIdentifier) -> isize {
+        let _ = identifier;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.tableColumn(withIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableColumn(withIdentifier:)")
+    )]
+    pub fn table_column(
         &self,
-        rendering_attribute: &NsAttributedStringKey,
-        value: Option<&NsObject>,
-        text_range: &NsTextRange,
-    ) {
-        let _ = (rendering_attribute, value, text_range);
+        identifier: &NsUserInterfaceItemIdentifier,
+    ) -> Option<NsTableColumn> {
+        let _ = identifier;
+        match self.absent {}
+    }
+}
+
+impl NsTableView {
+    /// `AppKit.NSTableView.tile()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tile()"))]
+    pub fn tile(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextLayoutManager.removeRenderingAttribute(_:for:)`.
+    /// `AppKit.NSTableView.sizeToFit()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
+    pub fn size_to_fit(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.sizeLastColumnToFit()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeLastColumnToFit()"))]
+    pub fn size_last_column_to_fit(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.scrollRowToVisible(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollRowToVisible(_:)"))]
+    pub fn scroll_row_to_visible(&self, row: isize) {
+        let _ = row;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.scrollColumnToVisible(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollColumnToVisible(_:)"))]
+    pub fn scroll_column_to_visible(&self, column: isize) {
+        let _ = column;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.reloadData()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadData()"))]
+    pub fn reload_data(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.noteNumberOfRowsChanged()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteNumberOfRowsChanged()"))]
+    pub fn note_number_of_rows_changed(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.reloadData(forRowIndexes:columnIndexes:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "removeRenderingAttribute(_:for:)")
+        rydshift_tool::apple(method = "reloadData(forRowIndexes:columnIndexes:)")
     )]
-    pub fn remove_rendering_attribute(
+    pub fn reload_data_for_row_indexes_column_indexes(
         &self,
-        rendering_attribute: &NsAttributedStringKey,
-        text_range: &NsTextRange,
+        row_indexes: &IndexSet,
+        column_indexes: &IndexSet,
     ) {
-        let _ = (rendering_attribute, text_range);
+        let _ = (row_indexes, column_indexes);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextLayoutManager.invalidateRenderingAttributes(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "invalidateRenderingAttributes(for:)")
-    )]
-    pub fn invalidate_rendering_attributes(&self, text_range: &NsTextRange) {
-        let _ = text_range;
+    /// `AppKit.NSTableView.editedColumn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editedColumn"))]
+    pub fn edited_column(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextLayoutManager.replaceContents(in:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replaceContents(in:with:)"))]
-    pub fn replace_contents_in_with_ns_text_element(
-        &self,
-        range: &NsTextRange,
-        text_elements: &[&NsTextElement],
-    ) {
-        let _ = (range, text_elements);
-        match self.absent {}
-    }
-}
-
-impl NsTextLayoutManager {
-    /// `AppKit.NSTextLayoutManager.replaceContents(in:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replaceContents(in:with:)"))]
-    pub fn replace_contents_in_with_ns_attributed_string(
-        &self,
-        range: &NsTextRange,
-        attributed_string: &NsAttributedString,
-    ) {
-        let _ = (range, attributed_string);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutManager.documentRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentRange"))]
-    pub fn document_range(&self) -> NsTextRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutManager.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutManager.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSTextLayoutManager.SegmentOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSTextLayoutManager.SegmentOptions")
-)]
-pub struct NsTextLayoutManagerSegmentOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTextLayoutManagerSegmentOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsTextLayoutManagerSegmentOptions {
-    /// `AppKit.NSTextLayoutManager.SegmentOptions.rangeNotRequired`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rangeNotRequired"))]
-    pub fn range_not_required(platform: Platform) -> NsTextLayoutManagerSegmentOptions {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextLayoutManager.SegmentOptions.middleFragmentsExcluded`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "middleFragmentsExcluded")
-    )]
-    pub fn middle_fragments_excluded(platform: Platform) -> NsTextLayoutManagerSegmentOptions {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextLayoutManager.SegmentOptions.headSegmentExtended`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "headSegmentExtended")
-    )]
-    pub fn head_segment_extended(platform: Platform) -> NsTextLayoutManagerSegmentOptions {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextLayoutManager.SegmentOptions.tailSegmentExtended`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "tailSegmentExtended")
-    )]
-    pub fn tail_segment_extended(platform: Platform) -> NsTextLayoutManagerSegmentOptions {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextLayoutManager.SegmentOptions.upstreamAffinity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "upstreamAffinity"))]
-    pub fn upstream_affinity(platform: Platform) -> NsTextLayoutManagerSegmentOptions {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSTextLayoutManager.SegmentType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSTextLayoutManager.SegmentType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsTextLayoutManagerSegmentType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "standard"))]
-    Standard,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "selection"))]
-    Selection,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "highlight"))]
-    Highlight,
-}
-
-/// `AppKit.NSTextLineFragment`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextLineFragment"))]
-pub struct NsTextLineFragment {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTextLineFragment {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsTextLineFragment {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSTextLineFragment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTextLineFragment> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTextLineFragment) -> bool {
-        let _ = other;
+    /// `AppKit.NSTableView.editedRow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editedRow"))]
+    pub fn edited_row(&self) -> isize {
         match self.absent {}
     }
 }

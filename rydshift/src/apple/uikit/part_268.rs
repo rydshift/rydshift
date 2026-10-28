@@ -3,86 +3,162 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiScreen {
-    /// `UIKit.UIScreen.potentialEDRHeadroom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "potentialEDRHeadroom"))]
-    pub fn potential_edr_headroom(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreen.snapshotView(afterScreenUpdates:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "snapshotView(afterScreenUpdates:)")
-    )]
-    pub fn snapshot_view(&self, after_updates: bool) -> UiView {
-        let _ = after_updates;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreen.modeDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "modeDidChangeNotification")
-    )]
-    pub fn mode_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIScreen.brightnessDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "brightnessDidChangeNotification")
-    )]
-    pub fn brightness_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIScreen.capturedDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "capturedDidChangeNotification")
-    )]
-    pub fn captured_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIScreen.referenceDisplayModeStatusDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "referenceDisplayModeStatusDidChangeNotification")
-    )]
-    pub fn reference_display_mode_status_did_change_notification(
+impl AnyUiPageViewControllerDelegate {
+    /// An object that conforms to `UIKit.UIPageViewControllerDelegate` by `value`'s impl of `UiPageViewControllerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiPageViewControllerDelegate>(
         main: MainThread,
-    ) -> NsNotificationName {
+        value: T,
+    ) -> AnyUiPageViewControllerDelegate {
+        let _ = value;
         main.never()
     }
+}
 
-    /// `UIKit.UIScreen.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiScreen {
-        main.never()
-    }
+/// `UIKit.UIPageViewControllerDelegate`, which a type conforms to through an adapter: `AnyUiPageViewControllerDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UIPageViewControllerDelegate")
+)]
+pub trait UiPageViewControllerDelegate: Sized + 'static {
+    optional_requirement!("pageViewController(_:didFinishAnimating:previousViewControllers:transitionCompleted:)" fn page_view_controller_did_finish_animating_previous_view_controllers_transition_completed(&self, main: MainThread, page_view_controller: UiPageViewController, finished: bool, previous_view_controllers: Vec<UiViewController>, completed: bool));
+    optional_requirement!("pageViewControllerPreferredInterfaceOrientationForPresentation(_:)" fn page_view_controller_preferred_interface_orientation_for_presentation(&self, main: MainThread, page_view_controller: UiPageViewController) -> UiInterfaceOrientation);
+    optional_requirement!("pageViewController(_:spineLocationFor:)" fn page_view_controller_spine_location_for(&self, main: MainThread, page_view_controller: UiPageViewController, orientation: UiInterfaceOrientation) -> UiPageViewControllerSpineLocation);
+    optional_requirement!("pageViewControllerSupportedInterfaceOrientations(_:)" fn page_view_controller_supported_interface_orientations(&self, main: MainThread, page_view_controller: UiPageViewController) -> UiInterfaceOrientationMask);
+    optional_requirement!("pageViewController(_:willTransitionTo:)" fn page_view_controller_will_transition_to(&self, main: MainThread, page_view_controller: UiPageViewController, pending_view_controllers: Vec<UiViewController>));
+}
 
-    /// `UIKit.UIScreen.traitCollection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection"))]
-    pub fn trait_collection(&self) -> UiTraitCollection {
+/// `UIKit.UIPageViewController.NavigationDirection`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UIPageViewController.NavigationDirection")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiPageViewControllerNavigationDirection(pub isize);
+
+impl UiPageViewControllerNavigationDirection {
+    /// `UIKit.UIPageViewController.NavigationDirection.forward`.
+    pub const FORWARD: UiPageViewControllerNavigationDirection =
+        UiPageViewControllerNavigationDirection(0);
+
+    /// `UIKit.UIPageViewController.NavigationDirection.reverse`.
+    pub const REVERSE: UiPageViewControllerNavigationDirection =
+        UiPageViewControllerNavigationDirection(1);
+}
+
+/// `UIKit.UIPageViewController.NavigationOrientation`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UIPageViewController.NavigationOrientation")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiPageViewControllerNavigationOrientation(pub isize);
+
+impl UiPageViewControllerNavigationOrientation {
+    /// `UIKit.UIPageViewController.NavigationOrientation.horizontal`.
+    pub const HORIZONTAL: UiPageViewControllerNavigationOrientation =
+        UiPageViewControllerNavigationOrientation(0);
+
+    /// `UIKit.UIPageViewController.NavigationOrientation.vertical`.
+    pub const VERTICAL: UiPageViewControllerNavigationOrientation =
+        UiPageViewControllerNavigationOrientation(1);
+}
+
+/// `UIKit.UIPageViewController.OptionsKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIPageViewController.OptionsKey")
+)]
+pub struct UiPageViewControllerOptionsKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiPageViewControllerOptionsKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-/// `UIKit.UIScreenEdgePanGestureRecognizer`.
+impl UiPageViewControllerOptionsKey {
+    /// `UIKit.UIPageViewController.OptionsKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(main: MainThread, raw_value: &str) -> UiPageViewControllerOptionsKey {
+        let _ = raw_value;
+        main.never()
+    }
+
+    /// `UIKit.UIPageViewController.OptionsKey.spineLocation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "spineLocation", main_actor)
+    )]
+    pub fn spine_location(main: MainThread) -> UiPageViewControllerOptionsKey {
+        main.never()
+    }
+
+    /// `UIKit.UIPageViewController.OptionsKey.interPageSpacing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "interPageSpacing", main_actor)
+    )]
+    pub fn inter_page_spacing(main: MainThread) -> UiPageViewControllerOptionsKey {
+        main.never()
+    }
+}
+
+/// `UIKit.UIPageViewController.SpineLocation`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIScreenEdgePanGestureRecognizer", main_actor)
+    rydshift_tool::apple(raw = "UIKit.UIPageViewController.SpineLocation")
 )]
-pub struct UiScreenEdgePanGestureRecognizer {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiPageViewControllerSpineLocation(pub isize);
+
+impl UiPageViewControllerSpineLocation {
+    /// `UIKit.UIPageViewController.SpineLocation.none`.
+    pub const NONE: UiPageViewControllerSpineLocation = UiPageViewControllerSpineLocation(0);
+
+    /// `UIKit.UIPageViewController.SpineLocation.min`.
+    pub const MIN: UiPageViewControllerSpineLocation = UiPageViewControllerSpineLocation(1);
+
+    /// `UIKit.UIPageViewController.SpineLocation.mid`.
+    pub const MID: UiPageViewControllerSpineLocation = UiPageViewControllerSpineLocation(2);
+
+    /// `UIKit.UIPageViewController.SpineLocation.max`.
+    pub const MAX: UiPageViewControllerSpineLocation = UiPageViewControllerSpineLocation(3);
+}
+
+/// `UIKit.UIPageViewController.TransitionStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UIPageViewController.TransitionStyle")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiPageViewControllerTransitionStyle(pub isize);
+
+impl UiPageViewControllerTransitionStyle {
+    /// `UIKit.UIPageViewController.TransitionStyle.pageCurl`.
+    pub const PAGE_CURL: UiPageViewControllerTransitionStyle =
+        UiPageViewControllerTransitionStyle(0);
+
+    /// `UIKit.UIPageViewController.TransitionStyle.scroll`.
+    pub const SCROLL: UiPageViewControllerTransitionStyle = UiPageViewControllerTransitionStyle(1);
+}
+
+/// `UIKit.UIPanGestureRecognizer`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIPanGestureRecognizer", main_actor)
+)]
+pub struct UiPanGestureRecognizer {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiScreenEdgePanGestureRecognizer {
+impl Clone for UiPanGestureRecognizer {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -90,13 +166,7 @@ impl Clone for UiScreenEdgePanGestureRecognizer {
     }
 }
 
-impl UiScreenEdgePanGestureRecognizer {
-    /// The value as a `UIKit.UIPanGestureRecognizer`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_pan_gesture_recognizer(&self) -> UiPanGestureRecognizer {
-        match self.absent {}
-    }
-
+impl UiPanGestureRecognizer {
     /// The value as a `UIKit.UIGestureRecognizer`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ui_gesture_recognizer(&self) -> UiGestureRecognizer {
@@ -109,122 +179,17 @@ impl UiScreenEdgePanGestureRecognizer {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIScreenEdgePanGestureRecognizer`.
+    /// The value, where `object` is a `UIKit.UIPanGestureRecognizer`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiScreenEdgePanGestureRecognizer> {
+    pub fn downcast(object: &NsObject) -> Option<UiPanGestureRecognizer> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiScreenEdgePanGestureRecognizer) -> bool {
+    pub fn identical(&self, other: &UiPanGestureRecognizer) -> bool {
         let _ = other;
         match self.absent {}
     }
-}
-
-impl UiScreenEdgePanGestureRecognizer {
-    /// `UIKit.UIScreenEdgePanGestureRecognizer.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiScreenEdgePanGestureRecognizer {
-        main.never()
-    }
-
-    /// `UIKit.UIScreenEdgePanGestureRecognizer.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(
-        main: MainThread,
-        coder: &NsCoder,
-    ) -> Option<UiScreenEdgePanGestureRecognizer> {
-        let _ = coder;
-        main.never()
-    }
-}
-
-/// `UIKit.UIScreenMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIScreenMode"))]
-pub struct UiScreenMode {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiScreenMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiScreenMode {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIScreenMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiScreenMode> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiScreenMode) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiScreenMode {
-    /// `UIKit.UIScreenMode.size`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size"))]
-    pub fn size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreenMode.pixelAspectRatio`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pixelAspectRatio"))]
-    pub fn pixel_aspect_ratio(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreenMode.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiScreenMode {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIScreen.OverscanCompensation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIScreen.OverscanCompensation")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiScreenOverscanCompensation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "scale"))]
-    Scale,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "insetBounds"))]
-    InsetBounds,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-}
-
-/// `UIKit.UIScreen.ReferenceDisplayModeStatus`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIScreen.ReferenceDisplayModeStatus")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiScreenReferenceDisplayModeStatus {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "notSupported"))]
-    NotSupported,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "notEnabled"))]
-    NotEnabled,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "limited"))]
-    Limited,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "enabled"))]
-    Enabled,
 }

@@ -77,82 +77,35 @@ impl NsStringDrawingContext {
 /// `Foundation.NSString.DrawingOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "Foundation.NSString.DrawingOptions")
+    rydshift_tool::apple(raw = "Foundation.NSString.DrawingOptions", options)
 )]
-pub struct NsStringDrawingOptions {
-    pub(crate) absent: Absent,
-}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsStringDrawingOptions(pub isize);
 
-impl Clone for NsStringDrawingOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+impl std::ops::BitOr for NsStringDrawingOptions {
+    type Output = NsStringDrawingOptions;
+
+    fn bitor(self, other: NsStringDrawingOptions) -> NsStringDrawingOptions {
+        NsStringDrawingOptions(self.0 | other.0)
     }
 }
 
 impl NsStringDrawingOptions {
-    /// `AppKit.NSString.DrawingOptions.init(rawValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(rawValue:)", module = "AppKit")
-    )]
-    pub fn with_raw_value(platform: Platform, raw_value: isize) -> NsStringDrawingOptions {
-        let _ = raw_value;
-        platform.never()
-    }
+    /// `Foundation.NSString.DrawingOptions.usesLineFragmentOrigin`.
+    pub const USES_LINE_FRAGMENT_ORIGIN: NsStringDrawingOptions = NsStringDrawingOptions(1);
 
-    /// `AppKit.NSString.DrawingOptions.usesLineFragmentOrigin`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "usesLineFragmentOrigin", module = "AppKit")
-    )]
-    pub fn uses_line_fragment_origin(platform: Platform) -> NsStringDrawingOptions {
-        platform.never()
-    }
+    /// `Foundation.NSString.DrawingOptions.usesFontLeading`.
+    pub const USES_FONT_LEADING: NsStringDrawingOptions = NsStringDrawingOptions(2);
 
-    /// `AppKit.NSString.DrawingOptions.usesFontLeading`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "usesFontLeading", module = "AppKit")
-    )]
-    pub fn uses_font_leading(platform: Platform) -> NsStringDrawingOptions {
-        platform.never()
-    }
+    /// `Foundation.NSString.DrawingOptions.usesDeviceMetrics`.
+    pub const USES_DEVICE_METRICS: NsStringDrawingOptions = NsStringDrawingOptions(8);
 
-    /// `AppKit.NSString.DrawingOptions.usesDeviceMetrics`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "usesDeviceMetrics", module = "AppKit")
-    )]
-    pub fn uses_device_metrics(platform: Platform) -> NsStringDrawingOptions {
-        platform.never()
-    }
+    /// `Foundation.NSString.DrawingOptions.truncatesLastVisibleLine`.
+    pub const TRUNCATES_LAST_VISIBLE_LINE: NsStringDrawingOptions = NsStringDrawingOptions(32);
 
-    /// `AppKit.NSString.DrawingOptions.truncatesLastVisibleLine`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "truncatesLastVisibleLine", module = "AppKit")
-    )]
-    pub fn truncates_last_visible_line(platform: Platform) -> NsStringDrawingOptions {
-        platform.never()
-    }
-
-    /// `AppKit.NSString.DrawingOptions.optionsResolvesNaturalAlignmentWithBaseWritingDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "optionsResolvesNaturalAlignmentWithBaseWritingDirection",
-            available = "macOS 26.0",
-            module = "AppKit"
-        )
-    )]
-    pub fn options_resolves_natural_alignment_with_base_writing_direction(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsStringDrawingOptions {
-        let _ = since;
-        platform.never()
-    }
+    /// `Foundation.NSString.DrawingOptions.optionsResolvesNaturalAlignmentWithBaseWritingDirection`.
+    pub const OPTIONS_RESOLVES_NATURAL_ALIGNMENT_WITH_BASE_WRITING_DIRECTION:
+        NsStringDrawingOptions = NsStringDrawingOptions(512);
 }
 
 /// `AppKit.NSSwitch`.

@@ -3,192 +3,164 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsScrubberLayoutAttributes {
-    /// `AppKit.NSScrubberLayoutAttributes.itemIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemIndex"))]
-    pub fn item_index(&self) -> isize {
+impl NsResponder {
+    /// `AppKit.NSResponder.wantsScrollEventsForSwipeTracking(on:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "wantsScrollEventsForSwipeTracking(on:)")
+    )]
+    pub fn wants_scroll_events_for_swipe_tracking(&self, axis: NsEventGestureAxis) -> bool {
+        let _ = axis;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrubberLayoutAttributes.itemIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemIndex", set))]
-    pub fn set_item_index(&self, value: isize) {
-        let _ = value;
+    /// `AppKit.NSResponder.wantsForwardedScrollEvents(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "wantsForwardedScrollEvents(for:)")
+    )]
+    pub fn wants_forwarded_scroll_events(&self, axis: NsEventGestureAxis) -> bool {
+        let _ = axis;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubberLayoutAttributes.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
-    pub fn frame(&self) -> CgRect {
+    /// `AppKit.NSResponder.undoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager"))]
+    pub fn undo_manager(&self) -> Option<UndoManager> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrubberLayoutAttributes.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame", set))]
-    pub fn set_frame(&self, value: CgRect) {
-        let _ = value;
+    /// `AppKit.NSResponder.validateProposedFirstResponder(_:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "validateProposedFirstResponder(_:for:)")
+    )]
+    pub fn validate_proposed_first_responder(
+        &self,
+        responder: &NsResponder,
+        event: Option<&NsEvent>,
+    ) -> bool {
+        let _ = (responder, event);
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubberLayoutAttributes.alpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha"))]
-    pub fn alpha(&self) -> f64 {
+    /// `AppKit.NSResponder.performTextFinderAction(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performTextFinderAction(_:)"))]
+    pub fn perform_text_finder_action(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrubberLayoutAttributes.alpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha", set))]
-    pub fn set_alpha(&self, value: f64) {
-        let _ = value;
+    /// `AppKit.NSResponder.newWindowForTab(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "newWindowForTab(_:)"))]
+    pub fn new_window_for_tab(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubberLayoutAttributes.init(forItemAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forItemAt:)"))]
-    pub fn with_for_item_at(platform: Platform, index: isize) -> NsScrubberLayoutAttributes {
-        let _ = index;
-        platform.never()
-    }
-
-    /// `AppKit.NSScrubberLayoutAttributes.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsScrubberLayoutAttributes {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSScrubber.Mode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSScrubber.Mode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsScrubberMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fixed"))]
-    Fixed,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "free"))]
-    Free,
-}
-
-/// `AppKit.NSScrubberProportionalLayout`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSScrubberProportionalLayout", main_actor)
-)]
-pub struct NsScrubberProportionalLayout {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsScrubberProportionalLayout {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsScrubberProportionalLayout {
-    /// The value as a `AppKit.NSScrubberLayout`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_scrubber_layout(&self) -> NsScrubberLayout {
+    /// `AppKit.NSResponder.showWritingTools(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "showWritingTools(_:)", available = "macOS 15.2")
+    )]
+    pub fn show_writing_tools(&self, since: SinceMacos15_2, sender: Option<&NsObject>) {
+        let _ = (since, sender);
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSResponder.insertText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertText(_:)"))]
+    pub fn insert_text(&self, insert_string: &NsObject) {
+        let _ = insert_string;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSScrubberProportionalLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsScrubberProportionalLayout> {
-        let _ = object;
-        None
+    /// `AppKit.NSResponder.moveForward(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveForward(_:)"))]
+    pub fn move_forward(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsScrubberProportionalLayout) -> bool {
-        let _ = other;
+    /// `AppKit.NSResponder.moveRight(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveRight(_:)"))]
+    pub fn move_right(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
 
-impl NsScrubberProportionalLayout {
-    /// `AppKit.NSScrubberProportionalLayout.numberOfVisibleItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfVisibleItems"))]
-    pub fn number_of_visible_items(&self) -> isize {
+impl NsResponder {
+    /// `AppKit.NSResponder.moveBackward(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveBackward(_:)"))]
+    pub fn move_backward(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrubberProportionalLayout.numberOfVisibleItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfVisibleItems", set))]
-    pub fn set_number_of_visible_items(&self, value: isize) {
-        let _ = value;
+    /// `AppKit.NSResponder.moveLeft(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveLeft(_:)"))]
+    pub fn move_left(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubberProportionalLayout.init(numberOfVisibleItems:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(numberOfVisibleItems:)"))]
-    pub fn with_number_of_visible_items(
-        main: MainThread,
-        number_of_visible_items: isize,
-    ) -> NsScrubberProportionalLayout {
-        let _ = number_of_visible_items;
-        main.never()
-    }
-
-    /// `AppKit.NSScrubberProportionalLayout.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsScrubberProportionalLayout {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSScrubberProportionalLayout.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsScrubberProportionalLayout {
-        main.never()
-    }
-}
-
-/// `AppKit.NSScrubberSelectionStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSScrubberSelectionStyle", main_actor)
-)]
-pub struct NsScrubberSelectionStyle {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsScrubberSelectionStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsScrubberSelectionStyle {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSResponder.moveUp(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveUp(_:)"))]
+    pub fn move_up(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSScrubberSelectionStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsScrubberSelectionStyle> {
-        let _ = object;
-        None
+    /// `AppKit.NSResponder.moveDown(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveDown(_:)"))]
+    pub fn move_down(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsScrubberSelectionStyle) -> bool {
-        let _ = other;
+    /// `AppKit.NSResponder.moveWordForward(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveWordForward(_:)"))]
+    pub fn move_word_forward(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveWordBackward(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveWordBackward(_:)"))]
+    pub fn move_word_backward(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveToBeginningOfLine(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToBeginningOfLine(_:)"))]
+    pub fn move_to_beginning_of_line(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveToEndOfLine(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToEndOfLine(_:)"))]
+    pub fn move_to_end_of_line(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveToBeginningOfParagraph(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveToBeginningOfParagraph(_:)")
+    )]
+    pub fn move_to_beginning_of_paragraph(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveToEndOfParagraph(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToEndOfParagraph(_:)"))]
+    pub fn move_to_end_of_paragraph(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }

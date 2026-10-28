@@ -80,6 +80,15 @@ pub enum Declaration {
         name: String,
         ty: Type,
     },
+    /// A final class of Objective-C's, `superclass`'s, that conforms to `conforms`: an adapter.
+    Class {
+        name: String,
+        superclass: Type,
+        conforms: Vec<Type>,
+        members: Vec<Declaration>,
+    },
+    /// What an object runs as it is freed, on the actor it is isolated to.
+    Deinit(Vec<Statement>),
     /// A caseless enum that conforms to `conforms`: the witness of an impl.
     Witness {
         name: String,
@@ -316,6 +325,8 @@ pub enum Expression {
     Implicit(String),
     /// The value a member is of: `self`.
     SelfValue,
+    /// `super.init()`: a class's initializer calling its superclass's.
+    SuperInit,
     /// What an optional holds, which it is known to hold: `value!`.
     Forced(Box<Expression>),
     /// Every element of `base`, as a slice: `base[...]`.

@@ -213,3 +213,19 @@ impl NsSortDescriptor {
         platform.never()
     }
 }
+
+/// `Foundation.NSSortOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NSSortOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsSortOptions(pub usize);
+
+impl std::ops::BitOr for NsSortOptions {
+    type Output = NsSortOptions;
+
+    fn bitor(self, other: NsSortOptions) -> NsSortOptions {
+        NsSortOptions(self.0 | other.0)
+    }
+}

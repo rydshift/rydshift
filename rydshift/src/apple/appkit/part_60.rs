@@ -3,249 +3,199 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsBezierPath {
-    /// `AppKit.NSBezierPath.init(rect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rect:)"))]
-    pub fn with_rect(platform: Platform, rect: CgRect) -> NsBezierPath {
-        let _ = rect;
-        platform.never()
-    }
+impl NsApplicationRemoteNotificationType {
+    /// `AppKit.NSApplication.RemoteNotificationType.badge`.
+    pub const BADGE: NsApplicationRemoteNotificationType = NsApplicationRemoteNotificationType(1);
 
-    /// `AppKit.NSBezierPath.init(ovalIn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(ovalIn:)"))]
-    pub fn with_oval_in(platform: Platform, rect: CgRect) -> NsBezierPath {
-        let _ = rect;
-        platform.never()
-    }
+    /// `AppKit.NSApplication.RemoteNotificationType.sound`.
+    pub const SOUND: NsApplicationRemoteNotificationType = NsApplicationRemoteNotificationType(2);
 
-    /// `AppKit.NSBezierPath.init(roundedRect:xRadius:yRadius:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(roundedRect:xRadius:yRadius:)")
-    )]
-    pub fn with_rounded_rect_x_radius_y_radius(
-        platform: Platform,
-        rect: CgRect,
-        x_radius: f64,
-        y_radius: f64,
-    ) -> NsBezierPath {
-        let _ = (rect, x_radius, y_radius);
-        platform.never()
-    }
+    /// `AppKit.NSApplication.RemoteNotificationType.alert`.
+    pub const ALERT: NsApplicationRemoteNotificationType = NsApplicationRemoteNotificationType(4);
+}
 
-    /// `AppKit.NSBezierPath.init(cgPath:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgPath:)"))]
-    pub fn with_cg_path(platform: Platform, cg_path: &CgPath) -> NsBezierPath {
-        let _ = cg_path;
-        platform.never()
-    }
+/// `AppKit.NSApplication.RequestUserAttentionType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSApplication.RequestUserAttentionType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsApplicationRequestUserAttentionType(pub usize);
 
-    /// `AppKit.NSBezierPath.cgPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgPath"))]
-    pub fn cg_path(&self) -> CgPath {
-        match self.absent {}
-    }
+impl NsApplicationRequestUserAttentionType {
+    /// `AppKit.NSApplication.RequestUserAttentionType.criticalRequest`.
+    pub const CRITICAL_REQUEST: NsApplicationRequestUserAttentionType =
+        NsApplicationRequestUserAttentionType(0);
 
-    /// Sets `AppKit.NSBezierPath.cgPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgPath", set))]
-    pub fn set_cg_path(&self, value: &CgPath) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSApplication.RequestUserAttentionType.informationalRequest`.
+    pub const INFORMATIONAL_REQUEST: NsApplicationRequestUserAttentionType =
+        NsApplicationRequestUserAttentionType(10);
+}
 
-    /// `AppKit.NSBezierPath.fill(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "fill(_:)"))]
-    pub fn fill_cg_rect(platform: Platform, rect: CgRect) {
-        let _ = rect;
-        platform.never()
-    }
+/// `AppKit.NSApplication.TerminateReply`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSApplication.TerminateReply")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsApplicationTerminateReply(pub usize);
 
-    /// `AppKit.NSBezierPath.stroke(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "stroke(_:)"))]
-    pub fn stroke_cg_rect(platform: Platform, rect: CgRect) {
-        let _ = rect;
-        platform.never()
-    }
+impl NsApplicationTerminateReply {
+    /// `AppKit.NSApplication.TerminateReply.terminateCancel`.
+    pub const TERMINATE_CANCEL: NsApplicationTerminateReply = NsApplicationTerminateReply(0);
 
-    /// `AppKit.NSBezierPath.clip(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "clip(_:)"))]
-    pub fn clip(platform: Platform, rect: CgRect) {
-        let _ = rect;
-        platform.never()
-    }
+    /// `AppKit.NSApplication.TerminateReply.terminateNow`.
+    pub const TERMINATE_NOW: NsApplicationTerminateReply = NsApplicationTerminateReply(1);
 
-    /// `AppKit.NSBezierPath.strokeLine(from:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "strokeLine(from:to:)"))]
-    pub fn stroke_line(platform: Platform, point_1: CgPoint, point_2: CgPoint) {
-        let _ = (point_1, point_2);
-        platform.never()
+    /// `AppKit.NSApplication.TerminateReply.terminateLater`.
+    pub const TERMINATE_LATER: NsApplicationTerminateReply = NsApplicationTerminateReply(2);
+}
+
+/// `AppKit.NSApplication.WindowListOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSApplication.WindowListOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsApplicationWindowListOptions(pub isize);
+
+impl std::ops::BitOr for NsApplicationWindowListOptions {
+    type Output = NsApplicationWindowListOptions;
+
+    fn bitor(self, other: NsApplicationWindowListOptions) -> NsApplicationWindowListOptions {
+        NsApplicationWindowListOptions(self.0 | other.0)
     }
 }
 
-impl NsBezierPath {
-    /// `AppKit.NSBezierPath.defaultMiterLimit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultMiterLimit"))]
-    pub fn default_miter_limit(platform: Platform) -> f64 {
-        platform.never()
-    }
+impl NsApplicationWindowListOptions {
+    /// `AppKit.NSApplication.WindowListOptions.orderedFrontToBack`.
+    pub const ORDERED_FRONT_TO_BACK: NsApplicationWindowListOptions =
+        NsApplicationWindowListOptions(1);
+}
 
-    /// Sets `AppKit.NSBezierPath.defaultMiterLimit`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultMiterLimit", set)
-    )]
-    pub fn set_default_miter_limit(platform: Platform, value: f64) {
-        let _ = value;
-        platform.never()
-    }
+/// `AppKit.NSArrayController`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSArrayController"))]
+pub struct NsArrayController {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSBezierPath.defaultFlatness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultFlatness"))]
-    pub fn default_flatness(platform: Platform) -> f64 {
-        platform.never()
-    }
-
-    /// Sets `AppKit.NSBezierPath.defaultFlatness`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultFlatness", set)
-    )]
-    pub fn set_default_flatness(platform: Platform, value: f64) {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `AppKit.NSBezierPath.defaultWindingRule`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultWindingRule"))]
-    pub fn default_winding_rule(platform: Platform) -> NsBezierPathWindingRule {
-        platform.never()
-    }
-
-    /// Sets `AppKit.NSBezierPath.defaultWindingRule`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultWindingRule", set)
-    )]
-    pub fn set_default_winding_rule(platform: Platform, value: NsBezierPathWindingRule) {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `AppKit.NSBezierPath.defaultLineCapStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultLineCapStyle")
-    )]
-    pub fn default_line_cap_style(platform: Platform) -> NsBezierPathLineCapStyle {
-        platform.never()
-    }
-
-    /// Sets `AppKit.NSBezierPath.defaultLineCapStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultLineCapStyle", set)
-    )]
-    pub fn set_default_line_cap_style(platform: Platform, value: NsBezierPathLineCapStyle) {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `AppKit.NSBezierPath.defaultLineJoinStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultLineJoinStyle")
-    )]
-    pub fn default_line_join_style(platform: Platform) -> NsBezierPathLineJoinStyle {
-        platform.never()
-    }
-
-    /// Sets `AppKit.NSBezierPath.defaultLineJoinStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultLineJoinStyle", set)
-    )]
-    pub fn set_default_line_join_style(platform: Platform, value: NsBezierPathLineJoinStyle) {
-        let _ = value;
-        platform.never()
+impl Clone for NsArrayController {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }
 
-impl NsBezierPath {
-    /// `AppKit.NSBezierPath.defaultLineWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultLineWidth"))]
-    pub fn default_line_width(platform: Platform) -> f64 {
-        platform.never()
+impl NsArrayController {
+    /// The value as a `AppKit.NSObjectController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object_controller(&self) -> NsObjectController {
+        match self.absent {}
     }
 
-    /// Sets `AppKit.NSBezierPath.defaultLineWidth`.
+    /// The value as a `AppKit.NSController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_controller(&self) -> NsController {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSArrayController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsArrayController> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsArrayController) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsArrayController {
+    /// `AppKit.NSArrayController.rearrangeObjects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rearrangeObjects()"))]
+    pub fn rearrange_objects(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSArrayController.automaticallyRearrangesObjects`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "defaultLineWidth", set)
+        rydshift_tool::apple(property = "automaticallyRearrangesObjects")
     )]
-    pub fn set_default_line_width(platform: Platform, value: f64) {
+    pub fn automatically_rearranges_objects(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSArrayController.automaticallyRearrangesObjects`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallyRearrangesObjects", set)
+    )]
+    pub fn set_automatically_rearranges_objects(&self, value: bool) {
         let _ = value;
-        platform.never()
-    }
-
-    /// `AppKit.NSBezierPath.move(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "move(to:)"))]
-    pub fn move_(&self, point: CgPoint) {
-        let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSBezierPath.line(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "line(to:)"))]
-    pub fn line(&self, point: CgPoint) {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBezierPath.curve(to:controlPoint1:controlPoint2:)`.
+    /// `AppKit.NSArrayController.automaticRearrangementKeyPaths`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "curve(to:controlPoint1:controlPoint2:)")
+        rydshift_tool::apple(property = "automaticRearrangementKeyPaths")
     )]
-    pub fn curve_to_control_point1_control_point2(
-        &self,
-        end_point: CgPoint,
-        control_point_1: CgPoint,
-        control_point_2: CgPoint,
-    ) {
-        let _ = (end_point, control_point_1, control_point_2);
+    pub fn automatic_rearrangement_key_paths(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSBezierPath.curve(to:controlPoint:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "curve(to:controlPoint:)"))]
-    pub fn curve_to_control_point(&self, end_point: CgPoint, control_point: CgPoint) {
-        let _ = (end_point, control_point);
+    /// `AppKit.NSArrayController.didChangeArrangementCriteria()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "didChangeArrangementCriteria()")
+    )]
+    pub fn did_change_arrangement_criteria(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSBezierPath.close()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
-    pub fn close(&self) {
+    /// `AppKit.NSArrayController.sortDescriptors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortDescriptors"))]
+    pub fn sort_descriptors(&self) -> Vec<NsSortDescriptor> {
         match self.absent {}
     }
 
-    /// `AppKit.NSBezierPath.removeAllPoints()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllPoints()"))]
-    pub fn remove_all_points(&self) {
+    /// Sets `AppKit.NSArrayController.sortDescriptors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortDescriptors", set))]
+    pub fn set_sort_descriptors(&self, value: &[&NsSortDescriptor]) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSBezierPath.relativeMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "relativeMove(to:)"))]
-    pub fn relative_move(&self, point: CgPoint) {
-        let _ = point;
+    /// `AppKit.NSArrayController.filterPredicate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filterPredicate"))]
+    pub fn filter_predicate(&self) -> Option<NsPredicate> {
         match self.absent {}
     }
 
-    /// `AppKit.NSBezierPath.relativeLine(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "relativeLine(to:)"))]
-    pub fn relative_line(&self, point: CgPoint) {
-        let _ = point;
+    /// Sets `AppKit.NSArrayController.filterPredicate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filterPredicate", set))]
+    pub fn set_filter_predicate(&self, value: Option<&NsPredicate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSArrayController.clearsFilterPredicateOnInsertion`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "clearsFilterPredicateOnInsertion")
+    )]
+    pub fn clears_filter_predicate_on_insertion(&self) -> bool {
         match self.absent {}
     }
 }

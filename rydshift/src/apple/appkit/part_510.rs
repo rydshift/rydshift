@@ -3,220 +3,180 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindowTab {
-    /// `AppKit.NSWindowTab.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> Option<String> {
+impl NsView {
+    /// `AppKit.NSView.didUpdateTrackingAreasNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didUpdateTrackingAreasNotification")
+    )]
+    pub fn did_update_tracking_areas_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSView.addLayoutGuide(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addLayoutGuide(_:)"))]
+    pub fn add_layout_guide(&self, guide: &NsLayoutGuide) {
+        let _ = guide;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindowTab.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: Option<&str>) {
-        let _ = value;
+    /// `AppKit.NSView.removeLayoutGuide(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeLayoutGuide(_:)"))]
+    pub fn remove_layout_guide(&self, guide: &NsLayoutGuide) {
+        let _ = guide;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowTab.attributedTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedTitle"))]
-    pub fn attributed_title(&self) -> Option<NsAttributedString> {
+    /// `AppKit.NSView.layoutGuides`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutGuides"))]
+    pub fn layout_guides(&self) -> Vec<NsLayoutGuide> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindowTab.attributedTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedTitle", set))]
-    pub fn set_attributed_title(&self, value: Option<&NsAttributedString>) {
-        let _ = value;
+    /// `AppKit.NSView.rulerView(_:shouldMove:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldMove:)"))]
+    pub fn ruler_view_should_move(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
+        let _ = (ruler, marker);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowTab.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip"))]
-    pub fn tool_tip(&self) -> Option<String> {
+    /// `AppKit.NSView.rulerView(_:willMove:toLocation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "rulerView(_:willMove:toLocation:)")
+    )]
+    pub fn ruler_view_will_move_to_location(
+        &self,
+        ruler: &NsRulerView,
+        marker: &NsRulerMarker,
+        location: f64,
+    ) -> f64 {
+        let _ = (ruler, marker, location);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindowTab.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip", set))]
-    pub fn set_tool_tip(&self, value: Option<&str>) {
-        let _ = value;
+    /// `AppKit.NSView.rulerView(_:didMove:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didMove:)"))]
+    pub fn ruler_view_did_move(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
+        let _ = (ruler, marker);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowTab.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
-    pub fn accessory_view(&self) -> Option<NsView> {
+    /// `AppKit.NSView.rulerView(_:shouldRemove:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldRemove:)"))]
+    pub fn ruler_view_should_remove(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
+        let _ = (ruler, marker);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindowTab.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
-    pub fn set_accessory_view(&self, value: Option<&NsView>) {
-        let _ = value;
+    /// `AppKit.NSView.rulerView(_:didRemove:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didRemove:)"))]
+    pub fn ruler_view_did_remove(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
+        let _ = (ruler, marker);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowTab.init()`.
+    /// `AppKit.NSView.rulerView(_:shouldAdd:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldAdd:)"))]
+    pub fn ruler_view_should_add(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
+        let _ = (ruler, marker);
+        match self.absent {}
+    }
+}
+
+impl NsView {
+    /// `AppKit.NSView.rulerView(_:willAdd:atLocation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "rulerView(_:willAdd:atLocation:)")
+    )]
+    pub fn ruler_view_will_add_at_location(
+        &self,
+        ruler: &NsRulerView,
+        marker: &NsRulerMarker,
+        location: f64,
+    ) -> f64 {
+        let _ = (ruler, marker, location);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.rulerView(_:didAdd:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didAdd:)"))]
+    pub fn ruler_view_did_add(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
+        let _ = (ruler, marker);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.rulerView(_:handleMouseDownWith:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "rulerView(_:handleMouseDownWith:)")
+    )]
+    pub fn ruler_view_handle_mouse_down_with(&self, ruler: &NsRulerView, event: &NsEvent) {
+        let _ = (ruler, event);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.rulerView(_:willSetClientView:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "rulerView(_:willSetClientView:)")
+    )]
+    pub fn ruler_view_will_set_client_view(&self, ruler: &NsRulerView, new_client: &NsView) {
+        let _ = (ruler, new_client);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.rulerView(_:locationFor:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:locationFor:)"))]
+    pub fn ruler_view_location_for(&self, ruler: &NsRulerView, point: CgPoint) -> f64 {
+        let _ = (ruler, point);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.rulerView(_:pointForLocation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "rulerView(_:pointForLocation:)")
+    )]
+    pub fn ruler_view_point_for_location(&self, ruler: &NsRulerView, point: f64) -> CgPoint {
+        let _ = (ruler, point);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsWindowTab {
-        platform.never()
+    pub fn new(main: MainThread) -> NsView {
+        main.never()
     }
-}
 
-/// `AppKit.NSWindowTabGroup`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSWindowTabGroup"))]
-pub struct NsWindowTabGroup {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsWindowTabGroup {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsWindowTabGroup {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSView.accessibilityLayoutPoint(forScreenPoint:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityLayoutPoint(forScreenPoint:)")
+    )]
+    pub fn accessibility_layout_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSWindowTabGroup`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsWindowTabGroup> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsWindowTabGroup) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsWindowTabGroup {
-    /// `AppKit.NSWindowTabGroup.windows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windows"))]
-    pub fn windows(&self) -> Vec<NsWindow> {
+    /// `AppKit.NSView.accessibilityLayoutSize(forScreenSize:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityLayoutSize(forScreenSize:)")
+    )]
+    pub fn accessibility_layout_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowTabGroup.isOverviewVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOverviewVisible"))]
-    pub fn is_overview_visible(&self) -> bool {
+    /// `AppKit.NSView.accessibilityScreenPoint(forLayoutPoint:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityScreenPoint(forLayoutPoint:)")
+    )]
+    pub fn accessibility_screen_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
         match self.absent {}
     }
-
-    /// Sets `AppKit.NSWindowTabGroup.isOverviewVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOverviewVisible", set))]
-    pub fn set_is_overview_visible(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowTabGroup.isTabBarVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTabBarVisible"))]
-    pub fn is_tab_bar_visible(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowTabGroup.selectedWindow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedWindow"))]
-    pub fn selected_window(&self) -> Option<NsWindow> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindowTabGroup.selectedWindow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedWindow", set))]
-    pub fn set_selected_window(&self, value: Option<&NsWindow>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowTabGroup.addWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addWindow(_:)"))]
-    pub fn add_window(&self, window: &NsWindow) {
-        let _ = window;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowTabGroup.insertWindow(_:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertWindow(_:at:)"))]
-    pub fn insert_window(&self, window: &NsWindow, index: isize) {
-        let _ = (window, index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowTabGroup.removeWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeWindow(_:)"))]
-    pub fn remove_window(&self, window: &NsWindow) {
-        let _ = window;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowTabGroup.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsWindowTabGroup {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSWindow.TabbingMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSWindow.TabbingMode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsWindowTabbingMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "preferred"))]
-    Preferred,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "disallowed"))]
-    Disallowed,
-}
-
-/// `AppKit.NSWindow.TitleVisibility`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSWindow.TitleVisibility")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsWindowTitleVisibility {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "visible"))]
-    Visible,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "hidden"))]
-    Hidden,
-}
-
-/// `AppKit.NSWindow.ToolbarStyle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSWindow.ToolbarStyle"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsWindowToolbarStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "expanded"))]
-    Expanded,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "preference"))]
-    Preference,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unified"))]
-    Unified,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unifiedCompact"))]
-    UnifiedCompact,
-}
-
-/// `AppKit.NSWindow.UserTabbingPreference`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSWindow.UserTabbingPreference")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsWindowUserTabbingPreference {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "manual"))]
-    Manual,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "always"))]
-    Always,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "inFullScreen"))]
-    InFullScreen,
 }

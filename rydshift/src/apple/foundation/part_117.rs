@@ -3,225 +3,151 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCalendar {
-    /// Sets `Foundation.NSCalendar.firstWeekday`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstWeekday", set))]
-    pub fn set_first_weekday(&self, value: isize) {
+impl NsBundleResourceRequest {
+    /// `Foundation.NSBundleResourceRequest.loadingPriority`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "loadingPriority",
+            available = "iOS 18.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn loading_priority(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSBundleResourceRequest.loadingPriority`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "loadingPriority",
+            set,
+            available = "iOS 18.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_loading_priority(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSCalendar.minimumDaysInFirstWeek`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumDaysInFirstWeek"))]
-    pub fn minimum_days_in_first_week(&self) -> isize {
+    /// `Foundation.NSBundleResourceRequest.bundle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "bundle", available = "iOS 18.0, macCatalyst 18.0")
+    )]
+    pub fn bundle(&self) -> Bundle {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSCalendar.minimumDaysInFirstWeek`.
+    /// `Foundation.NSBundleResourceRequest.conditionallyBeginAccessingResources(completionHandler:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "minimumDaysInFirstWeek", set)
+        rydshift_tool::apple(
+            method = "conditionallyBeginAccessingResources(completionHandler:)",
+            available = "iOS 18.0, macCatalyst 18.0",
+            callback = "hopped"
+        )
     )]
-    pub fn set_minimum_days_in_first_week(&self, value: isize) {
+    pub fn conditionally_begin_accessing_resources(
+        &self,
+        completion_handler: Box<dyn FnMut(bool)>,
+    ) {
+        let _ = completion_handler;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSBundleResourceRequest.endAccessingResources()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "endAccessingResources()",
+            available = "iOS 18.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn end_accessing_resources(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSBundleResourceRequest.progress`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "progress", available = "iOS 18.0, macCatalyst 18.0")
+    )]
+    pub fn progress(&self) -> Progress {
+        match self.absent {}
+    }
+}
+
+/// `any Foundation.NSCacheDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "Foundation.NSCacheDelegate")
+)]
+pub struct AnyNsCacheDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsCacheDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsCacheDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsCacheDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsCacheDelegate {
+    /// An object that conforms to `Foundation.NSCacheDelegate` by `value`'s impl of `NsCacheDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsCacheDelegate>(main: MainThread, value: T) -> AnyNsCacheDelegate {
         let _ = value;
-        match self.absent {}
+        main.never()
     }
+}
 
-    /// `Foundation.NSCalendar.eraSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "eraSymbols"))]
-    pub fn era_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
+/// `Foundation.NSCacheDelegate`, which a type conforms to through an adapter: `AnyNsCacheDelegate::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "Foundation.NSCacheDelegate"))]
+pub trait NsCacheDelegate: Sized + 'static {}
 
-    /// `Foundation.NSCalendar.longEraSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "longEraSymbols"))]
-    pub fn long_era_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
+/// `Foundation.NSCalendar`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSCalendar"))]
+pub struct NsCalendar {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.NSCalendar.monthSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "monthSymbols"))]
-    pub fn month_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.shortMonthSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shortMonthSymbols"))]
-    pub fn short_month_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.veryShortMonthSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "veryShortMonthSymbols"))]
-    pub fn very_short_month_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.standaloneMonthSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standaloneMonthSymbols"))]
-    pub fn standalone_month_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.shortStandaloneMonthSymbols`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "shortStandaloneMonthSymbols")
-    )]
-    pub fn short_standalone_month_symbols(&self) -> Vec<String> {
+impl Clone for NsCalendar {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl NsCalendar {
-    /// `Foundation.NSCalendar.veryShortStandaloneMonthSymbols`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "veryShortStandaloneMonthSymbols")
-    )]
-    pub fn very_short_standalone_month_symbols(&self) -> Vec<String> {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.NSCalendar.weekdaySymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekdaySymbols"))]
-    pub fn weekday_symbols(&self) -> Vec<String> {
-        match self.absent {}
+    /// The value, where `object` is a `Foundation.NSCalendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsCalendar> {
+        let _ = object;
+        None
     }
 
-    /// `Foundation.NSCalendar.shortWeekdaySymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shortWeekdaySymbols"))]
-    pub fn short_weekday_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.veryShortWeekdaySymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "veryShortWeekdaySymbols"))]
-    pub fn very_short_weekday_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.standaloneWeekdaySymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standaloneWeekdaySymbols"))]
-    pub fn standalone_weekday_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.shortStandaloneWeekdaySymbols`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "shortStandaloneWeekdaySymbols")
-    )]
-    pub fn short_standalone_weekday_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.veryShortStandaloneWeekdaySymbols`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "veryShortStandaloneWeekdaySymbols")
-    )]
-    pub fn very_short_standalone_weekday_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.quarterSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "quarterSymbols"))]
-    pub fn quarter_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.shortQuarterSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shortQuarterSymbols"))]
-    pub fn short_quarter_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.standaloneQuarterSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standaloneQuarterSymbols"))]
-    pub fn standalone_quarter_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-}
-
-impl NsCalendar {
-    /// `Foundation.NSCalendar.shortStandaloneQuarterSymbols`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "shortStandaloneQuarterSymbols")
-    )]
-    pub fn short_standalone_quarter_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.amSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "amSymbol"))]
-    pub fn am_symbol(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.pmSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pmSymbol"))]
-    pub fn pm_symbol(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.minimumRange(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "minimumRange(of:)"))]
-    pub fn minimum_range(&self, unit: NsCalendarUnit) -> NsRange {
-        let _ = unit;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.maximumRange(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "maximumRange(of:)"))]
-    pub fn maximum_range(&self, unit: NsCalendarUnit) -> NsRange {
-        let _ = unit;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.range(of:in:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(of:in:for:)"))]
-    pub fn range(&self, smaller: NsCalendarUnit, larger: NsCalendarUnit, date: &Date) -> NsRange {
-        let _ = (smaller, larger, date);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.ordinality(of:in:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ordinality(of:in:for:)"))]
-    pub fn ordinality(
-        &self,
-        smaller: NsCalendarUnit,
-        larger: NsCalendarUnit,
-        date: &Date,
-    ) -> isize {
-        let _ = (smaller, larger, date);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.date(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "date(from:)"))]
-    pub fn date_from(&self, comps: &DateComponents) -> Option<Date> {
-        let _ = comps;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.components(_:from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "components(_:from:)"))]
-    pub fn components_from(&self, unit_flags: NsCalendarUnit, date: &Date) -> DateComponents {
-        let _ = (unit_flags, date);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.date(byAdding:to:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "date(byAdding:to:options:)"))]
-    pub fn date_by_adding_to_options(
-        &self,
-        comps: &DateComponents,
-        date: &Date,
-        opts: NsCalendarOptions,
-    ) -> Option<Date> {
-        let _ = (comps, date, opts);
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsCalendar) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

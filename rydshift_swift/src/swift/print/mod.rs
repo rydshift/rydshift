@@ -182,6 +182,29 @@ impl Printer {
                 self.members(members);
                 self.line("}");
             }
+            Declaration::Class {
+                name,
+                superclass,
+                conforms,
+                members,
+            } => {
+                let inherited: Vec<String> = std::iter::once(superclass)
+                    .chain(conforms)
+                    .map(type_text)
+                    .collect();
+                self.line(&format!(
+                    "{isolated}public final class {}: {} {{",
+                    identifier(name),
+                    inherited.join(", ")
+                ));
+                self.members(members);
+                self.line("}");
+            }
+            Declaration::Deinit(body) => {
+                self.line("isolated deinit {");
+                self.block(body);
+                self.line("}");
+            }
             Declaration::Initializer { params, body } => {
                 let params: Vec<String> = params.iter().map(param_text).collect();
                 self.line(&format!("public init({}) {{", params.join(", ")));

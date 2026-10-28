@@ -3,183 +3,226 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsController {
-    /// `AppKit.NSController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsController {
-        platform.never()
-    }
-
-    /// `AppKit.NSController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsController> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSController.discardEditing()`.
+impl NsColorPickerTouchBarItem {
+    /// `AppKit.NSColorPickerTouchBarItem.colorPicker(withIdentifier:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "discardEditing()", main_actor)
+        rydshift_tool::apple(static_method = "colorPicker(withIdentifier:)")
     )]
-    pub fn discard_editing(&self, main: MainThread) {
+    pub fn color_picker_with_identifier(
+        main: MainThread,
+        identifier: &NsTouchBarItemIdentifier,
+    ) -> NsColorPickerTouchBarItem {
+        let _ = identifier;
         main.never()
     }
 
-    /// `AppKit.NSController.commitEditing()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "commitEditing()", main_actor))]
-    pub fn commit_editing(&self, main: MainThread) -> bool {
+    /// `AppKit.NSColorPickerTouchBarItem.textColorPicker(withIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "textColorPicker(withIdentifier:)")
+    )]
+    pub fn text_color_picker(
+        main: MainThread,
+        identifier: &NsTouchBarItemIdentifier,
+    ) -> NsColorPickerTouchBarItem {
+        let _ = identifier;
         main.never()
     }
 
-    /// `AppKit.NSController.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
-    pub fn is_editing(&self) -> bool {
+    /// `AppKit.NSColorPickerTouchBarItem.strokeColorPicker(withIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "strokeColorPicker(withIdentifier:)")
+    )]
+    pub fn stroke_color_picker(
+        main: MainThread,
+        identifier: &NsTouchBarItemIdentifier,
+    ) -> NsColorPickerTouchBarItem {
+        let _ = identifier;
+        main.never()
+    }
+
+    /// `AppKit.NSColorPickerTouchBarItem.colorPicker(withIdentifier:buttonImage:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "colorPicker(withIdentifier:buttonImage:)")
+    )]
+    pub fn color_picker_with_identifier_button_image(
+        main: MainThread,
+        identifier: &NsTouchBarItemIdentifier,
+        image: &NsImage,
+    ) -> NsColorPickerTouchBarItem {
+        let _ = (identifier, image);
+        main.never()
+    }
+
+    /// `AppKit.NSColorPickerTouchBarItem.color`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
+    pub fn color(&self) -> NsColor {
         match self.absent {}
     }
 
-    /// `AppKit.NSController.commitEditingWithoutPresentingError()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "commitEditingWithoutPresentingError()", throws, main_actor)
-    )]
-    pub fn commit_editing_without_presenting_error(&self, main: MainThread) -> Result<(), Error> {
-        main.never()
+    /// Sets `AppKit.NSColorPickerTouchBarItem.color`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
+    pub fn set_color(&self, value: &NsColor) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSController.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+    /// `AppKit.NSColorPickerTouchBarItem.showsAlpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsAlpha"))]
+    pub fn shows_alpha(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSColorPickerTouchBarItem.showsAlpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsAlpha", set))]
+    pub fn set_shows_alpha(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColorPickerTouchBarItem.allowedColorSpaces`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedColorSpaces"))]
+    pub fn allowed_color_spaces(&self) -> Option<Vec<NsColorSpace>> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSColorPickerTouchBarItem.allowedColorSpaces`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedColorSpaces", set))]
+    pub fn set_allowed_color_spaces(&self, value: Option<&[&NsColorSpace]>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-/// `AppKit.NSCursor`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSCursor"))]
-pub struct NsCursor {
+impl NsColorPickerTouchBarItem {
+    /// `AppKit.NSColorPickerTouchBarItem.colorList`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorList"))]
+    pub fn color_list(&self) -> Option<NsColorList> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSColorPickerTouchBarItem.colorList`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorList", set))]
+    pub fn set_color_list(&self, value: Option<&NsColorList>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColorPickerTouchBarItem.customizationLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel"))]
+    pub fn customization_label(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSColorPickerTouchBarItem.customizationLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel", set))]
+    pub fn set_customization_label(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColorPickerTouchBarItem.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
+    pub fn is_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSColorPickerTouchBarItem.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
+    pub fn set_is_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColorPickerTouchBarItem.init(identifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
+    pub fn with_identifier(
+        main: MainThread,
+        identifier: &NsTouchBarItemIdentifier,
+    ) -> NsColorPickerTouchBarItem {
+        let _ = identifier;
+        main.never()
+    }
+
+    /// `AppKit.NSColorPickerTouchBarItem.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsColorPickerTouchBarItem> {
+        let _ = coder;
+        main.never()
+    }
+}
+
+/// `any AppKit.NSColorPickingCustom`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSColorPickingCustom")
+)]
+pub struct AnyNsColorPickingCustom {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsCursor {
+impl Clone for AnyNsColorPickingCustom {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsCursor {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSCursor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCursor> {
-        let _ = object;
-        None
-    }
-
+impl AnyNsColorPickingCustom {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCursor) -> bool {
+    pub fn identical(&self, other: &AnyNsColorPickingCustom) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsCursor {
-    /// `AppKit.NSCursor.columnResize(directions:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "columnResize(directions:)")
-    )]
-    pub fn column_resize_directions(
-        platform: Platform,
-        directions: &NsHorizontalDirectionSet,
-    ) -> NsCursor {
-        let _ = directions;
-        platform.never()
-    }
+/// `any AppKit.NSColorPickingDefault`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSColorPickingDefault")
+)]
+pub struct AnyNsColorPickingDefault {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSCursor.rowResize(directions:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "rowResize(directions:)")
-    )]
-    pub fn row_resize_directions(
-        platform: Platform,
-        directions: &NsVerticalDirectionSet,
-    ) -> NsCursor {
-        let _ = directions;
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.frameResize(position:directions:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "frameResize(position:directions:)")
-    )]
-    pub fn frame_resize(
-        platform: Platform,
-        position: NsCursorFrameResizePosition,
-        directions: &NsCursorFrameResizeDirectionSet,
-    ) -> NsCursor {
-        let _ = (position, directions);
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.init(image:hotSpot:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(image:hotSpot:)"))]
-    pub fn with_image_hot_spot(
-        platform: Platform,
-        new_image: &NsImage,
-        point: CgPoint,
-    ) -> NsCursor {
-        let _ = (new_image, point);
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> NsCursor {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> NsImage {
+impl Clone for AnyNsColorPickingDefault {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `AppKit.NSCursor.hotSpot`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hotSpot"))]
-    pub fn hot_spot(&self) -> CgPoint {
+impl AnyNsColorPickingDefault {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsColorPickingDefault) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `AppKit.NSCursor.hide()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "hide()"))]
-    pub fn hide(platform: Platform) {
-        platform.never()
-    }
+/// `AppKit.NSColorRenderingIntent`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSColorRenderingIntent"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsColorRenderingIntent(pub isize);
 
-    /// `AppKit.NSCursor.unhide()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "unhide()"))]
-    pub fn unhide(platform: Platform) {
-        platform.never()
-    }
+impl NsColorRenderingIntent {
+    /// `AppKit.NSColorRenderingIntent.default`.
+    pub const DEFAULT: NsColorRenderingIntent = NsColorRenderingIntent(0);
 
-    /// `AppKit.NSCursor.setHiddenUntilMouseMoves(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "setHiddenUntilMouseMoves(_:)")
-    )]
-    pub fn set_hidden_until_mouse_moves(platform: Platform, flag: bool) {
-        let _ = flag;
-        platform.never()
-    }
+    /// `AppKit.NSColorRenderingIntent.absoluteColorimetric`.
+    pub const ABSOLUTE_COLORIMETRIC: NsColorRenderingIntent = NsColorRenderingIntent(1);
+
+    /// `AppKit.NSColorRenderingIntent.relativeColorimetric`.
+    pub const RELATIVE_COLORIMETRIC: NsColorRenderingIntent = NsColorRenderingIntent(2);
+
+    /// `AppKit.NSColorRenderingIntent.perceptual`.
+    pub const PERCEPTUAL: NsColorRenderingIntent = NsColorRenderingIntent(3);
+
+    /// `AppKit.NSColorRenderingIntent.saturation`.
+    pub const SATURATION: NsColorRenderingIntent = NsColorRenderingIntent(4);
 }

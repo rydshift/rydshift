@@ -147,3 +147,8 @@ impl CgpdfTagProperty {
         platform.never()
     }
 }
+
+/// `CoreGraphics.CGPDFTagType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "CoreGraphics.CGPDFTagType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct CgpdfTagType(pub i32);

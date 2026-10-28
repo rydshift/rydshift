@@ -3,163 +3,188 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsFontWidth {
-    /// `AppKit.NSFont.Width.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: f64) -> NsFontWidth {
-        let _ = raw_value;
+impl NsEventSpecialKey {
+    /// `AppKit.NSEvent.SpecialKey.f15`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f15"))]
+    pub fn f15(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSFont.Width.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: f64) -> NsFontWidth {
-        let _ = raw_value;
+    /// `AppKit.NSEvent.SpecialKey.f16`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f16"))]
+    pub fn f16(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSFont.Width.compressed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "compressed"))]
-    pub fn compressed(platform: Platform) -> NsFontWidth {
+    /// `AppKit.NSEvent.SpecialKey.f17`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f17"))]
+    pub fn f17(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSFont.Width.condensed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "condensed"))]
-    pub fn condensed(platform: Platform) -> NsFontWidth {
+    /// `AppKit.NSEvent.SpecialKey.f18`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f18"))]
+    pub fn f18(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSFont.Width.standard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "standard"))]
-    pub fn standard(platform: Platform) -> NsFontWidth {
+    /// `AppKit.NSEvent.SpecialKey.f19`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f19"))]
+    pub fn f19(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSFont.Width.expanded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "expanded"))]
-    pub fn expanded(platform: Platform) -> NsFontWidth {
+    /// `AppKit.NSEvent.SpecialKey.f20`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f20"))]
+    pub fn f20(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f21`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f21"))]
+    pub fn f21(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f22`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f22"))]
+    pub fn f22(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f23`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f23"))]
+    pub fn f23(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f24`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f24"))]
+    pub fn f24(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 }
 
-/// `AppKit.NSFormCell`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSFormCell", main_actor)
-)]
-pub struct NsFormCell {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
+impl NsEventSpecialKey {
+    /// `AppKit.NSEvent.SpecialKey.f25`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f25"))]
+    pub fn f25(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
 
-impl Clone for NsFormCell {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.f26`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f26"))]
+    pub fn f26(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f27`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f27"))]
+    pub fn f27(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f28`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f28"))]
+    pub fn f28(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f29`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f29"))]
+    pub fn f29(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f30`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f30"))]
+    pub fn f30(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f31`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f31"))]
+    pub fn f31(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f32`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f32"))]
+    pub fn f32(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f33`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f33"))]
+    pub fn f33(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f34`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f34"))]
+    pub fn f34(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 }
 
-impl NsFormCell {
-    /// The value as a `AppKit.NSActionCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_action_cell(&self) -> NsActionCell {
-        match self.absent {}
+impl NsEventSpecialKey {
+    /// `AppKit.NSEvent.SpecialKey.f35`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f35"))]
+    pub fn f35(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// The value as a `AppKit.NSCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_cell(&self) -> NsCell {
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.insert`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "insert"))]
+    pub fn insert(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.deleteForward`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "deleteForward"))]
+    pub fn delete_forward(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// The value, where `object` is a `AppKit.NSFormCell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsFormCell> {
-        let _ = object;
-        None
+    /// `AppKit.NSEvent.SpecialKey.home`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "home"))]
+    pub fn home(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsFormCell) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsFormCell {
-    /// `AppKit.NSFormCell.init(textCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
-    pub fn with_text_cell(main: MainThread, string: Option<&str>) -> NsFormCell {
-        let _ = string;
-        main.never()
+    /// `AppKit.NSEvent.SpecialKey.begin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "begin"))]
+    pub fn begin(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// `AppKit.NSFormCell.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsFormCell {
-        let _ = coder;
-        main.never()
+    /// `AppKit.NSEvent.SpecialKey.end`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "end"))]
+    pub fn end(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// `AppKit.NSFormCell.titleWidth(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "titleWidth(_:)"))]
-    pub fn title_width_cg_size(&self, size: CgSize) -> f64 {
-        let _ = size;
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.pageUp`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pageUp"))]
+    pub fn page_up(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// `AppKit.NSFormCell.titleWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleWidth"))]
-    pub fn title_width(&self) -> f64 {
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.pageDown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pageDown"))]
+    pub fn page_down(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSFormCell.titleWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleWidth", set))]
-    pub fn set_title_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.printScreen`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "printScreen"))]
+    pub fn print_screen(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// `AppKit.NSFormCell.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSFormCell.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFormCell.titleFont`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleFont"))]
-    pub fn title_font(&self) -> NsFont {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSFormCell.titleFont`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleFont", set))]
-    pub fn set_title_font(&self, value: &NsFont) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFormCell.isOpaque`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque"))]
-    pub fn is_opaque(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.scrollLock`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "scrollLock"))]
+    pub fn scroll_lock(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 }

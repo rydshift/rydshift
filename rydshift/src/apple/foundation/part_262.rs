@@ -3,203 +3,205 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl RunLoop {
-    /// `Foundation.RunLoop.now`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "now"))]
-    pub fn now(&self) -> RunLoopSchedulerTimeType {
+impl ProcessInfo {
+    /// `Foundation.ProcessInfo.userName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "userName", available = "macOS 15.0")
+    )]
+    pub fn user_name(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.RunLoop.minimumTolerance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumTolerance"))]
-    pub fn minimum_tolerance(&self) -> RunLoopSchedulerTimeTypeStride {
+    /// `Foundation.ProcessInfo.fullUserName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "fullUserName", available = "macOS 15.0")
+    )]
+    pub fn full_user_name(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.RunLoop.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> RunLoop {
+    /// `Foundation.ProcessInfo.thermalState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "thermalState"))]
+    pub fn thermal_state(&self) -> ProcessInfoThermalState {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.isLowPowerModeEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLowPowerModeEnabled"))]
+    pub fn is_low_power_mode_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.isMacCatalystApp`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMacCatalystApp"))]
+    pub fn is_mac_catalyst_app(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.isiOSAppOnMac`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isiOSAppOnMac"))]
+    pub fn isi_os_app_on_mac(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.isiOSAppOnVision`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "isiOSAppOnVision",
+            available = "macOS 26.1, iOS 26.1, macCatalyst 26.1"
+        )
+    )]
+    pub fn isi_os_app_on_vision(&self, since: Since26_1) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.thermalStateDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "thermalStateDidChangeNotification")
+    )]
+    pub fn thermal_state_did_change_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `Foundation.RunLoop.main`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "main"))]
-    pub fn main(platform: Platform) -> RunLoop {
-        platform.never()
-    }
-
-    /// `Foundation.RunLoop.currentMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentMode"))]
-    pub fn current_mode(&self) -> Option<RunLoopMode> {
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.add(_:forMode:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "add(_:forMode:)"))]
-    pub fn add_for_mode_timer(&self, timer: &Timer, mode: &RunLoopMode) {
-        let _ = (timer, mode);
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.add(_:forMode:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "add(_:forMode:)"))]
-    pub fn add_for_mode_port(&self, a_port: &Port, mode: &RunLoopMode) {
-        let _ = (a_port, mode);
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.remove(_:forMode:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:forMode:)"))]
-    pub fn remove(&self, a_port: &Port, mode: &RunLoopMode) {
-        let _ = (a_port, mode);
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.limitDate(forMode:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "limitDate(forMode:)"))]
-    pub fn limit_date(&self, mode: &RunLoopMode) -> Option<Date> {
-        let _ = mode;
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.acceptInput(forMode:before:)`.
+    /// `Foundation.ProcessInfo.performExpiringActivity(withReason:using:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "acceptInput(forMode:before:)")
+        rydshift_tool::apple(
+            method = "performExpiringActivity(withReason:using:)",
+            available = "iOS 18.0, macCatalyst 18.0",
+            callback = "hopped"
+        )
     )]
-    pub fn accept_input(&self, mode: &RunLoopMode, limit_date: &Date) {
-        let _ = (mode, limit_date);
-        match self.absent {}
-    }
-}
-
-impl RunLoop {
-    /// `Foundation.RunLoop.run()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "run()"))]
-    pub fn run(&self) {
+    pub fn perform_expiring_activity(&self, reason: &str, block: Box<dyn FnMut(bool)>) {
+        let _ = (reason, block);
         match self.absent {}
     }
 
-    /// `Foundation.RunLoop.run(until:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "run(until:)"))]
-    pub fn run_until(&self, limit_date: &Date) {
-        let _ = limit_date;
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.run(mode:before:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "run(mode:before:)"))]
-    pub fn run_mode_before(&self, mode: &RunLoopMode, limit_date: &Date) -> bool {
-        let _ = (mode, limit_date);
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.perform(inModes:block:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "perform(inModes:block:)", callback = "hopped")
-    )]
-    pub fn perform_in_modes_block(&self, modes: &[&RunLoopMode], block: Box<dyn FnMut()>) {
-        let _ = (modes, block);
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.perform(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "perform(_:)", callback = "hopped")
-    )]
-    pub fn perform(&self, block: Box<dyn FnMut()>) {
-        let _ = block;
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.cancelPerformSelectors(withTarget:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "cancelPerformSelectors(withTarget:)")
-    )]
-    pub fn cancel_perform_selectors(&self, target: &NsObject) {
-        let _ = target;
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.init()`.
+    /// `Foundation.ProcessInfo.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> RunLoop {
+    pub fn new(platform: Platform) -> ProcessInfo {
         platform.never()
     }
 }
 
-/// `Foundation.RunLoop.Mode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.RunLoop.Mode"))]
-pub struct RunLoopMode {
+/// `Foundation.ProcessInfo.ActivityOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.ProcessInfo.ActivityOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct ProcessInfoActivityOptions(pub u64);
+
+impl std::ops::BitOr for ProcessInfoActivityOptions {
+    type Output = ProcessInfoActivityOptions;
+
+    fn bitor(self, other: ProcessInfoActivityOptions) -> ProcessInfoActivityOptions {
+        ProcessInfoActivityOptions(self.0 | other.0)
+    }
+}
+
+impl ProcessInfoActivityOptions {
+    /// `Foundation.ProcessInfo.ActivityOptions.idleDisplaySleepDisabled`.
+    pub const IDLE_DISPLAY_SLEEP_DISABLED: ProcessInfoActivityOptions =
+        ProcessInfoActivityOptions(1099511627776);
+
+    /// `Foundation.ProcessInfo.ActivityOptions.idleSystemSleepDisabled`.
+    pub const IDLE_SYSTEM_SLEEP_DISABLED: ProcessInfoActivityOptions =
+        ProcessInfoActivityOptions(1048576);
+
+    /// `Foundation.ProcessInfo.ActivityOptions.suddenTerminationDisabled`.
+    pub const SUDDEN_TERMINATION_DISABLED: ProcessInfoActivityOptions =
+        ProcessInfoActivityOptions(16384);
+
+    /// `Foundation.ProcessInfo.ActivityOptions.automaticTerminationDisabled`.
+    pub const AUTOMATIC_TERMINATION_DISABLED: ProcessInfoActivityOptions =
+        ProcessInfoActivityOptions(32768);
+
+    /// `Foundation.ProcessInfo.ActivityOptions.animationTrackingEnabled`.
+    pub const ANIMATION_TRACKING_ENABLED: ProcessInfoActivityOptions =
+        ProcessInfoActivityOptions(35184372088832);
+
+    /// `Foundation.ProcessInfo.ActivityOptions.trackingEnabled`.
+    pub const TRACKING_ENABLED: ProcessInfoActivityOptions =
+        ProcessInfoActivityOptions(70368744177664);
+
+    /// `Foundation.ProcessInfo.ActivityOptions.userInitiated`.
+    pub const USER_INITIATED: ProcessInfoActivityOptions = ProcessInfoActivityOptions(16777215);
+
+    /// `Foundation.ProcessInfo.ActivityOptions.userInitiatedAllowingIdleSystemSleep`.
+    pub const USER_INITIATED_ALLOWING_IDLE_SYSTEM_SLEEP: ProcessInfoActivityOptions =
+        ProcessInfoActivityOptions(15728639);
+
+    /// `Foundation.ProcessInfo.ActivityOptions.background`.
+    pub const BACKGROUND: ProcessInfoActivityOptions = ProcessInfoActivityOptions(255);
+
+    /// `Foundation.ProcessInfo.ActivityOptions.latencyCritical`.
+    pub const LATENCY_CRITICAL: ProcessInfoActivityOptions =
+        ProcessInfoActivityOptions(1095216660480);
+
+    /// `Foundation.ProcessInfo.ActivityOptions.userInteractive`.
+    pub const USER_INTERACTIVE: ProcessInfoActivityOptions =
+        ProcessInfoActivityOptions(1095233437695);
+}
+
+/// `Foundation.ProcessInfo.ThermalState`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.ProcessInfo.ThermalState")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct ProcessInfoThermalState(pub isize);
+
+impl ProcessInfoThermalState {
+    /// `Foundation.ProcessInfo.ThermalState.nominal`.
+    pub const NOMINAL: ProcessInfoThermalState = ProcessInfoThermalState(0);
+
+    /// `Foundation.ProcessInfo.ThermalState.fair`.
+    pub const FAIR: ProcessInfoThermalState = ProcessInfoThermalState(1);
+
+    /// `Foundation.ProcessInfo.ThermalState.serious`.
+    pub const SERIOUS: ProcessInfoThermalState = ProcessInfoThermalState(2);
+
+    /// `Foundation.ProcessInfo.ThermalState.critical`.
+    pub const CRITICAL: ProcessInfoThermalState = ProcessInfoThermalState(3);
+}
+
+/// `Foundation.Progress`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Progress"))]
+pub struct Progress {
     pub(crate) absent: Absent,
 }
 
-impl Clone for RunLoopMode {
+impl Clone for Progress {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl RunLoopMode {
-    /// `Foundation.RunLoop.Mode.default`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
-    pub fn default(platform: Platform) -> RunLoopMode {
-        platform.never()
-    }
-
-    /// `Foundation.RunLoop.Mode.common`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "common"))]
-    pub fn common(platform: Platform) -> RunLoopMode {
-        platform.never()
-    }
-
-    /// `Foundation.RunLoop.Mode.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> RunLoopMode {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `Foundation.RunLoop.Mode.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> RunLoopMode {
-        let _ = raw_value;
-        platform.never()
-    }
-}
-
-/// `Foundation.RunLoop.SchedulerOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.RunLoop.SchedulerOptions")
-)]
-pub struct RunLoopSchedulerOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for RunLoopSchedulerOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl Progress {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
-}
 
-/// `Foundation.RunLoop.SchedulerTimeType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.RunLoop.SchedulerTimeType")
-)]
-pub struct RunLoopSchedulerTimeType {
-    pub(crate) absent: Absent,
-}
+    /// The value, where `object` is a `Foundation.Progress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<Progress> {
+        let _ = object;
+        None
+    }
 
-impl Clone for RunLoopSchedulerTimeType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &Progress) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

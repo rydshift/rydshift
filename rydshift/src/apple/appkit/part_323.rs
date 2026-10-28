@@ -3,226 +3,209 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsScrubber {
-    /// `AppKit.NSScrubber.isContinuous`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous"))]
-    pub fn is_continuous(&self) -> bool {
-        match self.absent {}
+impl NsPrinterTypeName {
+    /// `AppKit.NSPrinter.TypeName.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsPrinterTypeName {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// Sets `AppKit.NSScrubber.isContinuous`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous", set))]
-    pub fn set_is_continuous(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSPrinter.TypeName.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsPrinterTypeName {
+        let _ = raw_value;
+        platform.never()
     }
+}
 
-    /// `AppKit.NSScrubber.floatsSelectionViews`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatsSelectionViews"))]
-    pub fn floats_selection_views(&self) -> bool {
-        match self.absent {}
-    }
+/// `AppKit.NSProgressIndicator`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSProgressIndicator", main_actor)
+)]
+pub struct NsProgressIndicator {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// Sets `AppKit.NSScrubber.floatsSelectionViews`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatsSelectionViews", set))]
-    pub fn set_floats_selection_views(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.selectionBackgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionBackgroundStyle"))]
-    pub fn selection_background_style(&self) -> Option<NsScrubberSelectionStyle> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrubber.selectionBackgroundStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "selectionBackgroundStyle", set)
-    )]
-    pub fn set_selection_background_style(&self, value: Option<&NsScrubberSelectionStyle>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.selectionOverlayStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionOverlayStyle"))]
-    pub fn selection_overlay_style(&self) -> Option<NsScrubberSelectionStyle> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrubber.selectionOverlayStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "selectionOverlayStyle", set)
-    )]
-    pub fn set_selection_overlay_style(&self, value: Option<&NsScrubberSelectionStyle>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.showsArrowButtons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsArrowButtons"))]
-    pub fn shows_arrow_buttons(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrubber.showsArrowButtons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsArrowButtons", set))]
-    pub fn set_shows_arrow_buttons(&self, value: bool) {
-        let _ = value;
+impl Clone for NsProgressIndicator {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsScrubber {
-    /// `AppKit.NSScrubber.showsAdditionalContentIndicators`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsAdditionalContentIndicators")
-    )]
-    pub fn shows_additional_content_indicators(&self) -> bool {
+impl NsProgressIndicator {
+    /// The value as a `AppKit.NSView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view(&self) -> NsView {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrubber.showsAdditionalContentIndicators`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsAdditionalContentIndicators", set)
-    )]
-    pub fn set_shows_additional_content_indicators(&self, value: bool) {
-        let _ = value;
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubber.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> Option<NsColor> {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrubber.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&self, value: Option<&NsColor>) {
-        let _ = value;
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSProgressIndicator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsProgressIndicator> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSScrubber.backgroundView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundView"))]
-    pub fn background_view(&self) -> Option<NsView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrubber.backgroundView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundView", set))]
-    pub fn set_background_view(&self, value: Option<&NsView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsScrubber {
-        let _ = frame_rect;
-        main.never()
-    }
-
-    /// `AppKit.NSScrubber.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsScrubber {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSScrubber.reloadData()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadData()"))]
-    pub fn reload_data(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.performSequentialBatchUpdates(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "performSequentialBatchUpdates(_:)", callback = "during")
-    )]
-    pub fn perform_sequential_batch_updates(&self, update_block: Box<dyn FnMut()>) {
-        let _ = update_block;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsProgressIndicator) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl NsScrubber {
-    /// `AppKit.NSScrubber.insertItems(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertItems(at:)"))]
-    pub fn insert_items(&self, indexes: &IndexSet) {
-        let _ = indexes;
+impl NsProgressIndicator {
+    /// `AppKit.NSProgressIndicator.isIndeterminate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isIndeterminate"))]
+    pub fn is_indeterminate(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubber.removeItems(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItems(at:)"))]
-    pub fn remove_items(&self, indexes: &IndexSet) {
-        let _ = indexes;
+    /// Sets `AppKit.NSProgressIndicator.isIndeterminate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isIndeterminate", set))]
+    pub fn set_is_indeterminate(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubber.reloadItems(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadItems(at:)"))]
-    pub fn reload_items(&self, indexes: &IndexSet) {
-        let _ = indexes;
+    /// `AppKit.NSProgressIndicator.controlSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlSize"))]
+    pub fn control_size(&self) -> NsControlControlSize {
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubber.moveItem(at:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveItem(at:to:)"))]
-    pub fn move_item(&self, old_index: isize, new_index: isize) {
-        let _ = (old_index, new_index);
+    /// Sets `AppKit.NSProgressIndicator.controlSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlSize", set))]
+    pub fn set_control_size(&self, value: NsControlControlSize) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubber.scrollItem(at:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollItem(at:to:)"))]
-    pub fn scroll_item(&self, index: isize, alignment: NsScrubberAlignment) {
-        let _ = (index, alignment);
+    /// `AppKit.NSProgressIndicator.doubleValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue"))]
+    pub fn double_value(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubber.itemViewForItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "itemViewForItem(at:)"))]
-    pub fn item_view_for_item(&self, index: isize) -> Option<NsScrubberItemView> {
-        let _ = index;
+    /// Sets `AppKit.NSProgressIndicator.doubleValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue", set))]
+    pub fn set_double_value(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubber.register(_:forItemIdentifier:)`.
+    /// `AppKit.NSProgressIndicator.increment(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "increment(by:)"))]
+    pub fn increment(&self, delta: f64) {
+        let _ = delta;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSProgressIndicator.minValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue"))]
+    pub fn min_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSProgressIndicator.minValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue", set))]
+    pub fn set_min_value(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSProgressIndicator.maxValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue"))]
+    pub fn max_value(&self) -> f64 {
+        match self.absent {}
+    }
+}
+
+impl NsProgressIndicator {
+    /// Sets `AppKit.NSProgressIndicator.maxValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue", set))]
+    pub fn set_max_value(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSProgressIndicator.observedProgress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "observedProgress"))]
+    pub fn observed_progress(&self) -> Option<Progress> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSProgressIndicator.observedProgress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "observedProgress", set))]
+    pub fn set_observed_progress(&self, value: Option<&Progress>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSProgressIndicator.usesThreadedAnimation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesThreadedAnimation"))]
+    pub fn uses_threaded_animation(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSProgressIndicator.usesThreadedAnimation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "register(_:forItemIdentifier:)")
+        rydshift_tool::apple(property = "usesThreadedAnimation", set)
     )]
-    pub fn register(&self, nib: Option<&NsNib>, item_identifier: &NsUserInterfaceItemIdentifier) {
-        let _ = (nib, item_identifier);
+    pub fn set_uses_threaded_animation(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubber.makeItem(withIdentifier:owner:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "makeItem(withIdentifier:owner:)")
-    )]
-    pub fn make_item(
-        &self,
-        item_identifier: &NsUserInterfaceItemIdentifier,
-        owner: Option<&NsObject>,
-    ) -> Option<NsScrubberItemView> {
-        let _ = (item_identifier, owner);
+    /// `AppKit.NSProgressIndicator.startAnimation(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startAnimation(_:)"))]
+    pub fn start_animation(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubber.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsScrubber {
-        main.never()
+    /// `AppKit.NSProgressIndicator.stopAnimation(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopAnimation(_:)"))]
+    pub fn stop_animation(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSProgressIndicator.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
+    pub fn style(&self) -> NsProgressIndicatorStyle {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSProgressIndicator.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
+    pub fn set_style(&self, value: NsProgressIndicatorStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSProgressIndicator.sizeToFit()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
+    pub fn size_to_fit(&self) {
+        match self.absent {}
     }
 }

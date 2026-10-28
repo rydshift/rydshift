@@ -3,6 +3,128 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+impl DateFormatStyleSymbolYearForWeekOfYear {
+    /// `Foundation.Date.FormatStyle.Symbol.YearForWeekOfYear.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.FormatStyle.Symbol.YearForWeekOfYear.defaultDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultDigits"))]
+    pub fn default_digits(platform: Platform) -> DateFormatStyleSymbolYearForWeekOfYear {
+        platform.never()
+    }
+
+    /// `Foundation.Date.FormatStyle.Symbol.YearForWeekOfYear.twoDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "twoDigits"))]
+    pub fn two_digits(platform: Platform) -> DateFormatStyleSymbolYearForWeekOfYear {
+        platform.never()
+    }
+
+    /// `Foundation.Date.FormatStyle.Symbol.YearForWeekOfYear.padded(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "padded(_:)"))]
+    pub fn padded(platform: Platform, length: isize) -> DateFormatStyleSymbolYearForWeekOfYear {
+        let _ = length;
+        platform.never()
+    }
+
+    /// `Foundation.Date.FormatStyle.Symbol.YearForWeekOfYear.omitted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "omitted"))]
+    pub fn omitted(platform: Platform) -> DateFormatStyleSymbolYearForWeekOfYear {
+        platform.never()
+    }
+}
+
+/// `Foundation.Date.FormatStyle.TimeStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.TimeStyle")
+)]
+pub struct DateFormatStyleTimeStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for DateFormatStyleTimeStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl DateFormatStyleTimeStyle {
+    /// `Foundation.Date.FormatStyle.TimeStyle.omitted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "omitted"))]
+    pub fn omitted(platform: Platform) -> DateFormatStyleTimeStyle {
+        platform.never()
+    }
+
+    /// `Foundation.Date.FormatStyle.TimeStyle.shortened`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shortened"))]
+    pub fn shortened(platform: Platform) -> DateFormatStyleTimeStyle {
+        platform.never()
+    }
+
+    /// `Foundation.Date.FormatStyle.TimeStyle.standard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "standard"))]
+    pub fn standard(platform: Platform) -> DateFormatStyleTimeStyle {
+        platform.never()
+    }
+
+    /// `Foundation.Date.FormatStyle.TimeStyle.complete`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "complete"))]
+    pub fn complete(platform: Platform) -> DateFormatStyleTimeStyle {
+        platform.never()
+    }
+
+    /// `Foundation.Date.FormatStyle.TimeStyle.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.DateFormatter`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.DateFormatter"))]
+pub struct DateFormatter {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for DateFormatter {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl DateFormatter {
+    /// The value as a `Foundation.Formatter`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_formatter(&self) -> Formatter {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.DateFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<DateFormatter> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &DateFormatter) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
 impl DateFormatter {
     /// `Foundation.DateFormatter.formattingContext`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext"))]
@@ -93,76 +215,6 @@ impl DateFormatter {
     /// `Foundation.DateFormatter.dateFormat`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateFormat"))]
     pub fn date_format(&self) -> Option<String> {
-        match self.absent {}
-    }
-}
-
-impl DateFormatter {
-    /// Sets `Foundation.DateFormatter.dateFormat`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateFormat", set))]
-    pub fn set_date_format(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateFormatter.dateStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateStyle"))]
-    pub fn date_style(&self) -> DateFormatterStyle {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateFormatter.dateStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateStyle", set))]
-    pub fn set_date_style(&self, value: DateFormatterStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateFormatter.timeStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeStyle"))]
-    pub fn time_style(&self) -> DateFormatterStyle {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateFormatter.timeStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeStyle", set))]
-    pub fn set_time_style(&self, value: DateFormatterStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateFormatter.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Option<Locale> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateFormatter.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&self, value: Option<&Locale>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateFormatter.generatesCalendarDates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "generatesCalendarDates"))]
-    pub fn generates_calendar_dates(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateFormatter.generatesCalendarDates`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "generatesCalendarDates", set)
-    )]
-    pub fn set_generates_calendar_dates(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateFormatter.formatterBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatterBehavior"))]
-    pub fn formatter_behavior(&self) -> DateFormatterBehavior {
         match self.absent {}
     }
 }

@@ -3,75 +3,185 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsStringDrawingOptions {
-    /// `UIKit.NSStringDrawingOptions.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: isize) -> NsStringDrawingOptions {
-        let _ = raw_value;
+impl NsShadow {
+    /// `UIKit.NSShadow.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsShadow {
         platform.never()
     }
 
-    /// `UIKit.NSStringDrawingOptions.usesLineFragmentOrigin`.
+    /// `UIKit.NSShadow.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsShadow> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `UIKit.NSShadow.shadowOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowOffset"))]
+    pub fn shadow_offset(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSShadow.shadowOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowOffset", set))]
+    pub fn set_shadow_offset(&self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSShadow.shadowBlurRadius`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowBlurRadius"))]
+    pub fn shadow_blur_radius(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSShadow.shadowBlurRadius`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowBlurRadius", set))]
+    pub fn set_shadow_blur_radius(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSShadow.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSShadow.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "usesLineFragmentOrigin")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn uses_line_fragment_origin(platform: Platform) -> NsStringDrawingOptions {
-        platform.never()
-    }
-
-    /// `UIKit.NSStringDrawingOptions.usesFontLeading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "usesFontLeading"))]
-    pub fn uses_font_leading(platform: Platform) -> NsStringDrawingOptions {
-        platform.never()
-    }
-
-    /// `UIKit.NSStringDrawingOptions.usesDeviceMetrics`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "usesDeviceMetrics"))]
-    pub fn uses_device_metrics(platform: Platform) -> NsStringDrawingOptions {
-        platform.never()
-    }
-
-    /// `UIKit.NSStringDrawingOptions.truncatesLastVisibleLine`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "truncatesLastVisibleLine")
-    )]
-    pub fn truncates_last_visible_line(platform: Platform) -> NsStringDrawingOptions {
-        platform.never()
-    }
-
-    /// `UIKit.NSStringDrawingOptions.optionsResolvesNaturalAlignmentWithBaseWritingDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "optionsResolvesNaturalAlignmentWithBaseWritingDirection",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn options_resolves_natural_alignment_with_base_writing_direction(
-        platform: Platform,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> NsStringDrawingOptions {
-        let _ = since;
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
 }
 
-/// `UIKit.NSTextAlignment`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.NSTextAlignment"))]
+/// `UIKit.NSStringDrawingContext`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.NSStringDrawingContext"))]
+pub struct NsStringDrawingContext {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsStringDrawingContext {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsStringDrawingContext {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.NSStringDrawingContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsStringDrawingContext> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsStringDrawingContext) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsStringDrawingContext {
+    /// `UIKit.NSStringDrawingContext.minimumScaleFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumScaleFactor"))]
+    pub fn minimum_scale_factor(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSStringDrawingContext.minimumScaleFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumScaleFactor", set))]
+    pub fn set_minimum_scale_factor(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSStringDrawingContext.actualScaleFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "actualScaleFactor"))]
+    pub fn actual_scale_factor(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSStringDrawingContext.totalBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "totalBounds"))]
+    pub fn total_bounds(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSStringDrawingContext.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsStringDrawingContext {
+        platform.never()
+    }
+}
+
+/// `UIKit.NSStringDrawingOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.NSStringDrawingOptions", options)
+)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsTextAlignment {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "left"))]
-    Left,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "center"))]
-    Center,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "right"))]
-    Right,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "justified"))]
-    Justified,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "natural"))]
-    Natural,
+pub struct NsStringDrawingOptions(pub isize);
+
+impl std::ops::BitOr for NsStringDrawingOptions {
+    type Output = NsStringDrawingOptions;
+
+    fn bitor(self, other: NsStringDrawingOptions) -> NsStringDrawingOptions {
+        NsStringDrawingOptions(self.0 | other.0)
+    }
+}
+
+impl NsStringDrawingOptions {
+    /// `UIKit.NSStringDrawingOptions.usesLineFragmentOrigin`.
+    pub const USES_LINE_FRAGMENT_ORIGIN: NsStringDrawingOptions = NsStringDrawingOptions(1);
+
+    /// `UIKit.NSStringDrawingOptions.usesFontLeading`.
+    pub const USES_FONT_LEADING: NsStringDrawingOptions = NsStringDrawingOptions(2);
+
+    /// `UIKit.NSStringDrawingOptions.usesDeviceMetrics`.
+    pub const USES_DEVICE_METRICS: NsStringDrawingOptions = NsStringDrawingOptions(8);
+
+    /// `UIKit.NSStringDrawingOptions.truncatesLastVisibleLine`.
+    pub const TRUNCATES_LAST_VISIBLE_LINE: NsStringDrawingOptions = NsStringDrawingOptions(32);
+
+    /// `UIKit.NSStringDrawingOptions.optionsResolvesNaturalAlignmentWithBaseWritingDirection`.
+    pub const OPTIONS_RESOLVES_NATURAL_ALIGNMENT_WITH_BASE_WRITING_DIRECTION:
+        NsStringDrawingOptions = NsStringDrawingOptions(512);
+}
+
+/// `UIKit.NSTextAlignment`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.NSTextAlignment"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextAlignment(pub isize);
+
+impl NsTextAlignment {
+    /// `UIKit.NSTextAlignment.left`.
+    pub const LEFT: NsTextAlignment = NsTextAlignment(0);
+
+    /// `UIKit.NSTextAlignment.center`.
+    pub const CENTER: NsTextAlignment = NsTextAlignment(2);
+
+    /// `UIKit.NSTextAlignment.right`.
+    pub const RIGHT: NsTextAlignment = NsTextAlignment(1);
+
+    /// `UIKit.NSTextAlignment.justified`.
+    pub const JUSTIFIED: NsTextAlignment = NsTextAlignment(3);
+
+    /// `UIKit.NSTextAlignment.natural`.
+    pub const NATURAL: NsTextAlignment = NsTextAlignment(4);
 }
 
 /// `UIKit.NSTextAttachment`.
@@ -105,77 +215,6 @@ impl NsTextAttachment {
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
     pub fn identical(&self, other: &NsTextAttachment) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsTextAttachment {
-    /// `UIKit.NSTextAttachment.init(data:ofType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:ofType:)"))]
-    pub fn with_data_of_type(
-        platform: Platform,
-        content_data: Option<&[u8]>,
-        uti: Option<&str>,
-    ) -> NsTextAttachment {
-        let _ = (content_data, uti);
-        platform.never()
-    }
-
-    /// `UIKit.NSTextAttachment.contents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contents"))]
-    pub fn contents(&self) -> Option<Vec<u8>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.NSTextAttachment.contents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contents", set))]
-    pub fn set_contents(&self, value: Option<&[u8]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextAttachment.fileType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileType"))]
-    pub fn file_type(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.NSTextAttachment.fileType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileType", set))]
-    pub fn set_file_type(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextAttachment.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.NSTextAttachment.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextAttachment.bounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
-    pub fn bounds(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.NSTextAttachment.bounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds", set))]
-    pub fn set_bounds(&self, value: CgRect) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextAttachment.fileWrapper`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileWrapper"))]
-    pub fn file_wrapper(&self) -> Option<FileWrapper> {
         match self.absent {}
     }
 }

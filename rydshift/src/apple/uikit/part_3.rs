@@ -80,7 +80,7 @@ impl NsCollectionLayoutAnchor {
 impl NsCollectionLayoutAnchor {
     /// `UIKit.NSCollectionLayoutAnchor.init(edges:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(edges:)"))]
-    pub fn with_edges(main: MainThread, edges: &NsDirectionalRectEdge) -> NsCollectionLayoutAnchor {
+    pub fn with_edges(main: MainThread, edges: NsDirectionalRectEdge) -> NsCollectionLayoutAnchor {
         let _ = edges;
         main.never()
     }
@@ -89,7 +89,7 @@ impl NsCollectionLayoutAnchor {
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(edges:absoluteOffset:)"))]
     pub fn with_edges_absolute_offset(
         main: MainThread,
-        edges: &NsDirectionalRectEdge,
+        edges: NsDirectionalRectEdge,
         absolute_offset: CgPoint,
     ) -> NsCollectionLayoutAnchor {
         let _ = (edges, absolute_offset);
@@ -100,7 +100,7 @@ impl NsCollectionLayoutAnchor {
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(edges:fractionalOffset:)"))]
     pub fn with_edges_fractional_offset(
         main: MainThread,
-        edges: &NsDirectionalRectEdge,
+        edges: NsDirectionalRectEdge,
         fractional_offset: CgPoint,
     ) -> NsCollectionLayoutAnchor {
         let _ = (edges, fractional_offset);

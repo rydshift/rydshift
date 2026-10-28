@@ -3,189 +3,175 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTableView {
-    /// Sets `UIKit.UITableView.cellLayoutMarginsFollowReadableWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "cellLayoutMarginsFollowReadableWidth", set)
-    )]
-    pub fn set_cell_layout_margins_follow_readable_width(&self, value: bool) {
+impl UiScrollView {
+    /// `UIKit.UIScrollView.isPagingEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPagingEnabled"))]
+    pub fn is_paging_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.isPagingEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPagingEnabled", set))]
+    pub fn set_is_paging_enabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.insetsContentViewsToSafeArea`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "insetsContentViewsToSafeArea")
-    )]
-    pub fn insets_content_views_to_safe_area(&self) -> bool {
+    /// `UIKit.UIScrollView.isScrollEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollEnabled"))]
+    pub fn is_scroll_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.insetsContentViewsToSafeArea`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "insetsContentViewsToSafeArea", set)
-    )]
-    pub fn set_insets_content_views_to_safe_area(&self, value: bool) {
+    /// Sets `UIKit.UIScrollView.isScrollEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollEnabled", set))]
+    pub fn set_is_scroll_enabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.tableHeaderView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableHeaderView"))]
-    pub fn table_header_view(&self) -> Option<UiView> {
+    /// `UIKit.UIScrollView.transfersHorizontalScrollingToParent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "transfersHorizontalScrollingToParent")
+    )]
+    pub fn transfers_horizontal_scrolling_to_parent(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.tableHeaderView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableHeaderView", set))]
-    pub fn set_table_header_view(&self, value: Option<&UiView>) {
+    /// Sets `UIKit.UIScrollView.transfersHorizontalScrollingToParent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "transfersHorizontalScrollingToParent", set)
+    )]
+    pub fn set_transfers_horizontal_scrolling_to_parent(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.tableFooterView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableFooterView"))]
-    pub fn table_footer_view(&self) -> Option<UiView> {
+    /// `UIKit.UIScrollView.transfersVerticalScrollingToParent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "transfersVerticalScrollingToParent")
+    )]
+    pub fn transfers_vertical_scrolling_to_parent(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.tableFooterView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableFooterView", set))]
-    pub fn set_table_footer_view(&self, value: Option<&UiView>) {
+    /// Sets `UIKit.UIScrollView.transfersVerticalScrollingToParent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "transfersVerticalScrollingToParent", set)
+    )]
+    pub fn set_transfers_vertical_scrolling_to_parent(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.dequeueReusableCell(withIdentifier:)`.
+    /// `UIKit.UIScrollView.showsVerticalScrollIndicator`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "dequeueReusableCell(withIdentifier:)")
+        rydshift_tool::apple(property = "showsVerticalScrollIndicator")
     )]
-    pub fn dequeue_reusable_cell_with_identifier(
-        &self,
-        identifier: &str,
-    ) -> Option<UiTableViewCell> {
-        let _ = identifier;
+    pub fn shows_vertical_scroll_indicator(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.dequeueReusableCell(withIdentifier:for:)`.
+    /// Sets `UIKit.UIScrollView.showsVerticalScrollIndicator`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "dequeueReusableCell(withIdentifier:for:)")
+        rydshift_tool::apple(property = "showsVerticalScrollIndicator", set)
     )]
-    pub fn dequeue_reusable_cell_with_identifier_for(
-        &self,
-        identifier: &str,
-        index_path: &IndexPath,
-    ) -> UiTableViewCell {
-        let _ = (identifier, index_path);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.dequeueReusableHeaderFooterView(withIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "dequeueReusableHeaderFooterView(withIdentifier:)")
-    )]
-    pub fn dequeue_reusable_header_footer_view(
-        &self,
-        identifier: &str,
-    ) -> Option<UiTableViewHeaderFooterView> {
-        let _ = identifier;
+    pub fn set_shows_vertical_scroll_indicator(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiTableView {
-    /// `UIKit.UITableView.register(_:forCellReuseIdentifier:)`.
+impl UiScrollView {
+    /// `UIKit.UIScrollView.showsHorizontalScrollIndicator`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "register(_:forCellReuseIdentifier:)")
+        rydshift_tool::apple(property = "showsHorizontalScrollIndicator")
     )]
-    pub fn register_for_cell_reuse_identifier(&self, nib: Option<&UiNib>, identifier: &str) {
-        let _ = (nib, identifier);
+    pub fn shows_horizontal_scroll_indicator(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.register(_:forHeaderFooterViewReuseIdentifier:)`.
+    /// Sets `UIKit.UIScrollView.showsHorizontalScrollIndicator`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "register(_:forHeaderFooterViewReuseIdentifier:)")
+        rydshift_tool::apple(property = "showsHorizontalScrollIndicator", set)
     )]
-    pub fn register_for_header_footer_view_reuse_identifier(
-        &self,
-        nib: Option<&UiNib>,
-        identifier: &str,
-    ) {
-        let _ = (nib, identifier);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.remembersLastFocusedIndexPath`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "remembersLastFocusedIndexPath")
-    )]
-    pub fn remembers_last_focused_index_path(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.remembersLastFocusedIndexPath`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "remembersLastFocusedIndexPath", set)
-    )]
-    pub fn set_remembers_last_focused_index_path(&self, value: bool) {
+    pub fn set_shows_horizontal_scroll_indicator(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.selectionFollowsFocus`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionFollowsFocus"))]
-    pub fn selection_follows_focus(&self) -> bool {
+    /// `UIKit.UIScrollView.indicatorStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indicatorStyle"))]
+    pub fn indicator_style(&self) -> UiScrollViewIndicatorStyle {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.selectionFollowsFocus`.
+    /// Sets `UIKit.UIScrollView.indicatorStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indicatorStyle", set))]
+    pub fn set_indicator_style(&self, value: UiScrollViewIndicatorStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.verticalScrollIndicatorInsets`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "selectionFollowsFocus", set)
+        rydshift_tool::apple(property = "verticalScrollIndicatorInsets")
     )]
-    pub fn set_selection_follows_focus(&self, value: bool) {
-        let _ = value;
+    pub fn vertical_scroll_indicator_insets(&self) -> UiEdgeInsets {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.allowsFocus`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFocus"))]
-    pub fn allows_focus(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.allowsFocus`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFocus", set))]
-    pub fn set_allows_focus(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.allowsFocusDuringEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFocusDuringEditing"))]
-    pub fn allows_focus_during_editing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.allowsFocusDuringEditing`.
+    /// Sets `UIKit.UIScrollView.verticalScrollIndicatorInsets`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsFocusDuringEditing", set)
+        rydshift_tool::apple(property = "verticalScrollIndicatorInsets", set)
     )]
-    pub fn set_allows_focus_during_editing(&self, value: bool) {
+    pub fn set_vertical_scroll_indicator_insets(&self, value: UiEdgeInsets) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.horizontalScrollIndicatorInsets`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "horizontalScrollIndicatorInsets")
+    )]
+    pub fn horizontal_scroll_indicator_insets(&self) -> UiEdgeInsets {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.horizontalScrollIndicatorInsets`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "horizontalScrollIndicatorInsets", set)
+    )]
+    pub fn set_horizontal_scroll_indicator_insets(&self, value: UiEdgeInsets) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.scrollIndicatorInsets`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "scrollIndicatorInsets", set)
+    )]
+    pub fn set_scroll_indicator_insets(&self, value: UiEdgeInsets) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.decelerationRate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decelerationRate"))]
+    pub fn deceleration_rate(&self) -> UiScrollViewDecelerationRate {
         match self.absent {}
     }
 }

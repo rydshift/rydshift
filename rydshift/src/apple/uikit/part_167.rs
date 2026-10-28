@@ -3,211 +3,204 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiFontDescriptor {
-    /// `UIKit.UIFontDescriptor.withSize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withSize(_:)"))]
-    pub fn with_size(&self, new_point_size: f64) -> UiFontDescriptor {
-        let _ = new_point_size;
+impl UiDocumentBrowserTransitionController {
+    /// `UIKit.UIDocumentBrowserTransitionController.loadingProgress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "loadingProgress"))]
+    pub fn loading_progress(&self) -> Option<Progress> {
         match self.absent {}
     }
 
-    /// `UIKit.UIFontDescriptor.withMatrix(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "withMatrix(_:)", available = "iOS 18.0")
-    )]
-    pub fn with_matrix(&self, matrix: CgAffineTransform) -> UiFontDescriptor {
-        let _ = matrix;
+    /// Sets `UIKit.UIDocumentBrowserTransitionController.loadingProgress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "loadingProgress", set))]
+    pub fn set_loading_progress(&self, value: Option<&Progress>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIFontDescriptor.withFace(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withFace(_:)"))]
-    pub fn with_face(&self, new_face: &str) -> UiFontDescriptor {
-        let _ = new_face;
+    /// `UIKit.UIDocumentBrowserTransitionController.targetView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "targetView"))]
+    pub fn target_view(&self) -> Option<UiView> {
         match self.absent {}
     }
 
-    /// `UIKit.UIFontDescriptor.withFamily(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withFamily(_:)"))]
-    pub fn with_family(&self, new_family: &str) -> UiFontDescriptor {
-        let _ = new_family;
+    /// Sets `UIKit.UIDocumentBrowserTransitionController.targetView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "targetView", set))]
+    pub fn set_target_view(&self, value: Option<&UiView>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIFontDescriptor.withSymbolicTraits(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withSymbolicTraits(_:)"))]
-    pub fn with_symbolic_traits(
+    /// `UIKit.UIDocumentBrowserTransitionController.transitionDuration(using:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "transitionDuration(using:)"))]
+    pub fn transition_duration(
         &self,
-        symbolic_traits: &UiFontDescriptorSymbolicTraits,
-    ) -> Option<UiFontDescriptor> {
-        let _ = symbolic_traits;
+        transition_context: Option<&AnyUiViewControllerContextTransitioning>,
+    ) -> f64 {
+        let _ = transition_context;
         match self.absent {}
     }
 
-    /// `UIKit.UIFontDescriptor.withDesign(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withDesign(_:)"))]
-    pub fn with_design(&self, design: &UiFontDescriptorSystemDesign) -> Option<UiFontDescriptor> {
-        let _ = design;
+    /// `UIKit.UIDocumentBrowserTransitionController.animateTransition(using:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animateTransition(using:)"))]
+    pub fn animate_transition(&self, transition_context: &AnyUiViewControllerContextTransitioning) {
+        let _ = transition_context;
         match self.absent {}
     }
 
-    /// `UIKit.UIFontDescriptor.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFontDescriptor.supportsSecureCoding`.
+    /// `UIKit.UIDocumentBrowserTransitionController.interruptibleAnimator(using:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(method = "interruptibleAnimator(using:)")
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
+    pub fn interruptible_animator(
+        &self,
+        transition_context: &AnyUiViewControllerContextTransitioning,
+    ) -> AnyUiViewImplicitlyAnimating {
+        let _ = transition_context;
+        match self.absent {}
     }
-}
 
-/// `UIKit.UIFontDescriptor.AttributeName`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIFontDescriptor.AttributeName")
-)]
-pub struct UiFontDescriptorAttributeName {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiFontDescriptorAttributeName {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UIDocumentBrowserTransitionController.animationEnded(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animationEnded(_:)"))]
+    pub fn animation_ended(&self, transition_completed: bool) {
+        let _ = transition_completed;
         match self.absent {}
     }
 }
 
-impl UiFontDescriptorAttributeName {
-    /// `UIKit.UIFontDescriptor.AttributeName.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiFontDescriptorAttributeName {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.AttributeName.family`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "family"))]
-    pub fn family(platform: Platform) -> UiFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.AttributeName.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> UiFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.AttributeName.face`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "face"))]
-    pub fn face(platform: Platform) -> UiFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.AttributeName.size`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "size"))]
-    pub fn size(platform: Platform) -> UiFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.AttributeName.visibleName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "visibleName"))]
-    pub fn visible_name(platform: Platform) -> UiFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.AttributeName.matrix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "matrix"))]
-    pub fn matrix(platform: Platform) -> UiFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.AttributeName.characterSet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "characterSet"))]
-    pub fn character_set(platform: Platform) -> UiFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.AttributeName.cascadeList`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cascadeList"))]
-    pub fn cascade_list(platform: Platform) -> UiFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.AttributeName.traits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "traits"))]
-    pub fn traits(platform: Platform) -> UiFontDescriptorAttributeName {
-        platform.never()
-    }
-}
-
-impl UiFontDescriptorAttributeName {
-    /// `UIKit.UIFontDescriptor.AttributeName.fixedAdvance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fixedAdvance"))]
-    pub fn fixed_advance(platform: Platform) -> UiFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.AttributeName.featureSettings`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "featureSettings"))]
-    pub fn feature_settings(platform: Platform) -> UiFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.AttributeName.textStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textStyle"))]
-    pub fn text_style(platform: Platform) -> UiFontDescriptorAttributeName {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIFontDescriptor.FeatureKey`.
+/// `UIKit.UIDocumentBrowserViewController`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIFontDescriptor.FeatureKey")
+    rydshift_tool::apple(class = "UIKit.UIDocumentBrowserViewController", main_actor)
 )]
-pub struct UiFontDescriptorFeatureKey {
+pub struct UiDocumentBrowserViewController {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiFontDescriptorFeatureKey {
+impl Clone for UiDocumentBrowserViewController {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiFontDescriptorFeatureKey {
-    /// `UIKit.UIFontDescriptor.FeatureKey.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> UiFontDescriptorFeatureKey {
-        let _ = raw_value;
-        platform.never()
+impl UiDocumentBrowserViewController {
+    /// The value as a `UIKit.UIViewController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view_controller(&self) -> UiViewController {
+        match self.absent {}
     }
 
-    /// `UIKit.UIFontDescriptor.FeatureKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiFontDescriptorFeatureKey {
-        let _ = raw_value;
-        platform.never()
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
     }
 
-    /// `UIKit.UIFontDescriptor.FeatureKey.type`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "type"))]
-    pub fn type_(platform: Platform) -> UiFontDescriptorFeatureKey {
-        platform.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `UIKit.UIFontDescriptor.FeatureKey.selector`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selector"))]
-    pub fn selector(platform: Platform) -> UiFontDescriptorFeatureKey {
-        platform.never()
+    /// The value, where `object` is a `UIKit.UIDocumentBrowserViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiDocumentBrowserViewController> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiDocumentBrowserViewController) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiDocumentBrowserViewController {
+    /// `UIKit.UIDocumentBrowserViewController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiDocumentBrowserViewControllerDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentBrowserViewController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiDocumentBrowserViewControllerDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentBrowserViewController.allowsDocumentCreation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsDocumentCreation"))]
+    pub fn allows_document_creation(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentBrowserViewController.allowsDocumentCreation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsDocumentCreation", set)
+    )]
+    pub fn set_allows_document_creation(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentBrowserViewController.activeDocumentCreationIntent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "activeDocumentCreationIntent")
+    )]
+    pub fn active_document_creation_intent(&self) -> Option<UiDocumentCreationIntent> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentBrowserViewController.allowsPickingMultipleItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsPickingMultipleItems")
+    )]
+    pub fn allows_picking_multiple_items(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentBrowserViewController.allowsPickingMultipleItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsPickingMultipleItems", set)
+    )]
+    pub fn set_allows_picking_multiple_items(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentBrowserViewController.shouldShowFileExtensions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldShowFileExtensions"))]
+    pub fn should_show_file_extensions(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentBrowserViewController.shouldShowFileExtensions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "shouldShowFileExtensions", set)
+    )]
+    pub fn set_should_show_file_extensions(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentBrowserViewController.additionalLeadingNavigationBarButtonItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "additionalLeadingNavigationBarButtonItems")
+    )]
+    pub fn additional_leading_navigation_bar_button_items(&self) -> Vec<UiBarButtonItem> {
+        match self.absent {}
     }
 }

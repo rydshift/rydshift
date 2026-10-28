@@ -4,6 +4,77 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsTextAttachment {
+    /// `UIKit.NSTextAttachment.init(data:ofType:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:ofType:)"))]
+    pub fn with_data_of_type(
+        platform: Platform,
+        content_data: Option<&[u8]>,
+        uti: Option<&str>,
+    ) -> NsTextAttachment {
+        let _ = (content_data, uti);
+        platform.never()
+    }
+
+    /// `UIKit.NSTextAttachment.contents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contents"))]
+    pub fn contents(&self) -> Option<Vec<u8>> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSTextAttachment.contents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contents", set))]
+    pub fn set_contents(&self, value: Option<&[u8]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextAttachment.fileType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileType"))]
+    pub fn file_type(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSTextAttachment.fileType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileType", set))]
+    pub fn set_file_type(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextAttachment.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSTextAttachment.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextAttachment.bounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
+    pub fn bounds(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSTextAttachment.bounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds", set))]
+    pub fn set_bounds(&self, value: CgRect) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextAttachment.fileWrapper`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileWrapper"))]
+    pub fn file_wrapper(&self) -> Option<FileWrapper> {
+        match self.absent {}
+    }
+}
+
+impl NsTextAttachment {
     /// Sets `UIKit.NSTextAttachment.fileWrapper`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileWrapper", set))]
     pub fn set_file_wrapper(&self, value: Option<&FileWrapper>) {
@@ -70,127 +141,5 @@ impl NsTextAttachment {
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(platform: Platform) -> NsTextAttachment {
         platform.never()
-    }
-}
-
-impl NsTextAttachment {
-    /// `UIKit.NSTextAttachment.image(forBounds:textContainer:characterIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "image(forBounds:textContainer:characterIndex:)")
-    )]
-    pub fn image_for_bounds_text_container_character_index(
-        &self,
-        image_bounds: CgRect,
-        text_container: Option<&NsTextContainer>,
-        char_index: isize,
-    ) -> Option<UiImage> {
-        let _ = (image_bounds, text_container, char_index);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextAttachment.attachmentBounds(for:proposedLineFragment:glyphPosition:characterIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "attachmentBounds(for:proposedLineFragment:glyphPosition:characterIndex:)"
-        )
-    )]
-    pub fn attachment_bounds(
-        &self,
-        text_container: Option<&NsTextContainer>,
-        line_frag: CgRect,
-        position: CgPoint,
-        char_index: isize,
-    ) -> CgRect {
-        let _ = (text_container, line_frag, position, char_index);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextAttachment.adjustsImageSizeForAccessibilityContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "adjustsImageSizeForAccessibilityContentSizeCategory",
-            main_actor
-        )
-    )]
-    pub fn adjusts_image_size_for_accessibility_content_size_category(
-        &self,
-        main: MainThread,
-    ) -> bool {
-        main.never()
-    }
-
-    /// Sets `UIKit.NSTextAttachment.adjustsImageSizeForAccessibilityContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "adjustsImageSizeForAccessibilityContentSizeCategory",
-            set,
-            main_actor
-        )
-    )]
-    pub fn set_adjusts_image_size_for_accessibility_content_size_category(
-        &self,
-        main: MainThread,
-        value: bool,
-    ) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `UIKit.NSTextAttachment.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextAttachment.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.NSTextAttachmentViewProvider`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.NSTextAttachmentViewProvider")
-)]
-pub struct NsTextAttachmentViewProvider {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTextAttachmentViewProvider {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsTextAttachmentViewProvider {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.NSTextAttachmentViewProvider`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTextAttachmentViewProvider> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTextAttachmentViewProvider) -> bool {
-        let _ = other;
-        match self.absent {}
     }
 }

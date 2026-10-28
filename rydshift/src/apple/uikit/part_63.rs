@@ -3,241 +3,224 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiApplication {
-    /// `UIKit.UIApplication.didReceiveMemoryWarningNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didReceiveMemoryWarningNotification")
-    )]
-    pub fn did_receive_memory_warning_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+impl UiActivityItemsConfigurationInteraction {
+    /// `UIKit.UIActivityItemsConfigurationInteraction.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> UiActivityItemsConfigurationInteraction {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `UIKit.UIApplication.willTerminateNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willTerminateNotification")
-    )]
-    pub fn will_terminate_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.significantTimeChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "significantTimeChangeNotification")
-    )]
-    pub fn significant_time_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.backgroundRefreshStatusDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "backgroundRefreshStatusDidChangeNotification")
-    )]
-    pub fn background_refresh_status_did_change_notification(
-        main: MainThread,
-    ) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.protectedDataWillBecomeUnavailableNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "protectedDataWillBecomeUnavailableNotification")
-    )]
-    pub fn protected_data_will_become_unavailable_notification(
-        main: MainThread,
-    ) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.protectedDataDidBecomeAvailableNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "protectedDataDidBecomeAvailableNotification")
-    )]
-    pub fn protected_data_did_become_available_notification(
-        main: MainThread,
-    ) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.openSettingsURLString`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "openSettingsURLString")
-    )]
-    pub fn open_settings_url_string(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.openDefaultApplicationsSettingsURLString`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "openDefaultApplicationsSettingsURLString",
-            available = "iOS 18.3, macCatalyst 18.3"
-        )
-    )]
-    pub fn open_default_applications_settings_url_string(
-        main: MainThread,
-        since: SinceIos18_3Catalyst18_3,
-    ) -> String {
-        let _ = since;
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.userDidTakeScreenshotNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "userDidTakeScreenshotNotification")
-    )]
-    pub fn user_did_take_screenshot_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.invalidInterfaceOrientationException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "invalidInterfaceOrientationException")
-    )]
-    pub fn invalid_interface_orientation_exception(main: MainThread) -> NsExceptionName {
-        main.never()
-    }
-}
-
-impl UiApplication {
-    /// `UIKit.UIApplication.backgroundFetchIntervalMinimum`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "backgroundFetchIntervalMinimum")
-    )]
-    pub fn background_fetch_interval_minimum(main: MainThread) -> f64 {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.backgroundFetchIntervalNever`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "backgroundFetchIntervalNever")
-    )]
-    pub fn background_fetch_interval_never(main: MainThread) -> f64 {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiApplication {
-        main.never()
-    }
-}
-
-/// `UIKit.UIApplication.ExtensionPointIdentifier`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIApplication.ExtensionPointIdentifier")
-)]
-pub struct UiApplicationExtensionPointIdentifier {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiApplicationExtensionPointIdentifier {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiApplicationExtensionPointIdentifier {
-    /// `UIKit.UIApplication.ExtensionPointIdentifier.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    /// `UIKit.UIActivityItemsConfigurationInteraction.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
     pub fn with_raw_value(
-        main: MainThread,
+        platform: Platform,
         raw_value: &str,
-    ) -> UiApplicationExtensionPointIdentifier {
+    ) -> UiActivityItemsConfigurationInteraction {
         let _ = raw_value;
-        main.never()
+        platform.never()
     }
 
-    /// `UIKit.UIApplication.ExtensionPointIdentifier.keyboard`.
+    /// `UIKit.UIActivityItemsConfigurationInteraction.share`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "share"))]
+    pub fn share(platform: Platform) -> UiActivityItemsConfigurationInteraction {
+        platform.never()
+    }
+
+    /// `UIKit.UIActivityItemsConfigurationInteraction.copy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "copy"))]
+    pub fn copy(platform: Platform) -> UiActivityItemsConfigurationInteraction {
+        platform.never()
+    }
+}
+
+/// `UIKit.UIActivityItemsConfigurationMetadataKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIActivityItemsConfigurationMetadataKey")
+)]
+pub struct UiActivityItemsConfigurationMetadataKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiActivityItemsConfigurationMetadataKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiActivityItemsConfigurationMetadataKey {
+    /// `UIKit.UIActivityItemsConfigurationMetadataKey.shareRecipients`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shareRecipients"))]
+    pub fn share_recipients(platform: Platform) -> UiActivityItemsConfigurationMetadataKey {
+        platform.never()
+    }
+
+    /// `UIKit.UIActivityItemsConfigurationMetadataKey.collaborationModeRestrictions`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "keyboard", main_actor)
+        rydshift_tool::apple(static_property = "collaborationModeRestrictions")
     )]
-    pub fn keyboard(main: MainThread) -> UiApplicationExtensionPointIdentifier {
-        main.never()
+    pub fn collaboration_mode_restrictions(
+        platform: Platform,
+    ) -> UiActivityItemsConfigurationMetadataKey {
+        platform.never()
     }
-}
 
-/// `UIKit.UIApplication.LaunchOptionsKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIApplication.LaunchOptionsKey")
-)]
-pub struct UiApplicationLaunchOptionsKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiApplicationLaunchOptionsKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiApplicationLaunchOptionsKey {
-    /// `UIKit.UIApplication.LaunchOptionsKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> UiApplicationLaunchOptionsKey {
+    /// `UIKit.UIActivityItemsConfigurationMetadataKey.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> UiActivityItemsConfigurationMetadataKey {
         let _ = raw_value;
-        main.never()
+        platform.never()
     }
-}
 
-/// `UIKit.UIApplication.OpenExternalURLOptionsKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIApplication.OpenExternalURLOptionsKey")
-)]
-pub struct UiApplicationOpenExternalUrlOptionsKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiApplicationOpenExternalUrlOptionsKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiApplicationOpenExternalUrlOptionsKey {
-    /// `UIKit.UIApplication.OpenExternalURLOptionsKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    /// `UIKit.UIActivityItemsConfigurationMetadataKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
     pub fn with_raw_value(
-        main: MainThread,
+        platform: Platform,
         raw_value: &str,
-    ) -> UiApplicationOpenExternalUrlOptionsKey {
+    ) -> UiActivityItemsConfigurationMetadataKey {
         let _ = raw_value;
-        main.never()
+        platform.never()
     }
 
-    /// `UIKit.UIApplication.OpenExternalURLOptionsKey.universalLinksOnly`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "universalLinksOnly", main_actor)
-    )]
-    pub fn universal_links_only(main: MainThread) -> UiApplicationOpenExternalUrlOptionsKey {
-        main.never()
+    /// `UIKit.UIActivityItemsConfigurationMetadataKey.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "title"))]
+    pub fn title(platform: Platform) -> UiActivityItemsConfigurationMetadataKey {
+        platform.never()
     }
 
-    /// `UIKit.UIApplication.OpenExternalURLOptionsKey.eventAttribution`.
+    /// `UIKit.UIActivityItemsConfigurationMetadataKey.messageBody`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "messageBody"))]
+    pub fn message_body(platform: Platform) -> UiActivityItemsConfigurationMetadataKey {
+        platform.never()
+    }
+
+    /// `UIKit.UIActivityItemsConfigurationMetadataKey.linkPresentationMetadata`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "eventAttribution", main_actor)
+        rydshift_tool::apple(static_property = "linkPresentationMetadata")
     )]
-    pub fn event_attribution(main: MainThread) -> UiApplicationOpenExternalUrlOptionsKey {
-        main.never()
+    pub fn link_presentation_metadata(
+        platform: Platform,
+    ) -> UiActivityItemsConfigurationMetadataKey {
+        platform.never()
+    }
+}
+
+/// `UIKit.UIActivityItemsConfigurationPreviewIntent`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIActivityItemsConfigurationPreviewIntent")
+)]
+pub struct UiActivityItemsConfigurationPreviewIntent {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiActivityItemsConfigurationPreviewIntent {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiActivityItemsConfigurationPreviewIntent {
+    /// `UIKit.UIActivityItemsConfigurationPreviewIntent.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> UiActivityItemsConfigurationPreviewIntent {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `UIKit.UIActivityItemsConfigurationPreviewIntent.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: &str,
+    ) -> UiActivityItemsConfigurationPreviewIntent {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `UIKit.UIActivityItemsConfigurationPreviewIntent.fullSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fullSize"))]
+    pub fn full_size(platform: Platform) -> UiActivityItemsConfigurationPreviewIntent {
+        platform.never()
+    }
+
+    /// `UIKit.UIActivityItemsConfigurationPreviewIntent.thumbnail`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "thumbnail"))]
+    pub fn thumbnail(platform: Platform) -> UiActivityItemsConfigurationPreviewIntent {
+        platform.never()
+    }
+}
+
+/// `any UIKit.UIActivityItemsConfigurationProviding`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIActivityItemsConfigurationProviding")
+)]
+pub struct AnyUiActivityItemsConfigurationProviding {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyUiActivityItemsConfigurationProviding {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyUiActivityItemsConfigurationProviding {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiActivityItemsConfigurationProviding) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `any UIKit.UIActivityItemsConfigurationReading`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIActivityItemsConfigurationReading", main_actor)
+)]
+pub struct AnyUiActivityItemsConfigurationReading {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiActivityItemsConfigurationReading {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiActivityItemsConfigurationReading {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiActivityItemsConfigurationReading) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIActivitySectionTypes`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UIActivitySectionTypes", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiActivitySectionTypes(pub usize);
+
+impl std::ops::BitOr for UiActivitySectionTypes {
+    type Output = UiActivitySectionTypes;
+
+    fn bitor(self, other: UiActivitySectionTypes) -> UiActivitySectionTypes {
+        UiActivitySectionTypes(self.0 | other.0)
     }
 }

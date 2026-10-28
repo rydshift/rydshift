@@ -3,196 +3,217 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCollectionViewLayoutAttributes {
-    /// `UIKit.UICollectionViewLayoutAttributes.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
-    pub fn frame(&self) -> CgRect {
+impl UiCollectionView {
+    /// `UIKit.UICollectionView.remembersLastFocusedIndexPath`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "remembersLastFocusedIndexPath")
+    )]
+    pub fn remembers_last_focused_index_path(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionViewLayoutAttributes.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame", set))]
-    pub fn set_frame(&self, value: CgRect) {
+    /// Sets `UIKit.UICollectionView.remembersLastFocusedIndexPath`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "remembersLastFocusedIndexPath", set)
+    )]
+    pub fn set_remembers_last_focused_index_path(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayoutAttributes.center`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "center"))]
-    pub fn center(&self) -> CgPoint {
+    /// `UIKit.UICollectionView.selectionFollowsFocus`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionFollowsFocus"))]
+    pub fn selection_follows_focus(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionViewLayoutAttributes.center`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "center", set))]
-    pub fn set_center(&self, value: CgPoint) {
+    /// Sets `UIKit.UICollectionView.selectionFollowsFocus`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "selectionFollowsFocus", set)
+    )]
+    pub fn set_selection_follows_focus(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayoutAttributes.size`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size"))]
-    pub fn size(&self) -> CgSize {
+    /// `UIKit.UICollectionView.allowsFocus`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFocus"))]
+    pub fn allows_focus(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionViewLayoutAttributes.size`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size", set))]
-    pub fn set_size(&self, value: CgSize) {
+    /// Sets `UIKit.UICollectionView.allowsFocus`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFocus", set))]
+    pub fn set_allows_focus(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayoutAttributes.bounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
-    pub fn bounds(&self) -> CgRect {
+    /// `UIKit.UICollectionView.allowsFocusDuringEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFocusDuringEditing"))]
+    pub fn allows_focus_during_editing(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionViewLayoutAttributes.bounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds", set))]
-    pub fn set_bounds(&self, value: CgRect) {
+    /// Sets `UIKit.UICollectionView.allowsFocusDuringEditing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsFocusDuringEditing", set)
+    )]
+    pub fn set_allows_focus_during_editing(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayoutAttributes.transform`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transform"))]
-    pub fn transform(&self) -> CgAffineTransform {
+    /// `UIKit.UICollectionView.hasActiveDrag`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasActiveDrag"))]
+    pub fn has_active_drag(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionViewLayoutAttributes.transform`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transform", set))]
-    pub fn set_transform(&self, value: CgAffineTransform) {
-        let _ = value;
+    /// `UIKit.UICollectionView.hasActiveDrop`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasActiveDrop"))]
+    pub fn has_active_drop(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl UiCollectionViewLayoutAttributes {
-    /// `UIKit.UICollectionViewLayoutAttributes.alpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha"))]
-    pub fn alpha(&self) -> f64 {
+impl UiCollectionView {
+    /// `UIKit.UICollectionView.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
+    pub fn is_editing(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionViewLayoutAttributes.alpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha", set))]
-    pub fn set_alpha(&self, value: f64) {
+    /// Sets `UIKit.UICollectionView.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing", set))]
+    pub fn set_is_editing(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayoutAttributes.zIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zIndex"))]
-    pub fn z_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionViewLayoutAttributes.zIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zIndex", set))]
-    pub fn set_z_index(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayoutAttributes.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
-    pub fn is_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionViewLayoutAttributes.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
-    pub fn set_is_hidden(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayoutAttributes.indexPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexPath"))]
-    pub fn index_path(&self) -> IndexPath {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionViewLayoutAttributes.indexPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexPath", set))]
-    pub fn set_index_path(&self, value: &IndexPath) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayoutAttributes.representedElementCategory`.
+    /// `UIKit.UICollectionView.allowsSelectionDuringEditing`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "representedElementCategory")
+        rydshift_tool::apple(property = "allowsSelectionDuringEditing")
     )]
-    pub fn represented_element_category(&self) -> UiCollectionViewElementCategory {
+    pub fn allows_selection_during_editing(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayoutAttributes.representedElementKind`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedElementKind"))]
-    pub fn represented_element_kind(&self) -> Option<String> {
+    /// Sets `UIKit.UICollectionView.allowsSelectionDuringEditing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsSelectionDuringEditing", set)
+    )]
+    pub fn set_allows_selection_during_editing(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
-}
 
-impl UiCollectionViewLayoutAttributes {
-    /// `UIKit.UICollectionViewLayoutAttributes.init(forCellWith:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forCellWith:)"))]
-    pub fn with_for_cell_with(
-        main: MainThread,
-        index_path: &IndexPath,
-    ) -> UiCollectionViewLayoutAttributes {
-        let _ = index_path;
+    /// `UIKit.UICollectionView.allowsMultipleSelectionDuringEditing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsMultipleSelectionDuringEditing")
+    )]
+    pub fn allows_multiple_selection_during_editing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionView.allowsMultipleSelectionDuringEditing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsMultipleSelectionDuringEditing", set)
+    )]
+    pub fn set_allows_multiple_selection_during_editing(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiCollectionView {
+        let _ = frame;
         main.never()
     }
 
-    /// `UIKit.UICollectionViewLayoutAttributes.init(forSupplementaryViewOfKind:with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(forSupplementaryViewOfKind:with:)")
-    )]
-    pub fn with_for_supplementary_view_of_kind_with(
-        main: MainThread,
-        element_kind: &str,
-        index_path: &IndexPath,
-    ) -> UiCollectionViewLayoutAttributes {
-        let _ = (element_kind, index_path);
-        main.never()
-    }
-
-    /// `UIKit.UICollectionViewLayoutAttributes.init(forDecorationViewOfKind:with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(forDecorationViewOfKind:with:)")
-    )]
-    pub fn with_for_decoration_view_of_kind_with(
-        main: MainThread,
-        decoration_view_kind: &str,
-        index_path: &IndexPath,
-    ) -> UiCollectionViewLayoutAttributes {
-        let _ = (decoration_view_kind, index_path);
-        main.never()
-    }
-
-    /// `UIKit.UICollectionViewLayoutAttributes.init()`.
+    /// `UIKit.UICollectionView.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCollectionViewLayoutAttributes {
+    pub fn new(main: MainThread) -> UiCollectionView {
         main.never()
     }
 
-    /// `UIKit.UICollectionViewLayoutAttributes.collisionBoundsType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collisionBoundsType"))]
-    pub fn collision_bounds_type(&self) -> UiDynamicItemCollisionBoundsType {
+    /// `UIKit.UICollectionView.presentationSectionIndex(forDataSourceSectionIndex:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentationSectionIndex(forDataSourceSectionIndex:)")
+    )]
+    pub fn presentation_section_index(&self, data_source_section_index: isize) -> isize {
+        let _ = data_source_section_index;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayoutAttributes.collisionBoundingPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collisionBoundingPath"))]
-    pub fn collision_bounding_path(&self) -> UiBezierPath {
+    /// `UIKit.UICollectionView.dataSourceSectionIndex(forPresentationSectionIndex:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "dataSourceSectionIndex(forPresentationSectionIndex:)")
+    )]
+    pub fn data_source_section_index(&self, presentation_section_index: isize) -> isize {
+        let _ = presentation_section_index;
+        match self.absent {}
+    }
+}
+
+impl UiCollectionView {
+    /// `UIKit.UICollectionView.presentationIndexPath(forDataSourceIndexPath:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentationIndexPath(forDataSourceIndexPath:)")
+    )]
+    pub fn presentation_index_path(
+        &self,
+        data_source_index_path: Option<&IndexPath>,
+    ) -> Option<IndexPath> {
+        let _ = data_source_index_path;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.dataSourceIndexPath(forPresentationIndexPath:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "dataSourceIndexPath(forPresentationIndexPath:)")
+    )]
+    pub fn data_source_index_path(
+        &self,
+        presentation_index_path: Option<&IndexPath>,
+    ) -> Option<IndexPath> {
+        let _ = presentation_index_path;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.performUsingPresentationValues(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "performUsingPresentationValues(_:)", callback = "during")
+    )]
+    pub fn perform_using_presentation_values(&self, actions_to_translate: Box<dyn FnMut()>) {
+        let _ = actions_to_translate;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.isSpringLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
+    pub fn is_spring_loaded(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionView.isSpringLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
+    pub fn set_is_spring_loaded(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }

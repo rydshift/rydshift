@@ -3,182 +3,165 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextView {
-    /// `AppKit.NSTextView.stronglyReferencesTextStorage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "stronglyReferencesTextStorage")
-    )]
-    pub fn strongly_references_text_storage(main: MainThread) -> bool {
-        main.never()
-    }
+impl NsTextAlignment {
+    /// `AppKit.NSTextAlignment.left`.
+    pub const LEFT: NsTextAlignment = NsTextAlignment(0);
 
-    /// `AppKit.NSTextView.performValidatedReplacement(in:with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "performValidatedReplacement(in:with:)")
-    )]
-    pub fn perform_validated_replacement(
-        &self,
-        range: NsRange,
-        attributed_string: &NsAttributedString,
-    ) -> bool {
-        let _ = (range, attributed_string);
-        match self.absent {}
-    }
+    /// `AppKit.NSTextAlignment.center`.
+    pub const CENTER: NsTextAlignment = NsTextAlignment(2);
 
-    /// `AppKit.NSTextView.usesAdaptiveColorMappingForDarkAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "usesAdaptiveColorMappingForDarkAppearance")
-    )]
-    pub fn uses_adaptive_color_mapping_for_dark_appearance(&self) -> bool {
-        match self.absent {}
-    }
+    /// `AppKit.NSTextAlignment.right`.
+    pub const RIGHT: NsTextAlignment = NsTextAlignment(1);
 
-    /// Sets `AppKit.NSTextView.usesAdaptiveColorMappingForDarkAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "usesAdaptiveColorMappingForDarkAppearance", set)
-    )]
-    pub fn set_uses_adaptive_color_mapping_for_dark_appearance(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSTextAlignment.justified`.
+    pub const JUSTIFIED: NsTextAlignment = NsTextAlignment(3);
 
-    /// `AppKit.NSTextView.complete(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "complete(_:)"))]
-    pub fn complete(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
+    /// `AppKit.NSTextAlignment.natural`.
+    pub const NATURAL: NsTextAlignment = NsTextAlignment(4);
+}
 
-    /// `AppKit.NSTextView.rangeForUserCompletion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeForUserCompletion"))]
-    pub fn range_for_user_completion(&self) -> NsRange {
-        match self.absent {}
-    }
+/// `AppKit.NSTextAlternatives`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextAlternatives"))]
+pub struct NsTextAlternatives {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSTextView.insertCompletion(_:forPartialWordRange:movement:isFinal:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "insertCompletion(_:forPartialWordRange:movement:isFinal:)")
-    )]
-    pub fn insert_completion(&self, word: &str, char_range: NsRange, movement: isize, flag: bool) {
-        let _ = (word, char_range, movement, flag);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.writablePasteboardTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writablePasteboardTypes"))]
-    pub fn writable_pasteboard_types(&self) -> Vec<NsPasteboardPasteboardType> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.writeSelection(to:type:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writeSelection(to:type:)"))]
-    pub fn write_selection_to_type(
-        &self,
-        pboard: &NsPasteboard,
-        type_: &NsPasteboardPasteboardType,
-    ) -> bool {
-        let _ = (pboard, type_);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.writeSelection(to:types:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writeSelection(to:types:)"))]
-    pub fn write_selection_to_types(
-        &self,
-        pboard: &NsPasteboard,
-        types: &[&NsPasteboardPasteboardType],
-    ) -> bool {
-        let _ = (pboard, types);
+impl Clone for NsTextAlternatives {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsTextView {
-    /// `AppKit.NSTextView.readablePasteboardTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "readablePasteboardTypes"))]
-    pub fn readable_pasteboard_types(&self) -> Vec<NsPasteboardPasteboardType> {
+impl NsTextAlternatives {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.preferredPasteboardType(from:restrictedToTypesFrom:)`.
+    /// The value, where `object` is a `AppKit.NSTextAlternatives`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTextAlternatives> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsTextAlternatives) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsTextAlternatives {
+    /// `AppKit.NSTextAlternatives.init(primaryString:alternativeStrings:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "preferredPasteboardType(from:restrictedToTypesFrom:)")
+        rydshift_tool::apple(init = "init(primaryString:alternativeStrings:)")
     )]
-    pub fn preferred_pasteboard_type(
-        &self,
-        available_types: &[&NsPasteboardPasteboardType],
-        allowed_types: Option<&[&NsPasteboardPasteboardType]>,
-    ) -> Option<NsPasteboardPasteboardType> {
-        let _ = (available_types, allowed_types);
+    pub fn with_primary_string_alternative_strings(
+        platform: Platform,
+        primary_string: &str,
+        alternative_strings: &[&str],
+    ) -> NsTextAlternatives {
+        let _ = (primary_string, alternative_strings);
+        platform.never()
+    }
+
+    /// `AppKit.NSTextAlternatives.primaryString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryString"))]
+    pub fn primary_string(&self) -> String {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.readSelection(from:type:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "readSelection(from:type:)"))]
-    pub fn read_selection_from_type(
-        &self,
-        pboard: &NsPasteboard,
-        type_: &NsPasteboardPasteboardType,
-    ) -> bool {
-        let _ = (pboard, type_);
+    /// `AppKit.NSTextAlternatives.alternativeStrings`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternativeStrings"))]
+    pub fn alternative_strings(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.readSelection(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "readSelection(from:)"))]
-    pub fn read_selection_from(&self, pboard: &NsPasteboard) -> bool {
-        let _ = pboard;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.registerForServices()`.
+    /// `AppKit.NSTextAlternatives.noteSelectedAlternativeString(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "registerForServices()")
+        rydshift_tool::apple(method = "noteSelectedAlternativeString(_:)")
     )]
-    pub fn register_for_services(main: MainThread) {
-        main.never()
-    }
-
-    /// `AppKit.NSTextView.pasteAsPlainText(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAsPlainText(_:)"))]
-    pub fn paste_as_plain_text(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn note_selected_alternative_string(&self, alternative_string: &str) {
+        let _ = alternative_string;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.pasteAsRichText(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAsRichText(_:)"))]
-    pub fn paste_as_rich_text(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSTextAlternatives.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextAlternatives> {
+        let _ = coder;
+        platform.never()
     }
 
-    /// `AppKit.NSTextView.dragSelection(with:offset:slideBack:)`.
+    /// `AppKit.NSTextAlternatives.selectedAlternativeStringNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "dragSelection(with:offset:slideBack:)")
+        rydshift_tool::apple(static_property = "selectedAlternativeStringNotification")
     )]
-    pub fn drag_selection(&self, event: &NsEvent, mouse_offset: CgSize, slide_back: bool) -> bool {
-        let _ = (event, mouse_offset, slide_back);
+    pub fn selected_alternative_string_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextAlternatives.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextAlternatives {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextAlternatives.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.acceptableDragTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptableDragTypes"))]
-    pub fn acceptable_drag_types(&self) -> Vec<NsPasteboardPasteboardType> {
+    /// `AppKit.NSTextAlternatives.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSTextAttachment`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextAttachment"))]
+pub struct NsTextAttachment {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsTextAttachment {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsTextAttachment {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.cleanUpAfterDragOperation()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cleanUpAfterDragOperation()"))]
-    pub fn clean_up_after_drag_operation(&self) {
+    /// The value, where `object` is a `AppKit.NSTextAttachment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTextAttachment> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsTextAttachment) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

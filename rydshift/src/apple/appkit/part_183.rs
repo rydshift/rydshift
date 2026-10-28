@@ -3,202 +3,195 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsGestureRecognizer {
-    /// `AppKit.NSGestureRecognizer.shouldBeRequiredToFail(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shouldBeRequiredToFail(by:)"))]
-    pub fn should_be_required_to_fail(
-        &self,
-        other_gesture_recognizer: &NsGestureRecognizer,
-    ) -> bool {
-        let _ = other_gesture_recognizer;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.mouseDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDown(with:)"))]
-    pub fn mouse_down(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.rightMouseDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDown(with:)"))]
-    pub fn right_mouse_down(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.otherMouseDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDown(with:)"))]
-    pub fn other_mouse_down(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.mouseUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseUp(with:)"))]
-    pub fn mouse_up(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.rightMouseUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseUp(with:)"))]
-    pub fn right_mouse_up(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.otherMouseUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseUp(with:)"))]
-    pub fn other_mouse_up(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.mouseDragged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDragged(with:)"))]
-    pub fn mouse_dragged(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.rightMouseDragged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDragged(with:)"))]
-    pub fn right_mouse_dragged(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.otherMouseDragged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDragged(with:)"))]
-    pub fn other_mouse_dragged(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-}
-
-impl NsGestureRecognizer {
-    /// `AppKit.NSGestureRecognizer.mouseCancelled(with:)`.
+impl NsFilePromiseReceiver {
+    /// `AppKit.NSFilePromiseReceiver.readableDraggedTypes`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "mouseCancelled(with:)", available = "macOS 26.0")
+        rydshift_tool::apple(static_property = "readableDraggedTypes")
     )]
-    pub fn mouse_cancelled(&self, since: SinceMacos26_0, event: &NsEvent) {
-        let _ = (since, event);
+    pub fn readable_dragged_types(platform: Platform) -> Vec<String> {
+        platform.never()
+    }
+
+    /// `AppKit.NSFilePromiseReceiver.fileTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileTypes"))]
+    pub fn file_types(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.keyDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyDown(with:)"))]
-    pub fn key_down(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSFilePromiseReceiver.fileNames`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileNames"))]
+    pub fn file_names(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.keyUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyUp(with:)"))]
-    pub fn key_up(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
+    /// `AppKit.NSFilePromiseReceiver.init(pasteboardPropertyList:ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)")
+    )]
+    pub fn with_pasteboard_property_list_of_type(
+        platform: Platform,
+        property_list: &NsObject,
+        type_: &NsPasteboardPasteboardType,
+    ) -> Option<NsFilePromiseReceiver> {
+        let _ = (property_list, type_);
+        platform.never()
     }
 
-    /// `AppKit.NSGestureRecognizer.flagsChanged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "flagsChanged(with:)"))]
-    pub fn flags_changed(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.tabletPoint(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabletPoint(with:)"))]
-    pub fn tablet_point(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.magnify(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "magnify(with:)"))]
-    pub fn magnify(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.rotate(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rotate(with:)"))]
-    pub fn rotate(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.pressureChange(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pressureChange(with:)"))]
-    pub fn pressure_change(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.touchesBegan(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesBegan(with:)"))]
-    pub fn touches_began(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.touchesMoved(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesMoved(with:)"))]
-    pub fn touches_moved(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-}
-
-impl NsGestureRecognizer {
-    /// `AppKit.NSGestureRecognizer.touchesEnded(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesEnded(with:)"))]
-    pub fn touches_ended(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.touchesCancelled(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesCancelled(with:)"))]
-    pub fn touches_cancelled(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.init()`.
+    /// `AppKit.NSFilePromiseReceiver.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsGestureRecognizer {
-        main.never()
+    pub fn new(platform: Platform) -> NsFilePromiseReceiver {
+        platform.never()
     }
 
-    /// `AppKit.NSGestureRecognizer.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
+    /// `AppKit.NSFilePromiseReceiver.readableTypes(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "readableTypes(for:)"))]
+    pub fn readable_types(
+        platform: Platform,
+        pasteboard: &NsPasteboard,
+    ) -> Vec<NsPasteboardPasteboardType> {
+        let _ = pasteboard;
+        platform.never()
+    }
+
+    /// `AppKit.NSFilePromiseReceiver.readingOptions(forType:pasteboard:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "readingOptions(forType:pasteboard:)")
+    )]
+    pub fn reading_options(
+        platform: Platform,
+        type_: &NsPasteboardPasteboardType,
+        pasteboard: &NsPasteboard,
+    ) -> NsPasteboardReadingOptions {
+        let _ = (type_, pasteboard);
+        platform.never()
     }
 }
 
-/// `AppKit.NSGestureRecognizer.State`.
+/// `AppKit.NSFindPanelAction`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSFindPanelAction"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsFindPanelAction(pub usize);
+
+impl NsFindPanelAction {
+    /// `AppKit.NSFindPanelAction.showFindPanel`.
+    pub const SHOW_FIND_PANEL: NsFindPanelAction = NsFindPanelAction(1);
+
+    /// `AppKit.NSFindPanelAction.next`.
+    pub const NEXT: NsFindPanelAction = NsFindPanelAction(2);
+
+    /// `AppKit.NSFindPanelAction.previous`.
+    pub const PREVIOUS: NsFindPanelAction = NsFindPanelAction(3);
+
+    /// `AppKit.NSFindPanelAction.replaceAll`.
+    pub const REPLACE_ALL: NsFindPanelAction = NsFindPanelAction(4);
+
+    /// `AppKit.NSFindPanelAction.replace`.
+    pub const REPLACE: NsFindPanelAction = NsFindPanelAction(5);
+
+    /// `AppKit.NSFindPanelAction.replaceAndFind`.
+    pub const REPLACE_AND_FIND: NsFindPanelAction = NsFindPanelAction(6);
+
+    /// `AppKit.NSFindPanelAction.setFindString`.
+    pub const SET_FIND_STRING: NsFindPanelAction = NsFindPanelAction(7);
+
+    /// `AppKit.NSFindPanelAction.replaceAllInSelection`.
+    pub const REPLACE_ALL_IN_SELECTION: NsFindPanelAction = NsFindPanelAction(8);
+
+    /// `AppKit.NSFindPanelAction.selectAll`.
+    pub const SELECT_ALL: NsFindPanelAction = NsFindPanelAction(9);
+
+    /// `AppKit.NSFindPanelAction.selectAllInSelection`.
+    pub const SELECT_ALL_IN_SELECTION: NsFindPanelAction = NsFindPanelAction(10);
+}
+
+/// `AppKit.NSFindPanelSubstringMatchType`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSGestureRecognizer.State")
+    rydshift_tool::apple(raw = "AppKit.NSFindPanelSubstringMatchType")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsGestureRecognizerState {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "possible"))]
-    Possible,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "began"))]
-    Began,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "changed"))]
-    Changed,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "ended"))]
-    Ended,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cancelled"))]
-    Cancelled,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "failed"))]
-    Failed,
+pub struct NsFindPanelSubstringMatchType(pub usize);
+
+impl NsFindPanelSubstringMatchType {
+    /// `AppKit.NSFindPanelSubstringMatchType.contains`.
+    pub const CONTAINS: NsFindPanelSubstringMatchType = NsFindPanelSubstringMatchType(0);
+
+    /// `AppKit.NSFindPanelSubstringMatchType.startsWith`.
+    pub const STARTS_WITH: NsFindPanelSubstringMatchType = NsFindPanelSubstringMatchType(1);
+
+    /// `AppKit.NSFindPanelSubstringMatchType.fullWord`.
+    pub const FULL_WORD: NsFindPanelSubstringMatchType = NsFindPanelSubstringMatchType(2);
+
+    /// `AppKit.NSFindPanelSubstringMatchType.endsWith`.
+    pub const ENDS_WITH: NsFindPanelSubstringMatchType = NsFindPanelSubstringMatchType(3);
+}
+
+/// `AppKit.NSFocusRingPlacement`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSFocusRingPlacement"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsFocusRingPlacement(pub usize);
+
+impl NsFocusRingPlacement {
+    /// `AppKit.NSFocusRingPlacement.only`.
+    pub const ONLY: NsFocusRingPlacement = NsFocusRingPlacement(0);
+
+    /// `AppKit.NSFocusRingPlacement.below`.
+    pub const BELOW: NsFocusRingPlacement = NsFocusRingPlacement(1);
+
+    /// `AppKit.NSFocusRingPlacement.above`.
+    pub const ABOVE: NsFocusRingPlacement = NsFocusRingPlacement(2);
+}
+
+/// `AppKit.NSFocusRingType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSFocusRingType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsFocusRingType(pub usize);
+
+impl NsFocusRingType {
+    /// `AppKit.NSFocusRingType.default`.
+    pub const DEFAULT: NsFocusRingType = NsFocusRingType(0);
+
+    /// `AppKit.NSFocusRingType.none`.
+    pub const NONE: NsFocusRingType = NsFocusRingType(1);
+
+    /// `AppKit.NSFocusRingType.exterior`.
+    pub const EXTERIOR: NsFocusRingType = NsFocusRingType(2);
+}
+
+/// `AppKit.NSFont`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSFont"))]
+pub struct NsFont {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsFont {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsFont {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSFont`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsFont> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsFont) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
 }

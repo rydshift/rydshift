@@ -3,230 +3,179 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewPropertyAnimator {
-    /// `UIKit.UIViewPropertyAnimator.duration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration"))]
-    pub fn duration(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.delay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delay"))]
-    pub fn delay(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.isUserInteractionEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUserInteractionEnabled"))]
-    pub fn is_user_interaction_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewPropertyAnimator.isUserInteractionEnabled`.
+impl UiTextField {
+    /// `UIKit.UITextField.insertTextPlaceholder(with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isUserInteractionEnabled", set)
+        rydshift_tool::apple(method = "insertTextPlaceholder(with:)")
     )]
-    pub fn set_is_user_interaction_enabled(&self, value: bool) {
-        let _ = value;
+    pub fn insert_text_placeholder(&self, size: CgSize) -> UiTextPlaceholder {
+        let _ = size;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewPropertyAnimator.isManualHitTestingEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isManualHitTestingEnabled"))]
-    pub fn is_manual_hit_testing_enabled(&self) -> bool {
+    /// `UIKit.UITextField.remove(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
+    pub fn remove(&self, text_placeholder: &UiTextPlaceholder) {
+        let _ = text_placeholder;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIViewPropertyAnimator.isManualHitTestingEnabled`.
+    /// `UIKit.UITextField.beginFloatingCursor(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginFloatingCursor(at:)"))]
+    pub fn begin_floating_cursor(&self, point: CgPoint) {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.updateFloatingCursor(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFloatingCursor(at:)"))]
+    pub fn update_floating_cursor(&self, point: CgPoint) {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.endFloatingCursor()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endFloatingCursor()"))]
+    pub fn end_floating_cursor(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.caretTransform(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretTransform(for:)"))]
+    pub fn caret_transform(&self, position: &UiTextPosition) -> CgAffineTransform {
+        let _ = position;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.editMenu(for:suggestedActions:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isManualHitTestingEnabled", set)
+        rydshift_tool::apple(method = "editMenu(for:suggestedActions:)")
     )]
-    pub fn set_is_manual_hit_testing_enabled(&self, value: bool) {
-        let _ = value;
+    pub fn edit_menu(
+        &self,
+        text_range: &UiTextRange,
+        suggested_actions: &[&UiMenuElement],
+    ) -> Option<UiMenu> {
+        let _ = (text_range, suggested_actions);
         match self.absent {}
     }
 
-    /// `UIKit.UIViewPropertyAnimator.isInterruptible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isInterruptible"))]
-    pub fn is_interruptible(&self) -> bool {
+    /// `UIKit.UITextField.willPresentEditMenu(animator:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "willPresentEditMenu(animator:)")
+    )]
+    pub fn will_present_edit_menu(&self, animator: &AnyUiEditMenuInteractionAnimating) {
+        let _ = animator;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIViewPropertyAnimator.isInterruptible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isInterruptible", set))]
-    pub fn set_is_interruptible(&self, value: bool) {
-        let _ = value;
+    /// `UIKit.UITextField.willDismissEditMenu(animator:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "willDismissEditMenu(animator:)")
+    )]
+    pub fn will_dismiss_edit_menu(&self, animator: &AnyUiEditMenuInteractionAnimating) {
+        let _ = animator;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewPropertyAnimator.scrubsLinearly`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrubsLinearly"))]
-    pub fn scrubs_linearly(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewPropertyAnimator.scrubsLinearly`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrubsLinearly", set))]
-    pub fn set_scrubs_linearly(&self, value: bool) {
-        let _ = value;
+    /// `UIKit.UITextField.supportsAdaptiveImageGlyph`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph")
+    )]
+    pub fn supports_adaptive_image_glyph(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl UiViewPropertyAnimator {
-    /// `UIKit.UIViewPropertyAnimator.pausesOnCompletion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pausesOnCompletion"))]
-    pub fn pauses_on_completion(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewPropertyAnimator.pausesOnCompletion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pausesOnCompletion", set))]
-    pub fn set_pauses_on_completion(&self, value: bool) {
+impl UiTextField {
+    /// Sets `UIKit.UITextField.supportsAdaptiveImageGlyph`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph", set)
+    )]
+    pub fn set_supports_adaptive_image_glyph(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewPropertyAnimator.flushUpdates`.
+    /// `UIKit.UITextField.insert(_:replacementRange:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insert(_:replacementRange:)"))]
+    pub fn insert(
+        &self,
+        adaptive_image_glyph: &NsAdaptiveImageGlyph,
+        replacement_range: &UiTextRange,
+    ) {
+        let _ = (adaptive_image_glyph, replacement_range);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
+    pub fn is_editable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.insertAttributedText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertAttributedText(_:)"))]
+    pub fn insert_attributed_text(&self, string: &NsAttributedString) {
+        let _ = string;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.attributedText(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedText(in:)"))]
+    pub fn attributed_text_in(&self, range: &UiTextRange) -> NsAttributedString {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.replace(_:withAttributedText:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "flushUpdates", available = "iOS 26.0, macCatalyst 26.0")
+        rydshift_tool::apple(method = "replace(_:withAttributedText:)")
     )]
-    pub fn flush_updates(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+    pub fn replace_with_attributed_text(
+        &self,
+        range: &UiTextRange,
+        attributed_text: &NsAttributedString,
+    ) {
+        let _ = (range, attributed_text);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.willPresentWritingTools()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willPresentWritingTools()"))]
+    pub fn will_present_writing_tools(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.didDismissWritingTools()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didDismissWritingTools()"))]
+    pub fn did_dismiss_writing_tools(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.unobscuredContentRect`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "unobscuredContentRect",
+            available = "iOS 26.4, macCatalyst 26.4"
+        )
+    )]
+    pub fn unobscured_content_rect(&self, since: SinceIos26_4Catalyst26_4) -> CgRect {
         let _ = since;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIViewPropertyAnimator.flushUpdates`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "flushUpdates",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_flush_updates(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
-        let _ = (since, value);
+    /// `UIKit.UITextField.autocapitalizationType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocapitalizationType"))]
+    pub fn autocapitalization_type(&self) -> UiTextAutocapitalizationType {
         match self.absent {}
     }
-
-    /// `UIKit.UIViewPropertyAnimator.addAnimations(_:delayFactor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addAnimations(_:delayFactor:)", callback = "main")
-    )]
-    pub fn add_animations_delay_factor(&self, animation: Box<dyn FnMut()>, delay_factor: f64) {
-        let _ = (animation, delay_factor);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.addAnimations(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addAnimations(_:)", callback = "main")
-    )]
-    pub fn add_animations(&self, animation: Box<dyn FnMut()>) {
-        let _ = animation;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.addCompletion(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addCompletion(_:)", callback = "main")
-    )]
-    pub fn add_completion(&self, completion: Box<dyn FnMut(UiViewAnimatingPosition)>) {
-        let _ = completion;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiViewPropertyAnimator {
-        main.never()
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
-    pub fn state(&self) -> UiViewAnimatingState {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.isRunning`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRunning"))]
-    pub fn is_running(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl UiViewPropertyAnimator {
-    /// `UIKit.UIViewPropertyAnimator.isReversed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReversed"))]
-    pub fn is_reversed(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewPropertyAnimator.isReversed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReversed", set))]
-    pub fn set_is_reversed(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.fractionComplete`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fractionComplete"))]
-    pub fn fraction_complete(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewPropertyAnimator.fractionComplete`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fractionComplete", set))]
-    pub fn set_fraction_complete(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.startAnimation()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startAnimation()"))]
-    pub fn start_animation(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.startAnimation(afterDelay:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startAnimation(afterDelay:)"))]
-    pub fn start_animation_after_delay(&self, delay: f64) {
-        let _ = delay;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.pauseAnimation()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pauseAnimation()"))]
-    pub fn pause_animation(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.stopAnimation(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopAnimation(_:)"))]
-    pub fn stop_animation(&self, without_finishing: bool) {
-        let _ = without_finishing;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewPropertyAnimator.finishAnimation(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "finishAnimation(at:)"))]
-    pub fn finish_animation(&self, final_position: UiViewAnimatingPosition) {
-        let _ = final_position;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIView.SystemAnimation`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIView.SystemAnimation"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiViewSystemAnimation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "delete"))]
-    Delete,
 }

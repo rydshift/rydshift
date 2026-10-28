@@ -162,71 +162,57 @@ impl NsViewAnimationKey {
 /// `AppKit.NSView.AutoresizingMask`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSView.AutoresizingMask")
+    rydshift_tool::apple(raw = "AppKit.NSView.AutoresizingMask", options)
 )]
-pub struct NsViewAutoresizingMask {
-    pub(crate) absent: Absent,
-}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsViewAutoresizingMask(pub usize);
 
-impl Clone for NsViewAutoresizingMask {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+impl std::ops::BitOr for NsViewAutoresizingMask {
+    type Output = NsViewAutoresizingMask;
+
+    fn bitor(self, other: NsViewAutoresizingMask) -> NsViewAutoresizingMask {
+        NsViewAutoresizingMask(self.0 | other.0)
     }
 }
 
 impl NsViewAutoresizingMask {
     /// `AppKit.NSView.AutoresizingMask.none`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "none", main_actor))]
-    pub fn none(main: MainThread) -> NsViewAutoresizingMask {
-        main.never()
-    }
+    pub const NONE: NsViewAutoresizingMask = NsViewAutoresizingMask(0);
 
     /// `AppKit.NSView.AutoresizingMask.minXMargin`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "minXMargin", main_actor)
-    )]
-    pub fn min_x_margin(main: MainThread) -> NsViewAutoresizingMask {
-        main.never()
-    }
+    pub const MIN_X_MARGIN: NsViewAutoresizingMask = NsViewAutoresizingMask(1);
 
     /// `AppKit.NSView.AutoresizingMask.width`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "width", main_actor))]
-    pub fn width(main: MainThread) -> NsViewAutoresizingMask {
-        main.never()
-    }
+    pub const WIDTH: NsViewAutoresizingMask = NsViewAutoresizingMask(2);
 
     /// `AppKit.NSView.AutoresizingMask.maxXMargin`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "maxXMargin", main_actor)
-    )]
-    pub fn max_x_margin(main: MainThread) -> NsViewAutoresizingMask {
-        main.never()
-    }
+    pub const MAX_X_MARGIN: NsViewAutoresizingMask = NsViewAutoresizingMask(4);
 
     /// `AppKit.NSView.AutoresizingMask.minYMargin`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "minYMargin", main_actor)
-    )]
-    pub fn min_y_margin(main: MainThread) -> NsViewAutoresizingMask {
-        main.never()
-    }
+    pub const MIN_Y_MARGIN: NsViewAutoresizingMask = NsViewAutoresizingMask(8);
 
     /// `AppKit.NSView.AutoresizingMask.height`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "height", main_actor))]
-    pub fn height(main: MainThread) -> NsViewAutoresizingMask {
-        main.never()
-    }
+    pub const HEIGHT: NsViewAutoresizingMask = NsViewAutoresizingMask(16);
 
     /// `AppKit.NSView.AutoresizingMask.maxYMargin`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "maxYMargin", main_actor)
-    )]
-    pub fn max_y_margin(main: MainThread) -> NsViewAutoresizingMask {
-        main.never()
-    }
+    pub const MAX_Y_MARGIN: NsViewAutoresizingMask = NsViewAutoresizingMask(32);
+}
+
+/// `AppKit.NSView.BackgroundStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSView.BackgroundStyle"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsViewBackgroundStyle(pub isize);
+
+impl NsViewBackgroundStyle {
+    /// `AppKit.NSView.BackgroundStyle.normal`.
+    pub const NORMAL: NsViewBackgroundStyle = NsViewBackgroundStyle(0);
+
+    /// `AppKit.NSView.BackgroundStyle.emphasized`.
+    pub const EMPHASIZED: NsViewBackgroundStyle = NsViewBackgroundStyle(1);
+
+    /// `AppKit.NSView.BackgroundStyle.raised`.
+    pub const RAISED: NsViewBackgroundStyle = NsViewBackgroundStyle(2);
+
+    /// `AppKit.NSView.BackgroundStyle.lowered`.
+    pub const LOWERED: NsViewBackgroundStyle = NsViewBackgroundStyle(3);
 }

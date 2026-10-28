@@ -3,180 +3,196 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCollectionLayoutGroupCustomItem {
-    /// `AppKit.NSCollectionLayoutGroupCustomItem.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> NsCollectionLayoutGroupCustomItem {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionLayoutGroupCustomItem.init(frame:zIndex:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:zIndex:)"))]
-    pub fn with_frame_z_index(
-        main: MainThread,
-        frame: CgRect,
-        z_index: isize,
-    ) -> NsCollectionLayoutGroupCustomItem {
-        let _ = (frame, z_index);
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionLayoutGroupCustomItem.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
-    pub fn frame(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionLayoutGroupCustomItem.zIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zIndex"))]
-    pub fn z_index(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSCollectionLayoutItem`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSCollectionLayoutItem", main_actor)
-)]
-pub struct NsCollectionLayoutItem {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsCollectionLayoutItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsCollectionLayoutItem {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSCollectionLayoutItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCollectionLayoutItem> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCollectionLayoutItem) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsCollectionLayoutItem {
-    /// `AppKit.NSCollectionLayoutItem.init(layoutSize:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(layoutSize:)"))]
-    pub fn with_layout_size(
-        main: MainThread,
-        layout_size: &NsCollectionLayoutSize,
-    ) -> NsCollectionLayoutItem {
-        let _ = layout_size;
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionLayoutItem.init(layoutSize:supplementaryItems:)`.
+impl NsCell {
+    /// `AppKit.NSCell.setAccessibilityLabelValue(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(layoutSize:supplementaryItems:)")
+        rydshift_tool::apple(method = "setAccessibilityLabelValue(_:)")
     )]
-    pub fn with_layout_size_supplementary_items(
-        main: MainThread,
-        layout_size: &NsCollectionLayoutSize,
-        supplementary_items: &[&NsCollectionLayoutSupplementaryItem],
-    ) -> NsCollectionLayoutItem {
-        let _ = (layout_size, supplementary_items);
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionLayoutItem.contentInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInsets"))]
-    pub fn content_insets(&self) -> NsDirectionalEdgeInsets {
+    pub fn set_accessibility_label_value(&self, accessibility_label_value: f32) {
+        let _ = accessibility_label_value;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCollectionLayoutItem.contentInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInsets", set))]
-    pub fn set_content_insets(&self, value: &NsDirectionalEdgeInsets) {
-        let _ = value;
+    /// `AppKit.NSCell.setAccessibilitySplitters(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySplitters(_:)")
+    )]
+    pub fn set_accessibility_splitters(&self, accessibility_splitters: Option<&[&NsObject]>) {
+        let _ = accessibility_splitters;
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionLayoutItem.edgeSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "edgeSpacing"))]
-    pub fn edge_spacing(&self) -> Option<NsCollectionLayoutEdgeSpacing> {
+    /// `AppKit.NSCell.setAccessibilityDecrementButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDecrementButton(_:)")
+    )]
+    pub fn set_accessibility_decrement_button(
+        &self,
+        accessibility_decrement_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_decrement_button;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCollectionLayoutItem.edgeSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "edgeSpacing", set))]
-    pub fn set_edge_spacing(&self, value: Option<&NsCollectionLayoutEdgeSpacing>) {
-        let _ = value;
+    /// `AppKit.NSCell.setAccessibilityIncrementButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityIncrementButton(_:)")
+    )]
+    pub fn set_accessibility_increment_button(
+        &self,
+        accessibility_increment_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_increment_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionLayoutItem.layoutSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutSize"))]
-    pub fn layout_size(&self) -> NsCollectionLayoutSize {
+    /// `AppKit.NSCell.setAccessibilityTabs(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityTabs(_:)"))]
+    pub fn set_accessibility_tabs(&self, accessibility_tabs: Option<&[&NsObject]>) {
+        let _ = accessibility_tabs;
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionLayoutItem.supplementaryItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supplementaryItems"))]
-    pub fn supplementary_items(&self) -> Vec<NsCollectionLayoutSupplementaryItem> {
+    /// `AppKit.NSCell.setAccessibilityHeader(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHeader(_:)"))]
+    pub fn set_accessibility_header(&self, accessibility_header: Option<&NsObject>) {
+        let _ = accessibility_header;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.accessibilityColumnCount()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityColumnCount()"))]
+    pub fn accessibility_column_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityColumnCount(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityColumnCount(_:)")
+    )]
+    pub fn set_accessibility_column_count(&self, accessibility_column_count: isize) {
+        let _ = accessibility_column_count;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.accessibilityRowCount()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRowCount()"))]
+    pub fn accessibility_row_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityRowCount(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRowCount(_:)")
+    )]
+    pub fn set_accessibility_row_count(&self, accessibility_row_count: isize) {
+        let _ = accessibility_row_count;
         match self.absent {}
     }
 }
 
-/// `AppKit.NSCollectionLayoutSection`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSCollectionLayoutSection", main_actor)
-)]
-pub struct NsCollectionLayoutSection {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsCollectionLayoutSection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsCollectionLayoutSection {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsCell {
+    /// `AppKit.NSCell.accessibilityIndex()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityIndex()"))]
+    pub fn accessibility_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSCollectionLayoutSection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCollectionLayoutSection> {
-        let _ = object;
-        None
+    /// `AppKit.NSCell.setAccessibilityIndex(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityIndex(_:)"))]
+    pub fn set_accessibility_index(&self, accessibility_index: isize) {
+        let _ = accessibility_index;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCollectionLayoutSection) -> bool {
-        let _ = other;
+    /// `AppKit.NSCell.setAccessibilityColumns(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityColumns(_:)"))]
+    pub fn set_accessibility_columns(&self, accessibility_columns: Option<&[&NsObject]>) {
+        let _ = accessibility_columns;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityRows(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityRows(_:)"))]
+    pub fn set_accessibility_rows(&self, accessibility_rows: Option<&[&NsObject]>) {
+        let _ = accessibility_rows;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityVisibleRows(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleRows(_:)")
+    )]
+    pub fn set_accessibility_visible_rows(&self, accessibility_visible_rows: Option<&[&NsObject]>) {
+        let _ = accessibility_visible_rows;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilitySelectedRows(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedRows(_:)")
+    )]
+    pub fn set_accessibility_selected_rows(
+        &self,
+        accessibility_selected_rows: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_rows;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityVisibleColumns(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleColumns(_:)")
+    )]
+    pub fn set_accessibility_visible_columns(
+        &self,
+        accessibility_visible_columns: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_visible_columns;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilitySelectedColumns(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedColumns(_:)")
+    )]
+    pub fn set_accessibility_selected_columns(
+        &self,
+        accessibility_selected_columns: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_columns;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.accessibilitySortDirection()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySortDirection()")
+    )]
+    pub fn accessibility_sort_direction(&self) -> NsAccessibilitySortDirection {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilitySortDirection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySortDirection(_:)")
+    )]
+    pub fn set_accessibility_sort_direction(
+        &self,
+        accessibility_sort_direction: NsAccessibilitySortDirection,
+    ) {
+        let _ = accessibility_sort_direction;
         match self.absent {}
     }
 }

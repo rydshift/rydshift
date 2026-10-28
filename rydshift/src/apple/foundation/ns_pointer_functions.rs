@@ -67,6 +67,14 @@ impl NsPointerFunctions {
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct NsPointerFunctionsOptions(pub usize);
 
+impl std::ops::BitOr for NsPointerFunctionsOptions {
+    type Output = NsPointerFunctionsOptions;
+
+    fn bitor(self, other: NsPointerFunctionsOptions) -> NsPointerFunctionsOptions {
+        NsPointerFunctionsOptions(self.0 | other.0)
+    }
+}
+
 impl NsPointerFunctionsOptions {
     /// `Foundation.NSPointerFunctions.Options.strongMemory`.
     pub const STRONG_MEMORY: NsPointerFunctionsOptions = NsPointerFunctionsOptions(0);
@@ -104,14 +112,6 @@ impl NsPointerFunctionsOptions {
 
     /// `Foundation.NSPointerFunctions.Options.copyIn`.
     pub const COPY_IN: NsPointerFunctionsOptions = NsPointerFunctionsOptions(65536);
-}
-
-impl std::ops::BitOr for NsPointerFunctionsOptions {
-    type Output = NsPointerFunctionsOptions;
-
-    fn bitor(self, other: NsPointerFunctionsOptions) -> NsPointerFunctionsOptions {
-        NsPointerFunctionsOptions(self.0 | other.0)
-    }
 }
 
 /// `Foundation.NSPositionalSpecifier`.

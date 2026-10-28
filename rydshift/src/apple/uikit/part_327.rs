@@ -3,136 +3,181 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTableViewController {
-    /// `UIKit.UITableViewController.tableView(_:didHighlightRowAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:didHighlightRowAt:)")
-    )]
-    pub fn table_view_did_highlight_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) {
-        let _ = (table_view, index_path);
+impl UiSearchContainerViewController {
+    /// `UIKit.UISearchContainerViewController.searchController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchController"))]
+    pub fn search_controller(&self) -> UiSearchController {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:didUnhighlightRowAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:didUnhighlightRowAt:)")
-    )]
-    pub fn table_view_did_unhighlight_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) {
-        let _ = (table_view, index_path);
+    /// `UIKit.UISearchContainerViewController.init(searchController:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(searchController:)"))]
+    pub fn with_search_controller(
+        main: MainThread,
+        search_controller: &UiSearchController,
+    ) -> UiSearchContainerViewController {
+        let _ = search_controller;
+        main.never()
+    }
+
+    /// `UIKit.UISearchContainerViewController.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
+        main: MainThread,
+        nib_name_or_nil: Option<&str>,
+        nib_bundle_or_nil: Option<&Bundle>,
+    ) -> UiSearchContainerViewController {
+        let _ = (nib_name_or_nil, nib_bundle_or_nil);
+        main.never()
+    }
+
+    /// `UIKit.UISearchContainerViewController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(
+        main: MainThread,
+        coder: &NsCoder,
+    ) -> Option<UiSearchContainerViewController> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UISearchContainerViewController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiSearchContainerViewController {
+        main.never()
+    }
+}
+
+/// `UIKit.UISearchController`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UISearchController", main_actor)
+)]
+pub struct UiSearchController {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiSearchController {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiSearchController {
+    /// The value as a `UIKit.UIViewController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view_controller(&self) -> UiViewController {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:willSelectRowAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:willSelectRowAt:)")
-    )]
-    pub fn table_view_will_select_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> Option<IndexPath> {
-        let _ = (table_view, index_path);
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:willDeselectRowAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:willDeselectRowAt:)")
-    )]
-    pub fn table_view_will_deselect_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> Option<IndexPath> {
-        let _ = (table_view, index_path);
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:didSelectRowAt:)`.
+    /// The value, where `object` is a `UIKit.UISearchController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiSearchController> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiSearchController) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiSearchController {
+    /// `UIKit.UISearchController.init(searchResultsController:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:didSelectRowAt:)")
+        rydshift_tool::apple(init = "init(searchResultsController:)")
     )]
-    pub fn table_view_did_select_row_at(&self, table_view: &UiTableView, index_path: &IndexPath) {
-        let _ = (table_view, index_path);
+    pub fn with_search_results_controller(
+        main: MainThread,
+        search_results_controller: Option<&UiViewController>,
+    ) -> UiSearchController {
+        let _ = search_results_controller;
+        main.never()
+    }
+
+    /// `UIKit.UISearchController.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
+        main: MainThread,
+        nib_name_or_nil: Option<&str>,
+        nib_bundle_or_nil: Option<&Bundle>,
+    ) -> UiSearchController {
+        let _ = (nib_name_or_nil, nib_bundle_or_nil);
+        main.never()
+    }
+
+    /// `UIKit.UISearchController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiSearchController> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UISearchController.searchResultsUpdater`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchResultsUpdater"))]
+    pub fn search_results_updater(&self) -> Option<AnyUiSearchResultsUpdating> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:didDeselectRowAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:didDeselectRowAt:)")
-    )]
-    pub fn table_view_did_deselect_row_at(&self, table_view: &UiTableView, index_path: &IndexPath) {
-        let _ = (table_view, index_path);
+    /// Sets `UIKit.UISearchController.searchResultsUpdater`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchResultsUpdater", set))]
+    pub fn set_search_results_updater(&self, value: Option<&AnyUiSearchResultsUpdating>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:canPerformPrimaryActionForRowAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:canPerformPrimaryActionForRowAt:)")
-    )]
-    pub fn table_view_can_perform_primary_action_for_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (table_view, index_path);
+    /// `UIKit.UISearchController.isActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive"))]
+    pub fn is_active(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:performPrimaryActionForRowAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:performPrimaryActionForRowAt:)")
-    )]
-    pub fn table_view_perform_primary_action_for_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) {
-        let _ = (table_view, index_path);
+    /// Sets `UIKit.UISearchController.isActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive", set))]
+    pub fn set_is_active(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:editingStyleForRowAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:editingStyleForRowAt:)")
-    )]
-    pub fn table_view_editing_style_for_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> UiTableViewCellEditingStyle {
-        let _ = (table_view, index_path);
+    /// `UIKit.UISearchController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiSearchControllerDelegate> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:titleForDeleteConfirmationButtonForRowAt:)`.
+    /// Sets `UIKit.UISearchController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiSearchControllerDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchController.obscuresBackgroundDuringPresentation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:titleForDeleteConfirmationButtonForRowAt:)")
+        rydshift_tool::apple(property = "obscuresBackgroundDuringPresentation")
     )]
-    pub fn table_view_title_for_delete_confirmation_button_for_row_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> Option<String> {
-        let _ = (table_view, index_path);
+    pub fn obscures_background_during_presentation(&self) -> bool {
         match self.absent {}
     }
 }

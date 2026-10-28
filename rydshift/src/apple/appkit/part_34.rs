@@ -3,188 +3,167 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAppKitVersion {
-    /// `AppKit.NSAppKitVersion.macOS10_3_5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_3_5"))]
-    pub fn mac_os10_3_5(platform: Platform) -> NsAppKitVersion {
+impl NsActionCell {
+    /// `AppKit.NSActionCell.tag`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag"))]
+    pub fn tag(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSActionCell.tag`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag", set))]
+    pub fn set_tag(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSActionCell.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsActionCell {
+        main.never()
+    }
+
+    /// `AppKit.NSActionCell.init(textCell:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
+    pub fn with_text_cell(main: MainThread, string: &str) -> NsActionCell {
+        let _ = string;
+        main.never()
+    }
+
+    /// `AppKit.NSActionCell.init(imageCell:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(imageCell:)"))]
+    pub fn with_image_cell(main: MainThread, image: Option<&NsImage>) -> NsActionCell {
+        let _ = image;
+        main.never()
+    }
+
+    /// `AppKit.NSActionCell.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsActionCell {
+        let _ = coder;
+        main.never()
+    }
+}
+
+/// `AppKit.NSAdaptiveImageGlyph`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSAdaptiveImageGlyph"))]
+pub struct NsAdaptiveImageGlyph {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsAdaptiveImageGlyph {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsAdaptiveImageGlyph {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSAdaptiveImageGlyph`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsAdaptiveImageGlyph> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsAdaptiveImageGlyph) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsAdaptiveImageGlyph {
+    /// `AppKit.NSAdaptiveImageGlyph.init(imageContent:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(imageContent:)"))]
+    pub fn with_image_content(platform: Platform, image_content: &[u8]) -> NsAdaptiveImageGlyph {
+        let _ = image_content;
         platform.never()
     }
 
-    /// `AppKit.NSAppKitVersion.macOS10_3_7`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_3_7"))]
-    pub fn mac_os10_3_7(platform: Platform) -> NsAppKitVersion {
+    /// `AppKit.NSAdaptiveImageGlyph.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> NsAdaptiveImageGlyph {
+        let _ = coder;
         platform.never()
     }
 
-    /// `AppKit.NSAppKitVersion.macOS10_3_9`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_3_9"))]
-    pub fn mac_os10_3_9(platform: Platform) -> NsAppKitVersion {
-        platform.never()
+    /// `AppKit.NSAdaptiveImageGlyph.imageContent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageContent"))]
+    pub fn image_content(&self) -> Vec<u8> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAppKitVersion.macOS10_4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_4"))]
-    pub fn mac_os10_4(platform: Platform) -> NsAppKitVersion {
-        platform.never()
+    /// `AppKit.NSAdaptiveImageGlyph.contentIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentIdentifier"))]
+    pub fn content_identifier(&self) -> String {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAppKitVersion.macOS10_4_1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_4_1"))]
-    pub fn mac_os10_4_1(platform: Platform) -> NsAppKitVersion {
-        platform.never()
+    /// `AppKit.NSAdaptiveImageGlyph.contentDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentDescription"))]
+    pub fn content_description(&self) -> String {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAppKitVersion.macOS10_4_3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_4_3"))]
-    pub fn mac_os10_4_3(platform: Platform) -> NsAppKitVersion {
-        platform.never()
+    /// `AppKit.NSAdaptiveImageGlyph.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAppKitVersion.macOS10_4_4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_4_4"))]
-    pub fn mac_os10_4_4(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_4_7`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_4_7"))]
-    pub fn mac_os10_4_7(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_5"))]
-    pub fn mac_os10_5(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_5_2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_5_2"))]
-    pub fn mac_os10_5_2(platform: Platform) -> NsAppKitVersion {
+    /// `AppKit.NSAdaptiveImageGlyph.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
 }
 
-impl NsAppKitVersion {
-    /// `AppKit.NSAppKitVersion.macOS10_5_3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_5_3"))]
-    pub fn mac_os10_5_3(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
+/// `AppKit.NSAlert`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSAlert", main_actor))]
+pub struct NsAlert {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `AppKit.NSAppKitVersion.macOS10_6`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_6"))]
-    pub fn mac_os10_6(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_7`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_7"))]
-    pub fn mac_os10_7(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_7_2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_7_2"))]
-    pub fn mac_os10_7_2(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_7_3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_7_3"))]
-    pub fn mac_os10_7_3(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_7_4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_7_4"))]
-    pub fn mac_os10_7_4(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_8`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_8"))]
-    pub fn mac_os10_8(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_9`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_9"))]
-    pub fn mac_os10_9(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_10`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_10"))]
-    pub fn mac_os10_10(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_10_2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_10_2"))]
-    pub fn mac_os10_10_2(platform: Platform) -> NsAppKitVersion {
-        platform.never()
+impl Clone for NsAlert {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
     }
 }
 
-impl NsAppKitVersion {
-    /// `AppKit.NSAppKitVersion.macOS10_10_3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_10_3"))]
-    pub fn mac_os10_10_3(platform: Platform) -> NsAppKitVersion {
-        platform.never()
+impl NsAlert {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAppKitVersion.macOS10_10_4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_10_4"))]
-    pub fn mac_os10_10_4(platform: Platform) -> NsAppKitVersion {
-        platform.never()
+    /// The value, where `object` is a `AppKit.NSAlert`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsAlert> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSAppKitVersion.macOS10_10_5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_10_5"))]
-    pub fn mac_os10_10_5(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_10_Max`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_10_Max"))]
-    pub fn mac_os10_10_max(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_11`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_11"))]
-    pub fn mac_os10_11(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_11_1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_11_1"))]
-    pub fn mac_os10_11_1(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_11_2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_11_2"))]
-    pub fn mac_os10_11_2(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_11_3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_11_3"))]
-    pub fn mac_os10_11_3(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_12`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_12"))]
-    pub fn mac_os10_12(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_12_1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_12_1"))]
-    pub fn mac_os10_12_1(platform: Platform) -> NsAppKitVersion {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsAlert) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

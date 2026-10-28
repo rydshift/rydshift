@@ -3,177 +3,249 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsBitmapImageRep {
-    /// `AppKit.NSBitmapImageRep.init(cgImage:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgImage:)"))]
-    pub fn with_cg_image(platform: Platform, cg_image: &CgImage) -> NsBitmapImageRep {
-        let _ = cg_image;
+impl NsBezierPath {
+    /// `AppKit.NSBezierPath.init(rect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rect:)"))]
+    pub fn with_rect(platform: Platform, rect: CgRect) -> NsBezierPath {
+        let _ = rect;
         platform.never()
     }
 
-    /// `AppKit.NSBitmapImageRep.imageReps(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "imageReps(with:)"))]
-    pub fn image_reps(platform: Platform, data: &[u8]) -> Vec<NsImageRep> {
-        let _ = data;
+    /// `AppKit.NSBezierPath.init(ovalIn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(ovalIn:)"))]
+    pub fn with_oval_in(platform: Platform, rect: CgRect) -> NsBezierPath {
+        let _ = rect;
         platform.never()
     }
 
-    /// `AppKit.NSBitmapImageRep.init(data:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:)"))]
-    pub fn with_data(platform: Platform, data: &[u8]) -> Option<NsBitmapImageRep> {
-        let _ = data;
+    /// `AppKit.NSBezierPath.init(roundedRect:xRadius:yRadius:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(roundedRect:xRadius:yRadius:)")
+    )]
+    pub fn with_rounded_rect_x_radius_y_radius(
+        platform: Platform,
+        rect: CgRect,
+        x_radius: f64,
+        y_radius: f64,
+    ) -> NsBezierPath {
+        let _ = (rect, x_radius, y_radius);
         platform.never()
     }
 
-    /// `AppKit.NSBitmapImageRep.isPlanar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPlanar"))]
-    pub fn is_planar(&self) -> bool {
+    /// `AppKit.NSBezierPath.init(cgPath:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgPath:)"))]
+    pub fn with_cg_path(platform: Platform, cg_path: &CgPath) -> NsBezierPath {
+        let _ = cg_path;
+        platform.never()
+    }
+
+    /// `AppKit.NSBezierPath.cgPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgPath"))]
+    pub fn cg_path(&self) -> CgPath {
         match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.samplesPerPixel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "samplesPerPixel"))]
-    pub fn samples_per_pixel(&self) -> isize {
+    /// Sets `AppKit.NSBezierPath.cgPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgPath", set))]
+    pub fn set_cg_path(&self, value: &CgPath) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.bitsPerPixel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bitsPerPixel"))]
-    pub fn bits_per_pixel(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSBezierPath.fill(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "fill(_:)"))]
+    pub fn fill_cg_rect(platform: Platform, rect: CgRect) {
+        let _ = rect;
+        platform.never()
     }
 
-    /// `AppKit.NSBitmapImageRep.bytesPerRow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bytesPerRow"))]
-    pub fn bytes_per_row(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSBezierPath.stroke(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "stroke(_:)"))]
+    pub fn stroke_cg_rect(platform: Platform, rect: CgRect) {
+        let _ = rect;
+        platform.never()
     }
 
-    /// `AppKit.NSBitmapImageRep.bytesPerPlane`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bytesPerPlane"))]
-    pub fn bytes_per_plane(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSBezierPath.clip(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "clip(_:)"))]
+    pub fn clip(platform: Platform, rect: CgRect) {
+        let _ = rect;
+        platform.never()
     }
 
-    /// `AppKit.NSBitmapImageRep.numberOfPlanes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfPlanes"))]
-    pub fn number_of_planes(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBitmapImageRep.bitmapFormat`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bitmapFormat"))]
-    pub fn bitmap_format(&self) -> NsBitmapImageRepFormat {
-        match self.absent {}
+    /// `AppKit.NSBezierPath.strokeLine(from:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "strokeLine(from:to:)"))]
+    pub fn stroke_line(platform: Platform, point_1: CgPoint, point_2: CgPoint) {
+        let _ = (point_1, point_2);
+        platform.never()
     }
 }
 
-impl NsBitmapImageRep {
-    /// `AppKit.NSBitmapImageRep.setCompression(_:factor:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setCompression(_:factor:)"))]
-    pub fn set_compression(&self, compression: NsBitmapImageRepTiffCompression, factor: f32) {
-        let _ = (compression, factor);
-        match self.absent {}
+impl NsBezierPath {
+    /// `AppKit.NSBezierPath.defaultMiterLimit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultMiterLimit"))]
+    pub fn default_miter_limit(platform: Platform) -> f64 {
+        platform.never()
     }
 
-    /// `AppKit.NSBitmapImageRep.tiffRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tiffRepresentation"))]
-    pub fn tiff_representation(&self) -> Option<Vec<u8>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBitmapImageRep.tiffRepresentation(using:factor:)`.
+    /// Sets `AppKit.NSBezierPath.defaultMiterLimit`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tiffRepresentation(using:factor:)")
+        rydshift_tool::apple(static_property = "defaultMiterLimit", set)
     )]
-    pub fn tiff_representation_using_factor(
+    pub fn set_default_miter_limit(platform: Platform, value: f64) {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `AppKit.NSBezierPath.defaultFlatness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultFlatness"))]
+    pub fn default_flatness(platform: Platform) -> f64 {
+        platform.never()
+    }
+
+    /// Sets `AppKit.NSBezierPath.defaultFlatness`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "defaultFlatness", set)
+    )]
+    pub fn set_default_flatness(platform: Platform, value: f64) {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `AppKit.NSBezierPath.defaultWindingRule`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultWindingRule"))]
+    pub fn default_winding_rule(platform: Platform) -> NsBezierPathWindingRule {
+        platform.never()
+    }
+
+    /// Sets `AppKit.NSBezierPath.defaultWindingRule`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "defaultWindingRule", set)
+    )]
+    pub fn set_default_winding_rule(platform: Platform, value: NsBezierPathWindingRule) {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `AppKit.NSBezierPath.defaultLineCapStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "defaultLineCapStyle")
+    )]
+    pub fn default_line_cap_style(platform: Platform) -> NsBezierPathLineCapStyle {
+        platform.never()
+    }
+
+    /// Sets `AppKit.NSBezierPath.defaultLineCapStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "defaultLineCapStyle", set)
+    )]
+    pub fn set_default_line_cap_style(platform: Platform, value: NsBezierPathLineCapStyle) {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `AppKit.NSBezierPath.defaultLineJoinStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "defaultLineJoinStyle")
+    )]
+    pub fn default_line_join_style(platform: Platform) -> NsBezierPathLineJoinStyle {
+        platform.never()
+    }
+
+    /// Sets `AppKit.NSBezierPath.defaultLineJoinStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "defaultLineJoinStyle", set)
+    )]
+    pub fn set_default_line_join_style(platform: Platform, value: NsBezierPathLineJoinStyle) {
+        let _ = value;
+        platform.never()
+    }
+}
+
+impl NsBezierPath {
+    /// `AppKit.NSBezierPath.defaultLineWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultLineWidth"))]
+    pub fn default_line_width(platform: Platform) -> f64 {
+        platform.never()
+    }
+
+    /// Sets `AppKit.NSBezierPath.defaultLineWidth`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "defaultLineWidth", set)
+    )]
+    pub fn set_default_line_width(platform: Platform, value: f64) {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `AppKit.NSBezierPath.move(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "move(to:)"))]
+    pub fn move_(&self, point: CgPoint) {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBezierPath.line(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "line(to:)"))]
+    pub fn line(&self, point: CgPoint) {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBezierPath.curve(to:controlPoint1:controlPoint2:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "curve(to:controlPoint1:controlPoint2:)")
+    )]
+    pub fn curve_to_control_point1_control_point2(
         &self,
-        comp: NsBitmapImageRepTiffCompression,
-        factor: f32,
-    ) -> Option<Vec<u8>> {
-        let _ = (comp, factor);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBitmapImageRep.tiffRepresentationOfImageReps(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "tiffRepresentationOfImageReps(in:)")
-    )]
-    pub fn tiff_representation_of_image_reps_in(
-        platform: Platform,
-        array: &[&NsImageRep],
-    ) -> Option<Vec<u8>> {
-        let _ = array;
-        platform.never()
-    }
-
-    /// `AppKit.NSBitmapImageRep.tiffRepresentationOfImageReps(in:using:factor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "tiffRepresentationOfImageReps(in:using:factor:)")
-    )]
-    pub fn tiff_representation_of_image_reps_in_using_factor(
-        platform: Platform,
-        array: &[&NsImageRep],
-        comp: NsBitmapImageRepTiffCompression,
-        factor: f32,
-    ) -> Option<Vec<u8>> {
-        let _ = (array, comp, factor);
-        platform.never()
-    }
-
-    /// `AppKit.NSBitmapImageRep.localizedName(forTIFFCompressionType:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "localizedName(forTIFFCompressionType:)")
-    )]
-    pub fn localized_name(
-        platform: Platform,
-        compression: NsBitmapImageRepTiffCompression,
-    ) -> Option<String> {
-        let _ = compression;
-        platform.never()
-    }
-
-    /// `AppKit.NSBitmapImageRep.canBeCompressed(using:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canBeCompressed(using:)"))]
-    pub fn can_be_compressed(&self, compression: NsBitmapImageRepTiffCompression) -> bool {
-        let _ = compression;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBitmapImageRep.colorize(byMappingGray:to:blackMapping:whiteMapping:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "colorize(byMappingGray:to:blackMapping:whiteMapping:)")
-    )]
-    pub fn colorize(
-        &self,
-        mid_point: f64,
-        mid_point_color: Option<&NsColor>,
-        shadow_color: Option<&NsColor>,
-        light_color: Option<&NsColor>,
+        end_point: CgPoint,
+        control_point_1: CgPoint,
+        control_point_2: CgPoint,
     ) {
-        let _ = (mid_point, mid_point_color, shadow_color, light_color);
+        let _ = (end_point, control_point_1, control_point_2);
         match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.incrementalLoad(from:complete:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "incrementalLoad(from:complete:)")
-    )]
-    pub fn incremental_load(&self, data: &[u8], complete: bool) -> isize {
-        let _ = (data, complete);
+    /// `AppKit.NSBezierPath.curve(to:controlPoint:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "curve(to:controlPoint:)"))]
+    pub fn curve_to_control_point(&self, end_point: CgPoint, control_point: CgPoint) {
+        let _ = (end_point, control_point);
         match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.setColor(_:atX:y:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setColor(_:atX:y:)"))]
-    pub fn set_color(&self, color: &NsColor, x: isize, y: isize) {
-        let _ = (color, x, y);
+    /// `AppKit.NSBezierPath.close()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
+    pub fn close(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBezierPath.removeAllPoints()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllPoints()"))]
+    pub fn remove_all_points(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBezierPath.relativeMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "relativeMove(to:)"))]
+    pub fn relative_move(&self, point: CgPoint) {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBezierPath.relativeLine(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "relativeLine(to:)"))]
+    pub fn relative_line(&self, point: CgPoint) {
+        let _ = point;
         match self.absent {}
     }
 }

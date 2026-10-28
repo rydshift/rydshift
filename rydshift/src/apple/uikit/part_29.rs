@@ -3,94 +3,104 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextContentManager {
-    /// `UIKit.NSTextContentManager.recordEditAction(in:newTextRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "recordEditAction(in:newTextRange:)")
-    )]
-    pub fn record_edit_action(
-        &self,
-        original_text_range: &NsTextRange,
-        new_text_range: &NsTextRange,
-    ) {
-        let _ = (original_text_range, new_text_range);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextContentManager.automaticallySynchronizesTextLayoutManagers`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallySynchronizesTextLayoutManagers")
-    )]
-    pub fn automatically_synchronizes_text_layout_managers(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.NSTextContentManager.automaticallySynchronizesTextLayoutManagers`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallySynchronizesTextLayoutManagers", set)
-    )]
-    pub fn set_automatically_synchronizes_text_layout_managers(&self, value: bool) {
+impl NsTextContainer {
+    /// Sets `UIKit.NSTextContainer.maximumNumberOfLines`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumNumberOfLines", set))]
+    pub fn set_maximum_number_of_lines(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.NSTextContentManager.automaticallySynchronizesToBackingStore`.
+    /// `UIKit.NSTextContainer.isSimpleRectangularTextContainer`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "automaticallySynchronizesToBackingStore")
+        rydshift_tool::apple(property = "isSimpleRectangularTextContainer")
     )]
-    pub fn automatically_synchronizes_to_backing_store(&self) -> bool {
+    pub fn is_simple_rectangular_text_container(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.NSTextContentManager.automaticallySynchronizesToBackingStore`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallySynchronizesToBackingStore", set)
-    )]
-    pub fn set_automatically_synchronizes_to_backing_store(&self, value: bool) {
+    /// `UIKit.NSTextContainer.widthTracksTextView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "widthTracksTextView"))]
+    pub fn width_tracks_text_view(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSTextContainer.widthTracksTextView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "widthTracksTextView", set))]
+    pub fn set_width_tracks_text_view(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.NSTextContentManager.documentRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentRange"))]
-    pub fn document_range(&self) -> NsTextRange {
+    /// `UIKit.NSTextContainer.heightTracksTextView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "heightTracksTextView"))]
+    pub fn height_tracks_text_view(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.NSTextContentManager.replaceContents(in:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replaceContents(in:with:)"))]
-    pub fn replace_contents(&self, range: &NsTextRange, text_elements: Option<&[&NsTextElement]>) {
-        let _ = (range, text_elements);
+    /// Sets `UIKit.NSTextContainer.heightTracksTextView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "heightTracksTextView", set))]
+    pub fn set_height_tracks_text_view(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.NSTextContentManager.adjustedRange(from:forEditingTextSelection:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "adjustedRange(from:forEditingTextSelection:)")
-    )]
-    pub fn adjusted_range(
-        &self,
-        text_range: &NsTextRange,
-        for_editing_text_selection: bool,
-    ) -> Option<NsTextRange> {
-        let _ = (text_range, for_editing_text_selection);
+    /// `UIKit.NSTextContainer.layoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager"))]
+    pub fn layout_manager(&self) -> Option<NsLayoutManager> {
         match self.absent {}
     }
 
-    /// `UIKit.NSTextContentManager.encode(with:)`.
+    /// Sets `UIKit.NSTextContainer.layoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager", set))]
+    pub fn set_layout_manager(&self, value: Option<&NsLayoutManager>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextContainer.replaceLayoutManager(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replaceLayoutManager(_:)"))]
+    pub fn replace_layout_manager(&self, new_layout_manager: &NsLayoutManager) {
+        let _ = new_layout_manager;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextContainer.exclusionPaths`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exclusionPaths"))]
+    pub fn exclusion_paths(&self) -> Vec<UiBezierPath> {
+        match self.absent {}
+    }
+}
+
+impl NsTextContainer {
+    /// Sets `UIKit.NSTextContainer.exclusionPaths`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exclusionPaths", set))]
+    pub fn set_exclusion_paths(&self, value: &[&UiBezierPath]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextContainer.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextContainer {
+        platform.never()
+    }
+
+    /// `UIKit.NSTextContainer.layoutOrientation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutOrientation"))]
+    pub fn layout_orientation(&self) -> NsLayoutManagerTextLayoutOrientation {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextContainer.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
         match self.absent {}
     }
 
-    /// `UIKit.NSTextContentManager.supportsSecureCoding`.
+    /// `UIKit.NSTextContainer.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(static_property = "supportsSecureCoding")
@@ -100,67 +110,108 @@ impl NsTextContentManager {
     }
 }
 
-/// `UIKit.NSTextContentManager.EnumerationOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.NSTextContentManager.EnumerationOptions")
-)]
-pub struct NsTextContentManagerEnumerationOptions {
+/// `UIKit.NSTextContentManager`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.NSTextContentManager"))]
+pub struct NsTextContentManager {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsTextContentManagerEnumerationOptions {
+impl Clone for NsTextContentManager {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsTextContentManagerEnumerationOptions {
-    /// `UIKit.NSTextContentManager.EnumerationOptions.reverse`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "reverse"))]
-    pub fn reverse(platform: Platform) -> NsTextContentManagerEnumerationOptions {
-        platform.never()
-    }
-}
-
-/// `UIKit.NSTextContentStorage`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.NSTextContentStorage"))]
-pub struct NsTextContentStorage {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTextContentStorage {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsTextContentStorage {
-    /// The value as a `UIKit.NSTextContentManager`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_text_content_manager(&self) -> NsTextContentManager {
-        match self.absent {}
-    }
-
+impl NsTextContentManager {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.NSTextContentStorage`.
+    /// The value, where `object` is a `UIKit.NSTextContentManager`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTextContentStorage> {
+    pub fn downcast(object: &NsObject) -> Option<NsTextContentManager> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTextContentStorage) -> bool {
+    pub fn identical(&self, other: &NsTextContentManager) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsTextContentManager {
+    /// `UIKit.NSTextContentManager.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextContentManager {
+        platform.never()
+    }
+
+    /// `UIKit.NSTextContentManager.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextContentManager> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `UIKit.NSTextContentManager.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsTextContentManagerDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSTextContentManager.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsTextContentManagerDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextContentManager.textLayoutManagers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLayoutManagers"))]
+    pub fn text_layout_managers(&self) -> Vec<NsTextLayoutManager> {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextContentManager.addTextLayoutManager(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTextLayoutManager(_:)"))]
+    pub fn add_text_layout_manager(&self, text_layout_manager: &NsTextLayoutManager) {
+        let _ = text_layout_manager;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextContentManager.removeTextLayoutManager(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeTextLayoutManager(_:)"))]
+    pub fn remove_text_layout_manager(&self, text_layout_manager: &NsTextLayoutManager) {
+        let _ = text_layout_manager;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextContentManager.primaryTextLayoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryTextLayoutManager"))]
+    pub fn primary_text_layout_manager(&self) -> Option<NsTextLayoutManager> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSTextContentManager.primaryTextLayoutManager`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "primaryTextLayoutManager", set)
+    )]
+    pub fn set_primary_text_layout_manager(&self, value: Option<&NsTextLayoutManager>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextContentManager.textElements(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textElements(for:)"))]
+    pub fn text_elements(&self, range: &NsTextRange) -> Vec<NsTextElement> {
+        let _ = range;
         match self.absent {}
     }
 }

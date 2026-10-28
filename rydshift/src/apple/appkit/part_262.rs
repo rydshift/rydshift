@@ -3,213 +3,176 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsParagraphStyle {
-    /// `AppKit.NSParagraphStyle.baseWritingDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection"))]
-    pub fn base_writing_direction(&self) -> NsWritingDirection {
+impl NsMenuItem {
+    /// `AppKit.NSMenuItem.setAccessibilityHelp(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHelp(_:)"))]
+    pub fn set_accessibility_help(&self, accessibility_help: Option<&str>) {
+        let _ = accessibility_help;
         match self.absent {}
     }
 
-    /// `AppKit.NSParagraphStyle.lineHeightMultiple`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineHeightMultiple"))]
-    pub fn line_height_multiple(&self) -> f64 {
+    /// `AppKit.NSMenuItem.accessibilityFilename()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFilename()"))]
+    pub fn accessibility_filename(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSParagraphStyle.paragraphSpacingBefore`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphSpacingBefore"))]
-    pub fn paragraph_spacing_before(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSParagraphStyle.hyphenationFactor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hyphenationFactor"))]
-    pub fn hyphenation_factor(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSParagraphStyle.usesDefaultHyphenation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesDefaultHyphenation"))]
-    pub fn uses_default_hyphenation(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSParagraphStyle.tabStops`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabStops"))]
-    pub fn tab_stops(&self) -> Vec<NsTextTab> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSParagraphStyle.defaultTabInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultTabInterval"))]
-    pub fn default_tab_interval(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSParagraphStyle.textLists`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLists"))]
-    pub fn text_lists(&self) -> Vec<NsTextList> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSParagraphStyle.allowsDefaultTighteningForTruncation`.
+    /// `AppKit.NSMenuItem.setAccessibilityFilename(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsDefaultTighteningForTruncation")
+        rydshift_tool::apple(method = "setAccessibilityFilename(_:)")
     )]
-    pub fn allows_default_tightening_for_truncation(&self) -> bool {
+    pub fn set_accessibility_filename(&self, accessibility_filename: Option<&str>) {
+        let _ = accessibility_filename;
         match self.absent {}
     }
 
-    /// `AppKit.NSParagraphStyle.lineBreakStrategy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakStrategy"))]
-    pub fn line_break_strategy(&self) -> NsParagraphStyleLineBreakStrategy {
-        match self.absent {}
-    }
-}
-
-impl NsParagraphStyle {
-    /// `AppKit.NSParagraphStyle.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsParagraphStyle> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSParagraphStyle.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
-    pub fn alignment(&self) -> NsTextAlignment {
+    /// `AppKit.NSMenuItem.isAccessibilityExpanded()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityExpanded()"))]
+    pub fn is_accessibility_expanded(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSParagraphStyle.tighteningFactorForTruncation`.
+    /// `AppKit.NSMenuItem.setAccessibilityExpanded(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "tighteningFactorForTruncation")
+        rydshift_tool::apple(method = "setAccessibilityExpanded(_:)")
     )]
-    pub fn tightening_factor_for_truncation(&self) -> f32 {
+    pub fn set_accessibility_expanded(&self, accessibility_expanded: bool) {
+        let _ = accessibility_expanded;
         match self.absent {}
     }
 
-    /// `AppKit.NSParagraphStyle.textBlocks`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textBlocks"))]
-    pub fn text_blocks(&self) -> Vec<NsTextBlock> {
+    /// `AppKit.NSMenuItem.isAccessibilityEdited()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityEdited()"))]
+    pub fn is_accessibility_edited(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSParagraphStyle.headerLevel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerLevel"))]
-    pub fn header_level(&self) -> isize {
+    /// `AppKit.NSMenuItem.setAccessibilityEdited(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityEdited(_:)"))]
+    pub fn set_accessibility_edited(&self, accessibility_edited: bool) {
+        let _ = accessibility_edited;
         match self.absent {}
     }
 
-    /// `AppKit.NSParagraphStyle.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsParagraphStyle {
-        platform.never()
-    }
-
-    /// `AppKit.NSParagraphStyle.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+    /// `AppKit.NSMenuItem.isAccessibilityEnabled()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityEnabled()"))]
+    pub fn is_accessibility_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSParagraphStyle.supportsSecureCoding`.
+    /// `AppKit.NSMenuItem.setAccessibilityEnabled(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityEnabled(_:)"))]
+    pub fn set_accessibility_enabled(&self, accessibility_enabled: bool) {
+        let _ = accessibility_enabled;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityChildren(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(method = "setAccessibilityChildren(_:)")
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSParagraphStyle.LineBreakStrategy`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSParagraphStyle.LineBreakStrategy")
-)]
-pub struct NsParagraphStyleLineBreakStrategy {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsParagraphStyleLineBreakStrategy {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    pub fn set_accessibility_children(&self, accessibility_children: Option<&[&NsObject]>) {
+        let _ = accessibility_children;
         match self.absent {}
     }
 }
 
-impl NsParagraphStyleLineBreakStrategy {
-    /// `AppKit.NSParagraphStyle.LineBreakStrategy.pushOut`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pushOut"))]
-    pub fn push_out(platform: Platform) -> NsParagraphStyleLineBreakStrategy {
-        platform.never()
-    }
-
-    /// `AppKit.NSParagraphStyle.LineBreakStrategy.hangulWordPriority`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hangulWordPriority"))]
-    pub fn hangul_word_priority(platform: Platform) -> NsParagraphStyleLineBreakStrategy {
-        platform.never()
-    }
-
-    /// `AppKit.NSParagraphStyle.LineBreakStrategy.standard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "standard"))]
-    pub fn standard(platform: Platform) -> NsParagraphStyleLineBreakStrategy {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSParagraphStyle.TextTabType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSParagraphStyle.TextTabType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsParagraphStyleTextTabType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leftTabStopType"))]
-    LeftTabStopType,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "rightTabStopType"))]
-    RightTabStopType,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "centerTabStopType"))]
-    CenterTabStopType,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "decimalTabStopType"))]
-    DecimalTabStopType,
-}
-
-/// `AppKit.NSPasteboard`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSPasteboard"))]
-pub struct NsPasteboard {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsPasteboard {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsPasteboard {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsMenuItem {
+    /// `AppKit.NSMenuItem.accessibilityChildrenInNavigationOrder()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityChildrenInNavigationOrder()")
+    )]
+    pub fn accessibility_children_in_navigation_order(
+        &self,
+    ) -> Option<Vec<AnyNsAccessibilityElementProtocol>> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPasteboard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsPasteboard> {
-        let _ = object;
-        None
+    /// `AppKit.NSMenuItem.setAccessibilityChildrenInNavigationOrder(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityChildrenInNavigationOrder(_:)")
+    )]
+    pub fn set_accessibility_children_in_navigation_order(
+        &self,
+        accessibility_children_in_navigation_order: Option<&[&AnyNsAccessibilityElementProtocol]>,
+    ) {
+        let _ = accessibility_children_in_navigation_order;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsPasteboard) -> bool {
-        let _ = other;
+    /// `AppKit.NSMenuItem.setAccessibilityClearButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityClearButton(_:)")
+    )]
+    pub fn set_accessibility_clear_button(&self, accessibility_clear_button: Option<&NsObject>) {
+        let _ = accessibility_clear_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityCancelButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCancelButton(_:)")
+    )]
+    pub fn set_accessibility_cancel_button(&self, accessibility_cancel_button: Option<&NsObject>) {
+        let _ = accessibility_cancel_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.isAccessibilityProtectedContent()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isAccessibilityProtectedContent()")
+    )]
+    pub fn is_accessibility_protected_content(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityProtectedContent(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityProtectedContent(_:)")
+    )]
+    pub fn set_accessibility_protected_content(&self, accessibility_protected_content: bool) {
+        let _ = accessibility_protected_content;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityContents(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityContents(_:)")
+    )]
+    pub fn set_accessibility_contents(&self, accessibility_contents: Option<&[&NsObject]>) {
+        let _ = accessibility_contents;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.accessibilityLabel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
+    pub fn accessibility_label(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.setAccessibilityLabel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityLabel(_:)"))]
+    pub fn set_accessibility_label(&self, accessibility_label: Option<&str>) {
+        let _ = accessibility_label;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.isAccessibilityAlternateUIVisible()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isAccessibilityAlternateUIVisible()")
+    )]
+    pub fn is_accessibility_alternate_ui_visible(&self) -> bool {
         match self.absent {}
     }
 }

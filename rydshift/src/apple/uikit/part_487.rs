@@ -1,0 +1,204 @@
+// UIKit, the interface of iOS and Mac Catalyst.
+//
+// Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
+// `pixi run generate:apple` writes it again; never edit it.
+
+impl NsCoder {
+    /// `Foundation.NSCoder.decodeUIEdgeInsets(forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "decodeUIEdgeInsets(forKey:)", module = "UIKit")
+    )]
+    pub fn decode_ui_edge_insets(&self, key: &str) -> UiEdgeInsets {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCoder.decodeDirectionalEdgeInsets(forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "decodeDirectionalEdgeInsets(forKey:)", module = "UIKit")
+    )]
+    pub fn decode_directional_edge_insets(&self, key: &str) -> NsDirectionalEdgeInsets {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCoder.decodeUIOffset(forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "decodeUIOffset(forKey:)", module = "UIKit")
+    )]
+    pub fn decode_ui_offset(&self, key: &str) -> UiOffset {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCoder.string(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+    )]
+    pub fn string_for_cg_point(platform: Platform, point: CgPoint) -> String {
+        let _ = point;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.string(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+    )]
+    pub fn string_for_cg_vector(platform: Platform, vector: CgVector) -> String {
+        let _ = vector;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.string(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+    )]
+    pub fn string_for_cg_size(platform: Platform, size: CgSize) -> String {
+        let _ = size;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.string(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+    )]
+    pub fn string_for_cg_rect(platform: Platform, rect: CgRect) -> String {
+        let _ = rect;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.string(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+    )]
+    pub fn string_for_cg_affine_transform(
+        platform: Platform,
+        transform: CgAffineTransform,
+    ) -> String {
+        let _ = transform;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.string(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+    )]
+    pub fn string_for_ui_edge_insets(platform: Platform, insets: UiEdgeInsets) -> String {
+        let _ = insets;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.string(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+    )]
+    pub fn string_for_ns_directional_edge_insets(
+        platform: Platform,
+        insets: NsDirectionalEdgeInsets,
+    ) -> String {
+        let _ = insets;
+        platform.never()
+    }
+}
+
+impl NsCoder {
+    /// `Foundation.NSCoder.string(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+    )]
+    pub fn string_for_ui_offset(platform: Platform, offset: UiOffset) -> String {
+        let _ = offset;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.cgPoint(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "cgPoint(for:)", module = "UIKit")
+    )]
+    pub fn cg_point(platform: Platform, string: &str) -> CgPoint {
+        let _ = string;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.cgVector(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "cgVector(for:)", module = "UIKit")
+    )]
+    pub fn cg_vector(platform: Platform, string: &str) -> CgVector {
+        let _ = string;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.cgSize(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "cgSize(for:)", module = "UIKit")
+    )]
+    pub fn cg_size(platform: Platform, string: &str) -> CgSize {
+        let _ = string;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.cgRect(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "cgRect(for:)", module = "UIKit")
+    )]
+    pub fn cg_rect(platform: Platform, string: &str) -> CgRect {
+        let _ = string;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.cgAffineTransform(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "cgAffineTransform(for:)", module = "UIKit")
+    )]
+    pub fn cg_affine_transform(platform: Platform, string: &str) -> CgAffineTransform {
+        let _ = string;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.uiEdgeInsets(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "uiEdgeInsets(for:)", module = "UIKit")
+    )]
+    pub fn ui_edge_insets(platform: Platform, string: &str) -> UiEdgeInsets {
+        let _ = string;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.nsDirectionalEdgeInsets(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "nsDirectionalEdgeInsets(for:)", module = "UIKit")
+    )]
+    pub fn ns_directional_edge_insets(platform: Platform, string: &str) -> NsDirectionalEdgeInsets {
+        let _ = string;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.uiOffset(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "uiOffset(for:)", module = "UIKit")
+    )]
+    pub fn ui_offset(platform: Platform, string: &str) -> UiOffset {
+        let _ = string;
+        platform.never()
+    }
+}

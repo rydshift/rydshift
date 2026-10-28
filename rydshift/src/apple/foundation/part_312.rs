@@ -3,268 +3,214 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlResourceKey {
-    /// `Foundation.URLResourceKey.volumeIsEjectableKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeIsEjectableKey")
-    )]
-    pub fn volume_is_ejectable_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
+impl UrlParseStrategy {
+    /// `Foundation.URL.ParseStrategy.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `Foundation.URLResourceKey.volumeIsRemovableKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeIsRemovableKey")
-    )]
-    pub fn volume_is_removable_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.volumeIsInternalKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeIsInternalKey")
-    )]
-    pub fn volume_is_internal_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.volumeIsAutomountedKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeIsAutomountedKey")
-    )]
-    pub fn volume_is_automounted_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.volumeIsLocalKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "volumeIsLocalKey"))]
-    pub fn volume_is_local_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.volumeIsReadOnlyKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeIsReadOnlyKey")
-    )]
-    pub fn volume_is_read_only_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.volumeCreationDateKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeCreationDateKey")
-    )]
-    pub fn volume_creation_date_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.volumeURLForRemountingKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeURLForRemountingKey")
-    )]
-    pub fn volume_url_for_remounting_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.volumeUUIDStringKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeUUIDStringKey")
-    )]
-    pub fn volume_uuid_string_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.volumeNameKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "volumeNameKey"))]
-    pub fn volume_name_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
+    /// `Foundation.URL.ParseStrategy.parse(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "parse(_:)", throws))]
+    pub fn parse(&self, value: &str) -> Result<Url, Error> {
+        let _ = value;
+        match self.absent {}
     }
 }
 
-impl UrlResourceKey {
-    /// `Foundation.URLResourceKey.volumeLocalizedNameKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeLocalizedNameKey")
-    )]
-    pub fn volume_localized_name_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
+/// `Foundation.URLProtectionSpace`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.URLProtectionSpace")
+)]
+pub struct UrlProtectionSpace {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.URLResourceKey.volumeIsEncryptedKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeIsEncryptedKey")
-    )]
-    pub fn volume_is_encrypted_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.volumeIsRootFileSystemKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeIsRootFileSystemKey")
-    )]
-    pub fn volume_is_root_file_system_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.volumeSupportsCompressionKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeSupportsCompressionKey")
-    )]
-    pub fn volume_supports_compression_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.volumeSupportsFileCloningKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeSupportsFileCloningKey")
-    )]
-    pub fn volume_supports_file_cloning_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.volumeSupportsSwapRenamingKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeSupportsSwapRenamingKey")
-    )]
-    pub fn volume_supports_swap_renaming_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.volumeSupportsExclusiveRenamingKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeSupportsExclusiveRenamingKey")
-    )]
-    pub fn volume_supports_exclusive_renaming_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.volumeSupportsImmutableFilesKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeSupportsImmutableFilesKey")
-    )]
-    pub fn volume_supports_immutable_files_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.volumeSupportsAccessPermissionsKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeSupportsAccessPermissionsKey")
-    )]
-    pub fn volume_supports_access_permissions_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.volumeSupportsFileProtectionKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeSupportsFileProtectionKey")
-    )]
-    pub fn volume_supports_file_protection_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
+impl Clone for UrlProtectionSpace {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }
 
-impl UrlResourceKey {
-    /// `Foundation.URLResourceKey.volumeAvailableCapacityForImportantUsageKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "volumeAvailableCapacityForImportantUsageKey")
-    )]
-    pub fn volume_available_capacity_for_important_usage_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
+impl UrlProtectionSpace {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `Foundation.URLResourceKey.volumeAvailableCapacityForOpportunisticUsageKey`.
+    /// The value, where `object` is a `Foundation.URLProtectionSpace`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UrlProtectionSpace> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UrlProtectionSpace) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UrlProtectionSpace {
+    /// `Foundation.URLProtectionSpace.init(host:port:protocol:realm:authenticationMethod:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "volumeAvailableCapacityForOpportunisticUsageKey")
+        rydshift_tool::apple(init = "init(host:port:protocol:realm:authenticationMethod:)")
     )]
-    pub fn volume_available_capacity_for_opportunistic_usage_key(
+    pub fn with_host_port_protocol_realm_authentication_method(
         platform: Platform,
-    ) -> UrlResourceKey {
+        host: &str,
+        port: isize,
+        protocol: Option<&str>,
+        realm: Option<&str>,
+        authentication_method: Option<&str>,
+    ) -> UrlProtectionSpace {
+        let _ = (host, port, protocol, realm, authentication_method);
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.volumeTypeNameKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "volumeTypeNameKey"))]
-    pub fn volume_type_name_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.volumeSubtypeKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "volumeSubtypeKey"))]
-    pub fn volume_subtype_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.volumeMountFromLocationKey`.
+    /// `Foundation.URLProtectionSpace.init(proxyHost:port:type:realm:authenticationMethod:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "volumeMountFromLocationKey")
+        rydshift_tool::apple(init = "init(proxyHost:port:type:realm:authenticationMethod:)")
     )]
-    pub fn volume_mount_from_location_key(platform: Platform) -> UrlResourceKey {
+    pub fn with_proxy_host_port_type_realm_authentication_method(
+        platform: Platform,
+        host: &str,
+        port: isize,
+        type_: Option<&str>,
+        realm: Option<&str>,
+        authentication_method: Option<&str>,
+    ) -> UrlProtectionSpace {
+        let _ = (host, port, type_, realm, authentication_method);
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.isUbiquitousItemKey`.
+    /// `Foundation.URLProtectionSpace.realm`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "realm"))]
+    pub fn realm(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtectionSpace.receivesCredentialSecurely`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "isUbiquitousItemKey")
+        rydshift_tool::apple(property = "receivesCredentialSecurely")
     )]
-    pub fn is_ubiquitous_item_key(platform: Platform) -> UrlResourceKey {
+    pub fn receives_credential_securely(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtectionSpace.host`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "host"))]
+    pub fn host(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtectionSpace.port`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port"))]
+    pub fn port(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtectionSpace.proxyType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "proxyType"))]
+    pub fn proxy_type(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtectionSpace.protocol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "protocol"))]
+    pub fn protocol(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtectionSpace.authenticationMethod`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "authenticationMethod"))]
+    pub fn authentication_method(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtectionSpace.isProxy()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isProxy()"))]
+    pub fn is_proxy(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl UrlProtectionSpace {
+    /// `Foundation.URLProtectionSpace.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UrlProtectionSpace> {
+        let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.ubiquitousItemHasUnresolvedConflictsKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "ubiquitousItemHasUnresolvedConflictsKey")
-    )]
-    pub fn ubiquitous_item_has_unresolved_conflicts_key(platform: Platform) -> UrlResourceKey {
+    /// `Foundation.URLProtectionSpace.distinguishedNames`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "distinguishedNames"))]
+    pub fn distinguished_names(&self) -> Option<Vec<Vec<u8>>> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtectionSpace.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UrlProtectionSpace {
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.ubiquitousItemIsDownloadingKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "ubiquitousItemIsDownloadingKey")
-    )]
-    pub fn ubiquitous_item_is_downloading_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
+    /// `Foundation.URLProtectionSpace.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
     }
 
-    /// `Foundation.URLResourceKey.ubiquitousItemIsUploadedKey`.
+    /// `Foundation.URLProtectionSpace.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "ubiquitousItemIsUploadedKey")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn ubiquitous_item_is_uploaded_key(platform: Platform) -> UrlResourceKey {
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
+}
 
-    /// `Foundation.URLResourceKey.ubiquitousItemIsUploadingKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "ubiquitousItemIsUploadingKey")
-    )]
-    pub fn ubiquitous_item_is_uploading_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
+/// `Foundation.URLProtocol`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.URLProtocol"))]
+pub struct UrlProtocol {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlProtocol {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UrlProtocol {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.URLProtocol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UrlProtocol> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UrlProtocol) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

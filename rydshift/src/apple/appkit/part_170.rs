@@ -3,186 +3,70 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsFontCollection {
-    /// `AppKit.NSFontCollection.init(descriptors:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(descriptors:)"))]
-    pub fn with_descriptors(
-        platform: Platform,
-        query_descriptors: &[&NsFontDescriptor],
-    ) -> NsFontCollection {
-        let _ = query_descriptors;
-        platform.never()
-    }
-
-    /// `AppKit.NSFontCollection.withAllAvailableDescriptors`.
+impl NsDocumentController {
+    /// `AppKit.NSDocumentController.noteNewRecentDocumentURL(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "withAllAvailableDescriptors")
+        rydshift_tool::apple(method = "noteNewRecentDocumentURL(_:)")
     )]
-    pub fn with_all_available_descriptors(platform: Platform) -> NsFontCollection {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontCollection.init(locale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(locale:)"))]
-    pub fn with_locale(platform: Platform, locale: &Locale) -> Option<NsFontCollection> {
-        let _ = locale;
-        platform.never()
-    }
-
-    /// `AppKit.NSFontCollection.show(_:withName:visibility:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "show(_:withName:visibility:)", throws)
-    )]
-    pub fn show(
-        platform: Platform,
-        collection: &NsFontCollection,
-        name: &NsFontCollectionName,
-        visibility: &NsFontCollectionVisibility,
-    ) -> Result<(), Error> {
-        let _ = (collection, name, visibility);
-        platform.never()
-    }
-
-    /// `AppKit.NSFontCollection.hide(withName:visibility:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "hide(withName:visibility:)", throws)
-    )]
-    pub fn hide(
-        platform: Platform,
-        name: &NsFontCollectionName,
-        visibility: &NsFontCollectionVisibility,
-    ) -> Result<(), Error> {
-        let _ = (name, visibility);
-        platform.never()
-    }
-
-    /// `AppKit.NSFontCollection.rename(fromName:visibility:toName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "rename(fromName:visibility:toName:)", throws)
-    )]
-    pub fn rename(
-        platform: Platform,
-        old_name: &NsFontCollectionName,
-        visibility: &NsFontCollectionVisibility,
-        new_name: &NsFontCollectionName,
-    ) -> Result<(), Error> {
-        let _ = (old_name, visibility, new_name);
-        platform.never()
-    }
-
-    /// `AppKit.NSFontCollection.allFontCollectionNames`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "allFontCollectionNames")
-    )]
-    pub fn all_font_collection_names(platform: Platform) -> Vec<NsFontCollectionName> {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontCollection.init(name:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:)"))]
-    pub fn with_name(platform: Platform, name: &NsFontCollectionName) -> Option<NsFontCollection> {
-        let _ = name;
-        platform.never()
-    }
-
-    /// `AppKit.NSFontCollection.init(name:visibility:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:visibility:)"))]
-    pub fn with_name_visibility(
-        platform: Platform,
-        name: &NsFontCollectionName,
-        visibility: &NsFontCollectionVisibility,
-    ) -> Option<NsFontCollection> {
-        let _ = (name, visibility);
-        platform.never()
-    }
-
-    /// `AppKit.NSFontCollection.queryDescriptors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "queryDescriptors"))]
-    pub fn query_descriptors(&self) -> Option<Vec<NsFontDescriptor>> {
-        match self.absent {}
-    }
-}
-
-impl NsFontCollection {
-    /// `AppKit.NSFontCollection.exclusionDescriptors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exclusionDescriptors"))]
-    pub fn exclusion_descriptors(&self) -> Option<Vec<NsFontDescriptor>> {
+    pub fn note_new_recent_document_url(&self, url: &Url) {
+        let _ = url;
         match self.absent {}
     }
 
-    /// `AppKit.NSFontCollection.matchingDescriptors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "matchingDescriptors"))]
-    pub fn matching_descriptors(&self) -> Option<Vec<NsFontDescriptor>> {
+    /// `AppKit.NSDocumentController.recentDocumentURLs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "recentDocumentURLs"))]
+    pub fn recent_document_ur_ls(&self) -> Vec<Url> {
         match self.absent {}
     }
 
-    /// `AppKit.NSFontCollection.matchingDescriptors(forFamily:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "matchingDescriptors(forFamily:)")
-    )]
-    pub fn matching_descriptors_for_family(&self, family: &str) -> Option<Vec<NsFontDescriptor>> {
-        let _ = family;
+    /// `AppKit.NSDocumentController.defaultType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultType"))]
+    pub fn default_type(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSFontCollection.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsFontCollection> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSFontCollection.didChangeNotification`.
+    /// `AppKit.NSDocumentController.typeForContents(of:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didChangeNotification")
+        rydshift_tool::apple(method = "typeForContents(of:)", throws)
     )]
-    pub fn did_change_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn type_for_contents(&self, url: &Url) -> Result<String, Error> {
+        let _ = url;
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontCollection.actionUserInfoKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "actionUserInfoKey"))]
-    pub fn action_user_info_key(platform: Platform) -> NsFontCollectionUserInfoKey {
-        platform.never()
+    /// `AppKit.NSDocumentController.documentClassNames`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentClassNames"))]
+    pub fn document_class_names(&self) -> Vec<String> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontCollection.nameUserInfoKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nameUserInfoKey"))]
-    pub fn name_user_info_key(platform: Platform) -> NsFontCollectionUserInfoKey {
-        platform.never()
+    /// `AppKit.NSDocumentController.displayName(forType:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayName(forType:)"))]
+    pub fn display_name(&self, type_name: &str) -> Option<String> {
+        let _ = type_name;
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontCollection.oldNameUserInfoKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "oldNameUserInfoKey"))]
-    pub fn old_name_user_info_key(platform: Platform) -> NsFontCollectionUserInfoKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontCollection.visibilityUserInfoKey`.
+    /// `AppKit.NSDocumentController.validateUserInterfaceItem(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "visibilityUserInfoKey")
+        rydshift_tool::apple(method = "validateUserInterfaceItem(_:)")
     )]
-    pub fn visibility_user_info_key(platform: Platform) -> NsFontCollectionUserInfoKey {
-        platform.never()
+    pub fn validate_user_interface_item(&self, item: &AnyNsValidatedUserInterfaceItem) -> bool {
+        let _ = item;
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontCollection.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsFontCollection {
-        platform.never()
+    /// `AppKit.NSDocumentController.validateMenuItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateMenuItem(_:)"))]
+    pub fn validate_menu_item(&self, menu_item: &NsMenuItem) -> bool {
+        let _ = menu_item;
+        match self.absent {}
     }
-}
 
-impl NsFontCollection {
-    /// `AppKit.NSFontCollection.encode(with:)`.
+    /// `AppKit.NSDocumentController.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
@@ -190,18 +74,119 @@ impl NsFontCollection {
     }
 }
 
-/// `AppKit.NSFontCollection.ActionTypeKey`.
+/// `AppKit.NSDocument.SaveOperationType`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSFontCollection.ActionTypeKey")
+    rydshift_tool::apple(raw = "AppKit.NSDocument.SaveOperationType")
 )]
-pub struct NsFontCollectionActionTypeKey {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsDocumentSaveOperationType(pub usize);
+
+impl NsDocumentSaveOperationType {
+    /// `AppKit.NSDocument.SaveOperationType.saveOperation`.
+    pub const SAVE_OPERATION: NsDocumentSaveOperationType = NsDocumentSaveOperationType(0);
+
+    /// `AppKit.NSDocument.SaveOperationType.saveAsOperation`.
+    pub const SAVE_AS_OPERATION: NsDocumentSaveOperationType = NsDocumentSaveOperationType(1);
+
+    /// `AppKit.NSDocument.SaveOperationType.saveToOperation`.
+    pub const SAVE_TO_OPERATION: NsDocumentSaveOperationType = NsDocumentSaveOperationType(2);
+
+    /// `AppKit.NSDocument.SaveOperationType.autosaveInPlaceOperation`.
+    pub const AUTOSAVE_IN_PLACE_OPERATION: NsDocumentSaveOperationType =
+        NsDocumentSaveOperationType(4);
+
+    /// `AppKit.NSDocument.SaveOperationType.autosaveElsewhereOperation`.
+    pub const AUTOSAVE_ELSEWHERE_OPERATION: NsDocumentSaveOperationType =
+        NsDocumentSaveOperationType(3);
+
+    /// `AppKit.NSDocument.SaveOperationType.autosaveAsOperation`.
+    pub const AUTOSAVE_AS_OPERATION: NsDocumentSaveOperationType = NsDocumentSaveOperationType(5);
+}
+
+/// `AppKit.NSDragOperation`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSDragOperation", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsDragOperation(pub usize);
+
+impl std::ops::BitOr for NsDragOperation {
+    type Output = NsDragOperation;
+
+    fn bitor(self, other: NsDragOperation) -> NsDragOperation {
+        NsDragOperation(self.0 | other.0)
+    }
+}
+
+impl NsDragOperation {
+    /// `AppKit.NSDragOperation.copy`.
+    pub const COPY: NsDragOperation = NsDragOperation(1);
+
+    /// `AppKit.NSDragOperation.link`.
+    pub const LINK: NsDragOperation = NsDragOperation(2);
+
+    /// `AppKit.NSDragOperation.generic`.
+    pub const GENERIC: NsDragOperation = NsDragOperation(4);
+
+    /// `AppKit.NSDragOperation.private`.
+    pub const PRIVATE: NsDragOperation = NsDragOperation(8);
+
+    /// `AppKit.NSDragOperation.move`.
+    pub const MOVE: NsDragOperation = NsDragOperation(16);
+
+    /// `AppKit.NSDragOperation.delete`.
+    pub const DELETE: NsDragOperation = NsDragOperation(32);
+
+    /// `AppKit.NSDragOperation.every`.
+    pub const EVERY: NsDragOperation = NsDragOperation(18446744073709551615);
+}
+
+/// `AppKit.NSDraggingContext`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSDraggingContext"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsDraggingContext(pub isize);
+
+impl NsDraggingContext {
+    /// `AppKit.NSDraggingContext.outsideApplication`.
+    pub const OUTSIDE_APPLICATION: NsDraggingContext = NsDraggingContext(0);
+
+    /// `AppKit.NSDraggingContext.withinApplication`.
+    pub const WITHIN_APPLICATION: NsDraggingContext = NsDraggingContext(1);
+}
+
+/// `any AppKit.NSDraggingDestination`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSDraggingDestination")
+)]
+pub struct AnyNsDraggingDestination {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsFontCollectionActionTypeKey {
+impl Clone for AnyNsDraggingDestination {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
+    }
+}
+
+impl AnyNsDraggingDestination {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsDraggingDestination) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsDraggingDestination {
+    /// An object that conforms to `AppKit.NSDraggingDestination` by `value`'s impl of `NsDraggingDestination`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsDraggingDestination>(main: MainThread, value: T) -> AnyNsDraggingDestination {
+        let _ = value;
+        main.never()
     }
 }

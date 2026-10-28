@@ -3,158 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Nsurl {
-    /// `Foundation.NSURL.init(string:encodingInvalidCharacters:)`.
+impl NsUserActivity {
+    /// `Foundation.NSUserActivity.deleteAllSavedUserActivities(completionHandler:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(string:encodingInvalidCharacters:)")
+        rydshift_tool::apple(
+            static_method = "deleteAllSavedUserActivities(completionHandler:)",
+            callback = "hopped"
+        )
     )]
-    pub fn with_string_encoding_invalid_characters(
-        platform: Platform,
-        url_string: &str,
-        encoding_invalid_characters: bool,
-    ) -> Option<Nsurl> {
-        let _ = (url_string, encoding_invalid_characters);
+    pub fn delete_all_saved_user_activities(platform: Platform, handler: Box<dyn FnMut()>) {
+        let _ = handler;
         platform.never()
     }
 
-    /// `Foundation.NSURL.init(dataRepresentation:relativeTo:)`.
+    /// `Foundation.NSUserActivity.isEligibleForPrediction`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(dataRepresentation:relativeTo:)")
+        rydshift_tool::apple(
+            property = "isEligibleForPrediction",
+            available = "iOS 18.0, macCatalyst 18.0"
+        )
     )]
-    pub fn with_data_representation_relative_to(
-        platform: Platform,
-        data: &[u8],
-        base_url: Option<&Url>,
-    ) -> Nsurl {
-        let _ = (data, base_url);
-        platform.never()
+    pub fn is_eligible_for_prediction(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSURL.init(absoluteURLWithDataRepresentation:relativeTo:)`.
+    /// Sets `Foundation.NSUserActivity.isEligibleForPrediction`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(absoluteURLWithDataRepresentation:relativeTo:)")
+        rydshift_tool::apple(
+            property = "isEligibleForPrediction",
+            set,
+            available = "iOS 18.0, macCatalyst 18.0"
+        )
     )]
-    pub fn with_absolute_url_with_data_representation_relative_to(
-        platform: Platform,
-        data: &[u8],
-        base_url: Option<&Url>,
-    ) -> Nsurl {
-        let _ = (data, base_url);
-        platform.never()
-    }
-
-    /// `Foundation.NSURL.absoluteURL(withDataRepresentation:relativeTo:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "absoluteURL(withDataRepresentation:relativeTo:)")
-    )]
-    pub fn absolute_url_with_data_representation_relative_to(
-        platform: Platform,
-        data: &[u8],
-        base_url: Option<&Url>,
-    ) -> Url {
-        let _ = (data, base_url);
-        platform.never()
-    }
-
-    /// `Foundation.NSURL.dataRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataRepresentation"))]
-    pub fn data_representation(&self) -> Vec<u8> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.absoluteString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteString"))]
-    pub fn absolute_string(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.relativeString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "relativeString"))]
-    pub fn relative_string(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.baseURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseURL"))]
-    pub fn base_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.absoluteURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteURL"))]
-    pub fn absolute_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.scheme`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scheme"))]
-    pub fn scheme(&self) -> Option<String> {
+    pub fn set_is_eligible_for_prediction(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl Nsurl {
-    /// `Foundation.NSURL.resourceSpecifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resourceSpecifier"))]
-    pub fn resource_specifier(&self) -> Option<String> {
+/// `any Foundation.NSUserActivityDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "Foundation.NSUserActivityDelegate")
+)]
+pub struct AnyNsUserActivityDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsUserActivityDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsUserActivityDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsUserActivityDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsUserActivityDelegate {
+    /// An object that conforms to `Foundation.NSUserActivityDelegate` by `value`'s impl of `NsUserActivityDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsUserActivityDelegate>(main: MainThread, value: T) -> AnyNsUserActivityDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `Foundation.NSUserActivityDelegate`, which a type conforms to through an adapter: `AnyNsUserActivityDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "Foundation.NSUserActivityDelegate")
+)]
+pub trait NsUserActivityDelegate: Sized + 'static {}
+
+/// `Foundation.NSUserAppleScriptTask`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.NSUserAppleScriptTask", available = "macOS 15.0")
+)]
+pub struct NsUserAppleScriptTask {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsUserAppleScriptTask {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsUserAppleScriptTask {
+    /// The value as a `Foundation.NSUserScriptTask`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_user_script_task(&self) -> NsUserScriptTask {
         match self.absent {}
     }
 
-    /// `Foundation.NSURL.host`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "host"))]
-    pub fn host(&self) -> Option<String> {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.NSURL.port`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port"))]
-    pub fn port(&self) -> Option<NsNumber> {
+    /// The value, where `object` is a `Foundation.NSUserAppleScriptTask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsUserAppleScriptTask> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsUserAppleScriptTask) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsUserAppleScriptTask {
+    /// `Foundation.NSUserAppleScriptTask.init(url:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(url:)", throws, available = "macOS 15.0")
+    )]
+    pub fn with_url(platform: Platform, url: &Url) -> Result<NsUserAppleScriptTask, Error> {
+        let _ = url;
+        platform.never()
+    }
+
+    /// `Foundation.NSUserAppleScriptTask.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
+    )]
+    pub fn new(platform: Platform) -> NsUserAppleScriptTask {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSUserAutomatorTask`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.NSUserAutomatorTask", available = "macOS 15.0")
+)]
+pub struct NsUserAutomatorTask {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsUserAutomatorTask {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsUserAutomatorTask {
+    /// The value as a `Foundation.NSUserScriptTask`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_user_script_task(&self) -> NsUserScriptTask {
         match self.absent {}
     }
 
-    /// `Foundation.NSURL.user`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "user"))]
-    pub fn user(&self) -> Option<String> {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.NSURL.password`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "password"))]
-    pub fn password(&self) -> Option<String> {
-        match self.absent {}
+    /// The value, where `object` is a `Foundation.NSUserAutomatorTask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsUserAutomatorTask> {
+        let _ = object;
+        None
     }
 
-    /// `Foundation.NSURL.path`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "path"))]
-    pub fn path(&self) -> Option<String> {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsUserAutomatorTask) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `Foundation.NSURL.fragment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fragment"))]
-    pub fn fragment(&self) -> Option<String> {
-        match self.absent {}
+impl NsUserAutomatorTask {
+    /// `Foundation.NSUserAutomatorTask.init(url:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(url:)", throws, available = "macOS 15.0")
+    )]
+    pub fn with_url(platform: Platform, url: &Url) -> Result<NsUserAutomatorTask, Error> {
+        let _ = url;
+        platform.never()
     }
 
-    /// `Foundation.NSURL.query`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "query"))]
-    pub fn query(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.relativePath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "relativePath"))]
-    pub fn relative_path(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.hasDirectoryPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasDirectoryPath"))]
-    pub fn has_directory_path(&self) -> bool {
-        match self.absent {}
+    /// `Foundation.NSUserAutomatorTask.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
+    )]
+    pub fn new(platform: Platform) -> NsUserAutomatorTask {
+        platform.never()
     }
 }

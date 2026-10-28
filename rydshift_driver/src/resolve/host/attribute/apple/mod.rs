@@ -10,7 +10,7 @@ use rydshift_ir::host::swift::{
 
 use super::{Entry, Place, Value};
 use crate::resolve::Resolver;
-use binding::AppleBinding;
+use binding::{Adapting, AppleBinding, Spelled};
 
 /// What `rydshift_tool::apple` says of the item it is on.
 #[derive(Clone, Debug)]
@@ -29,6 +29,13 @@ pub(in crate::resolve) enum AppleItem {
     Member(String),
     /// A function that is an operation on the platform.
     Binding(AppleBinding),
+    /// A function that makes an adapter of what it is handed.
+    Adapting(Adapting),
+    /// A trait that stands for a protocol of Swift's, which an impl conforms to through an
+    /// adapter.
+    Adapter(SwiftPath),
+    /// A method of such a trait: the requirement the platform calls it for.
+    Requirement(Spelled),
 }
 
 impl Resolver<'_> {
@@ -70,9 +77,22 @@ impl Resolver<'_> {
             }
             Place::Trait => {
                 let entry = self.single(entries, span)?;
-                self.unknown(entry, "a trait")
+                match (entry.key.as_str(), &entry.value) {
+                    ("adapter", Value::Text(path)) => {
+                        Some(AppleItem::Adapter(self.swift_path(path, entry.span)?))
+                    }
+                    _ => self.unknown(entry, "a trait"),
+                }
             }
-            Place::Function => self.apple_binding(entries, span),
+            Place::Function => match entries {
+                [entry] if entry.key.as_str() == "requirement" => match &entry.value {
+                    Value::Text(text) => {
+                        Some(AppleItem::Requirement(self.spelled(text, entry.span)?))
+                    }
+                    Value::Word => self.unknown(entry, "a function"),
+                },
+                _ => self.apple_binding(entries, span),
+            },
         }
     }
 
@@ -96,6 +116,9 @@ impl Resolver<'_> {
                 }
                 ("class", Value::Text(path)) => {
                     StructKind::Class(self.swift_path(path, entry.span)?)
+                }
+                ("protocol", Value::Text(path)) => {
+                    StructKind::Protocol(self.swift_path(path, entry.span)?)
                 }
                 ("structure", Value::Text(path)) => {
                     StructKind::Structure(self.swift_path(path, entry.span)?)
@@ -124,7 +147,7 @@ impl Resolver<'_> {
         };
         let isolation = match (&kind, main_actor) {
             (_, None) => Isolation::Nonisolated,
-            (StructKind::Class(_), Some(_)) => Isolation::MainActor,
+            (StructKind::Class(_) | StructKind::Protocol(_), Some(_)) => Isolation::MainActor,
             (_, Some(entry)) => return self.misplaced(entry),
         };
         let kind_of_raw = match (&kind, options) {
@@ -141,10 +164,13 @@ impl Resolver<'_> {
                 return None;
             }
             (StructKind::Token, Some((_, availability))) => availability,
-            (StructKind::Class(_) | StructKind::Structure(_), None) => Availability::ALWAYS,
-            (StructKind::Class(_) | StructKind::Structure(_), Some((entry, availability))) => {
-                self.presence(availability, entry.span)?
+            (StructKind::Class(_) | StructKind::Protocol(_) | StructKind::Structure(_), None) => {
+                Availability::ALWAYS
             }
+            (
+                StructKind::Class(_) | StructKind::Protocol(_) | StructKind::Structure(_),
+                Some((entry, availability)),
+            ) => self.presence(availability, entry.span)?,
             (
                 StructKind::Raw(_)
                 | StructKind::Record(_)
@@ -164,6 +190,11 @@ impl Resolver<'_> {
         };
         Some(match kind {
             StructKind::Class(path) => AppleItem::Type(SwiftHostType::Class {
+                path,
+                isolation,
+                availability,
+            }),
+            StructKind::Protocol(path) => AppleItem::Type(SwiftHostType::Existential {
                 path,
                 isolation,
                 availability,
@@ -256,6 +287,7 @@ impl Resolver<'_> {
 /// What kind of type a struct's attribute says it is.
 enum StructKind {
     Class(SwiftPath),
+    Protocol(SwiftPath),
     Structure(SwiftPath),
     Raw(SwiftPath),
     Record(SwiftPath),

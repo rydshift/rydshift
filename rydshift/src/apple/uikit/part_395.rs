@@ -3,155 +3,219 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewController {
-    /// `UIKit.UIViewController.traitOverrides`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitOverrides"))]
-    pub fn trait_overrides(&self) -> UiTraitOverrides {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.traitOverrides`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitOverrides", set))]
-    pub fn set_trait_overrides(&self, value: &UiTraitOverrides) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.setContentScrollView(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setContentScrollView(_:)"))]
-    pub fn set_content_scroll_view(&self, scroll_view: Option<&UiScrollView>) {
-        let _ = scroll_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.contentUnavailableConfigurationState`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "contentUnavailableConfigurationState")
-    )]
-    pub fn content_unavailable_configuration_state(
-        &self,
-    ) -> UiContentUnavailableConfigurationState {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.updateContentUnavailableConfiguration(using:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "updateContentUnavailableConfiguration(using:)")
-    )]
-    pub fn update_content_unavailable_configuration(
-        &self,
-        state: &UiContentUnavailableConfigurationState,
-    ) {
-        let _ = state;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.tab`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tab"))]
-    pub fn tab(&self) -> Option<UiTab> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.init(nibName:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
-    pub fn with_nib_name_bundle(
+impl UiTargetedDragPreview {
+    /// `UIKit.UITargetedDragPreview.init(for:target:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:target:)"))]
+    pub fn with_for_target(
         main: MainThread,
-        nib_name_or_nil: Option<&str>,
-        nib_bundle_or_nil: Option<&Bundle>,
-    ) -> UiViewController {
-        let _ = (nib_name_or_nil, nib_bundle_or_nil);
+        url: &Url,
+        target: &UiDragPreviewTarget,
+    ) -> UiTargetedDragPreview {
+        let _ = (url, target);
         main.never()
     }
 
-    /// `UIKit.UIViewController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiViewController> {
-        let _ = coder;
+    /// `UIKit.UITargetedDragPreview.init(for:title:target:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:title:target:)"))]
+    pub fn with_for_title_target(
+        main: MainThread,
+        url: &Url,
+        title: Option<&str>,
+        target: &UiDragPreviewTarget,
+    ) -> UiTargetedDragPreview {
+        let _ = (url, title, target);
         main.never()
     }
 
-    /// `UIKit.UIViewController.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> Option<UiView> {
+    /// `UIKit.UITargetedDragPreview.retargetedPreview(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "retargetedPreview(with:)"))]
+    pub fn retargeted_preview(&self, new_target: &UiDragPreviewTarget) -> UiTargetedDragPreview {
+        let _ = new_target;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIViewController.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view", set))]
-    pub fn set_view(&self, value: Option<&UiView>) {
-        let _ = value;
+    /// `UIKit.UITargetedDragPreview.init(view:parameters:target:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:parameters:target:)"))]
+    pub fn with_view_parameters_target(
+        main: MainThread,
+        view: &UiView,
+        parameters: &UiPreviewParameters,
+        target: &UiPreviewTarget,
+    ) -> UiTargetedDragPreview {
+        let _ = (view, parameters, target);
+        main.never()
+    }
+
+    /// `UIKit.UITargetedDragPreview.init(view:parameters:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:parameters:)"))]
+    pub fn with_view_parameters(
+        main: MainThread,
+        view: &UiView,
+        parameters: &UiPreviewParameters,
+    ) -> UiTargetedDragPreview {
+        let _ = (view, parameters);
+        main.never()
+    }
+
+    /// `UIKit.UITargetedDragPreview.init(view:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
+    pub fn with_view(main: MainThread, view: &UiView) -> UiTargetedDragPreview {
+        let _ = view;
+        main.never()
+    }
+}
+
+/// `UIKit.UITargetedPreview`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITargetedPreview", main_actor)
+)]
+pub struct UiTargetedPreview {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTargetedPreview {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiViewController {
-    /// `UIKit.UIViewController.loadView()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "loadView()"))]
-    pub fn load_view(&self) {
+impl UiTargetedPreview {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.loadViewIfNeeded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "loadViewIfNeeded()"))]
-    pub fn load_view_if_needed(&self) {
+    /// The value, where `object` is a `UIKit.UITargetedPreview`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTargetedPreview> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTargetedPreview) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTargetedPreview {
+    /// `UIKit.UITargetedPreview.init(view:parameters:target:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:parameters:target:)"))]
+    pub fn with_view_parameters_target(
+        main: MainThread,
+        view: &UiView,
+        parameters: &UiPreviewParameters,
+        target: &UiPreviewTarget,
+    ) -> UiTargetedPreview {
+        let _ = (view, parameters, target);
+        main.never()
+    }
+
+    /// `UIKit.UITargetedPreview.init(view:parameters:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:parameters:)"))]
+    pub fn with_view_parameters(
+        main: MainThread,
+        view: &UiView,
+        parameters: &UiPreviewParameters,
+    ) -> UiTargetedPreview {
+        let _ = (view, parameters);
+        main.never()
+    }
+
+    /// `UIKit.UITargetedPreview.init(view:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
+    pub fn with_view(main: MainThread, view: &UiView) -> UiTargetedPreview {
+        let _ = view;
+        main.never()
+    }
+
+    /// `UIKit.UITargetedPreview.target`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "target"))]
+    pub fn target(&self) -> UiPreviewTarget {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.viewIfLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewIfLoaded"))]
-    pub fn view_if_loaded(&self) -> Option<UiView> {
+    /// `UIKit.UITargetedPreview.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> UiView {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.viewDidLoad()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidLoad()"))]
-    pub fn view_did_load(&self) {
+    /// `UIKit.UITargetedPreview.parameters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parameters"))]
+    pub fn parameters(&self) -> UiPreviewParameters {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.isViewLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isViewLoaded"))]
-    pub fn is_view_loaded(&self) -> bool {
+    /// `UIKit.UITargetedPreview.size`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size"))]
+    pub fn size(&self) -> CgSize {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.nibName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nibName"))]
-    pub fn nib_name(&self) -> Option<String> {
+    /// `UIKit.UITargetedPreview.retargetedPreview(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "retargetedPreview(with:)"))]
+    pub fn retargeted_preview(&self, new_target: &UiPreviewTarget) -> UiTargetedPreview {
+        let _ = new_target;
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIViewController.nibBundle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nibBundle"))]
-    pub fn nib_bundle(&self) -> Option<Bundle> {
-        match self.absent {}
-    }
+/// `UIKit.UITextAlternativeStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITextAlternativeStyle"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextAlternativeStyle(pub isize);
 
-    /// `UIKit.UIViewController.storyboard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "storyboard"))]
-    pub fn storyboard(&self) -> Option<UiStoryboard> {
-        match self.absent {}
-    }
+impl UiTextAlternativeStyle {
+    /// `UIKit.UITextAlternativeStyle.none`.
+    pub const NONE: UiTextAlternativeStyle = UiTextAlternativeStyle(0);
 
-    /// `UIKit.UIViewController.performSegue(withIdentifier:sender:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "performSegue(withIdentifier:sender:)")
-    )]
-    pub fn perform_segue(&self, identifier: &str, sender: Option<&NsObject>) {
-        let _ = (identifier, sender);
-        match self.absent {}
-    }
+    /// `UIKit.UITextAlternativeStyle.lowConfidence`.
+    pub const LOW_CONFIDENCE: UiTextAlternativeStyle = UiTextAlternativeStyle(1);
+}
 
-    /// `UIKit.UIViewController.shouldPerformSegue(withIdentifier:sender:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "shouldPerformSegue(withIdentifier:sender:)")
-    )]
-    pub fn should_perform_segue(&self, identifier: &str, sender: Option<&NsObject>) -> bool {
-        let _ = (identifier, sender);
-        match self.absent {}
-    }
+/// `UIKit.UITextAutocapitalizationType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UITextAutocapitalizationType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextAutocapitalizationType(pub isize);
+
+impl UiTextAutocapitalizationType {
+    /// `UIKit.UITextAutocapitalizationType.none`.
+    pub const NONE: UiTextAutocapitalizationType = UiTextAutocapitalizationType(0);
+
+    /// `UIKit.UITextAutocapitalizationType.words`.
+    pub const WORDS: UiTextAutocapitalizationType = UiTextAutocapitalizationType(1);
+
+    /// `UIKit.UITextAutocapitalizationType.sentences`.
+    pub const SENTENCES: UiTextAutocapitalizationType = UiTextAutocapitalizationType(2);
+
+    /// `UIKit.UITextAutocapitalizationType.allCharacters`.
+    pub const ALL_CHARACTERS: UiTextAutocapitalizationType = UiTextAutocapitalizationType(3);
+}
+
+/// `UIKit.UITextAutocorrectionType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITextAutocorrectionType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextAutocorrectionType(pub isize);
+
+impl UiTextAutocorrectionType {
+    /// `UIKit.UITextAutocorrectionType.default`.
+    pub const DEFAULT: UiTextAutocorrectionType = UiTextAutocorrectionType(0);
+
+    /// `UIKit.UITextAutocorrectionType.no`.
+    pub const NO: UiTextAutocorrectionType = UiTextAutocorrectionType(1);
+
+    /// `UIKit.UITextAutocorrectionType.yes`.
+    pub const YES: UiTextAutocorrectionType = UiTextAutocorrectionType(2);
 }

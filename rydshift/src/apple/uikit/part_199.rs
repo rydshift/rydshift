@@ -3,196 +3,104 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiLabel {
-    /// `UIKit.UILabel.baselineAdjustment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baselineAdjustment"))]
-    pub fn baseline_adjustment(&self) -> UiBaselineAdjustment {
+impl UiFontMetrics {
+    /// `UIKit.UIFontMetrics.default`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
+    pub fn default(platform: Platform) -> UiFontMetrics {
+        platform.never()
+    }
+
+    /// `UIKit.UIFontMetrics.init(forTextStyle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forTextStyle:)"))]
+    pub fn with_for_text_style(platform: Platform, text_style: &UiFontTextStyle) -> UiFontMetrics {
+        let _ = text_style;
+        platform.never()
+    }
+
+    /// `UIKit.UIFontMetrics.scaledFont(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scaledFont(for:)"))]
+    pub fn scaled_font_for(&self, font: &UiFont) -> UiFont {
+        let _ = font;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UILabel.baselineAdjustment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baselineAdjustment", set))]
-    pub fn set_baseline_adjustment(&self, value: UiBaselineAdjustment) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UILabel.minimumScaleFactor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumScaleFactor"))]
-    pub fn minimum_scale_factor(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UILabel.minimumScaleFactor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumScaleFactor", set))]
-    pub fn set_minimum_scale_factor(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UILabel.allowsDefaultTighteningForTruncation`.
+    /// `UIKit.UIFontMetrics.scaledFont(for:maximumPointSize:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsDefaultTighteningForTruncation")
+        rydshift_tool::apple(method = "scaledFont(for:maximumPointSize:)")
     )]
-    pub fn allows_default_tightening_for_truncation(&self) -> bool {
+    pub fn scaled_font_for_maximum_point_size(
+        &self,
+        font: &UiFont,
+        maximum_point_size: f64,
+    ) -> UiFont {
+        let _ = (font, maximum_point_size);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UILabel.allowsDefaultTighteningForTruncation`.
+    /// `UIKit.UIFontMetrics.scaledFont(for:compatibleWith:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsDefaultTighteningForTruncation", set)
+        rydshift_tool::apple(method = "scaledFont(for:compatibleWith:)")
     )]
-    pub fn set_allows_default_tightening_for_truncation(&self, value: bool) {
+    pub fn scaled_font_for_compatible_with(
+        &self,
+        font: &UiFont,
+        trait_collection: Option<&UiTraitCollection>,
+    ) -> UiFont {
+        let _ = (font, trait_collection);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFontMetrics.scaledFont(for:maximumPointSize:compatibleWith:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scaledFont(for:maximumPointSize:compatibleWith:)")
+    )]
+    pub fn scaled_font_for_maximum_point_size_compatible_with(
+        &self,
+        font: &UiFont,
+        maximum_point_size: f64,
+        trait_collection: Option<&UiTraitCollection>,
+    ) -> UiFont {
+        let _ = (font, maximum_point_size, trait_collection);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFontMetrics.scaledValue(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scaledValue(for:)"))]
+    pub fn scaled_value_for(&self, value: f64) -> f64 {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UILabel.lineBreakStrategy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakStrategy"))]
-    pub fn line_break_strategy(&self) -> NsParagraphStyleLineBreakStrategy {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UILabel.lineBreakStrategy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakStrategy", set))]
-    pub fn set_line_break_strategy(&self, value: &NsParagraphStyleLineBreakStrategy) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UILabel.textRect(forBounds:limitedToNumberOfLines:)`.
+    /// `UIKit.UIFontMetrics.scaledValue(for:compatibleWith:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "textRect(forBounds:limitedToNumberOfLines:)")
+        rydshift_tool::apple(method = "scaledValue(for:compatibleWith:)")
     )]
-    pub fn text_rect(&self, bounds: CgRect, number_of_lines: isize) -> CgRect {
-        let _ = (bounds, number_of_lines);
-        match self.absent {}
-    }
-
-    /// `UIKit.UILabel.drawText(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawText(in:)"))]
-    pub fn draw_text(&self, rect: CgRect) {
-        let _ = rect;
+    pub fn scaled_value_for_compatible_with(
+        &self,
+        value: f64,
+        trait_collection: Option<&UiTraitCollection>,
+    ) -> f64 {
+        let _ = (value, trait_collection);
         match self.absent {}
     }
 }
 
-impl UiLabel {
-    /// `UIKit.UILabel.preferredMaxLayoutWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredMaxLayoutWidth"))]
-    pub fn preferred_max_layout_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UILabel.preferredMaxLayoutWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredMaxLayoutWidth", set)
-    )]
-    pub fn set_preferred_max_layout_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UILabel.showsExpansionTextWhenTruncated`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsExpansionTextWhenTruncated")
-    )]
-    pub fn shows_expansion_text_when_truncated(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UILabel.showsExpansionTextWhenTruncated`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsExpansionTextWhenTruncated", set)
-    )]
-    pub fn set_shows_expansion_text_when_truncated(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UILabel.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiLabel {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UILabel.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiLabel> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UILabel.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiLabel {
-        main.never()
-    }
-
-    /// `UIKit.UILabel.adjustsFontForContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory")
-    )]
-    pub fn adjusts_font_for_content_size_category(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UILabel.adjustsFontForContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory", set)
-    )]
-    pub fn set_adjusts_font_for_content_size_category(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UILabel.sizingRule`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizingRule"))]
-    pub fn sizing_rule(&self) -> UiLetterformAwareSizingRule {
-        match self.absent {}
-    }
-}
-
-impl UiLabel {
-    /// Sets `UIKit.UILabel.sizingRule`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizingRule", set))]
-    pub fn set_sizing_rule(&self, value: UiLetterformAwareSizingRule) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UILabelVibrancy`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UILabelVibrancy"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiLabelVibrancy {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-}
-
-/// `UIKit.UILargeContentViewerInteraction`.
+/// `UIKit.UIFontPickerViewController`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UILargeContentViewerInteraction", main_actor)
+    rydshift_tool::apple(class = "UIKit.UIFontPickerViewController", main_actor)
 )]
-pub struct UiLargeContentViewerInteraction {
+pub struct UiFontPickerViewController {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiLargeContentViewerInteraction {
+impl Clone for UiFontPickerViewController {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -200,24 +108,96 @@ impl Clone for UiLargeContentViewerInteraction {
     }
 }
 
-impl UiLargeContentViewerInteraction {
+impl UiFontPickerViewController {
+    /// The value as a `UIKit.UIViewController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view_controller(&self) -> UiViewController {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UILargeContentViewerInteraction`.
+    /// The value, where `object` is a `UIKit.UIFontPickerViewController`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiLargeContentViewerInteraction> {
+    pub fn downcast(object: &NsObject) -> Option<UiFontPickerViewController> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiLargeContentViewerInteraction) -> bool {
+    pub fn identical(&self, other: &UiFontPickerViewController) -> bool {
         let _ = other;
         match self.absent {}
+    }
+}
+
+impl UiFontPickerViewController {
+    /// `UIKit.UIFontPickerViewController.init(configuration:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(configuration:)"))]
+    pub fn with_configuration(
+        main: MainThread,
+        configuration: &UiFontPickerViewControllerConfiguration,
+    ) -> UiFontPickerViewController {
+        let _ = configuration;
+        main.never()
+    }
+
+    /// `UIKit.UIFontPickerViewController.configuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configuration"))]
+    pub fn configuration(&self) -> UiFontPickerViewControllerConfiguration {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFontPickerViewController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiFontPickerViewControllerDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIFontPickerViewController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiFontPickerViewControllerDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFontPickerViewController.selectedFontDescriptor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedFontDescriptor"))]
+    pub fn selected_font_descriptor(&self) -> Option<UiFontDescriptor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIFontPickerViewController.selectedFontDescriptor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "selectedFontDescriptor", set)
+    )]
+    pub fn set_selected_font_descriptor(&self, value: Option<&UiFontDescriptor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFontPickerViewController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiFontPickerViewController> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UIFontPickerViewController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiFontPickerViewController {
+        main.never()
     }
 }

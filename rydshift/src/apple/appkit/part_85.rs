@@ -3,246 +3,216 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCell {
-    /// `AppKit.NSCell.fieldEditor(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fieldEditor(for:)"))]
-    pub fn field_editor(&self, control_view: &NsView) -> Option<NsTextView> {
-        let _ = control_view;
+impl NsButton {
+    /// `AppKit.NSButton.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<NsImage> {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.usesSingleLineMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesSingleLineMode"))]
-    pub fn uses_single_line_mode(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.usesSingleLineMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesSingleLineMode", set))]
-    pub fn set_uses_single_line_mode(&self, value: bool) {
+    /// Sets `AppKit.NSButton.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&self, value: Option<&NsImage>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.draggingImageComponents(withFrame:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draggingImageComponents(withFrame:in:)")
-    )]
-    pub fn dragging_image_components(
-        &self,
-        frame: CgRect,
-        view: &NsView,
-    ) -> Vec<NsDraggingImageComponent> {
-        let _ = (frame, view);
+    /// `AppKit.NSButton.alternateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternateImage"))]
+    pub fn alternate_image(&self) -> Option<NsImage> {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.refusesFirstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "refusesFirstResponder"))]
-    pub fn refuses_first_responder(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.refusesFirstResponder`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "refusesFirstResponder", set)
-    )]
-    pub fn set_refuses_first_responder(&self, value: bool) {
+    /// Sets `AppKit.NSButton.alternateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternateImage", set))]
+    pub fn set_alternate_image(&self, value: Option<&NsImage>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.acceptsFirstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptsFirstResponder"))]
-    pub fn accepts_first_responder(&self) -> bool {
+    /// `AppKit.NSButton.imagePosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imagePosition"))]
+    pub fn image_position(&self) -> NsControlImagePosition {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.showsFirstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsFirstResponder"))]
-    pub fn shows_first_responder(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.showsFirstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsFirstResponder", set))]
-    pub fn set_shows_first_responder(&self, value: bool) {
+    /// Sets `AppKit.NSButton.imagePosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imagePosition", set))]
+    pub fn set_image_position(&self, value: NsControlImagePosition) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.performClick(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClick(_:)"))]
-    pub fn perform_click(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-}
-
-impl NsCell {
-    /// `AppKit.NSCell.focusRingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusRingType"))]
-    pub fn focus_ring_type(&self) -> NsFocusRingType {
+    /// `AppKit.NSButton.imageScaling`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScaling"))]
+    pub fn image_scaling(&self) -> NsImageScaling {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCell.focusRingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusRingType", set))]
-    pub fn set_focus_ring_type(&self, value: NsFocusRingType) {
+    /// Sets `AppKit.NSButton.imageScaling`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScaling", set))]
+    pub fn set_image_scaling(&self, value: NsImageScaling) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.defaultFocusRingType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultFocusRingType")
-    )]
-    pub fn default_focus_ring_type(main: MainThread) -> NsFocusRingType {
-        main.never()
-    }
-
-    /// `AppKit.NSCell.drawFocusRingMask(withFrame:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "drawFocusRingMask(withFrame:in:)")
-    )]
-    pub fn draw_focus_ring_mask(&self, cell_frame: CgRect, control_view: &NsView) {
-        let _ = (cell_frame, control_view);
+    /// `AppKit.NSButton.imageHugsTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageHugsTitle"))]
+    pub fn image_hugs_title(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.focusRingMaskBounds(forFrame:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "focusRingMaskBounds(forFrame:in:)")
-    )]
-    pub fn focus_ring_mask_bounds(&self, cell_frame: CgRect, control_view: &NsView) -> CgRect {
-        let _ = (cell_frame, control_view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.wantsNotificationForMarkedText`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "wantsNotificationForMarkedText")
-    )]
-    pub fn wants_notification_for_marked_text(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.attributedStringValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedStringValue"))]
-    pub fn attributed_string_value(&self) -> NsAttributedString {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.attributedStringValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "attributedStringValue", set)
-    )]
-    pub fn set_attributed_string_value(&self, value: &NsAttributedString) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.allowsEditingTextAttributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsEditingTextAttributes")
-    )]
-    pub fn allows_editing_text_attributes(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.allowsEditingTextAttributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsEditingTextAttributes", set)
-    )]
-    pub fn set_allows_editing_text_attributes(&self, value: bool) {
+    /// Sets `AppKit.NSButton.imageHugsTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageHugsTitle", set))]
+    pub fn set_image_hugs_title(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl NsCell {
-    /// `AppKit.NSCell.importsGraphics`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "importsGraphics"))]
-    pub fn imports_graphics(&self) -> bool {
+impl NsButton {
+    /// `AppKit.NSButton.symbolConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolConfiguration"))]
+    pub fn symbol_configuration(&self) -> Option<NsImageSymbolConfiguration> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCell.importsGraphics`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "importsGraphics", set))]
-    pub fn set_imports_graphics(&self, value: bool) {
+    /// Sets `AppKit.NSButton.symbolConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolConfiguration", set))]
+    pub fn set_symbol_configuration(&self, value: Option<&NsImageSymbolConfiguration>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.allowsMixedState`.
+    /// `AppKit.NSButton.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
+    pub fn state(&self) -> NsControlStateValue {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSButton.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state", set))]
+    pub fn set_state(&self, value: &NsControlStateValue) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButton.allowsMixedState`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMixedState"))]
     pub fn allows_mixed_state(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCell.allowsMixedState`.
+    /// Sets `AppKit.NSButton.allowsMixedState`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMixedState", set))]
     pub fn set_allows_mixed_state(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.nextState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextState"))]
-    pub fn next_state(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.setNextState()`.
+    /// `AppKit.NSButton.setNextState()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNextState()"))]
     pub fn set_next_state(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.hitTest(for:in:of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hitTest(for:in:of:)"))]
-    pub fn hit_test(
+    /// `AppKit.NSButton.highlight(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "highlight(_:)"))]
+    pub fn highlight(&self, flag: bool) {
+        let _ = flag;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButton.keyEquivalent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalent"))]
+    pub fn key_equivalent(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSButton.keyEquivalent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalent", set))]
+    pub fn set_key_equivalent(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsButton {
+    /// `AppKit.NSButton.keyEquivalentModifierMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalentModifierMask"))]
+    pub fn key_equivalent_modifier_mask(&self) -> NsEventModifierFlags {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSButton.keyEquivalentModifierMask`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "keyEquivalentModifierMask", set)
+    )]
+    pub fn set_key_equivalent_modifier_mask(&self, value: NsEventModifierFlags) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButton.performKeyEquivalent(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performKeyEquivalent(with:)"))]
+    pub fn perform_key_equivalent(&self, key: &NsEvent) -> bool {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButton.compress(withPrioritizedCompressionOptions:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "compress(withPrioritizedCompressionOptions:)")
+    )]
+    pub fn compress(&self, prioritized_options: &[&NsUserInterfaceCompressionOptions]) {
+        let _ = prioritized_options;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSButton.minimumSize(withPrioritizedCompressionOptions:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "minimumSize(withPrioritizedCompressionOptions:)")
+    )]
+    pub fn minimum_size(
         &self,
-        event: &NsEvent,
-        cell_frame: CgRect,
-        control_view: &NsView,
-    ) -> NsCellHitResult {
-        let _ = (event, cell_frame, control_view);
+        prioritized_options: &[&NsUserInterfaceCompressionOptions],
+    ) -> CgSize {
+        let _ = prioritized_options;
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.expansionFrame(withFrame:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "expansionFrame(withFrame:in:)")
-    )]
-    pub fn expansion_frame(&self, cell_frame: CgRect, view: &NsView) -> CgRect {
-        let _ = (cell_frame, view);
+    /// `AppKit.NSButton.activeCompressionOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activeCompressionOptions"))]
+    pub fn active_compression_options(&self) -> NsUserInterfaceCompressionOptions {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.draw(withExpansionFrame:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draw(withExpansionFrame:in:)")
-    )]
-    pub fn draw_with_expansion_frame_in(&self, cell_frame: CgRect, view: &NsView) {
-        let _ = (cell_frame, view);
-        match self.absent {}
+    /// `AppKit.NSButton.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsButton {
+        let _ = frame_rect;
+        main.never()
     }
 
-    /// `AppKit.NSCell.backgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundStyle"))]
-    pub fn background_style(&self) -> NsViewBackgroundStyle {
+    /// `AppKit.NSButton.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsButton> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSButton.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsButton {
+        main.never()
+    }
+
+    /// `AppKit.NSButton.accessibilityLabel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
+    pub fn accessibility_label(&self) -> Option<String> {
         match self.absent {}
     }
 }

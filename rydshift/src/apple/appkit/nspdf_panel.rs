@@ -66,7 +66,7 @@ impl NspdfPanel {
 
     /// Sets `AppKit.NSPDFPanel.options`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "options", set))]
-    pub fn set_options(&self, value: &NspdfPanelOptions) {
+    pub fn set_options(&self, value: NspdfPanelOptions) {
         let _ = value;
         match self.absent {}
     }
@@ -112,53 +112,28 @@ impl NspdfPanel {
 /// `AppKit.NSPDFPanel.Options`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSPDFPanel.Options")
+    rydshift_tool::apple(raw = "AppKit.NSPDFPanel.Options", options)
 )]
-pub struct NspdfPanelOptions {
-    pub(crate) absent: Absent,
-}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NspdfPanelOptions(pub isize);
 
-impl Clone for NspdfPanelOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+impl std::ops::BitOr for NspdfPanelOptions {
+    type Output = NspdfPanelOptions;
+
+    fn bitor(self, other: NspdfPanelOptions) -> NspdfPanelOptions {
+        NspdfPanelOptions(self.0 | other.0)
     }
 }
 
 impl NspdfPanelOptions {
-    /// `AppKit.NSPDFPanel.Options.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: isize) -> NspdfPanelOptions {
-        let _ = raw_value;
-        main.never()
-    }
-
     /// `AppKit.NSPDFPanel.Options.showsPaperSize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "showsPaperSize", main_actor)
-    )]
-    pub fn shows_paper_size(main: MainThread) -> NspdfPanelOptions {
-        main.never()
-    }
+    pub const SHOWS_PAPER_SIZE: NspdfPanelOptions = NspdfPanelOptions(4);
 
     /// `AppKit.NSPDFPanel.Options.showsOrientation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "showsOrientation", main_actor)
-    )]
-    pub fn shows_orientation(main: MainThread) -> NspdfPanelOptions {
-        main.never()
-    }
+    pub const SHOWS_ORIENTATION: NspdfPanelOptions = NspdfPanelOptions(8);
 
     /// `AppKit.NSPDFPanel.Options.requestsParentDirectory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "requestsParentDirectory", main_actor)
-    )]
-    pub fn requests_parent_directory(main: MainThread) -> NspdfPanelOptions {
-        main.never()
-    }
+    pub const REQUESTS_PARENT_DIRECTORY: NspdfPanelOptions = NspdfPanelOptions(16777216);
 }
 
 /// `AppKit.NSPICTImageRep`.
@@ -199,5 +174,39 @@ impl NspictImageRep {
     pub fn identical(&self, other: &NspictImageRep) -> bool {
         let _ = other;
         match self.absent {}
+    }
+}
+
+impl NspictImageRep {
+    /// `AppKit.NSPICTImageRep.init(data:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:)"))]
+    pub fn with_data(platform: Platform, pict_data: &[u8]) -> Option<NspictImageRep> {
+        let _ = pict_data;
+        platform.never()
+    }
+
+    /// `AppKit.NSPICTImageRep.pictRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pictRepresentation"))]
+    pub fn pict_representation(&self) -> Vec<u8> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPICTImageRep.boundingBox`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boundingBox"))]
+    pub fn bounding_box(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPICTImageRep.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NspictImageRep {
+        platform.never()
+    }
+
+    /// `AppKit.NSPICTImageRep.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NspictImageRep> {
+        let _ = coder;
+        platform.never()
     }
 }

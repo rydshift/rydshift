@@ -3,236 +3,218 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiControl {
-    /// `UIKit.UIControl.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiControl {
-        let _ = frame;
-        main.never()
+impl UiCollectionViewLayout {
+    /// `UIKit.UICollectionViewLayout.finalLayoutAttributesForDisappearingSupplementaryElement(ofKind:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "finalLayoutAttributesForDisappearingSupplementaryElement(ofKind:at:)"
+        )
+    )]
+    pub fn final_layout_attributes_for_disappearing_supplementary_element(
+        &self,
+        element_kind: &str,
+        element_index_path: &IndexPath,
+    ) -> Option<UiCollectionViewLayoutAttributes> {
+        let _ = (element_kind, element_index_path);
+        match self.absent {}
     }
 
-    /// `UIKit.UIControl.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiControl> {
+    /// `UIKit.UICollectionViewLayout.initialLayoutAttributesForAppearingDecorationElement(ofKind:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "initialLayoutAttributesForAppearingDecorationElement(ofKind:at:)"
+        )
+    )]
+    pub fn initial_layout_attributes_for_appearing_decoration_element(
+        &self,
+        element_kind: &str,
+        decoration_index_path: &IndexPath,
+    ) -> Option<UiCollectionViewLayoutAttributes> {
+        let _ = (element_kind, decoration_index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewLayout.finalLayoutAttributesForDisappearingDecorationElement(ofKind:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "finalLayoutAttributesForDisappearingDecorationElement(ofKind:at:)"
+        )
+    )]
+    pub fn final_layout_attributes_for_disappearing_decoration_element(
+        &self,
+        element_kind: &str,
+        decoration_index_path: &IndexPath,
+    ) -> Option<UiCollectionViewLayoutAttributes> {
+        let _ = (element_kind, decoration_index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewLayout.indexPathsToDeleteForSupplementaryView(ofKind:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "indexPathsToDeleteForSupplementaryView(ofKind:)")
+    )]
+    pub fn index_paths_to_delete_for_supplementary_view(
+        &self,
+        element_kind: &str,
+    ) -> Vec<IndexPath> {
+        let _ = element_kind;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewLayout.indexPathsToDeleteForDecorationView(ofKind:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "indexPathsToDeleteForDecorationView(ofKind:)")
+    )]
+    pub fn index_paths_to_delete_for_decoration_view(&self, element_kind: &str) -> Vec<IndexPath> {
+        let _ = element_kind;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewLayout.indexPathsToInsertForSupplementaryView(ofKind:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "indexPathsToInsertForSupplementaryView(ofKind:)")
+    )]
+    pub fn index_paths_to_insert_for_supplementary_view(
+        &self,
+        element_kind: &str,
+    ) -> Vec<IndexPath> {
+        let _ = element_kind;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewLayout.indexPathsToInsertForDecorationView(ofKind:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "indexPathsToInsertForDecorationView(ofKind:)")
+    )]
+    pub fn index_paths_to_insert_for_decoration_view(&self, element_kind: &str) -> Vec<IndexPath> {
+        let _ = element_kind;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewLayout.targetIndexPath(forInteractivelyMovingItem:withPosition:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "targetIndexPath(forInteractivelyMovingItem:withPosition:)")
+    )]
+    pub fn target_index_path(
+        &self,
+        previous_index_path: &IndexPath,
+        position: CgPoint,
+    ) -> IndexPath {
+        let _ = (previous_index_path, position);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewLayout.layoutAttributesForInteractivelyMovingItem(at:withTargetPosition:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "layoutAttributesForInteractivelyMovingItem(at:withTargetPosition:)"
+        )
+    )]
+    pub fn layout_attributes_for_interactively_moving_item(
+        &self,
+        index_path: &IndexPath,
+        position: CgPoint,
+    ) -> UiCollectionViewLayoutAttributes {
+        let _ = (index_path, position);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewLayout.invalidationContext(forInteractivelyMovingItems:withTargetPosition:previousIndexPaths:previousPosition:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "invalidationContext(forInteractivelyMovingItems:withTargetPosition:previousIndexPaths:previousPosition:)"
+        )
+    )]
+    pub fn invalidation_context_for_interactively_moving_items_with_target_position_previous_index_paths_previous_position(
+        &self,
+        target_index_paths: &[&IndexPath],
+        target_position: CgPoint,
+        previous_index_paths: &[&IndexPath],
+        previous_position: CgPoint,
+    ) -> UiCollectionViewLayoutInvalidationContext {
+        let _ = (
+            target_index_paths,
+            target_position,
+            previous_index_paths,
+            previous_position,
+        );
+        match self.absent {}
+    }
+}
+
+impl UiCollectionViewLayout {
+    /// `UIKit.UICollectionViewLayout.invalidationContextForEndingInteractiveMovementOfItems(toFinalIndexPaths:previousIndexPaths:movementCancelled:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "invalidationContextForEndingInteractiveMovementOfItems(toFinalIndexPaths:previousIndexPaths:movementCancelled:)"
+        )
+    )]
+    pub fn invalidation_context_for_ending_interactive_movement_of_items(
+        &self,
+        index_paths: &[&IndexPath],
+        previous_index_paths: &[&IndexPath],
+        movement_cancelled: bool,
+    ) -> UiCollectionViewLayoutInvalidationContext {
+        let _ = (index_paths, previous_index_paths, movement_cancelled);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewLayout.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIControl.init(frame:primaryAction:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
-    pub fn with_frame_primary_action(
-        main: MainThread,
-        frame: CgRect,
-        primary_action: Option<&UiAction>,
-    ) -> UiControl {
-        let _ = (frame, primary_action);
-        main.never()
-    }
-
-    /// `UIKit.UIControl.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIControl.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
-    pub fn is_selected(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIControl.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
-    pub fn set_is_selected(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
-    pub fn is_highlighted(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIControl.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
-    pub fn set_is_highlighted(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.contentVerticalAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentVerticalAlignment"))]
-    pub fn content_vertical_alignment(&self) -> UiControlContentVerticalAlignment {
         match self.absent {}
     }
 }
 
-impl UiControl {
-    /// Sets `UIKit.UIControl.contentVerticalAlignment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "contentVerticalAlignment", set)
-    )]
-    pub fn set_content_vertical_alignment(&self, value: UiControlContentVerticalAlignment) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `UIKit.UICollectionViewLayoutAttributes`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UICollectionViewLayoutAttributes", main_actor)
+)]
+pub struct UiCollectionViewLayoutAttributes {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `UIKit.UIControl.contentHorizontalAlignment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "contentHorizontalAlignment")
-    )]
-    pub fn content_horizontal_alignment(&self) -> UiControlContentHorizontalAlignment {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIControl.contentHorizontalAlignment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "contentHorizontalAlignment", set)
-    )]
-    pub fn set_content_horizontal_alignment(&self, value: UiControlContentHorizontalAlignment) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.effectiveContentHorizontalAlignment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "effectiveContentHorizontalAlignment")
-    )]
-    pub fn effective_content_horizontal_alignment(&self) -> UiControlContentHorizontalAlignment {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
-    pub fn state(&self) -> UiControlState {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.isTracking`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTracking"))]
-    pub fn is_tracking(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.isTouchInside`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTouchInside"))]
-    pub fn is_touch_inside(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.beginTracking(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginTracking(_:with:)"))]
-    pub fn begin_tracking(&self, touch: &UiTouch, event: Option<&UiEvent>) -> bool {
-        let _ = (touch, event);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.continueTracking(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "continueTracking(_:with:)"))]
-    pub fn continue_tracking(&self, touch: &UiTouch, event: Option<&UiEvent>) -> bool {
-        let _ = (touch, event);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.endTracking(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endTracking(_:with:)"))]
-    pub fn end_tracking(&self, touch: Option<&UiTouch>, event: Option<&UiEvent>) {
-        let _ = (touch, event);
+impl Clone for UiCollectionViewLayoutAttributes {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiControl {
-    /// `UIKit.UIControl.cancelTracking(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancelTracking(with:)"))]
-    pub fn cancel_tracking(&self, event: Option<&UiEvent>) {
-        let _ = event;
+impl UiCollectionViewLayoutAttributes {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIControl.addAction(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addAction(_:for:)"))]
-    pub fn add_action(&self, action: &UiAction, control_events: &UiControlEvent) {
-        let _ = (action, control_events);
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UICollectionViewLayoutAttributes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiCollectionViewLayoutAttributes> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIControl.removeAction(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAction(_:for:)"))]
-    pub fn remove_action_for(&self, action: &UiAction, control_events: &UiControlEvent) {
-        let _ = (action, control_events);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.removeAction(identifiedBy:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "removeAction(identifiedBy:for:)")
-    )]
-    pub fn remove_action_identified_by_for(
-        &self,
-        action_identifier: &UiActionIdentifier,
-        control_events: &UiControlEvent,
-    ) {
-        let _ = (action_identifier, control_events);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.performPrimaryAction()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performPrimaryAction()"))]
-    pub fn perform_primary_action(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.allControlEvents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allControlEvents"))]
-    pub fn all_control_events(&self) -> UiControlEvent {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.actions(forTarget:forControlEvent:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "actions(forTarget:forControlEvent:)")
-    )]
-    pub fn actions(
-        &self,
-        target: Option<&NsObject>,
-        control_event: &UiControlEvent,
-    ) -> Option<Vec<String>> {
-        let _ = (target, control_event);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.sendAction(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendAction(_:)"))]
-    pub fn send_action(&self, action: &UiAction) {
-        let _ = action;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.sendActions(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendActions(for:)"))]
-    pub fn send_actions(&self, control_events: &UiControlEvent) {
-        let _ = control_events;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIControl.contextMenuInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contextMenuInteraction"))]
-    pub fn context_menu_interaction(&self) -> Option<UiContextMenuInteraction> {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiCollectionViewLayoutAttributes) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

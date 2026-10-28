@@ -3,208 +3,204 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCharacterSet {
-    /// `Foundation.NSCharacterSet.illegalCharacters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "illegalCharacters"))]
-    pub fn illegal_characters(platform: Platform) -> CharacterSet {
-        platform.never()
-    }
+impl NsCalendarOptions {
+    /// `Foundation.NSCalendar.Options.wrapComponents`.
+    pub const WRAP_COMPONENTS: NsCalendarOptions = NsCalendarOptions(1);
 
-    /// `Foundation.NSCharacterSet.punctuationCharacters`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "punctuationCharacters")
-    )]
-    pub fn punctuation_characters(platform: Platform) -> CharacterSet {
-        platform.never()
-    }
+    /// `Foundation.NSCalendar.Options.matchStrictly`.
+    pub const MATCH_STRICTLY: NsCalendarOptions = NsCalendarOptions(2);
 
-    /// `Foundation.NSCharacterSet.capitalizedLetters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "capitalizedLetters"))]
-    pub fn capitalized_letters(platform: Platform) -> CharacterSet {
-        platform.never()
-    }
+    /// `Foundation.NSCalendar.Options.searchBackwards`.
+    pub const SEARCH_BACKWARDS: NsCalendarOptions = NsCalendarOptions(4);
 
-    /// `Foundation.NSCharacterSet.symbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "symbols"))]
-    pub fn symbols(platform: Platform) -> CharacterSet {
-        platform.never()
-    }
+    /// `Foundation.NSCalendar.Options.matchPreviousTimePreservingSmallerUnits`.
+    pub const MATCH_PREVIOUS_TIME_PRESERVING_SMALLER_UNITS: NsCalendarOptions =
+        NsCalendarOptions(256);
 
-    /// `Foundation.NSCharacterSet.newlines`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "newlines"))]
-    pub fn newlines(platform: Platform) -> CharacterSet {
-        platform.never()
-    }
+    /// `Foundation.NSCalendar.Options.matchNextTimePreservingSmallerUnits`.
+    pub const MATCH_NEXT_TIME_PRESERVING_SMALLER_UNITS: NsCalendarOptions = NsCalendarOptions(512);
 
-    /// `Foundation.NSCharacterSet.init(range:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(range:)"))]
-    pub fn with_range(platform: Platform, a_range: NsRange) -> NsCharacterSet {
-        let _ = a_range;
-        platform.never()
-    }
+    /// `Foundation.NSCalendar.Options.matchNextTime`.
+    pub const MATCH_NEXT_TIME: NsCalendarOptions = NsCalendarOptions(1024);
 
-    /// `Foundation.NSCharacterSet.init(charactersIn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(charactersIn:)"))]
-    pub fn with_characters_in(platform: Platform, a_string: &str) -> NsCharacterSet {
-        let _ = a_string;
-        platform.never()
-    }
+    /// `Foundation.NSCalendar.Options.matchFirst`.
+    pub const MATCH_FIRST: NsCalendarOptions = NsCalendarOptions(4096);
 
-    /// `Foundation.NSCharacterSet.init(bitmapRepresentation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(bitmapRepresentation:)"))]
-    pub fn with_bitmap_representation(platform: Platform, data: &[u8]) -> NsCharacterSet {
-        let _ = data;
-        platform.never()
-    }
-
-    /// `Foundation.NSCharacterSet.init(contentsOfFile:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentsOfFile:)"))]
-    pub fn with_contents_of_file(platform: Platform, f_name: &str) -> Option<NsCharacterSet> {
-        let _ = f_name;
-        platform.never()
-    }
-
-    /// `Foundation.NSCharacterSet.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> NsCharacterSet {
-        let _ = coder;
-        platform.never()
-    }
+    /// `Foundation.NSCalendar.Options.matchLast`.
+    pub const MATCH_LAST: NsCalendarOptions = NsCalendarOptions(8192);
 }
 
-impl NsCharacterSet {
-    /// `Foundation.NSCharacterSet.characterIsMember(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterIsMember(_:)"))]
-    pub fn character_is_member(&self, a_character: u16) -> bool {
-        let _ = a_character;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCharacterSet.bitmapRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bitmapRepresentation"))]
-    pub fn bitmap_representation(&self) -> Vec<u8> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCharacterSet.inverted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inverted"))]
-    pub fn inverted(&self) -> CharacterSet {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCharacterSet.isSuperset(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isSuperset(of:)"))]
-    pub fn is_superset(&self, the_other_set: &CharacterSet) -> bool {
-        let _ = the_other_set;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCharacterSet.hasMemberInPlane(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hasMemberInPlane(_:)"))]
-    pub fn has_member_in_plane(&self, the_plane: u8) -> bool {
-        let _ = the_plane;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCharacterSet.urlUserAllowed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "urlUserAllowed"))]
-    pub fn url_user_allowed(platform: Platform) -> CharacterSet {
-        platform.never()
-    }
-
-    /// `Foundation.NSCharacterSet.urlPasswordAllowed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "urlPasswordAllowed"))]
-    pub fn url_password_allowed(platform: Platform) -> CharacterSet {
-        platform.never()
-    }
-
-    /// `Foundation.NSCharacterSet.urlHostAllowed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "urlHostAllowed"))]
-    pub fn url_host_allowed(platform: Platform) -> CharacterSet {
-        platform.never()
-    }
-
-    /// `Foundation.NSCharacterSet.urlPathAllowed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "urlPathAllowed"))]
-    pub fn url_path_allowed(platform: Platform) -> CharacterSet {
-        platform.never()
-    }
-
-    /// `Foundation.NSCharacterSet.urlQueryAllowed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "urlQueryAllowed"))]
-    pub fn url_query_allowed(platform: Platform) -> CharacterSet {
-        platform.never()
-    }
-}
-
-impl NsCharacterSet {
-    /// `Foundation.NSCharacterSet.urlFragmentAllowed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "urlFragmentAllowed"))]
-    pub fn url_fragment_allowed(platform: Platform) -> CharacterSet {
-        platform.never()
-    }
-
-    /// `Foundation.NSCharacterSet.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsCharacterSet {
-        platform.never()
-    }
-
-    /// `Foundation.NSCharacterSet.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCharacterSet.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `Foundation.NSClassDescription`.
+/// `Foundation.NSCalendar.Unit`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(
-        class = "Foundation.NSClassDescription",
-        available = "macOS 15.0, macCatalyst 18.0"
-    )
+    rydshift_tool::apple(raw = "Foundation.NSCalendar.Unit", options)
 )]
-pub struct NsClassDescription {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsCalendarUnit(pub usize);
+
+impl std::ops::BitOr for NsCalendarUnit {
+    type Output = NsCalendarUnit;
+
+    fn bitor(self, other: NsCalendarUnit) -> NsCalendarUnit {
+        NsCalendarUnit(self.0 | other.0)
+    }
+}
+
+impl NsCalendarUnit {
+    /// `Foundation.NSCalendar.Unit.era`.
+    pub const ERA: NsCalendarUnit = NsCalendarUnit(2);
+
+    /// `Foundation.NSCalendar.Unit.year`.
+    pub const YEAR: NsCalendarUnit = NsCalendarUnit(4);
+
+    /// `Foundation.NSCalendar.Unit.month`.
+    pub const MONTH: NsCalendarUnit = NsCalendarUnit(8);
+
+    /// `Foundation.NSCalendar.Unit.day`.
+    pub const DAY: NsCalendarUnit = NsCalendarUnit(16);
+
+    /// `Foundation.NSCalendar.Unit.hour`.
+    pub const HOUR: NsCalendarUnit = NsCalendarUnit(32);
+
+    /// `Foundation.NSCalendar.Unit.minute`.
+    pub const MINUTE: NsCalendarUnit = NsCalendarUnit(64);
+
+    /// `Foundation.NSCalendar.Unit.second`.
+    pub const SECOND: NsCalendarUnit = NsCalendarUnit(128);
+
+    /// `Foundation.NSCalendar.Unit.weekday`.
+    pub const WEEKDAY: NsCalendarUnit = NsCalendarUnit(512);
+
+    /// `Foundation.NSCalendar.Unit.weekdayOrdinal`.
+    pub const WEEKDAY_ORDINAL: NsCalendarUnit = NsCalendarUnit(1024);
+
+    /// `Foundation.NSCalendar.Unit.quarter`.
+    pub const QUARTER: NsCalendarUnit = NsCalendarUnit(2048);
+
+    /// `Foundation.NSCalendar.Unit.weekOfMonth`.
+    pub const WEEK_OF_MONTH: NsCalendarUnit = NsCalendarUnit(4096);
+
+    /// `Foundation.NSCalendar.Unit.weekOfYear`.
+    pub const WEEK_OF_YEAR: NsCalendarUnit = NsCalendarUnit(8192);
+
+    /// `Foundation.NSCalendar.Unit.yearForWeekOfYear`.
+    pub const YEAR_FOR_WEEK_OF_YEAR: NsCalendarUnit = NsCalendarUnit(16384);
+
+    /// `Foundation.NSCalendar.Unit.nanosecond`.
+    pub const NANOSECOND: NsCalendarUnit = NsCalendarUnit(32768);
+
+    /// `Foundation.NSCalendar.Unit.dayOfYear`.
+    pub const DAY_OF_YEAR: NsCalendarUnit = NsCalendarUnit(65536);
+
+    /// `Foundation.NSCalendar.Unit.calendar`.
+    pub const CALENDAR: NsCalendarUnit = NsCalendarUnit(1048576);
+
+    /// `Foundation.NSCalendar.Unit.timeZone`.
+    pub const TIME_ZONE: NsCalendarUnit = NsCalendarUnit(2097152);
+
+    /// `Foundation.NSCalendar.Unit.isLeapMonth`.
+    pub const IS_LEAP_MONTH: NsCalendarUnit = NsCalendarUnit(1073741824);
+
+    /// `Foundation.NSCalendar.Unit.isRepeatedDay`.
+    pub const IS_REPEATED_DAY: NsCalendarUnit = NsCalendarUnit(2147483648);
+}
+
+/// `Foundation.NSCharacterSet`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSCharacterSet"))]
+pub struct NsCharacterSet {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsClassDescription {
+impl Clone for NsCharacterSet {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsClassDescription {
+impl NsCharacterSet {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSClassDescription`.
+    /// The value, where `object` is a `Foundation.NSCharacterSet`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsClassDescription> {
+    pub fn downcast(object: &NsObject) -> Option<NsCharacterSet> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsClassDescription) -> bool {
+    pub fn identical(&self, other: &NsCharacterSet) -> bool {
         let _ = other;
         match self.absent {}
+    }
+}
+
+impl NsCharacterSet {
+    /// `Foundation.NSCharacterSet.controlCharacters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "controlCharacters"))]
+    pub fn control_characters(platform: Platform) -> CharacterSet {
+        platform.never()
+    }
+
+    /// `Foundation.NSCharacterSet.whitespaces`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "whitespaces"))]
+    pub fn whitespaces(platform: Platform) -> CharacterSet {
+        platform.never()
+    }
+
+    /// `Foundation.NSCharacterSet.whitespacesAndNewlines`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "whitespacesAndNewlines")
+    )]
+    pub fn whitespaces_and_newlines(platform: Platform) -> CharacterSet {
+        platform.never()
+    }
+
+    /// `Foundation.NSCharacterSet.decimalDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "decimalDigits"))]
+    pub fn decimal_digits(platform: Platform) -> CharacterSet {
+        platform.never()
+    }
+
+    /// `Foundation.NSCharacterSet.letters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "letters"))]
+    pub fn letters(platform: Platform) -> CharacterSet {
+        platform.never()
+    }
+
+    /// `Foundation.NSCharacterSet.lowercaseLetters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lowercaseLetters"))]
+    pub fn lowercase_letters(platform: Platform) -> CharacterSet {
+        platform.never()
+    }
+
+    /// `Foundation.NSCharacterSet.uppercaseLetters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uppercaseLetters"))]
+    pub fn uppercase_letters(platform: Platform) -> CharacterSet {
+        platform.never()
+    }
+
+    /// `Foundation.NSCharacterSet.nonBaseCharacters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nonBaseCharacters"))]
+    pub fn non_base_characters(platform: Platform) -> CharacterSet {
+        platform.never()
+    }
+
+    /// `Foundation.NSCharacterSet.alphanumerics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "alphanumerics"))]
+    pub fn alphanumerics(platform: Platform) -> CharacterSet {
+        platform.never()
+    }
+
+    /// `Foundation.NSCharacterSet.decomposables`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "decomposables"))]
+    pub fn decomposables(platform: Platform) -> CharacterSet {
+        platform.never()
     }
 }

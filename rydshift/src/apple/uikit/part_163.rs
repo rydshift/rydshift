@@ -3,170 +3,115 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiFocusHeading {
-    /// `UIKit.UIFocusHeading.up`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "up"))]
-    pub fn up(platform: Platform) -> UiFocusHeading {
-        platform.never()
+impl UiDevice {
+    /// `UIKit.UIDevice.playInputClick()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "playInputClick()"))]
+    pub fn play_input_click(&self) {
+        match self.absent {}
     }
 
-    /// `UIKit.UIFocusHeading.down`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "down"))]
-    pub fn down(platform: Platform) -> UiFocusHeading {
-        platform.never()
+    /// `UIKit.UIDevice.orientationDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "orientationDidChangeNotification")
+    )]
+    pub fn orientation_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `UIKit.UIFocusHeading.left`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "left"))]
-    pub fn left(platform: Platform) -> UiFocusHeading {
-        platform.never()
+    /// `UIKit.UIDevice.batteryStateDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "batteryStateDidChangeNotification")
+    )]
+    pub fn battery_state_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `UIKit.UIFocusHeading.right`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "right"))]
-    pub fn right(platform: Platform) -> UiFocusHeading {
-        platform.never()
+    /// `UIKit.UIDevice.batteryLevelDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "batteryLevelDidChangeNotification")
+    )]
+    pub fn battery_level_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `UIKit.UIFocusHeading.next`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "next"))]
-    pub fn next(platform: Platform) -> UiFocusHeading {
-        platform.never()
+    /// `UIKit.UIDevice.proximityStateDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "proximityStateDidChangeNotification")
+    )]
+    pub fn proximity_state_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `UIKit.UIFocusHeading.previous`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "previous"))]
-    pub fn previous(platform: Platform) -> UiFocusHeading {
-        platform.never()
-    }
-
-    /// `UIKit.UIFocusHeading.first`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "first"))]
-    pub fn first(platform: Platform) -> UiFocusHeading {
-        platform.never()
-    }
-
-    /// `UIKit.UIFocusHeading.last`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "last"))]
-    pub fn last(platform: Platform) -> UiFocusHeading {
-        platform.never()
+    /// `UIKit.UIDevice.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiDevice {
+        main.never()
     }
 }
 
-/// `UIKit.UIFocusItemDeferralMode`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIFocusItemDeferralMode")
-)]
+/// `UIKit.UIDevice.BatteryState`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIDevice.BatteryState"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiFocusItemDeferralMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "always"))]
-    Always,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "never"))]
-    Never,
+pub struct UiDeviceBatteryState(pub isize);
+
+impl UiDeviceBatteryState {
+    /// `UIKit.UIDevice.BatteryState.unknown`.
+    pub const UNKNOWN: UiDeviceBatteryState = UiDeviceBatteryState(0);
+
+    /// `UIKit.UIDevice.BatteryState.unplugged`.
+    pub const UNPLUGGED: UiDeviceBatteryState = UiDeviceBatteryState(1);
+
+    /// `UIKit.UIDevice.BatteryState.charging`.
+    pub const CHARGING: UiDeviceBatteryState = UiDeviceBatteryState(2);
+
+    /// `UIKit.UIDevice.BatteryState.full`.
+    pub const FULL: UiDeviceBatteryState = UiDeviceBatteryState(3);
 }
 
-/// `UIKit.UIFocusMovementHint`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIFocusMovementHint"))]
-pub struct UiFocusMovementHint {
-    pub(crate) absent: Absent,
+/// `UIKit.UIDeviceOrientation`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIDeviceOrientation"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiDeviceOrientation(pub isize);
+
+impl UiDeviceOrientation {
+    /// `UIKit.UIDeviceOrientation.unknown`.
+    pub const UNKNOWN: UiDeviceOrientation = UiDeviceOrientation(0);
+
+    /// `UIKit.UIDeviceOrientation.portrait`.
+    pub const PORTRAIT: UiDeviceOrientation = UiDeviceOrientation(1);
+
+    /// `UIKit.UIDeviceOrientation.portraitUpsideDown`.
+    pub const PORTRAIT_UPSIDE_DOWN: UiDeviceOrientation = UiDeviceOrientation(2);
+
+    /// `UIKit.UIDeviceOrientation.landscapeLeft`.
+    pub const LANDSCAPE_LEFT: UiDeviceOrientation = UiDeviceOrientation(3);
+
+    /// `UIKit.UIDeviceOrientation.landscapeRight`.
+    pub const LANDSCAPE_RIGHT: UiDeviceOrientation = UiDeviceOrientation(4);
+
+    /// `UIKit.UIDeviceOrientation.faceUp`.
+    pub const FACE_UP: UiDeviceOrientation = UiDeviceOrientation(5);
+
+    /// `UIKit.UIDeviceOrientation.faceDown`.
+    pub const FACE_DOWN: UiDeviceOrientation = UiDeviceOrientation(6);
 }
 
-impl Clone for UiFocusMovementHint {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiFocusMovementHint {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIFocusMovementHint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiFocusMovementHint> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiFocusMovementHint) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiFocusMovementHint {
-    /// `UIKit.UIFocusMovementHint.movementDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "movementDirection"))]
-    pub fn movement_direction(&self) -> CgVector {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFocusMovementHint.rotation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rotation"))]
-    pub fn rotation(&self) -> CgVector {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFocusMovementHint.translation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "translation"))]
-    pub fn translation(&self) -> CgVector {
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIFocusSoundIdentifier`.
+/// `UIKit.UIDictationPhrase`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIFocusSoundIdentifier")
+    rydshift_tool::apple(class = "UIKit.UIDictationPhrase", main_actor)
 )]
-pub struct UiFocusSoundIdentifier {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiFocusSoundIdentifier {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiFocusSoundIdentifier {
-    /// `UIKit.UIFocusSoundIdentifier.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> UiFocusSoundIdentifier {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `UIKit.UIFocusSoundIdentifier.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiFocusSoundIdentifier {
-        let _ = raw_value;
-        platform.never()
-    }
-}
-
-/// `UIKit.UIFocusSystem`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIFocusSystem", main_actor)
-)]
-pub struct UiFocusSystem {
+pub struct UiDictationPhrase {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiFocusSystem {
+impl Clone for UiDictationPhrase {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -174,23 +119,97 @@ impl Clone for UiFocusSystem {
     }
 }
 
-impl UiFocusSystem {
+impl UiDictationPhrase {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIFocusSystem`.
+    /// The value, where `object` is a `UIKit.UIDictationPhrase`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiFocusSystem> {
+    pub fn downcast(object: &NsObject) -> Option<UiDictationPhrase> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiFocusSystem) -> bool {
+    pub fn identical(&self, other: &UiDictationPhrase) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiDictationPhrase {
+    /// `UIKit.UIDictationPhrase.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
+    pub fn text(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDictationPhrase.alternativeInterpretations`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "alternativeInterpretations")
+    )]
+    pub fn alternative_interpretations(&self) -> Option<Vec<String>> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDictationPhrase.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiDictationPhrase {
+        main.never()
+    }
+}
+
+/// `UIKit.UIDisplayGamut`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIDisplayGamut"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiDisplayGamut(pub isize);
+
+impl UiDisplayGamut {
+    /// `UIKit.UIDisplayGamut.unspecified`.
+    pub const UNSPECIFIED: UiDisplayGamut = UiDisplayGamut(-1);
+
+    /// `UIKit.UIDisplayGamut.SRGB`.
+    pub const SRGB: UiDisplayGamut = UiDisplayGamut(0);
+
+    /// `UIKit.UIDisplayGamut.P3`.
+    pub const P_3: UiDisplayGamut = UiDisplayGamut(1);
+}
+
+/// `UIKit.UIDocument`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIDocument"))]
+pub struct UiDocument {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiDocument {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiDocument {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIDocument`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiDocument> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiDocument) -> bool {
         let _ = other;
         match self.absent {}
     }

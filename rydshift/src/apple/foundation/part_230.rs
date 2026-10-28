@@ -3,214 +3,185 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsurlComponents {
-    /// Sets `Foundation.NSURLComponents.percentEncodedQuery`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQuery", set))]
-    pub fn set_percent_encoded_query(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.percentEncodedFragment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedFragment"))]
-    pub fn percent_encoded_fragment(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSURLComponents.percentEncodedFragment`.
+impl NsWhoseSpecifier {
+    /// `Foundation.NSWhoseSpecifier.init(coder:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "percentEncodedFragment", set)
+        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn set_percent_encoded_fragment(&self, value: Option<&str>) {
+    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsWhoseSpecifier> {
+        let _ = in_coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSWhoseSpecifier.init(containerClassDescription:containerSpecifier:key:test:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(containerClassDescription:containerSpecifier:key:test:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn with_container_class_description_container_specifier_key_test(
+        platform: Platform,
+        class_desc: &NsScriptClassDescription,
+        container: Option<&NsScriptObjectSpecifier>,
+        property: &str,
+        test: &NsScriptWhoseTest,
+    ) -> NsWhoseSpecifier {
+        let _ = (class_desc, container, property, test);
+        platform.never()
+    }
+
+    /// `Foundation.NSWhoseSpecifier.test`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "test", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn test(&self) -> NsScriptWhoseTest {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSWhoseSpecifier.test`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "test", set, available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn set_test(&self, value: &NsScriptWhoseTest) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSURLComponents.encodedHost`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "encodedHost"))]
-    pub fn encoded_host(&self) -> Option<String> {
+    /// `Foundation.NSWhoseSpecifier.startSubelementIndex`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "startSubelementIndex",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn start_subelement_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSURLComponents.encodedHost`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "encodedHost", set))]
-    pub fn set_encoded_host(&self, value: Option<&str>) {
+    /// Sets `Foundation.NSWhoseSpecifier.startSubelementIndex`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "startSubelementIndex",
+            set,
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_start_subelement_index(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSURLComponents.rangeOfScheme`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfScheme"))]
-    pub fn range_of_scheme(&self) -> NsRange {
+    /// `Foundation.NSWhoseSpecifier.endSubelementIndex`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "endSubelementIndex",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn end_subelement_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.NSURLComponents.rangeOfUser`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfUser"))]
-    pub fn range_of_user(&self) -> NsRange {
+    /// Sets `Foundation.NSWhoseSpecifier.endSubelementIndex`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "endSubelementIndex",
+            set,
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_end_subelement_index(&self, value: isize) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSURLComponents.rangeOfPassword`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfPassword"))]
-    pub fn range_of_password(&self) -> NsRange {
-        match self.absent {}
+    /// `Foundation.NSWhoseSpecifier.init(containerSpecifier:key:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(containerSpecifier:key:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn with_container_specifier_key(
+        platform: Platform,
+        container: &NsScriptObjectSpecifier,
+        property: &str,
+    ) -> NsWhoseSpecifier {
+        let _ = (container, property);
+        platform.never()
     }
 
-    /// `Foundation.NSURLComponents.rangeOfHost`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfHost"))]
-    pub fn range_of_host(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.rangeOfPort`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfPort"))]
-    pub fn range_of_port(&self) -> NsRange {
-        match self.absent {}
+    /// `Foundation.NSWhoseSpecifier.init(containerClassDescription:containerSpecifier:key:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(containerClassDescription:containerSpecifier:key:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn with_container_class_description_container_specifier_key(
+        platform: Platform,
+        class_desc: &NsScriptClassDescription,
+        container: Option<&NsScriptObjectSpecifier>,
+        property: &str,
+    ) -> NsWhoseSpecifier {
+        let _ = (class_desc, container, property);
+        platform.never()
     }
 }
 
-impl NsurlComponents {
-    /// `Foundation.NSURLComponents.rangeOfPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfPath"))]
-    pub fn range_of_path(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.rangeOfQuery`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfQuery"))]
-    pub fn range_of_query(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.rangeOfFragment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfFragment"))]
-    pub fn range_of_fragment(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.queryItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "queryItems"))]
-    pub fn query_items(&self) -> Option<Vec<UrlQueryItem>> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSURLComponents.queryItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "queryItems", set))]
-    pub fn set_query_items(&self, value: Option<&[&UrlQueryItem]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.percentEncodedQueryItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQueryItems"))]
-    pub fn percent_encoded_query_items(&self) -> Option<Vec<UrlQueryItem>> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSURLComponents.percentEncodedQueryItems`.
+impl NsWhoseSpecifier {
+    /// `Foundation.NSWhoseSpecifier.init()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "percentEncodedQueryItems", set)
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn set_percent_encoded_query_items(&self, value: Option<&[&UrlQueryItem]>) {
-        let _ = value;
-        match self.absent {}
+    pub fn new(platform: Platform) -> NsWhoseSpecifier {
+        platform.never()
     }
 }
 
-/// `Foundation.NSURLConnection`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSURLConnection"))]
-pub struct NsurlConnection {
+/// `Foundation.NSURL`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSURL"))]
+pub struct Nsurl {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsurlConnection {
+impl Clone for Nsurl {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsurlConnection {
+impl Nsurl {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSURLConnection`.
+    /// The value, where `object` is a `Foundation.NSURL`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsurlConnection> {
+    pub fn downcast(object: &NsObject) -> Option<Nsurl> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsurlConnection) -> bool {
+    pub fn identical(&self, other: &Nsurl) -> bool {
         let _ = other;
         match self.absent {}
-    }
-}
-
-impl NsurlConnection {
-    /// `Foundation.NSURLConnection.originalRequest`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "originalRequest"))]
-    pub fn original_request(&self) -> UrlRequest {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLConnection.currentRequest`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentRequest"))]
-    pub fn current_request(&self) -> UrlRequest {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLConnection.start()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "start()"))]
-    pub fn start(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLConnection.cancel()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancel()"))]
-    pub fn cancel(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLConnection.schedule(in:forMode:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "schedule(in:forMode:)"))]
-    pub fn schedule(&self, a_run_loop: &RunLoop, mode: &RunLoopMode) {
-        let _ = (a_run_loop, mode);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLConnection.unschedule(from:forMode:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unschedule(from:forMode:)"))]
-    pub fn unschedule(&self, a_run_loop: &RunLoop, mode: &RunLoopMode) {
-        let _ = (a_run_loop, mode);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLConnection.setDelegateQueue(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDelegateQueue(_:)"))]
-    pub fn set_delegate_queue(&self, queue: Option<&OperationQueue>) {
-        let _ = queue;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLConnection.canHandle(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canHandle(_:)"))]
-    pub fn can_handle(platform: Platform, request: &UrlRequest) -> bool {
-        let _ = request;
-        platform.never()
-    }
-
-    /// `Foundation.NSURLConnection.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsurlConnection {
-        platform.never()
     }
 }

@@ -3,66 +3,89 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPathComponentCell {
-    /// `AppKit.NSPathComponentCell.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<NsImage> {
-        match self.absent {}
+impl NsMenuItemBadge {
+    /// `AppKit.NSMenuItemBadge.updates(count:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "updates(count:)"))]
+    pub fn updates(platform: Platform, item_count: isize) -> NsMenuItemBadge {
+        let _ = item_count;
+        platform.never()
     }
 
-    /// Sets `AppKit.NSPathComponentCell.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&NsImage>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSMenuItemBadge.newItems(count:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "newItems(count:)"))]
+    pub fn new_items(platform: Platform, item_count: isize) -> NsMenuItemBadge {
+        let _ = item_count;
+        platform.never()
     }
 
-    /// `AppKit.NSPathComponentCell.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
-    pub fn url(&self) -> Option<Url> {
-        match self.absent {}
+    /// `AppKit.NSMenuItemBadge.alerts(count:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "alerts(count:)"))]
+    pub fn alerts(platform: Platform, item_count: isize) -> NsMenuItemBadge {
+        let _ = item_count;
+        platform.never()
     }
 
-    /// Sets `AppKit.NSPathComponentCell.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url", set))]
-    pub fn set_url(&self, value: Option<&Url>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSMenuItemBadge.init(count:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(count:)"))]
+    pub fn with_count(platform: Platform, item_count: isize) -> NsMenuItemBadge {
+        let _ = item_count;
+        platform.never()
     }
 
-    /// `AppKit.NSPathComponentCell.init(textCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
-    pub fn with_text_cell(main: MainThread, string: &str) -> NsPathComponentCell {
+    /// `AppKit.NSMenuItemBadge.init(string:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
+    pub fn with_string(platform: Platform, string: &str) -> NsMenuItemBadge {
         let _ = string;
-        main.never()
+        platform.never()
     }
 
-    /// `AppKit.NSPathComponentCell.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsPathComponentCell {
-        let _ = coder;
-        main.never()
+    /// `AppKit.NSMenuItemBadge.itemCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemCount"))]
+    pub fn item_count(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `AppKit.NSPathComponentCell.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsPathComponentCell {
-        main.never()
+    /// `AppKit.NSMenuItemBadge.type`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "type"))]
+    pub fn type_(&self) -> NsMenuItemBadgeBadgeType {
+        match self.absent {}
     }
 }
 
-/// `AppKit.NSPathControl`.
+/// `AppKit.NSMenuItemBadge.BadgeType`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSPathControl", main_actor)
+    rydshift_tool::apple(raw = "AppKit.NSMenuItemBadge.BadgeType")
 )]
-pub struct NsPathControl {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsMenuItemBadgeBadgeType(pub isize);
+
+impl NsMenuItemBadgeBadgeType {
+    /// `AppKit.NSMenuItemBadge.BadgeType.none`.
+    pub const NONE: NsMenuItemBadgeBadgeType = NsMenuItemBadgeBadgeType(0);
+
+    /// `AppKit.NSMenuItemBadge.BadgeType.updates`.
+    pub const UPDATES: NsMenuItemBadgeBadgeType = NsMenuItemBadgeBadgeType(1);
+
+    /// `AppKit.NSMenuItemBadge.BadgeType.newItems`.
+    pub const NEW_ITEMS: NsMenuItemBadgeBadgeType = NsMenuItemBadgeBadgeType(2);
+
+    /// `AppKit.NSMenuItemBadge.BadgeType.alerts`.
+    pub const ALERTS: NsMenuItemBadgeBadgeType = NsMenuItemBadgeBadgeType(3);
+}
+
+/// `AppKit.NSMenuItemCell`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSMenuItemCell", main_actor)
+)]
+pub struct NsMenuItemCell {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for NsPathControl {
+impl Clone for NsMenuItemCell {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -70,22 +93,22 @@ impl Clone for NsPathControl {
     }
 }
 
-impl NsPathControl {
-    /// The value as a `AppKit.NSControl`, a class it descends from.
+impl NsMenuItemCell {
+    /// The value as a `AppKit.NSButtonCell`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_control(&self) -> NsControl {
+    pub fn as_ns_button_cell(&self) -> NsButtonCell {
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSView`, a class it descends from.
+    /// The value as a `AppKit.NSActionCell`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
+    pub fn as_ns_action_cell(&self) -> NsActionCell {
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    /// The value as a `AppKit.NSCell`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+    pub fn as_ns_cell(&self) -> NsCell {
         match self.absent {}
     }
 
@@ -95,90 +118,84 @@ impl NsPathControl {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPathControl`.
+    /// The value, where `object` is a `AppKit.NSMenuItemCell`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsPathControl> {
+    pub fn downcast(object: &NsObject) -> Option<NsMenuItemCell> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsPathControl) -> bool {
+    pub fn identical(&self, other: &NsMenuItemCell) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsPathControl {
-    /// `AppKit.NSPathControl.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
-    pub fn is_editable(&self) -> bool {
+impl NsMenuItemCell {
+    /// `AppKit.NSMenuItemCell.init(textCell:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
+    pub fn with_text_cell(main: MainThread, string: &str) -> NsMenuItemCell {
+        let _ = string;
+        main.never()
+    }
+
+    /// `AppKit.NSMenuItemCell.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsMenuItemCell {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSMenuItemCell.menuItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuItem"))]
+    pub fn menu_item(&self) -> Option<NsMenuItem> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPathControl.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
-    pub fn set_is_editable(&self, value: bool) {
+    /// Sets `AppKit.NSMenuItemCell.menuItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuItem", set))]
+    pub fn set_menu_item(&self, value: Option<&NsMenuItem>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPathControl.allowedTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTypes"))]
-    pub fn allowed_types(&self) -> Option<Vec<String>> {
+    /// `AppKit.NSMenuItemCell.needsSizing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsSizing"))]
+    pub fn needs_sizing(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPathControl.allowedTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTypes", set))]
-    pub fn set_allowed_types(&self, value: Option<&[&str]>) {
+    /// Sets `AppKit.NSMenuItemCell.needsSizing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsSizing", set))]
+    pub fn set_needs_sizing(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPathControl.placeholderString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholderString"))]
-    pub fn placeholder_string(&self) -> Option<String> {
+    /// `AppKit.NSMenuItemCell.calcSize()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "calcSize()"))]
+    pub fn calc_size(&self) {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPathControl.placeholderString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholderString", set))]
-    pub fn set_placeholder_string(&self, value: Option<&str>) {
+    /// `AppKit.NSMenuItemCell.needsDisplay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsDisplay"))]
+    pub fn needs_display(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMenuItemCell.needsDisplay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsDisplay", set))]
+    pub fn set_needs_display(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPathControl.placeholderAttributedString`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "placeholderAttributedString")
-    )]
-    pub fn placeholder_attributed_string(&self) -> Option<NsAttributedString> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPathControl.placeholderAttributedString`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "placeholderAttributedString", set)
-    )]
-    pub fn set_placeholder_attributed_string(&self, value: Option<&NsAttributedString>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPathControl.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
-    pub fn url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPathControl.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url", set))]
-    pub fn set_url(&self, value: Option<&Url>) {
-        let _ = value;
+    /// `AppKit.NSMenuItemCell.stateImageWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stateImageWidth"))]
+    pub fn state_image_width(&self) -> f64 {
         match self.absent {}
     }
 }

@@ -188,3 +188,8 @@ impl std::ops::BitOr for CgBitmapInfo {
         CgBitmapInfo(self.0 | other.0)
     }
 }
+
+/// `CoreGraphics.CGBitmapLayout`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "CoreGraphics.CGBitmapLayout"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct CgBitmapLayout(pub u32);

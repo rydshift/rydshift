@@ -3,186 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl OperationQueueSchedulerTimeTypeStride {
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.magnitude`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnitude"))]
-    pub fn magnitude(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.OperationQueue.SchedulerTimeType.Stride.magnitude`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnitude", set))]
-    pub fn set_magnitude(&mut self, value: f64) {
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.positiveInfinitySymbol`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "positiveInfinitySymbol", set)
+    )]
+    pub fn set_positive_infinity_symbol(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.timeInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeInterval"))]
-    pub fn time_interval(&self) -> f64 {
+    /// `Foundation.NumberFormatter.negativeInfinitySymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativeInfinitySymbol"))]
+    pub fn negative_infinity_symbol(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.init(integerLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(integerLiteral:)"))]
-    pub fn with_integer_literal(
-        platform: Platform,
-        value: f64,
-    ) -> OperationQueueSchedulerTimeTypeStride {
+    /// Sets `Foundation.NumberFormatter.negativeInfinitySymbol`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "negativeInfinitySymbol", set)
+    )]
+    pub fn set_negative_infinity_symbol(&self, value: &str) {
         let _ = value;
-        platform.never()
+        match self.absent {}
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.init(floatLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(floatLiteral:)"))]
-    pub fn with_float_literal(
-        platform: Platform,
-        value: f64,
-    ) -> OperationQueueSchedulerTimeTypeStride {
+    /// `Foundation.NumberFormatter.positivePrefix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positivePrefix"))]
+    pub fn positive_prefix(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.positivePrefix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positivePrefix", set))]
+    pub fn set_positive_prefix(&self, value: Option<&str>) {
         let _ = value;
-        platform.never()
+        match self.absent {}
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, time_interval: f64) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = time_interval;
-        platform.never()
+    /// `Foundation.NumberFormatter.positiveSuffix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positiveSuffix"))]
+    pub fn positive_suffix(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.seconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "seconds(_:)"))]
-    pub fn seconds_isize(platform: Platform, s: isize) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = s;
-        platform.never()
+    /// Sets `Foundation.NumberFormatter.positiveSuffix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positiveSuffix", set))]
+    pub fn set_positive_suffix(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.seconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "seconds(_:)"))]
-    pub fn seconds_f64(platform: Platform, s: f64) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = s;
-        platform.never()
+    /// `Foundation.NumberFormatter.negativePrefix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativePrefix"))]
+    pub fn negative_prefix(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.milliseconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "milliseconds(_:)"))]
-    pub fn milliseconds(platform: Platform, ms: isize) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = ms;
-        platform.never()
+    /// Sets `Foundation.NumberFormatter.negativePrefix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativePrefix", set))]
+    pub fn set_negative_prefix(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.microseconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "microseconds(_:)"))]
-    pub fn microseconds(platform: Platform, us: isize) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = us;
-        platform.never()
-    }
-}
-
-impl OperationQueueSchedulerTimeTypeStride {
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.nanoseconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "nanoseconds(_:)"))]
-    pub fn nanoseconds(platform: Platform, ns: isize) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = ns;
-        platform.never()
-    }
-}
-
-/// `Foundation.OutputStream`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.OutputStream"))]
-pub struct OutputStream {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for OutputStream {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.NumberFormatter.negativeSuffix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativeSuffix"))]
+    pub fn negative_suffix(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
-impl OutputStream {
-    /// The value as a `Foundation.Stream`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_stream(&self) -> Stream {
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.negativeSuffix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativeSuffix", set))]
+    pub fn set_negative_suffix(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `Foundation.NumberFormatter.currencyCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencyCode"))]
+    pub fn currency_code(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.OutputStream`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<OutputStream> {
-        let _ = object;
-        None
+    /// Sets `Foundation.NumberFormatter.currencyCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencyCode", set))]
+    pub fn set_currency_code(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &OutputStream) -> bool {
-        let _ = other;
+    /// `Foundation.NumberFormatter.currencySymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencySymbol"))]
+    pub fn currency_symbol(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.currencySymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencySymbol", set))]
+    pub fn set_currency_symbol(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.internationalCurrencySymbol`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "internationalCurrencySymbol")
+    )]
+    pub fn international_currency_symbol(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.internationalCurrencySymbol`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "internationalCurrencySymbol", set)
+    )]
+    pub fn set_international_currency_symbol(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.percentSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentSymbol"))]
+    pub fn percent_symbol(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.percentSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentSymbol", set))]
+    pub fn set_percent_symbol(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.perMillSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "perMillSymbol"))]
+    pub fn per_mill_symbol(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
-impl OutputStream {
-    /// `Foundation.OutputStream.hasSpaceAvailable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasSpaceAvailable"))]
-    pub fn has_space_available(&self) -> bool {
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.perMillSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "perMillSymbol", set))]
+    pub fn set_per_mill_symbol(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.OutputStream.init(url:append:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(url:append:)"))]
-    pub fn with_url_append(
-        platform: Platform,
-        url: &Url,
-        should_append: bool,
-    ) -> Option<OutputStream> {
-        let _ = (url, should_append);
-        platform.never()
+    /// `Foundation.NumberFormatter.minusSign`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minusSign"))]
+    pub fn minus_sign(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `Foundation.OutputStream.init(toFileAtPath:append:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(toFileAtPath:append:)"))]
-    pub fn with_to_file_at_path_append(
-        platform: Platform,
-        path: &str,
-        should_append: bool,
-    ) -> Option<OutputStream> {
-        let _ = (path, should_append);
-        platform.never()
+    /// Sets `Foundation.NumberFormatter.minusSign`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minusSign", set))]
+    pub fn set_minus_sign(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.OutputStream.toMemory()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "toMemory()"))]
-    pub fn to_memory(platform: Platform) -> OutputStream {
-        platform.never()
+    /// `Foundation.NumberFormatter.plusSign`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "plusSign"))]
+    pub fn plus_sign(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `Foundation.OutputStream.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> OutputStream {
-        platform.never()
+    /// Sets `Foundation.NumberFormatter.plusSign`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "plusSign", set))]
+    pub fn set_plus_sign(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `Foundation.PersonNameComponents`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.PersonNameComponents")
-)]
-pub struct PersonNameComponents {
-    pub(crate) absent: Absent,
-}
+    /// `Foundation.NumberFormatter.exponentSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exponentSymbol"))]
+    pub fn exponent_symbol(&self) -> Option<String> {
+        match self.absent {}
+    }
 
-impl Clone for PersonNameComponents {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Sets `Foundation.NumberFormatter.exponentSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exponentSymbol", set))]
+    pub fn set_exponent_symbol(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.groupingSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingSize"))]
+    pub fn grouping_size(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.groupingSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingSize", set))]
+    pub fn set_grouping_size(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.secondaryGroupingSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryGroupingSize"))]
+    pub fn secondary_grouping_size(&self) -> isize {
         match self.absent {}
     }
 }

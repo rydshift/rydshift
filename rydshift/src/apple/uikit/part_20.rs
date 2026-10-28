@@ -3,50 +3,167 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsLayoutManagerGlyphProperty {
-    /// `UIKit.NSLayoutManager.GlyphProperty.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: isize) -> NsLayoutManagerGlyphProperty {
-        let _ = raw_value;
-        platform.never()
+impl NsLayoutManager {
+    /// `UIKit.NSLayoutManager.glyph(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "glyph(at:)"))]
+    pub fn glyph(&self, glyph_index: isize) -> u16 {
+        let _ = glyph_index;
+        match self.absent {}
     }
 
-    /// `UIKit.NSLayoutManager.GlyphProperty.null`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "null"))]
-    pub fn null(platform: Platform) -> NsLayoutManagerGlyphProperty {
+    /// `UIKit.NSLayoutManager.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSLayoutManager.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
+}
+
+/// `UIKit.NSLayoutManager.ControlCharacterAction`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.NSLayoutManager.ControlCharacterAction", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsLayoutManagerControlCharacterAction(pub isize);
+
+impl std::ops::BitOr for NsLayoutManagerControlCharacterAction {
+    type Output = NsLayoutManagerControlCharacterAction;
+
+    fn bitor(
+        self,
+        other: NsLayoutManagerControlCharacterAction,
+    ) -> NsLayoutManagerControlCharacterAction {
+        NsLayoutManagerControlCharacterAction(self.0 | other.0)
+    }
+}
+
+impl NsLayoutManagerControlCharacterAction {
+    /// `UIKit.NSLayoutManager.ControlCharacterAction.zeroAdvancement`.
+    pub const ZERO_ADVANCEMENT: NsLayoutManagerControlCharacterAction =
+        NsLayoutManagerControlCharacterAction(1);
+
+    /// `UIKit.NSLayoutManager.ControlCharacterAction.whitespace`.
+    pub const WHITESPACE: NsLayoutManagerControlCharacterAction =
+        NsLayoutManagerControlCharacterAction(2);
+
+    /// `UIKit.NSLayoutManager.ControlCharacterAction.horizontalTab`.
+    pub const HORIZONTAL_TAB: NsLayoutManagerControlCharacterAction =
+        NsLayoutManagerControlCharacterAction(4);
+
+    /// `UIKit.NSLayoutManager.ControlCharacterAction.lineBreak`.
+    pub const LINE_BREAK: NsLayoutManagerControlCharacterAction =
+        NsLayoutManagerControlCharacterAction(8);
+
+    /// `UIKit.NSLayoutManager.ControlCharacterAction.paragraphBreak`.
+    pub const PARAGRAPH_BREAK: NsLayoutManagerControlCharacterAction =
+        NsLayoutManagerControlCharacterAction(16);
+
+    /// `UIKit.NSLayoutManager.ControlCharacterAction.containerBreak`.
+    pub const CONTAINER_BREAK: NsLayoutManagerControlCharacterAction =
+        NsLayoutManagerControlCharacterAction(32);
+}
+
+/// `any UIKit.NSLayoutManagerDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.NSLayoutManagerDelegate")
+)]
+pub struct AnyNsLayoutManagerDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsLayoutManagerDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsLayoutManagerDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsLayoutManagerDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsLayoutManagerDelegate {
+    /// An object that conforms to `UIKit.NSLayoutManagerDelegate` by `value`'s impl of `NsLayoutManagerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsLayoutManagerDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsLayoutManagerDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `UIKit.NSLayoutManagerDelegate`, which a type conforms to through an adapter: `AnyNsLayoutManagerDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.NSLayoutManagerDelegate")
+)]
+pub trait NsLayoutManagerDelegate: Sized + 'static {}
+
+/// `UIKit.NSLayoutManager.GlyphProperty`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.NSLayoutManager.GlyphProperty", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsLayoutManagerGlyphProperty(pub isize);
+
+impl std::ops::BitOr for NsLayoutManagerGlyphProperty {
+    type Output = NsLayoutManagerGlyphProperty;
+
+    fn bitor(self, other: NsLayoutManagerGlyphProperty) -> NsLayoutManagerGlyphProperty {
+        NsLayoutManagerGlyphProperty(self.0 | other.0)
+    }
+}
+
+impl NsLayoutManagerGlyphProperty {
+    /// `UIKit.NSLayoutManager.GlyphProperty.null`.
+    pub const NULL: NsLayoutManagerGlyphProperty = NsLayoutManagerGlyphProperty(1);
 
     /// `UIKit.NSLayoutManager.GlyphProperty.controlCharacter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "controlCharacter"))]
-    pub fn control_character(platform: Platform) -> NsLayoutManagerGlyphProperty {
-        platform.never()
-    }
+    pub const CONTROL_CHARACTER: NsLayoutManagerGlyphProperty = NsLayoutManagerGlyphProperty(2);
 
     /// `UIKit.NSLayoutManager.GlyphProperty.elastic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "elastic"))]
-    pub fn elastic(platform: Platform) -> NsLayoutManagerGlyphProperty {
-        platform.never()
-    }
+    pub const ELASTIC: NsLayoutManagerGlyphProperty = NsLayoutManagerGlyphProperty(4);
 
     /// `UIKit.NSLayoutManager.GlyphProperty.nonBaseCharacter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nonBaseCharacter"))]
-    pub fn non_base_character(platform: Platform) -> NsLayoutManagerGlyphProperty {
-        platform.never()
-    }
+    pub const NON_BASE_CHARACTER: NsLayoutManagerGlyphProperty = NsLayoutManagerGlyphProperty(8);
 }
 
 /// `UIKit.NSLayoutManager.TextLayoutOrientation`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.NSLayoutManager.TextLayoutOrientation")
+    rydshift_tool::apple(raw = "UIKit.NSLayoutManager.TextLayoutOrientation")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsLayoutManagerTextLayoutOrientation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "horizontal"))]
-    Horizontal,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "vertical"))]
-    Vertical,
+pub struct NsLayoutManagerTextLayoutOrientation(pub isize);
+
+impl NsLayoutManagerTextLayoutOrientation {
+    /// `UIKit.NSLayoutManager.TextLayoutOrientation.horizontal`.
+    pub const HORIZONTAL: NsLayoutManagerTextLayoutOrientation =
+        NsLayoutManagerTextLayoutOrientation(0);
+
+    /// `UIKit.NSLayoutManager.TextLayoutOrientation.vertical`.
+    pub const VERTICAL: NsLayoutManagerTextLayoutOrientation =
+        NsLayoutManagerTextLayoutOrientation(1);
 }
 
 /// `UIKit.NSLayoutXAxisAnchor`.
@@ -74,155 +191,5 @@ impl NsLayoutXAxisAnchor {
     pub fn identical(&self, other: &NsLayoutXAxisAnchor) -> bool {
         let _ = other;
         match self.absent {}
-    }
-}
-
-impl NsLayoutXAxisAnchor {
-    /// `UIKit.NSLayoutXAxisAnchor.anchorWithOffset(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "anchorWithOffset(to:)"))]
-    pub fn anchor_with_offset(&self, other_anchor: &NsLayoutXAxisAnchor) -> NsLayoutDimension {
-        let _ = other_anchor;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutXAxisAnchor.constraint(equalToSystemSpacingAfter:multiplier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "constraint(equalToSystemSpacingAfter:multiplier:)")
-    )]
-    pub fn constraint_equal_to_system_spacing_after_multiplier(
-        &self,
-        anchor: &NsLayoutXAxisAnchor,
-        multiplier: f64,
-    ) -> NsLayoutConstraint {
-        let _ = (anchor, multiplier);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutXAxisAnchor.constraint(greaterThanOrEqualToSystemSpacingAfter:multiplier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "constraint(greaterThanOrEqualToSystemSpacingAfter:multiplier:)"
-        )
-    )]
-    pub fn constraint_greater_than_or_equal_to_system_spacing_after_multiplier(
-        &self,
-        anchor: &NsLayoutXAxisAnchor,
-        multiplier: f64,
-    ) -> NsLayoutConstraint {
-        let _ = (anchor, multiplier);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutXAxisAnchor.constraint(lessThanOrEqualToSystemSpacingAfter:multiplier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "constraint(lessThanOrEqualToSystemSpacingAfter:multiplier:)"
-        )
-    )]
-    pub fn constraint_less_than_or_equal_to_system_spacing_after_multiplier(
-        &self,
-        anchor: &NsLayoutXAxisAnchor,
-        multiplier: f64,
-    ) -> NsLayoutConstraint {
-        let _ = (anchor, multiplier);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutXAxisAnchor.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsLayoutXAxisAnchor {
-        main.never()
-    }
-}
-
-/// `UIKit.NSLayoutYAxisAnchor`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.NSLayoutYAxisAnchor", main_actor)
-)]
-pub struct NsLayoutYAxisAnchor {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsLayoutYAxisAnchor {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsLayoutYAxisAnchor {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsLayoutYAxisAnchor) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsLayoutYAxisAnchor {
-    /// `UIKit.NSLayoutYAxisAnchor.anchorWithOffset(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "anchorWithOffset(to:)"))]
-    pub fn anchor_with_offset(&self, other_anchor: &NsLayoutYAxisAnchor) -> NsLayoutDimension {
-        let _ = other_anchor;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutYAxisAnchor.constraint(equalToSystemSpacingBelow:multiplier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "constraint(equalToSystemSpacingBelow:multiplier:)")
-    )]
-    pub fn constraint_equal_to_system_spacing_below_multiplier(
-        &self,
-        anchor: &NsLayoutYAxisAnchor,
-        multiplier: f64,
-    ) -> NsLayoutConstraint {
-        let _ = (anchor, multiplier);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutYAxisAnchor.constraint(greaterThanOrEqualToSystemSpacingBelow:multiplier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "constraint(greaterThanOrEqualToSystemSpacingBelow:multiplier:)"
-        )
-    )]
-    pub fn constraint_greater_than_or_equal_to_system_spacing_below_multiplier(
-        &self,
-        anchor: &NsLayoutYAxisAnchor,
-        multiplier: f64,
-    ) -> NsLayoutConstraint {
-        let _ = (anchor, multiplier);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutYAxisAnchor.constraint(lessThanOrEqualToSystemSpacingBelow:multiplier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "constraint(lessThanOrEqualToSystemSpacingBelow:multiplier:)"
-        )
-    )]
-    pub fn constraint_less_than_or_equal_to_system_spacing_below_multiplier(
-        &self,
-        anchor: &NsLayoutYAxisAnchor,
-        multiplier: f64,
-    ) -> NsLayoutConstraint {
-        let _ = (anchor, multiplier);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSLayoutYAxisAnchor.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsLayoutYAxisAnchor {
-        main.never()
     }
 }

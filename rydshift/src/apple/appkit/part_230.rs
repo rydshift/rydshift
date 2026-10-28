@@ -3,172 +3,163 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMenu {
-    /// `AppKit.NSMenu.setAccessibilityMaxValue(_:)`.
+impl NsLayoutManager {
+    /// `AppKit.NSLayoutManager.textContainerChangedTextView(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMaxValue(_:)")
+        rydshift_tool::apple(method = "textContainerChangedTextView(_:)")
     )]
-    pub fn set_accessibility_max_value(&self, accessibility_max_value: Option<&NsObject>) {
-        let _ = accessibility_max_value;
+    pub fn text_container_changed_text_view(&self, container: &NsTextContainer) {
+        let _ = container;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityLinkedUIElements(_:)`.
+    /// `AppKit.NSLayoutManager.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsLayoutManagerDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLayoutManager.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsLayoutManagerDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.showsInvisibleCharacters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsInvisibleCharacters"))]
+    pub fn shows_invisible_characters(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLayoutManager.showsInvisibleCharacters`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityLinkedUIElements(_:)")
+        rydshift_tool::apple(property = "showsInvisibleCharacters", set)
     )]
-    pub fn set_accessibility_linked_ui_elements(
-        &self,
-        accessibility_linked_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_linked_ui_elements;
+    pub fn set_shows_invisible_characters(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindow(_:)"))]
-    pub fn set_accessibility_window(&self, accessibility_window: Option<&NsObject>) {
-        let _ = accessibility_window;
+    /// `AppKit.NSLayoutManager.showsControlCharacters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsControlCharacters"))]
+    pub fn shows_control_characters(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.accessibilityIdentifier()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityIdentifier()"))]
-    pub fn accessibility_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityIdentifier(_:)`.
+    /// Sets `AppKit.NSLayoutManager.showsControlCharacters`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityIdentifier(_:)")
+        rydshift_tool::apple(property = "showsControlCharacters", set)
     )]
-    pub fn set_accessibility_identifier(&self, accessibility_identifier: Option<&str>) {
-        let _ = accessibility_identifier;
+    pub fn set_shows_control_characters(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.accessibilityHelp()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityHelp()"))]
-    pub fn accessibility_help(&self) -> Option<String> {
+    /// `AppKit.NSLayoutManager.usesDefaultHyphenation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesDefaultHyphenation"))]
+    pub fn uses_default_hyphenation(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityHelp(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHelp(_:)"))]
-    pub fn set_accessibility_help(&self, accessibility_help: Option<&str>) {
-        let _ = accessibility_help;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityFilename()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFilename()"))]
-    pub fn accessibility_filename(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityFilename(_:)`.
+    /// Sets `AppKit.NSLayoutManager.usesDefaultHyphenation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityFilename(_:)")
+        rydshift_tool::apple(property = "usesDefaultHyphenation", set)
     )]
-    pub fn set_accessibility_filename(&self, accessibility_filename: Option<&str>) {
-        let _ = accessibility_filename;
+    pub fn set_uses_default_hyphenation(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.isAccessibilityExpanded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityExpanded()"))]
-    pub fn is_accessibility_expanded(&self) -> bool {
+    /// `AppKit.NSLayoutManager.usesFontLeading`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontLeading"))]
+    pub fn uses_font_leading(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsMenu {
-    /// `AppKit.NSMenu.setAccessibilityExpanded(_:)`.
+impl NsLayoutManager {
+    /// Sets `AppKit.NSLayoutManager.usesFontLeading`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontLeading", set))]
+    pub fn set_uses_font_leading(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.allowsNonContiguousLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsNonContiguousLayout"))]
+    pub fn allows_non_contiguous_layout(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLayoutManager.allowsNonContiguousLayout`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityExpanded(_:)")
+        rydshift_tool::apple(property = "allowsNonContiguousLayout", set)
     )]
-    pub fn set_accessibility_expanded(&self, accessibility_expanded: bool) {
-        let _ = accessibility_expanded;
+    pub fn set_allows_non_contiguous_layout(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.isAccessibilityEdited()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityEdited()"))]
-    pub fn is_accessibility_edited(&self) -> bool {
+    /// `AppKit.NSLayoutManager.hasNonContiguousLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasNonContiguousLayout"))]
+    pub fn has_non_contiguous_layout(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityEdited(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityEdited(_:)"))]
-    pub fn set_accessibility_edited(&self, accessibility_edited: bool) {
-        let _ = accessibility_edited;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.isAccessibilityEnabled()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityEnabled()"))]
-    pub fn is_accessibility_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityEnabled(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityEnabled(_:)"))]
-    pub fn set_accessibility_enabled(&self, accessibility_enabled: bool) {
-        let _ = accessibility_enabled;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityChildren(_:)`.
+    /// `AppKit.NSLayoutManager.limitsLayoutForSuspiciousContents`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityChildren(_:)")
+        rydshift_tool::apple(property = "limitsLayoutForSuspiciousContents")
     )]
-    pub fn set_accessibility_children(&self, accessibility_children: Option<&[&NsObject]>) {
-        let _ = accessibility_children;
+    pub fn limits_layout_for_suspicious_contents(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityClearButton(_:)`.
+    /// Sets `AppKit.NSLayoutManager.limitsLayoutForSuspiciousContents`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityClearButton(_:)")
+        rydshift_tool::apple(property = "limitsLayoutForSuspiciousContents", set)
     )]
-    pub fn set_accessibility_clear_button(&self, accessibility_clear_button: Option<&NsObject>) {
-        let _ = accessibility_clear_button;
+    pub fn set_limits_layout_for_suspicious_contents(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityCancelButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCancelButton(_:)")
-    )]
-    pub fn set_accessibility_cancel_button(&self, accessibility_cancel_button: Option<&NsObject>) {
-        let _ = accessibility_cancel_button;
+    /// `AppKit.NSLayoutManager.backgroundLayoutEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundLayoutEnabled"))]
+    pub fn background_layout_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.isAccessibilityProtectedContent()`.
+    /// Sets `AppKit.NSLayoutManager.backgroundLayoutEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "isAccessibilityProtectedContent()")
+        rydshift_tool::apple(property = "backgroundLayoutEnabled", set)
     )]
-    pub fn is_accessibility_protected_content(&self) -> bool {
+    pub fn set_background_layout_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityProtectedContent(_:)`.
+    /// `AppKit.NSLayoutManager.defaultAttachmentScaling`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultAttachmentScaling"))]
+    pub fn default_attachment_scaling(&self) -> NsImageScaling {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLayoutManager.defaultAttachmentScaling`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityProtectedContent(_:)")
+        rydshift_tool::apple(property = "defaultAttachmentScaling", set)
     )]
-    pub fn set_accessibility_protected_content(&self, accessibility_protected_content: bool) {
-        let _ = accessibility_protected_content;
+    pub fn set_default_attachment_scaling(&self, value: NsImageScaling) {
+        let _ = value;
         match self.absent {}
     }
 }

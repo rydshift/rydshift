@@ -3,180 +3,225 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextView {
-    /// `AppKit.NSTextView.rulerView(_:shouldMove:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldMove:)"))]
-    pub fn ruler_view_should_move(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
-        let _ = (ruler, marker);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.rulerView(_:shouldAdd:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldAdd:)"))]
-    pub fn ruler_view_should_add(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
-        let _ = (ruler, marker);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.rulerView(_:willMove:toLocation:)`.
+impl NsText {
+    /// Sets `AppKit.NSText.isVerticallyResizable`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "rulerView(_:willMove:toLocation:)")
+        rydshift_tool::apple(property = "isVerticallyResizable", set)
     )]
-    pub fn ruler_view_will_move_to_location(
-        &self,
-        ruler: &NsRulerView,
-        marker: &NsRulerMarker,
-        location: f64,
-    ) -> f64 {
-        let _ = (ruler, marker, location);
+    pub fn set_is_vertically_resizable(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.rulerView(_:shouldRemove:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldRemove:)"))]
-    pub fn ruler_view_should_remove(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
-        let _ = (ruler, marker);
+    /// `AppKit.NSText.sizeToFit()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
+    pub fn size_to_fit(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.rulerView(_:willAdd:atLocation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "rulerView(_:willAdd:atLocation:)")
-    )]
-    pub fn ruler_view_will_add_at_location(
-        &self,
-        ruler: &NsRulerView,
-        marker: &NsRulerMarker,
-        location: f64,
-    ) -> f64 {
-        let _ = (ruler, marker, location);
+    /// `AppKit.NSText.copy(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "copy(_:)"))]
+    pub fn copy(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.rulerView(_:handleMouseDownWith:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "rulerView(_:handleMouseDownWith:)")
-    )]
-    pub fn ruler_view_handle_mouse_down_with(&self, ruler: &NsRulerView, event: &NsEvent) {
-        let _ = (ruler, event);
+    /// `AppKit.NSText.copyFont(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "copyFont(_:)"))]
+    pub fn copy_font(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.setNeedsDisplay(_:avoidAdditionalLayout:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNeedsDisplay(_:avoidAdditionalLayout:)")
-    )]
-    pub fn set_needs_display(&self, rect: CgRect, flag: bool) {
-        let _ = (rect, flag);
+    /// `AppKit.NSText.copyRuler(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "copyRuler(_:)"))]
+    pub fn copy_ruler(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.shouldDrawInsertionPoint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldDrawInsertionPoint"))]
-    pub fn should_draw_insertion_point(&self) -> bool {
+    /// `AppKit.NSText.cut(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cut(_:)"))]
+    pub fn cut(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.drawInsertionPoint(in:color:turnedOn:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "drawInsertionPoint(in:color:turnedOn:)")
-    )]
-    pub fn draw_insertion_point(&self, rect: CgRect, color: &NsColor, flag: bool) {
-        let _ = (rect, color, flag);
+    /// `AppKit.NSText.delete(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "delete(_:)"))]
+    pub fn delete(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.drawBackground(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawBackground(in:)"))]
-    pub fn draw_background(&self, rect: CgRect) {
-        let _ = rect;
+    /// `AppKit.NSText.paste(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "paste(_:)"))]
+    pub fn paste(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.pasteFont(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteFont(_:)"))]
+    pub fn paste_font(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.pasteRuler(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteRuler(_:)"))]
+    pub fn paste_ruler(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
 
-impl NsTextView {
-    /// `AppKit.NSTextView.updateRuler()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateRuler()"))]
-    pub fn update_ruler(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.updateFontPanel()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFontPanel()"))]
-    pub fn update_font_panel(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.updateDragTypeRegistration()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "updateDragTypeRegistration()")
-    )]
-    pub fn update_drag_type_registration(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.selectionRange(forProposedRange:granularity:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "selectionRange(forProposedRange:granularity:)")
-    )]
-    pub fn selection_range(
-        &self,
-        proposed_char_range: NsRange,
-        granularity: NsSelectionGranularity,
-    ) -> NsRange {
-        let _ = (proposed_char_range, granularity);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.clicked(onLink:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clicked(onLink:at:)"))]
-    pub fn clicked(&self, link: &NsObject, char_index: isize) {
-        let _ = (link, char_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.startSpeaking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startSpeaking(_:)"))]
-    pub fn start_speaking(&self, sender: Option<&NsObject>) {
+impl NsText {
+    /// `AppKit.NSText.selectAll(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
+    pub fn select_all(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.stopSpeaking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopSpeaking(_:)"))]
-    pub fn stop_speaking(&self, sender: Option<&NsObject>) {
+    /// `AppKit.NSText.changeFont(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "changeFont(_:)"))]
+    pub fn change_font(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.setLayoutOrientation(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setLayoutOrientation(_:)"))]
-    pub fn set_layout_orientation(&self, orientation: NsLayoutManagerTextLayoutOrientation) {
-        let _ = orientation;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.changeLayoutOrientation(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "changeLayoutOrientation(_:)"))]
-    pub fn change_layout_orientation(&self, sender: Option<&NsObject>) {
+    /// `AppKit.NSText.alignLeft(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "alignLeft(_:)"))]
+    pub fn align_left(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.characterIndexForInsertion(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "characterIndexForInsertion(at:)")
-    )]
-    pub fn character_index_for_insertion(&self, point: CgPoint) -> isize {
-        let _ = point;
+    /// `AppKit.NSText.alignRight(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "alignRight(_:)"))]
+    pub fn align_right(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.alignCenter(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "alignCenter(_:)"))]
+    pub fn align_center(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.subscript(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "subscript(_:)"))]
+    pub fn subscript(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.superscript(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "superscript(_:)"))]
+    pub fn superscript(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.underline(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "underline(_:)"))]
+    pub fn underline(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.unscript(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unscript(_:)"))]
+    pub fn unscript(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.showGuessPanel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showGuessPanel(_:)"))]
+    pub fn show_guess_panel(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
+
+impl NsText {
+    /// `AppKit.NSText.checkSpelling(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "checkSpelling(_:)"))]
+    pub fn check_spelling(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.toggleRuler(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleRuler(_:)"))]
+    pub fn toggle_ruler(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.didBeginEditingNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didBeginEditingNotification")
+    )]
+    pub fn did_begin_editing_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSText.didEndEditingNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didEndEditingNotification")
+    )]
+    pub fn did_end_editing_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSText.didChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeNotification")
+    )]
+    pub fn did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSText.movementUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "movementUserInfoKey")
+    )]
+    pub fn movement_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `AppKit.NSText.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsText {
+        main.never()
+    }
+
+    /// `AppKit.NSText.changeSpelling(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "changeSpelling(_:)"))]
+    pub fn change_spelling(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.ignoreSpelling(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ignoreSpelling(_:)"))]
+    pub fn ignore_spelling(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSTextAlignment`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSTextAlignment"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextAlignment(pub isize);

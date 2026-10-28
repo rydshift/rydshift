@@ -3,131 +3,125 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSearchBar {
-    /// `UIKit.UISearchBar.textContentType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType"))]
-    pub fn text_content_type(&self) -> Option<UiTextContentType> {
+impl UiPickerView {
+    /// `UIKit.UIPickerView.dataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource"))]
+    pub fn data_source(&self) -> Option<AnyUiPickerViewDataSource> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.textContentType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType", set))]
-    pub fn set_text_content_type(&self, value: Option<&UiTextContentType>) {
+    /// Sets `UIKit.UIPickerView.dataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource", set))]
+    pub fn set_data_source(&self, value: Option<&AnyUiPickerViewDataSource>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.passwordRules`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules"))]
-    pub fn password_rules(&self) -> Option<UiTextInputPasswordRules> {
+    /// `UIKit.UIPickerView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiPickerViewDelegate> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.passwordRules`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules", set))]
-    pub fn set_password_rules(&self, value: Option<&UiTextInputPasswordRules>) {
+    /// Sets `UIKit.UIPickerView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiPickerViewDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.writingToolsBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior"))]
-    pub fn writing_tools_behavior(&self) -> UiWritingToolsBehavior {
+    /// `UIKit.UIPickerView.numberOfComponents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfComponents"))]
+    pub fn number_of_components(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.writingToolsBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior", set))]
-    pub fn set_writing_tools_behavior(&self, value: UiWritingToolsBehavior) {
-        let _ = value;
+    /// `UIKit.UIPickerView.numberOfRows(inComponent:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "numberOfRows(inComponent:)"))]
+    pub fn number_of_rows(&self, component: isize) -> isize {
+        let _ = component;
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.allowedWritingToolsResultOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowedWritingToolsResultOptions")
-    )]
-    pub fn allowed_writing_tools_result_options(&self) -> UiWritingToolsResultOptions {
+    /// `UIKit.UIPickerView.rowSize(forComponent:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rowSize(forComponent:)"))]
+    pub fn row_size(&self, component: isize) -> CgSize {
+        let _ = component;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.allowedWritingToolsResultOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowedWritingToolsResultOptions", set)
-    )]
-    pub fn set_allowed_writing_tools_result_options(&self, value: &UiWritingToolsResultOptions) {
-        let _ = value;
+    /// `UIKit.UIPickerView.view(forRow:forComponent:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "view(forRow:forComponent:)"))]
+    pub fn view(&self, row: isize, component: isize) -> Option<UiView> {
+        let _ = (row, component);
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.allowsNumberPadPopover`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "allowsNumberPadPopover",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn allows_number_pad_popover(&self, since: SinceIos26_0Catalyst26_0) -> bool {
-        let _ = since;
+    /// `UIKit.UIPickerView.reloadAllComponents()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadAllComponents()"))]
+    pub fn reload_all_components(&self) {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.allowsNumberPadPopover`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "allowsNumberPadPopover",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_allows_number_pad_popover(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
-        let _ = (since, value);
+    /// `UIKit.UIPickerView.reloadComponent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadComponent(_:)"))]
+    pub fn reload_component(&self, component: isize) {
+        let _ = component;
         match self.absent {}
     }
 }
 
-/// `UIKit.UISearchBar.Icon`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UISearchBar.Icon"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiSearchBarIcon {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "search"))]
-    Search,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "clear"))]
-    Clear,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bookmark"))]
-    Bookmark,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "resultsList"))]
-    ResultsList,
+impl UiPickerView {
+    /// `UIKit.UIPickerView.selectRow(_:inComponent:animated:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "selectRow(_:inComponent:animated:)")
+    )]
+    pub fn select_row(&self, row: isize, component: isize, animated: bool) {
+        let _ = (row, component, animated);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPickerView.selectedRow(inComponent:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectedRow(inComponent:)"))]
+    pub fn selected_row(&self, component: isize) -> isize {
+        let _ = component;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPickerView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiPickerView {
+        let _ = frame;
+        main.never()
+    }
+
+    /// `UIKit.UIPickerView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPickerView> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UIPickerView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiPickerView {
+        main.never()
+    }
 }
 
-/// `UIKit.UISearchBar.Style`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UISearchBar.Style"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiSearchBarStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "prominent"))]
-    Prominent,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "minimal"))]
-    Minimal,
-}
-
-/// `UIKit.UISearchContainerViewController`.
+/// `any UIKit.UIPickerViewAccessibilityDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UISearchContainerViewController", main_actor)
+    rydshift_tool::apple(protocol = "UIKit.UIPickerViewAccessibilityDelegate", main_actor)
 )]
-pub struct UiSearchContainerViewController {
+pub struct AnyUiPickerViewAccessibilityDelegate {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiSearchContainerViewController {
+impl Clone for AnyUiPickerViewAccessibilityDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -135,81 +129,42 @@ impl Clone for UiSearchContainerViewController {
     }
 }
 
-impl UiSearchContainerViewController {
-    /// The value as a `UIKit.UIViewController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view_controller(&self) -> UiViewController {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UISearchContainerViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiSearchContainerViewController> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiPickerViewAccessibilityDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiSearchContainerViewController) -> bool {
+    pub fn identical(&self, other: &AnyUiPickerViewAccessibilityDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiSearchContainerViewController {
-    /// `UIKit.UISearchContainerViewController.searchController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchController"))]
-    pub fn search_controller(&self) -> UiSearchController {
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchContainerViewController.init(searchController:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(searchController:)"))]
-    pub fn with_search_controller(
+impl AnyUiPickerViewAccessibilityDelegate {
+    /// An object that conforms to `UIKit.UIPickerViewAccessibilityDelegate` by `value`'s impl of `UiPickerViewAccessibilityDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiPickerViewAccessibilityDelegate>(
         main: MainThread,
-        search_controller: &UiSearchController,
-    ) -> UiSearchContainerViewController {
-        let _ = search_controller;
+        value: T,
+    ) -> AnyUiPickerViewAccessibilityDelegate {
+        let _ = value;
         main.never()
     }
+}
 
-    /// `UIKit.UISearchContainerViewController.init(nibName:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
-    pub fn with_nib_name_bundle(
-        main: MainThread,
-        nib_name_or_nil: Option<&str>,
-        nib_bundle_or_nil: Option<&Bundle>,
-    ) -> UiSearchContainerViewController {
-        let _ = (nib_name_or_nil, nib_bundle_or_nil);
-        main.never()
-    }
-
-    /// `UIKit.UISearchContainerViewController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(
-        main: MainThread,
-        coder: &NsCoder,
-    ) -> Option<UiSearchContainerViewController> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UISearchContainerViewController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSearchContainerViewController {
-        main.never()
-    }
+/// `UIKit.UIPickerViewAccessibilityDelegate`, which a type conforms to through an adapter: `AnyUiPickerViewAccessibilityDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UIPickerViewAccessibilityDelegate")
+)]
+pub trait UiPickerViewAccessibilityDelegate: Sized + 'static {
+    optional_requirement!("pickerView(_:accessibilityAttributedHintForComponent:)" fn picker_view_accessibility_attributed_hint_for_component(&self, main: MainThread, picker_view: UiPickerView, component: isize) -> Option<NsAttributedString>);
+    optional_requirement!("pickerView(_:accessibilityAttributedLabelForComponent:)" fn picker_view_accessibility_attributed_label_for_component(&self, main: MainThread, picker_view: UiPickerView, component: isize) -> Option<NsAttributedString>);
+    optional_requirement!("pickerView(_:accessibilityAttributedUserInputLabelsForComponent:)" fn picker_view_accessibility_attributed_user_input_labels_for_component(&self, main: MainThread, picker_view: UiPickerView, component: isize) -> Vec<NsAttributedString>);
+    optional_requirement!("pickerView(_:accessibilityHintForComponent:)" fn picker_view_accessibility_hint_for_component(&self, main: MainThread, picker_view: UiPickerView, component: isize) -> Option<String>);
+    optional_requirement!("pickerView(_:accessibilityLabelForComponent:)" fn picker_view_accessibility_label_for_component(&self, main: MainThread, picker_view: UiPickerView, component: isize) -> Option<String>);
+    optional_requirement!("pickerView(_:accessibilityUserInputLabelsForComponent:)" fn picker_view_accessibility_user_input_labels_for_component(&self, main: MainThread, picker_view: UiPickerView, component: isize) -> Vec<String>);
+    optional_requirement!("pickerView(_:attributedTitleForRow:forComponent:)" fn picker_view_attributed_title_for_row_for_component(&self, main: MainThread, picker_view: UiPickerView, row: isize, component: isize) -> Option<NsAttributedString>);
+    optional_requirement!("pickerView(_:didSelectRow:inComponent:)" fn picker_view_did_select_row_in_component(&self, main: MainThread, picker_view: UiPickerView, row: isize, component: isize));
+    optional_requirement!("pickerView(_:titleForRow:forComponent:)" fn picker_view_title_for_row_for_component(&self, main: MainThread, picker_view: UiPickerView, row: isize, component: isize) -> Option<String>);
+    optional_requirement!("pickerView(_:viewForRow:forComponent:reusing:)" fn picker_view_view_for_row_for_component_reusing(&self, main: MainThread, picker_view: UiPickerView, row: isize, component: isize, view: Option<UiView>) -> UiView);
 }

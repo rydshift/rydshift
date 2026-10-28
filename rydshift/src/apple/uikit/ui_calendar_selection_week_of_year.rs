@@ -70,6 +70,84 @@ impl UiCalendarSelectionWeekOfYear {
         let _ = (selected_week_of_year, animated);
         match self.absent {}
     }
+
+    /// `UIKit.UICalendarSelectionWeekOfYear.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiCalendarSelectionWeekOfYearDelegate> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UICalendarSelectionWeekOfYear.init(delegate:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(delegate:)"))]
+    pub fn with_delegate(
+        main: MainThread,
+        delegate: Option<&AnyUiCalendarSelectionWeekOfYearDelegate>,
+    ) -> UiCalendarSelectionWeekOfYear {
+        let _ = delegate;
+        main.never()
+    }
+}
+
+/// `any UIKit.UICalendarSelectionWeekOfYearDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UICalendarSelectionWeekOfYearDelegate", main_actor)
+)]
+pub struct AnyUiCalendarSelectionWeekOfYearDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiCalendarSelectionWeekOfYearDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiCalendarSelectionWeekOfYearDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiCalendarSelectionWeekOfYearDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiCalendarSelectionWeekOfYearDelegate {
+    /// An object that conforms to `UIKit.UICalendarSelectionWeekOfYearDelegate` by `value`'s impl of `UiCalendarSelectionWeekOfYearDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiCalendarSelectionWeekOfYearDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiCalendarSelectionWeekOfYearDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `UIKit.UICalendarSelectionWeekOfYearDelegate`, which a type conforms to through an adapter: `AnyUiCalendarSelectionWeekOfYearDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UICalendarSelectionWeekOfYearDelegate")
+)]
+pub trait UiCalendarSelectionWeekOfYearDelegate: Sized + 'static {
+    optional_requirement!("week(ofYearSelection:canSelectWeekOfYear:)" fn week_of_year_selection_can_select_week_of_year(&self, main: MainThread, selection: UiCalendarSelectionWeekOfYear, week_of_year_components: Option<DateComponents>) -> bool);
+
+    /// `UIKit.UICalendarSelectionWeekOfYearDelegate.week(ofYearSelection:didSelectWeekOfYear:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "week(ofYearSelection:didSelectWeekOfYear:)")
+    )]
+    fn week_of_year_selection_did_select_week_of_year(
+        &self,
+        main: MainThread,
+        selection: UiCalendarSelectionWeekOfYear,
+        week_of_year_components: Option<DateComponents>,
+    );
 }
 
 /// `UIKit.UICalendarView`.
@@ -121,73 +199,6 @@ impl UiCalendarView {
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
     pub fn identical(&self, other: &UiCalendarView) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiCalendarView {
-    /// `UIKit.UICalendarView.selectionBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionBehavior"))]
-    pub fn selection_behavior(&self) -> Option<UiCalendarSelection> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICalendarView.selectionBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionBehavior", set))]
-    pub fn set_selection_behavior(&self, value: Option<&UiCalendarSelection>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICalendarView.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Locale {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICalendarView.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&self, value: &Locale) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICalendarView.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
-    pub fn calendar(&self) -> Calendar {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICalendarView.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
-    pub fn set_calendar(&self, value: &Calendar) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICalendarView.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
-    pub fn time_zone(&self) -> Option<TimeZone> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICalendarView.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone", set))]
-    pub fn set_time_zone(&self, value: Option<&TimeZone>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICalendarView.fontDesign`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fontDesign"))]
-    pub fn font_design(&self) -> UiFontDescriptorSystemDesign {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICalendarView.fontDesign`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fontDesign", set))]
-    pub fn set_font_design(&self, value: &UiFontDescriptorSystemDesign) {
-        let _ = value;
         match self.absent {}
     }
 }

@@ -3,196 +3,201 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsOrderedSet {
-    /// `Foundation.NSOrderedSet.isSubset(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isSubset(of:)"))]
-    pub fn is_subset(&self, other: &NsOrderedSet) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSOrderedSet.objectEnumerator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "objectEnumerator()"))]
-    pub fn object_enumerator(&self) -> NsEnumerator {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSOrderedSet.reverseObjectEnumerator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reverseObjectEnumerator()"))]
-    pub fn reverse_object_enumerator(&self) -> NsEnumerator {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSOrderedSet.reversed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "reversed"))]
-    pub fn reversed(&self) -> NsOrderedSet {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSOrderedSet.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSOrderedSet.description(withLocale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "description(withLocale:)"))]
-    pub fn description_with_locale(&self, locale: Option<&NsObject>) -> String {
-        let _ = locale;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSOrderedSet.description(withLocale:indent:)`.
+impl NsObject {
+    /// `ObjectiveC.NSObject.didChange(_:valuesAt:forKey:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "description(withLocale:indent:)")
+        rydshift_tool::apple(method = "didChange(_:valuesAt:forKey:)")
     )]
-    pub fn description_with_locale_indent(
-        &self,
-        locale: Option<&NsObject>,
-        level: isize,
-    ) -> String {
-        let _ = (locale, level);
+    pub fn did_change(&self, change_kind: NsKeyValueChange, indexes: &IndexSet, key: &str) {
+        let _ = (change_kind, indexes, key);
         match self.absent {}
     }
 
-    /// `Foundation.NSOrderedSet.init(object:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(object:)"))]
-    pub fn with_object(platform: Platform, object: &NsObject) -> NsOrderedSet {
-        let _ = object;
+    /// `ObjectiveC.NSObject.automaticallyNotifiesObservers(forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "automaticallyNotifiesObservers(forKey:)")
+    )]
+    pub fn automatically_notifies_observers(platform: Platform, key: &str) -> bool {
+        let _ = key;
         platform.never()
     }
 
-    /// `Foundation.NSOrderedSet.init(orderedSet:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(orderedSet:)"))]
-    pub fn with_ordered_set(platform: Platform, set: &NsOrderedSet) -> NsOrderedSet {
-        let _ = set;
+    /// `ObjectiveC.NSObject.version()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "version()"))]
+    pub fn version(platform: Platform) -> isize {
         platform.never()
     }
 
-    /// `Foundation.NSOrderedSet.init(orderedSet:copyItems:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(orderedSet:copyItems:)"))]
-    pub fn with_ordered_set_copy_items(
-        platform: Platform,
-        set: &NsOrderedSet,
-        flag: bool,
-    ) -> NsOrderedSet {
-        let _ = (set, flag);
+    /// `ObjectiveC.NSObject.setVersion(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "setVersion(_:)"))]
+    pub fn set_version(platform: Platform, a_version: isize) {
+        let _ = a_version;
         platform.never()
+    }
+
+    /// `ObjectiveC.NSObject.classDescription`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "classDescription",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn class_description(&self) -> NsClassDescription {
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.attributeKeys`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "attributeKeys",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn attribute_keys(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.toOneRelationshipKeys`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "toOneRelationshipKeys",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn to_one_relationship_keys(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.toManyRelationshipKeys`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "toManyRelationshipKeys",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn to_many_relationship_keys(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.inverse(forRelationshipKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "inverse(forRelationshipKey:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn inverse(&self, relationship_key: &str) -> Option<String> {
+        let _ = relationship_key;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.objectSpecifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "objectSpecifier",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn object_specifier(&self) -> Option<NsScriptObjectSpecifier> {
+        match self.absent {}
     }
 }
 
-impl NsOrderedSet {
-    /// `Foundation.NSOrderedSet.init(orderedSet:range:copyItems:)`.
+impl NsObject {
+    /// `ObjectiveC.NSObject.indicesOfObjects(byEvaluatingObjectSpecifier:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(orderedSet:range:copyItems:)")
+        rydshift_tool::apple(
+            method = "indicesOfObjects(byEvaluatingObjectSpecifier:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
     )]
-    pub fn with_ordered_set_range_copy_items(
-        platform: Platform,
-        set: &NsOrderedSet,
-        range: NsRange,
-        flag: bool,
-    ) -> NsOrderedSet {
-        let _ = (set, range, flag);
-        platform.never()
-    }
-
-    /// `Foundation.NSOrderedSet.init(array:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(array:)"))]
-    pub fn with_array(platform: Platform, array: &[&NsObject]) -> NsOrderedSet {
-        let _ = array;
-        platform.never()
-    }
-
-    /// `Foundation.NSOrderedSet.init(array:copyItems:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(array:copyItems:)"))]
-    pub fn with_array_copy_items(
-        platform: Platform,
-        set: &[&NsObject],
-        flag: bool,
-    ) -> NsOrderedSet {
-        let _ = (set, flag);
-        platform.never()
-    }
-
-    /// `Foundation.NSOrderedSet.init(array:range:copyItems:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(array:range:copyItems:)"))]
-    pub fn with_array_range_copy_items(
-        platform: Platform,
-        set: &[&NsObject],
-        range: NsRange,
-        flag: bool,
-    ) -> NsOrderedSet {
-        let _ = (set, range, flag);
-        platform.never()
-    }
-
-    /// `Foundation.NSOrderedSet.removeObserver(_:forKeyPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "removeObserver(_:forKeyPath:)")
-    )]
-    pub fn remove_observer(&self, observer: &NsObject, key_path: &str) {
-        let _ = (observer, key_path);
+    pub fn indices_of_objects(&self, specifier: &NsScriptObjectSpecifier) -> Option<Vec<NsNumber>> {
+        let _ = specifier;
         match self.absent {}
     }
 
-    /// `Foundation.NSOrderedSet.setValue(_:forKey:)`.
+    /// `ObjectiveC.NSObject.className`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "className", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn class_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.setSharedObservers(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSharedObservers(_:)"))]
+    pub fn set_shared_observers(
+        &self,
+        shared_observers: Option<&NsKeyValueSharedObserversSnapshot>,
+    ) {
+        let _ = shared_observers;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.accessInstanceVariablesDirectly`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "accessInstanceVariablesDirectly")
+    )]
+    pub fn access_instance_variables_directly(platform: Platform) -> bool {
+        platform.never()
+    }
+
+    /// `ObjectiveC.NSObject.setValue(_:forKey:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "setValue(_:forKey:)"))]
-    pub fn set_value(&self, value: Option<&NsObject>, key: &str) {
+    pub fn set_value_for_key(&self, value: Option<&NsObject>, key: &str) {
         let _ = (value, key);
         match self.absent {}
     }
 
-    /// `Foundation.NSOrderedSet.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+    /// `ObjectiveC.NSObject.mutableArrayValue(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mutableArrayValue(forKey:)"))]
+    pub fn mutable_array_value_for_key(&self, key: &str) -> NsMutableArray {
+        let _ = key;
         match self.absent {}
     }
 
-    /// `Foundation.NSOrderedSet.supportsSecureCoding`.
+    /// `ObjectiveC.NSObject.mutableOrderedSetValue(forKey:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(method = "mutableOrderedSetValue(forKey:)")
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `Foundation.NSOrthography`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSOrthography"))]
-pub struct NsOrthography {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsOrthography {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsOrthography {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    pub fn mutable_ordered_set_value_for_key(&self, key: &str) -> NsMutableOrderedSet {
+        let _ = key;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSOrthography`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsOrthography> {
-        let _ = object;
-        None
+    /// `ObjectiveC.NSObject.mutableSetValue(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mutableSetValue(forKey:)"))]
+    pub fn mutable_set_value_for_key(&self, key: &str) -> NsMutableSet {
+        let _ = key;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsOrthography) -> bool {
-        let _ = other;
+    /// `ObjectiveC.NSObject.setValue(_:forKeyPath:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setValue(_:forKeyPath:)"))]
+    pub fn set_value_for_key_path(&self, value: Option<&NsObject>, key_path: &str) {
+        let _ = (value, key_path);
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.mutableArrayValue(forKeyPath:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "mutableArrayValue(forKeyPath:)")
+    )]
+    pub fn mutable_array_value_for_key_path(&self, key_path: &str) -> NsMutableArray {
+        let _ = key_path;
         match self.absent {}
     }
 }

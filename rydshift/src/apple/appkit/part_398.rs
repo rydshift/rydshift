@@ -3,236 +3,201 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextAttachmentCell {
-    /// `AppKit.NSTextAttachmentCell.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTextAttachmentCell {
+impl NsStackView {
+    /// `AppKit.NSStackView.removeArrangedSubview(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeArrangedSubview(_:)"))]
+    pub fn remove_arranged_subview(&self, view: &NsView) {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.detachedViews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "detachedViews"))]
+    pub fn detached_views(&self) -> Vec<NsView> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.setVisibilityPriority(_:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setVisibilityPriority(_:for:)")
+    )]
+    pub fn set_visibility_priority(&self, priority: &NsStackViewVisibilityPriority, view: &NsView) {
+        let _ = (priority, view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.visibilityPriority(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "visibilityPriority(for:)"))]
+    pub fn visibility_priority(&self, view: &NsView) -> NsStackViewVisibilityPriority {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.clippingResistancePriority(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "clippingResistancePriority(for:)")
+    )]
+    pub fn clipping_resistance_priority(
+        &self,
+        orientation: NsLayoutConstraintOrientation,
+    ) -> NsLayoutConstraintPriority {
+        let _ = orientation;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.setClippingResistancePriority(_:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setClippingResistancePriority(_:for:)")
+    )]
+    pub fn set_clipping_resistance_priority(
+        &self,
+        clipping_resistance_priority: &NsLayoutConstraintPriority,
+        orientation: NsLayoutConstraintOrientation,
+    ) {
+        let _ = (clipping_resistance_priority, orientation);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.huggingPriority(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "huggingPriority(for:)"))]
+    pub fn hugging_priority(
+        &self,
+        orientation: NsLayoutConstraintOrientation,
+    ) -> NsLayoutConstraintPriority {
+        let _ = orientation;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.setHuggingPriority(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setHuggingPriority(_:for:)"))]
+    pub fn set_hugging_priority(
+        &self,
+        hugging_priority: &NsLayoutConstraintPriority,
+        orientation: NsLayoutConstraintOrientation,
+    ) {
+        let _ = (hugging_priority, orientation);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.addView(_:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addView(_:in:)"))]
+    pub fn add_view(&self, view: &NsView, gravity: NsStackViewGravity) {
+        let _ = (view, gravity);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.insertView(_:at:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertView(_:at:in:)"))]
+    pub fn insert_view(&self, view: &NsView, index: isize, gravity: NsStackViewGravity) {
+        let _ = (view, index, gravity);
+        match self.absent {}
+    }
+}
+
+impl NsStackView {
+    /// `AppKit.NSStackView.removeView(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeView(_:)"))]
+    pub fn remove_view(&self, view: &NsView) {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.views(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "views(in:)"))]
+    pub fn views_in(&self, gravity: NsStackViewGravity) -> Vec<NsView> {
+        let _ = gravity;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.setViews(_:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setViews(_:in:)"))]
+    pub fn set_views(&self, views: &[&NsView], gravity: NsStackViewGravity) {
+        let _ = (views, gravity);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.views`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "views"))]
+    pub fn views(&self) -> Vec<NsView> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.useDefaultSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "useDefaultSpacing"))]
+    pub fn use_default_spacing(main: MainThread) -> f64 {
         main.never()
     }
 
-    /// `AppKit.NSTextAttachmentCell.init(textCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
-    pub fn with_text_cell(main: MainThread, string: &str) -> NsTextAttachmentCell {
-        let _ = string;
+    /// `AppKit.NSStackView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsStackView {
+        let _ = frame_rect;
         main.never()
     }
 
-    /// `AppKit.NSTextAttachmentCell.init(imageCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(imageCell:)"))]
-    pub fn with_image_cell(main: MainThread, image: Option<&NsImage>) -> NsTextAttachmentCell {
-        let _ = image;
-        main.never()
-    }
-
-    /// `AppKit.NSTextAttachmentCell.init(coder:)`.
+    /// `AppKit.NSStackView.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsTextAttachmentCell {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsStackView> {
         let _ = coder;
         main.never()
     }
 
-    /// `AppKit.NSTextAttachmentCell.wantsToTrackMouse()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "wantsToTrackMouse()"))]
-    pub fn wants_to_track_mouse(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextAttachmentCell.cellSize()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellSize()"))]
-    pub fn cell_size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextAttachmentCell.cellBaselineOffset()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellBaselineOffset()"))]
-    pub fn cell_baseline_offset(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextAttachmentCell.attachment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attachment"))]
-    pub fn attachment(&self) -> Option<NsTextAttachment> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextAttachmentCell.attachment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attachment", set))]
-    pub fn set_attachment(&self, value: Option<&NsTextAttachment>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextAttachmentCell.draw(withFrame:in:characterIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draw(withFrame:in:characterIndex:)")
-    )]
-    pub fn draw_with_frame_in_character_index(
-        &self,
-        cell_frame: CgRect,
-        control_view: Option<&NsView>,
-        char_index: isize,
-    ) {
-        let _ = (cell_frame, control_view, char_index);
-        match self.absent {}
+    /// `AppKit.NSStackView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsStackView {
+        main.never()
     }
 }
 
-impl NsTextAttachmentCell {
-    /// `AppKit.NSTextAttachmentCell.draw(withFrame:in:characterIndex:layoutManager:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draw(withFrame:in:characterIndex:layoutManager:)")
-    )]
-    pub fn draw_with_frame_in_character_index_layout_manager(
-        &self,
-        cell_frame: CgRect,
-        control_view: Option<&NsView>,
-        char_index: isize,
-        layout_manager: &NsLayoutManager,
-    ) {
-        let _ = (cell_frame, control_view, char_index, layout_manager);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextAttachmentCell.wantsToTrackMouse(for:in:of:atCharacterIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "wantsToTrackMouse(for:in:of:atCharacterIndex:)")
-    )]
-    pub fn wants_to_track_mouse_for_in_of_at_character_index(
-        &self,
-        the_event: &NsEvent,
-        cell_frame: CgRect,
-        control_view: Option<&NsView>,
-        char_index: isize,
-    ) -> bool {
-        let _ = (the_event, cell_frame, control_view, char_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextAttachmentCell.trackMouse(with:in:of:atCharacterIndex:untilMouseUp:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "trackMouse(with:in:of:atCharacterIndex:untilMouseUp:)")
-    )]
-    pub fn track_mouse(
-        &self,
-        the_event: &NsEvent,
-        cell_frame: CgRect,
-        control_view: Option<&NsView>,
-        char_index: isize,
-        flag: bool,
-    ) -> bool {
-        let _ = (the_event, cell_frame, control_view, char_index, flag);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextAttachmentCell.cellFrame(for:proposedLineFragment:glyphPosition:characterIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "cellFrame(for:proposedLineFragment:glyphPosition:characterIndex:)"
-        )
-    )]
-    pub fn cell_frame(
-        &self,
-        text_container: &NsTextContainer,
-        line_frag: CgRect,
-        position: CgPoint,
-        char_index: isize,
-    ) -> CgRect {
-        let _ = (text_container, line_frag, position, char_index);
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSTextAttachmentViewProvider`.
+/// `any AppKit.NSStackViewDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSTextAttachmentViewProvider")
+    rydshift_tool::apple(protocol = "AppKit.NSStackViewDelegate")
 )]
-pub struct NsTextAttachmentViewProvider {
+pub struct AnyNsStackViewDelegate {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsTextAttachmentViewProvider {
+impl Clone for AnyNsStackViewDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsTextAttachmentViewProvider {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSTextAttachmentViewProvider`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTextAttachmentViewProvider> {
-        let _ = object;
-        None
-    }
-
+impl AnyNsStackViewDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTextAttachmentViewProvider) -> bool {
+    pub fn identical(&self, other: &AnyNsStackViewDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsTextAttachmentViewProvider {
-    /// `AppKit.NSTextAttachmentViewProvider.textAttachment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAttachment"))]
-    pub fn text_attachment(&self) -> Option<NsTextAttachment> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextAttachmentViewProvider.textLayoutManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLayoutManager"))]
-    pub fn text_layout_manager(&self) -> Option<NsTextLayoutManager> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextAttachmentViewProvider.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> Option<NsView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextAttachmentViewProvider.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view", set))]
-    pub fn set_view(&self, value: Option<&NsView>) {
+impl AnyNsStackViewDelegate {
+    /// An object that conforms to `AppKit.NSStackViewDelegate` by `value`'s impl of `NsStackViewDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsStackViewDelegate>(main: MainThread, value: T) -> AnyNsStackViewDelegate {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextAttachmentViewProvider.loadView()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "loadView()"))]
-    pub fn load_view(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextAttachmentViewProvider.tracksTextAttachmentViewBounds`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "tracksTextAttachmentViewBounds")
-    )]
-    pub fn tracks_text_attachment_view_bounds(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextAttachmentViewProvider.tracksTextAttachmentViewBounds`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "tracksTextAttachmentViewBounds", set)
-    )]
-    pub fn set_tracks_text_attachment_view_bounds(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+        main.never()
     }
 }
+
+/// `AppKit.NSStackViewDelegate`, which a type conforms to through an adapter: `AnyNsStackViewDelegate::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSStackViewDelegate"))]
+pub trait NsStackViewDelegate: Sized + 'static {
+    optional_requirement!("stackView(_:didReattach:)" fn stack_view_did_reattach(&self, main: MainThread, stack_view: NsStackView, views: Vec<NsView>));
+    optional_requirement!("stackView(_:willDetach:)" fn stack_view_will_detach(&self, main: MainThread, stack_view: NsStackView, views: Vec<NsView>));
+}
+
+/// `AppKit.NSStackView.Distribution`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSStackView.Distribution")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsStackViewDistribution(pub isize);

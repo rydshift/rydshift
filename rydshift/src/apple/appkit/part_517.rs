@@ -3,200 +3,209 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsatsTypesetter {
-    /// `AppKit.NSATSTypesetter.paragraphSpacing(afterGlyphAt:withProposedLineFragmentRect:)`.
+impl NsView {
+    /// `AppKit.NSView.setAccessibilityUnits(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityUnits(_:)"))]
+    pub fn set_accessibility_units(&self, accessibility_units: NsAccessibilityUnits) {
+        let _ = accessibility_units;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.accessibilityUnitDescription()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "paragraphSpacing(afterGlyphAt:withProposedLineFragmentRect:)"
-        )
+        rydshift_tool::apple(method = "accessibilityUnitDescription()")
     )]
-    pub fn paragraph_spacing_after_glyph_at_with_proposed_line_fragment_rect(
+    pub fn accessibility_unit_description(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityUnitDescription(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityUnitDescription(_:)")
+    )]
+    pub fn set_accessibility_unit_description(&self, accessibility_unit_description: Option<&str>) {
+        let _ = accessibility_unit_description;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.accessibilityRulerMarkerType()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityRulerMarkerType()")
+    )]
+    pub fn accessibility_ruler_marker_type(&self) -> NsAccessibilityRulerMarkerType {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityRulerMarkerType(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRulerMarkerType(_:)")
+    )]
+    pub fn set_accessibility_ruler_marker_type(
         &self,
-        glyph_index: isize,
-        rect: CgRect,
-    ) -> f64 {
-        let _ = (glyph_index, rect);
+        accessibility_ruler_marker_type: NsAccessibilityRulerMarkerType,
+    ) {
+        let _ = accessibility_ruler_marker_type;
         match self.absent {}
     }
 
-    /// `AppKit.NSATSTypesetter.layoutManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager"))]
-    pub fn layout_manager(&self) -> Option<NsLayoutManager> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSATSTypesetter.currentTextContainer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTextContainer"))]
-    pub fn current_text_container(&self) -> Option<NsTextContainer> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSATSTypesetter.setHardInvalidation(_:forGlyphRange:)`.
+    /// `AppKit.NSView.accessibilityMarkerTypeDescription()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setHardInvalidation(_:forGlyphRange:)")
+        rydshift_tool::apple(method = "accessibilityMarkerTypeDescription()")
     )]
-    pub fn set_hard_invalidation(&self, flag: bool, glyph_range: NsRange) {
-        let _ = (flag, glyph_range);
+    pub fn accessibility_marker_type_description(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSATSTypesetter.shouldBreakLine(byWordBeforeCharacterAt:)`.
+    /// `AppKit.NSView.setAccessibilityMarkerTypeDescription(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "shouldBreakLine(byWordBeforeCharacterAt:)")
+        rydshift_tool::apple(method = "setAccessibilityMarkerTypeDescription(_:)")
     )]
-    pub fn should_break_line_by_word_before_character_at(&self, char_index: isize) -> bool {
-        let _ = char_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSATSTypesetter.shouldBreakLine(byHyphenatingBeforeCharacterAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "shouldBreakLine(byHyphenatingBeforeCharacterAt:)")
-    )]
-    pub fn should_break_line_by_hyphenating_before_character_at(&self, char_index: isize) -> bool {
-        let _ = char_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSATSTypesetter.hyphenationFactor(forGlyphAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "hyphenationFactor(forGlyphAt:)")
-    )]
-    pub fn hyphenation_factor_for_glyph_at(&self, glyph_index: isize) -> f32 {
-        let _ = glyph_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSATSTypesetter.boundingBox(forControlGlyphAt:for:proposedLineFragment:glyphPosition:characterIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "boundingBox(forControlGlyphAt:for:proposedLineFragment:glyphPosition:characterIndex:)"
-        )
-    )]
-    pub fn bounding_box(
+    pub fn set_accessibility_marker_type_description(
         &self,
-        glyph_index: isize,
-        text_container: &NsTextContainer,
-        proposed_rect: CgRect,
-        glyph_position: CgPoint,
-        char_index: isize,
-    ) -> CgRect {
-        let _ = (
-            glyph_index,
-            text_container,
-            proposed_rect,
-            glyph_position,
-            char_index,
-        );
+        accessibility_marker_type_description: Option<&str>,
+    ) {
+        let _ = accessibility_marker_type_description;
         match self.absent {}
     }
 
-    /// `AppKit.NSATSTypesetter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsatsTypesetter {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSCIImageRep`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSCIImageRep"))]
-pub struct NsciImageRep {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsciImageRep {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsciImageRep {
-    /// The value as a `AppKit.NSImageRep`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_image_rep(&self) -> NsImageRep {
+    /// `AppKit.NSView.setAccessibilityHorizontalScrollBar(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityHorizontalScrollBar(_:)")
+    )]
+    pub fn set_accessibility_horizontal_scroll_bar(
+        &self,
+        accessibility_horizontal_scroll_bar: Option<&NsObject>,
+    ) {
+        let _ = accessibility_horizontal_scroll_bar;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSView.setAccessibilityVerticalScrollBar(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVerticalScrollBar(_:)")
+    )]
+    pub fn set_accessibility_vertical_scroll_bar(
+        &self,
+        accessibility_vertical_scroll_bar: Option<&NsObject>,
+    ) {
+        let _ = accessibility_vertical_scroll_bar;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSCIImageRep`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsciImageRep> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsciImageRep) -> bool {
-        let _ = other;
+    /// `AppKit.NSView.accessibilityAllowedValues()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityAllowedValues()")
+    )]
+    pub fn accessibility_allowed_values(&self) -> Option<Vec<NsNumber>> {
         match self.absent {}
     }
 }
 
-impl NsciImageRep {
-    /// `AppKit.NSCIImageRep.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsciImageRep {
-        platform.never()
-    }
-
-    /// `AppKit.NSCIImageRep.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsciImageRep> {
-        let _ = coder;
-        platform.never()
-    }
-}
-
-/// `AppKit.NSPDFImageRep`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSPDFImageRep"))]
-pub struct NspdfImageRep {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NspdfImageRep {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NspdfImageRep {
-    /// The value as a `AppKit.NSImageRep`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_image_rep(&self) -> NsImageRep {
+impl NsView {
+    /// `AppKit.NSView.setAccessibilityAllowedValues(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityAllowedValues(_:)")
+    )]
+    pub fn set_accessibility_allowed_values(
+        &self,
+        accessibility_allowed_values: Option<&[&NsNumber]>,
+    ) {
+        let _ = accessibility_allowed_values;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSView.setAccessibilityLabelUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityLabelUIElements(_:)")
+    )]
+    pub fn set_accessibility_label_ui_elements(
+        &self,
+        accessibility_label_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_label_ui_elements;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPDFImageRep`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NspdfImageRep> {
-        let _ = object;
-        None
+    /// `AppKit.NSView.accessibilityLabelValue()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabelValue()"))]
+    pub fn accessibility_label_value(&self) -> f32 {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NspdfImageRep) -> bool {
-        let _ = other;
+    /// `AppKit.NSView.setAccessibilityLabelValue(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityLabelValue(_:)")
+    )]
+    pub fn set_accessibility_label_value(&self, accessibility_label_value: f32) {
+        let _ = accessibility_label_value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilitySplitters(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySplitters(_:)")
+    )]
+    pub fn set_accessibility_splitters(&self, accessibility_splitters: Option<&[&NsObject]>) {
+        let _ = accessibility_splitters;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityDecrementButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDecrementButton(_:)")
+    )]
+    pub fn set_accessibility_decrement_button(
+        &self,
+        accessibility_decrement_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_decrement_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityIncrementButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityIncrementButton(_:)")
+    )]
+    pub fn set_accessibility_increment_button(
+        &self,
+        accessibility_increment_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_increment_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityTabs(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityTabs(_:)"))]
+    pub fn set_accessibility_tabs(&self, accessibility_tabs: Option<&[&NsObject]>) {
+        let _ = accessibility_tabs;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityHeader(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHeader(_:)"))]
+    pub fn set_accessibility_header(&self, accessibility_header: Option<&NsObject>) {
+        let _ = accessibility_header;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.accessibilityColumnCount()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityColumnCount()"))]
+    pub fn accessibility_column_count(&self) -> isize {
         match self.absent {}
     }
 }

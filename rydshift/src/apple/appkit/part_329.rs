@@ -3,180 +3,170 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsScrubberTextItemView {
-    /// `AppKit.NSScrubberTextItemView.textField`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textField"))]
-    pub fn text_field(&self) -> NsTextField {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubberTextItemView.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrubberTextItemView.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubberTextItemView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsScrubberTextItemView {
-        let _ = frame_rect;
-        main.never()
-    }
-
-    /// `AppKit.NSScrubberTextItemView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsScrubberTextItemView> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSScrubberTextItemView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsScrubberTextItemView {
-        main.never()
-    }
-}
-
-/// `AppKit.NSSearchField`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSSearchField", main_actor)
-)]
-pub struct NsSearchField {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsSearchField {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsSearchField {
-    /// The value as a `AppKit.NSTextField`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_text_field(&self) -> NsTextField {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSControl`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_control(&self) -> NsControl {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSSearchField`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsSearchField> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsSearchField) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsSearchField {
-    /// `AppKit.NSSearchField.recentsTitleMenuItemTag`.
+impl NsResponder {
+    /// `AppKit.NSResponder.moveParagraphBackwardAndModifySelection(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "recentsTitleMenuItemTag")
+        rydshift_tool::apple(method = "moveParagraphBackwardAndModifySelection(_:)")
     )]
-    pub fn recents_title_menu_item_tag(main: MainThread) -> isize {
-        main.never()
+    pub fn move_paragraph_backward_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSSearchField.recentsMenuItemTag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "recentsMenuItemTag"))]
-    pub fn recents_menu_item_tag(main: MainThread) -> isize {
-        main.never()
+    /// `AppKit.NSResponder.moveWordRight(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveWordRight(_:)"))]
+    pub fn move_word_right(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSSearchField.clearRecentsMenuItemTag`.
+    /// `AppKit.NSResponder.moveWordLeft(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveWordLeft(_:)"))]
+    pub fn move_word_left(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveRightAndModifySelection(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "clearRecentsMenuItemTag")
+        rydshift_tool::apple(method = "moveRightAndModifySelection(_:)")
     )]
-    pub fn clear_recents_menu_item_tag(main: MainThread) -> isize {
-        main.never()
+    pub fn move_right_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSSearchField.noRecentsMenuItemTag`.
+    /// `AppKit.NSResponder.moveLeftAndModifySelection(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "noRecentsMenuItemTag")
+        rydshift_tool::apple(method = "moveLeftAndModifySelection(_:)")
     )]
-    pub fn no_recents_menu_item_tag(main: MainThread) -> isize {
-        main.never()
-    }
-
-    /// `AppKit.NSSearchField.searchTextBounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchTextBounds"))]
-    pub fn search_text_bounds(&self) -> CgRect {
+    pub fn move_left_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSSearchField.searchButtonBounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchButtonBounds"))]
-    pub fn search_button_bounds(&self) -> CgRect {
+    /// `AppKit.NSResponder.moveWordRightAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveWordRightAndModifySelection(_:)")
+    )]
+    pub fn move_word_right_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSSearchField.cancelButtonBounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cancelButtonBounds"))]
-    pub fn cancel_button_bounds(&self) -> CgRect {
+    /// `AppKit.NSResponder.moveWordLeftAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveWordLeftAndModifySelection(_:)")
+    )]
+    pub fn move_word_left_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSSearchField.recentSearches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "recentSearches"))]
-    pub fn recent_searches(&self) -> Vec<String> {
+    /// `AppKit.NSResponder.moveToLeftEndOfLine(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToLeftEndOfLine(_:)"))]
+    pub fn move_to_left_end_of_line(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSearchField.recentSearches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "recentSearches", set))]
-    pub fn set_recent_searches(&self, value: &[&str]) {
-        let _ = value;
+    /// `AppKit.NSResponder.moveToRightEndOfLine(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToRightEndOfLine(_:)"))]
+    pub fn move_to_right_end_of_line(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSSearchField.searchMenuTemplate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchMenuTemplate"))]
-    pub fn search_menu_template(&self) -> Option<NsMenu> {
+    /// `AppKit.NSResponder.moveToLeftEndOfLineAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveToLeftEndOfLineAndModifySelection(_:)")
+    )]
+    pub fn move_to_left_end_of_line_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+}
+
+impl NsResponder {
+    /// `AppKit.NSResponder.moveToRightEndOfLineAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveToRightEndOfLineAndModifySelection(_:)")
+    )]
+    pub fn move_to_right_end_of_line_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.scrollPageUp(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollPageUp(_:)"))]
+    pub fn scroll_page_up(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.scrollPageDown(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollPageDown(_:)"))]
+    pub fn scroll_page_down(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.scrollLineUp(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollLineUp(_:)"))]
+    pub fn scroll_line_up(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.scrollLineDown(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollLineDown(_:)"))]
+    pub fn scroll_line_down(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.scrollToBeginningOfDocument(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollToBeginningOfDocument(_:)")
+    )]
+    pub fn scroll_to_beginning_of_document(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.scrollToEndOfDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollToEndOfDocument(_:)"))]
+    pub fn scroll_to_end_of_document(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.transpose(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "transpose(_:)"))]
+    pub fn transpose(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.transposeWords(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "transposeWords(_:)"))]
+    pub fn transpose_words(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.selectAll(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
+    pub fn select_all(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }

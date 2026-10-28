@@ -3,224 +3,203 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl StringStyle {
-    /// `Foundation.StringStyle.format(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
-    pub fn format(&self, value: &str) -> String {
-        let _ = value;
+impl RunLoop {
+    /// `Foundation.RunLoop.now`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "now"))]
+    pub fn now(&self) -> RunLoopSchedulerTimeType {
         match self.absent {}
     }
 
-    /// `Foundation.StringStyle.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
+    /// `Foundation.RunLoop.minimumTolerance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumTolerance"))]
+    pub fn minimum_tolerance(&self) -> RunLoopSchedulerTimeTypeStride {
+        match self.absent {}
+    }
+
+    /// `Foundation.RunLoop.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
+    pub fn current(platform: Platform) -> RunLoop {
+        platform.never()
+    }
+
+    /// `Foundation.RunLoop.main`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "main"))]
+    pub fn main(platform: Platform) -> RunLoop {
+        platform.never()
+    }
+
+    /// `Foundation.RunLoop.currentMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentMode"))]
+    pub fn current_mode(&self) -> Option<RunLoopMode> {
+        match self.absent {}
+    }
+
+    /// `Foundation.RunLoop.add(_:forMode:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "add(_:forMode:)"))]
+    pub fn add_for_mode_timer(&self, timer: &Timer, mode: &RunLoopMode) {
+        let _ = (timer, mode);
+        match self.absent {}
+    }
+
+    /// `Foundation.RunLoop.add(_:forMode:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "add(_:forMode:)"))]
+    pub fn add_for_mode_port(&self, a_port: &Port, mode: &RunLoopMode) {
+        let _ = (a_port, mode);
+        match self.absent {}
+    }
+
+    /// `Foundation.RunLoop.remove(_:forMode:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:forMode:)"))]
+    pub fn remove(&self, a_port: &Port, mode: &RunLoopMode) {
+        let _ = (a_port, mode);
+        match self.absent {}
+    }
+
+    /// `Foundation.RunLoop.limitDate(forMode:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "limitDate(forMode:)"))]
+    pub fn limit_date(&self, mode: &RunLoopMode) -> Option<Date> {
+        let _ = mode;
+        match self.absent {}
+    }
+
+    /// `Foundation.RunLoop.acceptInput(forMode:before:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "acceptInput(forMode:before:)")
+    )]
+    pub fn accept_input(&self, mode: &RunLoopMode, limit_date: &Date) {
+        let _ = (mode, limit_date);
         match self.absent {}
     }
 }
 
-/// `Foundation.StringTransform`.
+impl RunLoop {
+    /// `Foundation.RunLoop.run()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "run()"))]
+    pub fn run(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.RunLoop.run(until:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "run(until:)"))]
+    pub fn run_until(&self, limit_date: &Date) {
+        let _ = limit_date;
+        match self.absent {}
+    }
+
+    /// `Foundation.RunLoop.run(mode:before:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "run(mode:before:)"))]
+    pub fn run_mode_before(&self, mode: &RunLoopMode, limit_date: &Date) -> bool {
+        let _ = (mode, limit_date);
+        match self.absent {}
+    }
+
+    /// `Foundation.RunLoop.perform(inModes:block:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "perform(inModes:block:)", callback = "hopped")
+    )]
+    pub fn perform_in_modes_block(&self, modes: &[&RunLoopMode], block: Box<dyn FnMut()>) {
+        let _ = (modes, block);
+        match self.absent {}
+    }
+
+    /// `Foundation.RunLoop.perform(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "perform(_:)", callback = "hopped")
+    )]
+    pub fn perform(&self, block: Box<dyn FnMut()>) {
+        let _ = block;
+        match self.absent {}
+    }
+
+    /// `Foundation.RunLoop.cancelPerformSelectors(withTarget:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "cancelPerformSelectors(withTarget:)")
+    )]
+    pub fn cancel_perform_selectors(&self, target: &NsObject) {
+        let _ = target;
+        match self.absent {}
+    }
+
+    /// `Foundation.RunLoop.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> RunLoop {
+        platform.never()
+    }
+}
+
+/// `Foundation.RunLoop.Mode`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.RunLoop.Mode"))]
+pub struct RunLoopMode {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for RunLoopMode {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl RunLoopMode {
+    /// `Foundation.RunLoop.Mode.default`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
+    pub fn default(platform: Platform) -> RunLoopMode {
+        platform.never()
+    }
+
+    /// `Foundation.RunLoop.Mode.common`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "common"))]
+    pub fn common(platform: Platform) -> RunLoopMode {
+        platform.never()
+    }
+
+    /// `Foundation.RunLoop.Mode.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> RunLoopMode {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.RunLoop.Mode.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> RunLoopMode {
+        let _ = raw_value;
+        platform.never()
+    }
+}
+
+/// `Foundation.RunLoop.SchedulerOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "Foundation.StringTransform")
+    rydshift_tool::apple(structure = "Foundation.RunLoop.SchedulerOptions")
 )]
-pub struct StringTransform {
+pub struct RunLoopSchedulerOptions {
     pub(crate) absent: Absent,
 }
 
-impl Clone for StringTransform {
+impl Clone for RunLoopSchedulerOptions {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl StringTransform {
-    /// `Foundation.StringTransform.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> StringTransform {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> StringTransform {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.latinToKatakana`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToKatakana"))]
-    pub fn latin_to_katakana(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.latinToHiragana`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToHiragana"))]
-    pub fn latin_to_hiragana(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.latinToHangul`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToHangul"))]
-    pub fn latin_to_hangul(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.latinToArabic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToArabic"))]
-    pub fn latin_to_arabic(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.latinToHebrew`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToHebrew"))]
-    pub fn latin_to_hebrew(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.latinToThai`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToThai"))]
-    pub fn latin_to_thai(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.latinToCyrillic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToCyrillic"))]
-    pub fn latin_to_cyrillic(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.latinToGreek`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToGreek"))]
-    pub fn latin_to_greek(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-}
-
-impl StringTransform {
-    /// `Foundation.StringTransform.toLatin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toLatin"))]
-    pub fn to_latin(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.mandarinToLatin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mandarinToLatin"))]
-    pub fn mandarin_to_latin(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.hiraganaToKatakana`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hiraganaToKatakana"))]
-    pub fn hiragana_to_katakana(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.fullwidthToHalfwidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fullwidthToHalfwidth")
-    )]
-    pub fn fullwidth_to_halfwidth(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.toXMLHex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toXMLHex"))]
-    pub fn to_xml_hex(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.toUnicodeName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toUnicodeName"))]
-    pub fn to_unicode_name(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.stripCombiningMarks`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "stripCombiningMarks")
-    )]
-    pub fn strip_combining_marks(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.stripDiacritics`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "stripDiacritics"))]
-    pub fn strip_diacritics(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-}
-
-/// `Foundation.TermOfAddress`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.TermOfAddress"))]
-pub struct TermOfAddress {
+/// `Foundation.RunLoop.SchedulerTimeType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.RunLoop.SchedulerTimeType")
+)]
+pub struct RunLoopSchedulerTimeType {
     pub(crate) absent: Absent,
 }
 
-impl Clone for TermOfAddress {
+impl Clone for RunLoopSchedulerTimeType {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl TermOfAddress {
-    /// `Foundation.TermOfAddress.language`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "language"))]
-    pub fn language(&self) -> Option<LocaleLanguage> {
-        match self.absent {}
-    }
-
-    /// `Foundation.TermOfAddress.pronouns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pronouns"))]
-    pub fn pronouns(&self) -> Vec<MorphologyPronoun> {
-        match self.absent {}
-    }
-
-    /// `Foundation.TermOfAddress.neutral`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "neutral"))]
-    pub fn neutral(platform: Platform) -> TermOfAddress {
-        platform.never()
-    }
-
-    /// `Foundation.TermOfAddress.feminine`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "feminine"))]
-    pub fn feminine(platform: Platform) -> TermOfAddress {
-        platform.never()
-    }
-
-    /// `Foundation.TermOfAddress.masculine`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "masculine"))]
-    pub fn masculine(platform: Platform) -> TermOfAddress {
-        platform.never()
-    }
-
-    /// `Foundation.TermOfAddress.currentUser`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "currentUser"))]
-    pub fn current_user(platform: Platform) -> TermOfAddress {
-        platform.never()
-    }
-
-    /// `Foundation.TermOfAddress.localized(language:pronouns:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "localized(language:pronouns:)")
-    )]
-    pub fn localized(
-        platform: Platform,
-        language: &LocaleLanguage,
-        pronouns: &[&MorphologyPronoun],
-    ) -> TermOfAddress {
-        let _ = (language, pronouns);
-        platform.never()
-    }
-
-    /// `Foundation.TermOfAddress.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 }

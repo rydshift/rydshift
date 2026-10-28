@@ -3,205 +3,207 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAttributedStringKey {
-    /// `Foundation.NSAttributedString.Key.accessibilityFont`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityFont", module = "AppKit")
-    )]
-    pub fn accessibility_font(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+impl NsViewController {
+    /// `AppKit.NSViewController.discardEditing()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "discardEditing()"))]
+    pub fn discard_editing(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityForegroundColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityForegroundColor", module = "AppKit")
-    )]
-    pub fn accessibility_foreground_color(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.viewDidLoad()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidLoad()"))]
+    pub fn view_did_load(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityBackgroundColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityBackgroundColor", module = "AppKit")
-    )]
-    pub fn accessibility_background_color(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.isViewLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isViewLoaded"))]
+    pub fn is_view_loaded(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityUnderlineColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityUnderlineColor", module = "AppKit")
-    )]
-    pub fn accessibility_underline_color(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.viewWillAppear()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillAppear()"))]
+    pub fn view_will_appear(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityStrikethroughColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "accessibilityStrikethroughColor",
-            module = "AppKit"
-        )
-    )]
-    pub fn accessibility_strikethrough_color(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.viewDidAppear()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidAppear()"))]
+    pub fn view_did_appear(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityUnderline`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityUnderline", module = "AppKit")
-    )]
-    pub fn accessibility_underline(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.viewWillDisappear()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillDisappear()"))]
+    pub fn view_will_disappear(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilitySuperscript`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilitySuperscript", module = "AppKit")
-    )]
-    pub fn accessibility_superscript(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.viewDidDisappear()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidDisappear()"))]
+    pub fn view_did_disappear(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityStrikethrough`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityStrikethrough", module = "AppKit")
-    )]
-    pub fn accessibility_strikethrough(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.preferredContentSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredContentSize"))]
+    pub fn preferred_content_size(&self) -> CgSize {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityShadow`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityShadow", module = "AppKit")
-    )]
-    pub fn accessibility_shadow(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// Sets `AppKit.NSViewController.preferredContentSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredContentSize", set))]
+    pub fn set_preferred_content_size(&self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityAttachment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityAttachment", module = "AppKit")
-    )]
-    pub fn accessibility_attachment(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.updateViewConstraints()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateViewConstraints()"))]
+    pub fn update_view_constraints(&self) {
+        match self.absent {}
     }
 }
 
-impl NsAttributedStringKey {
-    /// `Foundation.NSAttributedString.Key.accessibilityLink`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityLink", module = "AppKit")
-    )]
-    pub fn accessibility_link(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+impl NsViewController {
+    /// `AppKit.NSViewController.viewWillLayout()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillLayout()"))]
+    pub fn view_will_layout(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityAutocorrected`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityAutocorrected", module = "AppKit")
-    )]
-    pub fn accessibility_autocorrected(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.viewDidLayout()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidLayout()"))]
+    pub fn view_did_layout(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityAlignment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityAlignment", module = "AppKit")
-    )]
-    pub fn accessibility_alignment(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.present(_:animator:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "present(_:animator:)"))]
+    pub fn present(
+        &self,
+        view_controller: &NsViewController,
+        animator: &AnyNsViewControllerPresentationAnimator,
+    ) {
+        let _ = (view_controller, animator);
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityFontBoldAttribute`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "accessibilityFontBoldAttribute",
-            available = "macOS 26.0",
-            module = "AppKit"
-        )
-    )]
-    pub fn accessibility_font_bold_attribute(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAttributedStringKey {
-        let _ = since;
-        platform.never()
+    /// `AppKit.NSViewController.dismiss(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismiss(_:)"))]
+    pub fn dismiss_ns_view_controller(&self, view_controller: &NsViewController) {
+        let _ = view_controller;
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityFontItalicAttribute`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "accessibilityFontItalicAttribute",
-            available = "macOS 26.0",
-            module = "AppKit"
-        )
-    )]
-    pub fn accessibility_font_italic_attribute(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAttributedStringKey {
-        let _ = since;
-        platform.never()
+    /// `AppKit.NSViewController.dismiss(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismiss(_:)"))]
+    pub fn dismiss_option_ns_object(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityListItemPrefix`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityListItemPrefix", module = "AppKit")
-    )]
-    pub fn accessibility_list_item_prefix(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.presentedViewControllers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentedViewControllers"))]
+    pub fn presented_view_controllers(&self) -> Option<Vec<NsViewController>> {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityListItemIndex`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityListItemIndex", module = "AppKit")
-    )]
-    pub fn accessibility_list_item_index(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.presentingViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentingViewController"))]
+    pub fn presenting_view_controller(&self) -> Option<NsViewController> {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityListItemLevel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityListItemLevel", module = "AppKit")
-    )]
-    pub fn accessibility_list_item_level(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.presentAsSheet(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentAsSheet(_:)"))]
+    pub fn present_as_sheet(&self, view_controller: &NsViewController) {
+        let _ = view_controller;
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityMisspelled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityMisspelled", module = "AppKit")
-    )]
-    pub fn accessibility_misspelled(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.presentAsModalWindow(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentAsModalWindow(_:)"))]
+    pub fn present_as_modal_window(&self, view_controller: &NsViewController) {
+        let _ = view_controller;
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityMarkedMisspelled`.
+    /// `AppKit.NSViewController.parent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parent"))]
+    pub fn parent(&self) -> Option<NsViewController> {
+        match self.absent {}
+    }
+}
+
+impl NsViewController {
+    /// `AppKit.NSViewController.children`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "children"))]
+    pub fn children(&self) -> Vec<NsViewController> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSViewController.children`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "children", set))]
+    pub fn set_children(&self, value: &[&NsViewController]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSViewController.addChild(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addChild(_:)"))]
+    pub fn add_child(&self, child_view_controller: &NsViewController) {
+        let _ = child_view_controller;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSViewController.removeFromParent()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeFromParent()"))]
+    pub fn remove_from_parent(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSViewController.insertChild(_:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertChild(_:at:)"))]
+    pub fn insert_child(&self, child_view_controller: &NsViewController, index: isize) {
+        let _ = (child_view_controller, index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSViewController.removeChild(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeChild(at:)"))]
+    pub fn remove_child(&self, index: isize) {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSViewController.preferredContentSizeDidChange(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "accessibilityMarkedMisspelled", module = "AppKit")
+        rydshift_tool::apple(method = "preferredContentSizeDidChange(for:)")
     )]
-    pub fn accessibility_marked_misspelled(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    pub fn preferred_content_size_did_change(&self, view_controller: &NsViewController) {
+        let _ = view_controller;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSViewController.viewWillTransition(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillTransition(to:)"))]
+    pub fn view_will_transition(&self, new_size: CgSize) {
+        let _ = new_size;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSViewController.storyboard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "storyboard"))]
+    pub fn storyboard(&self) -> Option<NsStoryboard> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSViewController.extensionContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "extensionContext"))]
+    pub fn extension_context(&self) -> Option<NsExtensionContext> {
+        match self.absent {}
     }
 }

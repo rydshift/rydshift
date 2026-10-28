@@ -3,211 +3,209 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Process {
-    /// `Foundation.Process.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> Process {
+impl PersonNameComponentsAttributedStyle {
+    /// `Foundation.PersonNameComponents.AttributedStyle.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
+    pub fn style(&self) -> PersonNameComponentsFormatStyleStyle {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.PersonNameComponents.AttributedStyle.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
+    pub fn set_style(&mut self, value: PersonNameComponentsFormatStyleStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.AttributedStyle.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Locale {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.PersonNameComponents.AttributedStyle.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
+    pub fn set_locale(&mut self, value: &Locale) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.AttributedStyle.init(style:locale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:locale:)"))]
+    pub fn with_style_locale(
+        platform: Platform,
+        style: PersonNameComponentsFormatStyleStyle,
+        locale: &Locale,
+    ) -> PersonNameComponentsAttributedStyle {
+        let _ = (style, locale);
         platform.never()
     }
 
-    /// `Foundation.Process.executableURL`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "executableURL", available = "macOS 15.0")
-    )]
-    pub fn executable_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Process.executableURL`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "executableURL", set, available = "macOS 15.0")
-    )]
-    pub fn set_executable_url(&self, value: Option<&Url>) {
+    /// `Foundation.PersonNameComponents.AttributedStyle.format(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
+    pub fn format(&self, value: &PersonNameComponents) -> AttributedString {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Process.arguments`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "arguments", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn arguments(&self) -> Option<Vec<String>> {
+    /// `Foundation.PersonNameComponents.AttributedStyle.locale(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locale(_:)"))]
+    pub fn locale_locale(&self, locale: &Locale) -> PersonNameComponentsAttributedStyle {
+        let _ = locale;
         match self.absent {}
     }
 
-    /// Sets `Foundation.Process.arguments`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "arguments",
-            set,
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn set_arguments(&self, value: Option<&[&str]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Process.currentDirectoryURL`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "currentDirectoryURL", available = "macOS 15.0")
-    )]
-    pub fn current_directory_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Process.currentDirectoryURL`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "currentDirectoryURL", set, available = "macOS 15.0")
-    )]
-    pub fn set_current_directory_url(&self, value: Option<&Url>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Process.launchRequirementData`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "launchRequirementData", available = "macOS 15.0")
-    )]
-    pub fn launch_requirement_data(&self) -> Option<Vec<u8>> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Process.launchRequirementData`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "launchRequirementData", set, available = "macOS 15.0")
-    )]
-    pub fn set_launch_requirement_data(&self, value: Option<&[u8]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Process.run()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "run()", throws, available = "macOS 15.0")
-    )]
-    pub fn run(&self) -> Result<(), Error> {
+    /// `Foundation.PersonNameComponents.AttributedStyle.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 }
 
-impl Process {
-    /// `Foundation.Process.interrupt()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "interrupt()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn interrupt(&self) {
+/// `Foundation.PersonNameComponents.FormatStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.PersonNameComponents.FormatStyle")
+)]
+pub struct PersonNameComponentsFormatStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for PersonNameComponentsFormatStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PersonNameComponentsFormatStyle {
+    /// `Foundation.PersonNameComponents.FormatStyle.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
+    pub fn style(&self) -> PersonNameComponentsFormatStyleStyle {
         match self.absent {}
     }
 
-    /// `Foundation.Process.terminate()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "terminate()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn terminate(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.Process.suspend()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "suspend()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn suspend(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.Process.resume()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "resume()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn resume(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.Process.processIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "processIdentifier",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn process_identifier(&self) -> i32 {
-        match self.absent {}
-    }
-
-    /// `Foundation.Process.isRunning`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isRunning", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn is_running(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.Process.terminationStatus`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "terminationStatus",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn termination_status(&self) -> i32 {
-        match self.absent {}
-    }
-
-    /// `Foundation.Process.qualityOfService`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "qualityOfService",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn quality_of_service(&self) -> QualityOfService {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Process.qualityOfService`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "qualityOfService",
-            set,
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn set_quality_of_service(&self, value: QualityOfService) {
+    /// Sets `Foundation.PersonNameComponents.FormatStyle.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
+    pub fn set_style(&mut self, value: PersonNameComponentsFormatStyleStyle) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Process.waitUntilExit()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "waitUntilExit()",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn wait_until_exit(&self) {
+    /// `Foundation.PersonNameComponents.FormatStyle.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Locale {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.PersonNameComponents.FormatStyle.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
+    pub fn set_locale(&mut self, value: &Locale) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.FormatStyle.attributed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributed"))]
+    pub fn attributed(&self) -> PersonNameComponentsAttributedStyle {
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.FormatStyle.init(style:locale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:locale:)"))]
+    pub fn with_style_locale(
+        platform: Platform,
+        style: PersonNameComponentsFormatStyleStyle,
+        locale: &Locale,
+    ) -> PersonNameComponentsFormatStyle {
+        let _ = (style, locale);
+        platform.never()
+    }
+
+    /// `Foundation.PersonNameComponents.FormatStyle.locale(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locale(_:)"))]
+    pub fn locale_locale(&self, locale: &Locale) -> PersonNameComponentsFormatStyle {
+        let _ = locale;
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.FormatStyle.format(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
+    pub fn format(&self, value: &PersonNameComponents) -> String {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.FormatStyle.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.FormatStyle.parseStrategy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parseStrategy"))]
+    pub fn parse_strategy(&self) -> PersonNameComponentsParseStrategy {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.PersonNameComponents.FormatStyle.Style`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "Foundation.PersonNameComponents.FormatStyle.Style")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum PersonNameComponentsFormatStyleStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "short"))]
+    Short,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
+    Medium,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "long"))]
+    Long,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "abbreviated"))]
+    Abbreviated,
+}
+
+/// `Foundation.PersonNameComponentsFormatter`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.PersonNameComponentsFormatter")
+)]
+pub struct PersonNameComponentsFormatter {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for PersonNameComponentsFormatter {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PersonNameComponentsFormatter {
+    /// The value as a `Foundation.Formatter`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_formatter(&self) -> Formatter {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.PersonNameComponentsFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<PersonNameComponentsFormatter> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &PersonNameComponentsFormatter) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

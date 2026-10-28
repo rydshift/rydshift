@@ -3,180 +3,229 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewController {
-    /// `UIKit.UIViewController.modalPresentationCapturesStatusBarAppearance`.
+impl UiTextContentType {
+    /// `UIKit.UITextContentType.creditCardExpiration`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "modalPresentationCapturesStatusBarAppearance")
+        rydshift_tool::apple(static_property = "creditCardExpiration")
     )]
-    pub fn modal_presentation_captures_status_bar_appearance(&self) -> bool {
-        match self.absent {}
+    pub fn credit_card_expiration(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// Sets `UIKit.UIViewController.modalPresentationCapturesStatusBarAppearance`.
+    /// `UIKit.UITextContentType.creditCardExpirationMonth`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "modalPresentationCapturesStatusBarAppearance", set)
+        rydshift_tool::apple(static_property = "creditCardExpirationMonth")
     )]
-    pub fn set_modal_presentation_captures_status_bar_appearance(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    pub fn credit_card_expiration_month(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.disablesAutomaticKeyboardDismissal`.
+    /// `UIKit.UITextContentType.creditCardExpirationYear`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "disablesAutomaticKeyboardDismissal")
+        rydshift_tool::apple(static_property = "creditCardExpirationYear")
     )]
-    pub fn disables_automatic_keyboard_dismissal(&self) -> bool {
-        match self.absent {}
+    pub fn credit_card_expiration_year(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.extendedLayoutIncludesOpaqueBars`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "extendedLayoutIncludesOpaqueBars")
-    )]
-    pub fn extended_layout_includes_opaque_bars(&self) -> bool {
-        match self.absent {}
+    /// `UIKit.UITextContentType.creditCardType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardType"))]
+    pub fn credit_card_type(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// Sets `UIKit.UIViewController.extendedLayoutIncludesOpaqueBars`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "extendedLayoutIncludesOpaqueBars", set)
-    )]
-    pub fn set_extended_layout_includes_opaque_bars(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UITextContentType.cellularEID`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cellularEID"))]
+    pub fn cellular_eid(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.setContentScrollView(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setContentScrollView(_:for:)")
-    )]
-    pub fn set_content_scroll_view_for(
-        &self,
-        scroll_view: Option<&UiScrollView>,
-        edge: &NsDirectionalRectEdge,
-    ) {
-        let _ = (scroll_view, edge);
-        match self.absent {}
+    /// `UIKit.UITextContentType.cellularIMEI`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cellularIMEI"))]
+    pub fn cellular_imei(platform: Platform) -> UiTextContentType {
+        platform.never()
     }
+}
 
-    /// `UIKit.UIViewController.contentScrollView(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contentScrollView(for:)"))]
-    pub fn content_scroll_view(&self, edge: &NsDirectionalRectEdge) -> Option<UiScrollView> {
-        let _ = edge;
-        match self.absent {}
-    }
+/// `UIKit.UITextCursorDropPositionAnimator`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITextCursorDropPositionAnimator", main_actor)
+)]
+pub struct UiTextCursorDropPositionAnimator {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `UIKit.UIViewController.preferredContentSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredContentSize"))]
-    pub fn preferred_content_size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.preferredContentSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredContentSize", set))]
-    pub fn set_preferred_content_size(&self, value: CgSize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.preferredStatusBarStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredStatusBarStyle"))]
-    pub fn preferred_status_bar_style(&self) -> UiStatusBarStyle {
+impl Clone for UiTextCursorDropPositionAnimator {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiViewController {
-    /// `UIKit.UIViewController.prefersStatusBarHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersStatusBarHidden"))]
-    pub fn prefers_status_bar_hidden(&self) -> bool {
+impl UiTextCursorDropPositionAnimator {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.preferredStatusBarUpdateAnimation`.
+    /// The value, where `object` is a `UIKit.UITextCursorDropPositionAnimator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextCursorDropPositionAnimator> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextCursorDropPositionAnimator) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTextCursorDropPositionAnimator {
+    /// `UIKit.UITextCursorDropPositionAnimator.setCursorVisible(_:animated:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preferredStatusBarUpdateAnimation")
+        rydshift_tool::apple(method = "setCursorVisible(_:animated:)")
     )]
-    pub fn preferred_status_bar_update_animation(&self) -> UiStatusBarAnimation {
+    pub fn set_cursor_visible(&self, visible: bool, animated: bool) {
+        let _ = (visible, animated);
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.setNeedsStatusBarAppearanceUpdate()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNeedsStatusBarAppearanceUpdate()")
-    )]
-    pub fn set_needs_status_bar_appearance_update(&self) {
+    /// `UIKit.UITextCursorDropPositionAnimator.placeCursor(at:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "placeCursor(at:animated:)"))]
+    pub fn place_cursor(&self, position: Option<&UiTextPosition>, animated: bool) {
+        let _ = (position, animated);
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIViewController.show(_:sender:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "show(_:sender:)"))]
-    pub fn show(&self, vc: &UiViewController, sender: Option<&NsObject>) {
-        let _ = (vc, sender);
+/// `any UIKit.UITextCursorView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITextCursorView", main_actor)
+)]
+pub struct AnyUiTextCursorView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTextCursorView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIViewController.showDetailViewController(_:sender:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "showDetailViewController(_:sender:)")
-    )]
-    pub fn show_detail_view_controller(&self, vc: &UiViewController, sender: Option<&NsObject>) {
-        let _ = (vc, sender);
+impl AnyUiTextCursorView {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTextCursorView) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIViewController.overrideUserInterfaceStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "overrideUserInterfaceStyle")
-    )]
-    pub fn override_user_interface_style(&self) -> UiUserInterfaceStyle {
+/// `UIKit.UITextDirection`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UITextDirection"))]
+pub struct UiTextDirection {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiTextDirection {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// Sets `UIKit.UIViewController.overrideUserInterfaceStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "overrideUserInterfaceStyle", set)
-    )]
-    pub fn set_override_user_interface_style(&self, value: UiUserInterfaceStyle) {
-        let _ = value;
-        match self.absent {}
+impl UiTextDirection {
+    /// `UIKit.UITextDirection.storage(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "storage(_:)"))]
+    pub fn storage(platform: Platform, direction: UiTextStorageDirection) -> UiTextDirection {
+        let _ = direction;
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.supportedInterfaceOrientations`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "supportedInterfaceOrientations")
-    )]
-    pub fn supported_interface_orientations(&self) -> UiInterfaceOrientationMask {
-        match self.absent {}
+    /// `UIKit.UITextDirection.layout(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "layout(_:)"))]
+    pub fn layout(platform: Platform, direction: UiTextLayoutDirection) -> UiTextDirection {
+        let _ = direction;
+        platform.never()
     }
 
-    /// `UIKit.UIViewController.preferredInterfaceOrientationForPresentation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredInterfaceOrientationForPresentation")
-    )]
-    pub fn preferred_interface_orientation_for_presentation(&self) -> UiInterfaceOrientation {
+    /// `UIKit.UITextDirection.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: isize) -> UiTextDirection {
+        let _ = raw_value;
+        platform.never()
+    }
+}
+
+/// `any UIKit.UITextDocumentProxy`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITextDocumentProxy", main_actor)
+)]
+pub struct AnyUiTextDocumentProxy {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTextDocumentProxy {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIViewController.setNeedsUpdateOfSupportedInterfaceOrientations()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNeedsUpdateOfSupportedInterfaceOrientations()")
-    )]
-    pub fn set_needs_update_of_supported_interface_orientations(&self) {
+impl AnyUiTextDocumentProxy {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTextDocumentProxy) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `any UIKit.UITextDragDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITextDragDelegate", main_actor)
+)]
+pub struct AnyUiTextDragDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTextDragDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTextDragDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTextDragDelegate) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

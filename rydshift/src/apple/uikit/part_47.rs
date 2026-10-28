@@ -3,203 +3,210 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiAccessibilityCustomAction {
-    /// `UIKit.UIAccessibilityCustomAction.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> String {
-        match self.absent {}
+impl UiAccessibility {
+    /// `UIKit.UIAccessibility.guidedAccessErrorDomain`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "guidedAccessErrorDomain")
+    )]
+    pub fn guided_access_error_domain(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Sets `UIKit.UIAccessibilityCustomAction.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
-    pub fn set_name(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIAccessibilityCustomAction.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIAccessibilityCustomAction.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIAccessibilityCustomAction.attributedName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedName"))]
-    pub fn attributed_name(&self) -> NsAttributedString {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIAccessibilityCustomAction.attributedName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedName", set))]
-    pub fn set_attributed_name(&self, value: &NsAttributedString) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIAccessibilityCustomAction.category`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "category"))]
-    pub fn category(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIAccessibilityCustomAction.category`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "category", set))]
-    pub fn set_category(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIAccessibilityCustomAction.editCategory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "editCategory"))]
-    pub fn edit_category(main: MainThread) -> String {
+    /// `UIKit.UIAccessibility.guidedAccessRestrictionState(forIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "guidedAccessRestrictionState(forIdentifier:)",
+            main_actor
+        )
+    )]
+    pub fn guided_access_restriction_state(
+        main: MainThread,
+        restriction_identifier: &str,
+    ) -> UiAccessibilityGuidedAccessRestrictionState {
+        let _ = restriction_identifier;
         main.never()
     }
 
-    /// `UIKit.UIAccessibilityCustomAction.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiAccessibilityCustomAction {
-        main.never()
-    }
-}
-
-/// `UIKit.UIAccessibilityCustomRotor`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIAccessibilityCustomRotor", main_actor)
-)]
-pub struct UiAccessibilityCustomRotor {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiAccessibilityCustomRotor {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiAccessibilityCustomRotor {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `UIKit.UIAccessibility.announcementDidFinishNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "announcementDidFinishNotification")
+    )]
+    pub fn announcement_did_finish_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// The value, where `object` is a `UIKit.UIAccessibilityCustomRotor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiAccessibilityCustomRotor> {
-        let _ = object;
-        None
+    /// `UIKit.UIAccessibility.announcementStringValueUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "announcementStringValueUserInfoKey")
+    )]
+    pub fn announcement_string_value_user_info_key(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiAccessibilityCustomRotor) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiAccessibilityCustomRotor {
-    /// `UIKit.UIAccessibilityCustomRotor.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> String {
-        match self.absent {}
+    /// `UIKit.UIAccessibility.announcementWasSuccessfulUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "announcementWasSuccessfulUserInfoKey")
+    )]
+    pub fn announcement_was_successful_user_info_key(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Sets `UIKit.UIAccessibilityCustomRotor.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
-    pub fn set_name(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIAccessibility.elementFocusedNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "elementFocusedNotification")
+    )]
+    pub fn element_focused_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `UIKit.UIAccessibilityCustomRotor.attributedName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedName"))]
-    pub fn attributed_name(&self) -> NsAttributedString {
-        match self.absent {}
+    /// `UIKit.UIAccessibility.focusedElementUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "focusedElementUserInfoKey")
+    )]
+    pub fn focused_element_user_info_key(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Sets `UIKit.UIAccessibilityCustomRotor.attributedName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedName", set))]
-    pub fn set_attributed_name(&self, value: &NsAttributedString) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIAccessibility.unfocusedElementUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "unfocusedElementUserInfoKey")
+    )]
+    pub fn unfocused_element_user_info_key(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `UIKit.UIAccessibilityCustomRotor.systemRotorType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "systemRotorType"))]
-    pub fn system_rotor_type(&self) -> UiAccessibilityCustomRotorSystemRotorType {
-        match self.absent {}
+    /// `UIKit.UIAccessibility.assistiveTechnologyUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "assistiveTechnologyUserInfoKey")
+    )]
+    pub fn assistive_technology_user_info_key(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `UIKit.UIAccessibilityCustomRotor.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiAccessibilityCustomRotor {
+    /// `UIKit.UIAccessibility.convertToScreenCoordinates(_:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "convertToScreenCoordinates(_:in:)", main_actor)
+    )]
+    pub fn convert_to_screen_coordinates_in_cg_rect(
+        main: MainThread,
+        rect: CgRect,
+        view: &UiView,
+    ) -> CgRect {
+        let _ = (rect, view);
         main.never()
     }
 }
 
-/// `UIKit.UIAccessibilityCustomRotor.Direction`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIAccessibilityCustomRotor.Direction")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiAccessibilityCustomRotorDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "previous"))]
-    Previous,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "next"))]
-    Next,
-}
-
-/// `UIKit.UIAccessibilityCustomRotorItemResult`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIAccessibilityCustomRotorItemResult", main_actor)
-)]
-pub struct UiAccessibilityCustomRotorItemResult {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiAccessibilityCustomRotorItemResult {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiAccessibilityCustomRotorItemResult {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+impl UiAccessibility {
+    /// `UIKit.UIAccessibility.convertToScreenCoordinates(_:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "convertToScreenCoordinates(_:in:)", main_actor)
+    )]
+    pub fn convert_to_screen_coordinates_in_ui_bezier_path(
+        main: MainThread,
+        path: &UiBezierPath,
+        view: &UiView,
+    ) -> UiBezierPath {
+        let _ = (path, view);
+        main.never()
     }
 
-    /// The value, where `object` is a `UIKit.UIAccessibilityCustomRotorItemResult`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiAccessibilityCustomRotorItemResult> {
-        let _ = object;
-        None
+    /// `UIKit.UIAccessibility.post(notification:argument:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "post(notification:argument:)", main_actor)
+    )]
+    pub fn post(
+        main: MainThread,
+        notification: &UiAccessibilityNotification,
+        argument: Option<&NsObject>,
+    ) {
+        let _ = (notification, argument);
+        main.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiAccessibilityCustomRotorItemResult) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `UIKit.UIAccessibility.isVoiceOverRunning`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isVoiceOverRunning", main_actor)
+    )]
+    pub fn is_voice_over_running(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.voiceOverStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "voiceOverStatusDidChangeNotification")
+    )]
+    pub fn voice_over_status_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isMonoAudioEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isMonoAudioEnabled", main_actor)
+    )]
+    pub fn is_mono_audio_enabled(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.monoAudioStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "monoAudioStatusDidChangeNotification")
+    )]
+    pub fn mono_audio_status_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isClosedCaptioningEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isClosedCaptioningEnabled", main_actor)
+    )]
+    pub fn is_closed_captioning_enabled(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.closedCaptioningStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "closedCaptioningStatusDidChangeNotification")
+    )]
+    pub fn closed_captioning_status_did_change_notification(
+        platform: Platform,
+    ) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isInvertColorsEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isInvertColorsEnabled", main_actor)
+    )]
+    pub fn is_invert_colors_enabled(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.invertColorsStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "invertColorsStatusDidChangeNotification")
+    )]
+    pub fn invert_colors_status_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 }

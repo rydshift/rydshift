@@ -98,16 +98,16 @@ impl UiContextualAction {
 }
 
 /// `UIKit.UIContextualAction.Style`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIContextualAction.Style")
-)]
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIContextualAction.Style"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiContextualActionStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "normal"))]
-    Normal,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "destructive"))]
-    Destructive,
+pub struct UiContextualActionStyle(pub isize);
+
+impl UiContextualActionStyle {
+    /// `UIKit.UIContextualAction.Style.normal`.
+    pub const NORMAL: UiContextualActionStyle = UiContextualActionStyle(0);
+
+    /// `UIKit.UIContextualAction.Style.destructive`.
+    pub const DESTRUCTIVE: UiContextualActionStyle = UiContextualActionStyle(1);
 }
 
 /// `UIKit.UIControl`.

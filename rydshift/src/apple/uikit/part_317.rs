@@ -3,168 +3,228 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTableView {
-    /// Sets `UIKit.UITableView.allowsMultipleSelectionDuringEditing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsMultipleSelectionDuringEditing", set)
-    )]
-    pub fn set_allows_multiple_selection_during_editing(&self, value: bool) {
+impl UiScrollView {
+    /// `UIKit.UIScrollView.contentOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentOffset"))]
+    pub fn content_offset(&self) -> CgPoint {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.contentOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentOffset", set))]
+    pub fn set_content_offset(&self, value: CgPoint) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.indexPathForSelectedRow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexPathForSelectedRow"))]
-    pub fn index_path_for_selected_row(&self) -> Option<IndexPath> {
+    /// `UIKit.UIScrollView.contentSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentSize"))]
+    pub fn content_size(&self) -> CgSize {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.indexPathsForSelectedRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexPathsForSelectedRows"))]
-    pub fn index_paths_for_selected_rows(&self) -> Option<Vec<IndexPath>> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.selectRow(at:animated:scrollPosition:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "selectRow(at:animated:scrollPosition:)")
-    )]
-    pub fn select_row(
-        &self,
-        index_path: Option<&IndexPath>,
-        animated: bool,
-        scroll_position: UiTableViewScrollPosition,
-    ) {
-        let _ = (index_path, animated, scroll_position);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.deselectRow(at:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectRow(at:animated:)"))]
-    pub fn deselect_row(&self, index_path: &IndexPath, animated: bool) {
-        let _ = (index_path, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.sectionIndexMinimumDisplayRowCount`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sectionIndexMinimumDisplayRowCount")
-    )]
-    pub fn section_index_minimum_display_row_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.sectionIndexMinimumDisplayRowCount`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sectionIndexMinimumDisplayRowCount", set)
-    )]
-    pub fn set_section_index_minimum_display_row_count(&self, value: isize) {
+    /// Sets `UIKit.UIScrollView.contentSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentSize", set))]
+    pub fn set_content_size(&self, value: CgSize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.sectionIndexColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionIndexColor"))]
-    pub fn section_index_color(&self) -> Option<UiColor> {
+    /// `UIKit.UIScrollView.contentInset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInset"))]
+    pub fn content_inset(&self) -> UiEdgeInsets {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.sectionIndexColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionIndexColor", set))]
-    pub fn set_section_index_color(&self, value: Option<&UiColor>) {
+    /// Sets `UIKit.UIScrollView.contentInset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInset", set))]
+    pub fn set_content_inset(&self, value: UiEdgeInsets) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.sectionIndexBackgroundColor`.
+    /// `UIKit.UIScrollView.contentAlignmentPoint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentAlignmentPoint"))]
+    pub fn content_alignment_point(&self) -> CgPoint {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.contentAlignmentPoint`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "sectionIndexBackgroundColor")
+        rydshift_tool::apple(property = "contentAlignmentPoint", set)
     )]
-    pub fn section_index_background_color(&self) -> Option<UiColor> {
+    pub fn set_content_alignment_point(&self, value: CgPoint) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.adjustedContentInset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "adjustedContentInset"))]
+    pub fn adjusted_content_inset(&self) -> UiEdgeInsets {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.adjustedContentInsetDidChange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "adjustedContentInsetDidChange()")
+    )]
+    pub fn adjusted_content_inset_did_change(&self) {
         match self.absent {}
     }
 }
 
-impl UiTableView {
-    /// Sets `UIKit.UITableView.sectionIndexBackgroundColor`.
+impl UiScrollView {
+    /// `UIKit.UIScrollView.contentInsetAdjustmentBehavior`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "sectionIndexBackgroundColor", set)
+        rydshift_tool::apple(property = "contentInsetAdjustmentBehavior")
     )]
-    pub fn set_section_index_background_color(&self, value: Option<&UiColor>) {
-        let _ = value;
+    pub fn content_inset_adjustment_behavior(&self) -> UiScrollViewContentInsetAdjustmentBehavior {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.sectionIndexTrackingBackgroundColor`.
+    /// Sets `UIKit.UIScrollView.contentInsetAdjustmentBehavior`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "sectionIndexTrackingBackgroundColor")
+        rydshift_tool::apple(property = "contentInsetAdjustmentBehavior", set)
     )]
-    pub fn section_index_tracking_background_color(&self) -> Option<UiColor> {
+    pub fn set_content_inset_adjustment_behavior(
+        &self,
+        value: UiScrollViewContentInsetAdjustmentBehavior,
+    ) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.sectionIndexTrackingBackgroundColor`.
+    /// `UIKit.UIScrollView.automaticallyAdjustsScrollIndicatorInsets`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "sectionIndexTrackingBackgroundColor", set)
+        rydshift_tool::apple(property = "automaticallyAdjustsScrollIndicatorInsets")
     )]
-    pub fn set_section_index_tracking_background_color(&self, value: Option<&UiColor>) {
-        let _ = value;
+    pub fn automatically_adjusts_scroll_indicator_insets(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.separatorStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorStyle"))]
-    pub fn separator_style(&self) -> UiTableViewCellSeparatorStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.separatorStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorStyle", set))]
-    pub fn set_separator_style(&self, value: UiTableViewCellSeparatorStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.separatorColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorColor"))]
-    pub fn separator_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.separatorColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorColor", set))]
-    pub fn set_separator_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.separatorEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorEffect"))]
-    pub fn separator_effect(&self) -> Option<UiVisualEffect> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.separatorEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorEffect", set))]
-    pub fn set_separator_effect(&self, value: Option<&UiVisualEffect>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.cellLayoutMarginsFollowReadableWidth`.
+    /// Sets `UIKit.UIScrollView.automaticallyAdjustsScrollIndicatorInsets`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "cellLayoutMarginsFollowReadableWidth")
+        rydshift_tool::apple(property = "automaticallyAdjustsScrollIndicatorInsets", set)
     )]
-    pub fn cell_layout_margins_follow_readable_width(&self) -> bool {
+    pub fn set_automatically_adjusts_scroll_indicator_insets(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.contentLayoutGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentLayoutGuide"))]
+    pub fn content_layout_guide(&self) -> UiLayoutGuide {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.frameLayoutGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frameLayoutGuide"))]
+    pub fn frame_layout_guide(&self) -> UiLayoutGuide {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiScrollViewDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiScrollViewDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.isDirectionalLockEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDirectionalLockEnabled"))]
+    pub fn is_directional_lock_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.isDirectionalLockEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isDirectionalLockEnabled", set)
+    )]
+    pub fn set_is_directional_lock_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiScrollView {
+    /// `UIKit.UIScrollView.bounces`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounces"))]
+    pub fn bounces(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.bounces`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounces", set))]
+    pub fn set_bounces(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.bouncesHorizontally`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesHorizontally"))]
+    pub fn bounces_horizontally(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.bouncesHorizontally`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesHorizontally", set))]
+    pub fn set_bounces_horizontally(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.bouncesVertically`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesVertically"))]
+    pub fn bounces_vertically(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.bouncesVertically`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesVertically", set))]
+    pub fn set_bounces_vertically(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.alwaysBounceVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alwaysBounceVertical"))]
+    pub fn always_bounce_vertical(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.alwaysBounceVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alwaysBounceVertical", set))]
+    pub fn set_always_bounce_vertical(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.alwaysBounceHorizontal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alwaysBounceHorizontal"))]
+    pub fn always_bounce_horizontal(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.alwaysBounceHorizontal`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "alwaysBounceHorizontal", set)
+    )]
+    pub fn set_always_bounce_horizontal(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }

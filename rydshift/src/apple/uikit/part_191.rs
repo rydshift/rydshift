@@ -3,202 +3,177 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiInputViewController {
-    /// `UIKit.UIInputViewController.inputView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputView"))]
-    pub fn input_view(&self) -> Option<UiInputView> {
-        match self.absent {}
+impl UiFocusGroupPriority {
+    /// `UIKit.UIFocusGroupPriority.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: isize) -> UiFocusGroupPriority {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// Sets `UIKit.UIInputViewController.inputView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputView", set))]
-    pub fn set_input_view(&self, value: Option<&UiInputView>) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIFocusGroupPriority.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: isize) -> UiFocusGroupPriority {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `UIKit.UIInputViewController.primaryLanguage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryLanguage"))]
-    pub fn primary_language(&self) -> Option<String> {
-        match self.absent {}
+    /// `UIKit.UIFocusGroupPriority.ignored`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ignored"))]
+    pub fn ignored(platform: Platform) -> UiFocusGroupPriority {
+        platform.never()
     }
 
-    /// Sets `UIKit.UIInputViewController.primaryLanguage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryLanguage", set))]
-    pub fn set_primary_language(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIFocusGroupPriority.previouslyFocused`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "previouslyFocused"))]
+    pub fn previously_focused(platform: Platform) -> UiFocusGroupPriority {
+        platform.never()
     }
 
-    /// `UIKit.UIInputViewController.hasDictationKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasDictationKey"))]
-    pub fn has_dictation_key(&self) -> bool {
-        match self.absent {}
+    /// `UIKit.UIFocusGroupPriority.prioritized`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "prioritized"))]
+    pub fn prioritized(platform: Platform) -> UiFocusGroupPriority {
+        platform.never()
     }
 
-    /// Sets `UIKit.UIInputViewController.hasDictationKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasDictationKey", set))]
-    pub fn set_has_dictation_key(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIFocusGroupPriority.currentlyFocused`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "currentlyFocused"))]
+    pub fn currently_focused(platform: Platform) -> UiFocusGroupPriority {
+        platform.never()
     }
+}
 
-    /// `UIKit.UIInputViewController.hasFullAccess`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasFullAccess"))]
-    pub fn has_full_access(&self) -> bool {
-        match self.absent {}
-    }
+/// `UIKit.UIFocusGuide`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIFocusGuide", main_actor)
+)]
+pub struct UiFocusGuide {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `UIKit.UIInputViewController.needsInputModeSwitchKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsInputModeSwitchKey"))]
-    pub fn needs_input_mode_switch_key(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIInputViewController.dismissKeyboard()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismissKeyboard()"))]
-    pub fn dismiss_keyboard(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIInputViewController.advanceToNextInputMode()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "advanceToNextInputMode()"))]
-    pub fn advance_to_next_input_mode(&self) {
+impl Clone for UiFocusGuide {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiInputViewController {
-    /// `UIKit.UIInputViewController.handleInputModeList(from:with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "handleInputModeList(from:with:)")
-    )]
-    pub fn handle_input_mode_list(&self, view: &UiView, event: &UiEvent) {
-        let _ = (view, event);
+impl UiFocusGuide {
+    /// The value as a `UIKit.UILayoutGuide`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_layout_guide(&self) -> UiLayoutGuide {
         match self.absent {}
     }
 
-    /// `UIKit.UIInputViewController.requestSupplementaryLexicon(completion:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "requestSupplementaryLexicon(completion:)",
-            callback = "main"
-        )
-    )]
-    pub fn request_supplementary_lexicon(&self, completion_handler: Box<dyn FnMut(UiLexicon)>) {
-        let _ = completion_handler;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIInputViewController.init(nibName:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
-    pub fn with_nib_name_bundle(
-        main: MainThread,
-        nib_name_or_nil: Option<&str>,
-        nib_bundle_or_nil: Option<&Bundle>,
-    ) -> UiInputViewController {
-        let _ = (nib_name_or_nil, nib_bundle_or_nil);
-        main.never()
+    /// The value, where `object` is a `UIKit.UIFocusGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiFocusGuide> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIInputViewController.init(coder:)`.
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiFocusGuide) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiFocusGuide {
+    /// `UIKit.UIFocusGuide.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
+    pub fn is_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIFocusGuide.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
+    pub fn set_is_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFocusGuide.preferredFocusEnvironments`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredFocusEnvironments")
+    )]
+    pub fn preferred_focus_environments(&self) -> Option<Vec<AnyUiFocusEnvironment>> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIFocusGuide.preferredFocusEnvironments`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredFocusEnvironments", set)
+    )]
+    pub fn set_preferred_focus_environments(&self, value: Option<&[&AnyUiFocusEnvironment]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFocusGuide.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiInputViewController> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiFocusGuide> {
         let _ = coder;
         main.never()
     }
 
-    /// `UIKit.UIInputViewController.init()`.
+    /// `UIKit.UIFocusGuide.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiInputViewController {
+    pub fn new(main: MainThread) -> UiFocusGuide {
         main.never()
     }
 }
 
-/// `UIKit.UIInputView.Style`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIInputView.Style"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiInputViewStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "keyboard"))]
-    Keyboard,
-}
-
-/// `UIKit.UIInterfaceOrientation`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIInterfaceOrientation"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiInterfaceOrientation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unknown"))]
-    Unknown,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "portrait"))]
-    Portrait,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "portraitUpsideDown"))]
-    PortraitUpsideDown,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "landscapeLeft"))]
-    LandscapeLeft,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "landscapeRight"))]
-    LandscapeRight,
-}
-
-/// `UIKit.UIInterfaceOrientationMask`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIInterfaceOrientationMask")
-)]
-pub struct UiInterfaceOrientationMask {
+/// `UIKit.UIFocusHaloEffect`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIFocusHaloEffect"))]
+pub struct UiFocusHaloEffect {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiInterfaceOrientationMask {
+impl Clone for UiFocusHaloEffect {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiInterfaceOrientationMask {
-    /// `UIKit.UIInterfaceOrientationMask.portrait`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "portrait"))]
-    pub fn portrait(platform: Platform) -> UiInterfaceOrientationMask {
-        platform.never()
+impl UiFocusHaloEffect {
+    /// The value as a `UIKit.UIFocusEffect`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_focus_effect(&self) -> UiFocusEffect {
+        match self.absent {}
     }
 
-    /// `UIKit.UIInterfaceOrientationMask.landscapeLeft`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "landscapeLeft"))]
-    pub fn landscape_left(platform: Platform) -> UiInterfaceOrientationMask {
-        platform.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `UIKit.UIInterfaceOrientationMask.landscapeRight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "landscapeRight"))]
-    pub fn landscape_right(platform: Platform) -> UiInterfaceOrientationMask {
-        platform.never()
+    /// The value, where `object` is a `UIKit.UIFocusHaloEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiFocusHaloEffect> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIInterfaceOrientationMask.portraitUpsideDown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "portraitUpsideDown"))]
-    pub fn portrait_upside_down(platform: Platform) -> UiInterfaceOrientationMask {
-        platform.never()
-    }
-
-    /// `UIKit.UIInterfaceOrientationMask.landscape`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "landscape"))]
-    pub fn landscape(platform: Platform) -> UiInterfaceOrientationMask {
-        platform.never()
-    }
-
-    /// `UIKit.UIInterfaceOrientationMask.all`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "all"))]
-    pub fn all(platform: Platform) -> UiInterfaceOrientationMask {
-        platform.never()
-    }
-
-    /// `UIKit.UIInterfaceOrientationMask.allButUpsideDown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allButUpsideDown"))]
-    pub fn all_but_upside_down(platform: Platform) -> UiInterfaceOrientationMask {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiFocusHaloEffect) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

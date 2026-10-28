@@ -3,61 +3,94 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCollectionViewFlowLayout {
-    /// `UIKit.UICollectionViewFlowLayout.sectionFootersPinToVisibleBounds`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sectionFootersPinToVisibleBounds")
-    )]
-    pub fn section_footers_pin_to_visible_bounds(&self) -> bool {
+impl UiCollectionReusableView {
+    /// `UIKit.UICollectionReusableView.reuseIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "reuseIdentifier"))]
+    pub fn reuse_identifier(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionViewFlowLayout.sectionFootersPinToVisibleBounds`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sectionFootersPinToVisibleBounds", set)
-    )]
-    pub fn set_section_footers_pin_to_visible_bounds(&self, value: bool) {
-        let _ = value;
+    /// `UIKit.UICollectionReusableView.prepareForReuse()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepareForReuse()"))]
+    pub fn prepare_for_reuse(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewFlowLayout.automaticSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automaticSize"))]
-    pub fn automatic_size(main: MainThread) -> CgSize {
+    /// `UIKit.UICollectionReusableView.apply(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "apply(_:)"))]
+    pub fn apply(&self, layout_attributes: &UiCollectionViewLayoutAttributes) {
+        let _ = layout_attributes;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionReusableView.willTransition(from:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willTransition(from:to:)"))]
+    pub fn will_transition(
+        &self,
+        old_layout: &UiCollectionViewLayout,
+        new_layout: &UiCollectionViewLayout,
+    ) {
+        let _ = (old_layout, new_layout);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionReusableView.didTransition(from:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didTransition(from:to:)"))]
+    pub fn did_transition(
+        &self,
+        old_layout: &UiCollectionViewLayout,
+        new_layout: &UiCollectionViewLayout,
+    ) {
+        let _ = (old_layout, new_layout);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionReusableView.preferredLayoutAttributesFitting(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "preferredLayoutAttributesFitting(_:)")
+    )]
+    pub fn preferred_layout_attributes_fitting(
+        &self,
+        layout_attributes: &UiCollectionViewLayoutAttributes,
+    ) -> UiCollectionViewLayoutAttributes {
+        let _ = layout_attributes;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionReusableView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiCollectionReusableView {
+        let _ = frame;
         main.never()
     }
 
-    /// `UIKit.UICollectionViewFlowLayout.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCollectionViewFlowLayout {
-        main.never()
-    }
-
-    /// `UIKit.UICollectionViewFlowLayout.init(coder:)`.
+    /// `UIKit.UICollectionReusableView.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCollectionViewFlowLayout> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCollectionReusableView> {
         let _ = coder;
         main.never()
     }
+
+    /// `UIKit.UICollectionReusableView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiCollectionReusableView {
+        main.never()
+    }
 }
 
-/// `UIKit.UICollectionViewFlowLayoutInvalidationContext`.
+/// `UIKit.UICollectionView`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(
-        class = "UIKit.UICollectionViewFlowLayoutInvalidationContext",
-        main_actor
-    )
+    rydshift_tool::apple(class = "UIKit.UICollectionView", main_actor)
 )]
-pub struct UiCollectionViewFlowLayoutInvalidationContext {
+pub struct UiCollectionView {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiCollectionViewFlowLayoutInvalidationContext {
+impl Clone for UiCollectionView {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -65,12 +98,22 @@ impl Clone for UiCollectionViewFlowLayoutInvalidationContext {
     }
 }
 
-impl UiCollectionViewFlowLayoutInvalidationContext {
-    /// The value as a `UIKit.UICollectionViewLayoutInvalidationContext`, a class it descends from.
+impl UiCollectionView {
+    /// The value as a `UIKit.UIScrollView`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_collection_view_layout_invalidation_context(
-        &self,
-    ) -> UiCollectionViewLayoutInvalidationContext {
+    pub fn as_ui_scroll_view(&self) -> UiScrollView {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
@@ -80,148 +123,97 @@ impl UiCollectionViewFlowLayoutInvalidationContext {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UICollectionViewFlowLayoutInvalidationContext`.
+    /// The value, where `object` is a `UIKit.UICollectionView`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiCollectionViewFlowLayoutInvalidationContext> {
+    pub fn downcast(object: &NsObject) -> Option<UiCollectionView> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiCollectionViewFlowLayoutInvalidationContext) -> bool {
+    pub fn identical(&self, other: &UiCollectionView) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiCollectionViewFlowLayoutInvalidationContext {
-    /// `UIKit.UICollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutDelegateMetrics`.
+impl UiCollectionView {
+    /// `UIKit.UICollectionView.elementKindSectionHeader`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "invalidateFlowLayoutDelegateMetrics")
+        rydshift_tool::apple(static_property = "elementKindSectionHeader")
     )]
-    pub fn invalidate_flow_layout_delegate_metrics(&self) -> bool {
+    pub fn element_kind_section_header(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UICollectionView.elementKindSectionFooter`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "elementKindSectionFooter")
+    )]
+    pub fn element_kind_section_footer(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UICollectionView.init(frame:collectionViewLayout:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(frame:collectionViewLayout:)")
+    )]
+    pub fn with_frame_collection_view_layout(
+        main: MainThread,
+        frame: CgRect,
+        layout: &UiCollectionViewLayout,
+    ) -> UiCollectionView {
+        let _ = (frame, layout);
+        main.never()
+    }
+
+    /// `UIKit.UICollectionView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCollectionView> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UICollectionView.collectionViewLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionViewLayout"))]
+    pub fn collection_view_layout(&self) -> UiCollectionViewLayout {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutDelegateMetrics`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "invalidateFlowLayoutDelegateMetrics", set)
-    )]
-    pub fn set_invalidate_flow_layout_delegate_metrics(&self, value: bool) {
+    /// Sets `UIKit.UICollectionView.collectionViewLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionViewLayout", set))]
+    pub fn set_collection_view_layout(&self, value: &UiCollectionViewLayout) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutAttributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "invalidateFlowLayoutAttributes")
-    )]
-    pub fn invalidate_flow_layout_attributes(&self) -> bool {
+    /// `UIKit.UICollectionView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiCollectionViewDelegate> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutAttributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "invalidateFlowLayoutAttributes", set)
-    )]
-    pub fn set_invalidate_flow_layout_attributes(&self, value: bool) {
+    /// Sets `UIKit.UICollectionView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiCollectionViewDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewFlowLayoutInvalidationContext.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCollectionViewFlowLayoutInvalidationContext {
-        main.never()
-    }
-}
-
-/// `UIKit.UICollectionViewFlowLayout.SectionInsetReference`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UICollectionViewFlowLayout.SectionInsetReference")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiCollectionViewFlowLayoutSectionInsetReference {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fromContentInset"))]
-    FromContentInset,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fromSafeArea"))]
-    FromSafeArea,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fromLayoutMargins"))]
-    FromLayoutMargins,
-}
-
-/// `UIKit.UICollectionViewFocusUpdateContext`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UICollectionViewFocusUpdateContext", main_actor)
-)]
-pub struct UiCollectionViewFocusUpdateContext {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiCollectionViewFocusUpdateContext {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiCollectionViewFocusUpdateContext {
-    /// The value as a `UIKit.UIFocusUpdateContext`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_focus_update_context(&self) -> UiFocusUpdateContext {
+    /// `UIKit.UICollectionView.dataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource"))]
+    pub fn data_source(&self) -> Option<AnyUiCollectionViewDataSource> {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// Sets `UIKit.UICollectionView.dataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource", set))]
+    pub fn set_data_source(&self, value: Option<&AnyUiCollectionViewDataSource>) {
+        let _ = value;
         match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UICollectionViewFocusUpdateContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiCollectionViewFocusUpdateContext> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiCollectionViewFocusUpdateContext) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiCollectionViewFocusUpdateContext {
-    /// `UIKit.UICollectionViewFocusUpdateContext.previouslyFocusedIndexPath`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "previouslyFocusedIndexPath")
-    )]
-    pub fn previously_focused_index_path(&self) -> Option<IndexPath> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewFocusUpdateContext.nextFocusedIndexPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextFocusedIndexPath"))]
-    pub fn next_focused_index_path(&self) -> Option<IndexPath> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewFocusUpdateContext.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCollectionViewFocusUpdateContext {
-        main.never()
     }
 }

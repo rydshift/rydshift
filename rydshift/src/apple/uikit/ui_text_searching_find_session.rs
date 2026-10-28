@@ -105,6 +105,29 @@ impl UiTextSelectionDisplayInteraction {
         match self.absent {}
     }
 
+    /// `UIKit.UITextSelectionDisplayInteraction.textInput`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInput"))]
+    pub fn text_input(&self) -> Option<AnyUiTextInput> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextSelectionDisplayInteraction.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiTextSelectionDisplayInteractionDelegate> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextSelectionDisplayInteraction.init(textInput:delegate:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textInput:delegate:)"))]
+    pub fn with_text_input_delegate(
+        main: MainThread,
+        text_input: &AnyUiTextInput,
+        delegate: &AnyUiTextSelectionDisplayInteractionDelegate,
+    ) -> UiTextSelectionDisplayInteraction {
+        let _ = (text_input, delegate);
+        main.never()
+    }
+
     /// `UIKit.UITextSelectionDisplayInteraction.layoutManagedSubviews()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutManagedSubviews()"))]
     pub fn layout_managed_subviews(&self) {
@@ -138,18 +161,21 @@ impl UiTextSelectionDisplayInteraction {
     }
 }
 
-/// `UIKit.UITextSelectionRect`.
+/// `any UIKit.UITextSelectionDisplayInteractionDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextSelectionRect", main_actor)
+    rydshift_tool::apple(
+        protocol = "UIKit.UITextSelectionDisplayInteractionDelegate",
+        main_actor
+    )
 )]
-pub struct UiTextSelectionRect {
+pub struct AnyUiTextSelectionDisplayInteractionDelegate {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiTextSelectionRect {
+impl Clone for AnyUiTextSelectionDisplayInteractionDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -157,24 +183,33 @@ impl Clone for UiTextSelectionRect {
     }
 }
 
-impl UiTextSelectionRect {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UITextSelectionRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextSelectionRect> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiTextSelectionDisplayInteractionDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextSelectionRect) -> bool {
+    pub fn identical(&self, other: &AnyUiTextSelectionDisplayInteractionDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }
+}
+
+impl AnyUiTextSelectionDisplayInteractionDelegate {
+    /// An object that conforms to `UIKit.UITextSelectionDisplayInteractionDelegate` by `value`'s impl of `UiTextSelectionDisplayInteractionDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiTextSelectionDisplayInteractionDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiTextSelectionDisplayInteractionDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `UIKit.UITextSelectionDisplayInteractionDelegate`, which a type conforms to through an adapter: `AnyUiTextSelectionDisplayInteractionDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UITextSelectionDisplayInteractionDelegate")
+)]
+pub trait UiTextSelectionDisplayInteractionDelegate: Sized + 'static {
+    optional_requirement!("selectionContainerViewBelowText(for:)" fn selection_container_view_below_text(&self, main: MainThread, interaction: UiTextSelectionDisplayInteraction) -> Option<UiView>);
 }

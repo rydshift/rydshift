@@ -3,179 +3,195 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTableView {
-    /// `AppKit.NSTableView.register(_:forIdentifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "register(_:forIdentifier:)"))]
-    pub fn register(&self, nib: Option<&NsNib>, identifier: &NsUserInterfaceItemIdentifier) {
-        let _ = (nib, identifier);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.didAdd(_:forRow:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didAdd(_:forRow:)"))]
-    pub fn did_add(&self, row_view: &NsTableRowView, row: isize) {
-        let _ = (row_view, row);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.didRemove(_:forRow:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didRemove(_:forRow:)"))]
-    pub fn did_remove(&self, row_view: &NsTableRowView, row: isize) {
-        let _ = (row_view, row);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.usesStaticContents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesStaticContents"))]
-    pub fn uses_static_contents(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableView.usesStaticContents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesStaticContents", set))]
-    pub fn set_uses_static_contents(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.userInterfaceLayoutDirection`.
+impl NsSpellChecker {
+    /// `AppKit.NSSpellChecker.isAutomaticPeriodSubstitutionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
+        rydshift_tool::apple(static_property = "isAutomaticPeriodSubstitutionEnabled")
     )]
-    pub fn user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
-        match self.absent {}
+    pub fn is_automatic_period_substitution_enabled(platform: Platform) -> bool {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSTableView.userInterfaceLayoutDirection`.
+    /// `AppKit.NSSpellChecker.isAutomaticTextCompletionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection", set)
+        rydshift_tool::apple(static_property = "isAutomaticTextCompletionEnabled")
     )]
-    pub fn set_user_interface_layout_direction(&self, value: NsUserInterfaceLayoutDirection) {
-        let _ = value;
-        match self.absent {}
+    pub fn is_automatic_text_completion_enabled(platform: Platform) -> bool {
+        platform.never()
     }
 
-    /// `AppKit.NSTableView.usesAutomaticRowHeights`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesAutomaticRowHeights"))]
-    pub fn uses_automatic_row_heights(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableView.usesAutomaticRowHeights`.
+    /// `AppKit.NSSpellChecker.isAutomaticInlinePredictionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "usesAutomaticRowHeights", set)
+        rydshift_tool::apple(static_property = "isAutomaticInlinePredictionEnabled")
     )]
-    pub fn set_uses_automatic_row_heights(&self, value: bool) {
-        let _ = value;
+    pub fn is_automatic_inline_prediction_enabled(platform: Platform) -> bool {
+        platform.never()
+    }
+
+    /// `AppKit.NSSpellChecker.language()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "language()"))]
+    pub fn language(&self) -> String {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.selectionDidChangeNotification`.
+    /// `AppKit.NSSpellChecker.setLanguage(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setLanguage(_:)"))]
+    pub fn set_language(&self, language: &str) -> bool {
+        let _ = language;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSpellChecker.didChangeAutomaticSpellingCorrectionNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "selectionDidChangeNotification")
+        rydshift_tool::apple(static_property = "didChangeAutomaticSpellingCorrectionNotification")
     )]
-    pub fn selection_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn did_change_automatic_spelling_correction_notification(
+        platform: Platform,
+    ) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSSpellChecker.didChangeAutomaticTextReplacementNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeAutomaticTextReplacementNotification")
+    )]
+    pub fn did_change_automatic_text_replacement_notification(
+        platform: Platform,
+    ) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSSpellChecker.didChangeAutomaticQuoteSubstitutionNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeAutomaticQuoteSubstitutionNotification")
+    )]
+    pub fn did_change_automatic_quote_substitution_notification(
+        platform: Platform,
+    ) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSSpellChecker.didChangeAutomaticDashSubstitutionNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeAutomaticDashSubstitutionNotification")
+    )]
+    pub fn did_change_automatic_dash_substitution_notification(
+        platform: Platform,
+    ) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSSpellChecker.didChangeAutomaticCapitalizationNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeAutomaticCapitalizationNotification")
+    )]
+    pub fn did_change_automatic_capitalization_notification(
+        platform: Platform,
+    ) -> NsNotificationName {
+        platform.never()
     }
 }
 
-impl NsTableView {
-    /// `AppKit.NSTableView.columnDidMoveNotification`.
+impl NsSpellChecker {
+    /// `AppKit.NSSpellChecker.didChangeAutomaticPeriodSubstitutionNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "columnDidMoveNotification")
+        rydshift_tool::apple(static_property = "didChangeAutomaticPeriodSubstitutionNotification")
     )]
-    pub fn column_did_move_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn did_change_automatic_period_substitution_notification(
+        platform: Platform,
+    ) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `AppKit.NSTableView.columnDidResizeNotification`.
+    /// `AppKit.NSSpellChecker.didChangeAutomaticTextCompletionNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "columnDidResizeNotification")
+        rydshift_tool::apple(static_property = "didChangeAutomaticTextCompletionNotification")
     )]
-    pub fn column_did_resize_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn did_change_automatic_text_completion_notification(
+        platform: Platform,
+    ) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `AppKit.NSTableView.selectionIsChangingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "selectionIsChangingNotification")
-    )]
-    pub fn selection_is_changing_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSTableView.rowViewIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rowViewIdentifier"))]
-    pub fn row_view_identifier(main: MainThread) -> NsUserInterfaceItemIdentifier {
-        main.never()
-    }
-
-    /// `AppKit.NSTableView.init()`.
+    /// `AppKit.NSSpellChecker.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTableView {
-        main.never()
+    pub fn new(platform: Platform) -> NsSpellChecker {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSTableView.accessibilityLabel()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
-    pub fn accessibility_label(&self) -> Option<String> {
-        match self.absent {}
-    }
+/// `AppKit.NSSpellChecker.CorrectionIndicatorType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSSpellChecker.CorrectionIndicatorType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsSpellCheckerCorrectionIndicatorType(pub isize);
 
-    /// `AppKit.NSTableView.draggingSession(_:sourceOperationMaskFor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draggingSession(_:sourceOperationMaskFor:)")
-    )]
-    pub fn dragging_session_source_operation_mask_for(
-        &self,
-        session: &NsDraggingSession,
-        context: NsDraggingContext,
-    ) -> NsDragOperation {
-        let _ = (session, context);
-        match self.absent {}
-    }
+impl NsSpellCheckerCorrectionIndicatorType {
+    /// `AppKit.NSSpellChecker.CorrectionIndicatorType.default`.
+    pub const DEFAULT: NsSpellCheckerCorrectionIndicatorType =
+        NsSpellCheckerCorrectionIndicatorType(0);
 
-    /// `AppKit.NSTableView.draggingSession(_:willBeginAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draggingSession(_:willBeginAt:)")
-    )]
-    pub fn dragging_session_will_begin_at(
-        &self,
-        session: &NsDraggingSession,
-        screen_point: CgPoint,
-    ) {
-        let _ = (session, screen_point);
-        match self.absent {}
-    }
+    /// `AppKit.NSSpellChecker.CorrectionIndicatorType.reversion`.
+    pub const REVERSION: NsSpellCheckerCorrectionIndicatorType =
+        NsSpellCheckerCorrectionIndicatorType(1);
 
-    /// `AppKit.NSTableView.draggingSession(_:movedTo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draggingSession(_:movedTo:)"))]
-    pub fn dragging_session_moved_to(&self, session: &NsDraggingSession, screen_point: CgPoint) {
-        let _ = (session, screen_point);
-        match self.absent {}
-    }
+    /// `AppKit.NSSpellChecker.CorrectionIndicatorType.guesses`.
+    pub const GUESSES: NsSpellCheckerCorrectionIndicatorType =
+        NsSpellCheckerCorrectionIndicatorType(2);
+}
 
-    /// `AppKit.NSTableView.draggingSession(_:endedAt:operation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draggingSession(_:endedAt:operation:)")
-    )]
-    pub fn dragging_session_ended_at_operation(
-        &self,
-        session: &NsDraggingSession,
-        screen_point: CgPoint,
-        operation: &NsDragOperation,
-    ) {
-        let _ = (session, screen_point, operation);
+/// `AppKit.NSSpellChecker.CorrectionResponse`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSSpellChecker.CorrectionResponse")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsSpellCheckerCorrectionResponse(pub isize);
+
+impl NsSpellCheckerCorrectionResponse {
+    /// `AppKit.NSSpellChecker.CorrectionResponse.none`.
+    pub const NONE: NsSpellCheckerCorrectionResponse = NsSpellCheckerCorrectionResponse(0);
+
+    /// `AppKit.NSSpellChecker.CorrectionResponse.accepted`.
+    pub const ACCEPTED: NsSpellCheckerCorrectionResponse = NsSpellCheckerCorrectionResponse(1);
+
+    /// `AppKit.NSSpellChecker.CorrectionResponse.rejected`.
+    pub const REJECTED: NsSpellCheckerCorrectionResponse = NsSpellCheckerCorrectionResponse(2);
+
+    /// `AppKit.NSSpellChecker.CorrectionResponse.ignored`.
+    pub const IGNORED: NsSpellCheckerCorrectionResponse = NsSpellCheckerCorrectionResponse(3);
+
+    /// `AppKit.NSSpellChecker.CorrectionResponse.edited`.
+    pub const EDITED: NsSpellCheckerCorrectionResponse = NsSpellCheckerCorrectionResponse(4);
+
+    /// `AppKit.NSSpellChecker.CorrectionResponse.reverted`.
+    pub const REVERTED: NsSpellCheckerCorrectionResponse = NsSpellCheckerCorrectionResponse(5);
+}
+
+/// `AppKit.NSSpellChecker.OptionKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSSpellChecker.OptionKey")
+)]
+pub struct NsSpellCheckerOptionKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsSpellCheckerOptionKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

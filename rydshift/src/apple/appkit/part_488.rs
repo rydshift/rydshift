@@ -3,211 +3,176 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindow {
-    /// Sets `AppKit.NSWindow.isReleasedWhenClosed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReleasedWhenClosed", set))]
-    pub fn set_is_released_when_closed(&self, value: bool) {
-        let _ = value;
+impl NsTouch {
+    /// `AppKit.NSTouch.phase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "phase"))]
+    pub fn phase(&self) -> NsTouchPhase {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.miniaturize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "miniaturize(_:)"))]
-    pub fn miniaturize(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTouch.normalizedPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "normalizedPosition"))]
+    pub fn normalized_position(&self) -> CgPoint {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.deminiaturize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deminiaturize(_:)"))]
-    pub fn deminiaturize(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTouch.isResting`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isResting"))]
+    pub fn is_resting(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isZoomed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isZoomed"))]
-    pub fn is_zoomed(&self) -> bool {
+    /// `AppKit.NSTouch.deviceSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "deviceSize"))]
+    pub fn device_size(&self) -> CgSize {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.zoom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "zoom(_:)"))]
-    pub fn zoom(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTouch.type`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "type"))]
+    pub fn type_(&self) -> NsTouchTouchType {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isMiniaturized`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMiniaturized"))]
-    pub fn is_miniaturized(&self) -> bool {
+    /// `AppKit.NSTouch.location(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(in:)"))]
+    pub fn location(&self, view: Option<&NsView>) -> CgPoint {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> Option<NsColor> {
+    /// `AppKit.NSTouch.previousLocation(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "previousLocation(in:)"))]
+    pub fn previous_location(&self, view: Option<&NsView>) -> CgPoint {
+        let _ = view;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&self, value: Option<&NsColor>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSTouch.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTouch {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSWindow.isMovable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMovable"))]
-    pub fn is_movable(&self) -> bool {
-        match self.absent {}
-    }
+/// `AppKit.NSTouchBar`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSTouchBar", main_actor)
+)]
+pub struct NsTouchBar {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// Sets `AppKit.NSWindow.isMovable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMovable", set))]
-    pub fn set_is_movable(&self, value: bool) {
-        let _ = value;
+impl Clone for NsTouchBar {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.isMovableByWindowBackground`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isMovableByWindowBackground")
-    )]
-    pub fn is_movable_by_window_background(&self) -> bool {
+impl NsTouchBar {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.isMovableByWindowBackground`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isMovableByWindowBackground", set)
-    )]
-    pub fn set_is_movable_by_window_background(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSTouchBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTouchBar> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSWindow.hidesOnDeactivate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesOnDeactivate"))]
-    pub fn hides_on_deactivate(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.hidesOnDeactivate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesOnDeactivate", set))]
-    pub fn set_hides_on_deactivate(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.canHide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canHide"))]
-    pub fn can_hide(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.canHide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canHide", set))]
-    pub fn set_can_hide(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.center()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "center()"))]
-    pub fn center(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.makeKeyAndOrderFront(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeKeyAndOrderFront(_:)"))]
-    pub fn make_key_and_order_front(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.orderFront(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFront(_:)"))]
-    pub fn order_front(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.orderBack(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderBack(_:)"))]
-    pub fn order_back(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsTouchBar) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.orderOut(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderOut(_:)"))]
-    pub fn order_out(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+impl NsTouchBar {
+    /// `AppKit.NSTouchBar.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsTouchBar {
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBar.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTouchBar> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBar.customizationAllowedItemIdentifiers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "customizationAllowedItemIdentifiers")
+    )]
+    pub fn customization_allowed_item_identifiers(&self) -> Vec<NsTouchBarItemIdentifier> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.order(_:relativeTo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "order(_:relativeTo:)"))]
-    pub fn order(&self, place: NsWindowOrderingMode, other_win: isize) {
-        let _ = (place, other_win);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.orderFrontRegardless()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontRegardless()"))]
-    pub fn order_front_regardless(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.miniwindowImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowImage"))]
-    pub fn miniwindow_image(&self) -> Option<NsImage> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.miniwindowImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowImage", set))]
-    pub fn set_miniwindow_image(&self, value: Option<&NsImage>) {
+    /// Sets `AppKit.NSTouchBar.customizationAllowedItemIdentifiers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "customizationAllowedItemIdentifiers", set)
+    )]
+    pub fn set_customization_allowed_item_identifiers(&self, value: &[&NsTouchBarItemIdentifier]) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.miniwindowTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowTitle"))]
-    pub fn miniwindow_title(&self) -> Option<String> {
+    /// `AppKit.NSTouchBar.customizationRequiredItemIdentifiers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "customizationRequiredItemIdentifiers")
+    )]
+    pub fn customization_required_item_identifiers(&self) -> Vec<NsTouchBarItemIdentifier> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.miniwindowTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowTitle", set))]
-    pub fn set_miniwindow_title(&self, value: Option<&str>) {
+    /// Sets `AppKit.NSTouchBar.customizationRequiredItemIdentifiers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "customizationRequiredItemIdentifiers", set)
+    )]
+    pub fn set_customization_required_item_identifiers(&self, value: &[&NsTouchBarItemIdentifier]) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.dockTile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dockTile"))]
-    pub fn dock_tile(&self) -> NsDockTile {
+    /// `AppKit.NSTouchBar.defaultItemIdentifiers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultItemIdentifiers"))]
+    pub fn default_item_identifiers(&self) -> Vec<NsTouchBarItemIdentifier> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isDocumentEdited`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDocumentEdited"))]
-    pub fn is_document_edited(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.isDocumentEdited`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDocumentEdited", set))]
-    pub fn set_is_document_edited(&self, value: bool) {
+    /// Sets `AppKit.NSTouchBar.defaultItemIdentifiers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "defaultItemIdentifiers", set)
+    )]
+    pub fn set_default_item_identifiers(&self, value: &[&NsTouchBarItemIdentifier]) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTouchBar.itemIdentifiers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemIdentifiers"))]
+    pub fn item_identifiers(&self) -> Vec<NsTouchBarItemIdentifier> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTouchBar.principalItemIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "principalItemIdentifier"))]
+    pub fn principal_item_identifier(&self) -> Option<NsTouchBarItemIdentifier> {
         match self.absent {}
     }
 }

@@ -3,245 +3,216 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsObject {
-    /// `ObjectiveC.NSObject.mutableOrderedSetValue(forKeyPath:)`.
+impl NsNotificationName {
+    /// `Foundation.NSNotification.Name.NSSystemClockDidChange`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "mutableOrderedSetValue(forKeyPath:)")
+        rydshift_tool::apple(static_property = "NSSystemClockDidChange")
     )]
-    pub fn mutable_ordered_set_value_for_key_path(&self, key_path: &str) -> NsMutableOrderedSet {
-        let _ = key_path;
-        match self.absent {}
+    pub fn ns_system_clock_did_change(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `ObjectiveC.NSObject.mutableSetValue(forKeyPath:)`.
+    /// `Foundation.NSNotification.Name.NSFileHandleReadToEndOfFileCompletion`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "mutableSetValue(forKeyPath:)")
+        rydshift_tool::apple(static_property = "NSFileHandleReadToEndOfFileCompletion")
     )]
-    pub fn mutable_set_value_for_key_path(&self, key_path: &str) -> NsMutableSet {
-        let _ = key_path;
-        match self.absent {}
+    pub fn ns_file_handle_read_to_end_of_file_completion(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `ObjectiveC.NSObject.setValue(_:forUndefinedKey:)`.
+    /// `Foundation.NSNotification.Name.NSFileHandleConnectionAccepted`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setValue(_:forUndefinedKey:)")
+        rydshift_tool::apple(static_property = "NSFileHandleConnectionAccepted")
     )]
-    pub fn set_value_for_undefined_key(&self, value: Option<&NsObject>, key: &str) {
-        let _ = (value, key);
-        match self.absent {}
+    pub fn ns_file_handle_connection_accepted(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `ObjectiveC.NSObject.setNilValueForKey(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNilValueForKey(_:)"))]
-    pub fn set_nil_value_for_key(&self, key: &str) {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.isEqual(to:)`.
+    /// `Foundation.NSNotification.Name.NSFileHandleDataAvailable`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "isEqual(to:)", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(static_property = "NSFileHandleDataAvailable")
     )]
-    pub fn is_equal_to(&self, object: Option<&NsObject>) -> bool {
-        let _ = object;
-        match self.absent {}
+    pub fn ns_file_handle_data_available(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `ObjectiveC.NSObject.isLessThanOrEqual(to:)`.
+    /// `Foundation.NSNotification.Name.NSProcessInfoPowerStateDidChange`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "isLessThanOrEqual(to:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(static_property = "NSProcessInfoPowerStateDidChange")
     )]
-    pub fn is_less_than_or_equal(&self, object: Option<&NsObject>) -> bool {
-        let _ = object;
-        match self.absent {}
+    pub fn ns_process_info_power_state_did_change(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `ObjectiveC.NSObject.isLessThan(_:)`.
+    /// `Foundation.NSNotification.Name.NSBundleResourceRequestLowDiskSpace`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "isLessThan(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
+            static_property = "NSBundleResourceRequestLowDiskSpace",
+            available = "iOS 18.0, macCatalyst 18.0"
         )
     )]
-    pub fn is_less_than(&self, object: Option<&NsObject>) -> bool {
-        let _ = object;
-        match self.absent {}
+    pub fn ns_bundle_resource_request_low_disk_space(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `ObjectiveC.NSObject.isGreaterThanOrEqual(to:)`.
+    /// `Foundation.NSNotification.Name.NSExtensionHostWillEnterForeground`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "isGreaterThanOrEqual(to:)",
-            available = "macOS 15.0, macCatalyst 18.0"
+            static_property = "NSExtensionHostWillEnterForeground",
+            available = "iOS 18.0, macCatalyst 18.0"
         )
     )]
-    pub fn is_greater_than_or_equal(&self, object: Option<&NsObject>) -> bool {
-        let _ = object;
-        match self.absent {}
+    pub fn ns_extension_host_will_enter_foreground(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `ObjectiveC.NSObject.isGreaterThan(_:)`.
+    /// `Foundation.NSNotification.Name.NSExtensionHostDidEnterBackground`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "isGreaterThan(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
+            static_property = "NSExtensionHostDidEnterBackground",
+            available = "iOS 18.0, macCatalyst 18.0"
         )
     )]
-    pub fn is_greater_than(&self, object: Option<&NsObject>) -> bool {
-        let _ = object;
-        match self.absent {}
+    pub fn ns_extension_host_did_enter_background(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `ObjectiveC.NSObject.isNotEqual(to:)`.
+    /// `Foundation.NSNotification.Name.NSExtensionHostWillResignActive`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "isNotEqual(to:)",
-            available = "macOS 15.0, macCatalyst 18.0"
+            static_property = "NSExtensionHostWillResignActive",
+            available = "iOS 18.0, macCatalyst 18.0"
         )
     )]
-    pub fn is_not_equal(&self, object: Option<&NsObject>) -> bool {
-        let _ = object;
+    pub fn ns_extension_host_will_resign_active(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSExtensionHostDidBecomeActive`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "NSExtensionHostDidBecomeActive",
+            available = "iOS 18.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn ns_extension_host_did_become_active(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSNull`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSNull"))]
+pub struct NsNull {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsNull {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsObject {
-    /// `ObjectiveC.NSObject.doesContain(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "doesContain(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn does_contain(&self, object: &NsObject) -> bool {
-        let _ = object;
+impl NsNull {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.isLike(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "isLike(_:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn is_like(&self, object: &str) -> bool {
+    /// The value, where `object` is a `Foundation.NSNull`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsNull> {
         let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsNull) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsNull {
+    /// `Foundation.NSNull.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsNull> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSNull.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsNull {
+        platform.never()
+    }
+
+    /// `Foundation.NSNull.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.isCaseInsensitiveLike(_:)`.
+    /// `Foundation.NSNull.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "isCaseInsensitiveLike(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn is_case_insensitive_like(&self, object: &str) -> bool {
-        let _ = object;
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSNumber`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSNumber"))]
+pub struct NsNumber {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsNumber {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsNumber {
+    /// The value as a `Foundation.NSValue`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_value(&self) -> NsValue {
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.scriptingIsEqual(to:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "scriptingIsEqual(to:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn scripting_is_equal(&self, object: &NsObject) -> bool {
-        let _ = object;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.scriptingIsLessThanOrEqual(to:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "scriptingIsLessThanOrEqual(to:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn scripting_is_less_than_or_equal(&self, object: &NsObject) -> bool {
+    /// The value, where `object` is a `Foundation.NSNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsNumber> {
         let _ = object;
-        match self.absent {}
+        None
     }
 
-    /// `ObjectiveC.NSObject.scriptingIsLessThan(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "scriptingIsLessThan(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn scripting_is_less_than(&self, object: &NsObject) -> bool {
-        let _ = object;
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.scriptingIsGreaterThanOrEqual(to:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "scriptingIsGreaterThanOrEqual(to:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn scripting_is_greater_than_or_equal(&self, object: &NsObject) -> bool {
-        let _ = object;
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.scriptingIsGreaterThan(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "scriptingIsGreaterThan(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn scripting_is_greater_than(&self, object: &NsObject) -> bool {
-        let _ = object;
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.scriptingBegins(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "scriptingBegins(with:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn scripting_begins(&self, object: &NsObject) -> bool {
-        let _ = object;
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.scriptingEnds(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "scriptingEnds(with:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn scripting_ends(&self, object: &NsObject) -> bool {
-        let _ = object;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsNumber) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

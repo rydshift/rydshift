@@ -3,223 +3,172 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UnitConcentrationMass {
-    /// `Foundation.UnitConcentrationMass.gramsPerLiter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gramsPerLiter"))]
-    pub fn grams_per_liter(platform: Platform) -> UnitConcentrationMass {
+impl Thread {
+    /// `Foundation.Thread.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
+    pub fn current(platform: Platform) -> Thread {
         platform.never()
     }
 
-    /// `Foundation.UnitConcentrationMass.milligramsPerDeciliter`.
+    /// `Foundation.Thread.detachNewThread(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "milligramsPerDeciliter")
+        rydshift_tool::apple(static_method = "detachNewThread(_:)", callback = "hopped")
     )]
-    pub fn milligrams_per_deciliter(platform: Platform) -> UnitConcentrationMass {
+    pub fn detach_new_thread(platform: Platform, block: Box<dyn FnMut()>) {
+        let _ = block;
         platform.never()
     }
 
-    /// `Foundation.UnitConcentrationMass.millimolesPerLiter(withGramsPerMole:)`.
+    /// `Foundation.Thread.isMultiThreaded()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "isMultiThreaded()"))]
+    pub fn is_multi_threaded(platform: Platform) -> bool {
+        platform.never()
+    }
+
+    /// `Foundation.Thread.threadDictionary`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "threadDictionary"))]
+    pub fn thread_dictionary(&self) -> NsMutableDictionary {
+        match self.absent {}
+    }
+
+    /// `Foundation.Thread.sleep(until:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "sleep(until:)"))]
+    pub fn sleep_until(platform: Platform, date: &Date) {
+        let _ = date;
+        platform.never()
+    }
+
+    /// `Foundation.Thread.sleep(forTimeInterval:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "millimolesPerLiter(withGramsPerMole:)")
+        rydshift_tool::apple(static_method = "sleep(forTimeInterval:)")
     )]
-    pub fn millimoles_per_liter(platform: Platform, grams_per_mole: f64) -> UnitConcentrationMass {
-        let _ = grams_per_mole;
+    pub fn sleep_for_time_interval(platform: Platform, ti: f64) {
+        let _ = ti;
         platform.never()
     }
 
-    /// `Foundation.UnitConcentrationMass.init(forLocale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
-    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitConcentrationMass {
-        let _ = for_locale;
+    /// `Foundation.Thread.exit()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "exit()"))]
+    pub fn exit(platform: Platform) {
         platform.never()
     }
 
-    /// `Foundation.UnitConcentrationMass.init(symbol:converter:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
-    pub fn with_symbol_converter(
-        platform: Platform,
-        symbol: &str,
-        converter: &UnitConverter,
-    ) -> UnitConcentrationMass {
-        let _ = (symbol, converter);
-        platform.never()
-    }
-
-    /// `Foundation.UnitConcentrationMass.init(symbol:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
-    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitConcentrationMass {
-        let _ = symbol;
-        platform.never()
-    }
-
-    /// `Foundation.UnitConcentrationMass.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitConcentrationMass> {
-        let _ = coder;
-        platform.never()
-    }
-}
-
-/// `Foundation.UnitConverter`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitConverter"))]
-pub struct UnitConverter {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UnitConverter {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UnitConverter {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `Foundation.Thread.qualityOfService`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "qualityOfService"))]
+    pub fn quality_of_service(&self) -> QualityOfService {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.UnitConverter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UnitConverter> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UnitConverter) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UnitConverter {
-    /// `Foundation.UnitConverter.baseUnitValue(fromValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "baseUnitValue(fromValue:)"))]
-    pub fn base_unit_value(&self, value: f64) -> f64 {
+    /// Sets `Foundation.Thread.qualityOfService`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "qualityOfService", set))]
+    pub fn set_quality_of_service(&self, value: QualityOfService) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.UnitConverter.value(fromBaseUnitValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "value(fromBaseUnitValue:)"))]
-    pub fn value(&self, base_unit_value: f64) -> f64 {
-        let _ = base_unit_value;
-        match self.absent {}
-    }
-
-    /// `Foundation.UnitConverter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UnitConverter {
+    /// `Foundation.Thread.callStackReturnAddresses`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "callStackReturnAddresses")
+    )]
+    pub fn call_stack_return_addresses(platform: Platform) -> Vec<NsNumber> {
         platform.never()
     }
 }
 
-/// `Foundation.UnitConverterLinear`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.UnitConverterLinear")
-)]
-pub struct UnitConverterLinear {
+impl Thread {
+    /// `Foundation.Thread.callStackSymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "callStackSymbols"))]
+    pub fn call_stack_symbols(platform: Platform) -> Vec<String> {
+        platform.never()
+    }
+
+    /// `Foundation.Thread.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Thread.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
+    pub fn set_name(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Thread.stackSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stackSize"))]
+    pub fn stack_size(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Thread.stackSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stackSize", set))]
+    pub fn set_stack_size(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Thread.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> Thread {
+        platform.never()
+    }
+
+    /// `Foundation.Thread.init(block:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(block:)", callback = "hopped")
+    )]
+    pub fn with_block(platform: Platform, block: Box<dyn FnMut()>) -> Thread {
+        let _ = block;
+        platform.never()
+    }
+
+    /// `Foundation.Thread.isExecuting`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExecuting"))]
+    pub fn is_executing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.Thread.isFinished`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFinished"))]
+    pub fn is_finished(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.Thread.isCancelled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCancelled"))]
+    pub fn is_cancelled(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl Thread {
+    /// `Foundation.Thread.cancel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancel()"))]
+    pub fn cancel(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.Thread.start()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "start()"))]
+    pub fn start(&self) {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.TimeZone`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.TimeZone"))]
+pub struct TimeZone {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UnitConverterLinear {
+impl Clone for TimeZone {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
-    }
-}
-
-impl UnitConverterLinear {
-    /// The value as a `Foundation.UnitConverter`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_unit_converter(&self) -> UnitConverter {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.UnitConverterLinear`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UnitConverterLinear> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UnitConverterLinear) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UnitConverterLinear {
-    /// `Foundation.UnitConverterLinear.coefficient`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "coefficient"))]
-    pub fn coefficient(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.UnitConverterLinear.constant`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "constant"))]
-    pub fn constant(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.UnitConverterLinear.init(coefficient:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coefficient:)"))]
-    pub fn with_coefficient(platform: Platform, coefficient: f64) -> UnitConverterLinear {
-        let _ = coefficient;
-        platform.never()
-    }
-
-    /// `Foundation.UnitConverterLinear.init(coefficient:constant:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coefficient:constant:)"))]
-    pub fn with_coefficient_constant(
-        platform: Platform,
-        coefficient: f64,
-        constant: f64,
-    ) -> UnitConverterLinear {
-        let _ = (coefficient, constant);
-        platform.never()
-    }
-
-    /// `Foundation.UnitConverterLinear.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitConverterLinear> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.UnitConverterLinear.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UnitConverterLinear {
-        platform.never()
-    }
-
-    /// `Foundation.UnitConverterLinear.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `Foundation.UnitConverterLinear.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
     }
 }

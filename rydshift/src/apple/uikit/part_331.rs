@@ -3,41 +3,135 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTableViewFocusUpdateContext {
-    /// `UIKit.UITableViewFocusUpdateContext.previouslyFocusedIndexPath`.
+impl UiSearchSuggestionItem {
+    /// `UIKit.UISearchSuggestionItem.init(localizedSuggestion:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(localizedSuggestion:)"))]
+    pub fn with_localized_suggestion(main: MainThread, suggestion: &str) -> UiSearchSuggestionItem {
+        let _ = suggestion;
+        main.never()
+    }
+
+    /// `UIKit.UISearchSuggestionItem.init(localizedSuggestion:localizedDescription:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "previouslyFocusedIndexPath")
+        rydshift_tool::apple(init = "init(localizedSuggestion:localizedDescription:)")
     )]
-    pub fn previously_focused_index_path(&self) -> Option<IndexPath> {
+    pub fn with_localized_suggestion_localized_description(
+        main: MainThread,
+        suggestion: &str,
+        description: Option<&str>,
+    ) -> UiSearchSuggestionItem {
+        let _ = (suggestion, description);
+        main.never()
+    }
+
+    /// `UIKit.UISearchSuggestionItem.init(localizedSuggestion:localizedDescription:iconImage:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(localizedSuggestion:localizedDescription:iconImage:)")
+    )]
+    pub fn with_localized_suggestion_localized_description_icon_image(
+        main: MainThread,
+        suggestion: &str,
+        description: Option<&str>,
+        icon_image: Option<&UiImage>,
+    ) -> UiSearchSuggestionItem {
+        let _ = (suggestion, description, icon_image);
+        main.never()
+    }
+
+    /// `UIKit.UISearchSuggestionItem.init(localizedAttributedSuggestion:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(localizedAttributedSuggestion:)")
+    )]
+    pub fn with_localized_attributed_suggestion(
+        main: MainThread,
+        suggestion: &NsAttributedString,
+    ) -> UiSearchSuggestionItem {
+        let _ = suggestion;
+        main.never()
+    }
+
+    /// `UIKit.UISearchSuggestionItem.init(localizedAttributedSuggestion:localizedDescription:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(localizedAttributedSuggestion:localizedDescription:)")
+    )]
+    pub fn with_localized_attributed_suggestion_localized_description(
+        main: MainThread,
+        suggestion: &NsAttributedString,
+        description: Option<&str>,
+    ) -> UiSearchSuggestionItem {
+        let _ = (suggestion, description);
+        main.never()
+    }
+
+    /// `UIKit.UISearchSuggestionItem.init(localizedAttributedSuggestion:localizedDescription:iconImage:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(localizedAttributedSuggestion:localizedDescription:iconImage:)"
+        )
+    )]
+    pub fn with_localized_attributed_suggestion_localized_description_icon_image(
+        main: MainThread,
+        suggestion: &NsAttributedString,
+        description: Option<&str>,
+        icon_image: Option<&UiImage>,
+    ) -> UiSearchSuggestionItem {
+        let _ = (suggestion, description, icon_image);
+        main.never()
+    }
+
+    /// `UIKit.UISearchSuggestionItem.localizedAttributedSuggestion`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "localizedAttributedSuggestion")
+    )]
+    pub fn localized_attributed_suggestion(&self) -> Option<NsAttributedString> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewFocusUpdateContext.nextFocusedIndexPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextFocusedIndexPath"))]
-    pub fn next_focused_index_path(&self) -> Option<IndexPath> {
+    /// `UIKit.UISearchSuggestionItem.localizedSuggestion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedSuggestion"))]
+    pub fn localized_suggestion(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewFocusUpdateContext.init()`.
+    /// `UIKit.UISearchSuggestionItem.localizedDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedDescription"))]
+    pub fn localized_description(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchSuggestionItem.iconImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "iconImage"))]
+    pub fn icon_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+}
+
+impl UiSearchSuggestionItem {
+    /// `UIKit.UISearchSuggestionItem.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTableViewFocusUpdateContext {
+    pub fn new(main: MainThread) -> UiSearchSuggestionItem {
         main.never()
     }
 }
 
-/// `UIKit.UITableViewHeaderFooterView`.
+/// `UIKit.UISearchTab`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UITableViewHeaderFooterView", main_actor)
+    rydshift_tool::apple(class = "UIKit.UISearchTab", main_actor)
 )]
-pub struct UiTableViewHeaderFooterView {
+pub struct UiSearchTab {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiTableViewHeaderFooterView {
+impl Clone for UiSearchTab {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -45,16 +139,10 @@ impl Clone for UiTableViewHeaderFooterView {
     }
 }
 
-impl UiTableViewHeaderFooterView {
-    /// The value as a `UIKit.UIView`, a class it descends from.
+impl UiSearchTab {
+    /// The value as a `UIKit.UITab`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view(&self) -> UiView {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
+    pub fn as_ui_tab(&self) -> UiTab {
         match self.absent {}
     }
 
@@ -64,101 +152,52 @@ impl UiTableViewHeaderFooterView {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITableViewHeaderFooterView`.
+    /// The value, where `object` is a `UIKit.UISearchTab`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTableViewHeaderFooterView> {
+    pub fn downcast(object: &NsObject) -> Option<UiSearchTab> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTableViewHeaderFooterView) -> bool {
+    pub fn identical(&self, other: &UiSearchTab) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiTableViewHeaderFooterView {
-    /// `UIKit.UITableViewHeaderFooterView.defaultContentConfiguration()`.
+impl UiSearchTab {
+    /// `UIKit.UISearchTab.automaticallyActivatesSearch`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "defaultContentConfiguration()")
+        rydshift_tool::apple(
+            property = "automaticallyActivatesSearch",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn default_content_configuration(&self) -> UiListContentConfiguration {
+    pub fn automatically_activates_search(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewHeaderFooterView.configurationState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configurationState"))]
-    pub fn configuration_state(&self) -> UiViewConfigurationState {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewHeaderFooterView.updateConfiguration(using:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateConfiguration(using:)"))]
-    pub fn update_configuration(&self, state: &UiViewConfigurationState) {
-        let _ = state;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewHeaderFooterView.backgroundConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundConfiguration"))]
-    pub fn background_configuration(&self) -> Option<UiBackgroundConfiguration> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableViewHeaderFooterView.backgroundConfiguration`.
+    /// Sets `UIKit.UISearchTab.automaticallyActivatesSearch`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "backgroundConfiguration", set)
+        rydshift_tool::apple(
+            property = "automaticallyActivatesSearch",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn set_background_configuration(&self, value: Option<&UiBackgroundConfiguration>) {
-        let _ = value;
+    pub fn set_automatically_activates_search(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewHeaderFooterView.defaultBackgroundConfiguration()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "defaultBackgroundConfiguration()")
-    )]
-    pub fn default_background_configuration(&self) -> UiBackgroundConfiguration {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewHeaderFooterView.init(reuseIdentifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(reuseIdentifier:)"))]
-    pub fn with_reuse_identifier(
-        main: MainThread,
-        reuse_identifier: Option<&str>,
-    ) -> UiTableViewHeaderFooterView {
-        let _ = reuse_identifier;
+    /// `UIKit.UISearchTab.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiSearchTab {
         main.never()
-    }
-
-    /// `UIKit.UITableViewHeaderFooterView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTableViewHeaderFooterView> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UITableViewHeaderFooterView.setNeedsUpdateConfiguration()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNeedsUpdateConfiguration()")
-    )]
-    pub fn set_needs_update_configuration(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewHeaderFooterView.automaticallyUpdatesContentConfiguration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyUpdatesContentConfiguration")
-    )]
-    pub fn automatically_updates_content_configuration(&self) -> bool {
-        match self.absent {}
     }
 }

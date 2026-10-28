@@ -3,261 +3,246 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPopover {
-    /// `AppKit.NSPopover.performClose(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClose(_:)"))]
-    pub fn perform_close(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+impl NsOutlineView {
+    /// `AppKit.NSOutlineView.insertItems(at:inParent:withAnimation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertItems(at:inParent:withAnimation:)")
+    )]
+    pub fn insert_items(
+        &self,
+        indexes: &IndexSet,
+        parent: Option<&NsObject>,
+        animation_options: NsTableViewAnimationOptions,
+    ) {
+        let _ = (indexes, parent, animation_options);
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.close()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
-    pub fn close(&self) {
+    /// `AppKit.NSOutlineView.removeItems(at:inParent:withAnimation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeItems(at:inParent:withAnimation:)")
+    )]
+    pub fn remove_items(
+        &self,
+        indexes: &IndexSet,
+        parent: Option<&NsObject>,
+        animation_options: NsTableViewAnimationOptions,
+    ) {
+        let _ = (indexes, parent, animation_options);
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.closeReasonUserInfoKey`.
+    /// `AppKit.NSOutlineView.moveItem(at:inParent:to:inParent:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "closeReasonUserInfoKey")
+        rydshift_tool::apple(method = "moveItem(at:inParent:to:inParent:)")
     )]
-    pub fn close_reason_user_info_key(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `AppKit.NSPopover.willShowNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willShowNotification")
-    )]
-    pub fn will_show_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSPopover.didShowNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didShowNotification")
-    )]
-    pub fn did_show_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSPopover.willCloseNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willCloseNotification")
-    )]
-    pub fn will_close_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSPopover.didCloseNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didCloseNotification")
-    )]
-    pub fn did_close_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSPopover.accessibilityLayoutPoint(forScreenPoint:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutPoint(forScreenPoint:)")
-    )]
-    pub fn accessibility_layout_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
+    pub fn move_item(
+        &self,
+        from_index: isize,
+        old_parent: Option<&NsObject>,
+        to_index: isize,
+        new_parent: Option<&NsObject>,
+    ) {
+        let _ = (from_index, old_parent, to_index, new_parent);
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.accessibilityLayoutSize(forScreenSize:)`.
+    /// `AppKit.NSOutlineView.userInterfaceLayoutDirection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutSize(forScreenSize:)")
+        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
     )]
-    pub fn accessibility_layout_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
+    pub fn user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.accessibilityScreenPoint(forLayoutPoint:)`.
+    /// Sets `AppKit.NSOutlineView.userInterfaceLayoutDirection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenPoint(forLayoutPoint:)")
+        rydshift_tool::apple(property = "userInterfaceLayoutDirection", set)
     )]
-    pub fn accessibility_screen_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
+    pub fn set_user_interface_layout_direction(&self, value: NsUserInterfaceLayoutDirection) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOutlineView.stronglyReferencesItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stronglyReferencesItems"))]
+    pub fn strongly_references_items(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSOutlineView.stronglyReferencesItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "stronglyReferencesItems", set)
+    )]
+    pub fn set_strongly_references_items(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOutlineView.disclosureButtonIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "disclosureButtonIdentifier")
+    )]
+    pub fn disclosure_button_identifier(main: MainThread) -> NsUserInterfaceItemIdentifier {
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.showHideButtonIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "showHideButtonIdentifier")
+    )]
+    pub fn show_hide_button_identifier(main: MainThread) -> NsUserInterfaceItemIdentifier {
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.selectionDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectionDidChangeNotification")
+    )]
+    pub fn selection_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+}
+
+impl NsOutlineView {
+    /// `AppKit.NSOutlineView.columnDidMoveNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "columnDidMoveNotification")
+    )]
+    pub fn column_did_move_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.columnDidResizeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "columnDidResizeNotification")
+    )]
+    pub fn column_did_resize_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.selectionIsChangingNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectionIsChangingNotification")
+    )]
+    pub fn selection_is_changing_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.itemWillExpandNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "itemWillExpandNotification")
+    )]
+    pub fn item_will_expand_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.itemDidExpandNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "itemDidExpandNotification")
+    )]
+    pub fn item_did_expand_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.itemWillCollapseNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "itemWillCollapseNotification")
+    )]
+    pub fn item_will_collapse_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.itemDidCollapseNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "itemDidCollapseNotification")
+    )]
+    pub fn item_did_collapse_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsOutlineView {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsOutlineView> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsOutlineView {
+        main.never()
+    }
+}
+
+/// `any AppKit.NSOutlineViewDataSource`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSOutlineViewDataSource")
+)]
+pub struct AnyNsOutlineViewDataSource {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsOutlineViewDataSource {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsPopover {
-    /// `AppKit.NSPopover.accessibilityScreenSize(forLayoutSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenSize(forLayoutSize:)")
-    )]
-    pub fn accessibility_screen_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityAttributedString(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
-    )]
-    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityRange(forLine:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
-    )]
-    pub fn accessibility_range_for_line(&self, line: isize) -> NsRange {
-        let _ = line;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityString(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
-    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityRange(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRange(for:)"))]
-    pub fn accessibility_range_for(&self, point: CgPoint) -> NsRange {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityFrame(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
-    pub fn accessibility_frame_for(&self, range: NsRange) -> CgRect {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityRTF(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRTF(for:)"))]
-    pub fn accessibility_rtf(&self, range: NsRange) -> Option<Vec<u8>> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityStyleRange(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityStyleRange(for:)")
-    )]
-    pub fn accessibility_style_range(&self, index: isize) -> NsRange {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityLine(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLine(for:)"))]
-    pub fn accessibility_line(&self, index: isize) -> isize {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityPerformCancel()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformCancel()")
-    )]
-    pub fn accessibility_perform_cancel(&self) -> bool {
+impl AnyNsOutlineViewDataSource {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsOutlineViewDataSource) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl NsPopover {
-    /// `AppKit.NSPopover.accessibilityPerformConfirm()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformConfirm()")
-    )]
-    pub fn accessibility_perform_confirm(&self) -> bool {
-        match self.absent {}
+impl AnyNsOutlineViewDataSource {
+    /// An object that conforms to `AppKit.NSOutlineViewDataSource` by `value`'s impl of `NsOutlineViewDataSource`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsOutlineViewDataSource>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsOutlineViewDataSource {
+        let _ = value;
+        main.never()
     }
+}
 
-    /// `AppKit.NSPopover.accessibilityPerformDecrement()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformDecrement()")
-    )]
-    pub fn accessibility_perform_decrement(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityPerformDelete()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformDelete()")
-    )]
-    pub fn accessibility_perform_delete(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityPerformIncrement()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformIncrement()")
-    )]
-    pub fn accessibility_perform_increment(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityPerformPick()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformPick()"))]
-    pub fn accessibility_perform_pick(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityPerformPress()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformPress()"))]
-    pub fn accessibility_perform_press(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityPerformRaise()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformRaise()"))]
-    pub fn accessibility_perform_raise(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityPerformShowAlternateUI()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformShowAlternateUI()")
-    )]
-    pub fn accessibility_perform_show_alternate_ui(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityPerformShowDefaultUI()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformShowDefaultUI()")
-    )]
-    pub fn accessibility_perform_show_default_ui(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityPerformShowMenu()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformShowMenu()")
-    )]
-    pub fn accessibility_perform_show_menu(&self) -> bool {
-        match self.absent {}
-    }
+/// `AppKit.NSOutlineViewDataSource`, which a type conforms to through an adapter: `AnyNsOutlineViewDataSource::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "AppKit.NSOutlineViewDataSource")
+)]
+pub trait NsOutlineViewDataSource: Sized + 'static {
+    optional_requirement!("outlineView(_:draggingSession:endedAt:operation:)" fn outline_view_dragging_session_ended_at_operation(&self, main: MainThread, outline_view: NsOutlineView, session: NsDraggingSession, screen_point: CgPoint, operation: NsDragOperation));
+    optional_requirement!("outlineView(_:sortDescriptorsDidChange:)" fn outline_view_sort_descriptors_did_change(&self, main: MainThread, outline_view: NsOutlineView, old_descriptors: Vec<NsSortDescriptor>));
+    optional_requirement!("outlineView(_:updateDraggingItemsForDrag:)" fn outline_view_update_dragging_items_for_drag(&self, main: MainThread, outline_view: NsOutlineView, dragging_info: AnyNsDraggingInfo));
 }

@@ -3,159 +3,39 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiManagedDocument {
-    /// `UIKit.UIManagedDocument.persistentStoreName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "persistentStoreName")
-    )]
-    pub fn persistent_store_name(main: MainThread) -> String {
-        main.never()
-    }
+impl UiGuidedAccessAccessibilityFeature {
+    /// `UIKit.UIGuidedAccessAccessibilityFeature.voiceOver`.
+    pub const VOICE_OVER: UiGuidedAccessAccessibilityFeature =
+        UiGuidedAccessAccessibilityFeature(1);
 
-    /// `UIKit.UIManagedDocument.modelConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modelConfiguration"))]
-    pub fn model_configuration(&self) -> Option<String> {
-        match self.absent {}
-    }
+    /// `UIKit.UIGuidedAccessAccessibilityFeature.zoom`.
+    pub const ZOOM: UiGuidedAccessAccessibilityFeature = UiGuidedAccessAccessibilityFeature(2);
 
-    /// Sets `UIKit.UIManagedDocument.modelConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modelConfiguration", set))]
-    pub fn set_model_configuration(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIGuidedAccessAccessibilityFeature.assistiveTouch`.
+    pub const ASSISTIVE_TOUCH: UiGuidedAccessAccessibilityFeature =
+        UiGuidedAccessAccessibilityFeature(4);
 
-    /// `UIKit.UIManagedDocument.persistentStoreType(forFileType:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "persistentStoreType(forFileType:)")
-    )]
-    pub fn persistent_store_type(&self, file_type: &str) -> String {
-        let _ = file_type;
-        match self.absent {}
-    }
+    /// `UIKit.UIGuidedAccessAccessibilityFeature.invertColors`.
+    pub const INVERT_COLORS: UiGuidedAccessAccessibilityFeature =
+        UiGuidedAccessAccessibilityFeature(8);
 
-    /// `UIKit.UIManagedDocument.readAdditionalContent(from:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "readAdditionalContent(from:)", throws)
-    )]
-    pub fn read_additional_content(&self, absolute_url: &Url) -> Result<(), Error> {
-        let _ = absolute_url;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIManagedDocument.writeAdditionalContent(_:to:originalContentsURL:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "writeAdditionalContent(_:to:originalContentsURL:)", throws)
-    )]
-    pub fn write_additional_content(
-        &self,
-        content: &NsObject,
-        absolute_url: &Url,
-        absolute_original_contents_url: Option<&Url>,
-    ) -> Result<(), Error> {
-        let _ = (content, absolute_url, absolute_original_contents_url);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIManagedDocument.init(fileURL:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(fileURL:)"))]
-    pub fn with_file_url(main: MainThread, url: &Url) -> UiManagedDocument {
-        let _ = url;
-        main.never()
-    }
-
-    /// `UIKit.UIManagedDocument.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiManagedDocument {
-        main.never()
-    }
+    /// `UIKit.UIGuidedAccessAccessibilityFeature.grayscaleDisplay`.
+    pub const GRAYSCALE_DISPLAY: UiGuidedAccessAccessibilityFeature =
+        UiGuidedAccessAccessibilityFeature(16);
 }
 
-/// `UIKit.UIMarkupTextPrintFormatter`.
+/// `any UIKit.UIGuidedAccessRestrictionDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIMarkupTextPrintFormatter")
+    rydshift_tool::apple(protocol = "UIKit.UIGuidedAccessRestrictionDelegate", main_actor)
 )]
-pub struct UiMarkupTextPrintFormatter {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiMarkupTextPrintFormatter {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiMarkupTextPrintFormatter {
-    /// The value as a `UIKit.UIPrintFormatter`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_print_formatter(&self) -> UiPrintFormatter {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIMarkupTextPrintFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiMarkupTextPrintFormatter> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiMarkupTextPrintFormatter) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiMarkupTextPrintFormatter {
-    /// `UIKit.UIMarkupTextPrintFormatter.init(markupText:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(markupText:)"))]
-    pub fn with_markup_text(platform: Platform, markup_text: &str) -> UiMarkupTextPrintFormatter {
-        let _ = markup_text;
-        platform.never()
-    }
-
-    /// `UIKit.UIMarkupTextPrintFormatter.markupText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markupText"))]
-    pub fn markup_text(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIMarkupTextPrintFormatter.markupText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markupText", set))]
-    pub fn set_markup_text(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIMarkupTextPrintFormatter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiMarkupTextPrintFormatter {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIMenu`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIMenu", main_actor))]
-pub struct UiMenu {
+pub struct AnyUiGuidedAccessRestrictionDelegate {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiMenu {
+impl Clone for AnyUiGuidedAccessRestrictionDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -163,10 +43,62 @@ impl Clone for UiMenu {
     }
 }
 
-impl UiMenu {
-    /// The value as a `UIKit.UIMenuElement`, a class it descends from.
+impl AnyUiGuidedAccessRestrictionDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiGuidedAccessRestrictionDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIHoverAutomaticEffect`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIHoverAutomaticEffect")
+)]
+pub struct UiHoverAutomaticEffect {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiHoverAutomaticEffect {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiHoverAutomaticEffect {
+    /// `UIKit.UIHoverAutomaticEffect.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiHoverAutomaticEffect {
+        platform.never()
+    }
+}
+
+/// `UIKit.UIHoverGestureRecognizer`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIHoverGestureRecognizer", main_actor)
+)]
+pub struct UiHoverGestureRecognizer {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiHoverGestureRecognizer {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiHoverGestureRecognizer {
+    /// The value as a `UIKit.UIGestureRecognizer`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_menu_element(&self) -> UiMenuElement {
+    pub fn as_ui_gesture_recognizer(&self) -> UiGestureRecognizer {
         match self.absent {}
     }
 
@@ -176,17 +108,109 @@ impl UiMenu {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIMenu`.
+    /// The value, where `object` is a `UIKit.UIHoverGestureRecognizer`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiMenu> {
+    pub fn downcast(object: &NsObject) -> Option<UiHoverGestureRecognizer> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiMenu) -> bool {
+    pub fn identical(&self, other: &UiHoverGestureRecognizer) -> bool {
         let _ = other;
         match self.absent {}
+    }
+}
+
+impl UiHoverGestureRecognizer {
+    /// `UIKit.UIHoverGestureRecognizer.zOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zOffset"))]
+    pub fn z_offset(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIHoverGestureRecognizer.azimuthAngle(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "azimuthAngle(in:)"))]
+    pub fn azimuth_angle(&self, view: Option<&UiView>) -> f64 {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIHoverGestureRecognizer.azimuthUnitVector(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "azimuthUnitVector(in:)"))]
+    pub fn azimuth_unit_vector(&self, view: Option<&UiView>) -> CgVector {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIHoverGestureRecognizer.altitudeAngle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "altitudeAngle"))]
+    pub fn altitude_angle(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIHoverGestureRecognizer.rollAngle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rollAngle"))]
+    pub fn roll_angle(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIHoverGestureRecognizer.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiHoverGestureRecognizer {
+        main.never()
+    }
+
+    /// `UIKit.UIHoverGestureRecognizer.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiHoverGestureRecognizer> {
+        let _ = coder;
+        main.never()
+    }
+}
+
+/// `UIKit.UIHoverHighlightEffect`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIHoverHighlightEffect")
+)]
+pub struct UiHoverHighlightEffect {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiHoverHighlightEffect {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiHoverHighlightEffect {
+    /// `UIKit.UIHoverHighlightEffect.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiHoverHighlightEffect {
+        platform.never()
+    }
+}
+
+/// `UIKit.UIHoverLiftEffect`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UIHoverLiftEffect"))]
+pub struct UiHoverLiftEffect {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiHoverLiftEffect {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiHoverLiftEffect {
+    /// `UIKit.UIHoverLiftEffect.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiHoverLiftEffect {
+        platform.never()
     }
 }

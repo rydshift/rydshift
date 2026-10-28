@@ -3,181 +3,155 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsApplication {
-    /// `AppKit.NSApplication.launchUserNotificationUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "launchUserNotificationUserInfoKey")
-    )]
-    pub fn launch_user_notification_user_info_key(main: MainThread) -> String {
-        main.never()
+impl NsAppKitVersion {
+    /// `AppKit.NSAppKitVersion.macOS11_2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS11_2"))]
+    pub fn mac_os11_2(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.didChangeOcclusionStateNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeOcclusionStateNotification")
-    )]
-    pub fn did_change_occlusion_state_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAppKitVersion.macOS11_3`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS11_3"))]
+    pub fn mac_os11_3(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.updateWindowsRunLoopOrdering`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "updateWindowsRunLoopOrdering")
-    )]
-    pub fn update_windows_run_loop_ordering(main: MainThread) -> isize {
-        main.never()
+    /// `AppKit.NSAppKitVersion.macOS11_4`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS11_4"))]
+    pub fn mac_os11_4(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.extendStateRestoration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "extendStateRestoration()"))]
-    pub fn extend_state_restoration(&self) {
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS11_5`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS11_5"))]
+    pub fn mac_os11_5(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.completeStateRestoration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "completeStateRestoration()"))]
-    pub fn complete_state_restoration(&self) {
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS12_0`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS12_0"))]
+    pub fn mac_os12_0(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.didFinishRestoringWindowsNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didFinishRestoringWindowsNotification")
-    )]
-    pub fn did_finish_restoring_windows_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAppKitVersion.macOS12_1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS12_1"))]
+    pub fn mac_os12_1(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.orderFrontColorPanel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontColorPanel(_:)"))]
-    pub fn order_front_color_panel(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS12_2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS12_2"))]
+    pub fn mac_os12_2(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.isAutomaticCustomizeTouchBarMenuItemEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticCustomizeTouchBarMenuItemEnabled")
-    )]
-    pub fn is_automatic_customize_touch_bar_menu_item_enabled(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS12_3`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS12_3"))]
+    pub fn mac_os12_3(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSApplication.isAutomaticCustomizeTouchBarMenuItemEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticCustomizeTouchBarMenuItemEnabled", set)
-    )]
-    pub fn set_is_automatic_customize_touch_bar_menu_item_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS12_4`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS12_4"))]
+    pub fn mac_os12_4(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.toggleTouchBarCustomizationPalette(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toggleTouchBarCustomizationPalette(_:)")
-    )]
-    pub fn toggle_touch_bar_customization_palette(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSAppKitVersion.macOS12_5`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS12_5"))]
+    pub fn mac_os12_5(platform: Platform) -> NsAppKitVersion {
+        platform.never()
+    }
+}
+
+impl NsAppKitVersion {
+    /// `AppKit.NSAppKitVersion.macOS13_0`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_0"))]
+    pub fn mac_os13_0(platform: Platform) -> NsAppKitVersion {
+        platform.never()
+    }
+
+    /// `AppKit.NSAppKitVersion.macOS13_1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_1"))]
+    pub fn mac_os13_1(platform: Platform) -> NsAppKitVersion {
+        platform.never()
+    }
+
+    /// `AppKit.NSAppKitVersion.macOS13_2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_2"))]
+    pub fn mac_os13_2(platform: Platform) -> NsAppKitVersion {
+        platform.never()
+    }
+
+    /// `AppKit.NSAppKitVersion.macOS13_3`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_3"))]
+    pub fn mac_os13_3(platform: Platform) -> NsAppKitVersion {
+        platform.never()
+    }
+
+    /// `AppKit.NSAppKitVersion.macOS13_4`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_4"))]
+    pub fn mac_os13_4(platform: Platform) -> NsAppKitVersion {
+        platform.never()
+    }
+
+    /// `AppKit.NSAppKitVersion.macOS13_5`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_5"))]
+    pub fn mac_os13_5(platform: Platform) -> NsAppKitVersion {
+        platform.never()
+    }
+
+    /// `AppKit.NSAppKitVersion.macOS13_6`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_6"))]
+    pub fn mac_os13_6(platform: Platform) -> NsAppKitVersion {
+        platform.never()
+    }
+
+    /// `AppKit.NSAppKitVersion.macOS14_0`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS14_0"))]
+    pub fn mac_os14_0(platform: Platform) -> NsAppKitVersion {
+        platform.never()
+    }
+
+    /// `AppKit.NSAppKitVersion.macOS14_1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS14_1"))]
+    pub fn mac_os14_1(platform: Platform) -> NsAppKitVersion {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSAppearance`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSAppearance"))]
+pub struct NsAppearance {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsAppearance {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsApplication {
-    /// `AppKit.NSApplication.displayWindowRunLoopOrdering`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "displayWindowRunLoopOrdering")
-    )]
-    pub fn display_window_run_loop_ordering(main: MainThread) -> isize {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.resetCursorRectsRunLoopOrdering`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "resetCursorRectsRunLoopOrdering")
-    )]
-    pub fn reset_cursor_rects_run_loop_ordering(main: MainThread) -> isize {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsApplication {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsApplication> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.accessibilityLayoutPoint(forScreenPoint:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutPoint(forScreenPoint:)")
-    )]
-    pub fn accessibility_layout_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
+impl NsAppearance {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.accessibilityLayoutSize(forScreenSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutSize(forScreenSize:)")
-    )]
-    pub fn accessibility_layout_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsAppearance> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSApplication.accessibilityScreenPoint(forLayoutPoint:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenPoint(forLayoutPoint:)")
-    )]
-    pub fn accessibility_screen_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.accessibilityScreenSize(forLayoutSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenSize(forLayoutSize:)")
-    )]
-    pub fn accessibility_screen_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.accessibilityAttributedString(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
-    )]
-    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.accessibilityRange(forLine:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
-    )]
-    pub fn accessibility_range_for_line(&self, line: isize) -> NsRange {
-        let _ = line;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsAppearance) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

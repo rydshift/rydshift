@@ -3,242 +3,204 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAttributedStringKey {
-    /// `Foundation.NSAttributedString.Key.accessibilityLanguage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityLanguage", module = "AppKit")
-    )]
-    pub fn accessibility_language(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+impl NsViewController {
+    /// `AppKit.NSViewController.sourceItemView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceItemView"))]
+    pub fn source_item_view(&self) -> Option<NsView> {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityCustomText`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityCustomText", module = "AppKit")
-    )]
-    pub fn accessibility_custom_text(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// Sets `AppKit.NSViewController.sourceItemView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceItemView", set))]
+    pub fn set_source_item_view(&self, value: Option<&NsView>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityAnnotationTextAttribute`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "accessibilityAnnotationTextAttribute",
-            module = "AppKit"
-        )
-    )]
-    pub fn accessibility_annotation_text_attribute(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.preferredScreenOrigin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredScreenOrigin"))]
+    pub fn preferred_screen_origin(&self) -> CgPoint {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.writingToolsExclusion`.
+    /// Sets `AppKit.NSViewController.preferredScreenOrigin`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "writingToolsExclusion",
-            available = "macOS 15.2",
-            module = "AppKit"
-        )
+        rydshift_tool::apple(property = "preferredScreenOrigin", set)
     )]
-    pub fn writing_tools_exclusion(
-        platform: Platform,
-        since: SinceMacos15_2,
-    ) -> NsAttributedStringKey {
-        let _ = since;
-        platform.never()
+    pub fn set_preferred_screen_origin(&self, value: CgPoint) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.cursor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "cursor", module = "AppKit")
-    )]
-    pub fn cursor(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.preferredMinimumSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredMinimumSize"))]
+    pub fn preferred_minimum_size(&self) -> CgSize {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.toolTip`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "toolTip", module = "AppKit")
-    )]
-    pub fn tool_tip(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.preferredMaximumSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredMaximumSize"))]
+    pub fn preferred_maximum_size(&self) -> CgSize {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.markedClauseSegment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "markedClauseSegment", module = "AppKit")
-    )]
-    pub fn marked_clause_segment(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsViewController {
+        main.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.textAlternatives`.
+    /// `AppKit.NSViewController.commitEditingWithoutPresentingError()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "textAlternatives", module = "AppKit")
+        rydshift_tool::apple(method = "commitEditingWithoutPresentingError()", throws)
     )]
-    pub fn text_alternatives(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    pub fn commit_editing_without_presenting_error(&self) -> Result<(), Error> {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.spellingState`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "spellingState", module = "AppKit")
-    )]
-    pub fn spelling_state(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.prepare(for:sender:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(for:sender:)"))]
+    pub fn prepare(&self, segue: &NsStoryboardSegue, sender: Option<&NsObject>) {
+        let _ = (segue, sender);
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.Key.superscript`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "superscript", module = "AppKit")
-    )]
-    pub fn superscript(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+    /// `AppKit.NSViewController.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> Option<NsUserInterfaceItemIdentifier> {
+        match self.absent {}
     }
 }
 
-impl NsAttributedStringKey {
-    /// `Foundation.NSAttributedString.Key.glyphInfo`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "glyphInfo", module = "AppKit")
-    )]
-    pub fn glyph_info(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
+impl NsViewController {
+    /// Sets `AppKit.NSViewController.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
+    pub fn set_identifier(&self, value: Option<&NsUserInterfaceItemIdentifier>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSViewController.beginRequest(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginRequest(with:)"))]
+    pub fn begin_request(&self, context: &NsExtensionContext) {
+        let _ = context;
+        match self.absent {}
     }
 }
 
-impl NsCountedSet {
-    /// `Foundation.NSCountedSet.init(collectionViewIndexPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(collectionViewIndexPath:)")
-    )]
-    pub fn with_collection_view_index_path(
-        platform: Platform,
-        index_path: &IndexPath,
-    ) -> NsCountedSet {
-        let _ = index_path;
-        platform.never()
-    }
+/// `any AppKit.NSViewControllerPresentationAnimator`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSViewControllerPresentationAnimator")
+)]
+pub struct AnyNsViewControllerPresentationAnimator {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.NSCountedSet.init(collectionViewIndexPaths:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(collectionViewIndexPaths:)")
-    )]
-    pub fn with_collection_view_index_paths(
-        platform: Platform,
-        index_paths: &[&IndexPath],
-    ) -> NsCountedSet {
-        let _ = index_paths;
-        platform.never()
+impl Clone for AnyNsViewControllerPresentationAnimator {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }
 
-impl NsExceptionName {
-    /// `Foundation.NSExceptionName.textLineTooLongException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textLineTooLongException", module = "AppKit")
-    )]
-    pub fn text_line_too_long_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+impl AnyNsViewControllerPresentationAnimator {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsViewControllerPresentationAnimator) -> bool {
+        let _ = other;
+        match self.absent {}
     }
+}
 
-    /// `Foundation.NSExceptionName.textNoSelectionException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textNoSelectionException", module = "AppKit")
-    )]
-    pub fn text_no_selection_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+impl AnyNsViewControllerPresentationAnimator {
+    /// An object that conforms to `AppKit.NSViewControllerPresentationAnimator` by `value`'s impl of `NsViewControllerPresentationAnimator`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsViewControllerPresentationAnimator>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsViewControllerPresentationAnimator {
+        let _ = value;
+        main.never()
     }
+}
 
-    /// `Foundation.NSExceptionName.wordTablesWriteException`.
+/// `AppKit.NSViewControllerPresentationAnimator`, which a type conforms to through an adapter: `AnyNsViewControllerPresentationAnimator::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "AppKit.NSViewControllerPresentationAnimator")
+)]
+pub trait NsViewControllerPresentationAnimator: Sized + 'static {
+    /// `AppKit.NSViewControllerPresentationAnimator.animateDismissal(of:from:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "wordTablesWriteException", module = "AppKit")
+        rydshift_tool::apple(requirement = "animateDismissal(of:from:)")
     )]
-    pub fn word_tables_write_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
+    fn animate_dismissal(
+        &self,
+        main: MainThread,
+        view_controller: NsViewController,
+        from_view_controller: NsViewController,
+    );
 
-    /// `Foundation.NSExceptionName.wordTablesReadException`.
+    /// `AppKit.NSViewControllerPresentationAnimator.animatePresentation(of:from:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "wordTablesReadException", module = "AppKit")
+        rydshift_tool::apple(requirement = "animatePresentation(of:from:)")
     )]
-    pub fn word_tables_read_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
+    fn animate_presentation(
+        &self,
+        main: MainThread,
+        view_controller: NsViewController,
+        from_view_controller: NsViewController,
+    );
+}
 
-    /// `Foundation.NSExceptionName.textReadException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textReadException", module = "AppKit")
-    )]
-    pub fn text_read_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
+/// `AppKit.NSViewController.TransitionOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSViewController.TransitionOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsViewControllerTransitionOptions(pub usize);
 
-    /// `Foundation.NSExceptionName.textWriteException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textWriteException", module = "AppKit")
-    )]
-    pub fn text_write_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
+impl std::ops::BitOr for NsViewControllerTransitionOptions {
+    type Output = NsViewControllerTransitionOptions;
 
-    /// `Foundation.NSExceptionName.pasteboardCommunicationException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "pasteboardCommunicationException",
-            module = "AppKit"
-        )
-    )]
-    pub fn pasteboard_communication_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    fn bitor(self, other: NsViewControllerTransitionOptions) -> NsViewControllerTransitionOptions {
+        NsViewControllerTransitionOptions(self.0 | other.0)
     }
+}
 
-    /// `Foundation.NSExceptionName.printingCommunicationException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "printingCommunicationException",
-            module = "AppKit"
-        )
-    )]
-    pub fn printing_communication_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
+impl NsViewControllerTransitionOptions {
+    /// `AppKit.NSViewController.TransitionOptions.crossfade`.
+    pub const CROSSFADE: NsViewControllerTransitionOptions = NsViewControllerTransitionOptions(1);
 
-    /// `Foundation.NSExceptionName.abortModalException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "abortModalException", module = "AppKit")
-    )]
-    pub fn abort_modal_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
+    /// `AppKit.NSViewController.TransitionOptions.slideUp`.
+    pub const SLIDE_UP: NsViewControllerTransitionOptions = NsViewControllerTransitionOptions(16);
 
-    /// `Foundation.NSExceptionName.abortPrintingException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "abortPrintingException", module = "AppKit")
-    )]
-    pub fn abort_printing_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
+    /// `AppKit.NSViewController.TransitionOptions.slideDown`.
+    pub const SLIDE_DOWN: NsViewControllerTransitionOptions = NsViewControllerTransitionOptions(32);
+
+    /// `AppKit.NSViewController.TransitionOptions.slideLeft`.
+    pub const SLIDE_LEFT: NsViewControllerTransitionOptions = NsViewControllerTransitionOptions(64);
+
+    /// `AppKit.NSViewController.TransitionOptions.slideRight`.
+    pub const SLIDE_RIGHT: NsViewControllerTransitionOptions =
+        NsViewControllerTransitionOptions(128);
+
+    /// `AppKit.NSViewController.TransitionOptions.slideForward`.
+    pub const SLIDE_FORWARD: NsViewControllerTransitionOptions =
+        NsViewControllerTransitionOptions(320);
+
+    /// `AppKit.NSViewController.TransitionOptions.slideBackward`.
+    pub const SLIDE_BACKWARD: NsViewControllerTransitionOptions =
+        NsViewControllerTransitionOptions(384);
+
+    /// `AppKit.NSViewController.TransitionOptions.allowUserInteraction`.
+    pub const ALLOW_USER_INTERACTION: NsViewControllerTransitionOptions =
+        NsViewControllerTransitionOptions(4096);
 }

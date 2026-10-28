@@ -3,171 +3,174 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsDraggingItemImageComponentKey {
-    /// `AppKit.NSDraggingItem.ImageComponentKey.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsDraggingItemImageComponentKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSDraggingItem.ImageComponentKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsDraggingItemImageComponentKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSDraggingItem.ImageComponentKey.icon`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "icon"))]
-    pub fn icon(platform: Platform) -> NsDraggingItemImageComponentKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSDraggingItem.ImageComponentKey.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "label"))]
-    pub fn label(platform: Platform) -> NsDraggingItemImageComponentKey {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSDraggingSession`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSDraggingSession"))]
-pub struct NsDraggingSession {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsDraggingSession {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsDraggingSession {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsDatePicker {
+    /// `AppKit.NSDatePicker.presentsCalendarOverlay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentsCalendarOverlay"))]
+    pub fn presents_calendar_overlay(&self) -> bool {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSDraggingSession`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsDraggingSession> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsDraggingSession) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsDraggingSession {
-    /// `AppKit.NSDraggingSession.draggingFormation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingFormation"))]
-    pub fn dragging_formation(&self) -> NsDraggingFormation {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDraggingSession.draggingFormation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingFormation", set))]
-    pub fn set_dragging_formation(&self, value: NsDraggingFormation) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDraggingSession.animatesToStartingPositionsOnCancelOrFail`.
+    /// Sets `AppKit.NSDatePicker.presentsCalendarOverlay`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "animatesToStartingPositionsOnCancelOrFail")
+        rydshift_tool::apple(property = "presentsCalendarOverlay", set)
     )]
-    pub fn animates_to_starting_positions_on_cancel_or_fail(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDraggingSession.animatesToStartingPositionsOnCancelOrFail`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "animatesToStartingPositionsOnCancelOrFail", set)
-    )]
-    pub fn set_animates_to_starting_positions_on_cancel_or_fail(&self, value: bool) {
+    pub fn set_presents_calendar_overlay(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDraggingSession.draggingLeaderIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingLeaderIndex"))]
-    pub fn dragging_leader_index(&self) -> isize {
+    /// `AppKit.NSDatePicker.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsDatePickerCellDelegate> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSDraggingSession.draggingLeaderIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingLeaderIndex", set))]
-    pub fn set_dragging_leader_index(&self, value: isize) {
+    /// Sets `AppKit.NSDatePicker.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsDatePickerCellDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDraggingSession.draggingPasteboard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingPasteboard"))]
-    pub fn dragging_pasteboard(&self) -> NsPasteboard {
-        match self.absent {}
+    /// `AppKit.NSDatePicker.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsDatePicker {
+        let _ = frame_rect;
+        main.never()
     }
 
-    /// `AppKit.NSDraggingSession.draggingSequenceNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingSequenceNumber"))]
-    pub fn dragging_sequence_number(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSDatePicker.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsDatePicker> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `AppKit.NSDraggingSession.draggingLocation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingLocation"))]
-    pub fn dragging_location(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDraggingSession.init()`.
+    /// `AppKit.NSDatePicker.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsDraggingSession {
-        platform.never()
+    pub fn new(main: MainThread) -> NsDatePicker {
+        main.never()
     }
 }
 
-/// `AppKit.NSEvent`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSEvent"))]
-pub struct NsEvent {
+/// `AppKit.NSDatePickerCell`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSDatePickerCell", main_actor)
+)]
+pub struct NsDatePickerCell {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsEvent {
+impl Clone for NsDatePickerCell {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsEvent {
+impl NsDatePickerCell {
+    /// The value as a `AppKit.NSActionCell`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_action_cell(&self) -> NsActionCell {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSCell`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_cell(&self) -> NsCell {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSEvent`.
+    /// The value, where `object` is a `AppKit.NSDatePickerCell`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsEvent> {
+    pub fn downcast(object: &NsObject) -> Option<NsDatePickerCell> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsEvent) -> bool {
+    pub fn identical(&self, other: &NsDatePickerCell) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsDatePickerCell {
+    /// `AppKit.NSDatePickerCell.init(textCell:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
+    pub fn with_text_cell(main: MainThread, string: &str) -> NsDatePickerCell {
+        let _ = string;
+        main.never()
+    }
+
+    /// `AppKit.NSDatePickerCell.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsDatePickerCell {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSDatePickerCell.datePickerStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerStyle"))]
+    pub fn date_picker_style(&self) -> NsDatePickerStyle {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDatePickerCell.datePickerStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerStyle", set))]
+    pub fn set_date_picker_style(&self, value: NsDatePickerStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDatePickerCell.drawsBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
+    pub fn draws_background(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDatePickerCell.drawsBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
+    pub fn set_draws_background(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDatePickerCell.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> NsColor {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDatePickerCell.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: &NsColor) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDatePickerCell.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
+    pub fn text_color(&self) -> NsColor {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDatePickerCell.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
+    pub fn set_text_color(&self, value: &NsColor) {
+        let _ = value;
         match self.absent {}
     }
 }

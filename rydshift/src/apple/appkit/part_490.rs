@@ -3,223 +3,254 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindow {
-    /// Sets `AppKit.NSWindow.allowsToolTipsWhenApplicationIsInactive`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsToolTipsWhenApplicationIsInactive", set)
-    )]
-    pub fn set_allows_tool_tips_when_application_is_inactive(&self, value: bool) {
+impl NsTouchBarItem {
+    /// `AppKit.NSTouchBarItem.init(identifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
+    pub fn with_identifier(
+        main: MainThread,
+        identifier: &NsTouchBarItemIdentifier,
+    ) -> NsTouchBarItem {
+        let _ = identifier;
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBarItem.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTouchBarItem> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBarItem.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> NsTouchBarItemIdentifier {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTouchBarItem.visibilityPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibilityPriority"))]
+    pub fn visibility_priority(&self) -> NsTouchBarItemPriority {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTouchBarItem.visibilityPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibilityPriority", set))]
+    pub fn set_visibility_priority(&self, value: &NsTouchBarItemPriority) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.backingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backingType"))]
-    pub fn backing_type(&self) -> NsWindowBackingStoreType {
+    /// `AppKit.NSTouchBarItem.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<NsView> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.backingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backingType", set))]
-    pub fn set_backing_type(&self, value: NsWindowBackingStoreType) {
-        let _ = value;
+    /// `AppKit.NSTouchBarItem.viewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewController"))]
+    pub fn view_controller(&self) -> Option<NsViewController> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.level`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "level"))]
-    pub fn level(&self) -> NsWindowLevel {
+    /// `AppKit.NSTouchBarItem.customizationLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel"))]
+    pub fn customization_label(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.level`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "level", set))]
-    pub fn set_level(&self, value: &NsWindowLevel) {
-        let _ = value;
+    /// `AppKit.NSTouchBarItem.isVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVisible"))]
+    pub fn is_visible(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.depthLimit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "depthLimit"))]
-    pub fn depth_limit(&self) -> NsWindowDepth {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.depthLimit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "depthLimit", set))]
-    pub fn set_depth_limit(&self, value: NsWindowDepth) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setDynamicDepthLimit(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDynamicDepthLimit(_:)"))]
-    pub fn set_dynamic_depth_limit(&self, flag: bool) {
-        let _ = flag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.hasDynamicDepthLimit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasDynamicDepthLimit"))]
-    pub fn has_dynamic_depth_limit(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.screen`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "screen"))]
-    pub fn screen(&self) -> Option<NsScreen> {
+    /// `AppKit.NSTouchBarItem.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.deepestScreen`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "deepestScreen"))]
-    pub fn deepest_screen(&self) -> Option<NsScreen> {
-        match self.absent {}
-    }
+/// `AppKit.NSTouchBarItem.Identifier`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSTouchBarItem.Identifier")
+)]
+pub struct NsTouchBarItemIdentifier {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSWindow.hasShadow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasShadow"))]
-    pub fn has_shadow(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.hasShadow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasShadow", set))]
-    pub fn set_has_shadow(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.invalidateShadow()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateShadow()"))]
-    pub fn invalidate_shadow(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.alphaValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alphaValue"))]
-    pub fn alpha_value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.alphaValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alphaValue", set))]
-    pub fn set_alpha_value(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.isOpaque`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque"))]
-    pub fn is_opaque(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.isOpaque`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque", set))]
-    pub fn set_is_opaque(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.sharingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sharingType"))]
-    pub fn sharing_type(&self) -> NsWindowSharingType {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.sharingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sharingType", set))]
-    pub fn set_sharing_type(&self, value: NsWindowSharingType) {
-        let _ = value;
+impl Clone for NsTouchBarItemIdentifier {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.allowsConcurrentViewDrawing`.
+impl NsTouchBarItemIdentifier {
+    /// `AppKit.NSTouchBarItem.Identifier.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
+    pub fn new(main: MainThread, raw_value: &str) -> NsTouchBarItemIdentifier {
+        let _ = raw_value;
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBarItem.Identifier.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsTouchBarItemIdentifier {
+        let _ = raw_value;
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBarItem.Identifier.fixedSpaceSmall`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsConcurrentViewDrawing")
+        rydshift_tool::apple(static_property = "fixedSpaceSmall", main_actor)
     )]
-    pub fn allows_concurrent_view_drawing(&self) -> bool {
-        match self.absent {}
+    pub fn fixed_space_small(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
     }
 
-    /// Sets `AppKit.NSWindow.allowsConcurrentViewDrawing`.
+    /// `AppKit.NSTouchBarItem.Identifier.fixedSpaceLarge`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsConcurrentViewDrawing", set)
+        rydshift_tool::apple(static_property = "fixedSpaceLarge", main_actor)
     )]
-    pub fn set_allows_concurrent_view_drawing(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    pub fn fixed_space_large(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.displaysWhenScreenProfileChanges`.
+    /// `AppKit.NSTouchBarItem.Identifier.flexibleSpace`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "displaysWhenScreenProfileChanges")
+        rydshift_tool::apple(static_property = "flexibleSpace", main_actor)
     )]
-    pub fn displays_when_screen_profile_changes(&self) -> bool {
-        match self.absent {}
+    pub fn flexible_space(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
     }
 
-    /// Sets `AppKit.NSWindow.displaysWhenScreenProfileChanges`.
+    /// `AppKit.NSTouchBarItem.Identifier.otherItemsProxy`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "displaysWhenScreenProfileChanges", set)
+        rydshift_tool::apple(static_property = "otherItemsProxy", main_actor)
     )]
-    pub fn set_displays_when_screen_profile_changes(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    pub fn other_items_proxy(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.canBecomeVisibleWithoutLogin`.
+    /// `AppKit.NSTouchBarItem.Identifier.characterPicker`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "canBecomeVisibleWithoutLogin")
+        rydshift_tool::apple(static_property = "characterPicker", main_actor)
     )]
-    pub fn can_become_visible_without_login(&self) -> bool {
-        match self.absent {}
+    pub fn character_picker(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
     }
 
-    /// Sets `AppKit.NSWindow.canBecomeVisibleWithoutLogin`.
+    /// `AppKit.NSTouchBarItem.Identifier.textColorPicker`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "canBecomeVisibleWithoutLogin", set)
+        rydshift_tool::apple(static_property = "textColorPicker", main_actor)
     )]
-    pub fn set_can_become_visible_without_login(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    pub fn text_color_picker(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.collectionBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionBehavior"))]
-    pub fn collection_behavior(&self) -> NsWindowCollectionBehavior {
-        match self.absent {}
+    /// `AppKit.NSTouchBarItem.Identifier.textStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textStyle", main_actor)
+    )]
+    pub fn text_style(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
     }
 
-    /// Sets `AppKit.NSWindow.collectionBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionBehavior", set))]
-    pub fn set_collection_behavior(&self, value: &NsWindowCollectionBehavior) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSTouchBarItem.Identifier.textAlignment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textAlignment", main_actor)
+    )]
+    pub fn text_alignment(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
+    }
+}
+
+impl NsTouchBarItemIdentifier {
+    /// `AppKit.NSTouchBarItem.Identifier.textList`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textList", main_actor)
+    )]
+    pub fn text_list(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
     }
 
-    /// `AppKit.NSWindow.animationBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationBehavior"))]
-    pub fn animation_behavior(&self) -> NsWindowAnimationBehavior {
-        match self.absent {}
+    /// `AppKit.NSTouchBarItem.Identifier.textFormat`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textFormat", main_actor)
+    )]
+    pub fn text_format(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
     }
 
-    /// Sets `AppKit.NSWindow.animationBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationBehavior", set))]
-    pub fn set_animation_behavior(&self, value: NsWindowAnimationBehavior) {
-        let _ = value;
+    /// `AppKit.NSTouchBarItem.Identifier.candidateList`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "candidateList", main_actor)
+    )]
+    pub fn candidate_list(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
+    }
+}
+
+/// `AppKit.NSTouchBarItem.Priority`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSTouchBarItem.Priority")
+)]
+pub struct NsTouchBarItemPriority {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsTouchBarItemPriority {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
+    }
+}
+
+impl NsTouchBarItemPriority {
+    /// `AppKit.NSTouchBarItem.Priority.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
+    pub fn new(main: MainThread, raw_value: f32) -> NsTouchBarItemPriority {
+        let _ = raw_value;
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBarItem.Priority.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(main: MainThread, raw_value: f32) -> NsTouchBarItemPriority {
+        let _ = raw_value;
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBarItem.Priority.high`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "high", main_actor))]
+    pub fn high(main: MainThread) -> NsTouchBarItemPriority {
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBarItem.Priority.normal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "normal", main_actor))]
+    pub fn normal(main: MainThread) -> NsTouchBarItemPriority {
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBarItem.Priority.low`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "low", main_actor))]
+    pub fn low(main: MainThread) -> NsTouchBarItemPriority {
+        main.never()
     }
 }

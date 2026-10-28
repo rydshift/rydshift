@@ -3,209 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsImageView {
-    /// `AppKit.NSImageView.init(image:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(image:)"))]
-    pub fn with_image(main: MainThread, image: &NsImage) -> NsImageView {
-        let _ = image;
-        main.never()
-    }
-
-    /// `AppKit.NSImageView.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<NsImage> {
+impl NsGridRow {
+    /// `AppKit.NSGridRow.gridView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gridView"))]
+    pub fn grid_view(&self) -> Option<NsGridView> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSImageView.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&NsImage>) {
+    /// `AppKit.NSGridRow.numberOfCells`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfCells"))]
+    pub fn number_of_cells(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGridRow.cell(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cell(at:)"))]
+    pub fn cell(&self, index: isize) -> NsGridCell {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGridRow.yPlacement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "yPlacement"))]
+    pub fn y_placement(&self) -> NsGridCellPlacement {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSGridRow.yPlacement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "yPlacement", set))]
+    pub fn set_y_placement(&self, value: NsGridCellPlacement) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSImageView.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
-    pub fn is_editable(&self) -> bool {
+    /// `AppKit.NSGridRow.rowAlignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowAlignment"))]
+    pub fn row_alignment(&self) -> NsGridRowAlignment {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSImageView.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
-    pub fn set_is_editable(&self, value: bool) {
+    /// Sets `AppKit.NSGridRow.rowAlignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowAlignment", set))]
+    pub fn set_row_alignment(&self, value: NsGridRowAlignment) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSImageView.imageAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageAlignment"))]
-    pub fn image_alignment(&self) -> NsImageAlignment {
+    /// `AppKit.NSGridRow.height`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "height"))]
+    pub fn height(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSImageView.imageAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageAlignment", set))]
-    pub fn set_image_alignment(&self, value: NsImageAlignment) {
+    /// Sets `AppKit.NSGridRow.height`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "height", set))]
+    pub fn set_height(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSImageView.imageScaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScaling"))]
-    pub fn image_scaling(&self) -> NsImageScaling {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSImageView.imageScaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScaling", set))]
-    pub fn set_image_scaling(&self, value: NsImageScaling) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImageView.imageFrameStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageFrameStyle"))]
-    pub fn image_frame_style(&self) -> NsImageViewFrameStyle {
+    /// `AppKit.NSGridRow.topPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topPadding"))]
+    pub fn top_padding(&self) -> f64 {
         match self.absent {}
     }
 }
 
-impl NsImageView {
-    /// Sets `AppKit.NSImageView.imageFrameStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageFrameStyle", set))]
-    pub fn set_image_frame_style(&self, value: NsImageViewFrameStyle) {
+impl NsGridRow {
+    /// Sets `AppKit.NSGridRow.topPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topPadding", set))]
+    pub fn set_top_padding(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSImageView.symbolConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolConfiguration"))]
-    pub fn symbol_configuration(&self) -> Option<NsImageSymbolConfiguration> {
+    /// `AppKit.NSGridRow.bottomPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomPadding"))]
+    pub fn bottom_padding(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSImageView.symbolConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolConfiguration", set))]
-    pub fn set_symbol_configuration(&self, value: Option<&NsImageSymbolConfiguration>) {
+    /// Sets `AppKit.NSGridRow.bottomPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomPadding", set))]
+    pub fn set_bottom_padding(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSImageView.contentTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentTintColor"))]
-    pub fn content_tint_color(&self) -> Option<NsColor> {
+    /// `AppKit.NSGridRow.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSImageView.contentTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentTintColor", set))]
-    pub fn set_content_tint_color(&self, value: Option<&NsColor>) {
+    /// Sets `AppKit.NSGridRow.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSImageView.animates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animates"))]
-    pub fn animates(&self) -> bool {
+    /// `AppKit.NSGridRow.mergeCells(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mergeCells(in:)"))]
+    pub fn merge_cells(&self, range: NsRange) {
+        let _ = range;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSImageView.animates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animates", set))]
-    pub fn set_animates(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImageView.allowsCutCopyPaste`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCutCopyPaste"))]
-    pub fn allows_cut_copy_paste(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSImageView.allowsCutCopyPaste`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCutCopyPaste", set))]
-    pub fn set_allows_cut_copy_paste(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImageView.defaultPreferredImageDynamicRange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultPreferredImageDynamicRange")
-    )]
-    pub fn default_preferred_image_dynamic_range(main: MainThread) -> NsImageDynamicRange {
-        main.never()
-    }
-}
-
-impl NsImageView {
-    /// Sets `AppKit.NSImageView.defaultPreferredImageDynamicRange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultPreferredImageDynamicRange", set)
-    )]
-    pub fn set_default_preferred_image_dynamic_range(main: MainThread, value: NsImageDynamicRange) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `AppKit.NSImageView.preferredImageDynamicRange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredImageDynamicRange")
-    )]
-    pub fn preferred_image_dynamic_range(&self) -> NsImageDynamicRange {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSImageView.preferredImageDynamicRange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredImageDynamicRange", set)
-    )]
-    pub fn set_preferred_image_dynamic_range(&self, value: NsImageDynamicRange) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImageView.imageDynamicRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageDynamicRange"))]
-    pub fn image_dynamic_range(&self) -> NsImageDynamicRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImageView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsImageView {
-        let _ = frame_rect;
-        main.never()
-    }
-
-    /// `AppKit.NSImageView.init(coder:)`.
+    /// `AppKit.NSGridRow.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsImageView> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsGridRow> {
         let _ = coder;
         main.never()
     }
 
-    /// `AppKit.NSImageView.init()`.
+    /// `AppKit.NSGridRow.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsImageView {
+    pub fn new(main: MainThread) -> NsGridRow {
         main.never()
     }
 
-    /// `AppKit.NSImageView.accessibilityLabel()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
-    pub fn accessibility_label(&self) -> Option<String> {
+    /// `AppKit.NSGridRow.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSGridRow.Alignment`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSGridRow.Alignment"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsGridRowAlignment(pub isize);
+
+impl NsGridRowAlignment {
+    /// `AppKit.NSGridRow.Alignment.inherited`.
+    pub const INHERITED: NsGridRowAlignment = NsGridRowAlignment(0);
+
+    /// `AppKit.NSGridRow.Alignment.none`.
+    pub const NONE: NsGridRowAlignment = NsGridRowAlignment(1);
+
+    /// `AppKit.NSGridRow.Alignment.firstBaseline`.
+    pub const FIRST_BASELINE: NsGridRowAlignment = NsGridRowAlignment(2);
+
+    /// `AppKit.NSGridRow.Alignment.lastBaseline`.
+    pub const LAST_BASELINE: NsGridRowAlignment = NsGridRowAlignment(3);
+}
+
+/// `AppKit.NSGridView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSGridView", main_actor)
+)]
+pub struct NsGridView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsGridView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsGridView {
+    /// The value as a `AppKit.NSView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view(&self) -> NsView {
         match self.absent {}
     }
 
-    /// `AppKit.NSImageView.validateMenuItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateMenuItem(_:)"))]
-    pub fn validate_menu_item(&self, menu_item: &NsMenuItem) -> bool {
-        let _ = menu_item;
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSGridView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsGridView> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsGridView) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

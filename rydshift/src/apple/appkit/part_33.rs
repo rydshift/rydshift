@@ -3,158 +3,216 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAnimationContext {
-    /// `AppKit.NSAnimationContext.runAnimationGroup(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "runAnimationGroup(_:)", callback = "during")
-    )]
-    pub fn run_animation_group(platform: Platform, changes: Box<dyn FnMut(NsAnimationContext)>) {
-        let _ = changes;
+impl NsAccessibilitySubrole {
+    /// `AppKit.NSAccessibility.Subrole.textLink`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textLink"))]
+    pub fn text_link(platform: Platform) -> NsAccessibilitySubrole {
         platform.never()
     }
 
-    /// `AppKit.NSAnimationContext.beginGrouping()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "beginGrouping()"))]
-    pub fn begin_grouping(platform: Platform) {
+    /// `AppKit.NSAccessibility.Subrole.timeline`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "timeline"))]
+    pub fn timeline(platform: Platform) -> NsAccessibilitySubrole {
         platform.never()
     }
 
-    /// `AppKit.NSAnimationContext.endGrouping()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "endGrouping()"))]
-    pub fn end_grouping(platform: Platform) {
+    /// `AppKit.NSAccessibility.Subrole.sortButton`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sortButton"))]
+    pub fn sort_button(platform: Platform) -> NsAccessibilitySubrole {
         platform.never()
     }
 
-    /// `AppKit.NSAnimationContext.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> NsAnimationContext {
+    /// `AppKit.NSAccessibility.Subrole.ratingIndicator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ratingIndicator"))]
+    pub fn rating_indicator(platform: Platform) -> NsAccessibilitySubrole {
         platform.never()
     }
 
-    /// `AppKit.NSAnimationContext.duration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration"))]
-    pub fn duration(&self) -> f64 {
-        match self.absent {}
+    /// `AppKit.NSAccessibility.Subrole.contentList`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentList"))]
+    pub fn content_list(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSAnimationContext.duration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration", set))]
-    pub fn set_duration(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSAccessibility.Subrole.definitionList`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "definitionList"))]
+    pub fn definition_list(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
     }
 
-    /// `AppKit.NSAnimationContext.allowsImplicitAnimation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsImplicitAnimation"))]
-    pub fn allows_implicit_animation(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSAccessibility.Subrole.fullScreenButton`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fullScreenButton"))]
+    pub fn full_screen_button(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSAnimationContext.allowsImplicitAnimation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsImplicitAnimation", set)
-    )]
-    pub fn set_allows_implicit_animation(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSAccessibility.Subrole.toggle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toggle"))]
+    pub fn toggle(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
     }
 
-    /// `AppKit.NSAnimationContext.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsAnimationContext {
+    /// `AppKit.NSAccessibility.Subrole.switch`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "switch"))]
+    pub fn switch(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Subrole.descriptionList`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "descriptionList"))]
+    pub fn description_list(platform: Platform) -> NsAccessibilitySubrole {
         platform.never()
     }
 }
 
-/// `AppKit.NSAnimation.Curve`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSAnimation.Curve"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsAnimationCurve {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "easeInOut"))]
-    EaseInOut,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "easeIn"))]
-    EaseIn,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "easeOut"))]
-    EaseOut,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "linear"))]
-    Linear,
+impl NsAccessibilitySubrole {
+    /// `AppKit.NSAccessibility.Subrole.tabButtonSubrole`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tabButtonSubrole"))]
+    pub fn tab_button_subrole(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Subrole.collectionListSubrole`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "collectionListSubrole")
+    )]
+    pub fn collection_list_subrole(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Subrole.sectionListSubrole`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sectionListSubrole"))]
+    pub fn section_list_subrole(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Subrole.suggestionSubrole`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "suggestionSubrole", available = "macOS 26.0")
+    )]
+    pub fn suggestion_subrole(platform: Platform, since: SinceMacos26_0) -> NsAccessibilitySubrole {
+        let _ = since;
+        platform.never()
+    }
 }
 
-/// `AppKit.NSAppKitVersion`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSAppKitVersion"))]
-pub struct NsAppKitVersion {
+/// `any AppKit.NSAccessibilitySwitch`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSAccessibilitySwitch")
+)]
+pub struct AnyNsAccessibilitySwitch {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsAppKitVersion {
+impl Clone for AnyNsAccessibilitySwitch {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsAppKitVersion {
-    /// `AppKit.NSAppKitVersion.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: f64) -> NsAppKitVersion {
-        let _ = raw_value;
-        platform.never()
+impl AnyNsAccessibilitySwitch {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsAccessibilitySwitch) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `any AppKit.NSAccessibilityTable`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSAccessibilityTable")
+)]
+pub struct AnyNsAccessibilityTable {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsAccessibilityTable {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsAccessibilityTable {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsAccessibilityTable) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSAccessibilityUnits`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSAccessibilityUnits"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsAccessibilityUnits(pub isize);
+
+impl NsAccessibilityUnits {
+    /// `AppKit.NSAccessibilityUnits.unknown`.
+    pub const UNKNOWN: NsAccessibilityUnits = NsAccessibilityUnits(0);
+
+    /// `AppKit.NSAccessibilityUnits.inches`.
+    pub const INCHES: NsAccessibilityUnits = NsAccessibilityUnits(1);
+
+    /// `AppKit.NSAccessibilityUnits.centimeters`.
+    pub const CENTIMETERS: NsAccessibilityUnits = NsAccessibilityUnits(2);
+
+    /// `AppKit.NSAccessibilityUnits.points`.
+    pub const POINTS: NsAccessibilityUnits = NsAccessibilityUnits(3);
+
+    /// `AppKit.NSAccessibilityUnits.picas`.
+    pub const PICAS: NsAccessibilityUnits = NsAccessibilityUnits(4);
+}
+
+/// `AppKit.NSActionCell`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSActionCell", main_actor)
+)]
+pub struct NsActionCell {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsActionCell {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsActionCell {
+    /// The value as a `AppKit.NSCell`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_cell(&self) -> NsCell {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAppKitVersion.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: f64) -> NsAppKitVersion {
-        let _ = raw_value;
-        platform.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAppKitVersion.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> NsAppKitVersion {
-        platform.never()
+    /// The value, where `object` is a `AppKit.NSActionCell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsActionCell> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSAppKitVersion.macOS10_0`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_0"))]
-    pub fn mac_os10_0(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_1"))]
-    pub fn mac_os10_1(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_2"))]
-    pub fn mac_os10_2(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_2_3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_2_3"))]
-    pub fn mac_os10_2_3(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_3"))]
-    pub fn mac_os10_3(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_3_2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_3_2"))]
-    pub fn mac_os10_3_2(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_3_3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_3_3"))]
-    pub fn mac_os10_3_3(platform: Platform) -> NsAppKitVersion {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsActionCell) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

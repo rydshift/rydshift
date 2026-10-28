@@ -3,220 +3,237 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCollectionReusableView {
-    /// `UIKit.UICollectionReusableView.reuseIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "reuseIdentifier"))]
-    pub fn reuse_identifier(&self) -> Option<String> {
-        match self.absent {}
+impl UiButtonConfiguration {
+    /// `UIKit.UIButton.Configuration.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue", main_actor))]
+    pub fn hash_value(&self, main: MainThread) -> isize {
+        main.never()
     }
 
-    /// `UIKit.UICollectionReusableView.prepareForReuse()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepareForReuse()"))]
-    pub fn prepare_for_reuse(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionReusableView.apply(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "apply(_:)"))]
-    pub fn apply(&self, layout_attributes: &UiCollectionViewLayoutAttributes) {
-        let _ = layout_attributes;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionReusableView.willTransition(from:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willTransition(from:to:)"))]
-    pub fn will_transition(
-        &self,
-        old_layout: &UiCollectionViewLayout,
-        new_layout: &UiCollectionViewLayout,
-    ) {
-        let _ = (old_layout, new_layout);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionReusableView.didTransition(from:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didTransition(from:to:)"))]
-    pub fn did_transition(
-        &self,
-        old_layout: &UiCollectionViewLayout,
-        new_layout: &UiCollectionViewLayout,
-    ) {
-        let _ = (old_layout, new_layout);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionReusableView.preferredLayoutAttributesFitting(_:)`.
+    /// `UIKit.UIButton.Configuration.titleLineBreakMode`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "preferredLayoutAttributesFitting(_:)")
+        rydshift_tool::apple(property = "titleLineBreakMode", main_actor)
     )]
-    pub fn preferred_layout_attributes_fitting(
-        &self,
-        layout_attributes: &UiCollectionViewLayoutAttributes,
-    ) -> UiCollectionViewLayoutAttributes {
-        let _ = layout_attributes;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionReusableView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiCollectionReusableView {
-        let _ = frame;
+    pub fn title_line_break_mode(&self, main: MainThread) -> NsLineBreakMode {
         main.never()
     }
 
-    /// `UIKit.UICollectionReusableView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCollectionReusableView> {
-        let _ = coder;
+    /// Sets `UIKit.UIButton.Configuration.titleLineBreakMode`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "titleLineBreakMode", set, main_actor)
+    )]
+    pub fn set_title_line_break_mode(&mut self, main: MainThread, value: NsLineBreakMode) {
+        let _ = value;
         main.never()
     }
 
-    /// `UIKit.UICollectionReusableView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCollectionReusableView {
+    /// `UIKit.UIButton.Configuration.subtitleLineBreakMode`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "subtitleLineBreakMode", main_actor)
+    )]
+    pub fn subtitle_line_break_mode(&self, main: MainThread) -> NsLineBreakMode {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.subtitleLineBreakMode`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "subtitleLineBreakMode", set, main_actor)
+    )]
+    pub fn set_subtitle_line_break_mode(&mut self, main: MainThread, value: NsLineBreakMode) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.imageReservation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "imageReservation", main_actor)
+    )]
+    pub fn image_reservation(&self, main: MainThread) -> f64 {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.imageReservation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "imageReservation", set, main_actor)
+    )]
+    pub fn set_image_reservation(&mut self, main: MainThread, value: f64) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.glass()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "glass()",
+            main_actor,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn glass(main: MainThread, since: SinceIos26_0Catalyst26_0) -> UiButtonConfiguration {
+        let _ = since;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.prominentGlass()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "prominentGlass()",
+            main_actor,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn prominent_glass(
+        main: MainThread,
+        since: SinceIos26_0Catalyst26_0,
+    ) -> UiButtonConfiguration {
+        let _ = since;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.clearGlass()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "clearGlass()",
+            main_actor,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn clear_glass(main: MainThread, since: SinceIos26_0Catalyst26_0) -> UiButtonConfiguration {
+        let _ = since;
         main.never()
     }
 }
 
-/// `UIKit.UICollectionView`.
+impl UiButtonConfiguration {
+    /// `UIKit.UIButton.Configuration.prominentClearGlass()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "prominentClearGlass()",
+            main_actor,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn prominent_clear_glass(
+        main: MainThread,
+        since: SinceIos26_0Catalyst26_0,
+    ) -> UiButtonConfiguration {
+        let _ = since;
+        main.never()
+    }
+}
+
+/// `UIKit.UIButton.Configuration.CornerStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UICollectionView", main_actor)
+    rydshift_tool::apple(cases = "UIKit.UIButton.Configuration.CornerStyle")
 )]
-pub struct UiCollectionView {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiButtonConfigurationCornerStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fixed"))]
+    Fixed,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "dynamic"))]
+    Dynamic,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "small"))]
+    Small,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
+    Medium,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "large"))]
+    Large,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "capsule"))]
+    Capsule,
 }
 
-impl Clone for UiCollectionView {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
+/// `UIKit.UIButton.Configuration.Indicator`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UIButton.Configuration.Indicator")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiButtonConfigurationIndicator {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
+    Automatic,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "popup"))]
+    Popup,
 }
 
-impl UiCollectionView {
-    /// The value as a `UIKit.UIScrollView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_scroll_view(&self) -> UiScrollView {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view(&self) -> UiView {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UICollectionView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiCollectionView> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiCollectionView) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
+/// `UIKit.UIButton.Configuration.MacIdiomStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UIButton.Configuration.MacIdiomStyle")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiButtonConfigurationMacIdiomStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
+    Automatic,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bordered"))]
+    Bordered,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "borderless"))]
+    Borderless,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "borderlessTinted"))]
+    BorderlessTinted,
 }
 
-impl UiCollectionView {
-    /// `UIKit.UICollectionView.elementKindSectionHeader`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "elementKindSectionHeader")
-    )]
-    pub fn element_kind_section_header(main: MainThread) -> String {
-        main.never()
-    }
+/// `UIKit.UIButton.Configuration.Size`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UIButton.Configuration.Size")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiButtonConfigurationSize {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "mini"))]
+    Mini,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "small"))]
+    Small,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
+    Medium,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "large"))]
+    Large,
+}
 
-    /// `UIKit.UICollectionView.elementKindSectionFooter`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "elementKindSectionFooter")
-    )]
-    pub fn element_kind_section_footer(main: MainThread) -> String {
-        main.never()
-    }
+/// `UIKit.UIButton.Configuration.TitleAlignment`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UIButton.Configuration.TitleAlignment")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiButtonConfigurationTitleAlignment {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
+    Automatic,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leading"))]
+    Leading,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "center"))]
+    Center,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "trailing"))]
+    Trailing,
+}
 
-    /// `UIKit.UICollectionView.init(frame:collectionViewLayout:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(frame:collectionViewLayout:)")
-    )]
-    pub fn with_frame_collection_view_layout(
-        main: MainThread,
-        frame: CgRect,
-        layout: &UiCollectionViewLayout,
-    ) -> UiCollectionView {
-        let _ = (frame, layout);
-        main.never()
-    }
+/// `UIKit.UIButton.Role`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIButton.Role"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiButtonRole(pub isize);
 
-    /// `UIKit.UICollectionView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCollectionView> {
-        let _ = coder;
-        main.never()
-    }
+impl UiButtonRole {
+    /// `UIKit.UIButton.Role.normal`.
+    pub const NORMAL: UiButtonRole = UiButtonRole(0);
 
-    /// `UIKit.UICollectionView.collectionViewLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionViewLayout"))]
-    pub fn collection_view_layout(&self) -> UiCollectionViewLayout {
-        match self.absent {}
-    }
+    /// `UIKit.UIButton.Role.primary`.
+    pub const PRIMARY: UiButtonRole = UiButtonRole(1);
 
-    /// Sets `UIKit.UICollectionView.collectionViewLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionViewLayout", set))]
-    pub fn set_collection_view_layout(&self, value: &UiCollectionViewLayout) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIButton.Role.cancel`.
+    pub const CANCEL: UiButtonRole = UiButtonRole(2);
 
-    /// `UIKit.UICollectionView.isPrefetchingEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPrefetchingEnabled"))]
-    pub fn is_prefetching_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionView.isPrefetchingEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPrefetchingEnabled", set))]
-    pub fn set_is_prefetching_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.dragInteractionEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dragInteractionEnabled"))]
-    pub fn drag_interaction_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionView.dragInteractionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "dragInteractionEnabled", set)
-    )]
-    pub fn set_drag_interaction_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIButton.Role.destructive`.
+    pub const DESTRUCTIVE: UiButtonRole = UiButtonRole(3);
 }

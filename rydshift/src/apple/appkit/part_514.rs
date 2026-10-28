@@ -3,190 +3,186 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWorkspaceDesktopImageOptionKey {
-    /// `AppKit.NSWorkspace.DesktopImageOptionKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsWorkspaceDesktopImageOptionKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.DesktopImageOptionKey.imageScaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imageScaling"))]
-    pub fn image_scaling(platform: Platform) -> NsWorkspaceDesktopImageOptionKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.DesktopImageOptionKey.allowClipping`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allowClipping"))]
-    pub fn allow_clipping(platform: Platform) -> NsWorkspaceDesktopImageOptionKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.DesktopImageOptionKey.fillColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fillColor"))]
-    pub fn fill_color(platform: Platform) -> NsWorkspaceDesktopImageOptionKey {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSWorkspace.IconCreationOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSWorkspace.IconCreationOptions")
-)]
-pub struct NsWorkspaceIconCreationOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsWorkspaceIconCreationOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsWorkspaceIconCreationOptions {
-    /// `AppKit.NSWorkspace.IconCreationOptions.excludeQuickDrawElementsIconCreationOption`.
+impl NsView {
+    /// `AppKit.NSView.setAccessibilityExpanded(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "excludeQuickDrawElementsIconCreationOption")
+        rydshift_tool::apple(method = "setAccessibilityExpanded(_:)")
     )]
-    pub fn exclude_quick_draw_elements_icon_creation_option(
-        platform: Platform,
-    ) -> NsWorkspaceIconCreationOptions {
-        platform.never()
+    pub fn set_accessibility_expanded(&self, accessibility_expanded: bool) {
+        let _ = accessibility_expanded;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.IconCreationOptions.exclude10_4ElementsIconCreationOption`.
+    /// `AppKit.NSView.isAccessibilityEdited()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityEdited()"))]
+    pub fn is_accessibility_edited(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityEdited(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityEdited(_:)"))]
+    pub fn set_accessibility_edited(&self, accessibility_edited: bool) {
+        let _ = accessibility_edited;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.isAccessibilityEnabled()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityEnabled()"))]
+    pub fn is_accessibility_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityEnabled(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityEnabled(_:)"))]
+    pub fn set_accessibility_enabled(&self, accessibility_enabled: bool) {
+        let _ = accessibility_enabled;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityChildren(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "exclude10_4ElementsIconCreationOption")
+        rydshift_tool::apple(method = "setAccessibilityChildren(_:)")
     )]
-    pub fn exclude10_4_elements_icon_creation_option(
-        platform: Platform,
-    ) -> NsWorkspaceIconCreationOptions {
-        platform.never()
+    pub fn set_accessibility_children(&self, accessibility_children: Option<&[&NsObject]>) {
+        let _ = accessibility_children;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSWorkspace.LaunchOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSWorkspace.LaunchOptions")
-)]
-pub struct NsWorkspaceLaunchOptions {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSView.accessibilityChildrenInNavigationOrder()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityChildrenInNavigationOrder()")
+    )]
+    pub fn accessibility_children_in_navigation_order(
+        &self,
+    ) -> Option<Vec<AnyNsAccessibilityElementProtocol>> {
+        match self.absent {}
+    }
 
-impl Clone for NsWorkspaceLaunchOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSView.setAccessibilityChildrenInNavigationOrder(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityChildrenInNavigationOrder(_:)")
+    )]
+    pub fn set_accessibility_children_in_navigation_order(
+        &self,
+        accessibility_children_in_navigation_order: Option<&[&AnyNsAccessibilityElementProtocol]>,
+    ) {
+        let _ = accessibility_children_in_navigation_order;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityClearButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityClearButton(_:)")
+    )]
+    pub fn set_accessibility_clear_button(&self, accessibility_clear_button: Option<&NsObject>) {
+        let _ = accessibility_clear_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setAccessibilityCancelButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCancelButton(_:)")
+    )]
+    pub fn set_accessibility_cancel_button(&self, accessibility_cancel_button: Option<&NsObject>) {
+        let _ = accessibility_cancel_button;
         match self.absent {}
     }
 }
 
-/// `AppKit.NSWorkspace.OpenConfiguration`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSWorkspace.OpenConfiguration")
-)]
-pub struct NsWorkspaceOpenConfiguration {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsWorkspaceOpenConfiguration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsWorkspaceOpenConfiguration {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsView {
+    /// `AppKit.NSView.isAccessibilityProtectedContent()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isAccessibilityProtectedContent()")
+    )]
+    pub fn is_accessibility_protected_content(&self) -> bool {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSWorkspace.OpenConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsWorkspaceOpenConfiguration> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsWorkspaceOpenConfiguration) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsWorkspaceOpenConfiguration {
-    /// `AppKit.NSWorkspace.OpenConfiguration.promptsUserIfNeeded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "promptsUserIfNeeded"))]
-    pub fn prompts_user_if_needed(&self) -> bool {
+    /// `AppKit.NSView.setAccessibilityProtectedContent(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityProtectedContent(_:)")
+    )]
+    pub fn set_accessibility_protected_content(&self, accessibility_protected_content: bool) {
+        let _ = accessibility_protected_content;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWorkspace.OpenConfiguration.promptsUserIfNeeded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "promptsUserIfNeeded", set))]
-    pub fn set_prompts_user_if_needed(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSView.setAccessibilityContents(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityContents(_:)")
+    )]
+    pub fn set_accessibility_contents(&self, accessibility_contents: Option<&[&NsObject]>) {
+        let _ = accessibility_contents;
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.OpenConfiguration.addsToRecentItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "addsToRecentItems"))]
-    pub fn adds_to_recent_items(&self) -> bool {
+    /// `AppKit.NSView.accessibilityLabel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
+    pub fn accessibility_label(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWorkspace.OpenConfiguration.addsToRecentItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "addsToRecentItems", set))]
-    pub fn set_adds_to_recent_items(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSView.setAccessibilityLabel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityLabel(_:)"))]
+    pub fn set_accessibility_label(&self, accessibility_label: Option<&str>) {
+        let _ = accessibility_label;
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.OpenConfiguration.activates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activates"))]
-    pub fn activates(&self) -> bool {
+    /// `AppKit.NSView.isAccessibilityAlternateUIVisible()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isAccessibilityAlternateUIVisible()")
+    )]
+    pub fn is_accessibility_alternate_ui_visible(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWorkspace.OpenConfiguration.activates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activates", set))]
-    pub fn set_activates(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSView.setAccessibilityAlternateUIVisible(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityAlternateUIVisible(_:)")
+    )]
+    pub fn set_accessibility_alternate_ui_visible(&self, accessibility_alternate_ui_visible: bool) {
+        let _ = accessibility_alternate_ui_visible;
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.OpenConfiguration.hides`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hides"))]
-    pub fn hides(&self) -> bool {
+    /// `AppKit.NSView.setAccessibilitySharedFocusElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySharedFocusElements(_:)")
+    )]
+    pub fn set_accessibility_shared_focus_elements(
+        &self,
+        accessibility_shared_focus_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_shared_focus_elements;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWorkspace.OpenConfiguration.hides`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hides", set))]
-    pub fn set_hides(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSView.isAccessibilityRequired()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityRequired()"))]
+    pub fn is_accessibility_required(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.OpenConfiguration.hidesOthers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesOthers"))]
-    pub fn hides_others(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWorkspace.OpenConfiguration.hidesOthers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesOthers", set))]
-    pub fn set_hides_others(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSView.setAccessibilityRequired(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRequired(_:)")
+    )]
+    pub fn set_accessibility_required(&self, accessibility_required: bool) {
+        let _ = accessibility_required;
         match self.absent {}
     }
 }

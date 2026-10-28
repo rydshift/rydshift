@@ -3,6 +3,7 @@
 //! whose methods are the impl's.
 
 use rydshift_ir::call::TraitId;
+use rydshift_ir::host::HostProtocol;
 use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
@@ -91,6 +92,16 @@ impl<'ir> SwiftCodegen<'ir> {
                     trait_id,
                 },
             )?);
+        }
+        // An impl of a trait that stands for a protocol of Swift's has its adapter.
+        if let TraitId::User(symbol) = trait_id
+            && let Some(HostProtocol::Swift(adapter)) = self
+                .context
+                .index
+                .trait_item(symbol)
+                .and_then(|trait_item| trait_item.host.as_ref())
+        {
+            members.extend(self.adapter_members(implementation, adapter, place)?);
         }
         let mut witnesses = self.type_parameters(&implementation.generics);
         self.bound_witnesses(&implementation.generics, 0, place, &mut witnesses)?;

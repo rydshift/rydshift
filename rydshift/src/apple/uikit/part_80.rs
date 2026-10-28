@@ -3,180 +3,199 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiButton {
-    /// `UIKit.UIButton.image(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "image(for:)"))]
-    pub fn image(&self, state: &UiControlState) -> Option<UiImage> {
-        let _ = state;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.backgroundImage(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "backgroundImage(for:)"))]
-    pub fn background_image(&self, state: &UiControlState) -> Option<UiImage> {
-        let _ = state;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.preferredSymbolConfigurationForImage(in:)`.
+impl UiBarButtonItem {
+    /// Sets `UIKit.UIBarButtonItem.preferredMenuElementOrder`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "preferredSymbolConfigurationForImage(in:)")
+        rydshift_tool::apple(property = "preferredMenuElementOrder", set)
     )]
-    pub fn preferred_symbol_configuration_for_image(
-        &self,
-        state: &UiControlState,
-    ) -> Option<UiImageSymbolConfiguration> {
-        let _ = state;
+    pub fn set_preferred_menu_element_order(&self, value: UiContextMenuConfigurationElementOrder) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIButton.attributedTitle(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedTitle(for:)"))]
-    pub fn attributed_title(&self, state: &UiControlState) -> Option<NsAttributedString> {
-        let _ = state;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.currentTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTitle"))]
-    pub fn current_title(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.currentTitleColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTitleColor"))]
-    pub fn current_title_color(&self) -> UiColor {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.currentTitleShadowColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTitleShadowColor"))]
-    pub fn current_title_shadow_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.currentImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentImage"))]
-    pub fn current_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.currentBackgroundImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentBackgroundImage"))]
-    pub fn current_background_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.currentPreferredSymbolConfiguration`.
+    /// `UIKit.UIBarButtonItem.changesSelectionAsPrimaryAction`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "currentPreferredSymbolConfiguration")
+        rydshift_tool::apple(property = "changesSelectionAsPrimaryAction")
     )]
-    pub fn current_preferred_symbol_configuration(&self) -> Option<UiImageSymbolConfiguration> {
+    pub fn changes_selection_as_primary_action(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItem.changesSelectionAsPrimaryAction`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "changesSelectionAsPrimaryAction", set)
+    )]
+    pub fn set_changes_selection_as_primary_action(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
+    pub fn is_selected(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItem.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
+    pub fn set_is_selected(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItem.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.isSymbolAnimationEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSymbolAnimationEnabled"))]
+    pub fn is_symbol_animation_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItem.isSymbolAnimationEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isSymbolAnimationEnabled", set)
+    )]
+    pub fn set_is_symbol_animation_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.menuRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuRepresentation"))]
+    pub fn menu_representation(&self) -> Option<UiMenuElement> {
         match self.absent {}
     }
 }
 
-impl UiButton {
-    /// `UIKit.UIButton.currentAttributedTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentAttributedTitle"))]
-    pub fn current_attributed_title(&self) -> Option<NsAttributedString> {
+impl UiBarButtonItem {
+    /// Sets `UIKit.UIBarButtonItem.menuRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuRepresentation", set))]
+    pub fn set_menu_representation(&self, value: Option<&UiMenuElement>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIButton.titleLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleLabel"))]
-    pub fn title_label(&self) -> Option<UiLabel> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.imageView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageView"))]
-    pub fn image_view(&self) -> Option<UiImageView> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.subtitleLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitleLabel"))]
-    pub fn subtitle_label(&self) -> Option<UiLabel> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiButton {
-        main.never()
-    }
-
-    /// `UIKit.UIButton.adjustsImageSizeForAccessibilityContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "adjustsImageSizeForAccessibilityContentSizeCategory")
-    )]
-    pub fn adjusts_image_size_for_accessibility_content_size_category(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIButton.adjustsImageSizeForAccessibilityContentSizeCategory`.
+    /// `UIKit.UIBarButtonItem.hidesSharedBackground`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "adjustsImageSizeForAccessibilityContentSizeCategory",
-            set
+            property = "hidesSharedBackground",
+            available = "iOS 26.0, macCatalyst 26.0"
         )
     )]
-    pub fn set_adjusts_image_size_for_accessibility_content_size_category(&self, value: bool) {
-        let _ = value;
+    pub fn hides_shared_background(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `UIKit.UIButton.isSpringLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
-    pub fn is_spring_loaded(&self) -> bool {
+    /// Sets `UIKit.UIBarButtonItem.hidesSharedBackground`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "hidesSharedBackground",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_hides_shared_background(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIButton.isSpringLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
-    pub fn set_is_spring_loaded(&self, value: bool) {
-        let _ = value;
+    /// `UIKit.UIBarButtonItem.sharesBackground`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "sharesBackground",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn shares_background(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
         match self.absent {}
     }
-}
 
-/// `UIKit.UIButton.ButtonType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIButton.ButtonType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiButtonButtonType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "custom"))]
-    Custom,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "system"))]
-    System,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "detailDisclosure"))]
-    DetailDisclosure,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "infoLight"))]
-    InfoLight,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "infoDark"))]
-    InfoDark,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "contactAdd"))]
-    ContactAdd,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "close"))]
-    Close,
-}
+    /// Sets `UIKit.UIBarButtonItem.sharesBackground`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "sharesBackground",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_shares_background(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
+        let _ = (since, value);
+        match self.absent {}
+    }
 
-/// `UIKit.UIButton.Configuration`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIButton.Configuration")
-)]
-pub struct UiButtonConfiguration {
-    pub(crate) absent: Absent,
-}
+    /// `UIKit.UIBarButtonItem.identifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "identifier", available = "iOS 26.0, macCatalyst 26.0")
+    )]
+    pub fn identifier(&self, since: SinceIos26_0Catalyst26_0) -> Option<String> {
+        let _ = since;
+        match self.absent {}
+    }
 
-impl Clone for UiButtonConfiguration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Sets `UIKit.UIBarButtonItem.identifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "identifier",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_identifier(&self, since: SinceIos26_0Catalyst26_0, value: Option<&str>) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.creatingFixedGroup()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "creatingFixedGroup()"))]
+    pub fn creating_fixed_group(&self) -> UiBarButtonItemGroup {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.creatingMovableGroup(customizationIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "creatingMovableGroup(customizationIdentifier:)")
+    )]
+    pub fn creating_movable_group(&self, customization_identifier: &str) -> UiBarButtonItemGroup {
+        let _ = customization_identifier;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.setBackgroundImage(_:for:barMetrics:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setBackgroundImage(_:for:barMetrics:)")
+    )]
+    pub fn set_background_image_for_bar_metrics(
+        &self,
+        background_image: Option<&UiImage>,
+        state: UiControlState,
+        bar_metrics: UiBarMetrics,
+    ) {
+        let _ = (background_image, state, bar_metrics);
         match self.absent {}
     }
 }

@@ -58,9 +58,50 @@ impl UiPreviewInteraction {
         match self.absent {}
     }
 
+    /// `UIKit.UIPreviewInteraction.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiPreviewInteractionDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPreviewInteraction.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiPreviewInteractionDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
     /// `UIKit.UIPreviewInteraction.cancel()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancel()"))]
     pub fn cancel(&self) {
+        match self.absent {}
+    }
+}
+
+/// `any UIKit.UIPreviewInteractionDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIPreviewInteractionDelegate", main_actor)
+)]
+pub struct AnyUiPreviewInteractionDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiPreviewInteractionDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiPreviewInteractionDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiPreviewInteractionDelegate) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
@@ -159,47 +200,6 @@ impl UiPreviewParameters {
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
     pub fn set_background_color(&self, value: Option<&UiColor>) {
         let _ = value;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIPreviewTarget`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIPreviewTarget", main_actor)
-)]
-pub struct UiPreviewTarget {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiPreviewTarget {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiPreviewTarget {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIPreviewTarget`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPreviewTarget> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPreviewTarget) -> bool {
-        let _ = other;
         match self.absent {}
     }
 }

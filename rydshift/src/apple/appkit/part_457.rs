@@ -3,74 +3,159 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsVerticalDirectionSet {
-    /// `AppKit.NSVerticalDirection.Set.up`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "up"))]
-    pub fn up(platform: Platform) -> NsVerticalDirectionSet {
+impl NsTextListMarkerFormat {
+    /// `AppKit.NSTextList.MarkerFormat.uppercaseHexadecimal`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "uppercaseHexadecimal")
+    )]
+    pub fn uppercase_hexadecimal(platform: Platform) -> NsTextListMarkerFormat {
         platform.never()
     }
 
-    /// `AppKit.NSVerticalDirection.Set.down`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "down"))]
-    pub fn down(platform: Platform) -> NsVerticalDirectionSet {
+    /// `AppKit.NSTextList.MarkerFormat.octal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "octal"))]
+    pub fn octal(platform: Platform) -> NsTextListMarkerFormat {
         platform.never()
     }
 
-    /// `AppKit.NSVerticalDirection.Set.all`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "all"))]
-    pub fn all(platform: Platform) -> NsVerticalDirectionSet {
+    /// `AppKit.NSTextList.MarkerFormat.lowercaseAlpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lowercaseAlpha"))]
+    pub fn lowercase_alpha(platform: Platform) -> NsTextListMarkerFormat {
         platform.never()
     }
 
-    /// `AppKit.NSVerticalDirection.Set.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, direction: NsVerticalDirection) -> NsVerticalDirectionSet {
-        let _ = direction;
+    /// `AppKit.NSTextList.MarkerFormat.uppercaseAlpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uppercaseAlpha"))]
+    pub fn uppercase_alpha(platform: Platform) -> NsTextListMarkerFormat {
         platform.never()
     }
 
-    /// `AppKit.NSVerticalDirection.Set.contains(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
-    pub fn contains(&self, member: NsVerticalDirection) -> bool {
-        let _ = member;
-        match self.absent {}
+    /// `AppKit.NSTextList.MarkerFormat.lowercaseLatin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lowercaseLatin"))]
+    pub fn lowercase_latin(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
     }
 
-    /// `AppKit.NSVerticalDirection.Set.remove(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
-    pub fn remove(&mut self, member: NsVerticalDirection) -> Option<NsVerticalDirection> {
-        let _ = member;
-        match self.absent {}
+    /// `AppKit.NSTextList.MarkerFormat.uppercaseLatin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uppercaseLatin"))]
+    pub fn uppercase_latin(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
     }
 
-    /// `AppKit.NSVerticalDirection.Set.update(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update(with:)"))]
-    pub fn update(&mut self, new_member: NsVerticalDirection) -> Option<NsVerticalDirection> {
-        let _ = new_member;
-        match self.absent {}
+    /// `AppKit.NSTextList.MarkerFormat.lowercaseRoman`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lowercaseRoman"))]
+    pub fn lowercase_roman(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextList.MarkerFormat.uppercaseRoman`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uppercaseRoman"))]
+    pub fn uppercase_roman(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextList.MarkerFormat.decimal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "decimal"))]
+    pub fn decimal(platform: Platform) -> NsTextListMarkerFormat {
+        platform.never()
     }
 }
 
-/// `AppKit.NSView`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSView", main_actor))]
-pub struct NsView {
+/// `AppKit.NSTextList.Options`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSTextList.Options", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextListOptions(pub usize);
+
+impl std::ops::BitOr for NsTextListOptions {
+    type Output = NsTextListOptions;
+
+    fn bitor(self, other: NsTextListOptions) -> NsTextListOptions {
+        NsTextListOptions(self.0 | other.0)
+    }
+}
+
+impl NsTextListOptions {
+    /// `AppKit.NSTextList.Options.prependEnclosingMarker`.
+    pub const PREPEND_ENCLOSING_MARKER: NsTextListOptions = NsTextListOptions(1);
+}
+
+/// `any AppKit.NSTextLocation`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSTextLocation"))]
+pub struct AnyNsTextLocation {
     pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsView {
+impl Clone for AnyNsTextLocation {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsView {
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
+impl AnyNsTextLocation {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsTextLocation) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSTextMovement`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSTextMovement"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextMovement(pub isize);
+
+impl NsTextMovement {
+    /// `AppKit.NSTextMovement.return`.
+    pub const RETURN: NsTextMovement = NsTextMovement(16);
+
+    /// `AppKit.NSTextMovement.tab`.
+    pub const TAB: NsTextMovement = NsTextMovement(17);
+
+    /// `AppKit.NSTextMovement.backtab`.
+    pub const BACKTAB: NsTextMovement = NsTextMovement(18);
+
+    /// `AppKit.NSTextMovement.left`.
+    pub const LEFT: NsTextMovement = NsTextMovement(19);
+
+    /// `AppKit.NSTextMovement.right`.
+    pub const RIGHT: NsTextMovement = NsTextMovement(20);
+
+    /// `AppKit.NSTextMovement.up`.
+    pub const UP: NsTextMovement = NsTextMovement(21);
+
+    /// `AppKit.NSTextMovement.down`.
+    pub const DOWN: NsTextMovement = NsTextMovement(22);
+
+    /// `AppKit.NSTextMovement.cancel`.
+    pub const CANCEL: NsTextMovement = NsTextMovement(23);
+
+    /// `AppKit.NSTextMovement.other`.
+    pub const OTHER: NsTextMovement = NsTextMovement(0);
+}
+
+/// `AppKit.NSTextParagraph`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextParagraph"))]
+pub struct NsTextParagraph {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsTextParagraph {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsTextParagraph {
+    /// The value as a `AppKit.NSTextElement`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+    pub fn as_ns_text_element(&self) -> NsTextElement {
         match self.absent {}
     }
 
@@ -80,81 +165,17 @@ impl NsView {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSView`.
+    /// The value, where `object` is a `AppKit.NSTextParagraph`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsView> {
+    pub fn downcast(object: &NsObject) -> Option<NsTextParagraph> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsView) -> bool {
+    pub fn identical(&self, other: &NsTextParagraph) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsView {
-    /// `AppKit.NSView.reflectScrolledClipView(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reflectScrolledClipView(_:)"))]
-    pub fn reflect_scrolled_clip_view(&self, clip_view: &NsClipView) {
-        let _ = clip_view;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.scroll(_:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scroll(_:to:)"))]
-    pub fn scroll_to(&self, clip_view: &NsClipView, point: CgPoint) {
-        let _ = (clip_view, point);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.leadingAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leadingAnchor"))]
-    pub fn leading_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.trailingAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailingAnchor"))]
-    pub fn trailing_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.leftAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftAnchor"))]
-    pub fn left_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.rightAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightAnchor"))]
-    pub fn right_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.topAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topAnchor"))]
-    pub fn top_anchor(&self) -> NsLayoutYAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.bottomAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomAnchor"))]
-    pub fn bottom_anchor(&self) -> NsLayoutYAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.widthAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "widthAnchor"))]
-    pub fn width_anchor(&self) -> NsLayoutDimension {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.heightAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "heightAnchor"))]
-    pub fn height_anchor(&self) -> NsLayoutDimension {
         match self.absent {}
     }
 }

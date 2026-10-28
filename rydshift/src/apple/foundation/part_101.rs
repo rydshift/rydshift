@@ -3,122 +3,176 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl MassFormatter {
-    /// `Foundation.MassFormatter.numberFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberFormatter"))]
-    pub fn number_formatter(&self) -> Option<NumberFormatter> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.MassFormatter.numberFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberFormatter", set))]
-    pub fn set_number_formatter(&self, value: Option<&NumberFormatter>) {
+impl LocaleVariant {
+    /// `Foundation.Locale.Variant.init(stringLiteral:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(stringLiteral:)"))]
+    pub fn with_string_literal(platform: Platform, value: &str) -> LocaleVariant {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.MassFormatter.unitStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitStyle"))]
-    pub fn unit_style(&self) -> FormatterUnitStyle {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.MassFormatter.unitStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitStyle", set))]
-    pub fn set_unit_style(&self, value: FormatterUnitStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.MassFormatter.isForPersonMassUse`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isForPersonMassUse"))]
-    pub fn is_for_person_mass_use(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.MassFormatter.isForPersonMassUse`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isForPersonMassUse", set))]
-    pub fn set_is_for_person_mass_use(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.MassFormatter.string(fromValue:unit:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(fromValue:unit:)"))]
-    pub fn string_from_value_unit(&self, value: f64, unit: MassFormatterUnit) -> String {
-        let _ = (value, unit);
-        match self.absent {}
-    }
-
-    /// `Foundation.MassFormatter.string(fromKilograms:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(fromKilograms:)"))]
-    pub fn string_from_kilograms(&self, number_in_kilograms: f64) -> String {
-        let _ = number_in_kilograms;
-        match self.absent {}
-    }
-
-    /// `Foundation.MassFormatter.unitString(fromValue:unit:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unitString(fromValue:unit:)"))]
-    pub fn unit_string(&self, value: f64, unit: MassFormatterUnit) -> String {
-        let _ = (value, unit);
-        match self.absent {}
-    }
-
-    /// `Foundation.MassFormatter.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<MassFormatter> {
-        let _ = coder;
         platform.never()
+    }
+
+    /// `Foundation.Locale.Variant.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Locale.Variant.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
+    pub fn set_identifier(&mut self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Variant.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Variant.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, identifier: &str) -> LocaleVariant {
+        let _ = identifier;
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Variant.posix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "posix"))]
+    pub fn posix(platform: Platform) -> LocaleVariant {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Variant.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
     }
 }
 
-impl MassFormatter {
-    /// `Foundation.MassFormatter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> MassFormatter {
-        platform.never()
-    }
-}
-
-/// `Foundation.MassFormatter.Unit`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "Foundation.MassFormatter.Unit"))]
+/// `Foundation.Locale.Weekday`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "Foundation.Locale.Weekday"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct MassFormatterUnit(pub isize);
-
-impl MassFormatterUnit {
-    /// `Foundation.MassFormatter.Unit.gram`.
-    pub const GRAM: MassFormatterUnit = MassFormatterUnit(11);
-
-    /// `Foundation.MassFormatter.Unit.kilogram`.
-    pub const KILOGRAM: MassFormatterUnit = MassFormatterUnit(14);
-
-    /// `Foundation.MassFormatter.Unit.ounce`.
-    pub const OUNCE: MassFormatterUnit = MassFormatterUnit(1537);
-
-    /// `Foundation.MassFormatter.Unit.pound`.
-    pub const POUND: MassFormatterUnit = MassFormatterUnit(1538);
-
-    /// `Foundation.MassFormatter.Unit.stone`.
-    pub const STONE: MassFormatterUnit = MassFormatterUnit(1539);
+pub enum LocaleWeekday {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sunday"))]
+    Sunday,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "monday"))]
+    Monday,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "tuesday"))]
+    Tuesday,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "wednesday"))]
+    Wednesday,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "thursday"))]
+    Thursday,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "friday"))]
+    Friday,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "saturday"))]
+    Saturday,
 }
 
-/// `Foundation.MeasurementFormatter`.
+/// `Foundation.LocalizedStringResource`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "Foundation.MeasurementFormatter")
+    rydshift_tool::apple(structure = "Foundation.LocalizedStringResource")
 )]
-pub struct MeasurementFormatter {
+pub struct LocalizedStringResource {
     pub(crate) absent: Absent,
 }
 
-impl Clone for MeasurementFormatter {
+impl Clone for LocalizedStringResource {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl MeasurementFormatter {
+impl LocalizedStringResource {
+    /// `Foundation.LocalizedStringResource.key`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "key"))]
+    pub fn key(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.LocalizedStringResource.table`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "table"))]
+    pub fn table(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.LocalizedStringResource.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Locale {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.LocalizedStringResource.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
+    pub fn set_locale(&mut self, value: &Locale) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.LocalizedStringResource.init(stringLiteral:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(stringLiteral:)"))]
+    pub fn with_string_literal(platform: Platform, value: &str) -> LocalizedStringResource {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.LocalizedStringResource.localizedStringResource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedStringResource"))]
+    pub fn localized_string_resource(&self) -> LocalizedStringResource {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.MachError`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.MachError"))]
+pub struct MachError {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for MachError {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl MachError {
+    /// `Foundation.MachError.errorCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "errorCode"))]
+    pub fn error_code(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.MachError.errorDomain`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "errorDomain"))]
+    pub fn error_domain(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `Foundation.MachError.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.MassFormatter`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.MassFormatter"))]
+pub struct MassFormatter {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for MassFormatter {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl MassFormatter {
     /// The value as a `Foundation.Formatter`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_formatter(&self) -> Formatter {
@@ -131,85 +185,17 @@ impl MeasurementFormatter {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.MeasurementFormatter`.
+    /// The value, where `object` is a `Foundation.MassFormatter`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<MeasurementFormatter> {
+    pub fn downcast(object: &NsObject) -> Option<MassFormatter> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &MeasurementFormatter) -> bool {
+    pub fn identical(&self, other: &MassFormatter) -> bool {
         let _ = other;
         match self.absent {}
-    }
-}
-
-impl MeasurementFormatter {
-    /// `Foundation.MeasurementFormatter.unitOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitOptions"))]
-    pub fn unit_options(&self) -> MeasurementFormatterUnitOptions {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.MeasurementFormatter.unitOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitOptions", set))]
-    pub fn set_unit_options(&self, value: MeasurementFormatterUnitOptions) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.MeasurementFormatter.unitStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitStyle"))]
-    pub fn unit_style(&self) -> FormatterUnitStyle {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.MeasurementFormatter.unitStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitStyle", set))]
-    pub fn set_unit_style(&self, value: FormatterUnitStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.MeasurementFormatter.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Option<Locale> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.MeasurementFormatter.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&self, value: Option<&Locale>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.MeasurementFormatter.numberFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberFormatter"))]
-    pub fn number_formatter(&self) -> Option<NumberFormatter> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.MeasurementFormatter.numberFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberFormatter", set))]
-    pub fn set_number_formatter(&self, value: Option<&NumberFormatter>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.MeasurementFormatter.string(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:)"))]
-    pub fn string(&self, unit: &Unit) -> String {
-        let _ = unit;
-        match self.absent {}
-    }
-
-    /// `Foundation.MeasurementFormatter.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<MeasurementFormatter> {
-        let _ = coder;
-        platform.never()
     }
 }

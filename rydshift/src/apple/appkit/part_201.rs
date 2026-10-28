@@ -3,190 +3,206 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsImage {
-    /// `AppKit.NSImage.touchBarTextStrikethroughTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextStrikethroughTemplateName")
-    )]
-    pub fn touch_bar_text_strikethrough_template_name(platform: Platform) -> String {
+impl NsGestureRecognizerState {
+    /// `AppKit.NSGestureRecognizer.State.possible`.
+    pub const POSSIBLE: NsGestureRecognizerState = NsGestureRecognizerState(0);
+
+    /// `AppKit.NSGestureRecognizer.State.began`.
+    pub const BEGAN: NsGestureRecognizerState = NsGestureRecognizerState(1);
+
+    /// `AppKit.NSGestureRecognizer.State.changed`.
+    pub const CHANGED: NsGestureRecognizerState = NsGestureRecognizerState(2);
+
+    /// `AppKit.NSGestureRecognizer.State.ended`.
+    pub const ENDED: NsGestureRecognizerState = NsGestureRecognizerState(3);
+
+    /// `AppKit.NSGestureRecognizer.State.cancelled`.
+    pub const CANCELLED: NsGestureRecognizerState = NsGestureRecognizerState(4);
+
+    /// `AppKit.NSGestureRecognizer.State.failed`.
+    pub const FAILED: NsGestureRecognizerState = NsGestureRecognizerState(5);
+}
+
+/// `AppKit.NSGlyphGenerator`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSGlyphGenerator"))]
+pub struct NsGlyphGenerator {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsGlyphGenerator {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsGlyphGenerator {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSGlyphGenerator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsGlyphGenerator> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsGlyphGenerator) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsGlyphGenerator {
+    /// `AppKit.NSGlyphGenerator.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(platform: Platform) -> NsGlyphGenerator {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarTextUnderlineTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextUnderlineTemplateName")
-    )]
-    pub fn touch_bar_text_underline_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.touchBarUserAddTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarUserAddTemplateName")
-    )]
-    pub fn touch_bar_user_add_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.touchBarUserGroupTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarUserGroupTemplateName")
-    )]
-    pub fn touch_bar_user_group_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.touchBarUserTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarUserTemplateName")
-    )]
-    pub fn touch_bar_user_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.touchBarVolumeDownTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarVolumeDownTemplateName")
-    )]
-    pub fn touch_bar_volume_down_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.touchBarVolumeUpTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarVolumeUpTemplateName")
-    )]
-    pub fn touch_bar_volume_up_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.touchBarPlayheadTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarPlayheadTemplateName")
-    )]
-    pub fn touch_bar_playhead_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.init()`.
+    /// `AppKit.NSGlyphGenerator.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsImage {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.readableTypes(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "readableTypes(for:)"))]
-    pub fn readable_types(
-        platform: Platform,
-        pasteboard: &NsPasteboard,
-    ) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
+    pub fn new(platform: Platform) -> NsGlyphGenerator {
         platform.never()
     }
 }
 
-impl NsImage {
-    /// `AppKit.NSImage.readingOptions(forType:pasteboard:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "readingOptions(forType:pasteboard:)")
-    )]
-    pub fn reading_options(
+/// `AppKit.NSGlyphInfo`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSGlyphInfo"))]
+pub struct NsGlyphInfo {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsGlyphInfo {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsGlyphInfo {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSGlyphInfo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsGlyphInfo> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsGlyphInfo) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsGlyphInfo {
+    /// `AppKit.NSGlyphInfo.init(cgGlyph:for:baseString:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgGlyph:for:baseString:)"))]
+    pub fn with_cg_glyph_for_base_string(
         platform: Platform,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardReadingOptions {
-        let _ = (type_, pasteboard);
+        glyph: u16,
+        font: &NsFont,
+        string: &str,
+    ) -> Option<NsGlyphInfo> {
+        let _ = (glyph, font, string);
         platform.never()
     }
 
-    /// `AppKit.NSImage.writableTypes(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writableTypes(for:)"))]
-    pub fn writable_types(&self, pasteboard: &NsPasteboard) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
+    /// `AppKit.NSGlyphInfo.glyphID`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "glyphID"))]
+    pub fn glyph_id(&self) -> u16 {
         match self.absent {}
     }
 
-    /// `AppKit.NSImage.writingOptions(forType:pasteboard:)`.
+    /// `AppKit.NSGlyphInfo.baseString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseString"))]
+    pub fn base_string(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGlyphInfo.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsGlyphInfo> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSGlyphInfo.init(glyphName:for:baseString:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "writingOptions(forType:pasteboard:)")
+        rydshift_tool::apple(init = "init(glyphName:for:baseString:)")
     )]
-    pub fn writing_options(
-        &self,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardWritingOptions {
-        let _ = (type_, pasteboard);
+    pub fn with_glyph_name_for_base_string(
+        platform: Platform,
+        glyph_name: &str,
+        font: &NsFont,
+        string: &str,
+    ) -> Option<NsGlyphInfo> {
+        let _ = (glyph_name, font, string);
+        platform.never()
+    }
+
+    /// `AppKit.NSGlyphInfo.init(characterIdentifier:collection:baseString:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(characterIdentifier:collection:baseString:)")
+    )]
+    pub fn with_character_identifier_collection_base_string(
+        platform: Platform,
+        cid: isize,
+        character_collection: NsCharacterCollection,
+        string: &str,
+    ) -> Option<NsGlyphInfo> {
+        let _ = (cid, character_collection, string);
+        platform.never()
+    }
+
+    /// `AppKit.NSGlyphInfo.glyphName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "glyphName"))]
+    pub fn glyph_name(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSImage.encode(with:)`.
+    /// `AppKit.NSGlyphInfo.characterIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "characterIdentifier"))]
+    pub fn character_identifier(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGlyphInfo.characterCollection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "characterCollection"))]
+    pub fn character_collection(&self) -> NsCharacterCollection {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGlyphInfo.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsGlyphInfo {
+        platform.never()
+    }
+}
+
+impl NsGlyphInfo {
+    /// `AppKit.NSGlyphInfo.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
         match self.absent {}
     }
 
-    /// `AppKit.NSImage.readableTypeIdentifiersForItemProvider`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "readableTypeIdentifiersForItemProvider")
-    )]
-    pub fn readable_type_identifiers_for_item_provider(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.object(withItemProviderData:typeIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "object(withItemProviderData:typeIdentifier:)",
-            throws
-        )
-    )]
-    pub fn object(
-        platform: Platform,
-        data: &[u8],
-        type_identifier: &str,
-    ) -> Result<NsImage, Error> {
-        let _ = (data, type_identifier);
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.writableTypeIdentifiersForItemProvider`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "writableTypeIdentifiersForItemProvider")
-    )]
-    pub fn writable_type_identifiers_for_item_provider(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.itemProviderVisibilityForRepresentation(withTypeIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "itemProviderVisibilityForRepresentation(withTypeIdentifier:)"
-        )
-    )]
-    pub fn item_provider_visibility_for_representation(
-        platform: Platform,
-        type_identifier: &str,
-    ) -> NsItemProviderRepresentationVisibility {
-        let _ = type_identifier;
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.supportsSecureCoding`.
+    /// `AppKit.NSGlyphInfo.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(static_property = "supportsSecureCoding")
@@ -194,42 +210,4 @@ impl NsImage {
     pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
-}
-
-/// `AppKit.NSImageAlignment`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSImageAlignment"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsImageAlignment {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignCenter"))]
-    AlignCenter,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignTop"))]
-    AlignTop,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignTopLeft"))]
-    AlignTopLeft,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignTopRight"))]
-    AlignTopRight,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignLeft"))]
-    AlignLeft,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignBottom"))]
-    AlignBottom,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignBottomLeft"))]
-    AlignBottomLeft,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignBottomRight"))]
-    AlignBottomRight,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignRight"))]
-    AlignRight,
-}
-
-/// `AppKit.NSImage.CacheMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSImage.CacheMode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsImageCacheMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "always"))]
-    Always,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bySize"))]
-    BySize,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "never"))]
-    Never,
 }

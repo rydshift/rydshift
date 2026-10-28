@@ -4,6 +4,76 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl DateAnchoredRelativeFormatStyle {
+    /// `Foundation.Date.AnchoredRelativeFormatStyle.anchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchor"))]
+    pub fn anchor(&self) -> Date {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Date.AnchoredRelativeFormatStyle.anchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchor", set))]
+    pub fn set_anchor(&mut self, value: &Date) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.AnchoredRelativeFormatStyle.presentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentation"))]
+    pub fn presentation(&self) -> DateRelativeFormatStylePresentation {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Date.AnchoredRelativeFormatStyle.presentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentation", set))]
+    pub fn set_presentation(&mut self, value: &DateRelativeFormatStylePresentation) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.AnchoredRelativeFormatStyle.unitsStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle"))]
+    pub fn units_style(&self) -> DateRelativeFormatStyleUnitsStyle {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Date.AnchoredRelativeFormatStyle.unitsStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle", set))]
+    pub fn set_units_style(&mut self, value: &DateRelativeFormatStyleUnitsStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.AnchoredRelativeFormatStyle.capitalizationContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capitalizationContext"))]
+    pub fn capitalization_context(&self) -> FormatStyleCapitalizationContext {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Date.AnchoredRelativeFormatStyle.capitalizationContext`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "capitalizationContext", set)
+    )]
+    pub fn set_capitalization_context(&mut self, value: &FormatStyleCapitalizationContext) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.AnchoredRelativeFormatStyle.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Locale {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Date.AnchoredRelativeFormatStyle.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
+    pub fn set_locale(&mut self, value: &Locale) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl DateAnchoredRelativeFormatStyle {
     /// `Foundation.Date.AnchoredRelativeFormatStyle.calendar`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
     pub fn calendar(&self) -> Calendar {
@@ -105,73 +175,6 @@ pub struct DateComponents {
 impl Clone for DateComponents {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl DateComponents {
-    /// `Foundation.DateComponents.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
-    pub fn calendar(&self) -> Option<Calendar> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponents.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
-    pub fn set_calendar(&mut self, value: Option<&Calendar>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateComponents.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
-    pub fn time_zone(&self) -> Option<TimeZone> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponents.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone", set))]
-    pub fn set_time_zone(&mut self, value: Option<&TimeZone>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateComponents.era`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "era"))]
-    pub fn era(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponents.era`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "era", set))]
-    pub fn set_era(&mut self, value: Option<isize>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateComponents.year`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "year"))]
-    pub fn year(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponents.year`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "year", set))]
-    pub fn set_year(&mut self, value: Option<isize>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateComponents.month`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "month"))]
-    pub fn month(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponents.month`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "month", set))]
-    pub fn set_month(&mut self, value: Option<isize>) {
-        let _ = value;
         match self.absent {}
     }
 }

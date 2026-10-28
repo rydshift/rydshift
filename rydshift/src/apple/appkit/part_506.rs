@@ -3,227 +3,220 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindow {
-    /// `AppKit.NSWindow.accessibilityCustomActions()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityCustomActions()")
-    )]
-    pub fn accessibility_custom_actions(&self) -> Option<Vec<NsAccessibilityCustomAction>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityCustomActions(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCustomActions(_:)")
-    )]
-    pub fn set_accessibility_custom_actions(
-        &self,
-        accessibility_custom_actions: Option<&[&NsAccessibilityCustomAction]>,
-    ) {
-        let _ = accessibility_custom_actions;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.animator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animator()"))]
-    pub fn animator(&self) -> NsWindow {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.appearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appearance"))]
-    pub fn appearance(&self) -> Option<NsAppearance> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.appearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appearance", set))]
-    pub fn set_appearance(&self, value: Option<&NsAppearance>) {
+impl NsView {
+    /// Sets `AppKit.NSView.wantsRestingTouches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsRestingTouches", set))]
+    pub fn set_wants_resting_touches(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.effectiveAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "effectiveAppearance"))]
-    pub fn effective_appearance(&self) -> NsAppearance {
+    /// `AppKit.NSView.layerContentsRedrawPolicy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layerContentsRedrawPolicy"))]
+    pub fn layer_contents_redraw_policy(&self) -> NsViewLayerContentsRedrawPolicy {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.validateMenuItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateMenuItem(_:)"))]
-    pub fn validate_menu_item(&self, menu_item: &NsMenuItem) -> bool {
-        let _ = menu_item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> Option<NsUserInterfaceItemIdentifier> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
-    pub fn set_identifier(&self, value: Option<&NsUserInterfaceItemIdentifier>) {
+    /// Sets `AppKit.NSView.layerContentsRedrawPolicy`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "layerContentsRedrawPolicy", set)
+    )]
+    pub fn set_layer_contents_redraw_policy(&self, value: NsViewLayerContentsRedrawPolicy) {
         let _ = value;
         match self.absent {}
     }
-}
 
-/// `AppKit.NSWindow.AnimationBehavior`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSWindow.AnimationBehavior")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsWindowAnimationBehavior {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "documentWindow"))]
-    DocumentWindow,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "utilityWindow"))]
-    UtilityWindow,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alertPanel"))]
-    AlertPanel,
-}
+    /// `AppKit.NSView.layerContentsPlacement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layerContentsPlacement"))]
+    pub fn layer_contents_placement(&self) -> NsViewLayerContentsPlacement {
+        match self.absent {}
+    }
 
-/// `AppKit.NSWindow.BackingStoreType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSWindow.BackingStoreType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsWindowBackingStoreType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "buffered"))]
-    Buffered,
-}
+    /// Sets `AppKit.NSView.layerContentsPlacement`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "layerContentsPlacement", set)
+    )]
+    pub fn set_layer_contents_placement(&self, value: NsViewLayerContentsPlacement) {
+        let _ = value;
+        match self.absent {}
+    }
 
-/// `AppKit.NSWindow.ButtonType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSWindow.ButtonType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsWindowButtonType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "closeButton"))]
-    CloseButton,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "miniaturizeButton"))]
-    MiniaturizeButton,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "zoomButton"))]
-    ZoomButton,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "toolbarButton"))]
-    ToolbarButton,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "documentIconButton"))]
-    DocumentIconButton,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "documentVersionsButton"))]
-    DocumentVersionsButton,
-}
+    /// `AppKit.NSView.wantsLayer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsLayer"))]
+    pub fn wants_layer(&self) -> bool {
+        match self.absent {}
+    }
 
-/// `AppKit.NSWindow.CollectionBehavior`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSWindow.CollectionBehavior")
-)]
-pub struct NsWindowCollectionBehavior {
-    pub(crate) absent: Absent,
-}
+    /// Sets `AppKit.NSView.wantsLayer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsLayer", set))]
+    pub fn set_wants_layer(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl Clone for NsWindowCollectionBehavior {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSView.wantsUpdateLayer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsUpdateLayer"))]
+    pub fn wants_update_layer(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.updateLayer()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateLayer()"))]
+    pub fn update_layer(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.canDrawSubviewsIntoLayer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canDrawSubviewsIntoLayer"))]
+    pub fn can_draw_subviews_into_layer(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsWindowCollectionBehavior {
-    /// `AppKit.NSWindow.CollectionBehavior.canJoinAllSpaces`.
+impl NsView {
+    /// Sets `AppKit.NSView.canDrawSubviewsIntoLayer`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "canJoinAllSpaces", main_actor)
+        rydshift_tool::apple(property = "canDrawSubviewsIntoLayer", set)
     )]
-    pub fn can_join_all_spaces(main: MainThread) -> NsWindowCollectionBehavior {
+    pub fn set_can_draw_subviews_into_layer(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.layoutSubtreeIfNeeded()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutSubtreeIfNeeded()"))]
+    pub fn layout_subtree_if_needed(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.layout()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layout()"))]
+    pub fn layout(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.needsLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsLayout"))]
+    pub fn needs_layout(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.needsLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsLayout", set))]
+    pub fn set_needs_layout(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.alphaValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alphaValue"))]
+    pub fn alpha_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.alphaValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alphaValue", set))]
+    pub fn set_alpha_value(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.layerUsesCoreImageFilters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layerUsesCoreImageFilters"))]
+    pub fn layer_uses_core_image_filters(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.layerUsesCoreImageFilters`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "layerUsesCoreImageFilters", set)
+    )]
+    pub fn set_layer_uses_core_image_filters(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.shadow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadow"))]
+    pub fn shadow(&self) -> Option<NsShadow> {
+        match self.absent {}
+    }
+}
+
+impl NsView {
+    /// Sets `AppKit.NSView.shadow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadow", set))]
+    pub fn set_shadow(&self, value: Option<&NsShadow>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.clipsToBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clipsToBounds"))]
+    pub fn clips_to_bounds(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.clipsToBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clipsToBounds", set))]
+    pub fn set_clips_to_bounds(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.postsBoundsChangedNotifications`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "postsBoundsChangedNotifications")
+    )]
+    pub fn posts_bounds_changed_notifications(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.postsBoundsChangedNotifications`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "postsBoundsChangedNotifications", set)
+    )]
+    pub fn set_posts_bounds_changed_notifications(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.enclosingScrollView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "enclosingScrollView"))]
+    pub fn enclosing_scroll_view(&self) -> Option<NsScrollView> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.menu(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "menu(for:)"))]
+    pub fn menu(&self, event: &NsEvent) -> Option<NsMenu> {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.defaultMenu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultMenu"))]
+    pub fn default_menu(main: MainThread) -> Option<NsMenu> {
         main.never()
     }
 
-    /// `AppKit.NSWindow.CollectionBehavior.moveToActiveSpace`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "moveToActiveSpace", main_actor)
-    )]
-    pub fn move_to_active_space(main: MainThread) -> NsWindowCollectionBehavior {
-        main.never()
+    /// `AppKit.NSView.willOpenMenu(_:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willOpenMenu(_:with:)"))]
+    pub fn will_open_menu(&self, menu: &NsMenu, event: &NsEvent) {
+        let _ = (menu, event);
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.CollectionBehavior.managed`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "managed", main_actor)
-    )]
-    pub fn managed(main: MainThread) -> NsWindowCollectionBehavior {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.CollectionBehavior.transient`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "transient", main_actor)
-    )]
-    pub fn transient(main: MainThread) -> NsWindowCollectionBehavior {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.CollectionBehavior.stationary`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "stationary", main_actor)
-    )]
-    pub fn stationary(main: MainThread) -> NsWindowCollectionBehavior {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.CollectionBehavior.participatesInCycle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "participatesInCycle", main_actor)
-    )]
-    pub fn participates_in_cycle(main: MainThread) -> NsWindowCollectionBehavior {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.CollectionBehavior.ignoresCycle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "ignoresCycle", main_actor)
-    )]
-    pub fn ignores_cycle(main: MainThread) -> NsWindowCollectionBehavior {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.CollectionBehavior.fullScreenPrimary`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fullScreenPrimary", main_actor)
-    )]
-    pub fn full_screen_primary(main: MainThread) -> NsWindowCollectionBehavior {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.CollectionBehavior.fullScreenAuxiliary`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fullScreenAuxiliary", main_actor)
-    )]
-    pub fn full_screen_auxiliary(main: MainThread) -> NsWindowCollectionBehavior {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.CollectionBehavior.fullScreenNone`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fullScreenNone", main_actor)
-    )]
-    pub fn full_screen_none(main: MainThread) -> NsWindowCollectionBehavior {
-        main.never()
+    /// `AppKit.NSView.didCloseMenu(_:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didCloseMenu(_:with:)"))]
+    pub fn did_close_menu(&self, menu: &NsMenu, event: Option<&NsEvent>) {
+        let _ = (menu, event);
+        match self.absent {}
     }
 }

@@ -4,6 +4,23 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl FileManager {
+    /// `Foundation.FileManager.componentsToDisplay(forPath:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "componentsToDisplay(forPath:)")
+    )]
+    pub fn components_to_display(&self, path: &str) -> Option<Vec<String>> {
+        let _ = path;
+        match self.absent {}
+    }
+
+    /// `Foundation.FileManager.enumerator(atPath:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enumerator(atPath:)"))]
+    pub fn enumerator(&self, path: &str) -> Option<FileManagerDirectoryEnumerator> {
+        let _ = path;
+        match self.absent {}
+    }
+
     /// `Foundation.FileManager.subpaths(atPath:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "subpaths(atPath:)"))]
     pub fn subpaths(&self, path: &str) -> Option<Vec<String>> {
@@ -82,7 +99,9 @@ impl FileManager {
         let _ = group_identifier;
         match self.absent {}
     }
+}
 
+impl FileManager {
     /// `Foundation.FileManager.homeDirectoryForCurrentUser`.
     #[cfg_attr(
         rydshift,
@@ -97,9 +116,7 @@ impl FileManager {
     pub fn temporary_directory(&self) -> Url {
         match self.absent {}
     }
-}
 
-impl FileManager {
     /// `Foundation.FileManager.homeDirectory(forUser:)`.
     #[cfg_attr(
         rydshift,
@@ -117,6 +134,48 @@ impl FileManager {
     }
 }
 
+/// `any Foundation.FileManagerDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "Foundation.FileManagerDelegate")
+)]
+pub struct AnyFileManagerDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyFileManagerDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyFileManagerDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyFileManagerDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyFileManagerDelegate {
+    /// An object that conforms to `Foundation.FileManagerDelegate` by `value`'s impl of `FileManagerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: FileManagerDelegate>(main: MainThread, value: T) -> AnyFileManagerDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `Foundation.FileManagerDelegate`, which a type conforms to through an adapter: `AnyFileManagerDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "Foundation.FileManagerDelegate")
+)]
+pub trait FileManagerDelegate: Sized + 'static {}
+
 /// `Foundation.FileManager.DirectoryEnumerationOptions`.
 #[cfg_attr(
     rydshift,
@@ -124,6 +183,17 @@ impl FileManager {
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct FileManagerDirectoryEnumerationOptions(pub usize);
+
+impl std::ops::BitOr for FileManagerDirectoryEnumerationOptions {
+    type Output = FileManagerDirectoryEnumerationOptions;
+
+    fn bitor(
+        self,
+        other: FileManagerDirectoryEnumerationOptions,
+    ) -> FileManagerDirectoryEnumerationOptions {
+        FileManagerDirectoryEnumerationOptions(self.0 | other.0)
+    }
+}
 
 impl FileManagerDirectoryEnumerationOptions {
     /// `Foundation.FileManager.DirectoryEnumerationOptions.skipsSubdirectoryDescendants`.
@@ -145,59 +215,4 @@ impl FileManagerDirectoryEnumerationOptions {
     /// `Foundation.FileManager.DirectoryEnumerationOptions.producesRelativePathURLs`.
     pub const PRODUCES_RELATIVE_PATH_UR_LS: FileManagerDirectoryEnumerationOptions =
         FileManagerDirectoryEnumerationOptions(16);
-}
-
-impl std::ops::BitOr for FileManagerDirectoryEnumerationOptions {
-    type Output = FileManagerDirectoryEnumerationOptions;
-
-    fn bitor(
-        self,
-        other: FileManagerDirectoryEnumerationOptions,
-    ) -> FileManagerDirectoryEnumerationOptions {
-        FileManagerDirectoryEnumerationOptions(self.0 | other.0)
-    }
-}
-
-/// `Foundation.FileManager.DirectoryEnumerator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.FileManager.DirectoryEnumerator")
-)]
-pub struct FileManagerDirectoryEnumerator {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for FileManagerDirectoryEnumerator {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl FileManagerDirectoryEnumerator {
-    /// The value as a `Foundation.NSEnumerator`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_enumerator(&self) -> NsEnumerator {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.FileManager.DirectoryEnumerator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<FileManagerDirectoryEnumerator> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &FileManagerDirectoryEnumerator) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
 }

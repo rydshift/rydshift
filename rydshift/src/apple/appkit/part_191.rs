@@ -3,235 +3,189 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsGridView {
-    /// `AppKit.NSGridView.mergeCells(inHorizontalRange:verticalRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "mergeCells(inHorizontalRange:verticalRange:)")
-    )]
-    pub fn merge_cells(&self, h_range: NsRange, v_range: NsRange) {
-        let _ = (h_range, v_range);
-        match self.absent {}
-    }
+impl NsFontDescriptorSymbolicTraits {
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.italic`.
+    pub const ITALIC: NsFontDescriptorSymbolicTraits = NsFontDescriptorSymbolicTraits(1);
 
-    /// `AppKit.NSGridView.sizedForContent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sizedForContent"))]
-    pub fn sized_for_content(main: MainThread) -> f64 {
-        main.never()
-    }
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.bold`.
+    pub const BOLD: NsFontDescriptorSymbolicTraits = NsFontDescriptorSymbolicTraits(2);
 
-    /// `AppKit.NSGridView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsGridView {
-        main.never()
-    }
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.expanded`.
+    pub const EXPANDED: NsFontDescriptorSymbolicTraits = NsFontDescriptorSymbolicTraits(32);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.condensed`.
+    pub const CONDENSED: NsFontDescriptorSymbolicTraits = NsFontDescriptorSymbolicTraits(64);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.monoSpace`.
+    pub const MONO_SPACE: NsFontDescriptorSymbolicTraits = NsFontDescriptorSymbolicTraits(1024);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.vertical`.
+    pub const VERTICAL: NsFontDescriptorSymbolicTraits = NsFontDescriptorSymbolicTraits(2048);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.UIOptimized`.
+    pub const UI_OPTIMIZED: NsFontDescriptorSymbolicTraits = NsFontDescriptorSymbolicTraits(4096);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.tightLeading`.
+    pub const TIGHT_LEADING: NsFontDescriptorSymbolicTraits = NsFontDescriptorSymbolicTraits(32768);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.looseLeading`.
+    pub const LOOSE_LEADING: NsFontDescriptorSymbolicTraits = NsFontDescriptorSymbolicTraits(65536);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classMask`.
+    pub const CLASS_MASK: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(4026531840);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classOldStyleSerifs`.
+    pub const CLASS_OLD_STYLE_SERIFS: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(268435456);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classTransitionalSerifs`.
+    pub const CLASS_TRANSITIONAL_SERIFS: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(536870912);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classModernSerifs`.
+    pub const CLASS_MODERN_SERIFS: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(805306368);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classClarendonSerifs`.
+    pub const CLASS_CLARENDON_SERIFS: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(1073741824);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classSlabSerifs`.
+    pub const CLASS_SLAB_SERIFS: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(1342177280);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classFreeformSerifs`.
+    pub const CLASS_FREEFORM_SERIFS: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(1879048192);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classSansSerif`.
+    pub const CLASS_SANS_SERIF: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(2147483648);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classOrnamentals`.
+    pub const CLASS_ORNAMENTALS: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(2415919104);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classScripts`.
+    pub const CLASS_SCRIPTS: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(2684354560);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classSymbolic`.
+    pub const CLASS_SYMBOLIC: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(3221225472);
 }
 
-/// `AppKit.NSGroupTouchBarItem`.
+/// `AppKit.NSFontDescriptor.SystemDesign`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSGroupTouchBarItem", main_actor)
+    rydshift_tool::apple(structure = "AppKit.NSFontDescriptor.SystemDesign")
 )]
-pub struct NsGroupTouchBarItem {
+pub struct NsFontDescriptorSystemDesign {
     pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsGroupTouchBarItem {
+impl Clone for NsFontDescriptorSystemDesign {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsGroupTouchBarItem {
-    /// The value as a `AppKit.NSTouchBarItem`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_touch_bar_item(&self) -> NsTouchBarItem {
-        match self.absent {}
+impl NsFontDescriptorSystemDesign {
+    /// `AppKit.NSFontDescriptor.SystemDesign.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontDescriptorSystemDesign {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.SystemDesign.default`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
+    pub fn default(platform: Platform) -> NsFontDescriptorSystemDesign {
+        platform.never()
     }
 
-    /// The value, where `object` is a `AppKit.NSGroupTouchBarItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsGroupTouchBarItem> {
-        let _ = object;
-        None
+    /// `AppKit.NSFontDescriptor.SystemDesign.serif`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "serif"))]
+    pub fn serif(platform: Platform) -> NsFontDescriptorSystemDesign {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsGroupTouchBarItem) -> bool {
-        let _ = other;
+    /// `AppKit.NSFontDescriptor.SystemDesign.monospaced`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "monospaced"))]
+    pub fn monospaced(platform: Platform) -> NsFontDescriptorSystemDesign {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontDescriptor.SystemDesign.rounded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rounded"))]
+    pub fn rounded(platform: Platform) -> NsFontDescriptorSystemDesign {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSFontDescriptor.TraitKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSFontDescriptor.TraitKey")
+)]
+pub struct NsFontDescriptorTraitKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsFontDescriptorTraitKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsGroupTouchBarItem {
-    /// `AppKit.NSGroupTouchBarItem.init(identifier:items:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:items:)"))]
-    pub fn with_identifier_items(
-        main: MainThread,
-        identifier: &NsTouchBarItemIdentifier,
-        items: &[&NsTouchBarItem],
-    ) -> NsGroupTouchBarItem {
-        let _ = (identifier, items);
-        main.never()
+impl NsFontDescriptorTraitKey {
+    /// `AppKit.NSFontDescriptor.TraitKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontDescriptorTraitKey {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSGroupTouchBarItem.init(identifier:items:allowedCompressionOptions:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(identifier:items:allowedCompressionOptions:)")
-    )]
-    pub fn with_identifier_items_allowed_compression_options(
-        main: MainThread,
-        identifier: &NsTouchBarItemIdentifier,
-        items: &[&NsTouchBarItem],
-        allowed_compression_options: &NsUserInterfaceCompressionOptions,
-    ) -> NsGroupTouchBarItem {
-        let _ = (identifier, items, allowed_compression_options);
-        main.never()
+    /// `AppKit.NSFontDescriptor.TraitKey.symbolic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "symbolic"))]
+    pub fn symbolic(platform: Platform) -> NsFontDescriptorTraitKey {
+        platform.never()
     }
 
-    /// `AppKit.NSGroupTouchBarItem.init(alertStyleWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(alertStyleWithIdentifier:)")
-    )]
-    pub fn with_alert_style_with_identifier(
-        main: MainThread,
-        identifier: &NsTouchBarItemIdentifier,
-    ) -> NsGroupTouchBarItem {
-        let _ = identifier;
-        main.never()
+    /// `AppKit.NSFontDescriptor.TraitKey.weight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "weight"))]
+    pub fn weight(platform: Platform) -> NsFontDescriptorTraitKey {
+        platform.never()
     }
 
-    /// `AppKit.NSGroupTouchBarItem.groupTouchBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupTouchBar"))]
-    pub fn group_touch_bar(&self) -> NsTouchBar {
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.TraitKey.width`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "width"))]
+    pub fn width(platform: Platform) -> NsFontDescriptorTraitKey {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSGroupTouchBarItem.groupTouchBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupTouchBar", set))]
-    pub fn set_group_touch_bar(&self, value: &NsTouchBar) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGroupTouchBarItem.customizationLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel"))]
-    pub fn customization_label(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGroupTouchBarItem.customizationLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel", set))]
-    pub fn set_customization_label(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGroupTouchBarItem.groupUserInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "groupUserInterfaceLayoutDirection")
-    )]
-    pub fn group_user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGroupTouchBarItem.groupUserInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "groupUserInterfaceLayoutDirection", set)
-    )]
-    pub fn set_group_user_interface_layout_direction(&self, value: NsUserInterfaceLayoutDirection) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGroupTouchBarItem.prefersEqualWidths`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersEqualWidths"))]
-    pub fn prefers_equal_widths(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.TraitKey.slant`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "slant"))]
+    pub fn slant(platform: Platform) -> NsFontDescriptorTraitKey {
+        platform.never()
     }
 }
 
-impl NsGroupTouchBarItem {
-    /// Sets `AppKit.NSGroupTouchBarItem.prefersEqualWidths`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersEqualWidths", set))]
-    pub fn set_prefers_equal_widths(&self, value: bool) {
-        let _ = value;
+/// `AppKit.NSFontDescriptor.VariationKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSFontDescriptor.VariationKey")
+)]
+pub struct NsFontDescriptorVariationKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsFontDescriptorVariationKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
-    }
-
-    /// `AppKit.NSGroupTouchBarItem.preferredItemWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredItemWidth"))]
-    pub fn preferred_item_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGroupTouchBarItem.preferredItemWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredItemWidth", set))]
-    pub fn set_preferred_item_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGroupTouchBarItem.effectiveCompressionOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "effectiveCompressionOptions")
-    )]
-    pub fn effective_compression_options(&self) -> NsUserInterfaceCompressionOptions {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGroupTouchBarItem.prioritizedCompressionOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "prioritizedCompressionOptions")
-    )]
-    pub fn prioritized_compression_options(&self) -> Vec<NsUserInterfaceCompressionOptions> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGroupTouchBarItem.prioritizedCompressionOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "prioritizedCompressionOptions", set)
-    )]
-    pub fn set_prioritized_compression_options(
-        &self,
-        value: &[&NsUserInterfaceCompressionOptions],
-    ) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGroupTouchBarItem.init(identifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
-    pub fn with_identifier(
-        main: MainThread,
-        identifier: &NsTouchBarItemIdentifier,
-    ) -> NsGroupTouchBarItem {
-        let _ = identifier;
-        main.never()
-    }
-
-    /// `AppKit.NSGroupTouchBarItem.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsGroupTouchBarItem> {
-        let _ = coder;
-        main.never()
     }
 }

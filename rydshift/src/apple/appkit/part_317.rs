@@ -3,172 +3,179 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsScreen {
-    /// `AppKit.NSScreen.maximumFramesPerSecond`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumFramesPerSecond"))]
-    pub fn maximum_frames_per_second(&self) -> isize {
+impl NsPrintInfo {
+    /// `AppKit.NSPrintInfo.isSelectionOnly`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectionOnly"))]
+    pub fn is_selection_only(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSScreen.minimumRefreshInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumRefreshInterval"))]
-    pub fn minimum_refresh_interval(&self) -> f64 {
+    /// Sets `AppKit.NSPrintInfo.isSelectionOnly`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectionOnly", set))]
+    pub fn set_is_selection_only(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScreen.maximumRefreshInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumRefreshInterval"))]
-    pub fn maximum_refresh_interval(&self) -> f64 {
+    /// `AppKit.NSPrintInfo.takeSettings(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeSettings(from:)"))]
+    pub fn take_settings(&self, in_pdf_info: &NspdfInfo) {
+        let _ = in_pdf_info;
         match self.absent {}
     }
 
-    /// `AppKit.NSScreen.displayUpdateGranularity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayUpdateGranularity"))]
-    pub fn display_update_granularity(&self) -> f64 {
+    /// `AppKit.NSPrintInfo.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
-    }
-
-    /// `AppKit.NSScreen.lastDisplayUpdateTimestamp`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "lastDisplayUpdateTimestamp")
-    )]
-    pub fn last_display_update_timestamp(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScreen.colorSpaceDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "colorSpaceDidChangeNotification")
-    )]
-    pub fn color_space_did_change_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSScreen.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsScreen {
-        platform.never()
     }
 }
 
-/// `AppKit.NSScrollView`.
+/// `AppKit.NSPrintInfo.AttributeKey`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSScrollView", main_actor)
+    rydshift_tool::apple(structure = "AppKit.NSPrintInfo.AttributeKey")
 )]
-pub struct NsScrollView {
+pub struct NsPrintInfoAttributeKey {
     pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsScrollView {
+impl Clone for NsPrintInfoAttributeKey {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsScrollView {
-    /// The value as a `AppKit.NSView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
-        match self.absent {}
+impl NsPrintInfoAttributeKey {
+    /// `AppKit.NSPrintInfo.AttributeKey.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsPrintInfoAttributeKey {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
-        match self.absent {}
+    /// `AppKit.NSPrintInfo.AttributeKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsPrintInfoAttributeKey {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `AppKit.NSPrintInfo.AttributeKey.paperName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "paperName"))]
+    pub fn paper_name(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 
-    /// The value, where `object` is a `AppKit.NSScrollView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsScrollView> {
-        let _ = object;
-        None
+    /// `AppKit.NSPrintInfo.AttributeKey.paperSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "paperSize"))]
+    pub fn paper_size(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsScrollView) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `AppKit.NSPrintInfo.AttributeKey.orientation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "orientation"))]
+    pub fn orientation(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.AttributeKey.scalingFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "scalingFactor"))]
+    pub fn scaling_factor(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.AttributeKey.leftMargin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "leftMargin"))]
+    pub fn left_margin(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.AttributeKey.rightMargin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rightMargin"))]
+    pub fn right_margin(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.AttributeKey.topMargin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "topMargin"))]
+    pub fn top_margin(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.AttributeKey.bottomMargin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bottomMargin"))]
+    pub fn bottom_margin(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 }
 
-impl NsScrollView {
-    /// `AppKit.NSScrollView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsScrollView {
-        let _ = frame_rect;
-        main.never()
+impl NsPrintInfoAttributeKey {
+    /// `AppKit.NSPrintInfo.AttributeKey.horizontallyCentered`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "horizontallyCentered")
+    )]
+    pub fn horizontally_centered(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 
-    /// `AppKit.NSScrollView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsScrollView> {
-        let _ = coder;
-        main.never()
+    /// `AppKit.NSPrintInfo.AttributeKey.verticallyCentered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "verticallyCentered"))]
+    pub fn vertically_centered(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 
-    /// `AppKit.NSScrollView.documentVisibleRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentVisibleRect"))]
-    pub fn document_visible_rect(&self) -> CgRect {
-        match self.absent {}
+    /// `AppKit.NSPrintInfo.AttributeKey.horizontalPagination`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "horizontalPagination")
+    )]
+    pub fn horizontal_pagination(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 
-    /// `AppKit.NSScrollView.contentSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentSize"))]
-    pub fn content_size(&self) -> CgSize {
-        match self.absent {}
+    /// `AppKit.NSPrintInfo.AttributeKey.verticalPagination`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "verticalPagination"))]
+    pub fn vertical_pagination(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 
-    /// `AppKit.NSScrollView.documentView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentView"))]
-    pub fn document_view(&self) -> Option<NsView> {
-        match self.absent {}
+    /// `AppKit.NSPrintInfo.AttributeKey.printer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "printer"))]
+    pub fn printer(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSScrollView.documentView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentView", set))]
-    pub fn set_document_view(&self, value: Option<&NsView>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSPrintInfo.AttributeKey.copies`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "copies"))]
+    pub fn copies(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSScrollView.contentView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentView", set))]
-    pub fn set_content_view(&self, value: &NsClipView) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSPrintInfo.AttributeKey.allPages`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allPages"))]
+    pub fn all_pages(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 
-    /// `AppKit.NSScrollView.documentCursor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentCursor"))]
-    pub fn document_cursor(&self) -> Option<NsCursor> {
-        match self.absent {}
+    /// `AppKit.NSPrintInfo.AttributeKey.firstPage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "firstPage"))]
+    pub fn first_page(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSScrollView.documentCursor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentCursor", set))]
-    pub fn set_document_cursor(&self, value: Option<&NsCursor>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSPrintInfo.AttributeKey.lastPage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lastPage"))]
+    pub fn last_page(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 
-    /// `AppKit.NSScrollView.borderType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderType"))]
-    pub fn border_type(&self) -> NsBorderType {
-        match self.absent {}
+    /// `AppKit.NSPrintInfo.AttributeKey.mustCollate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mustCollate"))]
+    pub fn must_collate(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 }

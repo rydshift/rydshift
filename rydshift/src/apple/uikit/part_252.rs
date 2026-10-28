@@ -3,216 +3,228 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPrinterDestination {
-    /// `UIKit.UIPrinterDestination.init(url:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(url:)"))]
-    pub fn with_url(main: MainThread, url: &Url) -> UiPrinterDestination {
-        let _ = url;
+impl UiNavigationBar {
+    /// Sets `UIKit.UINavigationBar.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.barTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barTintColor"))]
+    pub fn bar_tint_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationBar.barTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barTintColor", set))]
+    pub fn set_bar_tint_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.setBackgroundImage(_:for:barMetrics:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setBackgroundImage(_:for:barMetrics:)")
+    )]
+    pub fn set_background_image_for_bar_metrics(
+        &self,
+        background_image: Option<&UiImage>,
+        bar_position: UiBarPosition,
+        bar_metrics: UiBarMetrics,
+    ) {
+        let _ = (background_image, bar_position, bar_metrics);
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.backgroundImage(for:barMetrics:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "backgroundImage(for:barMetrics:)")
+    )]
+    pub fn background_image_for_bar_metrics(
+        &self,
+        bar_position: UiBarPosition,
+        bar_metrics: UiBarMetrics,
+    ) -> Option<UiImage> {
+        let _ = (bar_position, bar_metrics);
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.setBackgroundImage(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setBackgroundImage(_:for:)"))]
+    pub fn set_background_image_for(
+        &self,
+        background_image: Option<&UiImage>,
+        bar_metrics: UiBarMetrics,
+    ) {
+        let _ = (background_image, bar_metrics);
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.backgroundImage(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "backgroundImage(for:)"))]
+    pub fn background_image_for(&self, bar_metrics: UiBarMetrics) -> Option<UiImage> {
+        let _ = bar_metrics;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.shadowImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowImage"))]
+    pub fn shadow_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationBar.shadowImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowImage", set))]
+    pub fn set_shadow_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.setTitleVerticalPositionAdjustment(_:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setTitleVerticalPositionAdjustment(_:for:)")
+    )]
+    pub fn set_title_vertical_position_adjustment(
+        &self,
+        adjustment: f64,
+        bar_metrics: UiBarMetrics,
+    ) {
+        let _ = (adjustment, bar_metrics);
+        match self.absent {}
+    }
+}
+
+impl UiNavigationBar {
+    /// `UIKit.UINavigationBar.titleVerticalPositionAdjustment(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "titleVerticalPositionAdjustment(for:)")
+    )]
+    pub fn title_vertical_position_adjustment(&self, bar_metrics: UiBarMetrics) -> f64 {
+        let _ = bar_metrics;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.backIndicatorImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backIndicatorImage"))]
+    pub fn back_indicator_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationBar.backIndicatorImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backIndicatorImage", set))]
+    pub fn set_back_indicator_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.backIndicatorTransitionMaskImage`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "backIndicatorTransitionMaskImage")
+    )]
+    pub fn back_indicator_transition_mask_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationBar.backIndicatorTransitionMaskImage`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "backIndicatorTransitionMaskImage", set)
+    )]
+    pub fn set_back_indicator_transition_mask_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.standardAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardAppearance"))]
+    pub fn standard_appearance(&self) -> UiNavigationBarAppearance {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationBar.standardAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardAppearance", set))]
+    pub fn set_standard_appearance(&self, value: &UiNavigationBarAppearance) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.compactAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compactAppearance"))]
+    pub fn compact_appearance(&self) -> Option<UiNavigationBarAppearance> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationBar.compactAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compactAppearance", set))]
+    pub fn set_compact_appearance(&self, value: Option<&UiNavigationBarAppearance>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.scrollEdgeAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollEdgeAppearance"))]
+    pub fn scroll_edge_appearance(&self) -> Option<UiNavigationBarAppearance> {
+        match self.absent {}
+    }
+}
+
+impl UiNavigationBar {
+    /// Sets `UIKit.UINavigationBar.scrollEdgeAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollEdgeAppearance", set))]
+    pub fn set_scroll_edge_appearance(&self, value: Option<&UiNavigationBarAppearance>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.compactScrollEdgeAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "compactScrollEdgeAppearance")
+    )]
+    pub fn compact_scroll_edge_appearance(&self) -> Option<UiNavigationBarAppearance> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationBar.compactScrollEdgeAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "compactScrollEdgeAppearance", set)
+    )]
+    pub fn set_compact_scroll_edge_appearance(&self, value: Option<&UiNavigationBarAppearance>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiNavigationBar {
+        let _ = frame;
         main.never()
     }
 
-    /// `UIKit.UIPrinterDestination.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
-    pub fn url(&self) -> Url {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPrinterDestination.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url", set))]
-    pub fn set_url(&self, value: &Url) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrinterDestination.displayName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayName"))]
-    pub fn display_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPrinterDestination.displayName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayName", set))]
-    pub fn set_display_name(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrinterDestination.txtRecord`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "txtRecord"))]
-    pub fn txt_record(&self) -> Option<Vec<u8>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPrinterDestination.txtRecord`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "txtRecord", set))]
-    pub fn set_txt_record(&self, value: Option<&[u8]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrinterDestination.init(coder:)`.
+    /// `UIKit.UINavigationBar.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPrinterDestination> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiNavigationBar> {
         let _ = coder;
         main.never()
     }
 
-    /// `UIKit.UIPrinterDestination.init()`.
+    /// `UIKit.UINavigationBar.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiPrinterDestination {
+    pub fn new(main: MainThread) -> UiNavigationBar {
         main.never()
     }
 
-    /// `UIKit.UIPrinterDestination.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-}
-
-impl UiPrinterDestination {
-    /// `UIKit.UIPrinterDestination.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(main: MainThread) -> bool {
-        main.never()
-    }
-}
-
-/// `UIKit.UIPrinter.JobTypes`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UIPrinter.JobTypes"))]
-pub struct UiPrinterJobTypes {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiPrinterJobTypes {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiPrinterJobTypes {
-    /// `UIKit.UIPrinter.JobTypes.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: isize) -> UiPrinterJobTypes {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `UIKit.UIPrinter.JobTypes.unknown`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "unknown", main_actor)
-    )]
-    pub fn unknown(main: MainThread) -> UiPrinterJobTypes {
-        main.never()
-    }
-
-    /// `UIKit.UIPrinter.JobTypes.document`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "document", main_actor)
-    )]
-    pub fn document(main: MainThread) -> UiPrinterJobTypes {
-        main.never()
-    }
-
-    /// `UIKit.UIPrinter.JobTypes.envelope`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "envelope", main_actor)
-    )]
-    pub fn envelope(main: MainThread) -> UiPrinterJobTypes {
-        main.never()
-    }
-
-    /// `UIKit.UIPrinter.JobTypes.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "label", main_actor))]
-    pub fn label(main: MainThread) -> UiPrinterJobTypes {
-        main.never()
-    }
-
-    /// `UIKit.UIPrinter.JobTypes.photo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "photo", main_actor))]
-    pub fn photo(main: MainThread) -> UiPrinterJobTypes {
-        main.never()
-    }
-
-    /// `UIKit.UIPrinter.JobTypes.receipt`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "receipt", main_actor)
-    )]
-    pub fn receipt(main: MainThread) -> UiPrinterJobTypes {
-        main.never()
-    }
-
-    /// `UIKit.UIPrinter.JobTypes.roll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "roll", main_actor))]
-    pub fn roll(main: MainThread) -> UiPrinterJobTypes {
-        main.never()
-    }
-
-    /// `UIKit.UIPrinter.JobTypes.largeFormat`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "largeFormat", main_actor)
-    )]
-    pub fn large_format(main: MainThread) -> UiPrinterJobTypes {
-        main.never()
-    }
-
-    /// `UIKit.UIPrinter.JobTypes.postcard`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "postcard", main_actor)
-    )]
-    pub fn postcard(main: MainThread) -> UiPrinterJobTypes {
-        main.never()
-    }
-}
-
-/// `UIKit.UIPrinterPickerController`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIPrinterPickerController", main_actor)
-)]
-pub struct UiPrinterPickerController {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiPrinterPickerController {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiPrinterPickerController {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIPrinterPickerController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPrinterPickerController> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPrinterPickerController) -> bool {
-        let _ = other;
+    /// `UIKit.UINavigationBar.barPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barPosition"))]
+    pub fn bar_position(&self) -> UiBarPosition {
         match self.absent {}
     }
 }

@@ -3,249 +3,196 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPopover {
-    /// `AppKit.NSPopover.accessibilitySelectedTextRange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilitySelectedTextRange()")
-    )]
-    pub fn accessibility_selected_text_range(&self) -> NsRange {
-        match self.absent {}
+impl NsPasteboardName {
+    /// `AppKit.NSPasteboard.Name.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsPasteboardName {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSPopover.setAccessibilitySelectedTextRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelectedTextRange(_:)")
-    )]
-    pub fn set_accessibility_selected_text_range(
-        &self,
-        accessibility_selected_text_range: NsRange,
-    ) {
-        let _ = accessibility_selected_text_range;
-        match self.absent {}
+    /// `AppKit.NSPasteboard.Name.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsPasteboardName {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSPopover.accessibilitySelectedTextRanges()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilitySelectedTextRanges()")
-    )]
-    pub fn accessibility_selected_text_ranges(&self) -> Option<Vec<NsValue>> {
-        match self.absent {}
+    /// `AppKit.NSPasteboard.Name.general`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "general"))]
+    pub fn general(platform: Platform) -> NsPasteboardName {
+        platform.never()
     }
 
-    /// `AppKit.NSPopover.setAccessibilitySelectedTextRanges(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelectedTextRanges(_:)")
-    )]
-    pub fn set_accessibility_selected_text_ranges(
-        &self,
-        accessibility_selected_text_ranges: Option<&[&NsValue]>,
-    ) {
-        let _ = accessibility_selected_text_ranges;
-        match self.absent {}
+    /// `AppKit.NSPasteboard.Name.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "font"))]
+    pub fn font(platform: Platform) -> NsPasteboardName {
+        platform.never()
     }
 
-    /// `AppKit.NSPopover.setAccessibilityToolbarButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityToolbarButton(_:)")
-    )]
-    pub fn set_accessibility_toolbar_button(
-        &self,
-        accessibility_toolbar_button: Option<&NsObject>,
-    ) {
-        let _ = accessibility_toolbar_button;
-        match self.absent {}
+    /// `AppKit.NSPasteboard.Name.ruler`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ruler"))]
+    pub fn ruler(platform: Platform) -> NsPasteboardName {
+        platform.never()
     }
 
-    /// `AppKit.NSPopover.isAccessibilityModal()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityModal()"))]
-    pub fn is_accessibility_modal(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSPasteboard.Name.find`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "find"))]
+    pub fn find(platform: Platform) -> NsPasteboardName {
+        platform.never()
     }
 
-    /// `AppKit.NSPopover.setAccessibilityModal(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityModal(_:)"))]
-    pub fn set_accessibility_modal(&self, accessibility_modal: bool) {
-        let _ = accessibility_modal;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.setAccessibilityProxy(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityProxy(_:)"))]
-    pub fn set_accessibility_proxy(&self, accessibility_proxy: Option<&NsObject>) {
-        let _ = accessibility_proxy;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.isAccessibilityMain()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMain()"))]
-    pub fn is_accessibility_main(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.setAccessibilityMain(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMain(_:)"))]
-    pub fn set_accessibility_main(&self, accessibility_main: bool) {
-        let _ = accessibility_main;
-        match self.absent {}
+    /// `AppKit.NSPasteboard.Name.drag`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "drag"))]
+    pub fn drag(platform: Platform) -> NsPasteboardName {
+        platform.never()
     }
 }
 
-impl NsPopover {
-    /// `AppKit.NSPopover.setAccessibilityFullScreenButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityFullScreenButton(_:)")
-    )]
-    pub fn set_accessibility_full_screen_button(
-        &self,
-        accessibility_full_screen_button: Option<&NsObject>,
-    ) {
-        let _ = accessibility_full_screen_button;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.setAccessibilityGrowArea(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityGrowArea(_:)")
-    )]
-    pub fn set_accessibility_grow_area(&self, accessibility_grow_area: Option<&NsObject>) {
-        let _ = accessibility_grow_area;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.accessibilityDocument()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityDocument()"))]
-    pub fn accessibility_document(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.setAccessibilityDocument(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDocument(_:)")
-    )]
-    pub fn set_accessibility_document(&self, accessibility_document: Option<&str>) {
-        let _ = accessibility_document;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.setAccessibilityDefaultButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDefaultButton(_:)")
-    )]
-    pub fn set_accessibility_default_button(
-        &self,
-        accessibility_default_button: Option<&NsObject>,
-    ) {
-        let _ = accessibility_default_button;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.setAccessibilityCloseButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCloseButton(_:)")
-    )]
-    pub fn set_accessibility_close_button(&self, accessibility_close_button: Option<&NsObject>) {
-        let _ = accessibility_close_button;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.setAccessibilityZoomButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityZoomButton(_:)")
-    )]
-    pub fn set_accessibility_zoom_button(&self, accessibility_zoom_button: Option<&NsObject>) {
-        let _ = accessibility_zoom_button;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.setAccessibilityMinimizeButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMinimizeButton(_:)")
-    )]
-    pub fn set_accessibility_minimize_button(
-        &self,
-        accessibility_minimize_button: Option<&NsObject>,
-    ) {
-        let _ = accessibility_minimize_button;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.isAccessibilityMinimized()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMinimized()"))]
-    pub fn is_accessibility_minimized(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.setAccessibilityMinimized(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMinimized(_:)")
-    )]
-    pub fn set_accessibility_minimized(&self, accessibility_minimized: bool) {
-        let _ = accessibility_minimized;
-        match self.absent {}
-    }
-}
-
-impl NsPopover {
-    /// `AppKit.NSPopover.accessibilityCustomActions()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityCustomActions()")
-    )]
-    pub fn accessibility_custom_actions(&self) -> Option<Vec<NsAccessibilityCustomAction>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.setAccessibilityCustomActions(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCustomActions(_:)")
-    )]
-    pub fn set_accessibility_custom_actions(
-        &self,
-        accessibility_custom_actions: Option<&[&NsAccessibilityCustomAction]>,
-    ) {
-        let _ = accessibility_custom_actions;
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSPopover.Behavior`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSPopover.Behavior"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsPopoverBehavior {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "applicationDefined"))]
-    ApplicationDefined,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "transient"))]
-    Transient,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "semitransient"))]
-    Semitransient,
-}
-
-/// `AppKit.NSPopover.CloseReason`.
+/// `AppKit.NSPasteboard.PasteboardType`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSPopover.CloseReason")
+    rydshift_tool::apple(structure = "AppKit.NSPasteboard.PasteboardType")
 )]
-pub struct NsPopoverCloseReason {
+pub struct NsPasteboardPasteboardType {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsPopoverCloseReason {
+impl Clone for NsPasteboardPasteboardType {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
+    }
+}
+
+impl NsPasteboardPasteboardType {
+    /// `AppKit.NSPasteboard.PasteboardType.findPanelSearchOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "findPanelSearchOptions")
+    )]
+    pub fn find_panel_search_options(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsPasteboardPasteboardType {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsPasteboardPasteboardType {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.string`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "string"))]
+    pub fn string(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.pdf`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pdf"))]
+    pub fn pdf(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.tiff`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tiff"))]
+    pub fn tiff(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.png`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "png"))]
+    pub fn png(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.rtf`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rtf"))]
+    pub fn rtf(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.rtfd`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rtfd"))]
+    pub fn rtfd(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.html`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "html"))]
+    pub fn html(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+}
+
+impl NsPasteboardPasteboardType {
+    /// `AppKit.NSPasteboard.PasteboardType.tabularText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tabularText"))]
+    pub fn tabular_text(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "font"))]
+    pub fn font(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.ruler`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ruler"))]
+    pub fn ruler(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.color`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "color"))]
+    pub fn color(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.sound`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sound"))]
+    pub fn sound(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.multipleTextSelection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "multipleTextSelection")
+    )]
+    pub fn multiple_text_selection(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.textFinderOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textFinderOptions"))]
+    pub fn text_finder_options(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.URL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "URL"))]
+    pub fn url(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.fileURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileURL"))]
+    pub fn file_url(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.fileContents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileContents"))]
+    pub fn file_contents(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
     }
 }

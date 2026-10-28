@@ -82,68 +82,103 @@ impl UiApplicationShortcutIcon {
 /// `UIKit.UIApplicationShortcutIcon.IconType`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIApplicationShortcutIcon.IconType")
+    rydshift_tool::apple(raw = "UIKit.UIApplicationShortcutIcon.IconType")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiApplicationShortcutIconIconType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "compose"))]
-    Compose,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "play"))]
-    Play,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pause"))]
-    Pause,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "add"))]
-    Add,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "location"))]
-    Location,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "search"))]
-    Search,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "share"))]
-    Share,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "prohibit"))]
-    Prohibit,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "contact"))]
-    Contact,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "home"))]
-    Home,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "markLocation"))]
-    MarkLocation,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "favorite"))]
-    Favorite,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "love"))]
-    Love,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cloud"))]
-    Cloud,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "invitation"))]
-    Invitation,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "confirmation"))]
-    Confirmation,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "mail"))]
-    Mail,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "message"))]
-    Message,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "date"))]
-    Date,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "time"))]
-    Time,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "capturePhoto"))]
-    CapturePhoto,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "captureVideo"))]
-    CaptureVideo,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "task"))]
-    Task,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "taskCompleted"))]
-    TaskCompleted,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alarm"))]
-    Alarm,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bookmark"))]
-    Bookmark,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "shuffle"))]
-    Shuffle,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "audio"))]
-    Audio,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "update"))]
-    Update,
+pub struct UiApplicationShortcutIconIconType(pub isize);
+
+impl UiApplicationShortcutIconIconType {
+    /// `UIKit.UIApplicationShortcutIcon.IconType.compose`.
+    pub const COMPOSE: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(0);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.play`.
+    pub const PLAY: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(1);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.pause`.
+    pub const PAUSE: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(2);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.add`.
+    pub const ADD: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(3);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.location`.
+    pub const LOCATION: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(4);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.search`.
+    pub const SEARCH: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(5);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.share`.
+    pub const SHARE: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(6);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.prohibit`.
+    pub const PROHIBIT: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(7);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.contact`.
+    pub const CONTACT: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(8);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.home`.
+    pub const HOME: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(9);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.markLocation`.
+    pub const MARK_LOCATION: UiApplicationShortcutIconIconType =
+        UiApplicationShortcutIconIconType(10);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.favorite`.
+    pub const FAVORITE: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(11);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.love`.
+    pub const LOVE: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(12);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.cloud`.
+    pub const CLOUD: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(13);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.invitation`.
+    pub const INVITATION: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(14);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.confirmation`.
+    pub const CONFIRMATION: UiApplicationShortcutIconIconType =
+        UiApplicationShortcutIconIconType(15);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.mail`.
+    pub const MAIL: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(16);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.message`.
+    pub const MESSAGE: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(17);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.date`.
+    pub const DATE: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(18);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.time`.
+    pub const TIME: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(19);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.capturePhoto`.
+    pub const CAPTURE_PHOTO: UiApplicationShortcutIconIconType =
+        UiApplicationShortcutIconIconType(20);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.captureVideo`.
+    pub const CAPTURE_VIDEO: UiApplicationShortcutIconIconType =
+        UiApplicationShortcutIconIconType(21);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.task`.
+    pub const TASK: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(22);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.taskCompleted`.
+    pub const TASK_COMPLETED: UiApplicationShortcutIconIconType =
+        UiApplicationShortcutIconIconType(23);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.alarm`.
+    pub const ALARM: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(24);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.bookmark`.
+    pub const BOOKMARK: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(25);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.shuffle`.
+    pub const SHUFFLE: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(26);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.audio`.
+    pub const AUDIO: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(27);
+
+    /// `UIKit.UIApplicationShortcutIcon.IconType.update`.
+    pub const UPDATE: UiApplicationShortcutIconIconType = UiApplicationShortcutIconIconType(28);
 }
 
 /// `UIKit.UIApplicationShortcutItem`.
@@ -180,43 +215,6 @@ impl UiApplicationShortcutItem {
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
     pub fn identical(&self, other: &UiApplicationShortcutItem) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiApplicationShortcutItem {
-    /// `UIKit.UIApplicationShortcutItem.init(type:localizedTitle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(type:localizedTitle:)"))]
-    pub fn with_type_localized_title(
-        platform: Platform,
-        type_: &str,
-        localized_title: &str,
-    ) -> UiApplicationShortcutItem {
-        let _ = (type_, localized_title);
-        platform.never()
-    }
-
-    /// `UIKit.UIApplicationShortcutItem.type`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "type"))]
-    pub fn type_(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplicationShortcutItem.localizedTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedTitle"))]
-    pub fn localized_title(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplicationShortcutItem.localizedSubtitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedSubtitle"))]
-    pub fn localized_subtitle(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIApplicationShortcutItem.icon`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "icon"))]
-    pub fn icon(&self) -> Option<UiApplicationShortcutIcon> {
         match self.absent {}
     }
 }

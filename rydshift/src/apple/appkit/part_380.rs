@@ -3,196 +3,244 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTableCellView {
-    /// `AppKit.NSTableCellView.textField`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textField"))]
-    pub fn text_field(&self) -> Option<NsTextField> {
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.accessibilitySelectedText()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilitySelectedText()"))]
+    pub fn accessibility_selected_text(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableCellView.textField`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textField", set))]
-    pub fn set_text_field(&self, value: Option<&NsTextField>) {
-        let _ = value;
+    /// `AppKit.NSSliderAccessory.setAccessibilitySelectedText(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedText(_:)")
+    )]
+    pub fn set_accessibility_selected_text(&self, accessibility_selected_text: Option<&str>) {
+        let _ = accessibility_selected_text;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableCellView.imageView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageView"))]
-    pub fn image_view(&self) -> Option<NsImageView> {
+    /// `AppKit.NSSliderAccessory.accessibilitySelectedTextRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySelectedTextRange()")
+    )]
+    pub fn accessibility_selected_text_range(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableCellView.imageView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageView", set))]
-    pub fn set_image_view(&self, value: Option<&NsImageView>) {
-        let _ = value;
+    /// `AppKit.NSSliderAccessory.setAccessibilitySelectedTextRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedTextRange(_:)")
+    )]
+    pub fn set_accessibility_selected_text_range(
+        &self,
+        accessibility_selected_text_range: NsRange,
+    ) {
+        let _ = accessibility_selected_text_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableCellView.backgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundStyle"))]
-    pub fn background_style(&self) -> NsViewBackgroundStyle {
+    /// `AppKit.NSSliderAccessory.accessibilitySelectedTextRanges()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySelectedTextRanges()")
+    )]
+    pub fn accessibility_selected_text_ranges(&self) -> Option<Vec<NsValue>> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableCellView.backgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundStyle", set))]
-    pub fn set_background_style(&self, value: NsViewBackgroundStyle) {
-        let _ = value;
+    /// `AppKit.NSSliderAccessory.setAccessibilitySelectedTextRanges(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedTextRanges(_:)")
+    )]
+    pub fn set_accessibility_selected_text_ranges(
+        &self,
+        accessibility_selected_text_ranges: Option<&[&NsValue]>,
+    ) {
+        let _ = accessibility_selected_text_ranges;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableCellView.rowSizeStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowSizeStyle"))]
-    pub fn row_size_style(&self) -> NsTableViewRowSizeStyle {
+    /// `AppKit.NSSliderAccessory.setAccessibilityToolbarButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityToolbarButton(_:)")
+    )]
+    pub fn set_accessibility_toolbar_button(
+        &self,
+        accessibility_toolbar_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_toolbar_button;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableCellView.rowSizeStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowSizeStyle", set))]
-    pub fn set_row_size_style(&self, value: NsTableViewRowSizeStyle) {
-        let _ = value;
+    /// `AppKit.NSSliderAccessory.isAccessibilityModal()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityModal()"))]
+    pub fn is_accessibility_modal(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableCellView.draggingImageComponents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingImageComponents"))]
-    pub fn dragging_image_components(&self) -> Vec<NsDraggingImageComponent> {
+    /// `AppKit.NSSliderAccessory.setAccessibilityModal(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityModal(_:)"))]
+    pub fn set_accessibility_modal(&self, accessibility_modal: bool) {
+        let _ = accessibility_modal;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableCellView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsTableCellView {
-        let _ = frame_rect;
-        main.never()
+    /// `AppKit.NSSliderAccessory.setAccessibilityProxy(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityProxy(_:)"))]
+    pub fn set_accessibility_proxy(&self, accessibility_proxy: Option<&NsObject>) {
+        let _ = accessibility_proxy;
+        match self.absent {}
     }
 }
 
-impl NsTableCellView {
-    /// `AppKit.NSTableCellView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTableCellView> {
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.isAccessibilityMain()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMain()"))]
+    pub fn is_accessibility_main(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityMain(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMain(_:)"))]
+    pub fn set_accessibility_main(&self, accessibility_main: bool) {
+        let _ = accessibility_main;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityFullScreenButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityFullScreenButton(_:)")
+    )]
+    pub fn set_accessibility_full_screen_button(
+        &self,
+        accessibility_full_screen_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_full_screen_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityGrowArea(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityGrowArea(_:)")
+    )]
+    pub fn set_accessibility_grow_area(&self, accessibility_grow_area: Option<&NsObject>) {
+        let _ = accessibility_grow_area;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.accessibilityDocument()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityDocument()"))]
+    pub fn accessibility_document(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityDocument(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDocument(_:)")
+    )]
+    pub fn set_accessibility_document(&self, accessibility_document: Option<&str>) {
+        let _ = accessibility_document;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityDefaultButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDefaultButton(_:)")
+    )]
+    pub fn set_accessibility_default_button(
+        &self,
+        accessibility_default_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_default_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityCloseButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCloseButton(_:)")
+    )]
+    pub fn set_accessibility_close_button(&self, accessibility_close_button: Option<&NsObject>) {
+        let _ = accessibility_close_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityZoomButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityZoomButton(_:)")
+    )]
+    pub fn set_accessibility_zoom_button(&self, accessibility_zoom_button: Option<&NsObject>) {
+        let _ = accessibility_zoom_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityMinimizeButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMinimizeButton(_:)")
+    )]
+    pub fn set_accessibility_minimize_button(
+        &self,
+        accessibility_minimize_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_minimize_button;
+        match self.absent {}
+    }
+}
+
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.isAccessibilityMinimized()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMinimized()"))]
+    pub fn is_accessibility_minimized(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityMinimized(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMinimized(_:)")
+    )]
+    pub fn set_accessibility_minimized(&self, accessibility_minimized: bool) {
+        let _ = accessibility_minimized;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.accessibilityCustomActions()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityCustomActions()")
+    )]
+    pub fn accessibility_custom_actions(&self) -> Option<Vec<NsAccessibilityCustomAction>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityCustomActions(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCustomActions(_:)")
+    )]
+    pub fn set_accessibility_custom_actions(
+        &self,
+        accessibility_custom_actions: Option<&[&NsAccessibilityCustomAction]>,
+    ) {
+        let _ = accessibility_custom_actions;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSTableCellView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTableCellView {
-        main.never()
-    }
-}
-
-/// `AppKit.NSTableColumn`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSTableColumn", main_actor)
-)]
-pub struct NsTableColumn {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsTableColumn {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsTableColumn {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSTableColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTableColumn> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTableColumn) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsTableColumn {
-    /// `AppKit.NSTableColumn.init(identifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
-    pub fn with_identifier(
-        main: MainThread,
-        identifier: &NsUserInterfaceItemIdentifier,
-    ) -> NsTableColumn {
-        let _ = identifier;
-        main.never()
-    }
-
-    /// `AppKit.NSTableColumn.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsTableColumn {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSTableColumn.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> NsUserInterfaceItemIdentifier {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
-    pub fn set_identifier(&self, value: &NsUserInterfaceItemIdentifier) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.tableView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableView"))]
-    pub fn table_view(&self) -> Option<NsTableView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.tableView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableView", set))]
-    pub fn set_table_view(&self, value: Option<&NsTableView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.width`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "width"))]
-    pub fn width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.width`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "width", set))]
-    pub fn set_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.minWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minWidth"))]
-    pub fn min_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.minWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minWidth", set))]
-    pub fn set_min_width(&self, value: f64) {
-        let _ = value;
         match self.absent {}
     }
 }

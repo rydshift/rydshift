@@ -60,6 +60,19 @@ impl XmlParser {
         platform.never()
     }
 
+    /// `Foundation.XMLParser.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyXmlParserDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.XMLParser.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyXmlParserDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
     /// `Foundation.XMLParser.shouldProcessNamespaces`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldProcessNamespaces"))]
     pub fn should_process_namespaces(&self) -> bool {
@@ -103,7 +116,9 @@ impl XmlParser {
     pub fn external_entity_resolving_policy(&self) -> XmlParserExternalEntityResolvingPolicy {
         match self.absent {}
     }
+}
 
+impl XmlParser {
     /// Sets `Foundation.XMLParser.externalEntityResolvingPolicy`.
     #[cfg_attr(
         rydshift,
@@ -122,9 +137,7 @@ impl XmlParser {
     pub fn parse(&self) -> bool {
         match self.absent {}
     }
-}
 
-impl XmlParser {
     /// `Foundation.XMLParser.abortParsing()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "abortParsing()"))]
     pub fn abort_parsing(&self) {
@@ -179,10 +192,47 @@ impl XmlParser {
     pub fn error_domain(platform: Platform) -> String {
         platform.never()
     }
+}
 
+impl XmlParser {
     /// `Foundation.XMLParser.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(platform: Platform) -> XmlParser {
         platform.never()
+    }
+}
+
+/// `any Foundation.XMLParserDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "Foundation.XMLParserDelegate")
+)]
+pub struct AnyXmlParserDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyXmlParserDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyXmlParserDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyXmlParserDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyXmlParserDelegate {
+    /// An object that conforms to `Foundation.XMLParserDelegate` by `value`'s impl of `XmlParserDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: XmlParserDelegate>(main: MainThread, value: T) -> AnyXmlParserDelegate {
+        let _ = value;
+        main.never()
     }
 }

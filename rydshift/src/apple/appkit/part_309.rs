@@ -3,215 +3,236 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsRuleEditor {
-    /// Sets `AppKit.NSRuleEditor.canRemoveAllRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canRemoveAllRows", set))]
-    pub fn set_can_remove_all_rows(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.predicate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "predicate"))]
-    pub fn predicate(&self) -> Option<NsPredicate> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.reloadPredicate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadPredicate()"))]
-    pub fn reload_predicate(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.predicate(forRow:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "predicate(forRow:)"))]
-    pub fn predicate_for_row(&self, row: isize) -> Option<NsPredicate> {
-        let _ = row;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.numberOfRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfRows"))]
-    pub fn number_of_rows(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.subrowIndexes(forRow:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "subrowIndexes(forRow:)"))]
-    pub fn subrow_indexes(&self, row_index: isize) -> IndexSet {
-        let _ = row_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.row(forDisplayValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "row(forDisplayValue:)"))]
-    pub fn row(&self, display_value: &NsObject) -> isize {
-        let _ = display_value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.rowType(forRow:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rowType(forRow:)"))]
-    pub fn row_type(&self, row_index: isize) -> NsRuleEditorRowType {
-        let _ = row_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.parentRow(forRow:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "parentRow(forRow:)"))]
-    pub fn parent_row(&self, row_index: isize) -> isize {
-        let _ = row_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.addRow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRow(_:)"))]
-    pub fn add_row(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-}
-
-impl NsRuleEditor {
-    /// `AppKit.NSRuleEditor.insertRow(at:with:asSubrowOfRow:animate:)`.
+impl NsPopover {
+    /// `AppKit.NSPopover.setAccessibilitySelectedRows(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertRow(at:with:asSubrowOfRow:animate:)")
+        rydshift_tool::apple(method = "setAccessibilitySelectedRows(_:)")
     )]
-    pub fn insert_row(
+    pub fn set_accessibility_selected_rows(
         &self,
-        row_index: isize,
-        row_type: NsRuleEditorRowType,
-        parent_row: isize,
-        should_animate: bool,
+        accessibility_selected_rows: Option<&[&NsObject]>,
     ) {
-        let _ = (row_index, row_type, parent_row, should_animate);
+        let _ = accessibility_selected_rows;
         match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.setCriteria(_:andDisplayValues:forRowAt:)`.
+    /// `AppKit.NSPopover.setAccessibilityVisibleColumns(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setCriteria(_:andDisplayValues:forRowAt:)")
+        rydshift_tool::apple(method = "setAccessibilityVisibleColumns(_:)")
     )]
-    pub fn set_criteria(&self, criteria: &[&NsObject], values: &[&NsObject], row_index: isize) {
-        let _ = (criteria, values, row_index);
+    pub fn set_accessibility_visible_columns(
+        &self,
+        accessibility_visible_columns: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_visible_columns;
         match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.removeRow(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeRow(at:)"))]
-    pub fn remove_row(&self, row_index: isize) {
-        let _ = row_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.removeRows(at:includeSubrows:)`.
+    /// `AppKit.NSPopover.setAccessibilitySelectedColumns(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "removeRows(at:includeSubrows:)")
+        rydshift_tool::apple(method = "setAccessibilitySelectedColumns(_:)")
     )]
-    pub fn remove_rows(&self, row_indexes: &IndexSet, include_subrows: bool) {
-        let _ = (row_indexes, include_subrows);
+    pub fn set_accessibility_selected_columns(
+        &self,
+        accessibility_selected_columns: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_columns;
         match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.selectedRowIndexes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRowIndexes"))]
-    pub fn selected_row_indexes(&self) -> IndexSet {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.selectRowIndexes(_:byExtendingSelection:)`.
+    /// `AppKit.NSPopover.accessibilitySortDirection()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "selectRowIndexes(_:byExtendingSelection:)")
+        rydshift_tool::apple(method = "accessibilitySortDirection()")
     )]
-    pub fn select_row_indexes(&self, indexes: &IndexSet, extend: bool) {
-        let _ = (indexes, extend);
+    pub fn accessibility_sort_direction(&self) -> NsAccessibilitySortDirection {
         match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.rowTypeKeyPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowTypeKeyPath"))]
-    pub fn row_type_key_path(&self) -> String {
+    /// `AppKit.NSPopover.setAccessibilitySortDirection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySortDirection(_:)")
+    )]
+    pub fn set_accessibility_sort_direction(
+        &self,
+        accessibility_sort_direction: NsAccessibilitySortDirection,
+    ) {
+        let _ = accessibility_sort_direction;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSRuleEditor.rowTypeKeyPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowTypeKeyPath", set))]
-    pub fn set_row_type_key_path(&self, value: &str) {
-        let _ = value;
+    /// `AppKit.NSPopover.setAccessibilityRowHeaderUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRowHeaderUIElements(_:)")
+    )]
+    pub fn set_accessibility_row_header_ui_elements(
+        &self,
+        accessibility_row_header_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_row_header_ui_elements;
         match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.subrowsKeyPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subrowsKeyPath"))]
-    pub fn subrows_key_path(&self) -> String {
+    /// `AppKit.NSPopover.setAccessibilitySelectedCells(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedCells(_:)")
+    )]
+    pub fn set_accessibility_selected_cells(
+        &self,
+        accessibility_selected_cells: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_cells;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSRuleEditor.subrowsKeyPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subrowsKeyPath", set))]
-    pub fn set_subrows_key_path(&self, value: &str) {
-        let _ = value;
+    /// `AppKit.NSPopover.setAccessibilityVisibleCells(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleCells(_:)")
+    )]
+    pub fn set_accessibility_visible_cells(
+        &self,
+        accessibility_visible_cells: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_visible_cells;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityColumnHeaderUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityColumnHeaderUIElements(_:)")
+    )]
+    pub fn set_accessibility_column_header_ui_elements(
+        &self,
+        accessibility_column_header_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_column_header_ui_elements;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityRowIndexRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityRowIndexRange()")
+    )]
+    pub fn accessibility_row_index_range(&self) -> NsRange {
         match self.absent {}
     }
 }
 
-impl NsRuleEditor {
-    /// `AppKit.NSRuleEditor.criteriaKeyPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "criteriaKeyPath"))]
-    pub fn criteria_key_path(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSRuleEditor.criteriaKeyPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "criteriaKeyPath", set))]
-    pub fn set_criteria_key_path(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.displayValuesKeyPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayValuesKeyPath"))]
-    pub fn display_values_key_path(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSRuleEditor.displayValuesKeyPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayValuesKeyPath", set))]
-    pub fn set_display_values_key_path(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRuleEditor.rowsDidChangeNotification`.
+impl NsPopover {
+    /// `AppKit.NSPopover.setAccessibilityRowIndexRange(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "rowsDidChangeNotification")
+        rydshift_tool::apple(method = "setAccessibilityRowIndexRange(_:)")
     )]
-    pub fn rows_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn set_accessibility_row_index_range(&self, accessibility_row_index_range: NsRange) {
+        let _ = accessibility_row_index_range;
+        match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsRuleEditor {
-        let _ = frame_rect;
-        main.never()
+    /// `AppKit.NSPopover.accessibilityColumnIndexRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityColumnIndexRange()")
+    )]
+    pub fn accessibility_column_index_range(&self) -> NsRange {
+        match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsRuleEditor> {
-        let _ = coder;
-        main.never()
+    /// `AppKit.NSPopover.setAccessibilityColumnIndexRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityColumnIndexRange(_:)")
+    )]
+    pub fn set_accessibility_column_index_range(&self, accessibility_column_index_range: NsRange) {
+        let _ = accessibility_column_index_range;
+        match self.absent {}
     }
 
-    /// `AppKit.NSRuleEditor.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsRuleEditor {
-        main.never()
+    /// `AppKit.NSPopover.accessibilityInsertionPointLineNumber()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityInsertionPointLineNumber()")
+    )]
+    pub fn accessibility_insertion_point_line_number(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityInsertionPointLineNumber(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityInsertionPointLineNumber(_:)")
+    )]
+    pub fn set_accessibility_insertion_point_line_number(
+        &self,
+        accessibility_insertion_point_line_number: isize,
+    ) {
+        let _ = accessibility_insertion_point_line_number;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilitySharedCharacterRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySharedCharacterRange()")
+    )]
+    pub fn accessibility_shared_character_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilitySharedCharacterRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySharedCharacterRange(_:)")
+    )]
+    pub fn set_accessibility_shared_character_range(
+        &self,
+        accessibility_shared_character_range: NsRange,
+    ) {
+        let _ = accessibility_shared_character_range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilitySharedTextUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySharedTextUIElements(_:)")
+    )]
+    pub fn set_accessibility_shared_text_ui_elements(
+        &self,
+        accessibility_shared_text_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_shared_text_ui_elements;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityVisibleCharacterRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityVisibleCharacterRange()")
+    )]
+    pub fn accessibility_visible_character_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityVisibleCharacterRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleCharacterRange(_:)")
+    )]
+    pub fn set_accessibility_visible_character_range(
+        &self,
+        accessibility_visible_character_range: NsRange,
+    ) {
+        let _ = accessibility_visible_character_range;
+        match self.absent {}
     }
 }

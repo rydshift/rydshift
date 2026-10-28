@@ -122,20 +122,36 @@ impl UiCalendarSelectionMultiDate {
         let _ = (selected_dates, animated);
         match self.absent {}
     }
+
+    /// `UIKit.UICalendarSelectionMultiDate.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiCalendarSelectionMultiDateDelegate> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UICalendarSelectionMultiDate.init(delegate:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(delegate:)"))]
+    pub fn with_delegate(
+        main: MainThread,
+        delegate: Option<&AnyUiCalendarSelectionMultiDateDelegate>,
+    ) -> UiCalendarSelectionMultiDate {
+        let _ = delegate;
+        main.never()
+    }
 }
 
-/// `UIKit.UICalendarSelectionSingleDate`.
+/// `any UIKit.UICalendarSelectionMultiDateDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UICalendarSelectionSingleDate", main_actor)
+    rydshift_tool::apple(protocol = "UIKit.UICalendarSelectionMultiDateDelegate", main_actor)
 )]
-pub struct UiCalendarSelectionSingleDate {
+pub struct AnyUiCalendarSelectionMultiDateDelegate {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiCalendarSelectionSingleDate {
+impl Clone for AnyUiCalendarSelectionMultiDateDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -143,52 +159,24 @@ impl Clone for UiCalendarSelectionSingleDate {
     }
 }
 
-impl UiCalendarSelectionSingleDate {
-    /// The value as a `UIKit.UICalendarSelection`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_calendar_selection(&self) -> UiCalendarSelection {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UICalendarSelectionSingleDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiCalendarSelectionSingleDate> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiCalendarSelectionMultiDateDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiCalendarSelectionSingleDate) -> bool {
+    pub fn identical(&self, other: &AnyUiCalendarSelectionMultiDateDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiCalendarSelectionSingleDate {
-    /// `UIKit.UICalendarSelectionSingleDate.selectedDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedDate"))]
-    pub fn selected_date(&self) -> Option<DateComponents> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICalendarSelectionSingleDate.selectedDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedDate", set))]
-    pub fn set_selected_date(&self, value: Option<&DateComponents>) {
+impl AnyUiCalendarSelectionMultiDateDelegate {
+    /// An object that conforms to `UIKit.UICalendarSelectionMultiDateDelegate` by `value`'s impl of `UiCalendarSelectionMultiDateDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiCalendarSelectionMultiDateDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiCalendarSelectionMultiDateDelegate {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICalendarSelectionSingleDate.setSelected(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelected(_:animated:)"))]
-    pub fn set_selected(&self, selected_date: Option<&DateComponents>, animated: bool) {
-        let _ = (selected_date, animated);
-        match self.absent {}
+        main.never()
     }
 }

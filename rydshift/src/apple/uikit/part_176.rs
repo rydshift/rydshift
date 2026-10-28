@@ -3,73 +3,75 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiGraphicsPdfRendererContext {
-    /// `UIKit.UIGraphicsPDFRendererContext.pdfContextBounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pdfContextBounds"))]
-    pub fn pdf_context_bounds(&self) -> CgRect {
+impl UiDragPreview {
+    /// `UIKit.UIDragPreview.init(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:)"))]
+    pub fn with_for(main: MainThread, url: &Url) -> UiDragPreview {
+        let _ = url;
+        main.never()
+    }
+
+    /// `UIKit.UIDragPreview.init(for:title:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:title:)"))]
+    pub fn with_for_title(main: MainThread, url: &Url, title: Option<&str>) -> UiDragPreview {
+        let _ = (url, title);
+        main.never()
+    }
+
+    /// `UIKit.UIDragPreview.init(view:parameters:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:parameters:)"))]
+    pub fn with_view_parameters(
+        main: MainThread,
+        view: &UiView,
+        parameters: &UiDragPreviewParameters,
+    ) -> UiDragPreview {
+        let _ = (view, parameters);
+        main.never()
+    }
+
+    /// `UIKit.UIDragPreview.init(view:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
+    pub fn with_view(main: MainThread, view: &UiView) -> UiDragPreview {
+        let _ = view;
+        main.never()
+    }
+
+    /// `UIKit.UIDragPreview.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> UiView {
         match self.absent {}
     }
 
-    /// `UIKit.UIGraphicsPDFRendererContext.beginPage()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginPage()"))]
-    pub fn begin_page(&self) {
+    /// `UIKit.UIDragPreview.parameters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parameters"))]
+    pub fn parameters(&self) -> UiDragPreviewParameters {
         match self.absent {}
-    }
-
-    /// `UIKit.UIGraphicsPDFRendererContext.setURL(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setURL(_:for:)"))]
-    pub fn set_url(&self, url: &Url, rect: CgRect) {
-        let _ = (url, rect);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIGraphicsPDFRendererContext.addDestination(withName:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addDestination(withName:at:)")
-    )]
-    pub fn add_destination(&self, name: &str, point: CgPoint) {
-        let _ = (name, point);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIGraphicsPDFRendererContext.setDestinationWithName(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setDestinationWithName(_:for:)")
-    )]
-    pub fn set_destination_with_name(&self, name: &str, rect: CgRect) {
-        let _ = (name, rect);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIGraphicsPDFRendererContext.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiGraphicsPdfRendererContext {
-        platform.never()
     }
 }
 
-/// `UIKit.UIGraphicsPDFRendererFormat`.
+/// `UIKit.UIDragPreviewParameters`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIGraphicsPDFRendererFormat")
+    rydshift_tool::apple(class = "UIKit.UIDragPreviewParameters", main_actor)
 )]
-pub struct UiGraphicsPdfRendererFormat {
+pub struct UiDragPreviewParameters {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiGraphicsPdfRendererFormat {
+impl Clone for UiDragPreviewParameters {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiGraphicsPdfRendererFormat {
-    /// The value as a `UIKit.UIGraphicsRendererFormat`, a class it descends from.
+impl UiDragPreviewParameters {
+    /// The value as a `UIKit.UIPreviewParameters`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_graphics_renderer_format(&self) -> UiGraphicsRendererFormat {
+    pub fn as_ui_preview_parameters(&self) -> UiPreviewParameters {
         match self.absent {}
     }
 
@@ -79,153 +81,137 @@ impl UiGraphicsPdfRendererFormat {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIGraphicsPDFRendererFormat`.
+    /// The value, where `object` is a `UIKit.UIDragPreviewParameters`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiGraphicsPdfRendererFormat> {
+    pub fn downcast(object: &NsObject) -> Option<UiDragPreviewParameters> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiGraphicsPdfRendererFormat) -> bool {
+    pub fn identical(&self, other: &UiDragPreviewParameters) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiGraphicsPdfRendererFormat {
-    /// `UIKit.UIGraphicsPDFRendererFormat.init()`.
+impl UiDragPreviewParameters {
+    /// `UIKit.UIDragPreviewParameters.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiGraphicsPdfRendererFormat {
-        platform.never()
+    pub fn new(main: MainThread) -> UiDragPreviewParameters {
+        main.never()
+    }
+
+    /// `UIKit.UIDragPreviewParameters.init(textLineRects:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textLineRects:)"))]
+    pub fn with_text_line_rects(
+        main: MainThread,
+        text_line_rects: &[&NsValue],
+    ) -> UiDragPreviewParameters {
+        let _ = text_line_rects;
+        main.never()
     }
 }
 
-/// `UIKit.UIGraphicsRenderer`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIGraphicsRenderer"))]
-pub struct UiGraphicsRenderer {
+/// `UIKit.UIDragPreviewTarget`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIDragPreviewTarget", main_actor)
+)]
+pub struct UiDragPreviewTarget {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiGraphicsRenderer {
+impl Clone for UiDragPreviewTarget {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiGraphicsRenderer {
+impl UiDragPreviewTarget {
+    /// The value as a `UIKit.UIPreviewTarget`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_preview_target(&self) -> UiPreviewTarget {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIGraphicsRenderer`.
+    /// The value, where `object` is a `UIKit.UIDragPreviewTarget`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiGraphicsRenderer> {
+    pub fn downcast(object: &NsObject) -> Option<UiDragPreviewTarget> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiGraphicsRenderer) -> bool {
+    pub fn identical(&self, other: &UiDragPreviewTarget) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiGraphicsRenderer {
-    /// `UIKit.UIGraphicsRenderer.context(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "context(with:)"))]
-    pub fn context(platform: Platform, format: &UiGraphicsRendererFormat) -> Option<CgContext> {
-        let _ = format;
-        platform.never()
+impl UiDragPreviewTarget {
+    /// `UIKit.UIDragPreviewTarget.init(container:center:transform:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(container:center:transform:)")
+    )]
+    pub fn with_container_center_transform(
+        main: MainThread,
+        container: &UiView,
+        center: CgPoint,
+        transform: CgAffineTransform,
+    ) -> UiDragPreviewTarget {
+        let _ = (container, center, transform);
+        main.never()
     }
 
-    /// `UIKit.UIGraphicsRenderer.prepare(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "prepare(_:with:)"))]
-    pub fn prepare(
-        platform: Platform,
-        context: &CgContext,
-        renderer_context: &UiGraphicsRendererContext,
-    ) {
-        let _ = (context, renderer_context);
-        platform.never()
-    }
-
-    /// `UIKit.UIGraphicsRenderer.init(bounds:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(bounds:)"))]
-    pub fn with_bounds(platform: Platform, bounds: CgRect) -> UiGraphicsRenderer {
-        let _ = bounds;
-        platform.never()
-    }
-
-    /// `UIKit.UIGraphicsRenderer.init(bounds:format:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(bounds:format:)"))]
-    pub fn with_bounds_format(
-        platform: Platform,
-        bounds: CgRect,
-        format: &UiGraphicsRendererFormat,
-    ) -> UiGraphicsRenderer {
-        let _ = (bounds, format);
-        platform.never()
-    }
-
-    /// `UIKit.UIGraphicsRenderer.format`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "format"))]
-    pub fn format(&self) -> UiGraphicsRendererFormat {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIGraphicsRenderer.allowsImageOutput`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsImageOutput"))]
-    pub fn allows_image_output(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIGraphicsRenderer.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiGraphicsRenderer {
-        platform.never()
+    /// `UIKit.UIDragPreviewTarget.init(container:center:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(container:center:)"))]
+    pub fn with_container_center(
+        main: MainThread,
+        container: &UiView,
+        center: CgPoint,
+    ) -> UiDragPreviewTarget {
+        let _ = (container, center);
+        main.never()
     }
 }
 
-/// `UIKit.UIGraphicsRendererContext`.
+/// `any UIKit.UIDragSession`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIGraphicsRendererContext")
+    rydshift_tool::apple(protocol = "UIKit.UIDragSession", main_actor)
 )]
-pub struct UiGraphicsRendererContext {
+pub struct AnyUiDragSession {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiGraphicsRendererContext {
+impl Clone for AnyUiDragSession {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiGraphicsRendererContext {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIGraphicsRendererContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiGraphicsRendererContext> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiDragSession {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiGraphicsRendererContext) -> bool {
+    pub fn identical(&self, other: &AnyUiDragSession) -> bool {
         let _ = other;
         match self.absent {}
     }

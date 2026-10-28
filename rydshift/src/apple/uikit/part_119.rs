@@ -3,196 +3,155 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCollisionBehaviorMode {
-    /// `UIKit.UICollisionBehavior.Mode.items`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "items", main_actor))]
-    pub fn items(main: MainThread) -> UiCollisionBehaviorMode {
-        main.never()
-    }
-
-    /// `UIKit.UICollisionBehavior.Mode.boundaries`.
+impl UiCollectionViewController {
+    /// `UIKit.UICollectionViewController.collectionView(_:willDisplay:forItemAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "boundaries", main_actor)
+        rydshift_tool::apple(method = "collectionView(_:willDisplay:forItemAt:)")
     )]
-    pub fn boundaries(main: MainThread) -> UiCollisionBehaviorMode {
-        main.never()
-    }
-
-    /// `UIKit.UICollisionBehavior.Mode.everything`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "everything", main_actor)
-    )]
-    pub fn everything(main: MainThread) -> UiCollisionBehaviorMode {
-        main.never()
-    }
-}
-
-/// `UIKit.UIColor`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIColor"))]
-pub struct UiColor {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiColor {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiColor {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiColor> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiColor) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiColor {
-    /// `UIKit.UIColor.init(white:alpha:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(white:alpha:)"))]
-    pub fn with_white_alpha(platform: Platform, white: f64, alpha: f64) -> UiColor {
-        let _ = (white, alpha);
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.init(hue:saturation:brightness:alpha:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(hue:saturation:brightness:alpha:)")
-    )]
-    pub fn with_hue_saturation_brightness_alpha(
-        platform: Platform,
-        hue: f64,
-        saturation: f64,
-        brightness: f64,
-        alpha: f64,
-    ) -> UiColor {
-        let _ = (hue, saturation, brightness, alpha);
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.init(red:green:blue:alpha:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(red:green:blue:alpha:)"))]
-    pub fn with_red_green_blue_alpha(
-        platform: Platform,
-        red: f64,
-        green: f64,
-        blue: f64,
-        alpha: f64,
-    ) -> UiColor {
-        let _ = (red, green, blue, alpha);
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.init(displayP3Red:green:blue:alpha:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(displayP3Red:green:blue:alpha:)")
-    )]
-    pub fn with_display_p3_red_green_blue_alpha(
-        platform: Platform,
-        display_p_3_red: f64,
-        green: f64,
-        blue: f64,
-        alpha: f64,
-    ) -> UiColor {
-        let _ = (display_p_3_red, green, blue, alpha);
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.init(cgColor:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgColor:)"))]
-    pub fn with_cg_color(platform: Platform, cg_color: &CgColor) -> UiColor {
-        let _ = cg_color;
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.init(patternImage:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(patternImage:)"))]
-    pub fn with_pattern_image(platform: Platform, image: &UiImage) -> UiColor {
-        let _ = image;
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.init(red:green:blue:alpha:exposure:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(red:green:blue:alpha:exposure:)",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn with_red_green_blue_alpha_exposure(
-        platform: Platform,
-        since: SinceIos26_0Catalyst26_0,
-        red: f64,
-        green: f64,
-        blue: f64,
-        alpha: f64,
-        exposure: f64,
-    ) -> UiColor {
-        let _ = (since, red, green, blue, alpha, exposure);
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.init(red:green:blue:alpha:linearExposure:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(red:green:blue:alpha:linearExposure:)",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn with_red_green_blue_alpha_linear_exposure(
-        platform: Platform,
-        since: SinceIos26_0Catalyst26_0,
-        red: f64,
-        green: f64,
-        blue: f64,
-        alpha: f64,
-        linear_exposure: f64,
-    ) -> UiColor {
-        let _ = (since, red, green, blue, alpha, linear_exposure);
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.applyingContentHeadroom(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "applyingContentHeadroom(_:)",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn applying_content_headroom(
+    pub fn collection_view_will_display_for_item_at(
         &self,
-        since: SinceIos26_0Catalyst26_0,
-        content_headroom: f64,
-    ) -> UiColor {
-        let _ = (since, content_headroom);
+        collection_view: &UiCollectionView,
+        cell: &UiCollectionViewCell,
+        index_path: &IndexPath,
+    ) {
+        let _ = (collection_view, cell, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UIColor.black`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "black"))]
-    pub fn black(platform: Platform) -> UiColor {
-        platform.never()
+    /// `UIKit.UICollectionViewController.collectionView(_:willDisplaySupplementaryView:forElementKind:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "collectionView(_:willDisplaySupplementaryView:forElementKind:at:)"
+        )
+    )]
+    pub fn collection_view_will_display_supplementary_view_for_element_kind_at(
+        &self,
+        collection_view: &UiCollectionView,
+        view: &UiCollectionReusableView,
+        element_kind: &str,
+        index_path: &IndexPath,
+    ) {
+        let _ = (collection_view, view, element_kind, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewController.collectionView(_:didEndDisplaying:forItemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:didEndDisplaying:forItemAt:)")
+    )]
+    pub fn collection_view_did_end_displaying_for_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        cell: &UiCollectionViewCell,
+        index_path: &IndexPath,
+    ) {
+        let _ = (collection_view, cell, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewController.collectionView(_:didEndDisplayingSupplementaryView:forElementOfKind:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "collectionView(_:didEndDisplayingSupplementaryView:forElementOfKind:at:)"
+        )
+    )]
+    pub fn collection_view_did_end_displaying_supplementary_view_for_element_of_kind_at(
+        &self,
+        collection_view: &UiCollectionView,
+        view: &UiCollectionReusableView,
+        element_kind: &str,
+        index_path: &IndexPath,
+    ) {
+        let _ = (collection_view, view, element_kind, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewController.collectionView(_:transitionLayoutForOldLayout:newLayout:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:transitionLayoutForOldLayout:newLayout:)")
+    )]
+    pub fn collection_view_transition_layout_for_old_layout_new_layout(
+        &self,
+        collection_view: &UiCollectionView,
+        from_layout: &UiCollectionViewLayout,
+        to_layout: &UiCollectionViewLayout,
+    ) -> UiCollectionViewTransitionLayout {
+        let _ = (collection_view, from_layout, to_layout);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewController.collectionView(_:canFocusItemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:canFocusItemAt:)")
+    )]
+    pub fn collection_view_can_focus_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (collection_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewController.collectionView(_:shouldUpdateFocusIn:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:shouldUpdateFocusIn:)")
+    )]
+    pub fn collection_view_should_update_focus_in(
+        &self,
+        collection_view: &UiCollectionView,
+        context: &UiCollectionViewFocusUpdateContext,
+    ) -> bool {
+        let _ = (collection_view, context);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewController.collectionView(_:didUpdateFocusIn:with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:didUpdateFocusIn:with:)")
+    )]
+    pub fn collection_view_did_update_focus_in_with(
+        &self,
+        collection_view: &UiCollectionView,
+        context: &UiCollectionViewFocusUpdateContext,
+        coordinator: &UiFocusAnimationCoordinator,
+    ) {
+        let _ = (collection_view, context, coordinator);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewController.indexPathForPreferredFocusedView(in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "indexPathForPreferredFocusedView(in:)")
+    )]
+    pub fn index_path_for_preferred_focused_view(
+        &self,
+        collection_view: &UiCollectionView,
+    ) -> Option<IndexPath> {
+        let _ = collection_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewController.collectionView(_:selectionFollowsFocusForItemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:selectionFollowsFocusForItemAt:)")
+    )]
+    pub fn collection_view_selection_follows_focus_for_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (collection_view, index_path);
+        match self.absent {}
     }
 }

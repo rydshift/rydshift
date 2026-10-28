@@ -3,238 +3,195 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsDiffableDataSourceSnapshotReference {
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.deleteAllItems()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteAllItems()"))]
-    pub fn delete_all_items(&self) {
+impl NsComboButton {
+    /// `AppKit.NSComboButton.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> String {
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.moveItem(withIdentifier:beforeItemWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveItem(withIdentifier:beforeItemWithIdentifier:)")
-    )]
-    pub fn move_item_with_identifier_before_item_with_identifier(
-        &self,
-        from_identifier: &NsObject,
-        to_identifier: &NsObject,
-    ) {
-        let _ = (from_identifier, to_identifier);
+    /// Sets `AppKit.NSComboButton.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.moveItem(withIdentifier:afterItemWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveItem(withIdentifier:afterItemWithIdentifier:)")
-    )]
-    pub fn move_item_with_identifier_after_item_with_identifier(
-        &self,
-        from_identifier: &NsObject,
-        to_identifier: &NsObject,
-    ) {
-        let _ = (from_identifier, to_identifier);
+    /// `AppKit.NSComboButton.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<NsImage> {
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.reloadItems(withIdentifiers:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "reloadItems(withIdentifiers:)")
-    )]
-    pub fn reload_items(&self, identifiers: &[&NsObject]) {
-        let _ = identifiers;
+    /// Sets `AppKit.NSComboButton.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&self, value: Option<&NsImage>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.appendSections(withIdentifiers:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "appendSections(withIdentifiers:)")
-    )]
-    pub fn append_sections(&self, section_identifiers: &[&NsObject]) {
-        let _ = section_identifiers;
+    /// `AppKit.NSComboButton.imageScaling`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScaling"))]
+    pub fn image_scaling(&self) -> NsImageScaling {
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.insertSections(withIdentifiers:beforeSectionWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "insertSections(withIdentifiers:beforeSectionWithIdentifier:)"
-        )
-    )]
-    pub fn insert_sections_with_identifiers_before_section_with_identifier(
-        &self,
-        section_identifiers: &[&NsObject],
-        to_section_identifier: &NsObject,
-    ) {
-        let _ = (section_identifiers, to_section_identifier);
+    /// Sets `AppKit.NSComboButton.imageScaling`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScaling", set))]
+    pub fn set_image_scaling(&self, value: NsImageScaling) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.insertSections(withIdentifiers:afterSectionWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "insertSections(withIdentifiers:afterSectionWithIdentifier:)"
-        )
-    )]
-    pub fn insert_sections_with_identifiers_after_section_with_identifier(
-        &self,
-        section_identifiers: &[&NsObject],
-        to_section_identifier: &NsObject,
-    ) {
-        let _ = (section_identifiers, to_section_identifier);
+    /// `AppKit.NSComboButton.menu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu"))]
+    pub fn menu(&self) -> NsMenu {
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.deleteSections(withIdentifiers:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "deleteSections(withIdentifiers:)")
-    )]
-    pub fn delete_sections(&self, section_identifiers: &[&NsObject]) {
-        let _ = section_identifiers;
+    /// Sets `AppKit.NSComboButton.menu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu", set))]
+    pub fn set_menu(&self, value: &NsMenu) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.moveSection(withIdentifier:beforeSectionWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveSection(withIdentifier:beforeSectionWithIdentifier:)")
-    )]
-    pub fn move_section_with_identifier_before_section_with_identifier(
-        &self,
-        from_section_identifier: &NsObject,
-        to_section_identifier: &NsObject,
-    ) {
-        let _ = (from_section_identifier, to_section_identifier);
+    /// `AppKit.NSComboButton.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
+    pub fn style(&self) -> NsComboButtonStyle {
         match self.absent {}
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.moveSection(withIdentifier:afterSectionWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveSection(withIdentifier:afterSectionWithIdentifier:)")
-    )]
-    pub fn move_section_with_identifier_after_section_with_identifier(
-        &self,
-        from_section_identifier: &NsObject,
-        to_section_identifier: &NsObject,
-    ) {
-        let _ = (from_section_identifier, to_section_identifier);
+    /// Sets `AppKit.NSComboButton.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
+    pub fn set_style(&self, value: NsComboButtonStyle) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsDiffableDataSourceSnapshotReference {
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.reloadSections(withIdentifiers:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "reloadSections(withIdentifiers:)")
-    )]
-    pub fn reload_sections(&self, section_identifiers: &[&NsObject]) {
-        let _ = section_identifiers;
-        match self.absent {}
+impl NsComboButton {
+    /// `AppKit.NSComboButton.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsComboButton {
+        let _ = frame_rect;
+        main.never()
     }
 
-    /// `AppKit.NSDiffableDataSourceSnapshotReference.init()`.
+    /// `AppKit.NSComboButton.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsComboButton> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSComboButton.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsDiffableDataSourceSnapshotReference {
-        platform.never()
+    pub fn new(main: MainThread) -> NsComboButton {
+        main.never()
     }
 }
 
-/// `AppKit.NSDirectionalEdgeInsets`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSDirectionalEdgeInsets")
-)]
-pub struct NsDirectionalEdgeInsets {
-    pub(crate) absent: Absent,
+/// `AppKit.NSComboButton.Style`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSComboButton.Style"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsComboButtonStyle(pub isize);
+
+impl NsComboButtonStyle {
+    /// `AppKit.NSComboButton.Style.split`.
+    pub const SPLIT: NsComboButtonStyle = NsComboButtonStyle(0);
+
+    /// `AppKit.NSComboButton.Style.unified`.
+    pub const UNIFIED: NsComboButtonStyle = NsComboButtonStyle(1);
 }
 
-impl Clone for NsDirectionalEdgeInsets {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
+/// `AppKit.NSCompositingOperation`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSCompositingOperation"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsCompositingOperation(pub usize);
 
-impl NsDirectionalEdgeInsets {
-    /// `AppKit.NSDirectionalEdgeInsets.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsDirectionalEdgeInsets {
-        platform.never()
-    }
+impl NsCompositingOperation {
+    /// `AppKit.NSCompositingOperation.clear`.
+    pub const CLEAR: NsCompositingOperation = NsCompositingOperation(0);
 
-    /// `AppKit.NSDirectionalEdgeInsets.init(top:leading:bottom:trailing:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(top:leading:bottom:trailing:)")
-    )]
-    pub fn with_top_leading_bottom_trailing(
-        platform: Platform,
-        top: f64,
-        leading: f64,
-        bottom: f64,
-        trailing: f64,
-    ) -> NsDirectionalEdgeInsets {
-        let _ = (top, leading, bottom, trailing);
-        platform.never()
-    }
+    /// `AppKit.NSCompositingOperation.copy`.
+    pub const COPY: NsCompositingOperation = NsCompositingOperation(1);
 
-    /// `AppKit.NSDirectionalEdgeInsets.top`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "top"))]
-    pub fn top(&self) -> f64 {
-        match self.absent {}
-    }
+    /// `AppKit.NSCompositingOperation.sourceOver`.
+    pub const SOURCE_OVER: NsCompositingOperation = NsCompositingOperation(2);
 
-    /// Sets `AppKit.NSDirectionalEdgeInsets.top`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "top", set))]
-    pub fn set_top(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSCompositingOperation.sourceIn`.
+    pub const SOURCE_IN: NsCompositingOperation = NsCompositingOperation(3);
 
-    /// `AppKit.NSDirectionalEdgeInsets.leading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leading"))]
-    pub fn leading(&self) -> f64 {
-        match self.absent {}
-    }
+    /// `AppKit.NSCompositingOperation.sourceOut`.
+    pub const SOURCE_OUT: NsCompositingOperation = NsCompositingOperation(4);
 
-    /// Sets `AppKit.NSDirectionalEdgeInsets.leading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leading", set))]
-    pub fn set_leading(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSCompositingOperation.sourceAtop`.
+    pub const SOURCE_ATOP: NsCompositingOperation = NsCompositingOperation(5);
 
-    /// `AppKit.NSDirectionalEdgeInsets.bottom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottom"))]
-    pub fn bottom(&self) -> f64 {
-        match self.absent {}
-    }
+    /// `AppKit.NSCompositingOperation.destinationOver`.
+    pub const DESTINATION_OVER: NsCompositingOperation = NsCompositingOperation(6);
 
-    /// Sets `AppKit.NSDirectionalEdgeInsets.bottom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottom", set))]
-    pub fn set_bottom(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSCompositingOperation.destinationIn`.
+    pub const DESTINATION_IN: NsCompositingOperation = NsCompositingOperation(7);
 
-    /// `AppKit.NSDirectionalEdgeInsets.trailing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailing"))]
-    pub fn trailing(&self) -> f64 {
-        match self.absent {}
-    }
+    /// `AppKit.NSCompositingOperation.destinationOut`.
+    pub const DESTINATION_OUT: NsCompositingOperation = NsCompositingOperation(8);
 
-    /// Sets `AppKit.NSDirectionalEdgeInsets.trailing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailing", set))]
-    pub fn set_trailing(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `AppKit.NSCompositingOperation.destinationAtop`.
+    pub const DESTINATION_ATOP: NsCompositingOperation = NsCompositingOperation(9);
+
+    /// `AppKit.NSCompositingOperation.xor`.
+    pub const XOR: NsCompositingOperation = NsCompositingOperation(10);
+
+    /// `AppKit.NSCompositingOperation.plusDarker`.
+    pub const PLUS_DARKER: NsCompositingOperation = NsCompositingOperation(11);
+
+    /// `AppKit.NSCompositingOperation.plusLighter`.
+    pub const PLUS_LIGHTER: NsCompositingOperation = NsCompositingOperation(13);
+
+    /// `AppKit.NSCompositingOperation.multiply`.
+    pub const MULTIPLY: NsCompositingOperation = NsCompositingOperation(14);
+
+    /// `AppKit.NSCompositingOperation.screen`.
+    pub const SCREEN: NsCompositingOperation = NsCompositingOperation(15);
+
+    /// `AppKit.NSCompositingOperation.overlay`.
+    pub const OVERLAY: NsCompositingOperation = NsCompositingOperation(16);
+
+    /// `AppKit.NSCompositingOperation.darken`.
+    pub const DARKEN: NsCompositingOperation = NsCompositingOperation(17);
+
+    /// `AppKit.NSCompositingOperation.lighten`.
+    pub const LIGHTEN: NsCompositingOperation = NsCompositingOperation(18);
+
+    /// `AppKit.NSCompositingOperation.colorDodge`.
+    pub const COLOR_DODGE: NsCompositingOperation = NsCompositingOperation(19);
+
+    /// `AppKit.NSCompositingOperation.colorBurn`.
+    pub const COLOR_BURN: NsCompositingOperation = NsCompositingOperation(20);
+
+    /// `AppKit.NSCompositingOperation.softLight`.
+    pub const SOFT_LIGHT: NsCompositingOperation = NsCompositingOperation(21);
+
+    /// `AppKit.NSCompositingOperation.hardLight`.
+    pub const HARD_LIGHT: NsCompositingOperation = NsCompositingOperation(22);
+
+    /// `AppKit.NSCompositingOperation.difference`.
+    pub const DIFFERENCE: NsCompositingOperation = NsCompositingOperation(23);
+
+    /// `AppKit.NSCompositingOperation.exclusion`.
+    pub const EXCLUSION: NsCompositingOperation = NsCompositingOperation(24);
+
+    /// `AppKit.NSCompositingOperation.hue`.
+    pub const HUE: NsCompositingOperation = NsCompositingOperation(25);
+
+    /// `AppKit.NSCompositingOperation.saturation`.
+    pub const SATURATION: NsCompositingOperation = NsCompositingOperation(26);
+
+    /// `AppKit.NSCompositingOperation.color`.
+    pub const COLOR: NsCompositingOperation = NsCompositingOperation(27);
+
+    /// `AppKit.NSCompositingOperation.luminosity`.
+    pub const LUMINOSITY: NsCompositingOperation = NsCompositingOperation(28);
 }

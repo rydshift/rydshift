@@ -3,189 +3,235 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMenu {
-    /// `AppKit.NSMenu.accessibilityLabelValue()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabelValue()"))]
-    pub fn accessibility_label_value(&self) -> f32 {
+impl NsLayoutManager {
+    /// `AppKit.NSLayoutManager.showAttachmentCell(_:in:characterIndex:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "showAttachmentCell(_:in:characterIndex:)")
+    )]
+    pub fn show_attachment_cell(&self, cell: &NsCell, rect: CgRect, attachment_index: isize) {
+        let _ = (cell, rect, attachment_index);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityLabelValue(_:)`.
+    /// `AppKit.NSLayoutManager.setLayoutRect(_:for:glyphRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityLabelValue(_:)")
+        rydshift_tool::apple(method = "setLayoutRect(_:for:glyphRange:)")
     )]
-    pub fn set_accessibility_label_value(&self, accessibility_label_value: f32) {
-        let _ = accessibility_label_value;
+    pub fn set_layout_rect(&self, rect: CgRect, block: &NsTextBlock, glyph_range: NsRange) {
+        let _ = (rect, block, glyph_range);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilitySplitters(_:)`.
+    /// `AppKit.NSLayoutManager.setBoundsRect(_:for:glyphRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySplitters(_:)")
+        rydshift_tool::apple(method = "setBoundsRect(_:for:glyphRange:)")
     )]
-    pub fn set_accessibility_splitters(&self, accessibility_splitters: Option<&[&NsObject]>) {
-        let _ = accessibility_splitters;
+    pub fn set_bounds_rect(&self, rect: CgRect, block: &NsTextBlock, glyph_range: NsRange) {
+        let _ = (rect, block, glyph_range);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityDecrementButton(_:)`.
+    /// `AppKit.NSLayoutManager.layoutRect(for:glyphRange:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutRect(for:glyphRange:)"))]
+    pub fn layout_rect(&self, block: &NsTextBlock, glyph_range: NsRange) -> CgRect {
+        let _ = (block, glyph_range);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.boundsRect(for:glyphRange:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "boundsRect(for:glyphRange:)"))]
+    pub fn bounds_rect(&self, block: &NsTextBlock, glyph_range: NsRange) -> CgRect {
+        let _ = (block, glyph_range);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.removeTemporaryAttribute(_:forCharacterRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDecrementButton(_:)")
+        rydshift_tool::apple(method = "removeTemporaryAttribute(_:forCharacterRange:)")
     )]
-    pub fn set_accessibility_decrement_button(
+    pub fn remove_temporary_attribute(
         &self,
-        accessibility_decrement_button: Option<&NsObject>,
+        attr_name: &NsAttributedStringKey,
+        char_range: NsRange,
     ) {
-        let _ = accessibility_decrement_button;
+        let _ = (attr_name, char_range);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityIncrementButton(_:)`.
+    /// `AppKit.NSLayoutManager.addTemporaryAttribute(_:value:forCharacterRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityIncrementButton(_:)")
+        rydshift_tool::apple(method = "addTemporaryAttribute(_:value:forCharacterRange:)")
     )]
-    pub fn set_accessibility_increment_button(
+    pub fn add_temporary_attribute(
         &self,
-        accessibility_increment_button: Option<&NsObject>,
+        attr_name: &NsAttributedStringKey,
+        value: &NsObject,
+        char_range: NsRange,
     ) {
-        let _ = accessibility_increment_button;
+        let _ = (attr_name, value, char_range);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityTabs(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityTabs(_:)"))]
-    pub fn set_accessibility_tabs(&self, accessibility_tabs: Option<&[&NsObject]>) {
-        let _ = accessibility_tabs;
+    /// `AppKit.NSLayoutManager.defaultLineHeight(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "defaultLineHeight(for:)"))]
+    pub fn default_line_height(&self, the_font: &NsFont) -> f64 {
+        let _ = the_font;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityHeader(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHeader(_:)"))]
-    pub fn set_accessibility_header(&self, accessibility_header: Option<&NsObject>) {
-        let _ = accessibility_header;
+    /// `AppKit.NSLayoutManager.defaultBaselineOffset(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "defaultBaselineOffset(for:)"))]
+    pub fn default_baseline_offset(&self, the_font: &NsFont) -> f64 {
+        let _ = the_font;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.accessibilityColumnCount()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityColumnCount()"))]
-    pub fn accessibility_column_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityColumnCount(_:)`.
+    /// `AppKit.NSLayoutManager.rulerMarkers(for:paragraphStyle:ruler:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityColumnCount(_:)")
+        rydshift_tool::apple(method = "rulerMarkers(for:paragraphStyle:ruler:)")
     )]
-    pub fn set_accessibility_column_count(&self, accessibility_column_count: isize) {
-        let _ = accessibility_column_count;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityRowCount()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRowCount()"))]
-    pub fn accessibility_row_count(&self) -> isize {
+    pub fn ruler_markers(
+        &self,
+        view: &NsTextView,
+        style: &NsParagraphStyle,
+        ruler: &NsRulerView,
+    ) -> Vec<NsRulerMarker> {
+        let _ = (view, style, ruler);
         match self.absent {}
     }
 }
 
-impl NsMenu {
-    /// `AppKit.NSMenu.setAccessibilityRowCount(_:)`.
+impl NsLayoutManager {
+    /// `AppKit.NSLayoutManager.rulerAccessoryView(for:paragraphStyle:ruler:enabled:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRowCount(_:)")
+        rydshift_tool::apple(method = "rulerAccessoryView(for:paragraphStyle:ruler:enabled:)")
     )]
-    pub fn set_accessibility_row_count(&self, accessibility_row_count: isize) {
-        let _ = accessibility_row_count;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.accessibilityIndex()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityIndex()"))]
-    pub fn accessibility_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityIndex(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityIndex(_:)"))]
-    pub fn set_accessibility_index(&self, accessibility_index: isize) {
-        let _ = accessibility_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityColumns(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityColumns(_:)"))]
-    pub fn set_accessibility_columns(&self, accessibility_columns: Option<&[&NsObject]>) {
-        let _ = accessibility_columns;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityRows(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityRows(_:)"))]
-    pub fn set_accessibility_rows(&self, accessibility_rows: Option<&[&NsObject]>) {
-        let _ = accessibility_rows;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilityVisibleRows(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVisibleRows(_:)")
-    )]
-    pub fn set_accessibility_visible_rows(&self, accessibility_visible_rows: Option<&[&NsObject]>) {
-        let _ = accessibility_visible_rows;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setAccessibilitySelectedRows(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelectedRows(_:)")
-    )]
-    pub fn set_accessibility_selected_rows(
+    pub fn ruler_accessory_view(
         &self,
-        accessibility_selected_rows: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_selected_rows;
+        view: &NsTextView,
+        style: &NsParagraphStyle,
+        ruler: &NsRulerView,
+        is_enabled: bool,
+    ) -> Option<NsView> {
+        let _ = (view, style, ruler, is_enabled);
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilityVisibleColumns(_:)`.
+    /// `AppKit.NSLayoutManager.layoutManagerOwnsFirstResponder(in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityVisibleColumns(_:)")
+        rydshift_tool::apple(method = "layoutManagerOwnsFirstResponder(in:)")
     )]
-    pub fn set_accessibility_visible_columns(
-        &self,
-        accessibility_visible_columns: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_visible_columns;
+    pub fn layout_manager_owns_first_responder(&self, window: &NsWindow) -> bool {
+        let _ = window;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setAccessibilitySelectedColumns(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelectedColumns(_:)")
-    )]
-    pub fn set_accessibility_selected_columns(
-        &self,
-        accessibility_selected_columns: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_selected_columns;
+    /// `AppKit.NSLayoutManager.firstTextView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstTextView"))]
+    pub fn first_text_view(&self) -> Option<NsTextView> {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.accessibilitySortDirection()`.
+    /// `AppKit.NSLayoutManager.textViewForBeginningOfSelection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilitySortDirection()")
+        rydshift_tool::apple(property = "textViewForBeginningOfSelection")
     )]
-    pub fn accessibility_sort_direction(&self) -> NsAccessibilitySortDirection {
+    pub fn text_view_for_beginning_of_selection(&self) -> Option<NsTextView> {
         match self.absent {}
     }
+
+    /// `AppKit.NSLayoutManager.glyphGenerator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "glyphGenerator"))]
+    pub fn glyph_generator(&self) -> NsGlyphGenerator {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLayoutManager.glyphGenerator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "glyphGenerator", set))]
+    pub fn set_glyph_generator(&self, value: &NsGlyphGenerator) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.attributedString()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedString()"))]
+    pub fn attributed_string(&self) -> NsAttributedString {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.layoutOptions()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutOptions()"))]
+    pub fn layout_options(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSLayoutManager.ControlCharacterAction`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSLayoutManager.ControlCharacterAction", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsLayoutManagerControlCharacterAction(pub isize);
+
+impl std::ops::BitOr for NsLayoutManagerControlCharacterAction {
+    type Output = NsLayoutManagerControlCharacterAction;
+
+    fn bitor(
+        self,
+        other: NsLayoutManagerControlCharacterAction,
+    ) -> NsLayoutManagerControlCharacterAction {
+        NsLayoutManagerControlCharacterAction(self.0 | other.0)
+    }
+}
+
+impl NsLayoutManagerControlCharacterAction {
+    /// `AppKit.NSLayoutManager.ControlCharacterAction.zeroAdvancement`.
+    pub const ZERO_ADVANCEMENT: NsLayoutManagerControlCharacterAction =
+        NsLayoutManagerControlCharacterAction(1);
+
+    /// `AppKit.NSLayoutManager.ControlCharacterAction.whitespace`.
+    pub const WHITESPACE: NsLayoutManagerControlCharacterAction =
+        NsLayoutManagerControlCharacterAction(2);
+
+    /// `AppKit.NSLayoutManager.ControlCharacterAction.horizontalTab`.
+    pub const HORIZONTAL_TAB: NsLayoutManagerControlCharacterAction =
+        NsLayoutManagerControlCharacterAction(4);
+
+    /// `AppKit.NSLayoutManager.ControlCharacterAction.lineBreak`.
+    pub const LINE_BREAK: NsLayoutManagerControlCharacterAction =
+        NsLayoutManagerControlCharacterAction(8);
+
+    /// `AppKit.NSLayoutManager.ControlCharacterAction.paragraphBreak`.
+    pub const PARAGRAPH_BREAK: NsLayoutManagerControlCharacterAction =
+        NsLayoutManagerControlCharacterAction(16);
+
+    /// `AppKit.NSLayoutManager.ControlCharacterAction.containerBreak`.
+    pub const CONTAINER_BREAK: NsLayoutManagerControlCharacterAction =
+        NsLayoutManagerControlCharacterAction(32);
 }

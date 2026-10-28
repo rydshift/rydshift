@@ -3,194 +3,147 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMutableUrlRequest {
-    /// `Foundation.NSMutableURLRequest.attribution`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attribution"))]
-    pub fn attribution(&self) -> NsurlRequestAttribution {
+impl NsMutableOrderedSet {
+    /// `Foundation.NSMutableOrderedSet.filter(using:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "filter(using:)"))]
+    pub fn filter(&self, p: &NsPredicate) {
+        let _ = p;
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSMutableURLRequest.attribution`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attribution", set))]
-    pub fn set_attribution(&self, value: NsurlRequestAttribution) {
-        let _ = value;
+    /// `Foundation.NSMutableOrderedSet.insert(_:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insert(_:at:)"))]
+    pub fn insert_at_ns_object_isize(&self, object: &NsObject, idx: isize) {
+        let _ = (object, idx);
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableURLRequest.requiresDNSSECValidation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresDNSSECValidation"))]
-    pub fn requires_dnssec_validation(&self) -> bool {
+    /// `Foundation.NSMutableOrderedSet.removeObject(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeObject(at:)"))]
+    pub fn remove_object(&self, idx: isize) {
+        let _ = idx;
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSMutableURLRequest.requiresDNSSECValidation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "requiresDNSSECValidation", set)
-    )]
-    pub fn set_requires_dnssec_validation(&self, value: bool) {
-        let _ = value;
+    /// `Foundation.NSMutableOrderedSet.replaceObject(at:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replaceObject(at:with:)"))]
+    pub fn replace_object(&self, idx: isize, object: &NsObject) {
+        let _ = (idx, object);
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableURLRequest.allowsPersistentDNS`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsPersistentDNS"))]
-    pub fn allows_persistent_dns(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSMutableURLRequest.allowsPersistentDNS`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsPersistentDNS", set))]
-    pub fn set_allows_persistent_dns(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableURLRequest.cookiePartitionIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "cookiePartitionIdentifier",
-            available = "macOS 15.2, iOS 18.2, macCatalyst 18.2"
-        )
-    )]
-    pub fn cookie_partition_identifier(
-        &self,
-        since: SinceMacos15_2Ios18_2Catalyst18_2,
-    ) -> Option<String> {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSMutableURLRequest.cookiePartitionIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "cookiePartitionIdentifier",
-            set,
-            available = "macOS 15.2, iOS 18.2, macCatalyst 18.2"
-        )
-    )]
-    pub fn set_cookie_partition_identifier(
-        &self,
-        since: SinceMacos15_2Ios18_2Catalyst18_2,
-        value: Option<&str>,
-    ) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableURLRequest.httpMethod`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpMethod"))]
-    pub fn http_method(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSMutableURLRequest.httpMethod`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpMethod", set))]
-    pub fn set_http_method(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsMutableUrlRequest {
-    /// `Foundation.NSMutableURLRequest.setValue(_:forHTTPHeaderField:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setValue(_:forHTTPHeaderField:)")
-    )]
-    pub fn set_value(&self, value: Option<&str>, field: &str) {
-        let _ = (value, field);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableURLRequest.addValue(_:forHTTPHeaderField:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addValue(_:forHTTPHeaderField:)")
-    )]
-    pub fn add_value(&self, value: &str, field: &str) {
-        let _ = (value, field);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableURLRequest.httpBody`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBody"))]
-    pub fn http_body(&self) -> Option<Vec<u8>> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSMutableURLRequest.httpBody`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBody", set))]
-    pub fn set_http_body(&self, value: Option<&[u8]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableURLRequest.httpBodyStream`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBodyStream"))]
-    pub fn http_body_stream(&self) -> Option<InputStream> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSMutableURLRequest.httpBodyStream`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBodyStream", set))]
-    pub fn set_http_body_stream(&self, value: Option<&InputStream>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableURLRequest.httpShouldHandleCookies`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpShouldHandleCookies"))]
-    pub fn http_should_handle_cookies(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSMutableURLRequest.httpShouldHandleCookies`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "httpShouldHandleCookies", set)
-    )]
-    pub fn set_http_should_handle_cookies(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableURLRequest.init(url:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(url:)"))]
-    pub fn with_url(platform: Platform, url: &Url) -> NsMutableUrlRequest {
-        let _ = url;
-        platform.never()
-    }
-
-    /// `Foundation.NSMutableURLRequest.init(url:cachePolicy:timeoutInterval:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(url:cachePolicy:timeoutInterval:)")
-    )]
-    pub fn with_url_cache_policy_timeout_interval(
-        platform: Platform,
-        url: &Url,
-        cache_policy: NsurlRequestCachePolicy,
-        timeout_interval: f64,
-    ) -> NsMutableUrlRequest {
-        let _ = (url, cache_policy, timeout_interval);
-        platform.never()
-    }
-}
-
-impl NsMutableUrlRequest {
-    /// `Foundation.NSMutableURLRequest.init(coder:)`.
+    /// `Foundation.NSMutableOrderedSet.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsMutableUrlRequest> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsMutableOrderedSet> {
         let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.NSMutableURLRequest.init()`.
+    /// `Foundation.NSMutableOrderedSet.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsMutableUrlRequest {
+    pub fn new(platform: Platform) -> NsMutableOrderedSet {
         platform.never()
+    }
+
+    /// `Foundation.NSMutableOrderedSet.init(capacity:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(capacity:)"))]
+    pub fn with_capacity(platform: Platform, num_items: isize) -> NsMutableOrderedSet {
+        let _ = num_items;
+        platform.never()
+    }
+
+    /// `Foundation.NSMutableOrderedSet.add(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "add(_:)"))]
+    pub fn add_(&self, object: &NsObject) {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableOrderedSet.addObjects(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addObjects(from:)"))]
+    pub fn add_objects(&self, array: &[&NsObject]) {
+        let _ = array;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableOrderedSet.exchangeObject(at:withObjectAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "exchangeObject(at:withObjectAt:)")
+    )]
+    pub fn exchange_object(&self, idx_1: isize, idx_2: isize) {
+        let _ = (idx_1, idx_2);
+        match self.absent {}
+    }
+}
+
+impl NsMutableOrderedSet {
+    /// `Foundation.NSMutableOrderedSet.moveObjects(at:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveObjects(at:to:)"))]
+    pub fn move_objects(&self, indexes: &IndexSet, idx: isize) {
+        let _ = (indexes, idx);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableOrderedSet.insert(_:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insert(_:at:)"))]
+    pub fn insert_at_ns_object_index_set(&self, objects: &[&NsObject], indexes: &IndexSet) {
+        let _ = (objects, indexes);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableOrderedSet.setObject(_:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setObject(_:at:)"))]
+    pub fn set_object(&self, obj: &NsObject, idx: isize) {
+        let _ = (obj, idx);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableOrderedSet.replaceObjects(at:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replaceObjects(at:with:)"))]
+    pub fn replace_objects(&self, indexes: &IndexSet, objects: &[&NsObject]) {
+        let _ = (indexes, objects);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableOrderedSet.removeObjects(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeObjects(in:)"))]
+    pub fn remove_objects_in_ns_range(&self, range: NsRange) {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableOrderedSet.removeObjects(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeObjects(at:)"))]
+    pub fn remove_objects_at(&self, indexes: &IndexSet) {
+        let _ = indexes;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableOrderedSet.removeAllObjects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllObjects()"))]
+    pub fn remove_all_objects(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableOrderedSet.remove(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
+    pub fn remove(&self, object: &NsObject) {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableOrderedSet.removeObjects(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeObjects(in:)"))]
+    pub fn remove_objects_in_ns_object(&self, array: &[&NsObject]) {
+        let _ = array;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableOrderedSet.intersect(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersect(_:)"))]
+    pub fn intersect(&self, other: &NsOrderedSet) {
+        let _ = other;
+        match self.absent {}
     }
 }

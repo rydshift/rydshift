@@ -3,110 +3,146 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiDocumentViewController {
-    /// `UIKit.UIDocumentViewController.init(document:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(document:)"))]
-    pub fn with_document(
-        main: MainThread,
-        document: Option<&UiDocument>,
-    ) -> UiDocumentViewController {
-        let _ = document;
-        main.never()
-    }
-
-    /// `UIKit.UIDocumentViewController.document`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "document"))]
-    pub fn document(&self) -> Option<UiDocument> {
+impl UiContentSizeCategory {
+    /// `UIKit.UIContentSizeCategory.isAccessibilityCategory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAccessibilityCategory"))]
+    pub fn is_accessibility_category(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDocumentViewController.document`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "document", set))]
-    pub fn set_document(&self, value: Option<&UiDocument>) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIContentSizeCategory.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiContentSizeCategory {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `UIKit.UIDocumentViewController.launchOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "launchOptions"))]
-    pub fn launch_options(&self) -> UiDocumentViewControllerLaunchOptions {
-        match self.absent {}
+    /// `UIKit.UIContentSizeCategory.unspecified`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unspecified"))]
+    pub fn unspecified(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
     }
 
-    /// Sets `UIKit.UIDocumentViewController.launchOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "launchOptions", set))]
-    pub fn set_launch_options(&self, value: &UiDocumentViewControllerLaunchOptions) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIContentSizeCategory.extraSmall`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "extraSmall"))]
+    pub fn extra_small(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
     }
 
-    /// `UIKit.UIDocumentViewController.navigationItemDidUpdate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "navigationItemDidUpdate()"))]
-    pub fn navigation_item_did_update(&self) {
-        match self.absent {}
+    /// `UIKit.UIContentSizeCategory.small`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "small"))]
+    pub fn small(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
     }
 
-    /// `UIKit.UIDocumentViewController.openDocument(completionHandler:)`.
+    /// `UIKit.UIContentSizeCategory.medium`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "medium"))]
+    pub fn medium(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentSizeCategory.large`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "large"))]
+    pub fn large(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentSizeCategory.extraLarge`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "extraLarge"))]
+    pub fn extra_large(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentSizeCategory.extraExtraLarge`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "extraExtraLarge"))]
+    pub fn extra_extra_large(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentSizeCategory.extraExtraExtraLarge`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "openDocument(completionHandler:)", callback = "main")
+        rydshift_tool::apple(static_property = "extraExtraExtraLarge")
     )]
-    pub fn open_document(&self, completion_handler: Box<dyn FnMut(bool)>) {
-        let _ = completion_handler;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentViewController.documentDidOpen()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "documentDidOpen()"))]
-    pub fn document_did_open(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentViewController.undoRedoItemGroup`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoRedoItemGroup"))]
-    pub fn undo_redo_item_group(&self) -> UiBarButtonItemGroup {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentViewController.init(nibName:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
-    pub fn with_nib_name_bundle(
-        main: MainThread,
-        nib_name_or_nil: Option<&str>,
-        nib_bundle_or_nil: Option<&Bundle>,
-    ) -> UiDocumentViewController {
-        let _ = (nib_name_or_nil, nib_bundle_or_nil);
-        main.never()
+    pub fn extra_extra_extra_large(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
     }
 }
 
-impl UiDocumentViewController {
-    /// `UIKit.UIDocumentViewController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiDocumentViewController> {
-        let _ = coder;
-        main.never()
+impl UiContentSizeCategory {
+    /// `UIKit.UIContentSizeCategory.accessibilityMedium`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "accessibilityMedium")
+    )]
+    pub fn accessibility_medium(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
     }
 
-    /// `UIKit.UIDocumentViewController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiDocumentViewController {
-        main.never()
+    /// `UIKit.UIContentSizeCategory.accessibilityLarge`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "accessibilityLarge"))]
+    pub fn accessibility_large(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentSizeCategory.accessibilityExtraLarge`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "accessibilityExtraLarge")
+    )]
+    pub fn accessibility_extra_large(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentSizeCategory.accessibilityExtraExtraLarge`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "accessibilityExtraExtraLarge")
+    )]
+    pub fn accessibility_extra_extra_large(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentSizeCategory.accessibilityExtraExtraExtraLarge`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "accessibilityExtraExtraExtraLarge")
+    )]
+    pub fn accessibility_extra_extra_extra_large(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentSizeCategory.didChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeNotification")
+    )]
+    pub fn did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIContentSizeCategory.newValueUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "newValueUserInfoKey")
+    )]
+    pub fn new_value_user_info_key(platform: Platform) -> String {
+        platform.never()
     }
 }
 
-/// `UIKit.UIDocumentViewController.LaunchOptions`.
+/// `any UIKit.UIContentSizeCategoryAdjusting`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIDocumentViewController.LaunchOptions", main_actor)
+    rydshift_tool::apple(protocol = "UIKit.UIContentSizeCategoryAdjusting", main_actor)
 )]
-pub struct UiDocumentViewControllerLaunchOptions {
+pub struct AnyUiContentSizeCategoryAdjusting {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiDocumentViewControllerLaunchOptions {
+impl Clone for AnyUiContentSizeCategoryAdjusting {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -114,94 +150,27 @@ impl Clone for UiDocumentViewControllerLaunchOptions {
     }
 }
 
-impl UiDocumentViewControllerLaunchOptions {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIDocumentViewController.LaunchOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiDocumentViewControllerLaunchOptions> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiContentSizeCategoryAdjusting {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiDocumentViewControllerLaunchOptions) -> bool {
+    pub fn identical(&self, other: &AnyUiContentSizeCategoryAdjusting) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiDocumentViewControllerLaunchOptions {
-    /// `UIKit.UIDocumentViewController.LaunchOptions.background`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background"))]
-    pub fn background(&self) -> UiBackgroundConfiguration {
-        match self.absent {}
-    }
+/// `UIKit.UIContentUnavailableConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIContentUnavailableConfiguration")
+)]
+pub struct UiContentUnavailableConfiguration {
+    pub(crate) absent: Absent,
+}
 
-    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.background`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background", set))]
-    pub fn set_background(&self, value: &UiBackgroundConfiguration) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentViewController.LaunchOptions.browserViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "browserViewController"))]
-    pub fn browser_view_controller(&self) -> UiDocumentBrowserViewController {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.browserViewController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "browserViewController", set)
-    )]
-    pub fn set_browser_view_controller(&self, value: &UiDocumentBrowserViewController) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentViewController.LaunchOptions.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentViewController.LaunchOptions.primaryAction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryAction"))]
-    pub fn primary_action(&self) -> Option<UiAction> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.primaryAction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryAction", set))]
-    pub fn set_primary_action(&self, value: Option<&UiAction>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentViewController.LaunchOptions.secondaryAction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryAction"))]
-    pub fn secondary_action(&self) -> Option<UiAction> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.secondaryAction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryAction", set))]
-    pub fn set_secondary_action(&self, value: Option<&UiAction>) {
-        let _ = value;
+impl Clone for UiContentUnavailableConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

@@ -49,7 +49,7 @@ const IMPORTED = new Set(["Foundation"]);
 
 const UNIT: SwiftType = { kind: "tuple", parts: [] };
 
-function keyword(fragments: readonly Fragment[], spelling: string): boolean {
+export function keyword(fragments: readonly Fragment[], spelling: string): boolean {
 	return fragments.some((fragment) => fragment.kind === "keyword" && fragment.spelling === spelling);
 }
 
@@ -64,7 +64,7 @@ export function spelling(title: string): { base: string; labels: (string | null)
 }
 
 /** `type` with `Self` as the type it is in, and each type alias as what it names. */
-function resolved(model: Model, type: SwiftType, owner: string | null, depth = 0): SwiftType {
+export function resolved(model: Model, type: SwiftType, owner: string | null, depth = 0): SwiftType {
 	switch (type.kind) {
 		case "optional":
 			return { kind: "optional", inner: resolved(model, type.inner, owner, depth) };
@@ -104,7 +104,7 @@ function escapes(fragments: readonly Fragment[], name: string): boolean {
 }
 
 /** Where a member is: where both it and its type are. */
-function within(member: Availability, type: Availability): Availability {
+export function within(member: Availability, type: Availability): Availability {
 	const on = (platform: (typeof PLATFORMS)[number]) => (type[platform].kind === "never" ? NEVER : member[platform]);
 	return { macos: on("macos"), ios: on("ios"), catalyst: on("catalyst") };
 }
@@ -121,6 +121,8 @@ export function chooseBindings(model: Model, types: ReadonlyMap<string, BoundTyp
 		else bindings.push(built);
 	};
 	for (const type of types.values()) {
+		// A protocol's requirements are its trait's, which the platform calls.
+		if (type.kind.kind === "protocol") continue;
 		for (const member of model.members.get(type.precise) ?? []) {
 			const declaration = model.declarations.get(member);
 			if (declaration === undefined || !isPublic(declaration)) continue;
@@ -217,7 +219,7 @@ function inheritedInitializers(model: Model, types: ReadonlyMap<string, BoundTyp
 }
 
 /** The Objective-C protocols `precise` conforms to, and those they inherit. */
-function protocolsOf(model: Model, precise: string): Set<string> {
+export function protocolsOf(model: Model, precise: string): Set<string> {
 	const found = new Set<string>();
 	const pending = [...(model.conformances.get(precise) ?? [])];
 	for (let next = pending.pop(); next !== undefined; next = pending.pop()) {

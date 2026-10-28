@@ -74,6 +74,7 @@ pub fn expression_throws(expression: &Expression) -> bool {
         | Expression::TypeName(_)
         | Expression::Implicit(_)
         | Expression::SelfValue
+        | Expression::SuperInit
         | Expression::Metatype(_)
         | Expression::Typed { .. }
         | Expression::Closure { .. } => false,

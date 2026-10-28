@@ -3,181 +3,237 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTokenField {
-    /// `AppKit.NSTokenField.tokenStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tokenStyle"))]
-    pub fn token_style(&self) -> NsTokenFieldTokenStyle {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTokenField.tokenStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tokenStyle", set))]
-    pub fn set_token_style(&self, value: NsTokenFieldTokenStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTokenField.completionDelay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completionDelay"))]
-    pub fn completion_delay(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTokenField.completionDelay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completionDelay", set))]
-    pub fn set_completion_delay(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTokenField.defaultCompletionDelay`.
+impl NsTextContentType {
+    /// `AppKit.NSTextContentType.addressCityAndState`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "defaultCompletionDelay")
+        rydshift_tool::apple(static_property = "addressCityAndState")
     )]
-    pub fn default_completion_delay(main: MainThread) -> f64 {
-        main.never()
+    pub fn address_city_and_state(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// `AppKit.NSTokenField.tokenizingCharacterSet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tokenizingCharacterSet"))]
-    pub fn tokenizing_character_set(&self) -> Option<CharacterSet> {
-        match self.absent {}
+    /// `AppKit.NSTextContentType.sublocality`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sublocality"))]
+    pub fn sublocality(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSTokenField.tokenizingCharacterSet`.
+    /// `AppKit.NSTextContentType.countryName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "countryName"))]
+    pub fn country_name(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.postalCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "postalCode"))]
+    pub fn postal_code(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.telephoneNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "telephoneNumber"))]
+    pub fn telephone_number(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.emailAddress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "emailAddress"))]
+    pub fn email_address(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.URL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "URL"))]
+    pub fn url(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.creditCardNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardNumber"))]
+    pub fn credit_card_number(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.creditCardName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardName"))]
+    pub fn credit_card_name(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.creditCardGivenName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "tokenizingCharacterSet", set)
+        rydshift_tool::apple(static_property = "creditCardGivenName")
     )]
-    pub fn set_tokenizing_character_set(&self, value: Option<&CharacterSet>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTokenField.defaultTokenizingCharacterSet`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultTokenizingCharacterSet")
-    )]
-    pub fn default_tokenizing_character_set(main: MainThread) -> CharacterSet {
-        main.never()
-    }
-
-    /// `AppKit.NSTokenField.init(labelWithString:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(labelWithString:)"))]
-    pub fn with_label_with_string(main: MainThread, string_value: &str) -> NsTokenField {
-        let _ = string_value;
-        main.never()
-    }
-
-    /// `AppKit.NSTokenField.init(wrappingLabelWithString:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(wrappingLabelWithString:)")
-    )]
-    pub fn with_wrapping_label_with_string(main: MainThread, string_value: &str) -> NsTokenField {
-        let _ = string_value;
-        main.never()
+    pub fn credit_card_given_name(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 }
 
-impl NsTokenField {
-    /// `AppKit.NSTokenField.init(labelWithAttributedString:)`.
+impl NsTextContentType {
+    /// `AppKit.NSTextContentType.creditCardMiddleName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(labelWithAttributedString:)")
+        rydshift_tool::apple(static_property = "creditCardMiddleName")
     )]
-    pub fn with_label_with_attributed_string(
-        main: MainThread,
-        attributed_string_value: &NsAttributedString,
-    ) -> NsTokenField {
-        let _ = attributed_string_value;
-        main.never()
+    pub fn credit_card_middle_name(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// `AppKit.NSTokenField.init(string:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
-    pub fn with_string(main: MainThread, string_value: &str) -> NsTokenField {
-        let _ = string_value;
-        main.never()
+    /// `AppKit.NSTextContentType.creditCardFamilyName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardFamilyName")
+    )]
+    pub fn credit_card_family_name(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// `AppKit.NSTokenField.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsTokenField {
-        let _ = frame_rect;
-        main.never()
+    /// `AppKit.NSTextContentType.creditCardSecurityCode`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardSecurityCode")
+    )]
+    pub fn credit_card_security_code(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// `AppKit.NSTokenField.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTokenField> {
-        let _ = coder;
-        main.never()
+    /// `AppKit.NSTextContentType.creditCardExpiration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardExpiration")
+    )]
+    pub fn credit_card_expiration(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// `AppKit.NSTokenField.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTokenField {
-        main.never()
+    /// `AppKit.NSTextContentType.creditCardExpirationMonth`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardExpirationMonth")
+    )]
+    pub fn credit_card_expiration_month(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.creditCardExpirationYear`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardExpirationYear")
+    )]
+    pub fn credit_card_expiration_year(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.creditCardType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardType"))]
+    pub fn credit_card_type(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.shipmentTrackingNumber`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "shipmentTrackingNumber")
+    )]
+    pub fn shipment_tracking_number(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.flightNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "flightNumber"))]
+    pub fn flight_number(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.dateTime`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dateTime"))]
+    pub fn date_time(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 }
 
-/// `AppKit.NSTokenFieldCell`.
+impl NsTextContentType {
+    /// `AppKit.NSTextContentType.birthdate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdate"))]
+    pub fn birthdate(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.birthdateDay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateDay"))]
+    pub fn birthdate_day(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.birthdateMonth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateMonth"))]
+    pub fn birthdate_month(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.birthdateYear`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateYear"))]
+    pub fn birthdate_year(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSTextCursorAccessoryPlacement`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSTokenFieldCell", main_actor)
+    rydshift_tool::apple(raw = "AppKit.NSTextCursorAccessoryPlacement")
 )]
-pub struct NsTokenFieldCell {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextCursorAccessoryPlacement(pub isize);
+
+impl NsTextCursorAccessoryPlacement {
+    /// `AppKit.NSTextCursorAccessoryPlacement.unspecified`.
+    pub const UNSPECIFIED: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(0);
+
+    /// `AppKit.NSTextCursorAccessoryPlacement.backward`.
+    pub const BACKWARD: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(1);
+
+    /// `AppKit.NSTextCursorAccessoryPlacement.forward`.
+    pub const FORWARD: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(2);
+
+    /// `AppKit.NSTextCursorAccessoryPlacement.invisible`.
+    pub const INVISIBLE: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(3);
+
+    /// `AppKit.NSTextCursorAccessoryPlacement.center`.
+    pub const CENTER: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(4);
+
+    /// `AppKit.NSTextCursorAccessoryPlacement.offscreenLeft`.
+    pub const OFFSCREEN_LEFT: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(5);
+
+    /// `AppKit.NSTextCursorAccessoryPlacement.offscreenTop`.
+    pub const OFFSCREEN_TOP: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(6);
+
+    /// `AppKit.NSTextCursorAccessoryPlacement.offscreenRight`.
+    pub const OFFSCREEN_RIGHT: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(7);
+
+    /// `AppKit.NSTextCursorAccessoryPlacement.offscreenBottom`.
+    pub const OFFSCREEN_BOTTOM: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(8);
 }
 
-impl Clone for NsTokenFieldCell {
+/// `any AppKit.NSTextDelegate`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSTextDelegate"))]
+pub struct AnyNsTextDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsTextDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsTokenFieldCell {
-    /// The value as a `AppKit.NSTextFieldCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_text_field_cell(&self) -> NsTextFieldCell {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSActionCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_action_cell(&self) -> NsActionCell {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_cell(&self) -> NsCell {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSTokenFieldCell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTokenFieldCell> {
-        let _ = object;
-        None
-    }
-
+impl AnyNsTextDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTokenFieldCell) -> bool {
+    pub fn identical(&self, other: &AnyNsTextDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }

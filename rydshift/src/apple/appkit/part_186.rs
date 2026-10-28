@@ -3,224 +3,221 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsGraphicsContext {
-    /// `AppKit.NSGraphicsContext.init(bitmapImageRep:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(bitmapImageRep:)"))]
-    pub fn with_bitmap_image_rep(
-        platform: Platform,
-        bitmap_rep: &NsBitmapImageRep,
-    ) -> Option<NsGraphicsContext> {
-        let _ = bitmap_rep;
+impl NsFont {
+    /// `AppKit.NSFont.isVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVertical"))]
+    pub fn is_vertical(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsFont> {
+        let _ = coder;
         platform.never()
     }
 
-    /// `AppKit.NSGraphicsContext.init(cgContext:flipped:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgContext:flipped:)"))]
-    pub fn with_cg_context_flipped(
-        platform: Platform,
-        graphics_port: &CgContext,
-        initial_flipped_state: bool,
-    ) -> NsGraphicsContext {
-        let _ = (graphics_port, initial_flipped_state);
-        platform.never()
+    /// `AppKit.NSFont.printer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printer"))]
+    pub fn printer(&self) -> NsFont {
+        match self.absent {}
     }
 
-    /// `AppKit.NSGraphicsContext.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> Option<NsGraphicsContext> {
-        platform.never()
+    /// `AppKit.NSFont.screen`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "screen"))]
+    pub fn screen(&self) -> NsFont {
+        match self.absent {}
     }
 
-    /// Sets `AppKit.NSGraphicsContext.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current", set))]
-    pub fn set_current(platform: Platform, value: Option<&NsGraphicsContext>) {
-        let _ = value;
-        platform.never()
+    /// `AppKit.NSFont.screenFont(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "screenFont(with:)"))]
+    pub fn screen_font(&self, rendering_mode: NsFontRenderingMode) -> NsFont {
+        let _ = rendering_mode;
+        match self.absent {}
     }
 
-    /// `AppKit.NSGraphicsContext.currentContextDrawingToScreen()`.
+    /// `AppKit.NSFont.renderingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "renderingMode"))]
+    pub fn rendering_mode(&self) -> NsFontRenderingMode {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.antialiasThresholdChangedNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "currentContextDrawingToScreen()")
+        rydshift_tool::apple(static_property = "antialiasThresholdChangedNotification")
     )]
-    pub fn current_context_drawing_to_screen(platform: Platform) -> bool {
+    pub fn antialias_threshold_changed_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `AppKit.NSGraphicsContext.isDrawingToScreen`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDrawingToScreen"))]
-    pub fn is_drawing_to_screen(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSFont.fontSetChangedNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fontSetChangedNotification")
+    )]
+    pub fn font_set_changed_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `AppKit.NSGraphicsContext.flushGraphics()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "flushGraphics()"))]
-    pub fn flush_graphics(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGraphicsContext.cgContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgContext"))]
-    pub fn cg_context(&self) -> CgContext {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGraphicsContext.isFlipped`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFlipped"))]
-    pub fn is_flipped(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGraphicsContext.shouldAntialias`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldAntialias"))]
-    pub fn should_antialias(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl NsGraphicsContext {
-    /// Sets `AppKit.NSGraphicsContext.shouldAntialias`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldAntialias", set))]
-    pub fn set_should_antialias(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGraphicsContext.imageInterpolation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageInterpolation"))]
-    pub fn image_interpolation(&self) -> NsImageInterpolation {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGraphicsContext.imageInterpolation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageInterpolation", set))]
-    pub fn set_image_interpolation(&self, value: NsImageInterpolation) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGraphicsContext.patternPhase`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "patternPhase"))]
-    pub fn pattern_phase(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGraphicsContext.patternPhase`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "patternPhase", set))]
-    pub fn set_pattern_phase(&self, value: CgPoint) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGraphicsContext.compositingOperation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compositingOperation"))]
-    pub fn compositing_operation(&self) -> NsCompositingOperation {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGraphicsContext.compositingOperation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compositingOperation", set))]
-    pub fn set_compositing_operation(&self, value: NsCompositingOperation) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGraphicsContext.colorRenderingIntent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorRenderingIntent"))]
-    pub fn color_rendering_intent(&self) -> NsColorRenderingIntent {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGraphicsContext.colorRenderingIntent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorRenderingIntent", set))]
-    pub fn set_color_rendering_intent(&self, value: NsColorRenderingIntent) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGraphicsContext.init()`.
+    /// `AppKit.NSFont.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsGraphicsContext {
+    pub fn new(platform: Platform) -> NsFont {
         platform.never()
     }
-}
 
-/// `AppKit.NSGraphicsContext.AttributeKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSGraphicsContext.AttributeKey")
-)]
-pub struct NsGraphicsContextAttributeKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsGraphicsContextAttributeKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSFont.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }
 
-impl NsGraphicsContextAttributeKey {
-    /// `AppKit.NSGraphicsContext.AttributeKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsGraphicsContextAttributeKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSGraphicsContext.AttributeKey.destination`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "destination"))]
-    pub fn destination(platform: Platform) -> NsGraphicsContextAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSGraphicsContext.AttributeKey.representationFormat`.
+impl NsFont {
+    /// `AppKit.NSFont.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "representationFormat")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn representation_format(platform: Platform) -> NsGraphicsContextAttributeKey {
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
 }
 
-/// `AppKit.NSGraphicsContext.RepresentationFormatName`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSGraphicsContext.RepresentationFormatName")
-)]
-pub struct NsGraphicsContextRepresentationFormatName {
+/// `AppKit.NSFontAction`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSFontAction"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsFontAction(pub usize);
+
+impl NsFontAction {
+    /// `AppKit.NSFontAction.noFontChangeAction`.
+    pub const NO_FONT_CHANGE_ACTION: NsFontAction = NsFontAction(0);
+
+    /// `AppKit.NSFontAction.viaPanelFontAction`.
+    pub const VIA_PANEL_FONT_ACTION: NsFontAction = NsFontAction(1);
+
+    /// `AppKit.NSFontAction.addTraitFontAction`.
+    pub const ADD_TRAIT_FONT_ACTION: NsFontAction = NsFontAction(2);
+
+    /// `AppKit.NSFontAction.sizeUpFontAction`.
+    pub const SIZE_UP_FONT_ACTION: NsFontAction = NsFontAction(3);
+
+    /// `AppKit.NSFontAction.sizeDownFontAction`.
+    pub const SIZE_DOWN_FONT_ACTION: NsFontAction = NsFontAction(4);
+
+    /// `AppKit.NSFontAction.heavierFontAction`.
+    pub const HEAVIER_FONT_ACTION: NsFontAction = NsFontAction(5);
+
+    /// `AppKit.NSFontAction.lighterFontAction`.
+    pub const LIGHTER_FONT_ACTION: NsFontAction = NsFontAction(6);
+
+    /// `AppKit.NSFontAction.removeTraitFontAction`.
+    pub const REMOVE_TRAIT_FONT_ACTION: NsFontAction = NsFontAction(7);
+}
+
+/// `AppKit.NSFontAssetRequest`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSFontAssetRequest"))]
+pub struct NsFontAssetRequest {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsGraphicsContextRepresentationFormatName {
+impl Clone for NsFontAssetRequest {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsGraphicsContextRepresentationFormatName {
-    /// `AppKit.NSGraphicsContext.RepresentationFormatName.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(
+impl NsFontAssetRequest {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSFontAssetRequest`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsFontAssetRequest> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsFontAssetRequest) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsFontAssetRequest {
+    /// `AppKit.NSFontAssetRequest.init(fontDescriptors:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(fontDescriptors:options:)")
+    )]
+    pub fn with_font_descriptors_options(
         platform: Platform,
-        raw_value: &str,
-    ) -> NsGraphicsContextRepresentationFormatName {
-        let _ = raw_value;
+        font_descriptors: &[&NsFontDescriptor],
+        options: NsFontAssetRequestOptions,
+    ) -> NsFontAssetRequest {
+        let _ = (font_descriptors, options);
         platform.never()
     }
 
-    /// `AppKit.NSGraphicsContext.RepresentationFormatName.postScript`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "postScript"))]
-    pub fn post_script(platform: Platform) -> NsGraphicsContextRepresentationFormatName {
-        platform.never()
+    /// `AppKit.NSFontAssetRequest.downloadedFontDescriptors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "downloadedFontDescriptors"))]
+    pub fn downloaded_font_descriptors(&self) -> Vec<NsFontDescriptor> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSGraphicsContext.RepresentationFormatName.pdf`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pdf"))]
-    pub fn pdf(platform: Platform) -> NsGraphicsContextRepresentationFormatName {
-        platform.never()
+    /// `AppKit.NSFontAssetRequest.progress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progress"))]
+    pub fn progress(&self) -> Progress {
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSFontAssetRequest.Options`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSFontAssetRequest.Options", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsFontAssetRequestOptions(pub usize);
+
+impl std::ops::BitOr for NsFontAssetRequestOptions {
+    type Output = NsFontAssetRequestOptions;
+
+    fn bitor(self, other: NsFontAssetRequestOptions) -> NsFontAssetRequestOptions {
+        NsFontAssetRequestOptions(self.0 | other.0)
+    }
+}
+
+impl NsFontAssetRequestOptions {
+    /// `AppKit.NSFontAssetRequest.Options.usesStandardUI`.
+    pub const USES_STANDARD_UI: NsFontAssetRequestOptions = NsFontAssetRequestOptions(1);
+}
+
+/// `any AppKit.NSFontChanging`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSFontChanging"))]
+pub struct AnyNsFontChanging {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsFontChanging {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsFontChanging {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsFontChanging) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

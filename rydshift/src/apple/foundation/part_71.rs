@@ -3,182 +3,189 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl HttpCookieStorage {
-    /// `Foundation.HTTPCookieStorage.shared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
-    pub fn shared(platform: Platform) -> HttpCookieStorage {
-        platform.never()
-    }
-
-    /// `Foundation.HTTPCookieStorage.sharedCookieStorage(forGroupContainerIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "sharedCookieStorage(forGroupContainerIdentifier:)")
-    )]
-    pub fn shared_cookie_storage(platform: Platform, identifier: &str) -> HttpCookieStorage {
-        let _ = identifier;
-        platform.never()
-    }
-
-    /// `Foundation.HTTPCookieStorage.cookies`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cookies"))]
-    pub fn cookies(&self) -> Option<Vec<HttpCookie>> {
+impl HttpCookie {
+    /// `Foundation.HTTPCookie.version`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "version"))]
+    pub fn version(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.HTTPCookieStorage.setCookie(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setCookie(_:)"))]
-    pub fn set_cookie(&self, cookie: &HttpCookie) {
-        let _ = cookie;
+    /// `Foundation.HTTPCookie.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.HTTPCookieStorage.deleteCookie(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteCookie(_:)"))]
-    pub fn delete_cookie(&self, cookie: &HttpCookie) {
-        let _ = cookie;
+    /// `Foundation.HTTPCookie.value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value"))]
+    pub fn value(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.HTTPCookieStorage.removeCookies(since:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeCookies(since:)"))]
-    pub fn remove_cookies(&self, date: &Date) {
-        let _ = date;
+    /// `Foundation.HTTPCookie.expiresDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "expiresDate"))]
+    pub fn expires_date(&self) -> Option<Date> {
         match self.absent {}
     }
 
-    /// `Foundation.HTTPCookieStorage.cookies(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cookies(for:)"))]
-    pub fn cookies_for(&self, url: &Url) -> Option<Vec<HttpCookie>> {
-        let _ = url;
+    /// `Foundation.HTTPCookie.isSessionOnly`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSessionOnly"))]
+    pub fn is_session_only(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.HTTPCookieStorage.setCookies(_:for:mainDocumentURL:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setCookies(_:for:mainDocumentURL:)")
-    )]
-    pub fn set_cookies(
-        &self,
-        cookies: &[&HttpCookie],
-        url: Option<&Url>,
-        main_document_url: Option<&Url>,
-    ) {
-        let _ = (cookies, url, main_document_url);
+    /// `Foundation.HTTPCookie.domain`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "domain"))]
+    pub fn domain(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.HTTPCookieStorage.cookieAcceptPolicy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cookieAcceptPolicy"))]
-    pub fn cookie_accept_policy(&self) -> HttpCookieAcceptPolicy {
+    /// `Foundation.HTTPCookie.path`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "path"))]
+    pub fn path(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `Foundation.HTTPCookieStorage.cookieAcceptPolicy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cookieAcceptPolicy", set))]
-    pub fn set_cookie_accept_policy(&self, value: HttpCookieAcceptPolicy) {
-        let _ = value;
+    /// `Foundation.HTTPCookie.isSecure`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecure"))]
+    pub fn is_secure(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.HTTPCookie.isHTTPOnly`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHTTPOnly"))]
+    pub fn is_http_only(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.HTTPCookie.comment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "comment"))]
+    pub fn comment(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
-impl HttpCookieStorage {
-    /// `Foundation.HTTPCookieStorage.sortedCookies(using:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sortedCookies(using:)"))]
-    pub fn sorted_cookies(&self, sort_order: &[&NsSortDescriptor]) -> Vec<HttpCookie> {
-        let _ = sort_order;
+impl HttpCookie {
+    /// `Foundation.HTTPCookie.commentURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "commentURL"))]
+    pub fn comment_url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// `Foundation.HTTPCookieStorage.storeCookies(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "storeCookies(_:for:)"))]
-    pub fn store_cookies(&self, cookies: &[&HttpCookie], task: &UrlSessionTask) {
-        let _ = (cookies, task);
+    /// `Foundation.HTTPCookie.portList`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "portList"))]
+    pub fn port_list(&self) -> Option<Vec<NsNumber>> {
         match self.absent {}
     }
 
-    /// `Foundation.HTTPCookieStorage.init()`.
+    /// `Foundation.HTTPCookie.sameSitePolicy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sameSitePolicy"))]
+    pub fn same_site_policy(&self) -> Option<HttpCookieStringPolicy> {
+        match self.absent {}
+    }
+
+    /// `Foundation.HTTPCookie.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> HttpCookieStorage {
+    pub fn new(platform: Platform) -> HttpCookie {
         platform.never()
     }
 }
 
-/// `Foundation.HTTPCookieStringPolicy`.
+/// `Foundation.HTTPCookie.AcceptPolicy`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "Foundation.HTTPCookieStringPolicy")
+    rydshift_tool::apple(raw = "Foundation.HTTPCookie.AcceptPolicy")
 )]
-pub struct HttpCookieStringPolicy {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HttpCookieAcceptPolicy(pub usize);
+
+impl HttpCookieAcceptPolicy {
+    /// `Foundation.HTTPCookie.AcceptPolicy.always`.
+    pub const ALWAYS: HttpCookieAcceptPolicy = HttpCookieAcceptPolicy(0);
+
+    /// `Foundation.HTTPCookie.AcceptPolicy.never`.
+    pub const NEVER: HttpCookieAcceptPolicy = HttpCookieAcceptPolicy(1);
+
+    /// `Foundation.HTTPCookie.AcceptPolicy.onlyFromMainDocumentDomain`.
+    pub const ONLY_FROM_MAIN_DOCUMENT_DOMAIN: HttpCookieAcceptPolicy = HttpCookieAcceptPolicy(2);
+}
+
+/// `Foundation.HTTPCookiePropertyKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.HTTPCookiePropertyKey")
+)]
+pub struct HttpCookiePropertyKey {
     pub(crate) absent: Absent,
 }
 
-impl Clone for HttpCookieStringPolicy {
+impl Clone for HttpCookiePropertyKey {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl HttpCookieStringPolicy {
-    /// `Foundation.HTTPCookieStringPolicy.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> HttpCookieStringPolicy {
+impl HttpCookiePropertyKey {
+    /// `Foundation.HTTPCookiePropertyKey.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> HttpCookiePropertyKey {
         let _ = raw_value;
         platform.never()
     }
 
-    /// `Foundation.HTTPCookieStringPolicy.sameSiteLax`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sameSiteLax"))]
-    pub fn same_site_lax(platform: Platform) -> HttpCookieStringPolicy {
+    /// `Foundation.HTTPCookiePropertyKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> HttpCookiePropertyKey {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `Foundation.HTTPCookieStringPolicy.sameSiteStrict`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sameSiteStrict"))]
-    pub fn same_site_strict(platform: Platform) -> HttpCookieStringPolicy {
+    /// `Foundation.HTTPCookiePropertyKey.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> HttpCookiePropertyKey {
         platform.never()
     }
-}
 
-/// `Foundation.HTTPURLResponse`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.HTTPURLResponse"))]
-pub struct HttpurlResponse {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for HttpurlResponse {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl HttpurlResponse {
-    /// The value as a `Foundation.URLResponse`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_url_response(&self) -> UrlResponse {
-        match self.absent {}
+    /// `Foundation.HTTPCookiePropertyKey.value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "value"))]
+    pub fn value(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `Foundation.HTTPCookiePropertyKey.originURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "originURL"))]
+    pub fn origin_url(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
     }
 
-    /// The value, where `object` is a `Foundation.HTTPURLResponse`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<HttpurlResponse> {
-        let _ = object;
-        None
+    /// `Foundation.HTTPCookiePropertyKey.version`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "version"))]
+    pub fn version(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &HttpurlResponse) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `Foundation.HTTPCookiePropertyKey.domain`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "domain"))]
+    pub fn domain(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
+    }
+
+    /// `Foundation.HTTPCookiePropertyKey.path`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "path"))]
+    pub fn path(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
+    }
+
+    /// `Foundation.HTTPCookiePropertyKey.secure`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "secure"))]
+    pub fn secure(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
+    }
+
+    /// `Foundation.HTTPCookiePropertyKey.expires`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "expires"))]
+    pub fn expires(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
     }
 }

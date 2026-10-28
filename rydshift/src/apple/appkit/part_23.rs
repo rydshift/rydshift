@@ -3,196 +3,256 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAccessibilityRole {
-    /// `AppKit.NSAccessibility.Role.handle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "handle"))]
-    pub fn handle(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.description(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "description(with:)"))]
-    pub fn description_with(&self, subrole: Option<&NsAccessibilitySubrole>) -> Option<String> {
-        let _ = subrole;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAccessibility.Role.description(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "description(for:)"))]
-    pub fn description_for(platform: Platform, element: &NsObject) -> Option<String> {
-        let _ = element;
-        platform.never()
-    }
-}
-
-/// `AppKit.NSAccessibilityRulerMarkerType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSAccessibilityRulerMarkerType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsAccessibilityRulerMarkerType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unknown"))]
-    Unknown,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "tabStopLeft"))]
-    TabStopLeft,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "tabStopRight"))]
-    TabStopRight,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "tabStopCenter"))]
-    TabStopCenter,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "tabStopDecimal"))]
-    TabStopDecimal,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "indentHead"))]
-    IndentHead,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "indentTail"))]
-    IndentTail,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "indentFirstLine"))]
-    IndentFirstLine,
-}
-
-/// `AppKit.NSAccessibility.RulerMarkerTypeValue`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSAccessibility.RulerMarkerTypeValue")
-)]
-pub struct NsAccessibilityRulerMarkerTypeValue {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsAccessibilityRulerMarkerTypeValue {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsAccessibilityRulerMarkerTypeValue {
-    /// `AppKit.NSAccessibility.RulerMarkerTypeValue.init(rawValue:)`.
+impl NsAccessibilityParameterizedAttribute {
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.init(rawValue:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
     pub fn with_raw_value(
         platform: Platform,
         raw_value: &str,
-    ) -> NsAccessibilityRulerMarkerTypeValue {
+    ) -> NsAccessibilityParameterizedAttribute {
         let _ = raw_value;
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.RulerMarkerTypeValue.leftTabStop`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "leftTabStop"))]
-    pub fn left_tab_stop(platform: Platform) -> NsAccessibilityRulerMarkerTypeValue {
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.lineForIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lineForIndex"))]
+    pub fn line_for_index(platform: Platform) -> NsAccessibilityParameterizedAttribute {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.RulerMarkerTypeValue.rightTabStop`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rightTabStop"))]
-    pub fn right_tab_stop(platform: Platform) -> NsAccessibilityRulerMarkerTypeValue {
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.rangeForLine`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rangeForLine"))]
+    pub fn range_for_line(platform: Platform) -> NsAccessibilityParameterizedAttribute {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.RulerMarkerTypeValue.centerTabStop`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "centerTabStop"))]
-    pub fn center_tab_stop(platform: Platform) -> NsAccessibilityRulerMarkerTypeValue {
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.stringForRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "stringForRange"))]
+    pub fn string_for_range(platform: Platform) -> NsAccessibilityParameterizedAttribute {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.RulerMarkerTypeValue.decimalTabStop`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "decimalTabStop"))]
-    pub fn decimal_tab_stop(platform: Platform) -> NsAccessibilityRulerMarkerTypeValue {
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.rangeForPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rangeForPosition"))]
+    pub fn range_for_position(platform: Platform) -> NsAccessibilityParameterizedAttribute {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.RulerMarkerTypeValue.headIndent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "headIndent"))]
-    pub fn head_indent(platform: Platform) -> NsAccessibilityRulerMarkerTypeValue {
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.rangeForIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rangeForIndex"))]
+    pub fn range_for_index(platform: Platform) -> NsAccessibilityParameterizedAttribute {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.RulerMarkerTypeValue.tailIndent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tailIndent"))]
-    pub fn tail_indent(platform: Platform) -> NsAccessibilityRulerMarkerTypeValue {
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.boundsForRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "boundsForRange"))]
+    pub fn bounds_for_range(platform: Platform) -> NsAccessibilityParameterizedAttribute {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.RulerMarkerTypeValue.firstLineIndent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "firstLineIndent"))]
-    pub fn first_line_indent(platform: Platform) -> NsAccessibilityRulerMarkerTypeValue {
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.rtfForRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rtfForRange"))]
+    pub fn rtf_for_range(platform: Platform) -> NsAccessibilityParameterizedAttribute {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibility.RulerMarkerTypeValue.unknown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unknown"))]
-    pub fn unknown(platform: Platform) -> NsAccessibilityRulerMarkerTypeValue {
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.styleRangeForIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "styleRangeForIndex"))]
+    pub fn style_range_for_index(platform: Platform) -> NsAccessibilityParameterizedAttribute {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.attributedStringForRange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "attributedStringForRange")
+    )]
+    pub fn attributed_string_for_range(
+        platform: Platform,
+    ) -> NsAccessibilityParameterizedAttribute {
         platform.never()
     }
 }
 
-/// `AppKit.NSAccessibility.RulerUnitValue`.
+impl NsAccessibilityParameterizedAttribute {
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.indexForChildUIElementAttribute`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "indexForChildUIElementAttribute",
+            available = "macOS 26.0"
+        )
+    )]
+    pub fn index_for_child_ui_element_attribute(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilityParameterizedAttribute {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.indexForChildUIElementInNavigationOrderAttribute`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "indexForChildUIElementInNavigationOrderAttribute",
+            available = "macOS 26.0"
+        )
+    )]
+    pub fn index_for_child_ui_element_in_navigation_order_attribute(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilityParameterizedAttribute {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.cellForColumnAndRow`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "cellForColumnAndRow")
+    )]
+    pub fn cell_for_column_and_row(platform: Platform) -> NsAccessibilityParameterizedAttribute {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.layoutPointForScreenPoint`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "layoutPointForScreenPoint")
+    )]
+    pub fn layout_point_for_screen_point(
+        platform: Platform,
+    ) -> NsAccessibilityParameterizedAttribute {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.layoutSizeForScreenSize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "layoutSizeForScreenSize")
+    )]
+    pub fn layout_size_for_screen_size(
+        platform: Platform,
+    ) -> NsAccessibilityParameterizedAttribute {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.screenPointForLayoutPoint`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "screenPointForLayoutPoint")
+    )]
+    pub fn screen_point_for_layout_point(
+        platform: Platform,
+    ) -> NsAccessibilityParameterizedAttribute {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.screenSizeForLayoutSize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "screenSizeForLayoutSize")
+    )]
+    pub fn screen_size_for_layout_size(
+        platform: Platform,
+    ) -> NsAccessibilityParameterizedAttribute {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.uiElementsForSearchPredicateParameterizedAttribute`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "uiElementsForSearchPredicateParameterizedAttribute",
+            available = "macOS 26.0"
+        )
+    )]
+    pub fn ui_elements_for_search_predicate_parameterized_attribute(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilityParameterizedAttribute {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.ParameterizedAttribute.resultsForSearchPredicateParameterizedAttribute`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "resultsForSearchPredicateParameterizedAttribute")
+    )]
+    pub fn results_for_search_predicate_parameterized_attribute(
+        platform: Platform,
+    ) -> NsAccessibilityParameterizedAttribute {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSAccessibilityPriorityLevel`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSAccessibility.RulerUnitValue")
+    rydshift_tool::apple(raw = "AppKit.NSAccessibilityPriorityLevel")
 )]
-pub struct NsAccessibilityRulerUnitValue {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsAccessibilityPriorityLevel(pub isize);
+
+impl NsAccessibilityPriorityLevel {
+    /// `AppKit.NSAccessibilityPriorityLevel.low`.
+    pub const LOW: NsAccessibilityPriorityLevel = NsAccessibilityPriorityLevel(10);
+
+    /// `AppKit.NSAccessibilityPriorityLevel.medium`.
+    pub const MEDIUM: NsAccessibilityPriorityLevel = NsAccessibilityPriorityLevel(50);
+
+    /// `AppKit.NSAccessibilityPriorityLevel.high`.
+    pub const HIGH: NsAccessibilityPriorityLevel = NsAccessibilityPriorityLevel(90);
+}
+
+/// `any AppKit.NSAccessibilityProgressIndicator`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSAccessibilityProgressIndicator")
+)]
+pub struct AnyNsAccessibilityProgressIndicator {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsAccessibilityRulerUnitValue {
+impl Clone for AnyNsAccessibilityProgressIndicator {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsAccessibilityRulerUnitValue {
-    /// `AppKit.NSAccessibility.RulerUnitValue.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsAccessibilityRulerUnitValue {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.RulerUnitValue.inches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inches"))]
-    pub fn inches(platform: Platform) -> NsAccessibilityRulerUnitValue {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.RulerUnitValue.centimeters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "centimeters"))]
-    pub fn centimeters(platform: Platform) -> NsAccessibilityRulerUnitValue {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.RulerUnitValue.points`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "points"))]
-    pub fn points(platform: Platform) -> NsAccessibilityRulerUnitValue {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.RulerUnitValue.picas`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "picas"))]
-    pub fn picas(platform: Platform) -> NsAccessibilityRulerUnitValue {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.RulerUnitValue.unknown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unknown"))]
-    pub fn unknown(platform: Platform) -> NsAccessibilityRulerUnitValue {
-        platform.never()
+impl AnyNsAccessibilityProgressIndicator {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsAccessibilityProgressIndicator) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }
 
-/// `AppKit.NSAccessibilitySearchKey`.
+/// `any AppKit.NSAccessibilityProtocol`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSAccessibilitySearchKey")
+    rydshift_tool::apple(protocol = "AppKit.NSAccessibilityProtocol")
 )]
-pub struct NsAccessibilitySearchKey {
+pub struct AnyNsAccessibilityProtocol {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsAccessibilitySearchKey {
+impl Clone for AnyNsAccessibilityProtocol {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsAccessibilityProtocol {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsAccessibilityProtocol) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

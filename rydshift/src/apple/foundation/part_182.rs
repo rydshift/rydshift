@@ -3,206 +3,194 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsNumber {
-    /// `Foundation.NSNumber.init(integerLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(integerLiteral:)"))]
-    pub fn with_integer_literal(platform: Platform, value: isize) -> NsNumber {
+impl NsMutableUrlRequest {
+    /// `Foundation.NSMutableURLRequest.attribution`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attribution"))]
+    pub fn attribution(&self) -> NsurlRequestAttribution {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.attribution`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attribution", set))]
+    pub fn set_attribution(&self, value: NsurlRequestAttribution) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.requiresDNSSECValidation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresDNSSECValidation"))]
+    pub fn requires_dnssec_validation(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.requiresDNSSECValidation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "requiresDNSSECValidation", set)
+    )]
+    pub fn set_requires_dnssec_validation(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.allowsPersistentDNS`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsPersistentDNS"))]
+    pub fn allows_persistent_dns(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.allowsPersistentDNS`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsPersistentDNS", set))]
+    pub fn set_allows_persistent_dns(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.cookiePartitionIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "cookiePartitionIdentifier",
+            available = "macOS 15.2, iOS 18.2, macCatalyst 18.2"
+        )
+    )]
+    pub fn cookie_partition_identifier(
+        &self,
+        since: SinceMacos15_2Ios18_2Catalyst18_2,
+    ) -> Option<String> {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.cookiePartitionIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "cookiePartitionIdentifier",
+            set,
+            available = "macOS 15.2, iOS 18.2, macCatalyst 18.2"
+        )
+    )]
+    pub fn set_cookie_partition_identifier(
+        &self,
+        since: SinceMacos15_2Ios18_2Catalyst18_2,
+        value: Option<&str>,
+    ) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.httpMethod`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpMethod"))]
+    pub fn http_method(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.httpMethod`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpMethod", set))]
+    pub fn set_http_method(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsMutableUrlRequest {
+    /// `Foundation.NSMutableURLRequest.setValue(_:forHTTPHeaderField:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setValue(_:forHTTPHeaderField:)")
+    )]
+    pub fn set_value(&self, value: Option<&str>, field: &str) {
+        let _ = (value, field);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.addValue(_:forHTTPHeaderField:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addValue(_:forHTTPHeaderField:)")
+    )]
+    pub fn add_value(&self, value: &str, field: &str) {
+        let _ = (value, field);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.httpBody`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBody"))]
+    pub fn http_body(&self) -> Option<Vec<u8>> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.httpBody`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBody", set))]
+    pub fn set_http_body(&self, value: Option<&[u8]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.httpBodyStream`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBodyStream"))]
+    pub fn http_body_stream(&self) -> Option<InputStream> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.httpBodyStream`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBodyStream", set))]
+    pub fn set_http_body_stream(&self, value: Option<&InputStream>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.httpShouldHandleCookies`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpShouldHandleCookies"))]
+    pub fn http_should_handle_cookies(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.httpShouldHandleCookies`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "httpShouldHandleCookies", set)
+    )]
+    pub fn set_http_should_handle_cookies(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.init(url:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(url:)"))]
+    pub fn with_url(platform: Platform, url: &Url) -> NsMutableUrlRequest {
+        let _ = url;
         platform.never()
     }
 
-    /// `Foundation.NSNumber.init(floatLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(floatLiteral:)"))]
-    pub fn with_float_literal(platform: Platform, value: f64) -> NsNumber {
-        let _ = value;
+    /// `Foundation.NSMutableURLRequest.init(url:cachePolicy:timeoutInterval:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(url:cachePolicy:timeoutInterval:)")
+    )]
+    pub fn with_url_cache_policy_timeout_interval(
+        platform: Platform,
+        url: &Url,
+        cache_policy: NsurlRequestCachePolicy,
+        timeout_interval: f64,
+    ) -> NsMutableUrlRequest {
+        let _ = (url, cache_policy, timeout_interval);
         platform.never()
     }
+}
 
-    /// `Foundation.NSNumber.init(booleanLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(booleanLiteral:)"))]
-    pub fn with_boolean_literal(platform: Platform, value: bool) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(coder:)`.
+impl NsMutableUrlRequest {
+    /// `Foundation.NSMutableURLRequest.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsNumber> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsMutableUrlRequest> {
         let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_u8(platform: Platform, value: u8) -> NsNumber {
-        let _ = value;
+    /// `Foundation.NSMutableURLRequest.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsMutableUrlRequest {
         platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_i16(platform: Platform, value: i16) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_u16(platform: Platform, value: u16) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_i32(platform: Platform, value: i32) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_u32(platform: Platform, value: u32) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_i64(platform: Platform, value: i64) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-}
-
-impl NsNumber {
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_u64(platform: Platform, value: u64) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_f32(platform: Platform, value: f32) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_f64(platform: Platform, value: f64) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_bool(platform: Platform, value: bool) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_isize(platform: Platform, value: isize) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.uint8Value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uint8Value"))]
-    pub fn uint8_value(&self) -> u8 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSNumber.int16Value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "int16Value"))]
-    pub fn int16_value(&self) -> i16 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSNumber.uint16Value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uint16Value"))]
-    pub fn uint16_value(&self) -> u16 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSNumber.int32Value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "int32Value"))]
-    pub fn int32_value(&self) -> i32 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSNumber.uint32Value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uint32Value"))]
-    pub fn uint32_value(&self) -> u32 {
-        match self.absent {}
-    }
-}
-
-impl NsNumber {
-    /// `Foundation.NSNumber.int64Value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "int64Value"))]
-    pub fn int64_value(&self) -> i64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSNumber.uint64Value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uint64Value"))]
-    pub fn uint64_value(&self) -> u64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSNumber.floatValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue"))]
-    pub fn float_value(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSNumber.doubleValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue"))]
-    pub fn double_value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSNumber.boolValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boolValue"))]
-    pub fn bool_value(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSNumber.intValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue"))]
-    pub fn int_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSNumber.stringValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stringValue"))]
-    pub fn string_value(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSNumber.compare(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:)"))]
-    pub fn compare(&self, other_number: &NsNumber) -> ComparisonResult {
-        let _ = other_number;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSNumber.isEqual(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
-    pub fn is_equal(&self, number: &NsNumber) -> bool {
-        let _ = number;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSNumber.description(withLocale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "description(withLocale:)"))]
-    pub fn description(&self, locale: Option<&NsObject>) -> String {
-        let _ = locale;
-        match self.absent {}
     }
 }

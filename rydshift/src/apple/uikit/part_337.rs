@@ -3,217 +3,187 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextContentType {
-    /// `UIKit.UITextContentType.creditCardExpiration`.
+impl UiShape {
+    /// `UIKit.UIShape.rect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rect"))]
+    pub fn rect(platform: Platform) -> UiShape {
+        platform.never()
+    }
+
+    /// `UIKit.UIShape.capsule`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "capsule"))]
+    pub fn capsule(platform: Platform) -> UiShape {
+        platform.never()
+    }
+
+    /// `UIKit.UIShape.circle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "circle"))]
+    pub fn circle(platform: Platform) -> UiShape {
+        platform.never()
+    }
+
+    /// `UIKit.UIShape.rect(cornerRadius:cornerCurve:maskedCorners:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "creditCardExpiration")
+        rydshift_tool::apple(static_method = "rect(cornerRadius:cornerCurve:maskedCorners:)")
     )]
-    pub fn credit_card_expiration(platform: Platform) -> UiTextContentType {
+    pub fn rect_corner_radius_corner_curve_masked_corners(
+        platform: Platform,
+        corner_radius: f64,
+        corner_curve: UiCornerCurve,
+        masked_corners: UiRectCorner,
+    ) -> UiShape {
+        let _ = (corner_radius, corner_curve, masked_corners);
         platform.never()
     }
 
-    /// `UIKit.UITextContentType.creditCardExpirationMonth`.
+    /// `UIKit.UIShape.fixedRect(_:cornerRadius:cornerCurve:maskedCorners:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "creditCardExpirationMonth")
+        rydshift_tool::apple(
+            static_method = "fixedRect(_:cornerRadius:cornerCurve:maskedCorners:)"
+        )
     )]
-    pub fn credit_card_expiration_month(platform: Platform) -> UiTextContentType {
+    pub fn fixed_rect(
+        platform: Platform,
+        rect: CgRect,
+        corner_radius: f64,
+        corner_curve: UiCornerCurve,
+        masked_corners: UiRectCorner,
+    ) -> UiShape {
+        let _ = (rect, corner_radius, corner_curve, masked_corners);
         platform.never()
     }
 
-    /// `UIKit.UITextContentType.creditCardExpirationYear`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "creditCardExpirationYear")
-    )]
-    pub fn credit_card_expiration_year(platform: Platform) -> UiTextContentType {
+    /// `UIKit.UIShape.path(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "path(_:)"))]
+    pub fn path(platform: Platform, path: &UiBezierPath) -> UiShape {
+        let _ = path;
         platform.never()
     }
 
-    /// `UIKit.UITextContentType.creditCardType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardType"))]
-    pub fn credit_card_type(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// `UIKit.UIShape.inset(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inset(by:)"))]
+    pub fn inset_by_ui_edge_insets(&self, insets: UiEdgeInsets) -> UiShape {
+        let _ = insets;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.cellularEID`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cellularEID"))]
-    pub fn cellular_eid(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// `UIKit.UIShape.inset(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inset(by:)"))]
+    pub fn inset_by_f64(&self, amount: f64) -> UiShape {
+        let _ = amount;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.cellularIMEI`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cellularIMEI"))]
-    pub fn cellular_imei(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// `UIKit.UIShape.resolve(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resolve(in:)"))]
+    pub fn resolve(&self, context: &UiShapeResolutionContext) -> UiShapeResolved {
+        let _ = context;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIShape.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
     }
 }
 
-/// `UIKit.UITextCursorDropPositionAnimator`.
+impl UiShape {
+    /// `UIKit.UIShape.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIShape.ResolutionContext`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextCursorDropPositionAnimator", main_actor)
+    rydshift_tool::apple(structure = "UIKit.UIShape.ResolutionContext")
 )]
-pub struct UiTextCursorDropPositionAnimator {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextCursorDropPositionAnimator {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextCursorDropPositionAnimator {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UITextCursorDropPositionAnimator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextCursorDropPositionAnimator> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextCursorDropPositionAnimator) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTextCursorDropPositionAnimator {
-    /// `UIKit.UITextCursorDropPositionAnimator.setCursorVisible(_:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setCursorVisible(_:animated:)")
-    )]
-    pub fn set_cursor_visible(&self, visible: bool, animated: bool) {
-        let _ = (visible, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextCursorDropPositionAnimator.placeCursor(at:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "placeCursor(at:animated:)"))]
-    pub fn place_cursor(&self, position: Option<&UiTextPosition>, animated: bool) {
-        let _ = (position, animated);
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UITextDirection`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UITextDirection"))]
-pub struct UiTextDirection {
+pub struct UiShapeResolutionContext {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiTextDirection {
+impl Clone for UiShapeResolutionContext {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiTextDirection {
-    /// `UIKit.UITextDirection.storage(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "storage(_:)"))]
-    pub fn storage(platform: Platform, direction: UiTextStorageDirection) -> UiTextDirection {
-        let _ = direction;
-        platform.never()
+impl UiShapeResolutionContext {
+    /// `UIKit.UIShape.ResolutionContext.contentShape`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentShape"))]
+    pub fn content_shape(&self) -> UiShapeResolved {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextDirection.layout(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "layout(_:)"))]
-    pub fn layout(platform: Platform, direction: UiTextLayoutDirection) -> UiTextDirection {
-        let _ = direction;
-        platform.never()
-    }
-
-    /// `UIKit.UITextDirection.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: isize) -> UiTextDirection {
-        let _ = raw_value;
-        platform.never()
+    /// Sets `UIKit.UIShape.ResolutionContext.contentShape`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentShape", set))]
+    pub fn set_content_shape(&mut self, value: &UiShapeResolved) {
+        let _ = value;
+        match self.absent {}
     }
 }
 
-/// `UIKit.UITextDragOptions`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UITextDragOptions"))]
-pub struct UiTextDragOptions {
+/// `UIKit.UIShape.Resolved`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UIShape.Resolved"))]
+pub struct UiShapeResolved {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiTextDragOptions {
+impl Clone for UiShapeResolved {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiTextDragOptions {
-    /// `UIKit.UITextDragOptions.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: isize) -> UiTextDragOptions {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `UIKit.UITextDragOptions.stripTextColorFromPreviews`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "stripTextColorFromPreviews")
-    )]
-    pub fn strip_text_color_from_previews(platform: Platform) -> UiTextDragOptions {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITextDragPreviewRenderer`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextDragPreviewRenderer", main_actor)
-)]
-pub struct UiTextDragPreviewRenderer {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextDragPreviewRenderer {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextDragPreviewRenderer {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl UiShapeResolved {
+    /// `UIKit.UIShape.Resolved.shape`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shape"))]
+    pub fn shape(&self) -> UiShape {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITextDragPreviewRenderer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextDragPreviewRenderer> {
-        let _ = object;
-        None
+    /// `UIKit.UIShape.Resolved.boundingRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boundingRect"))]
+    pub fn bounding_rect(&self) -> CgRect {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextDragPreviewRenderer) -> bool {
-        let _ = other;
+    /// `UIKit.UIShape.Resolved.path`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "path"))]
+    pub fn path(&self) -> UiBezierPath {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIShape.Resolved.inset(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inset(by:)"))]
+    pub fn inset_by_ui_edge_insets(&self, insets: UiEdgeInsets) -> UiShapeResolved {
+        let _ = insets;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIShape.Resolved.inset(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inset(by:)"))]
+    pub fn inset_by_f64(&self, amount: f64) -> UiShapeResolved {
+        let _ = amount;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIShape.Resolved.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIShape.Resolved.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
         match self.absent {}
     }
 }

@@ -3,250 +3,198 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTableView {
-    /// `AppKit.NSTableView.textView(_:candidates:forSelectedRange:)`.
+impl NsSplitView {
+    /// `AppKit.NSSplitView.isSubviewCollapsed(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isSubviewCollapsed(_:)"))]
+    pub fn is_subview_collapsed(&self, subview: &NsView) -> bool {
+        let _ = subview;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitView.minPossiblePositionOfDivider(at:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "textView(_:candidates:forSelectedRange:)")
+        rydshift_tool::apple(method = "minPossiblePositionOfDivider(at:)")
     )]
-    pub fn text_view_candidates_for_selected_range(
+    pub fn min_possible_position_of_divider(&self, divider_index: isize) -> f64 {
+        let _ = divider_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitView.maxPossiblePositionOfDivider(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "maxPossiblePositionOfDivider(at:)")
+    )]
+    pub fn max_possible_position_of_divider(&self, divider_index: isize) -> f64 {
+        let _ = divider_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitView.setPosition(_:ofDividerAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setPosition(_:ofDividerAt:)"))]
+    pub fn set_position(&self, position: f64, divider_index: isize) {
+        let _ = (position, divider_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitView.holdingPriorityForSubview(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "holdingPriorityForSubview(at:)")
+    )]
+    pub fn holding_priority_for_subview(&self, subview_index: isize) -> NsLayoutConstraintPriority {
+        let _ = subview_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitView.setHoldingPriority(_:forSubviewAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setHoldingPriority(_:forSubviewAt:)")
+    )]
+    pub fn set_holding_priority(
         &self,
-        text_view: &NsTextView,
-        candidates: &[&NsTextCheckingResult],
-        selected_range: NsRange,
-    ) -> Vec<NsTextCheckingResult> {
-        let _ = (text_view, candidates, selected_range);
+        priority: &NsLayoutConstraintPriority,
+        subview_index: isize,
+    ) {
+        let _ = (priority, subview_index);
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:shouldSelectCandidateAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textView(_:shouldSelectCandidateAt:)")
-    )]
-    pub fn text_view_should_select_candidate_at(
-        &self,
-        text_view: &NsTextView,
-        index: isize,
-    ) -> bool {
-        let _ = (text_view, index);
+    /// `AppKit.NSSplitView.arrangesAllSubviews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrangesAllSubviews"))]
+    pub fn arranges_all_subviews(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textViewWritingToolsWillBegin(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textViewWritingToolsWillBegin(_:)")
-    )]
-    pub fn text_view_writing_tools_will_begin(&self, text_view: &NsTextView) {
-        let _ = text_view;
+    /// Sets `AppKit.NSSplitView.arrangesAllSubviews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrangesAllSubviews", set))]
+    pub fn set_arranges_all_subviews(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textViewWritingToolsDidEnd(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textViewWritingToolsDidEnd(_:)")
-    )]
-    pub fn text_view_writing_tools_did_end(&self, text_view: &NsTextView) {
-        let _ = text_view;
+    /// `AppKit.NSSplitView.arrangedSubviews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrangedSubviews"))]
+    pub fn arranged_subviews(&self) -> Vec<NsView> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.textView(_:writingToolsIgnoredRangesInEnclosingRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textView(_:writingToolsIgnoredRangesInEnclosingRange:)")
-    )]
-    pub fn text_view_writing_tools_ignored_ranges_in_enclosing_range(
-        &self,
-        text_view: &NsTextView,
-        enclosing_range: NsRange,
-    ) -> Vec<NsValue> {
-        let _ = (text_view, enclosing_range);
+    /// `AppKit.NSSplitView.addArrangedSubview(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addArrangedSubview(_:)"))]
+    pub fn add_arranged_subview(&self, view: &NsView) {
+        let _ = view;
         match self.absent {}
     }
 }
 
-/// `AppKit.NSTableView.AnimationOptions`.
+impl NsSplitView {
+    /// `AppKit.NSSplitView.insertArrangedSubview(_:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertArrangedSubview(_:at:)")
+    )]
+    pub fn insert_arranged_subview(&self, view: &NsView, index: isize) {
+        let _ = (view, index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitView.removeArrangedSubview(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeArrangedSubview(_:)"))]
+    pub fn remove_arranged_subview(&self, view: &NsView) {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitView.willResizeSubviewsNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willResizeSubviewsNotification")
+    )]
+    pub fn will_resize_subviews_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSSplitView.didResizeSubviewsNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didResizeSubviewsNotification")
+    )]
+    pub fn did_resize_subviews_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSSplitView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsSplitView {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSSplitView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsSplitView> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSSplitView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsSplitView {
+        main.never()
+    }
+}
+
+/// `AppKit.NSSplitViewController`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSTableView.AnimationOptions")
+    rydshift_tool::apple(class = "AppKit.NSSplitViewController", main_actor)
 )]
-pub struct NsTableViewAnimationOptions {
+pub struct NsSplitViewController {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsTableViewAnimationOptions {
+impl Clone for NsSplitViewController {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsTableViewAnimationOptions {
-    /// `AppKit.NSTableView.AnimationOptions.effectFade`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "effectFade", main_actor)
-    )]
-    pub fn effect_fade(main: MainThread) -> NsTableViewAnimationOptions {
-        main.never()
-    }
-
-    /// `AppKit.NSTableView.AnimationOptions.effectGap`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "effectGap", main_actor)
-    )]
-    pub fn effect_gap(main: MainThread) -> NsTableViewAnimationOptions {
-        main.never()
-    }
-
-    /// `AppKit.NSTableView.AnimationOptions.slideUp`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "slideUp", main_actor)
-    )]
-    pub fn slide_up(main: MainThread) -> NsTableViewAnimationOptions {
-        main.never()
-    }
-
-    /// `AppKit.NSTableView.AnimationOptions.slideDown`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "slideDown", main_actor)
-    )]
-    pub fn slide_down(main: MainThread) -> NsTableViewAnimationOptions {
-        main.never()
-    }
-
-    /// `AppKit.NSTableView.AnimationOptions.slideLeft`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "slideLeft", main_actor)
-    )]
-    pub fn slide_left(main: MainThread) -> NsTableViewAnimationOptions {
-        main.never()
-    }
-
-    /// `AppKit.NSTableView.AnimationOptions.slideRight`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "slideRight", main_actor)
-    )]
-    pub fn slide_right(main: MainThread) -> NsTableViewAnimationOptions {
-        main.never()
-    }
-}
-
-/// `AppKit.NSTableView.ColumnAutoresizingStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSTableView.ColumnAutoresizingStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsTableViewColumnAutoresizingStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "noColumnAutoresizing"))]
-    NoColumnAutoresizing,
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(case = "uniformColumnAutoresizingStyle")
-    )]
-    UniformColumnAutoresizingStyle,
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(case = "sequentialColumnAutoresizingStyle")
-    )]
-    SequentialColumnAutoresizingStyle,
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(case = "reverseSequentialColumnAutoresizingStyle")
-    )]
-    ReverseSequentialColumnAutoresizingStyle,
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(case = "lastColumnOnlyAutoresizingStyle")
-    )]
-    LastColumnOnlyAutoresizingStyle,
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(case = "firstColumnOnlyAutoresizingStyle")
-    )]
-    FirstColumnOnlyAutoresizingStyle,
-}
-
-/// `AppKit.NSTableView.DraggingDestinationFeedbackStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSTableView.DraggingDestinationFeedbackStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsTableViewDraggingDestinationFeedbackStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "regular"))]
-    Regular,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sourceList"))]
-    SourceList,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "gap"))]
-    Gap,
-}
-
-/// `AppKit.NSTableView.DropOperation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSTableView.DropOperation")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsTableViewDropOperation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "on"))]
-    On,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "above"))]
-    Above,
-}
-
-/// `AppKit.NSTableView.GridLineStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSTableView.GridLineStyle")
-)]
-pub struct NsTableViewGridLineStyle {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTableViewGridLineStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl NsSplitViewController {
+    /// The value as a `AppKit.NSViewController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view_controller(&self) -> NsViewController {
         match self.absent {}
     }
-}
 
-impl NsTableViewGridLineStyle {
-    /// `AppKit.NSTableView.GridLineStyle.solidVerticalGridLineMask`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "solidVerticalGridLineMask", main_actor)
-    )]
-    pub fn solid_vertical_grid_line_mask(main: MainThread) -> NsTableViewGridLineStyle {
-        main.never()
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
+        match self.absent {}
     }
 
-    /// `AppKit.NSTableView.GridLineStyle.solidHorizontalGridLineMask`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "solidHorizontalGridLineMask", main_actor)
-    )]
-    pub fn solid_horizontal_grid_line_mask(main: MainThread) -> NsTableViewGridLineStyle {
-        main.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `AppKit.NSTableView.GridLineStyle.dashedHorizontalGridLineMask`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "dashedHorizontalGridLineMask", main_actor)
-    )]
-    pub fn dashed_horizontal_grid_line_mask(main: MainThread) -> NsTableViewGridLineStyle {
-        main.never()
+    /// The value, where `object` is a `AppKit.NSSplitViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsSplitViewController> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsSplitViewController) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

@@ -62,7 +62,7 @@ impl UiNavigationBarAppearance {
         rydshift,
         rydshift_tool::apple(property = "titlePositionAdjustment", set)
     )]
-    pub fn set_title_position_adjustment(&self, value: &UiOffset) {
+    pub fn set_title_position_adjustment(&self, value: UiOffset) {
         let _ = value;
         match self.absent {}
     }
@@ -171,19 +171,43 @@ impl UiNavigationBarAppearance {
     }
 }
 
-/// `UIKit.UINavigationBar.NSToolbarSection`.
+/// `any UIKit.UINavigationBarDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UINavigationBar.NSToolbarSection")
+    rydshift_tool::apple(protocol = "UIKit.UINavigationBarDelegate", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiNavigationBarNsToolbarSection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sidebar"))]
-    Sidebar,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "supplementary"))]
-    Supplementary,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "content"))]
-    Content,
+pub struct AnyUiNavigationBarDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiNavigationBarDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiNavigationBarDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiNavigationBarDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiNavigationBarDelegate {
+    /// An object that conforms to `UIKit.UINavigationBarDelegate` by `value`'s impl of `UiNavigationBarDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiNavigationBarDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiNavigationBarDelegate {
+        let _ = value;
+        main.never()
+    }
 }

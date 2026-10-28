@@ -3,145 +3,60 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCollectionViewGridLayout {
-    /// `AppKit.NSCollectionViewGridLayout.margins`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "margins"))]
-    pub fn margins(&self) -> NsEdgeInsets {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCollectionViewGridLayout.margins`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "margins", set))]
-    pub fn set_margins(&self, value: NsEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewGridLayout.minimumInteritemSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumInteritemSpacing"))]
-    pub fn minimum_interitem_spacing(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCollectionViewGridLayout.minimumInteritemSpacing`.
+impl NsCollectionLayoutEdgeSpacing {
+    /// `AppKit.NSCollectionLayoutEdgeSpacing.init(leading:top:trailing:bottom:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "minimumInteritemSpacing", set)
+        rydshift_tool::apple(init = "init(leading:top:trailing:bottom:)")
     )]
-    pub fn set_minimum_interitem_spacing(&self, value: f64) {
-        let _ = value;
+    pub fn with_leading_top_trailing_bottom(
+        main: MainThread,
+        leading: Option<&NsCollectionLayoutSpacing>,
+        top: Option<&NsCollectionLayoutSpacing>,
+        trailing: Option<&NsCollectionLayoutSpacing>,
+        bottom: Option<&NsCollectionLayoutSpacing>,
+    ) -> NsCollectionLayoutEdgeSpacing {
+        let _ = (leading, top, trailing, bottom);
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionLayoutEdgeSpacing.leading`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leading"))]
+    pub fn leading(&self) -> Option<NsCollectionLayoutSpacing> {
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionViewGridLayout.minimumLineSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumLineSpacing"))]
-    pub fn minimum_line_spacing(&self) -> f64 {
+    /// `AppKit.NSCollectionLayoutEdgeSpacing.top`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "top"))]
+    pub fn top(&self) -> Option<NsCollectionLayoutSpacing> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCollectionViewGridLayout.minimumLineSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumLineSpacing", set))]
-    pub fn set_minimum_line_spacing(&self, value: f64) {
-        let _ = value;
+    /// `AppKit.NSCollectionLayoutEdgeSpacing.trailing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailing"))]
+    pub fn trailing(&self) -> Option<NsCollectionLayoutSpacing> {
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionViewGridLayout.maximumNumberOfRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumNumberOfRows"))]
-    pub fn maximum_number_of_rows(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCollectionViewGridLayout.maximumNumberOfRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumNumberOfRows", set))]
-    pub fn set_maximum_number_of_rows(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewGridLayout.maximumNumberOfColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumNumberOfColumns"))]
-    pub fn maximum_number_of_columns(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCollectionViewGridLayout.maximumNumberOfColumns`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "maximumNumberOfColumns", set)
-    )]
-    pub fn set_maximum_number_of_columns(&self, value: isize) {
-        let _ = value;
+    /// `AppKit.NSCollectionLayoutEdgeSpacing.bottom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottom"))]
+    pub fn bottom(&self) -> Option<NsCollectionLayoutSpacing> {
         match self.absent {}
     }
 }
 
-impl NsCollectionViewGridLayout {
-    /// `AppKit.NSCollectionViewGridLayout.minimumItemSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumItemSize"))]
-    pub fn minimum_item_size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCollectionViewGridLayout.minimumItemSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumItemSize", set))]
-    pub fn set_minimum_item_size(&self, value: CgSize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewGridLayout.maximumItemSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumItemSize"))]
-    pub fn maximum_item_size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCollectionViewGridLayout.maximumItemSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumItemSize", set))]
-    pub fn set_maximum_item_size(&self, value: CgSize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewGridLayout.backgroundColors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColors"))]
-    pub fn background_colors(&self) -> Option<Vec<NsColor>> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCollectionViewGridLayout.backgroundColors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColors", set))]
-    pub fn set_background_colors(&self, value: Option<&[&NsColor]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewGridLayout.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsCollectionViewGridLayout> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionViewGridLayout.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsCollectionViewGridLayout {
-        main.never()
-    }
-}
-
-/// `AppKit.NSCollectionViewItem`.
+/// `any AppKit.NSCollectionLayoutEnvironment`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSCollectionViewItem", main_actor)
+    rydshift_tool::apple(protocol = "AppKit.NSCollectionLayoutEnvironment", main_actor)
 )]
-pub struct NsCollectionViewItem {
+pub struct AnyNsCollectionLayoutEnvironment {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for NsCollectionViewItem {
+impl Clone for AnyNsCollectionLayoutEnvironment {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -149,16 +64,38 @@ impl Clone for NsCollectionViewItem {
     }
 }
 
-impl NsCollectionViewItem {
-    /// The value as a `AppKit.NSViewController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view_controller(&self) -> NsViewController {
+impl AnyNsCollectionLayoutEnvironment {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsCollectionLayoutEnvironment) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
+/// `AppKit.NSCollectionLayoutGroup`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSCollectionLayoutGroup", main_actor)
+)]
+pub struct NsCollectionLayoutGroup {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsCollectionLayoutGroup {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsCollectionLayoutGroup {
+    /// The value as a `AppKit.NSCollectionLayoutItem`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+    pub fn as_ns_collection_layout_item(&self) -> NsCollectionLayoutItem {
         match self.absent {}
     }
 
@@ -168,17 +105,115 @@ impl NsCollectionViewItem {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSCollectionViewItem`.
+    /// The value, where `object` is a `AppKit.NSCollectionLayoutGroup`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCollectionViewItem> {
+    pub fn downcast(object: &NsObject) -> Option<NsCollectionLayoutGroup> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCollectionViewItem) -> bool {
+    pub fn identical(&self, other: &NsCollectionLayoutGroup) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsCollectionLayoutGroup {
+    /// `AppKit.NSCollectionLayoutGroup.horizontal(layoutSize:subitem:count:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "horizontal(layoutSize:subitem:count:)")
+    )]
+    pub fn horizontal_layout_size_subitem_count(
+        main: MainThread,
+        layout_size: &NsCollectionLayoutSize,
+        subitem: &NsCollectionLayoutItem,
+        count: isize,
+    ) -> NsCollectionLayoutGroup {
+        let _ = (layout_size, subitem, count);
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionLayoutGroup.horizontal(layoutSize:subitems:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "horizontal(layoutSize:subitems:)")
+    )]
+    pub fn horizontal_layout_size_subitems(
+        main: MainThread,
+        layout_size: &NsCollectionLayoutSize,
+        subitems: &[&NsCollectionLayoutItem],
+    ) -> NsCollectionLayoutGroup {
+        let _ = (layout_size, subitems);
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionLayoutGroup.vertical(layoutSize:subitem:count:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "vertical(layoutSize:subitem:count:)")
+    )]
+    pub fn vertical_layout_size_subitem_count(
+        main: MainThread,
+        layout_size: &NsCollectionLayoutSize,
+        subitem: &NsCollectionLayoutItem,
+        count: isize,
+    ) -> NsCollectionLayoutGroup {
+        let _ = (layout_size, subitem, count);
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionLayoutGroup.vertical(layoutSize:subitems:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "vertical(layoutSize:subitems:)")
+    )]
+    pub fn vertical_layout_size_subitems(
+        main: MainThread,
+        layout_size: &NsCollectionLayoutSize,
+        subitems: &[&NsCollectionLayoutItem],
+    ) -> NsCollectionLayoutGroup {
+        let _ = (layout_size, subitems);
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionLayoutGroup.supplementaryItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supplementaryItems"))]
+    pub fn supplementary_items(&self) -> Vec<NsCollectionLayoutSupplementaryItem> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCollectionLayoutGroup.supplementaryItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supplementaryItems", set))]
+    pub fn set_supplementary_items(&self, value: &[&NsCollectionLayoutSupplementaryItem]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionLayoutGroup.interItemSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interItemSpacing"))]
+    pub fn inter_item_spacing(&self) -> Option<NsCollectionLayoutSpacing> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCollectionLayoutGroup.interItemSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interItemSpacing", set))]
+    pub fn set_inter_item_spacing(&self, value: Option<&NsCollectionLayoutSpacing>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionLayoutGroup.subitems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subitems"))]
+    pub fn subitems(&self) -> Vec<NsCollectionLayoutItem> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionLayoutGroup.visualDescription()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "visualDescription()"))]
+    pub fn visual_description(&self) -> String {
         match self.absent {}
     }
 }

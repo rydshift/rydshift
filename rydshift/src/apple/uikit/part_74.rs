@@ -3,224 +3,212 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiBarItem {
-    /// `UIKit.UIBarItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiBarItem {
+impl UiAttachmentBehavior {
+    /// `UIKit.UIAttachmentBehavior.init(item:attachedToAnchor:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(item:attachedToAnchor:)"))]
+    pub fn with_item_attached_to_anchor(
+        main: MainThread,
+        item: &AnyUiDynamicItem,
+        point: CgPoint,
+    ) -> UiAttachmentBehavior {
+        let _ = (item, point);
         main.never()
     }
 
-    /// `UIKit.UIBarItem.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiBarItem> {
-        let _ = coder;
+    /// `UIKit.UIAttachmentBehavior.init(item:offsetFromCenter:attachedToAnchor:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(item:offsetFromCenter:attachedToAnchor:)")
+    )]
+    pub fn with_item_offset_from_center_attached_to_anchor(
+        main: MainThread,
+        item: &AnyUiDynamicItem,
+        offset: UiOffset,
+        point: CgPoint,
+    ) -> UiAttachmentBehavior {
+        let _ = (item, offset, point);
         main.never()
     }
 
-    /// `UIKit.UIBarItem.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarItem.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarItem.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarItem.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarItem.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarItem.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarItem.landscapeImagePhone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "landscapeImagePhone"))]
-    pub fn landscape_image_phone(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarItem.landscapeImagePhone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "landscapeImagePhone", set))]
-    pub fn set_landscape_image_phone(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiBarItem {
-    /// `UIKit.UIBarItem.largeContentSizeImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "largeContentSizeImage"))]
-    pub fn large_content_size_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarItem.largeContentSizeImage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "largeContentSizeImage", set)
-    )]
-    pub fn set_large_content_size_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarItem.imageInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageInsets"))]
-    pub fn image_insets(&self) -> UiEdgeInsets {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarItem.imageInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageInsets", set))]
-    pub fn set_image_insets(&self, value: &UiEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarItem.landscapeImagePhoneInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "landscapeImagePhoneInsets"))]
-    pub fn landscape_image_phone_insets(&self) -> UiEdgeInsets {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarItem.landscapeImagePhoneInsets`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "landscapeImagePhoneInsets", set)
-    )]
-    pub fn set_landscape_image_phone_insets(&self, value: &UiEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarItem.largeContentSizeImageInsets`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "largeContentSizeImageInsets")
-    )]
-    pub fn large_content_size_image_insets(&self) -> UiEdgeInsets {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarItem.largeContentSizeImageInsets`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "largeContentSizeImageInsets", set)
-    )]
-    pub fn set_large_content_size_image_insets(&self, value: &UiEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarItem.tag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag"))]
-    pub fn tag(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarItem.tag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag", set))]
-    pub fn set_tag(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiBarItem {
-    /// `UIKit.UIBarItem.accessibilityIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessibilityIdentifier"))]
-    pub fn accessibility_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarItem.accessibilityIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "accessibilityIdentifier", set)
-    )]
-    pub fn set_accessibility_identifier(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarItem.appearance()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "appearance()"))]
-    pub fn appearance(main: MainThread) -> UiBarItem {
+    /// `UIKit.UIAttachmentBehavior.init(item:attachedTo:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(item:attachedTo:)"))]
+    pub fn with_item_attached_to(
+        main: MainThread,
+        item_1: &AnyUiDynamicItem,
+        item_2: &AnyUiDynamicItem,
+    ) -> UiAttachmentBehavior {
+        let _ = (item_1, item_2);
         main.never()
     }
 
-    /// `UIKit.UIBarItem.appearance(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "appearance(for:)"))]
-    pub fn appearance_for(main: MainThread, trait_: &UiTraitCollection) -> UiBarItem {
-        let _ = trait_;
+    /// `UIKit.UIAttachmentBehavior.init(item:offsetFromCenter:attachedTo:offsetFromCenter:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(item:offsetFromCenter:attachedTo:offsetFromCenter:)")
+    )]
+    pub fn with_item_offset_from_center_attached_to_offset_from_center(
+        main: MainThread,
+        item_1: &AnyUiDynamicItem,
+        offset_1: UiOffset,
+        item_2: &AnyUiDynamicItem,
+        offset_2: UiOffset,
+    ) -> UiAttachmentBehavior {
+        let _ = (item_1, offset_1, item_2, offset_2);
         main.never()
     }
 
-    /// `UIKit.UIBarItem.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+    /// `UIKit.UIAttachmentBehavior.slidingAttachment(with:attachedTo:attachmentAnchor:axisOfTranslation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "slidingAttachment(with:attachedTo:attachmentAnchor:axisOfTranslation:)"
+        )
+    )]
+    pub fn sliding_attachment_with_attached_to_attachment_anchor_axis_of_translation(
+        main: MainThread,
+        item_1: &AnyUiDynamicItem,
+        item_2: &AnyUiDynamicItem,
+        point: CgPoint,
+        axis: CgVector,
+    ) -> UiAttachmentBehavior {
+        let _ = (item_1, item_2, point, axis);
+        main.never()
+    }
+
+    /// `UIKit.UIAttachmentBehavior.slidingAttachment(with:attachmentAnchor:axisOfTranslation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "slidingAttachment(with:attachmentAnchor:axisOfTranslation:)"
+        )
+    )]
+    pub fn sliding_attachment_with_attachment_anchor_axis_of_translation(
+        main: MainThread,
+        item: &AnyUiDynamicItem,
+        point: CgPoint,
+        axis: CgVector,
+    ) -> UiAttachmentBehavior {
+        let _ = (item, point, axis);
+        main.never()
+    }
+
+    /// `UIKit.UIAttachmentBehavior.limitAttachment(with:offsetFromCenter:attachedTo:offsetFromCenter:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "limitAttachment(with:offsetFromCenter:attachedTo:offsetFromCenter:)"
+        )
+    )]
+    pub fn limit_attachment(
+        main: MainThread,
+        item_1: &AnyUiDynamicItem,
+        offset_1: UiOffset,
+        item_2: &AnyUiDynamicItem,
+        offset_2: UiOffset,
+    ) -> UiAttachmentBehavior {
+        let _ = (item_1, offset_1, item_2, offset_2);
+        main.never()
+    }
+
+    /// `UIKit.UIAttachmentBehavior.fixedAttachment(with:attachedTo:attachmentAnchor:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "fixedAttachment(with:attachedTo:attachmentAnchor:)")
+    )]
+    pub fn fixed_attachment(
+        main: MainThread,
+        item_1: &AnyUiDynamicItem,
+        item_2: &AnyUiDynamicItem,
+        point: CgPoint,
+    ) -> UiAttachmentBehavior {
+        let _ = (item_1, item_2, point);
+        main.never()
+    }
+
+    /// `UIKit.UIAttachmentBehavior.pinAttachment(with:attachedTo:attachmentAnchor:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "pinAttachment(with:attachedTo:attachmentAnchor:)")
+    )]
+    pub fn pin_attachment(
+        main: MainThread,
+        item_1: &AnyUiDynamicItem,
+        item_2: &AnyUiDynamicItem,
+        point: CgPoint,
+    ) -> UiAttachmentBehavior {
+        let _ = (item_1, item_2, point);
+        main.never()
+    }
+
+    /// `UIKit.UIAttachmentBehavior.items`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items"))]
+    pub fn items(&self) -> Vec<AnyUiDynamicItem> {
         match self.absent {}
     }
 }
 
-/// `UIKit.UIBarMetrics`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIBarMetrics"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiBarMetrics {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "compact"))]
-    Compact,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "defaultPrompt"))]
-    DefaultPrompt,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "compactPrompt"))]
-    CompactPrompt,
-}
+impl UiAttachmentBehavior {
+    /// `UIKit.UIAttachmentBehavior.attachedBehaviorType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attachedBehaviorType"))]
+    pub fn attached_behavior_type(&self) -> UiAttachmentBehaviorAttachmentType {
+        match self.absent {}
+    }
 
-/// `UIKit.UIBarPosition`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIBarPosition"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiBarPosition {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "any"))]
-    Any,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottom"))]
-    Bottom,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "top"))]
-    Top,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "topAttached"))]
-    TopAttached,
-}
+    /// `UIKit.UIAttachmentBehavior.anchorPoint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchorPoint"))]
+    pub fn anchor_point(&self) -> CgPoint {
+        match self.absent {}
+    }
 
-/// `UIKit.UIBarStyle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIBarStyle"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiBarStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "black"))]
-    Black,
+    /// Sets `UIKit.UIAttachmentBehavior.anchorPoint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchorPoint", set))]
+    pub fn set_anchor_point(&self, value: CgPoint) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIAttachmentBehavior.length`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "length"))]
+    pub fn length(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIAttachmentBehavior.length`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "length", set))]
+    pub fn set_length(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIAttachmentBehavior.damping`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "damping"))]
+    pub fn damping(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIAttachmentBehavior.damping`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "damping", set))]
+    pub fn set_damping(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIAttachmentBehavior.frequency`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frequency"))]
+    pub fn frequency(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIAttachmentBehavior.frequency`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frequency", set))]
+    pub fn set_frequency(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIAttachmentBehavior.frictionTorque`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frictionTorque"))]
+    pub fn friction_torque(&self) -> f64 {
+        match self.absent {}
+    }
 }

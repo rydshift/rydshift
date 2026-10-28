@@ -3,239 +3,189 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPageControl {
-    /// `UIKit.UIPageControl.numberOfPages`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfPages"))]
-    pub fn number_of_pages(&self) -> isize {
+impl UiKeyCommand {
+    /// `UIKit.UIKeyCommand.input`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "input"))]
+    pub fn input(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPageControl.numberOfPages`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfPages", set))]
-    pub fn set_number_of_pages(&self, value: isize) {
+    /// `UIKit.UIKeyCommand.modifierFlags`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modifierFlags"))]
+    pub fn modifier_flags(&self) -> UiKeyModifierFlags {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIKeyCommand.attributes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributes"))]
+    pub fn attributes(&self) -> UiMenuElementAttributes {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIKeyCommand.attributes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributes", set))]
+    pub fn set_attributes(&self, value: UiMenuElementAttributes) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPageControl.currentPage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentPage"))]
-    pub fn current_page(&self) -> isize {
+    /// `UIKit.UIKeyCommand.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
+    pub fn state(&self) -> UiMenuElementState {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPageControl.currentPage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentPage", set))]
-    pub fn set_current_page(&self, value: isize) {
+    /// Sets `UIKit.UIKeyCommand.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state", set))]
+    pub fn set_state(&self, value: UiMenuElementState) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPageControl.hidesForSinglePage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesForSinglePage"))]
-    pub fn hides_for_single_page(&self) -> bool {
+    /// `UIKit.UIKeyCommand.alternates`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternates"))]
+    pub fn alternates(&self) -> Vec<UiCommandAlternate> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPageControl.hidesForSinglePage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesForSinglePage", set))]
-    pub fn set_hides_for_single_page(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.progress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progress"))]
-    pub fn progress(&self) -> Option<UiPageControlProgress> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.progress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progress", set))]
-    pub fn set_progress(&self, value: Option<&UiPageControlProgress>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.pageIndicatorTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageIndicatorTintColor"))]
-    pub fn page_indicator_tint_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.pageIndicatorTintColor`.
+    /// `UIKit.UIKeyCommand.wantsPriorityOverSystemBehavior`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "pageIndicatorTintColor", set)
+        rydshift_tool::apple(property = "wantsPriorityOverSystemBehavior")
     )]
-    pub fn set_page_indicator_tint_color(&self, value: Option<&UiColor>) {
+    pub fn wants_priority_over_system_behavior(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIKeyCommand.wantsPriorityOverSystemBehavior`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "wantsPriorityOverSystemBehavior", set)
+    )]
+    pub fn set_wants_priority_over_system_behavior(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIKeyCommand.allowsAutomaticLocalization`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsAutomaticLocalization")
+    )]
+    pub fn allows_automatic_localization(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl UiKeyCommand {
+    /// Sets `UIKit.UIKeyCommand.allowsAutomaticLocalization`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsAutomaticLocalization", set)
+    )]
+    pub fn set_allows_automatic_localization(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIKeyCommand.allowsAutomaticMirroring`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsAutomaticMirroring"))]
+    pub fn allows_automatic_mirroring(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIKeyCommand.allowsAutomaticMirroring`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsAutomaticMirroring", set)
+    )]
+    pub fn set_allows_automatic_mirroring(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl UiPageControl {
-    /// `UIKit.UIPageControl.currentPageIndicatorTintColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "currentPageIndicatorTintColor")
-    )]
-    pub fn current_page_indicator_tint_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
+/// `any UIKit.UIKeyInput`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIKeyInput", main_actor)
+)]
+pub struct AnyUiKeyInput {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// Sets `UIKit.UIPageControl.currentPageIndicatorTintColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "currentPageIndicatorTintColor", set)
-    )]
-    pub fn set_current_page_indicator_tint_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.backgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundStyle"))]
-    pub fn background_style(&self) -> UiPageControlBackgroundStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.backgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundStyle", set))]
-    pub fn set_background_style(&self, value: UiPageControlBackgroundStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.direction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "direction"))]
-    pub fn direction(&self) -> UiPageControlDirection {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.direction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "direction", set))]
-    pub fn set_direction(&self, value: UiPageControlDirection) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.interactionState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interactionState"))]
-    pub fn interaction_state(&self) -> UiPageControlInteractionState {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.allowsContinuousInteraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsContinuousInteraction")
-    )]
-    pub fn allows_continuous_interaction(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.allowsContinuousInteraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsContinuousInteraction", set)
-    )]
-    pub fn set_allows_continuous_interaction(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.preferredIndicatorImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredIndicatorImage"))]
-    pub fn preferred_indicator_image(&self) -> Option<UiImage> {
+impl Clone for AnyUiKeyInput {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiPageControl {
-    /// Sets `UIKit.UIPageControl.preferredIndicatorImage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredIndicatorImage", set)
-    )]
-    pub fn set_preferred_indicator_image(&self, value: Option<&UiImage>) {
-        let _ = value;
+impl AnyUiKeyInput {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiKeyInput) -> bool {
+        let _ = other;
         match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.indicatorImage(forPage:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indicatorImage(forPage:)"))]
-    pub fn indicator_image(&self, page: isize) -> Option<UiImage> {
-        let _ = page;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.setIndicatorImage(_:forPage:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setIndicatorImage(_:forPage:)")
-    )]
-    pub fn set_indicator_image(&self, image: Option<&UiImage>, page: isize) {
-        let _ = (image, page);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.preferredCurrentPageIndicatorImage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredCurrentPageIndicatorImage")
-    )]
-    pub fn preferred_current_page_indicator_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.preferredCurrentPageIndicatorImage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredCurrentPageIndicatorImage", set)
-    )]
-    pub fn set_preferred_current_page_indicator_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.currentPageIndicatorImage(forPage:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "currentPageIndicatorImage(forPage:)")
-    )]
-    pub fn current_page_indicator_image(&self, page: isize) -> Option<UiImage> {
-        let _ = page;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.setCurrentPageIndicatorImage(_:forPage:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setCurrentPageIndicatorImage(_:forPage:)")
-    )]
-    pub fn set_current_page_indicator_image(&self, image: Option<&UiImage>, page: isize) {
-        let _ = (image, page);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.size(forNumberOfPages:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "size(forNumberOfPages:)"))]
-    pub fn size(&self, page_count: isize) -> CgSize {
-        let _ = page_count;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiPageControl {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UIPageControl.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPageControl> {
-        let _ = coder;
-        main.never()
     }
 }
+
+/// `UIKit.UIKeyModifierFlags`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UIKeyModifierFlags", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiKeyModifierFlags(pub isize);
+
+impl std::ops::BitOr for UiKeyModifierFlags {
+    type Output = UiKeyModifierFlags;
+
+    fn bitor(self, other: UiKeyModifierFlags) -> UiKeyModifierFlags {
+        UiKeyModifierFlags(self.0 | other.0)
+    }
+}
+
+impl UiKeyModifierFlags {
+    /// `UIKit.UIKeyModifierFlags.alphaShift`.
+    pub const ALPHA_SHIFT: UiKeyModifierFlags = UiKeyModifierFlags(65536);
+
+    /// `UIKit.UIKeyModifierFlags.shift`.
+    pub const SHIFT: UiKeyModifierFlags = UiKeyModifierFlags(131072);
+
+    /// `UIKit.UIKeyModifierFlags.control`.
+    pub const CONTROL: UiKeyModifierFlags = UiKeyModifierFlags(262144);
+
+    /// `UIKit.UIKeyModifierFlags.alternate`.
+    pub const ALTERNATE: UiKeyModifierFlags = UiKeyModifierFlags(524288);
+
+    /// `UIKit.UIKeyModifierFlags.command`.
+    pub const COMMAND: UiKeyModifierFlags = UiKeyModifierFlags(1048576);
+
+    /// `UIKit.UIKeyModifierFlags.numericPad`.
+    pub const NUMERIC_PAD: UiKeyModifierFlags = UiKeyModifierFlags(2097152);
+}
+
+/// `UIKit.UIKeyboardAppearance`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIKeyboardAppearance"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiKeyboardAppearance(pub isize);
+
+impl UiKeyboardAppearance {
+    /// `UIKit.UIKeyboardAppearance.default`.
+    pub const DEFAULT: UiKeyboardAppearance = UiKeyboardAppearance(0);
+
+    /// `UIKit.UIKeyboardAppearance.dark`.
+    pub const DARK: UiKeyboardAppearance = UiKeyboardAppearance(1);
+
+    /// `UIKit.UIKeyboardAppearance.light`.
+    pub const LIGHT: UiKeyboardAppearance = UiKeyboardAppearance(2);
+}
+
+/// `UIKit.UIKeyboardHIDUsage`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIKeyboardHIDUsage"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiKeyboardHidUsage(pub isize);

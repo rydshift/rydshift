@@ -3,186 +3,185 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsColor {
-    /// `AppKit.NSColor.linearExposure`.
+impl NsCollectionViewFlowLayout {
+    /// `AppKit.NSCollectionViewFlowLayout.section(atIndexIsCollapsed:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "linearExposure", available = "macOS 26.0")
+        rydshift_tool::apple(method = "section(atIndexIsCollapsed:)")
     )]
-    pub fn linear_exposure(&self, since: SinceMacos26_0) -> f64 {
-        let _ = since;
+    pub fn section(&self, section_index: isize) -> bool {
+        let _ = section_index;
         match self.absent {}
     }
 
-    /// `AppKit.NSColor.init(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(from:)"))]
-    pub fn with_from(platform: Platform, paste_board: &NsPasteboard) -> Option<NsColor> {
-        let _ = paste_board;
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.write(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(to:)"))]
-    pub fn write(&self, paste_board: &NsPasteboard) {
-        let _ = paste_board;
+    /// `AppKit.NSCollectionViewFlowLayout.collapseSection(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "collapseSection(at:)"))]
+    pub fn collapse_section(&self, section_index: isize) {
+        let _ = section_index;
         match self.absent {}
     }
 
-    /// `AppKit.NSColor.drawSwatch(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawSwatch(in:)"))]
-    pub fn draw_swatch(&self, rect: CgRect) {
-        let _ = rect;
+    /// `AppKit.NSCollectionViewFlowLayout.expandSection(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "expandSection(at:)"))]
+    pub fn expand_section(&self, section_index: isize) {
+        let _ = section_index;
         match self.absent {}
     }
 
-    /// `AppKit.NSColor.init(cgColor:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgColor:)"))]
-    pub fn with_cg_color(platform: Platform, cg_color: &CgColor) -> Option<NsColor> {
-        let _ = cg_color;
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.cgColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgColor"))]
-    pub fn cg_color(&self) -> CgColor {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColor.init(pasteboardPropertyList:ofType:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)")
-    )]
-    pub fn with_pasteboard_property_list_of_type(
-        platform: Platform,
-        property_list: &NsObject,
-        type_: &NsPasteboardPasteboardType,
-    ) -> Option<NsColor> {
-        let _ = (property_list, type_);
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.systemColorsDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "systemColorsDidChangeNotification")
-    )]
-    pub fn system_colors_did_change_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.accessibilityName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessibilityName"))]
-    pub fn accessibility_name(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColor.readableTypes(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "readableTypes(for:)"))]
-    pub fn readable_types(
-        platform: Platform,
-        pasteboard: &NsPasteboard,
-    ) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
-        platform.never()
-    }
-}
-
-impl NsColor {
-    /// `AppKit.NSColor.readingOptions(forType:pasteboard:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "readingOptions(forType:pasteboard:)")
-    )]
-    pub fn reading_options(
-        platform: Platform,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardReadingOptions {
-        let _ = (type_, pasteboard);
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.writableTypes(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writableTypes(for:)"))]
-    pub fn writable_types(&self, pasteboard: &NsPasteboard) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColor.writingOptions(forType:pasteboard:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "writingOptions(forType:pasteboard:)")
-    )]
-    pub fn writing_options(
-        &self,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardWritingOptions {
-        let _ = (type_, pasteboard);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColor.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
+    /// `AppKit.NSCollectionViewFlowLayout.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsCollectionViewFlowLayout> {
         let _ = coder;
-        match self.absent {}
+        main.never()
     }
 
-    /// `AppKit.NSColor.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
+    /// `AppKit.NSCollectionViewFlowLayout.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsCollectionViewFlowLayout {
+        main.never()
     }
 }
 
-/// `AppKit.NSColor.ColorType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSColor.ColorType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsColorColorType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "componentBased"))]
-    ComponentBased,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pattern"))]
-    Pattern,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "catalog"))]
-    Catalog,
-}
-
-/// `AppKit.NSColorList`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSColorList"))]
-pub struct NsColorList {
+/// `AppKit.NSCollectionViewFlowLayoutInvalidationContext`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "AppKit.NSCollectionViewFlowLayoutInvalidationContext",
+        main_actor
+    )
+)]
+pub struct NsCollectionViewFlowLayoutInvalidationContext {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsColorList {
+impl Clone for NsCollectionViewFlowLayoutInvalidationContext {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsColorList {
+impl NsCollectionViewFlowLayoutInvalidationContext {
+    /// The value as a `AppKit.NSCollectionViewLayoutInvalidationContext`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_collection_view_layout_invalidation_context(
+        &self,
+    ) -> NsCollectionViewLayoutInvalidationContext {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSColorList`.
+    /// The value, where `object` is a `AppKit.NSCollectionViewFlowLayoutInvalidationContext`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsColorList> {
+    pub fn downcast(object: &NsObject) -> Option<NsCollectionViewFlowLayoutInvalidationContext> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsColorList) -> bool {
+    pub fn identical(&self, other: &NsCollectionViewFlowLayoutInvalidationContext) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsCollectionViewFlowLayoutInvalidationContext {
+    /// `AppKit.NSCollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutDelegateMetrics`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "invalidateFlowLayoutDelegateMetrics")
+    )]
+    pub fn invalidate_flow_layout_delegate_metrics(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutDelegateMetrics`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "invalidateFlowLayoutDelegateMetrics", set)
+    )]
+    pub fn set_invalidate_flow_layout_delegate_metrics(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutAttributes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "invalidateFlowLayoutAttributes")
+    )]
+    pub fn invalidate_flow_layout_attributes(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutAttributes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "invalidateFlowLayoutAttributes", set)
+    )]
+    pub fn set_invalidate_flow_layout_attributes(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewFlowLayoutInvalidationContext.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsCollectionViewFlowLayoutInvalidationContext {
+        main.never()
+    }
+}
+
+/// `AppKit.NSCollectionViewGridLayout`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSCollectionViewGridLayout", main_actor)
+)]
+pub struct NsCollectionViewGridLayout {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsCollectionViewGridLayout {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsCollectionViewGridLayout {
+    /// The value as a `AppKit.NSCollectionViewLayout`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_collection_view_layout(&self) -> NsCollectionViewLayout {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSCollectionViewGridLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsCollectionViewGridLayout> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsCollectionViewGridLayout) -> bool {
         let _ = other;
         match self.absent {}
     }

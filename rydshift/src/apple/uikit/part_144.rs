@@ -3,239 +3,182 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiDocumentBrowserViewController {
-    /// `UIKit.UIDocumentBrowserViewController.allowsDocumentCreation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsDocumentCreation"))]
-    pub fn allows_document_creation(&self) -> bool {
+impl UiColorPickerViewController {
+    /// `UIKit.UIColorPickerViewController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiColorPickerViewControllerDelegate> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDocumentBrowserViewController.allowsDocumentCreation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsDocumentCreation", set)
-    )]
-    pub fn set_allows_document_creation(&self, value: bool) {
+    /// Sets `UIKit.UIColorPickerViewController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiColorPickerViewControllerDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentBrowserViewController.activeDocumentCreationIntent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "activeDocumentCreationIntent")
-    )]
-    pub fn active_document_creation_intent(&self) -> Option<UiDocumentCreationIntent> {
+    /// `UIKit.UIColorPickerViewController.selectedColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedColor"))]
+    pub fn selected_color(&self) -> UiColor {
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentBrowserViewController.allowsPickingMultipleItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsPickingMultipleItems")
-    )]
-    pub fn allows_picking_multiple_items(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentBrowserViewController.allowsPickingMultipleItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsPickingMultipleItems", set)
-    )]
-    pub fn set_allows_picking_multiple_items(&self, value: bool) {
+    /// Sets `UIKit.UIColorPickerViewController.selectedColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedColor", set))]
+    pub fn set_selected_color(&self, value: &UiColor) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentBrowserViewController.shouldShowFileExtensions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldShowFileExtensions"))]
-    pub fn should_show_file_extensions(&self) -> bool {
+    /// `UIKit.UIColorPickerViewController.supportsAlpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportsAlpha"))]
+    pub fn supports_alpha(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDocumentBrowserViewController.shouldShowFileExtensions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "shouldShowFileExtensions", set)
-    )]
-    pub fn set_should_show_file_extensions(&self, value: bool) {
+    /// Sets `UIKit.UIColorPickerViewController.supportsAlpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportsAlpha", set))]
+    pub fn set_supports_alpha(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentBrowserViewController.additionalLeadingNavigationBarButtonItems`.
+    /// `UIKit.UIColorPickerViewController.supportsEyedropper`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "additionalLeadingNavigationBarButtonItems")
+        rydshift_tool::apple(
+            property = "supportsEyedropper",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn additional_leading_navigation_bar_button_items(&self) -> Vec<UiBarButtonItem> {
+    pub fn supports_eyedropper(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDocumentBrowserViewController.additionalLeadingNavigationBarButtonItems`.
+    /// Sets `UIKit.UIColorPickerViewController.supportsEyedropper`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "additionalLeadingNavigationBarButtonItems", set)
+        rydshift_tool::apple(
+            property = "supportsEyedropper",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn set_additional_leading_navigation_bar_button_items(&self, value: &[&UiBarButtonItem]) {
-        let _ = value;
+    pub fn set_supports_eyedropper(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentBrowserViewController.additionalTrailingNavigationBarButtonItems`.
+    /// `UIKit.UIColorPickerViewController.maximumLinearExposure`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "additionalTrailingNavigationBarButtonItems")
+        rydshift_tool::apple(
+            property = "maximumLinearExposure",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn additional_trailing_navigation_bar_button_items(&self) -> Vec<UiBarButtonItem> {
+    pub fn maximum_linear_exposure(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIColorPickerViewController.maximumLinearExposure`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "maximumLinearExposure",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_maximum_linear_exposure(&self, since: SinceIos26_0Catalyst26_0, value: f64) {
+        let _ = (since, value);
         match self.absent {}
     }
 }
 
-impl UiDocumentBrowserViewController {
-    /// Sets `UIKit.UIDocumentBrowserViewController.additionalTrailingNavigationBarButtonItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "additionalTrailingNavigationBarButtonItems", set)
-    )]
-    pub fn set_additional_trailing_navigation_bar_button_items(&self, value: &[&UiBarButtonItem]) {
-        let _ = value;
-        match self.absent {}
+impl UiColorPickerViewController {
+    /// `UIKit.UIColorPickerViewController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiColorPickerViewController {
+        main.never()
     }
 
-    /// `UIKit.UIDocumentBrowserViewController.transitionController(forDocumentAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "transitionController(forDocumentAt:)")
-    )]
-    pub fn transition_controller(
-        &self,
-        document_url: &Url,
-    ) -> UiDocumentBrowserTransitionController {
-        let _ = document_url;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserViewController.customActions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customActions"))]
-    pub fn custom_actions(&self) -> Vec<UiDocumentBrowserAction> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentBrowserViewController.customActions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customActions", set))]
-    pub fn set_custom_actions(&self, value: &[&UiDocumentBrowserAction]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserViewController.browserUserInterfaceStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "browserUserInterfaceStyle"))]
-    pub fn browser_user_interface_style(
-        &self,
-    ) -> UiDocumentBrowserViewControllerBrowserUserInterfaceStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentBrowserViewController.browserUserInterfaceStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "browserUserInterfaceStyle", set)
-    )]
-    pub fn set_browser_user_interface_style(
-        &self,
-        value: UiDocumentBrowserViewControllerBrowserUserInterfaceStyle,
-    ) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserViewController.localizedCreateDocumentActionTitle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "localizedCreateDocumentActionTitle")
-    )]
-    pub fn localized_create_document_action_title(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentBrowserViewController.localizedCreateDocumentActionTitle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "localizedCreateDocumentActionTitle", set)
-    )]
-    pub fn set_localized_create_document_action_title(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserViewController.defaultDocumentAspectRatio`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "defaultDocumentAspectRatio")
-    )]
-    pub fn default_document_aspect_ratio(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentBrowserViewController.defaultDocumentAspectRatio`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "defaultDocumentAspectRatio", set)
-    )]
-    pub fn set_default_document_aspect_ratio(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiDocumentBrowserViewController {
-    /// `UIKit.UIDocumentBrowserViewController.init(coder:)`.
+    /// `UIKit.UIColorPickerViewController.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(
-        main: MainThread,
-        coder: &NsCoder,
-    ) -> Option<UiDocumentBrowserViewController> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiColorPickerViewController> {
         let _ = coder;
         main.never()
     }
+}
 
-    /// `UIKit.UIDocumentBrowserViewController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiDocumentBrowserViewController {
+/// `any UIKit.UIColorPickerViewControllerDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIColorPickerViewControllerDelegate", main_actor)
+)]
+pub struct AnyUiColorPickerViewControllerDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiColorPickerViewControllerDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiColorPickerViewControllerDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiColorPickerViewControllerDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiColorPickerViewControllerDelegate {
+    /// An object that conforms to `UIKit.UIColorPickerViewControllerDelegate` by `value`'s impl of `UiColorPickerViewControllerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiColorPickerViewControllerDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiColorPickerViewControllerDelegate {
+        let _ = value;
         main.never()
     }
 }
 
-/// `UIKit.UIDocumentBrowserViewController.BrowserUserInterfaceStyle`.
+/// `UIKit.UIColorPickerViewControllerDelegate`, which a type conforms to through an adapter: `AnyUiColorPickerViewControllerDelegate::new`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(
-        cases = "UIKit.UIDocumentBrowserViewController.BrowserUserInterfaceStyle"
-    )
+    rydshift_tool::apple(adapter = "UIKit.UIColorPickerViewControllerDelegate")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiDocumentBrowserViewControllerBrowserUserInterfaceStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "white"))]
-    White,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "light"))]
-    Light,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "dark"))]
-    Dark,
+pub trait UiColorPickerViewControllerDelegate: Sized + 'static {
+    optional_requirement!("colorPickerViewController(_:didSelect:continuously:)" fn color_picker_view_controller(&self, main: MainThread, view_controller: UiColorPickerViewController, color: UiColor, continuously: bool));
+    optional_requirement!("colorPickerViewControllerDidFinish(_:)" fn color_picker_view_controller_did_finish(&self, main: MainThread, view_controller: UiColorPickerViewController));
 }
 
-/// `UIKit.UIDocumentBrowserViewController.ImportMode`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIDocumentBrowserViewController.ImportMode")
-)]
+/// `UIKit.UIColor.Prominence`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIColor.Prominence"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiDocumentBrowserViewControllerImportMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "copy"))]
-    Copy,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "move"))]
-    Move,
+pub struct UiColorProminence(pub isize);
+
+impl UiColorProminence {
+    /// `UIKit.UIColor.Prominence.primary`.
+    pub const PRIMARY: UiColorProminence = UiColorProminence(0);
+
+    /// `UIKit.UIColor.Prominence.secondary`.
+    pub const SECONDARY: UiColorProminence = UiColorProminence(1);
+
+    /// `UIKit.UIColor.Prominence.tertiary`.
+    pub const TERTIARY: UiColorProminence = UiColorProminence(2);
+
+    /// `UIKit.UIColor.Prominence.quaternary`.
+    pub const QUATERNARY: UiColorProminence = UiColorProminence(3);
 }

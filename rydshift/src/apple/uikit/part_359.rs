@@ -3,123 +3,79 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextSelectionRect {
-    /// `UIKit.UITextSelectionRect.rect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rect"))]
-    pub fn rect(&self) -> CgRect {
+impl UiTab {
+    /// Sets `UIKit.UITab.isHiddenByDefault`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHiddenByDefault", set))]
+    pub fn set_is_hidden_by_default(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextSelectionRect.writingDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingDirection"))]
-    pub fn writing_direction(&self) -> NsWritingDirection {
+    /// `UIKit.UITab.allowsHiding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsHiding"))]
+    pub fn allows_hiding(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITextSelectionRect.containsStart`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "containsStart"))]
-    pub fn contains_start(&self) -> bool {
+    /// Sets `UIKit.UITab.allowsHiding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsHiding", set))]
+    pub fn set_allows_hiding(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextSelectionRect.containsEnd`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "containsEnd"))]
-    pub fn contains_end(&self) -> bool {
+    /// `UIKit.UITab.hasVisiblePlacement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasVisiblePlacement"))]
+    pub fn has_visible_placement(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITextSelectionRect.isVertical`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVertical"))]
-    pub fn is_vertical(&self) -> bool {
+    /// `UIKit.UITab.accessibilityIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessibilityIdentifier"))]
+    pub fn accessibility_identifier(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UITextSelectionRect.transform`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transform"))]
-    pub fn transform(&self) -> CgAffineTransform {
+    /// Sets `UIKit.UITab.accessibilityIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "accessibilityIdentifier", set)
+    )]
+    pub fn set_accessibility_identifier(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextSelectionRect.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextSelectionRect {
-        main.never()
+    /// `UIKit.UITab.frame(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(in:)"))]
+    pub fn frame(&self, reference_view: &UiView) -> Option<CgRect> {
+        let _ = reference_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITab.isSpringLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
+    pub fn is_spring_loaded(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITab.isSpringLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
+    pub fn set_is_spring_loaded(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 }
 
-/// `UIKit.UITextSmartDashesType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UITextSmartDashesType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiTextSmartDashesType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "no"))]
-    No,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "yes"))]
-    Yes,
-}
-
-/// `UIKit.UITextSmartInsertDeleteType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UITextSmartInsertDeleteType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiTextSmartInsertDeleteType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "no"))]
-    No,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "yes"))]
-    Yes,
-}
-
-/// `UIKit.UITextSmartQuotesType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UITextSmartQuotesType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiTextSmartQuotesType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "no"))]
-    No,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "yes"))]
-    Yes,
-}
-
-/// `UIKit.UITextSpellCheckingType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UITextSpellCheckingType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiTextSpellCheckingType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "no"))]
-    No,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "yes"))]
-    Yes,
-}
-
-/// `UIKit.UITextStorageDirection`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UITextStorageDirection"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiTextStorageDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "forward"))]
-    Forward,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "backward"))]
-    Backward,
-}
-
-/// `UIKit.UITextView`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UITextView", main_actor))]
-pub struct UiTextView {
+/// `UIKit.UITabBar`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UITabBar", main_actor))]
+pub struct UiTabBar {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiTextView {
+impl Clone for UiTabBar {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -127,13 +83,7 @@ impl Clone for UiTextView {
     }
 }
 
-impl UiTextView {
-    /// The value as a `UIKit.UIScrollView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_scroll_view(&self) -> UiScrollView {
-        match self.absent {}
-    }
-
+impl UiTabBar {
     /// The value as a `UIKit.UIView`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ui_view(&self) -> UiView {
@@ -152,17 +102,85 @@ impl UiTextView {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITextView`.
+    /// The value, where `object` is a `UIKit.UITabBar`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextView> {
+    pub fn downcast(object: &NsObject) -> Option<UiTabBar> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextView) -> bool {
+    pub fn identical(&self, other: &UiTabBar) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTabBar {
+    /// `UIKit.UITabBar.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiTabBarDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBar.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiTabBarDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBar.items`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items"))]
+    pub fn items(&self) -> Option<Vec<UiTabBarItem>> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBar.items`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items", set))]
+    pub fn set_items(&self, value: Option<&[&UiTabBarItem]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBar.selectedItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItem"))]
+    pub fn selected_item(&self) -> Option<UiTabBarItem> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBar.selectedItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItem", set))]
+    pub fn set_selected_item(&self, value: Option<&UiTabBarItem>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBar.setItems(_:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setItems(_:animated:)"))]
+    pub fn set_items_animated(&self, items: Option<&[&UiTabBarItem]>, animated: bool) {
+        let _ = (items, animated);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBar.beginCustomizingItems(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginCustomizingItems(_:)"))]
+    pub fn begin_customizing_items(&self, items: &[&UiTabBarItem]) {
+        let _ = items;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBar.endCustomizing(animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endCustomizing(animated:)"))]
+    pub fn end_customizing(&self, animated: bool) -> bool {
+        let _ = animated;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBar.isCustomizing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCustomizing"))]
+    pub fn is_customizing(&self) -> bool {
         match self.absent {}
     }
 }

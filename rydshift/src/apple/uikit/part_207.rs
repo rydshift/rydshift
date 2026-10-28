@@ -3,202 +3,194 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiListSeparatorConfiguration {
-    /// `UIKit.UIListSeparatorConfiguration.topSeparatorVisibility`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topSeparatorVisibility"))]
-    pub fn top_separator_visibility(&self) -> UiListSeparatorConfigurationVisibility {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIListSeparatorConfiguration.topSeparatorVisibility`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "topSeparatorVisibility", set)
-    )]
-    pub fn set_top_separator_visibility(&mut self, value: UiListSeparatorConfigurationVisibility) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.bottomSeparatorVisibility`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomSeparatorVisibility"))]
-    pub fn bottom_separator_visibility(&self) -> UiListSeparatorConfigurationVisibility {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIListSeparatorConfiguration.bottomSeparatorVisibility`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "bottomSeparatorVisibility", set)
-    )]
-    pub fn set_bottom_separator_visibility(
-        &mut self,
-        value: UiListSeparatorConfigurationVisibility,
-    ) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.automaticInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automaticInsets"))]
-    pub fn automatic_insets(platform: Platform) -> NsDirectionalEdgeInsets {
+impl UiGraphicsPdfRendererFormat {
+    /// `UIKit.UIGraphicsPDFRendererFormat.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiGraphicsPdfRendererFormat {
         platform.never()
     }
-
-    /// `UIKit.UIListSeparatorConfiguration.topSeparatorInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topSeparatorInsets"))]
-    pub fn top_separator_insets(&self) -> NsDirectionalEdgeInsets {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIListSeparatorConfiguration.topSeparatorInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topSeparatorInsets", set))]
-    pub fn set_top_separator_insets(&mut self, value: &NsDirectionalEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.bottomSeparatorInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomSeparatorInsets"))]
-    pub fn bottom_separator_insets(&self) -> NsDirectionalEdgeInsets {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIListSeparatorConfiguration.bottomSeparatorInsets`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "bottomSeparatorInsets", set)
-    )]
-    pub fn set_bottom_separator_insets(&mut self, value: &NsDirectionalEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
-    pub fn color(&self) -> UiColor {
-        match self.absent {}
-    }
 }
 
-impl UiListSeparatorConfiguration {
-    /// Sets `UIKit.UIListSeparatorConfiguration.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
-    pub fn set_color(&mut self, value: &UiColor) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.multipleSelectionColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "multipleSelectionColor"))]
-    pub fn multiple_selection_color(&self) -> UiColor {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIListSeparatorConfiguration.multipleSelectionColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "multipleSelectionColor", set)
-    )]
-    pub fn set_multiple_selection_color(&mut self, value: &UiColor) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.visualEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visualEffect"))]
-    pub fn visual_effect(&self) -> Option<UiVisualEffect> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIListSeparatorConfiguration.visualEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visualEffect", set))]
-    pub fn set_visual_effect(&mut self, value: Option<&UiVisualEffect>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.init(listAppearance:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(listAppearance:)"))]
-    pub fn with_list_appearance(
-        platform: Platform,
-        list_appearance: UiCollectionLayoutListConfigurationAppearance,
-    ) -> UiListSeparatorConfiguration {
-        let _ = list_appearance;
-        platform.never()
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIListSeparatorConfiguration.Visibility`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIListSeparatorConfiguration.Visibility")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiListSeparatorConfigurationVisibility {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "visible"))]
-    Visible,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "hidden"))]
-    Hidden,
-}
-
-/// `UIKit.UILocalizedIndexedCollation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UILocalizedIndexedCollation", main_actor)
-)]
-pub struct UiLocalizedIndexedCollation {
+/// `UIKit.UIGraphicsRenderer`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIGraphicsRenderer"))]
+pub struct UiGraphicsRenderer {
     pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiLocalizedIndexedCollation {
+impl Clone for UiGraphicsRenderer {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiLocalizedIndexedCollation {
+impl UiGraphicsRenderer {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UILocalizedIndexedCollation`.
+    /// The value, where `object` is a `UIKit.UIGraphicsRenderer`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiLocalizedIndexedCollation> {
+    pub fn downcast(object: &NsObject) -> Option<UiGraphicsRenderer> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiLocalizedIndexedCollation) -> bool {
+    pub fn identical(&self, other: &UiGraphicsRenderer) -> bool {
         let _ = other;
         match self.absent {}
+    }
+}
+
+impl UiGraphicsRenderer {
+    /// `UIKit.UIGraphicsRenderer.context(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "context(with:)"))]
+    pub fn context(platform: Platform, format: &UiGraphicsRendererFormat) -> Option<CgContext> {
+        let _ = format;
+        platform.never()
+    }
+
+    /// `UIKit.UIGraphicsRenderer.prepare(_:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "prepare(_:with:)"))]
+    pub fn prepare(
+        platform: Platform,
+        context: &CgContext,
+        renderer_context: &UiGraphicsRendererContext,
+    ) {
+        let _ = (context, renderer_context);
+        platform.never()
+    }
+
+    /// `UIKit.UIGraphicsRenderer.init(bounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(bounds:)"))]
+    pub fn with_bounds(platform: Platform, bounds: CgRect) -> UiGraphicsRenderer {
+        let _ = bounds;
+        platform.never()
+    }
+
+    /// `UIKit.UIGraphicsRenderer.init(bounds:format:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(bounds:format:)"))]
+    pub fn with_bounds_format(
+        platform: Platform,
+        bounds: CgRect,
+        format: &UiGraphicsRendererFormat,
+    ) -> UiGraphicsRenderer {
+        let _ = (bounds, format);
+        platform.never()
+    }
+
+    /// `UIKit.UIGraphicsRenderer.format`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "format"))]
+    pub fn format(&self) -> UiGraphicsRendererFormat {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIGraphicsRenderer.allowsImageOutput`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsImageOutput"))]
+    pub fn allows_image_output(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIGraphicsRenderer.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiGraphicsRenderer {
+        platform.never()
+    }
+}
+
+/// `UIKit.UIGraphicsRendererContext`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIGraphicsRendererContext")
+)]
+pub struct UiGraphicsRendererContext {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiGraphicsRendererContext {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiGraphicsRendererContext {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIGraphicsRendererContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiGraphicsRendererContext> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiGraphicsRendererContext) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiGraphicsRendererContext {
+    /// `UIKit.UIGraphicsRendererContext.cgContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgContext"))]
+    pub fn cg_context(&self) -> CgContext {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIGraphicsRendererContext.format`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "format"))]
+    pub fn format(&self) -> UiGraphicsRendererFormat {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIGraphicsRendererContext.fill(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fill(_:)"))]
+    pub fn fill(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIGraphicsRendererContext.fill(_:blendMode:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fill(_:blendMode:)"))]
+    pub fn fill_blend_mode(&self, rect: CgRect, blend_mode: CgBlendMode) {
+        let _ = (rect, blend_mode);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIGraphicsRendererContext.stroke(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stroke(_:)"))]
+    pub fn stroke(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIGraphicsRendererContext.stroke(_:blendMode:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stroke(_:blendMode:)"))]
+    pub fn stroke_blend_mode(&self, rect: CgRect, blend_mode: CgBlendMode) {
+        let _ = (rect, blend_mode);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIGraphicsRendererContext.clip(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clip(to:)"))]
+    pub fn clip(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIGraphicsRendererContext.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiGraphicsRendererContext {
+        platform.never()
     }
 }

@@ -3,193 +3,227 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsButtonCell {
-    /// `AppKit.NSButtonCell.imageScaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScaling"))]
-    pub fn image_scaling(&self) -> NsImageScaling {
+impl NsBrowser {
+    /// `AppKit.NSBrowser.separatesColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatesColumns"))]
+    pub fn separates_columns(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSButtonCell.imageScaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScaling", set))]
-    pub fn set_image_scaling(&self, value: NsImageScaling) {
+    /// Sets `AppKit.NSBrowser.separatesColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatesColumns", set))]
+    pub fn set_separates_columns(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSButtonCell.keyEquivalent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalent"))]
-    pub fn key_equivalent(&self) -> String {
+    /// `AppKit.NSBrowser.isTitled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTitled"))]
+    pub fn is_titled(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSButtonCell.keyEquivalent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalent", set))]
-    pub fn set_key_equivalent(&self, value: &str) {
+    /// Sets `AppKit.NSBrowser.isTitled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTitled", set))]
+    pub fn set_is_titled(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSButtonCell.keyEquivalentModifierMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalentModifierMask"))]
-    pub fn key_equivalent_modifier_mask(&self) -> NsEventModifierFlags {
+    /// `AppKit.NSBrowser.minColumnWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minColumnWidth"))]
+    pub fn min_column_width(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSButtonCell.keyEquivalentModifierMask`.
+    /// Sets `AppKit.NSBrowser.minColumnWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minColumnWidth", set))]
+    pub fn set_min_column_width(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.maxVisibleColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxVisibleColumns"))]
+    pub fn max_visible_columns(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSBrowser.maxVisibleColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxVisibleColumns", set))]
+    pub fn set_max_visible_columns(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.allowsMultipleSelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMultipleSelection"))]
+    pub fn allows_multiple_selection(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSBrowser.allowsMultipleSelection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "keyEquivalentModifierMask", set)
+        rydshift_tool::apple(property = "allowsMultipleSelection", set)
     )]
-    pub fn set_key_equivalent_modifier_mask(&self, value: &NsEventModifierFlags) {
+    pub fn set_allows_multiple_selection(&self, value: bool) {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSButtonCell.isTransparent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTransparent"))]
-    pub fn is_transparent(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSButtonCell.isTransparent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTransparent", set))]
-    pub fn set_is_transparent(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSButtonCell.isOpaque`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque"))]
-    pub fn is_opaque(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSButtonCell.imageDimsWhenDisabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageDimsWhenDisabled"))]
-    pub fn image_dims_when_disabled(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsButtonCell {
-    /// Sets `AppKit.NSButtonCell.imageDimsWhenDisabled`.
+impl NsBrowser {
+    /// `AppKit.NSBrowser.allowsBranchSelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsBranchSelection"))]
+    pub fn allows_branch_selection(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSBrowser.allowsBranchSelection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "imageDimsWhenDisabled", set)
+        rydshift_tool::apple(property = "allowsBranchSelection", set)
     )]
-    pub fn set_image_dims_when_disabled(&self, value: bool) {
+    pub fn set_allows_branch_selection(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSButtonCell.showsBorderOnlyWhileMouseInside`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsBorderOnlyWhileMouseInside")
-    )]
-    pub fn shows_border_only_while_mouse_inside(&self) -> bool {
+    /// `AppKit.NSBrowser.allowsEmptySelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsEmptySelection"))]
+    pub fn allows_empty_selection(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSButtonCell.showsBorderOnlyWhileMouseInside`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsBorderOnlyWhileMouseInside", set)
-    )]
-    pub fn set_shows_border_only_while_mouse_inside(&self, value: bool) {
+    /// Sets `AppKit.NSBrowser.allowsEmptySelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsEmptySelection", set))]
+    pub fn set_allows_empty_selection(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSButtonCell.sound`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sound"))]
-    pub fn sound(&self) -> Option<NsSound> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSButtonCell.sound`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sound", set))]
-    pub fn set_sound(&self, value: Option<&NsSound>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSButtonCell.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> Option<NsColor> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSButtonCell.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&self, value: Option<&NsColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSButtonCell.setPeriodicDelay(_:interval:)`.
+    /// `AppKit.NSBrowser.takesTitleFromPreviousColumn`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setPeriodicDelay(_:interval:)")
+        rydshift_tool::apple(property = "takesTitleFromPreviousColumn")
     )]
-    pub fn set_periodic_delay(&self, delay: f32, interval: f32) {
-        let _ = (delay, interval);
+    pub fn takes_title_from_previous_column(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSButtonCell.performClick(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClick(_:)"))]
-    pub fn perform_click(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// Sets `AppKit.NSBrowser.takesTitleFromPreviousColumn`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "takesTitleFromPreviousColumn", set)
+    )]
+    pub fn set_takes_title_from_previous_column(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSButtonCell.mouseEntered(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseEntered(with:)"))]
-    pub fn mouse_entered(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSBrowser.sendsActionOnArrowKeys`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sendsActionOnArrowKeys"))]
+    pub fn sends_action_on_arrow_keys(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSBrowser.sendsActionOnArrowKeys`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "sendsActionOnArrowKeys", set)
+    )]
+    pub fn set_sends_action_on_arrow_keys(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.indexPath(forColumn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexPath(forColumn:)"))]
+    pub fn index_path(&self, column: isize) -> IndexPath {
+        let _ = column;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.isLeafItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isLeafItem(_:)"))]
+    pub fn is_leaf_item(&self, item: Option<&NsObject>) -> bool {
+        let _ = item;
         match self.absent {}
     }
 }
 
-impl NsButtonCell {
-    /// `AppKit.NSButtonCell.mouseExited(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseExited(with:)"))]
-    pub fn mouse_exited(&self, event: &NsEvent) {
-        let _ = event;
+impl NsBrowser {
+    /// `AppKit.NSBrowser.reloadData(forRowIndexes:inColumn:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "reloadData(forRowIndexes:inColumn:)")
+    )]
+    pub fn reload_data(&self, row_indexes: &IndexSet, column: isize) {
+        let _ = (row_indexes, column);
         match self.absent {}
     }
 
-    /// `AppKit.NSButtonCell.drawBezel(withFrame:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawBezel(withFrame:in:)"))]
-    pub fn draw_bezel(&self, frame: CgRect, control_view: &NsView) {
-        let _ = (frame, control_view);
+    /// `AppKit.NSBrowser.scrollRowToVisible(_:inColumn:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollRowToVisible(_:inColumn:)")
+    )]
+    pub fn scroll_row_to_visible(&self, row: isize, column: isize) {
+        let _ = (row, column);
         match self.absent {}
     }
 
-    /// `AppKit.NSButtonCell.drawImage(_:withFrame:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawImage(_:withFrame:in:)"))]
-    pub fn draw_image(&self, image: &NsImage, frame: CgRect, control_view: &NsView) {
-        let _ = (image, frame, control_view);
+    /// `AppKit.NSBrowser.setTitle(_:ofColumn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTitle(_:ofColumn:)"))]
+    pub fn set_title(&self, string: &str, column: isize) {
+        let _ = (string, column);
         match self.absent {}
     }
 
-    /// `AppKit.NSButtonCell.drawTitle(_:withFrame:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawTitle(_:withFrame:in:)"))]
-    pub fn draw_title(
-        &self,
-        title: &NsAttributedString,
-        frame: CgRect,
-        control_view: &NsView,
-    ) -> CgRect {
-        let _ = (title, frame, control_view);
+    /// `AppKit.NSBrowser.title(ofColumn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "title(ofColumn:)"))]
+    pub fn title(&self, column: isize) -> Option<String> {
+        let _ = column;
         match self.absent {}
     }
 
-    /// `AppKit.NSButtonCell.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsButtonCell {
-        main.never()
+    /// `AppKit.NSBrowser.pathSeparator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pathSeparator"))]
+    pub fn path_separator(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSBrowser.pathSeparator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pathSeparator", set))]
+    pub fn set_path_separator(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.setPath(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setPath(_:)"))]
+    pub fn set_path(&self, path: &str) -> bool {
+        let _ = path;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.path()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "path()"))]
+    pub fn path(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.path(toColumn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "path(toColumn:)"))]
+    pub fn path_to_column(&self, column: isize) -> String {
+        let _ = column;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.clickedColumn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clickedColumn"))]
+    pub fn clicked_column(&self) -> isize {
+        match self.absent {}
     }
 }

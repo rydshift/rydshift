@@ -3,175 +3,221 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSharingService {
-    /// `AppKit.NSSharingService.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
+impl NsRunningApplication {
+    /// `AppKit.NSRunningApplication.isTerminated`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTerminated"))]
+    pub fn is_terminated(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSSharingService.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> NsImage {
+    /// `AppKit.NSRunningApplication.isFinishedLaunching`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFinishedLaunching"))]
+    pub fn is_finished_launching(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSSharingService.alternateImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternateImage"))]
-    pub fn alternate_image(&self) -> Option<NsImage> {
+    /// `AppKit.NSRunningApplication.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSSharingService.menuItemTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuItemTitle"))]
-    pub fn menu_item_title(&self) -> String {
+    /// `AppKit.NSRunningApplication.isActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive"))]
+    pub fn is_active(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSharingService.menuItemTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuItemTitle", set))]
-    pub fn set_menu_item_title(&self, value: &str) {
-        let _ = value;
+    /// `AppKit.NSRunningApplication.ownsMenuBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ownsMenuBar"))]
+    pub fn owns_menu_bar(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSSharingService.recipients`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "recipients"))]
-    pub fn recipients(&self) -> Option<Vec<String>> {
+    /// `AppKit.NSRunningApplication.activationPolicy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activationPolicy"))]
+    pub fn activation_policy(&self) -> NsApplicationActivationPolicy {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSharingService.recipients`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "recipients", set))]
-    pub fn set_recipients(&self, value: Option<&[&str]>) {
-        let _ = value;
+    /// `AppKit.NSRunningApplication.localizedName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedName"))]
+    pub fn localized_name(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSharingService.subject`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subject"))]
-    pub fn subject(&self) -> Option<String> {
+    /// `AppKit.NSRunningApplication.bundleIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bundleIdentifier"))]
+    pub fn bundle_identifier(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSharingService.subject`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subject", set))]
-    pub fn set_subject(&self, value: Option<&str>) {
-        let _ = value;
+    /// `AppKit.NSRunningApplication.bundleURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bundleURL"))]
+    pub fn bundle_url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSharingService.messageBody`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "messageBody"))]
-    pub fn message_body(&self) -> Option<String> {
+    /// `AppKit.NSRunningApplication.executableURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "executableURL"))]
+    pub fn executable_url(&self) -> Option<Url> {
         match self.absent {}
     }
 }
 
-impl NsSharingService {
-    /// `AppKit.NSSharingService.permanentLink`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "permanentLink"))]
-    pub fn permanent_link(&self) -> Option<Url> {
+impl NsRunningApplication {
+    /// `AppKit.NSRunningApplication.launchDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "launchDate"))]
+    pub fn launch_date(&self) -> Option<Date> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSharingService.accountName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accountName"))]
-    pub fn account_name(&self) -> Option<String> {
+    /// `AppKit.NSRunningApplication.icon`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "icon"))]
+    pub fn icon(&self) -> Option<NsImage> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSharingService.attachmentFileURLs`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attachmentFileURLs"))]
-    pub fn attachment_file_ur_ls(&self) -> Option<Vec<Url>> {
+    /// `AppKit.NSRunningApplication.executableArchitecture`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "executableArchitecture"))]
+    pub fn executable_architecture(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSSharingService.init(named:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(named:)"))]
-    pub fn with_named(
+    /// `AppKit.NSRunningApplication.hide()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hide()"))]
+    pub fn hide(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRunningApplication.unhide()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unhide()"))]
+    pub fn unhide(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRunningApplication.activate(from:options:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activate(from:options:)"))]
+    pub fn activate_from_options(
+        &self,
+        application: &NsRunningApplication,
+        options: NsApplicationActivationOptions,
+    ) -> bool {
+        let _ = (application, options);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRunningApplication.activate(options:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activate(options:)"))]
+    pub fn activate_options(&self, options: NsApplicationActivationOptions) -> bool {
+        let _ = options;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRunningApplication.terminate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "terminate()"))]
+    pub fn terminate(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRunningApplication.forceTerminate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "forceTerminate()"))]
+    pub fn force_terminate(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRunningApplication.runningApplications(withBundleIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "runningApplications(withBundleIdentifier:)")
+    )]
+    pub fn running_applications(
         platform: Platform,
-        service_name: &NsSharingServiceName,
-    ) -> Option<NsSharingService> {
-        let _ = service_name;
+        bundle_identifier: &str,
+    ) -> Vec<NsRunningApplication> {
+        let _ = bundle_identifier;
         platform.never()
-    }
-
-    /// `AppKit.NSSharingService.canPerform(withItems:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canPerform(withItems:)"))]
-    pub fn can_perform(&self, items: Option<&[&NsObject]>) -> bool {
-        let _ = items;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSharingService.perform(withItems:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "perform(withItems:)"))]
-    pub fn perform(&self, items: &[&NsObject]) {
-        let _ = items;
-        match self.absent {}
     }
 }
 
-/// `AppKit.NSSharingService.CloudKitOptions`.
+impl NsRunningApplication {
+    /// `AppKit.NSRunningApplication.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
+    pub fn current(platform: Platform) -> NsRunningApplication {
+        platform.never()
+    }
+
+    /// `AppKit.NSRunningApplication.terminateAutomaticallyTerminableApplications()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "terminateAutomaticallyTerminableApplications()")
+    )]
+    pub fn terminate_automatically_terminable_applications(platform: Platform) {
+        platform.never()
+    }
+
+    /// `AppKit.NSRunningApplication.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsRunningApplication {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSSavePanel`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSSharingService.CloudKitOptions")
+    rydshift_tool::apple(class = "AppKit.NSSavePanel", main_actor)
 )]
-pub struct NsSharingServiceCloudKitOptions {
+pub struct NsSavePanel {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsSharingServiceCloudKitOptions {
+impl Clone for NsSavePanel {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsSharingServiceCloudKitOptions {
-    /// `AppKit.NSSharingService.CloudKitOptions.standard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "standard"))]
-    pub fn standard(platform: Platform) -> NsSharingServiceCloudKitOptions {
-        platform.never()
+impl NsSavePanel {
+    /// The value as a `AppKit.NSPanel`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_panel(&self) -> NsPanel {
+        match self.absent {}
     }
 
-    /// `AppKit.NSSharingService.CloudKitOptions.allowPublic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allowPublic"))]
-    pub fn allow_public(platform: Platform) -> NsSharingServiceCloudKitOptions {
-        platform.never()
+    /// The value as a `AppKit.NSWindow`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_window(&self) -> NsWindow {
+        match self.absent {}
     }
 
-    /// `AppKit.NSSharingService.CloudKitOptions.allowPrivate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allowPrivate"))]
-    pub fn allow_private(platform: Platform) -> NsSharingServiceCloudKitOptions {
-        platform.never()
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
+        match self.absent {}
     }
 
-    /// `AppKit.NSSharingService.CloudKitOptions.allowReadOnly`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allowReadOnly"))]
-    pub fn allow_read_only(platform: Platform) -> NsSharingServiceCloudKitOptions {
-        platform.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `AppKit.NSSharingService.CloudKitOptions.allowReadWrite`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allowReadWrite"))]
-    pub fn allow_read_write(platform: Platform) -> NsSharingServiceCloudKitOptions {
-        platform.never()
+    /// The value, where `object` is a `AppKit.NSSavePanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsSavePanel> {
+        let _ = object;
+        None
     }
-}
 
-/// `AppKit.NSSharingService.Name`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSSharingService.Name")
-)]
-pub struct NsSharingServiceName {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsSharingServiceName {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsSavePanel) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

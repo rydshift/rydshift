@@ -3,273 +3,188 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsApplication {
-    /// `AppKit.NSApplication.updateWindowsItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateWindowsItem(_:)"))]
-    pub fn update_windows_item(&self, win: &NsWindow) {
-        let _ = win;
-        match self.absent {}
+impl NsAppKitVersion {
+    /// `AppKit.NSAppKitVersion.macOS10_10_3`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_10_3"))]
+    pub fn mac_os10_10_3(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.miniaturizeAll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "miniaturizeAll(_:)"))]
-    pub fn miniaturize_all(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS10_10_4`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_10_4"))]
+    pub fn mac_os10_10_4(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.isFullKeyboardAccessEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isFullKeyboardAccessEnabled")
-    )]
-    pub fn is_full_keyboard_access_enabled(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS10_10_5`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_10_5"))]
+    pub fn mac_os10_10_5(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.servicesMenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "servicesMenu"))]
-    pub fn services_menu(&self) -> Option<NsMenu> {
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS10_10_Max`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_10_Max"))]
+    pub fn mac_os10_10_max(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSApplication.servicesMenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "servicesMenu", set))]
-    pub fn set_services_menu(&self, value: Option<&NsMenu>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS10_11`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_11"))]
+    pub fn mac_os10_11(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.registerServicesMenuSendTypes(_:returnTypes:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "registerServicesMenuSendTypes(_:returnTypes:)")
-    )]
-    pub fn register_services_menu_send_types(
-        &self,
-        send_types: &[&NsPasteboardPasteboardType],
-        return_types: &[&NsPasteboardPasteboardType],
-    ) {
-        let _ = (send_types, return_types);
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS10_11_1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_11_1"))]
+    pub fn mac_os10_11_1(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.orderFrontStandardAboutPanel(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "orderFrontStandardAboutPanel(_:)")
-    )]
-    pub fn order_front_standard_about_panel(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS10_11_2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_11_2"))]
+    pub fn mac_os10_11_2(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.userInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
-    )]
-    pub fn user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS10_11_3`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_11_3"))]
+    pub fn mac_os10_11_3(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.disableRelaunchOnLogin()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "disableRelaunchOnLogin()"))]
-    pub fn disable_relaunch_on_login(&self) {
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS10_12`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_12"))]
+    pub fn mac_os10_12(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.enableRelaunchOnLogin()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableRelaunchOnLogin()"))]
-    pub fn enable_relaunch_on_login(&self) {
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS10_12_1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_12_1"))]
+    pub fn mac_os10_12_1(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 }
 
-impl NsApplication {
-    /// `AppKit.NSApplication.registerForRemoteNotifications()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "registerForRemoteNotifications()")
-    )]
-    pub fn register_for_remote_notifications(&self) {
-        match self.absent {}
+impl NsAppKitVersion {
+    /// `AppKit.NSAppKitVersion.macOS10_12_2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_12_2"))]
+    pub fn mac_os10_12_2(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.unregisterForRemoteNotifications()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "unregisterForRemoteNotifications()")
-    )]
-    pub fn unregister_for_remote_notifications(&self) {
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS10_13`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_13"))]
+    pub fn mac_os10_13(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.isRegisteredForRemoteNotifications`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isRegisteredForRemoteNotifications")
-    )]
-    pub fn is_registered_for_remote_notifications(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS10_13_1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_13_1"))]
+    pub fn mac_os10_13_1(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.registerForRemoteNotifications(matching:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "registerForRemoteNotifications(matching:)")
-    )]
-    pub fn register_for_remote_notifications_matching(
-        &self,
-        types: &NsApplicationRemoteNotificationType,
-    ) {
-        let _ = types;
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS10_13_2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_13_2"))]
+    pub fn mac_os10_13_2(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.enabledRemoteNotificationTypes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "enabledRemoteNotificationTypes")
-    )]
-    pub fn enabled_remote_notification_types(&self) -> NsApplicationRemoteNotificationType {
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS10_13_4`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_13_4"))]
+    pub fn mac_os10_13_4(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.didBecomeActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didBecomeActiveNotification")
-    )]
-    pub fn did_become_active_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAppKitVersion.macOS10_14`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_14"))]
+    pub fn mac_os10_14(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.didHideNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didHideNotification")
-    )]
-    pub fn did_hide_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAppKitVersion.macOS10_14_1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_14_1"))]
+    pub fn mac_os10_14_1(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.didFinishLaunchingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didFinishLaunchingNotification")
-    )]
-    pub fn did_finish_launching_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAppKitVersion.macOS10_14_2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_14_2"))]
+    pub fn mac_os10_14_2(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.didResignActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didResignActiveNotification")
-    )]
-    pub fn did_resign_active_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAppKitVersion.macOS10_14_3`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_14_3"))]
+    pub fn mac_os10_14_3(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.didUnhideNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didUnhideNotification")
-    )]
-    pub fn did_unhide_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAppKitVersion.macOS10_14_4`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_14_4"))]
+    pub fn mac_os10_14_4(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 }
 
-impl NsApplication {
-    /// `AppKit.NSApplication.didUpdateNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didUpdateNotification")
-    )]
-    pub fn did_update_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+impl NsAppKitVersion {
+    /// `AppKit.NSAppKitVersion.macOS10_14_5`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_14_5"))]
+    pub fn mac_os10_14_5(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.willBecomeActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willBecomeActiveNotification")
-    )]
-    pub fn will_become_active_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAppKitVersion.macOS10_15`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_15"))]
+    pub fn mac_os10_15(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.willHideNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willHideNotification")
-    )]
-    pub fn will_hide_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAppKitVersion.macOS10_15_1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_15_1"))]
+    pub fn mac_os10_15_1(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.willFinishLaunchingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willFinishLaunchingNotification")
-    )]
-    pub fn will_finish_launching_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAppKitVersion.macOS10_15_2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_15_2"))]
+    pub fn mac_os10_15_2(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.willResignActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willResignActiveNotification")
-    )]
-    pub fn will_resign_active_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAppKitVersion.macOS10_15_3`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_15_3"))]
+    pub fn mac_os10_15_3(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.willUnhideNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willUnhideNotification")
-    )]
-    pub fn will_unhide_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAppKitVersion.macOS10_15_4`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_15_4"))]
+    pub fn mac_os10_15_4(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.willUpdateNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willUpdateNotification")
-    )]
-    pub fn will_update_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAppKitVersion.macOS10_15_5`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_15_5"))]
+    pub fn mac_os10_15_5(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.willTerminateNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willTerminateNotification")
-    )]
-    pub fn will_terminate_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAppKitVersion.macOS10_15_6`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_15_6"))]
+    pub fn mac_os10_15_6(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.didChangeScreenParametersNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeScreenParametersNotification")
-    )]
-    pub fn did_change_screen_parameters_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAppKitVersion.macOS11_0`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS11_0"))]
+    pub fn mac_os11_0(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.launchIsDefaultUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "launchIsDefaultUserInfoKey")
-    )]
-    pub fn launch_is_default_user_info_key(main: MainThread) -> String {
-        main.never()
+    /// `AppKit.NSAppKitVersion.macOS11_1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS11_1"))]
+    pub fn mac_os11_1(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 }

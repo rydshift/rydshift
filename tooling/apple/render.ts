@@ -2,7 +2,8 @@
 // a struct with an attribute that says what it is in Swift, and each member a function whose body
 // runs nothing natively, since no value of the platform's exists there.
 import type { Binding } from "./bindings.ts";
-import { type BoundType, type Field, modulePlatforms } from "./plan.ts";
+import { type BoundType, existentialName, type Field, modulePlatforms } from "./plan.ts";
+import type { Requirement } from "./protocols.ts";
 import { availableText, everywhere } from "./tokens.ts";
 import type { Availability } from "./model.ts";
 import { memberName, snakeCase } from "../bindings/names.ts";
@@ -30,7 +31,7 @@ function exact(fields: readonly Field[], types: ReadonlyMap<string, BoundType>):
 }
 
 /** A type's declaration, and what its kind gives it: its constants, its casts and its clone. */
-export function renderType(type: BoundType, types: ReadonlyMap<string, BoundType>, values: ReadonlyMap<string, bigint>): string {
+export function renderType(type: BoundType, types: ReadonlyMap<string, BoundType>): string {
 	// Where a type is wherever its module is, the build of a platform without it rejects its framework.
 	const where = everywhere(type.presence, modulePlatforms(type.module)) ? [] : [`available = ${quoted(availableText(type.presence))}`];
 	switch (type.kind.kind) {
@@ -41,19 +42,21 @@ export function renderType(type: BoundType, types: ReadonlyMap<string, BoundType
 			const fields = main ? "    pub(crate) absent: Absent,\n    /// Keeps the value on the main thread, which made it.\n    local: PhantomData<*const ()>,\n" : "    pub(crate) absent: Absent,\n";
 			return `${documented(type.swift)}${attribute([`class = ${quoted(type.swift)}`, ...(main ? ["main_actor"] : []), ...where])}pub struct ${type.rust} {\n${fields}}\n\n${renderClone(type, main)}`;
 		}
+		case "protocol": {
+			const handle = existentialName(type.rust);
+			const main = type.kind.mainActor;
+			const fields = main ? "    pub(crate) absent: Absent,\n    /// Keeps the value on the main thread, which made it.\n    local: PhantomData<*const ()>,\n" : "    pub(crate) absent: Absent,\n";
+			const identical = `    /// Whether \`other\` is the same object.\n    ${attribute(["identical"])}    pub fn identical(&self, other: &${handle}) -> bool {\n        let _ = other;\n        match self.absent {}\n    }\n`;
+			return `${documented(`any ${type.swift}`)}${attribute([`protocol = ${quoted(type.swift)}`, ...(main ? ["main_actor"] : []), ...where])}pub struct ${handle} {\n${fields}}\n\n${renderClone({ ...type, rust: handle }, main)}impl ${handle} {\n${identical}}\n\n`;
+		}
 		case "structure":
 			return `${documented(type.swift)}${attribute([`structure = ${quoted(type.swift)}`, ...where])}pub struct ${type.rust} {\n    pub(crate) absent: Absent,\n}\n\n${renderClone(type, false)}`;
 		case "raw": {
-			const constants = type.kind.constants.flatMap((constant) => {
-				const value = values.get(constant.precise);
-				return value === undefined ? [] : [`    ${documented(`${type.swift}.${constant.swift}`).replace("\n", "\n    ")}pub const ${constant.rust}: ${type.rust} = ${type.rust}(${value});\n`];
-			});
 			const options = type.kind.options;
 			const ors = options
 				? `impl std::ops::BitOr for ${type.rust} {\n    type Output = ${type.rust};\n\n    fn bitor(self, other: ${type.rust}) -> ${type.rust} {\n        ${type.rust}(self.0 | other.0)\n    }\n}\n\n`
 				: "";
-			const block = constants.length === 0 ? "" : `impl ${type.rust} {\n${constants.join("\n")}}\n\n`;
-			return `${documented(type.swift)}${attribute([`raw = ${quoted(type.swift)}`, ...(options ? ["options"] : [])])}#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]\npub struct ${type.rust}(pub ${type.kind.rawType});\n\n${block}${ors}`;
+			return `${documented(type.swift)}${attribute([`raw = ${quoted(type.swift)}`, ...(options ? ["options"] : [])])}#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]\npub struct ${type.rust}(pub ${type.kind.rawType});\n\n${ors}`;
 		}
 		case "cases": {
 			const variants = type.kind.cases.map((entry) => `    ${attribute([`case = ${quoted(entry.swift)}`])}    ${entry.rust},\n`);
@@ -65,6 +68,21 @@ export function renderType(type: BoundType, types: ReadonlyMap<string, BoundType
 			return `${documented(type.swift)}${attribute([`record = ${quoted(type.swift)}`])}#[derive(${derived})]\npub struct ${type.rust} {\n${fields.join("")}}\n\n`;
 		}
 	}
+}
+
+/** What an impl block of a raw value's constants holds at most, so that no one item outgrows a file. */
+const CONSTANTS = 40;
+
+/** A raw value's constants, in impl blocks the files they are packed into can hold. */
+export function renderConstants(type: BoundType, values: ReadonlyMap<string, bigint>): string[] {
+	if (type.kind.kind !== "raw") return [];
+	const constants = type.kind.constants.flatMap((constant) => {
+		const value = values.get(constant.precise);
+		return value === undefined ? [] : [`    ${documented(`${type.swift}.${constant.swift}`).replace("\n", "\n    ")}pub const ${constant.rust}: ${type.rust} = ${type.rust}(${value});\n`];
+	});
+	const blocks: string[] = [];
+	for (let start = 0; start < constants.length; start += CONSTANTS) blocks.push(`impl ${type.rust} {\n${constants.slice(start, start + CONSTANTS).join("\n")}}\n\n`);
+	return blocks;
 }
 
 /** A handle's clone: the same object, or a copy of the same value. */
@@ -89,7 +107,7 @@ const PROOF_PARAMETER: Readonly<Record<NonNullable<Binding["proof"]>, string>> =
 const PROOF_TYPE: Readonly<Record<NonNullable<Binding["proof"]>, string>> = { platform: "Platform", main_thread: "MainThread" };
 
 /** Each parameter's name, past the names the binding's proofs take. */
-function parameterNames(binding: Binding): string[] {
+export function parameterNames(binding: Binding): string[] {
 	const taken = new Set<string>(["platform", "main", "since"]);
 	return binding.parameters.map((parameter) => {
 		let name = parameter.name === "_" ? "value" : memberName(parameter.name);
@@ -137,4 +155,27 @@ export function renderBinding(binding: Binding, name: string, indent: string): s
 export function renderToken(name: string, availability: Availability): string {
 	const text = availableText(availability);
 	return `/// The proof that the platform the program runs on has what came in ${text}.\n${attribute(["token", `available = ${quoted(text)}`])}#[derive(Clone, Copy, Debug)]\npub struct ${name} {\n    absent: Absent,\n}\n\nimpl ${name} {\n    /// The proof, where the platform has it: \`#available\`.\n    ${attribute(["detect_available"])}    pub fn detect(platform: Platform) -> Option<${name}> {\n        let _ = platform;\n        None\n    }\n\n    /// What a binding that takes the proof gives natively: nothing, since no proof exists.\n    pub fn never<T>(self) -> T {\n        match self.absent {}\n    }\n}\n\n`;
+}
+
+/** What makes an adapter of a value of a type of Rust's that conforms to `type`, a protocol, by
+ * its impl of the protocol's trait: the handle of `any` of it. */
+export function renderAdapting(type: BoundType): string {
+	const handle = existentialName(type.rust);
+	return `impl ${handle} {\n    /// An object that conforms to \`${type.swift}\` by \`value\`'s impl of \`${type.rust}\`, holding \`value\` until\n    /// the platform and Rust let go of it.\n    ${attribute(["adapt"])}    pub fn new<T: ${type.rust}>(main: MainThread, value: T) -> ${handle} {\n        let _ = value;\n        main.never()\n    }\n}\n\n`;
+}
+
+/** The trait that stands for `type`, a protocol, with each of `requirements` by its name: one the
+ * protocol does not require has a body, which runs nothing natively, and which only the platform
+ * calls in a translation, where an impl leaves it out. */
+export function renderTrait(type: BoundType, requirements: readonly { readonly requirement: Requirement; readonly name: string }[]): string {
+	const methods = requirements.map(({ requirement, name }) => {
+		const names = parameterNames(requirement);
+		const parameters = ["&self", "main: MainThread", ...requirement.parameters.map((parameter, index) => `${names[index]}: ${parameter.type.rust}`)];
+		const output = requirement.output === null ? "" : ` -> ${requirement.output.rust}`;
+		// One a type may leave out is a line of `optional_requirement!`, so a trait of many fits a file.
+		if (requirement.optional) return `    optional_requirement!(${quoted(requirement.spelled)} fn ${name}(${parameters.join(", ")})${output});\n`;
+		return `\n    ${documented(requirement.what).trimEnd()}\n    ${attribute([`requirement = ${quoted(requirement.spelled)}`]).trimEnd()}\n    fn ${name}(${parameters.join(", ")})${output};\n\n`;
+	});
+	const doc = `/// \`${type.swift}\`, which a type conforms to through an adapter: \`${existentialName(type.rust)}::new\`.\n`;
+	return `${doc}${attribute([`adapter = ${quoted(type.swift)}`])}pub trait ${type.rust}: Sized + 'static {\n${methods.join("")}}\n\n`;
 }

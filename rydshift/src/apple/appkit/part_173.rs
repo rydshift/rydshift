@@ -3,215 +3,190 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsFontDescriptorAttributeName {
-    /// `AppKit.NSFontDescriptor.AttributeName.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsFontDescriptorAttributeName {
-        let _ = raw_value;
-        platform.never()
+impl NsDraggingSession {
+    /// `AppKit.NSDraggingSession.draggingFormation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingFormation"))]
+    pub fn dragging_formation(&self) -> NsDraggingFormation {
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.AttributeName.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontDescriptorAttributeName {
-        let _ = raw_value;
-        platform.never()
+    /// Sets `AppKit.NSDraggingSession.draggingFormation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingFormation", set))]
+    pub fn set_dragging_formation(&self, value: NsDraggingFormation) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.AttributeName.family`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "family"))]
-    pub fn family(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
+    /// `AppKit.NSDraggingSession.animatesToStartingPositionsOnCancelOrFail`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "animatesToStartingPositionsOnCancelOrFail")
+    )]
+    pub fn animates_to_starting_positions_on_cancel_or_fail(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.AttributeName.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
+    /// Sets `AppKit.NSDraggingSession.animatesToStartingPositionsOnCancelOrFail`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "animatesToStartingPositionsOnCancelOrFail", set)
+    )]
+    pub fn set_animates_to_starting_positions_on_cancel_or_fail(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.AttributeName.face`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "face"))]
-    pub fn face(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
+    /// `AppKit.NSDraggingSession.draggingLeaderIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingLeaderIndex"))]
+    pub fn dragging_leader_index(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.AttributeName.size`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "size"))]
-    pub fn size(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
+    /// Sets `AppKit.NSDraggingSession.draggingLeaderIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingLeaderIndex", set))]
+    pub fn set_dragging_leader_index(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.AttributeName.visibleName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "visibleName"))]
-    pub fn visible_name(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
+    /// `AppKit.NSDraggingSession.draggingPasteboard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingPasteboard"))]
+    pub fn dragging_pasteboard(&self) -> NsPasteboard {
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.AttributeName.matrix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "matrix"))]
-    pub fn matrix(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
+    /// `AppKit.NSDraggingSession.draggingSequenceNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingSequenceNumber"))]
+    pub fn dragging_sequence_number(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.AttributeName.variation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "variation"))]
-    pub fn variation(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
+    /// `AppKit.NSDraggingSession.draggingLocation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingLocation"))]
+    pub fn dragging_location(&self) -> CgPoint {
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.AttributeName.characterSet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "characterSet"))]
-    pub fn character_set(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
-    }
-}
-
-impl NsFontDescriptorAttributeName {
-    /// `AppKit.NSFontDescriptor.AttributeName.cascadeList`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cascadeList"))]
-    pub fn cascade_list(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.AttributeName.traits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "traits"))]
-    pub fn traits(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.AttributeName.fixedAdvance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fixedAdvance"))]
-    pub fn fixed_advance(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.AttributeName.featureSettings`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "featureSettings"))]
-    pub fn feature_settings(platform: Platform) -> NsFontDescriptorAttributeName {
+    /// `AppKit.NSDraggingSession.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsDraggingSession {
         platform.never()
     }
 }
 
-/// `AppKit.NSFontDescriptor.FeatureKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSFontDescriptor.FeatureKey")
-)]
-pub struct NsFontDescriptorFeatureKey {
+/// `any AppKit.NSDraggingSource`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSDraggingSource"))]
+pub struct AnyNsDraggingSource {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsFontDescriptorFeatureKey {
+impl Clone for AnyNsDraggingSource {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsFontDescriptorFeatureKey {
-    /// `AppKit.NSFontDescriptor.FeatureKey.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsFontDescriptorFeatureKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.FeatureKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontDescriptorFeatureKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.FeatureKey.typeIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeIdentifier"))]
-    pub fn type_identifier(platform: Platform) -> NsFontDescriptorFeatureKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.FeatureKey.selectorIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectorIdentifier"))]
-    pub fn selector_identifier(platform: Platform) -> NsFontDescriptorFeatureKey {
-        platform.never()
+impl AnyNsDraggingSource {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsDraggingSource) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }
 
-/// `AppKit.NSFontDescriptor.SymbolicTraits`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSFontDescriptor.SymbolicTraits")
-)]
-pub struct NsFontDescriptorSymbolicTraits {
+impl AnyNsDraggingSource {
+    /// An object that conforms to `AppKit.NSDraggingSource` by `value`'s impl of `NsDraggingSource`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsDraggingSource>(main: MainThread, value: T) -> AnyNsDraggingSource {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `AppKit.NSDraggingSource`, which a type conforms to through an adapter: `AnyNsDraggingSource::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSDraggingSource"))]
+pub trait NsDraggingSource: Sized + 'static {
+    optional_requirement!("draggingSession(_:endedAt:operation:)" fn dragging_session_ended_at_operation(&self, main: MainThread, session: NsDraggingSession, screen_point: CgPoint, operation: NsDragOperation));
+    optional_requirement!("draggingSession(_:movedTo:)" fn dragging_session_moved_to(&self, main: MainThread, session: NsDraggingSession, screen_point: CgPoint));
+
+    /// `AppKit.NSDraggingSource.draggingSession(_:sourceOperationMaskFor:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "draggingSession(_:sourceOperationMaskFor:)")
+    )]
+    fn dragging_session_source_operation_mask_for(
+        &self,
+        main: MainThread,
+        session: NsDraggingSession,
+        context: NsDraggingContext,
+    ) -> NsDragOperation;
+
+    optional_requirement!("draggingSession(_:willBeginAt:)" fn dragging_session_will_begin_at(&self, main: MainThread, session: NsDraggingSession, screen_point: CgPoint));
+    optional_requirement!("ignoreModifierKeys(for:)" fn ignore_modifier_keys(&self, main: MainThread, session: NsDraggingSession) -> bool);
+}
+
+/// `any AppKit.NSDrawerDelegate`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSDrawerDelegate"))]
+pub struct AnyNsDrawerDelegate {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsFontDescriptorSymbolicTraits {
+impl Clone for AnyNsDrawerDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsFontDescriptorSymbolicTraits {
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: u32) -> NsFontDescriptorSymbolicTraits {
-        let _ = raw_value;
-        platform.never()
+impl AnyNsDrawerDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsDrawerDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
     }
+}
 
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.italic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "italic"))]
-    pub fn italic(platform: Platform) -> NsFontDescriptorSymbolicTraits {
-        platform.never()
+impl AnyNsDrawerDelegate {
+    /// An object that conforms to `AppKit.NSDrawerDelegate` by `value`'s impl of `NsDrawerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsDrawerDelegate>(main: MainThread, value: T) -> AnyNsDrawerDelegate {
+        let _ = value;
+        main.never()
     }
+}
 
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.bold`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bold"))]
-    pub fn bold(platform: Platform) -> NsFontDescriptorSymbolicTraits {
-        platform.never()
+/// `AppKit.NSDrawerDelegate`, which a type conforms to through an adapter: `AnyNsDrawerDelegate::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSDrawerDelegate"))]
+pub trait NsDrawerDelegate: Sized + 'static {}
+
+/// `AppKit.NSDrawer.State`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSDrawer.State"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsDrawerState(pub usize);
+
+/// `any AppKit.NSEditor`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSEditor"))]
+pub struct AnyNsEditor {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsEditor {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
+}
 
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.expanded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "expanded"))]
-    pub fn expanded(platform: Platform) -> NsFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.condensed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "condensed"))]
-    pub fn condensed(platform: Platform) -> NsFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.monoSpace`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "monoSpace"))]
-    pub fn mono_space(platform: Platform) -> NsFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.vertical`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "vertical"))]
-    pub fn vertical(platform: Platform) -> NsFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.UIOptimized`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "UIOptimized"))]
-    pub fn ui_optimized(platform: Platform) -> NsFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.tightLeading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tightLeading"))]
-    pub fn tight_leading(platform: Platform) -> NsFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.looseLeading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "looseLeading"))]
-    pub fn loose_leading(platform: Platform) -> NsFontDescriptorSymbolicTraits {
-        platform.never()
+impl AnyNsEditor {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsEditor) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

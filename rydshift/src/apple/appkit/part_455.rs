@@ -3,187 +3,216 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsUnderlineStyle {
-    /// `AppKit.NSUnderlineStyle.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: isize) -> NsUnderlineStyle {
-        let _ = raw_value;
+impl NsTextLineFragment {
+    /// `AppKit.NSTextLineFragment.init(attributedString:range:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(attributedString:range:)"))]
+    pub fn with_attributed_string_range(
+        platform: Platform,
+        attributed_string: &NsAttributedString,
+        range: NsRange,
+    ) -> NsTextLineFragment {
+        let _ = (attributed_string, range);
         platform.never()
     }
 
-    /// `AppKit.NSUnderlineStyle.single`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "single"))]
-    pub fn single(platform: Platform) -> NsUnderlineStyle {
+    /// `AppKit.NSTextLineFragment.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, a_decoder: &NsCoder) -> Option<NsTextLineFragment> {
+        let _ = a_decoder;
         platform.never()
     }
 
-    /// `AppKit.NSUnderlineStyle.thick`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "thick"))]
-    pub fn thick(platform: Platform) -> NsUnderlineStyle {
-        platform.never()
+    /// `AppKit.NSTextLineFragment.attributedString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString"))]
+    pub fn attributed_string(&self) -> NsAttributedString {
+        match self.absent {}
     }
 
-    /// `AppKit.NSUnderlineStyle.double`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "double"))]
-    pub fn double(platform: Platform) -> NsUnderlineStyle {
-        platform.never()
+    /// `AppKit.NSTextLineFragment.characterRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "characterRange"))]
+    pub fn character_range(&self) -> NsRange {
+        match self.absent {}
     }
 
-    /// `AppKit.NSUnderlineStyle.patternDot`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "patternDot"))]
-    pub fn pattern_dot(platform: Platform) -> NsUnderlineStyle {
-        platform.never()
+    /// `AppKit.NSTextLineFragment.typographicBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typographicBounds"))]
+    pub fn typographic_bounds(&self) -> CgRect {
+        match self.absent {}
     }
 
-    /// `AppKit.NSUnderlineStyle.patternDash`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "patternDash"))]
-    pub fn pattern_dash(platform: Platform) -> NsUnderlineStyle {
-        platform.never()
+    /// `AppKit.NSTextLineFragment.glyphOrigin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "glyphOrigin"))]
+    pub fn glyph_origin(&self) -> CgPoint {
+        match self.absent {}
     }
 
-    /// `AppKit.NSUnderlineStyle.patternDashDot`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "patternDashDot"))]
-    pub fn pattern_dash_dot(platform: Platform) -> NsUnderlineStyle {
-        platform.never()
+    /// `AppKit.NSTextLineFragment.draw(at:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(at:in:)"))]
+    pub fn draw(&self, point: CgPoint, context: &CgContext) {
+        let _ = (point, context);
+        match self.absent {}
     }
 
-    /// `AppKit.NSUnderlineStyle.patternDashDotDot`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "patternDashDotDot"))]
-    pub fn pattern_dash_dot_dot(platform: Platform) -> NsUnderlineStyle {
-        platform.never()
+    /// `AppKit.NSTextLineFragment.locationForCharacter(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locationForCharacter(at:)"))]
+    pub fn location_for_character(&self, index: isize) -> CgPoint {
+        let _ = index;
+        match self.absent {}
     }
 
-    /// `AppKit.NSUnderlineStyle.byWord`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "byWord"))]
-    pub fn by_word(platform: Platform) -> NsUnderlineStyle {
+    /// `AppKit.NSTextLineFragment.characterIndex(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterIndex(for:)"))]
+    pub fn character_index(&self, point: CgPoint) -> isize {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextLineFragment.fractionOfDistanceThroughGlyph(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "fractionOfDistanceThroughGlyph(for:)")
+    )]
+    pub fn fraction_of_distance_through_glyph(&self, point: CgPoint) -> f64 {
+        let _ = point;
+        match self.absent {}
+    }
+}
+
+impl NsTextLineFragment {
+    /// `AppKit.NSTextLineFragment.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextLineFragment.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
 }
 
-/// `AppKit.NSUserDefaultsController`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSUserDefaultsController")
-)]
-pub struct NsUserDefaultsController {
+/// `AppKit.NSTextList`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextList"))]
+pub struct NsTextList {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsUserDefaultsController {
+impl Clone for NsTextList {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsUserDefaultsController {
-    /// The value as a `AppKit.NSController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_controller(&self) -> NsController {
-        match self.absent {}
-    }
-
+impl NsTextList {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSUserDefaultsController`.
+    /// The value, where `object` is a `AppKit.NSTextList`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsUserDefaultsController> {
+    pub fn downcast(object: &NsObject) -> Option<NsTextList> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsUserDefaultsController) -> bool {
+    pub fn identical(&self, other: &NsTextList) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsUserDefaultsController {
-    /// `AppKit.NSUserDefaultsController.shared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
-    pub fn shared(platform: Platform) -> NsUserDefaultsController {
+impl NsTextList {
+    /// `AppKit.NSTextList.init(markerFormat:options:startingItemNumber:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(markerFormat:options:startingItemNumber:)")
+    )]
+    pub fn with_marker_format_options_starting_item_number(
+        platform: Platform,
+        marker_format: &NsTextListMarkerFormat,
+        options: NsTextListOptions,
+        starting_item_number: isize,
+    ) -> NsTextList {
+        let _ = (marker_format, options, starting_item_number);
         platform.never()
     }
 
-    /// `AppKit.NSUserDefaultsController.init(coder:)`.
+    /// `AppKit.NSTextList.init(markerFormat:options:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(markerFormat:options:)"))]
+    pub fn with_marker_format_options(
+        platform: Platform,
+        marker_format: &NsTextListMarkerFormat,
+        options: isize,
+    ) -> NsTextList {
+        let _ = (marker_format, options);
+        platform.never()
+    }
+
+    /// `AppKit.NSTextList.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsUserDefaultsController> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextList> {
         let _ = coder;
         platform.never()
     }
 
-    /// `AppKit.NSUserDefaultsController.defaults`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaults"))]
-    pub fn defaults(&self) -> UserDefaults {
+    /// `AppKit.NSTextList.markerFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markerFormat"))]
+    pub fn marker_format(&self) -> NsTextListMarkerFormat {
         match self.absent {}
     }
 
-    /// `AppKit.NSUserDefaultsController.appliesImmediately`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appliesImmediately"))]
-    pub fn applies_immediately(&self) -> bool {
+    /// `AppKit.NSTextList.listOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "listOptions"))]
+    pub fn list_options(&self) -> NsTextListOptions {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSUserDefaultsController.appliesImmediately`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appliesImmediately", set))]
-    pub fn set_applies_immediately(&self, value: bool) {
+    /// `AppKit.NSTextList.startingItemNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startingItemNumber"))]
+    pub fn starting_item_number(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextList.startingItemNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startingItemNumber", set))]
+    pub fn set_starting_item_number(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSUserDefaultsController.hasUnappliedChanges`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUnappliedChanges"))]
-    pub fn has_unapplied_changes(&self) -> bool {
+    /// `AppKit.NSTextList.isOrdered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOrdered"))]
+    pub fn is_ordered(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSUserDefaultsController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsUserDefaultsController {
+    /// `AppKit.NSTextList.marker(forItemNumber:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "marker(forItemNumber:)"))]
+    pub fn marker(&self, item_number: isize) -> String {
+        let _ = item_number;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextList.includesTextListMarkers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "includesTextListMarkers",
+            available = "macOS 26.0"
+        )
+    )]
+    pub fn includes_text_list_markers(platform: Platform, since: SinceMacos26_0) -> bool {
+        let _ = since;
         platform.never()
-    }
-}
-
-/// `AppKit.NSUserInterfaceCompressionOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSUserInterfaceCompressionOptions")
-)]
-pub struct NsUserInterfaceCompressionOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsUserInterfaceCompressionOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsUserInterfaceCompressionOptions {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSUserInterfaceCompressionOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsUserInterfaceCompressionOptions> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsUserInterfaceCompressionOptions) -> bool {
-        let _ = other;
-        match self.absent {}
     }
 }

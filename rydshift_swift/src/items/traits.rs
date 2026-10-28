@@ -4,6 +4,7 @@
 //! `Self`, so a default method calls the methods of whichever impl it is the default of.
 
 use rydshift_ir::generics::Generics;
+use rydshift_ir::host::HostProtocol;
 use rydshift_ir::item::{Trait, TraitMethod};
 
 use super::{Member, Placed};
@@ -51,6 +52,12 @@ impl<'ir> SwiftCodegen<'ir> {
             self.error(place, "rydshift: a trait the symbol table does not name");
             return None;
         };
+        // A trait that stands for a protocol of Swift's has only what makes an adapter.
+        if let Some(HostProtocol::Swift(adapter)) = &trait_item.host {
+            return Some(vec![Placed::Member(
+                self.adapter_protocol(name, adapter, place)?,
+            )]);
+        }
         let mut members = vec![Declaration::AssociatedType {
             name: "Value".to_owned(),
         }];

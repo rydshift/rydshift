@@ -191,6 +191,14 @@ impl CgVector {
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CgpdfAccessPermissions(pub u32);
 
+impl std::ops::BitOr for CgpdfAccessPermissions {
+    type Output = CgpdfAccessPermissions;
+
+    fn bitor(self, other: CgpdfAccessPermissions) -> CgpdfAccessPermissions {
+        CgpdfAccessPermissions(self.0 | other.0)
+    }
+}
+
 impl CgpdfAccessPermissions {
     /// `CoreGraphics.CGPDFAccessPermissions.allowsLowQualityPrinting`.
     pub const ALLOWS_LOW_QUALITY_PRINTING: CgpdfAccessPermissions = CgpdfAccessPermissions(1);
@@ -215,12 +223,4 @@ impl CgpdfAccessPermissions {
 
     /// `CoreGraphics.CGPDFAccessPermissions.allowsFormFieldEntry`.
     pub const ALLOWS_FORM_FIELD_ENTRY: CgpdfAccessPermissions = CgpdfAccessPermissions(128);
-}
-
-impl std::ops::BitOr for CgpdfAccessPermissions {
-    type Output = CgpdfAccessPermissions;
-
-    fn bitor(self, other: CgpdfAccessPermissions) -> CgpdfAccessPermissions {
-        CgpdfAccessPermissions(self.0 | other.0)
-    }
 }

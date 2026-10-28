@@ -3,227 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTableView {
-    /// `AppKit.NSTableView.selectedRowIndexes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRowIndexes"))]
-    pub fn selected_row_indexes(&self) -> IndexSet {
+impl NsSpellChecker {
+    /// `AppKit.NSSpellChecker.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(platform: Platform) -> NsSpellChecker {
+        platform.never()
+    }
+
+    /// `AppKit.NSSpellChecker.sharedSpellCheckerExists`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "sharedSpellCheckerExists")
+    )]
+    pub fn shared_spell_checker_exists(platform: Platform) -> bool {
+        platform.never()
+    }
+
+    /// `AppKit.NSSpellChecker.uniqueSpellDocumentTag()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "uniqueSpellDocumentTag()")
+    )]
+    pub fn unique_spell_document_tag(platform: Platform) -> isize {
+        platform.never()
+    }
+
+    /// `AppKit.NSSpellChecker.checkSpelling(of:startingAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "checkSpelling(of:startingAt:)")
+    )]
+    pub fn check_spelling(&self, string_to_check: &str, starting_offset: isize) -> NsRange {
+        let _ = (string_to_check, starting_offset);
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.deselectColumn(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectColumn(_:)"))]
-    pub fn deselect_column(&self, column: isize) {
-        let _ = column;
+    /// `AppKit.NSSpellChecker.countWords(in:language:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "countWords(in:language:)"))]
+    pub fn count_words(&self, string_to_count: &str, language: Option<&str>) -> isize {
+        let _ = (string_to_count, language);
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.deselectRow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectRow(_:)"))]
-    pub fn deselect_row(&self, row: isize) {
-        let _ = row;
+    /// `AppKit.NSSpellChecker.userQuotesArray(forLanguage:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "userQuotesArray(forLanguage:)")
+    )]
+    pub fn user_quotes_array(&self, language: &str) -> Vec<String> {
+        let _ = language;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.selectedColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedColumn"))]
-    pub fn selected_column(&self) -> isize {
+    /// `AppKit.NSSpellChecker.updateSpellingPanel(withMisspelledWord:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "updateSpellingPanel(withMisspelledWord:)")
+    )]
+    pub fn update_spelling_panel(&self, word: &str) {
+        let _ = word;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.selectedRow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRow"))]
-    pub fn selected_row(&self) -> isize {
+    /// `AppKit.NSSpellChecker.spellingPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellingPanel"))]
+    pub fn spelling_panel(&self) -> NsPanel {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.isColumnSelected(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isColumnSelected(_:)"))]
-    pub fn is_column_selected(&self, column: isize) -> bool {
-        let _ = column;
+    /// `AppKit.NSSpellChecker.accessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
+    pub fn accessory_view(&self) -> Option<NsView> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.isRowSelected(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isRowSelected(_:)"))]
-    pub fn is_row_selected(&self, row: isize) -> bool {
-        let _ = row;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.numberOfSelectedColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfSelectedColumns"))]
-    pub fn number_of_selected_columns(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.numberOfSelectedRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfSelectedRows"))]
-    pub fn number_of_selected_rows(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.allowsTypeSelect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTypeSelect"))]
-    pub fn allows_type_select(&self) -> bool {
+    /// Sets `AppKit.NSSpellChecker.accessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
+    pub fn set_accessory_view(&self, value: Option<&NsView>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsTableView {
-    /// Sets `AppKit.NSTableView.allowsTypeSelect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTypeSelect", set))]
-    pub fn set_allows_type_select(&self, value: bool) {
-        let _ = value;
+impl NsSpellChecker {
+    /// `AppKit.NSSpellChecker.substitutionsPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "substitutionsPanel"))]
+    pub fn substitutions_panel(&self) -> NsPanel {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
-    pub fn style(&self) -> NsTableViewStyle {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableView.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
-    pub fn set_style(&self, value: NsTableViewStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.effectiveStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "effectiveStyle"))]
-    pub fn effective_style(&self) -> NsTableViewStyle {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.selectionHighlightStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionHighlightStyle"))]
-    pub fn selection_highlight_style(&self) -> NsTableViewSelectionHighlightStyle {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableView.selectionHighlightStyle`.
+    /// `AppKit.NSSpellChecker.substitutionsPanelAccessoryViewController`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "selectionHighlightStyle", set)
+        rydshift_tool::apple(property = "substitutionsPanelAccessoryViewController")
     )]
-    pub fn set_selection_highlight_style(&self, value: NsTableViewSelectionHighlightStyle) {
-        let _ = value;
+    pub fn substitutions_panel_accessory_view_controller(&self) -> Option<NsViewController> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.draggingDestinationFeedbackStyle`.
+    /// Sets `AppKit.NSSpellChecker.substitutionsPanelAccessoryViewController`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "draggingDestinationFeedbackStyle")
+        rydshift_tool::apple(property = "substitutionsPanelAccessoryViewController", set)
     )]
-    pub fn dragging_destination_feedback_style(
+    pub fn set_substitutions_panel_accessory_view_controller(
         &self,
-    ) -> NsTableViewDraggingDestinationFeedbackStyle {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableView.draggingDestinationFeedbackStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "draggingDestinationFeedbackStyle", set)
-    )]
-    pub fn set_dragging_destination_feedback_style(
-        &self,
-        value: NsTableViewDraggingDestinationFeedbackStyle,
+        value: Option<&NsViewController>,
     ) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.rect(ofColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rect(ofColumn:)"))]
-    pub fn rect_of_column(&self, column: isize) -> CgRect {
-        let _ = column;
+    /// `AppKit.NSSpellChecker.updatePanels()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updatePanels()"))]
+    pub fn update_panels(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.rect(ofRow:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rect(ofRow:)"))]
-    pub fn rect_of_row(&self, row: isize) -> CgRect {
-        let _ = row;
-        match self.absent {}
-    }
-}
-
-impl NsTableView {
-    /// `AppKit.NSTableView.columnIndexes(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "columnIndexes(in:)"))]
-    pub fn column_indexes(&self, rect: CgRect) -> IndexSet {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.rows(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rows(in:)"))]
-    pub fn rows(&self, rect: CgRect) -> NsRange {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.column(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "column(at:)"))]
-    pub fn column_at(&self, point: CgPoint) -> isize {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.row(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "row(at:)"))]
-    pub fn row_at(&self, point: CgPoint) -> isize {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.frameOfCell(atColumn:row:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frameOfCell(atColumn:row:)"))]
-    pub fn frame_of_cell(&self, column: isize, row: isize) -> CgRect {
-        let _ = (column, row);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.autosaveTableColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosaveTableColumns"))]
-    pub fn autosave_table_columns(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableView.autosaveTableColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosaveTableColumns", set))]
-    pub fn set_autosave_table_columns(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.editColumn(_:row:with:select:)`.
+    /// `AppKit.NSSpellChecker.ignoreWord(_:inSpellDocumentWithTag:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "editColumn(_:row:with:select:)")
+        rydshift_tool::apple(method = "ignoreWord(_:inSpellDocumentWithTag:)")
     )]
-    pub fn edit_column(&self, column: isize, row: isize, event: Option<&NsEvent>, select: bool) {
-        let _ = (column, row, event, select);
+    pub fn ignore_word(&self, word_to_ignore: &str, tag: isize) {
+        let _ = (word_to_ignore, tag);
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.drawRow(_:clipRect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawRow(_:clipRect:)"))]
-    pub fn draw_row(&self, row: isize, clip_rect: CgRect) {
-        let _ = (row, clip_rect);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.highlightSelection(inClipRect:)`.
+    /// `AppKit.NSSpellChecker.ignoredWords(inSpellDocumentWithTag:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "highlightSelection(inClipRect:)")
+        rydshift_tool::apple(method = "ignoredWords(inSpellDocumentWithTag:)")
     )]
-    pub fn highlight_selection(&self, clip_rect: CgRect) {
-        let _ = clip_rect;
+    pub fn ignored_words(&self, tag: isize) -> Option<Vec<String>> {
+        let _ = tag;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSpellChecker.setIgnoredWords(_:inSpellDocumentWithTag:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setIgnoredWords(_:inSpellDocumentWithTag:)")
+    )]
+    pub fn set_ignored_words(&self, words: &[&str], tag: isize) {
+        let _ = (words, tag);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSpellChecker.guesses(forWordRange:in:language:inSpellDocumentWithTag:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "guesses(forWordRange:in:language:inSpellDocumentWithTag:)")
+    )]
+    pub fn guesses(
+        &self,
+        range: NsRange,
+        string: &str,
+        language: Option<&str>,
+        tag: isize,
+    ) -> Option<Vec<String>> {
+        let _ = (range, string, language, tag);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSpellChecker.correction(forWordRange:in:language:inSpellDocumentWithTag:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "correction(forWordRange:in:language:inSpellDocumentWithTag:)"
+        )
+    )]
+    pub fn correction(
+        &self,
+        range: NsRange,
+        string: &str,
+        language: &str,
+        tag: isize,
+    ) -> Option<String> {
+        let _ = (range, string, language, tag);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSpellChecker.completions(forPartialWordRange:in:language:inSpellDocumentWithTag:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "completions(forPartialWordRange:in:language:inSpellDocumentWithTag:)"
+        )
+    )]
+    pub fn completions(
+        &self,
+        range: NsRange,
+        string: &str,
+        language: Option<&str>,
+        tag: isize,
+    ) -> Option<Vec<String>> {
+        let _ = (range, string, language, tag);
         match self.absent {}
     }
 }

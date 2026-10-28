@@ -6,51 +6,67 @@
 /// `AppKit.NSLevelIndicator.PlaceholderVisibility`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSLevelIndicator.PlaceholderVisibility")
+    rydshift_tool::apple(raw = "AppKit.NSLevelIndicator.PlaceholderVisibility")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsLevelIndicatorPlaceholderVisibility {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "always"))]
-    Always,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "whileEditing"))]
-    WhileEditing,
+pub struct NsLevelIndicatorPlaceholderVisibility(pub isize);
+
+impl NsLevelIndicatorPlaceholderVisibility {
+    /// `AppKit.NSLevelIndicator.PlaceholderVisibility.automatic`.
+    pub const AUTOMATIC: NsLevelIndicatorPlaceholderVisibility =
+        NsLevelIndicatorPlaceholderVisibility(0);
+
+    /// `AppKit.NSLevelIndicator.PlaceholderVisibility.always`.
+    pub const ALWAYS: NsLevelIndicatorPlaceholderVisibility =
+        NsLevelIndicatorPlaceholderVisibility(1);
+
+    /// `AppKit.NSLevelIndicator.PlaceholderVisibility.whileEditing`.
+    pub const WHILE_EDITING: NsLevelIndicatorPlaceholderVisibility =
+        NsLevelIndicatorPlaceholderVisibility(2);
 }
 
 /// `AppKit.NSLevelIndicator.Style`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSLevelIndicator.Style")
-)]
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSLevelIndicator.Style"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsLevelIndicatorStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "relevancy"))]
-    Relevancy,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "continuousCapacity"))]
-    ContinuousCapacity,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "discreteCapacity"))]
-    DiscreteCapacity,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "rating"))]
-    Rating,
+pub struct NsLevelIndicatorStyle(pub usize);
+
+impl NsLevelIndicatorStyle {
+    /// `AppKit.NSLevelIndicator.Style.relevancy`.
+    pub const RELEVANCY: NsLevelIndicatorStyle = NsLevelIndicatorStyle(0);
+
+    /// `AppKit.NSLevelIndicator.Style.continuousCapacity`.
+    pub const CONTINUOUS_CAPACITY: NsLevelIndicatorStyle = NsLevelIndicatorStyle(1);
+
+    /// `AppKit.NSLevelIndicator.Style.discreteCapacity`.
+    pub const DISCRETE_CAPACITY: NsLevelIndicatorStyle = NsLevelIndicatorStyle(2);
+
+    /// `AppKit.NSLevelIndicator.Style.rating`.
+    pub const RATING: NsLevelIndicatorStyle = NsLevelIndicatorStyle(3);
 }
 
 /// `AppKit.NSLineBreakMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSLineBreakMode"))]
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSLineBreakMode"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsLineBreakMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "byWordWrapping"))]
-    ByWordWrapping,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "byCharWrapping"))]
-    ByCharWrapping,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "byClipping"))]
-    ByClipping,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "byTruncatingHead"))]
-    ByTruncatingHead,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "byTruncatingTail"))]
-    ByTruncatingTail,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "byTruncatingMiddle"))]
-    ByTruncatingMiddle,
+pub struct NsLineBreakMode(pub usize);
+
+impl NsLineBreakMode {
+    /// `AppKit.NSLineBreakMode.byWordWrapping`.
+    pub const BY_WORD_WRAPPING: NsLineBreakMode = NsLineBreakMode(0);
+
+    /// `AppKit.NSLineBreakMode.byCharWrapping`.
+    pub const BY_CHAR_WRAPPING: NsLineBreakMode = NsLineBreakMode(1);
+
+    /// `AppKit.NSLineBreakMode.byClipping`.
+    pub const BY_CLIPPING: NsLineBreakMode = NsLineBreakMode(2);
+
+    /// `AppKit.NSLineBreakMode.byTruncatingHead`.
+    pub const BY_TRUNCATING_HEAD: NsLineBreakMode = NsLineBreakMode(3);
+
+    /// `AppKit.NSLineBreakMode.byTruncatingTail`.
+    pub const BY_TRUNCATING_TAIL: NsLineBreakMode = NsLineBreakMode(4);
+
+    /// `AppKit.NSLineBreakMode.byTruncatingMiddle`.
+    pub const BY_TRUNCATING_MIDDLE: NsLineBreakMode = NsLineBreakMode(5);
 }
 
 /// `AppKit.NSMagnificationGestureRecognizer`.

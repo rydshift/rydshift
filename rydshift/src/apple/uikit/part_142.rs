@@ -3,231 +3,213 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiDocument {
-    /// `UIKit.UIDocument.presentedItemOperationQueue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "presentedItemOperationQueue")
-    )]
-    pub fn presented_item_operation_queue(&self) -> OperationQueue {
-        match self.absent {}
+impl UiColor {
+    /// `UIKit.UIColor.systemGray2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGray2"))]
+    pub fn system_gray2(platform: Platform) -> UiColor {
+        platform.never()
     }
 
-    /// `UIKit.UIDocument.presentedItemDidMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidMove(to:)"))]
-    pub fn presented_item_did_move(&self, new_url: &Url) {
-        let _ = new_url;
-        match self.absent {}
+    /// `UIKit.UIColor.systemGray3`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGray3"))]
+    pub fn system_gray3(platform: Platform) -> UiColor {
+        platform.never()
     }
 
-    /// `UIKit.UIDocument.presentedItemDidChange()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidChange()"))]
-    pub fn presented_item_did_change(&self) {
-        match self.absent {}
+    /// `UIKit.UIColor.systemGray4`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGray4"))]
+    pub fn system_gray4(platform: Platform) -> UiColor {
+        platform.never()
     }
 
-    /// `UIKit.UIDocument.presentedItemDidGain(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidGain(_:)"))]
-    pub fn presented_item_did_gain(&self, version: &NsFileVersion) {
-        let _ = version;
-        match self.absent {}
+    /// `UIKit.UIColor.systemGray5`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGray5"))]
+    pub fn system_gray5(platform: Platform) -> UiColor {
+        platform.never()
     }
 
-    /// `UIKit.UIDocument.presentedItemDidLose(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidLose(_:)"))]
-    pub fn presented_item_did_lose(&self, version: &NsFileVersion) {
-        let _ = version;
-        match self.absent {}
+    /// `UIKit.UIColor.systemGray6`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGray6"))]
+    pub fn system_gray6(platform: Platform) -> UiColor {
+        platform.never()
     }
 
-    /// `UIKit.UIDocument.presentedItemDidResolveConflict(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedItemDidResolveConflict(_:)")
-    )]
-    pub fn presented_item_did_resolve_conflict(&self, version: &NsFileVersion) {
-        let _ = version;
-        match self.absent {}
+    /// `UIKit.UIColor.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tintColor"))]
+    pub fn tint_color(platform: Platform) -> UiColor {
+        platform.never()
     }
 
-    /// `UIKit.UIDocument.presentedSubitemDidAppear(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedSubitemDidAppear(at:)")
-    )]
-    pub fn presented_subitem_did_appear(&self, url: &Url) {
-        let _ = url;
-        match self.absent {}
+    /// `UIKit.UIColor.label`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "label"))]
+    pub fn label(platform: Platform) -> UiColor {
+        platform.never()
     }
 
-    /// `UIKit.UIDocument.presentedSubitem(at:didMoveTo:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedSubitem(at:didMoveTo:)")
-    )]
-    pub fn presented_subitem_at_did_move_to(&self, old_url: &Url, new_url: &Url) {
-        let _ = (old_url, new_url);
-        match self.absent {}
+    /// `UIKit.UIColor.secondaryLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "secondaryLabel"))]
+    pub fn secondary_label(platform: Platform) -> UiColor {
+        platform.never()
     }
 
-    /// `UIKit.UIDocument.presentedSubitemDidChange(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedSubitemDidChange(at:)")
-    )]
-    pub fn presented_subitem_did_change(&self, url: &Url) {
-        let _ = url;
-        match self.absent {}
+    /// `UIKit.UIColor.tertiaryLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tertiaryLabel"))]
+    pub fn tertiary_label(platform: Platform) -> UiColor {
+        platform.never()
     }
 
-    /// `UIKit.UIDocument.presentedSubitem(at:didGain:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedSubitem(at:didGain:)")
-    )]
-    pub fn presented_subitem_at_did_gain(&self, url: &Url, version: &NsFileVersion) {
-        let _ = (url, version);
-        match self.absent {}
+    /// `UIKit.UIColor.quaternaryLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "quaternaryLabel"))]
+    pub fn quaternary_label(platform: Platform) -> UiColor {
+        platform.never()
     }
 }
 
-impl UiDocument {
-    /// `UIKit.UIDocument.presentedSubitem(at:didLose:)`.
+impl UiColor {
+    /// `UIKit.UIColor.link`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "link"))]
+    pub fn link(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.placeholderText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "placeholderText"))]
+    pub fn placeholder_text(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.separator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "separator"))]
+    pub fn separator(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.opaqueSeparator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "opaqueSeparator"))]
+    pub fn opaque_separator(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.systemBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemBackground"))]
+    pub fn system_background(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.secondarySystemBackground`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "presentedSubitem(at:didLose:)")
+        rydshift_tool::apple(static_property = "secondarySystemBackground")
     )]
-    pub fn presented_subitem_at_did_lose(&self, url: &Url, version: &NsFileVersion) {
-        let _ = (url, version);
-        match self.absent {}
+    pub fn secondary_system_background(platform: Platform) -> UiColor {
+        platform.never()
     }
 
-    /// `UIKit.UIDocument.presentedSubitem(at:didResolve:)`.
+    /// `UIKit.UIColor.tertiarySystemBackground`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "presentedSubitem(at:didResolve:)")
+        rydshift_tool::apple(static_property = "tertiarySystemBackground")
     )]
-    pub fn presented_subitem_at_did_resolve(&self, url: &Url, version: &NsFileVersion) {
-        let _ = (url, version);
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIDocumentBrowserAction`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIDocumentBrowserAction")
-)]
-pub struct UiDocumentBrowserAction {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiDocumentBrowserAction {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiDocumentBrowserAction {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    pub fn tertiary_system_background(platform: Platform) -> UiColor {
+        platform.never()
     }
 
-    /// The value, where `object` is a `UIKit.UIDocumentBrowserAction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiDocumentBrowserAction> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiDocumentBrowserAction) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiDocumentBrowserAction {
-    /// `UIKit.UIDocumentBrowserAction.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserAction.localizedTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedTitle"))]
-    pub fn localized_title(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserAction.availability`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availability"))]
-    pub fn availability(&self) -> UiDocumentBrowserActionAvailability {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserAction.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentBrowserAction.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocumentBrowserAction.supportedContentTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportedContentTypes"))]
-    pub fn supported_content_types(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentBrowserAction.supportedContentTypes`.
+    /// `UIKit.UIColor.systemGroupedBackground`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "supportedContentTypes", set)
+        rydshift_tool::apple(static_property = "systemGroupedBackground")
     )]
-    pub fn set_supported_content_types(&self, value: &[&str]) {
-        let _ = value;
-        match self.absent {}
+    pub fn system_grouped_background(platform: Platform) -> UiColor {
+        platform.never()
     }
 
-    /// `UIKit.UIDocumentBrowserAction.supportsMultipleItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportsMultipleItems"))]
-    pub fn supports_multiple_items(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocumentBrowserAction.supportsMultipleItems`.
+    /// `UIKit.UIColor.secondarySystemGroupedBackground`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "supportsMultipleItems", set)
+        rydshift_tool::apple(static_property = "secondarySystemGroupedBackground")
     )]
-    pub fn set_supports_multiple_items(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    pub fn secondary_system_grouped_background(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.tertiarySystemGroupedBackground`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "tertiarySystemGroupedBackground")
+    )]
+    pub fn tertiary_system_grouped_background(platform: Platform) -> UiColor {
+        platform.never()
     }
 }
 
-/// `UIKit.UIDocumentBrowserAction.Availability`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIDocumentBrowserAction.Availability")
-)]
-pub struct UiDocumentBrowserActionAvailability {
-    pub(crate) absent: Absent,
-}
+impl UiColor {
+    /// `UIKit.UIColor.systemFill`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemFill"))]
+    pub fn system_fill(platform: Platform) -> UiColor {
+        platform.never()
+    }
 
-impl Clone for UiDocumentBrowserActionAvailability {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UIColor.secondarySystemFill`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "secondarySystemFill")
+    )]
+    pub fn secondary_system_fill(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.tertiarySystemFill`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tertiarySystemFill"))]
+    pub fn tertiary_system_fill(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.quaternarySystemFill`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "quaternarySystemFill")
+    )]
+    pub fn quaternary_system_fill(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.lightText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lightText"))]
+    pub fn light_text(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.darkText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "darkText"))]
+    pub fn dark_text(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.accessibilityName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessibilityName"))]
+    pub fn accessibility_name(&self) -> String {
         match self.absent {}
+    }
+
+    /// `UIKit.UIColor.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.readableTypeIdentifiersForItemProvider`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "readableTypeIdentifiersForItemProvider")
+    )]
+    pub fn readable_type_identifiers_for_item_provider(platform: Platform) -> Vec<String> {
+        platform.never()
     }
 }

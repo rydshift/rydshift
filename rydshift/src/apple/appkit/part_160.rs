@@ -3,200 +3,194 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsEvent {
-    /// `AppKit.NSEvent.pressedMouseButtons`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "pressedMouseButtons")
-    )]
-    pub fn pressed_mouse_buttons(platform: Platform) -> isize {
-        platform.never()
+impl NsDictionaryController {
+    /// `AppKit.NSDictionaryController.newObject()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "newObject()"))]
+    pub fn new_object(&self) -> NsDictionaryControllerKeyValuePair {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.doubleClickInterval`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "doubleClickInterval")
-    )]
-    pub fn double_click_interval(platform: Platform) -> f64 {
-        platform.never()
+    /// `AppKit.NSDictionaryController.initialKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "initialKey"))]
+    pub fn initial_key(&self) -> String {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.keyRepeatDelay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "keyRepeatDelay"))]
-    pub fn key_repeat_delay(platform: Platform) -> f64 {
-        platform.never()
+    /// Sets `AppKit.NSDictionaryController.initialKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "initialKey", set))]
+    pub fn set_initial_key(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.keyRepeatInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "keyRepeatInterval"))]
-    pub fn key_repeat_interval(platform: Platform) -> f64 {
-        platform.never()
+    /// `AppKit.NSDictionaryController.includedKeys`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "includedKeys"))]
+    pub fn included_keys(&self) -> Vec<String> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.removeMonitor(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "removeMonitor(_:)"))]
-    pub fn remove_monitor(platform: Platform, event_monitor: &NsObject) {
-        let _ = event_monitor;
-        platform.never()
+    /// Sets `AppKit.NSDictionaryController.includedKeys`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "includedKeys", set))]
+    pub fn set_included_keys(&self, value: &[&str]) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.init(coder:)`.
+    /// `AppKit.NSDictionaryController.excludedKeys`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "excludedKeys"))]
+    pub fn excluded_keys(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDictionaryController.excludedKeys`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "excludedKeys", set))]
+    pub fn set_excluded_keys(&self, value: &[&str]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDictionaryController.localizedKeyTable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedKeyTable"))]
+    pub fn localized_key_table(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDictionaryController.localizedKeyTable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedKeyTable", set))]
+    pub fn set_localized_key_table(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDictionaryController.init(content:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(content:)"))]
+    pub fn with_content(platform: Platform, content: Option<&NsObject>) -> NsDictionaryController {
+        let _ = content;
+        platform.never()
+    }
+}
+
+impl NsDictionaryController {
+    /// `AppKit.NSDictionaryController.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsEvent> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsDictionaryController> {
         let _ = coder;
         platform.never()
     }
 
-    /// `AppKit.NSEvent.foreverDuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "foreverDuration"))]
-    pub fn forever_duration(platform: Platform) -> f64 {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.init()`.
+    /// `AppKit.NSDictionaryController.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsEvent {
+    pub fn new(platform: Platform) -> NsDictionaryController {
         platform.never()
-    }
-
-    /// `AppKit.NSEvent.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
     }
 }
 
-/// `AppKit.NSEvent.ButtonMask`.
+/// `AppKit.NSDictionaryControllerKeyValuePair`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSEvent.ButtonMask")
+    rydshift_tool::apple(class = "AppKit.NSDictionaryControllerKeyValuePair")
 )]
-pub struct NsEventButtonMask {
+pub struct NsDictionaryControllerKeyValuePair {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsEventButtonMask {
+impl Clone for NsDictionaryControllerKeyValuePair {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsEventButtonMask {
-    /// `AppKit.NSEvent.ButtonMask.penTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "penTip"))]
-    pub fn pen_tip(platform: Platform) -> NsEventButtonMask {
-        platform.never()
+impl NsDictionaryControllerKeyValuePair {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.ButtonMask.penLowerSide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "penLowerSide"))]
-    pub fn pen_lower_side(platform: Platform) -> NsEventButtonMask {
-        platform.never()
+    /// The value, where `object` is a `AppKit.NSDictionaryControllerKeyValuePair`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsDictionaryControllerKeyValuePair> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSEvent.ButtonMask.penUpperSide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "penUpperSide"))]
-    pub fn pen_upper_side(platform: Platform) -> NsEventButtonMask {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsDictionaryControllerKeyValuePair) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }
 
-/// `AppKit.NSEvent.EventSubtype`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSEvent.EventSubtype"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsEventEventSubtype {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "windowExposed"))]
-    WindowExposed,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "applicationActivated"))]
-    ApplicationActivated,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "applicationDeactivated"))]
-    ApplicationDeactivated,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "windowMoved"))]
-    WindowMoved,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "screenChanged"))]
-    ScreenChanged,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "touch"))]
-    Touch,
+impl NsDictionaryControllerKeyValuePair {
+    /// `AppKit.NSDictionaryControllerKeyValuePair.key`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "key"))]
+    pub fn key(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDictionaryControllerKeyValuePair.key`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "key", set))]
+    pub fn set_key(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDictionaryControllerKeyValuePair.localizedKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedKey"))]
+    pub fn localized_key(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDictionaryControllerKeyValuePair.localizedKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedKey", set))]
+    pub fn set_localized_key(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDictionaryControllerKeyValuePair.isExplicitlyIncluded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExplicitlyIncluded"))]
+    pub fn is_explicitly_included(&self) -> bool {
+        match self.absent {}
+    }
 }
 
-/// `AppKit.NSEvent.EventTypeMask`.
+/// `AppKit.NSDiffableDataSourceSnapshotReference`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSEvent.EventTypeMask")
+    rydshift_tool::apple(class = "AppKit.NSDiffableDataSourceSnapshotReference")
 )]
-pub struct NsEventEventTypeMask {
+pub struct NsDiffableDataSourceSnapshotReference {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsEventEventTypeMask {
+impl Clone for NsDiffableDataSourceSnapshotReference {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsEventEventTypeMask {
-    /// `AppKit.NSEvent.EventTypeMask.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: u64) -> NsEventEventTypeMask {
-        let _ = raw_value;
-        platform.never()
+impl NsDiffableDataSourceSnapshotReference {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.EventTypeMask.leftMouseDown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "leftMouseDown"))]
-    pub fn left_mouse_down(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
+    /// The value, where `object` is a `AppKit.NSDiffableDataSourceSnapshotReference`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsDiffableDataSourceSnapshotReference> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSEvent.EventTypeMask.leftMouseUp`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "leftMouseUp"))]
-    pub fn left_mouse_up(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.rightMouseDown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rightMouseDown"))]
-    pub fn right_mouse_down(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.rightMouseUp`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rightMouseUp"))]
-    pub fn right_mouse_up(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.mouseMoved`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mouseMoved"))]
-    pub fn mouse_moved(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.leftMouseDragged`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "leftMouseDragged"))]
-    pub fn left_mouse_dragged(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.rightMouseDragged`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rightMouseDragged"))]
-    pub fn right_mouse_dragged(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.mouseEntered`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mouseEntered"))]
-    pub fn mouse_entered(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.mouseExited`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mouseExited"))]
-    pub fn mouse_exited(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsDiffableDataSourceSnapshotReference) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

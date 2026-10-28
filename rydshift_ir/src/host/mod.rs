@@ -46,6 +46,13 @@ impl HostCall {
     }
 }
 
+/// A protocol of a platform's that a trait of the crate stands for, which an impl of the trait
+/// conforms to.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub enum HostProtocol {
+    Swift(swift::adapter::SwiftAdapter),
+}
+
 /// A type a platform provides: a struct a crate declares with the platform's attribute, whose
 /// values are the platform's own. Nothing of the crate drops one.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]

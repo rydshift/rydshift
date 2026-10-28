@@ -3,191 +3,207 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsxpcConnection {
-    /// `Foundation.NSXPCConnection.init(serviceName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(serviceName:)", available = "macOS 15.0")
-    )]
-    pub fn with_service_name(platform: Platform, service_name: &str) -> NsxpcConnection {
-        let _ = service_name;
-        platform.never()
-    }
-
-    /// `Foundation.NSXPCConnection.serviceName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "serviceName"))]
-    pub fn service_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSXPCConnection.init(machServiceName:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(machServiceName:options:)", available = "macOS 15.0")
-    )]
-    pub fn with_mach_service_name_options(
-        platform: Platform,
-        name: &str,
-        options: NsxpcConnectionOptions,
-    ) -> NsxpcConnection {
-        let _ = (name, options);
-        platform.never()
-    }
-
-    /// `Foundation.NSXPCConnection.init(listenerEndpoint:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(listenerEndpoint:)"))]
-    pub fn with_listener_endpoint(
-        platform: Platform,
-        endpoint: &NsxpcListenerEndpoint,
-    ) -> NsxpcConnection {
-        let _ = endpoint;
-        platform.never()
-    }
-
-    /// `Foundation.NSXPCConnection.endpoint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endpoint"))]
-    pub fn endpoint(&self) -> NsxpcListenerEndpoint {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSXPCConnection.exportedInterface`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exportedInterface"))]
-    pub fn exported_interface(&self) -> Option<NsxpcInterface> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSXPCConnection.exportedInterface`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exportedInterface", set))]
-    pub fn set_exported_interface(&self, value: Option<&NsxpcInterface>) {
+impl NsurlComponents {
+    /// Sets `Foundation.NSURLComponents.user`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "user", set))]
+    pub fn set_user(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSXPCConnection.remoteObjectInterface`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "remoteObjectInterface"))]
-    pub fn remote_object_interface(&self) -> Option<NsxpcInterface> {
+    /// `Foundation.NSURLComponents.password`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "password"))]
+    pub fn password(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSXPCConnection.remoteObjectInterface`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "remoteObjectInterface", set)
-    )]
-    pub fn set_remote_object_interface(&self, value: Option<&NsxpcInterface>) {
+    /// Sets `Foundation.NSURLComponents.password`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "password", set))]
+    pub fn set_password(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSXPCConnection.resume()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resume()"))]
-    pub fn resume(&self) {
+    /// `Foundation.NSURLComponents.host`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "host"))]
+    pub fn host(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSURLComponents.host`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "host", set))]
+    pub fn set_host(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLComponents.port`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port"))]
+    pub fn port(&self) -> Option<NsNumber> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSURLComponents.port`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port", set))]
+    pub fn set_port(&self, value: Option<&NsNumber>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLComponents.path`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "path"))]
+    pub fn path(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSURLComponents.path`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "path", set))]
+    pub fn set_path(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLComponents.query`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "query"))]
+    pub fn query(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
-impl NsxpcConnection {
-    /// `Foundation.NSXPCConnection.suspend()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "suspend()"))]
-    pub fn suspend(&self) {
+impl NsurlComponents {
+    /// Sets `Foundation.NSURLComponents.query`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "query", set))]
+    pub fn set_query(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSXPCConnection.activate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activate()"))]
-    pub fn activate(&self) {
+    /// `Foundation.NSURLComponents.fragment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fragment"))]
+    pub fn fragment(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSXPCConnection.invalidate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidate()"))]
-    pub fn invalidate(&self) {
+    /// Sets `Foundation.NSURLComponents.fragment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fragment", set))]
+    pub fn set_fragment(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSXPCConnection.current()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "current()"))]
-    pub fn current(platform: Platform) -> Option<NsxpcConnection> {
-        platform.never()
+    /// `Foundation.NSURLComponents.percentEncodedUser`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedUser"))]
+    pub fn percent_encoded_user(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `Foundation.NSXPCConnection.setCodeSigningRequirement(_:)`.
+    /// Sets `Foundation.NSURLComponents.percentEncodedUser`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedUser", set))]
+    pub fn set_percent_encoded_user(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLComponents.percentEncodedPassword`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedPassword"))]
+    pub fn percent_encoded_password(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSURLComponents.percentEncodedPassword`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setCodeSigningRequirement(_:)", available = "macOS 15.0")
+        rydshift_tool::apple(property = "percentEncodedPassword", set)
     )]
-    pub fn set_code_signing_requirement(&self, requirement: &str) {
-        let _ = requirement;
+    pub fn set_percent_encoded_password(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSXPCConnection.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsxpcConnection {
-        platform.never()
+    /// `Foundation.NSURLComponents.percentEncodedPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedPath"))]
+    pub fn percent_encoded_path(&self) -> Option<String> {
+        match self.absent {}
     }
-}
 
-/// `Foundation.NSXPCConnection.Options`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSXPCConnection.Options", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsxpcConnectionOptions(pub usize);
-
-impl NsxpcConnectionOptions {
-    /// `Foundation.NSXPCConnection.Options.privileged`.
-    pub const PRIVILEGED: NsxpcConnectionOptions = NsxpcConnectionOptions(4096);
-}
-
-impl std::ops::BitOr for NsxpcConnectionOptions {
-    type Output = NsxpcConnectionOptions;
-
-    fn bitor(self, other: NsxpcConnectionOptions) -> NsxpcConnectionOptions {
-        NsxpcConnectionOptions(self.0 | other.0)
+    /// Sets `Foundation.NSURLComponents.percentEncodedPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedPath", set))]
+    pub fn set_percent_encoded_path(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `Foundation.NSXPCInterface`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSXPCInterface"))]
-pub struct NsxpcInterface {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsxpcInterface {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.NSURLComponents.percentEncodedQuery`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQuery"))]
+    pub fn percent_encoded_query(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
-impl NsxpcInterface {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsurlComponents {
+    /// Sets `Foundation.NSURLComponents.percentEncodedQuery`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQuery", set))]
+    pub fn set_percent_encoded_query(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSXPCInterface`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsxpcInterface> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsxpcInterface) -> bool {
-        let _ = other;
+    /// `Foundation.NSURLComponents.percentEncodedFragment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedFragment"))]
+    pub fn percent_encoded_fragment(&self) -> Option<String> {
         match self.absent {}
     }
-}
 
-impl NsxpcInterface {
-    /// `Foundation.NSXPCInterface.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsxpcInterface {
-        platform.never()
+    /// Sets `Foundation.NSURLComponents.percentEncodedFragment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "percentEncodedFragment", set)
+    )]
+    pub fn set_percent_encoded_fragment(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLComponents.encodedHost`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "encodedHost"))]
+    pub fn encoded_host(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSURLComponents.encodedHost`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "encodedHost", set))]
+    pub fn set_encoded_host(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLComponents.rangeOfScheme`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfScheme"))]
+    pub fn range_of_scheme(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLComponents.rangeOfUser`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfUser"))]
+    pub fn range_of_user(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLComponents.rangeOfPassword`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfPassword"))]
+    pub fn range_of_password(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLComponents.rangeOfHost`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfHost"))]
+    pub fn range_of_host(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLComponents.rangeOfPort`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfPort"))]
+    pub fn range_of_port(&self) -> NsRange {
+        match self.absent {}
     }
 }

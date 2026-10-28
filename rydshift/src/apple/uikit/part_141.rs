@@ -3,184 +3,216 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiDocument {
-    /// `UIKit.UIDocument.enableEditing()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableEditing()"))]
-    pub fn enable_editing(&self) {
+impl UiColor {
+    /// `UIKit.UIColor.orange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "orange"))]
+    pub fn orange(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.purple`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "purple"))]
+    pub fn purple(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.brown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "brown"))]
+    pub fn brown(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.clear`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "clear"))]
+    pub fn clear(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.set()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set()"))]
+    pub fn set(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UIDocument.undoManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager"))]
-    pub fn undo_manager(&self) -> Option<UndoManager> {
+    /// `UIKit.UIColor.setFill()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFill()"))]
+    pub fn set_fill(&self) {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDocument.undoManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager", set))]
-    pub fn set_undo_manager(&self, value: Option<&UndoManager>) {
-        let _ = value;
+    /// `UIKit.UIColor.setStroke()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setStroke()"))]
+    pub fn set_stroke(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UIDocument.hasUnsavedChanges`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUnsavedChanges"))]
-    pub fn has_unsaved_changes(&self) -> bool {
+    /// `UIKit.UIColor.withAlphaComponent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withAlphaComponent(_:)"))]
+    pub fn with_alpha_component(&self, alpha: f64) -> UiColor {
+        let _ = alpha;
         match self.absent {}
     }
 
-    /// `UIKit.UIDocument.updateChangeCount(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateChangeCount(_:)"))]
-    pub fn update_change_count(&self, change: UiDocumentChangeKind) {
-        let _ = change;
+    /// `UIKit.UIColor.cgColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgColor"))]
+    pub fn cg_color(&self) -> CgColor {
         match self.absent {}
     }
 
-    /// `UIKit.UIDocument.updateChangeCount(withToken:for:)`.
+    /// `UIKit.UIColor.linearExposure`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "updateChangeCount(withToken:for:)")
+        rydshift_tool::apple(
+            property = "linearExposure",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn update_change_count_with_token_for(
-        &self,
-        change_count_token: &NsObject,
-        save_operation: UiDocumentSaveOperation,
-    ) {
-        let _ = (change_count_token, save_operation);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.savingFileType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "savingFileType"))]
-    pub fn saving_file_type(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.fileNameExtension(forType:saveOperation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fileNameExtension(forType:saveOperation:)")
-    )]
-    pub fn file_name_extension(
-        &self,
-        type_name: Option<&str>,
-        save_operation: UiDocumentSaveOperation,
-    ) -> String {
-        let _ = (type_name, save_operation);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.writeContents(_:to:for:originalContentsURL:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "writeContents(_:to:for:originalContentsURL:)", throws)
-    )]
-    pub fn write_contents(
-        &self,
-        contents: &NsObject,
-        url: &Url,
-        save_operation: UiDocumentSaveOperation,
-        original_contents_url: Option<&Url>,
-    ) -> Result<(), Error> {
-        let _ = (contents, url, save_operation, original_contents_url);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.read(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:)", throws))]
-    pub fn read(&self, url: &Url) -> Result<(), Error> {
-        let _ = url;
+    pub fn linear_exposure(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
+        let _ = since;
         match self.absent {}
     }
 }
 
-impl UiDocument {
-    /// `UIKit.UIDocument.userActivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity"))]
-    pub fn user_activity(&self) -> Option<NsUserActivity> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocument.userActivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity", set))]
-    pub fn set_user_activity(&self, value: Option<&NsUserActivity>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.updateUserActivityState(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateUserActivityState(_:)"))]
-    pub fn update_user_activity_state(&self, user_activity: &NsUserActivity) {
-        let _ = user_activity;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.restoreUserActivityState(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "restoreUserActivityState(_:)")
-    )]
-    pub fn restore_user_activity_state(&self, user_activity: &NsUserActivity) {
-        let _ = user_activity;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.userActivityURLKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userActivityURLKey"))]
-    pub fn user_activity_url_key(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UIDocument.stateChangedNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "stateChangedNotification")
-    )]
-    pub fn state_changed_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `UIKit.UIDocument.didMoveToWritableLocationNotification`.
+impl UiColor {
+    /// `UIKit.UIColor.standardDynamicRange`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "didMoveToWritableLocationNotification",
+            property = "standardDynamicRange",
             available = "iOS 26.0, macCatalyst 26.0"
         )
     )]
-    pub fn did_move_to_writable_location_notification(
-        platform: Platform,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> NsNotificationName {
+    pub fn standard_dynamic_range(&self, since: SinceIos26_0Catalyst26_0) -> UiColor {
         let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UiColor> {
+        let _ = coder;
         platform.never()
     }
 
-    /// `UIKit.UIDocument.didMoveToWritableLocationOldURLKey`.
+    /// `UIKit.UIColor.init(named:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(named:)"))]
+    pub fn with_named(platform: Platform, name: &str) -> Option<UiColor> {
+        let _ = name;
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.init(named:in:compatibleWith:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "didMoveToWritableLocationOldURLKey",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(init = "init(named:in:compatibleWith:)")
     )]
-    pub fn did_move_to_writable_location_old_url_key(
+    pub fn with_named_in_compatible_with(
         platform: Platform,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> String {
-        let _ = since;
+        name: &str,
+        bundle: Option<&Bundle>,
+        trait_collection: Option<&UiTraitCollection>,
+    ) -> Option<UiColor> {
+        let _ = (name, bundle, trait_collection);
         platform.never()
     }
 
-    /// `UIKit.UIDocument.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiDocument {
-        platform.never()
-    }
-
-    /// `UIKit.UIDocument.presentedItemURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentedItemURL"))]
-    pub fn presented_item_url(&self) -> Option<Url> {
+    /// `UIKit.UIColor.resolvedColor(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resolvedColor(with:)"))]
+    pub fn resolved_color(&self, trait_collection: &UiTraitCollection) -> UiColor {
+        let _ = trait_collection;
         match self.absent {}
+    }
+
+    /// `UIKit.UIColor.withProminence(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withProminence(_:)"))]
+    pub fn with_prominence(&self, prominence: UiColorProminence) -> UiColor {
+        let _ = prominence;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.prominence`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prominence"))]
+    pub fn prominence(&self) -> UiColorProminence {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.systemRed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemRed"))]
+    pub fn system_red(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.systemGreen`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGreen"))]
+    pub fn system_green(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.systemBlue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemBlue"))]
+    pub fn system_blue(platform: Platform) -> UiColor {
+        platform.never()
+    }
+}
+
+impl UiColor {
+    /// `UIKit.UIColor.systemOrange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemOrange"))]
+    pub fn system_orange(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.systemYellow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemYellow"))]
+    pub fn system_yellow(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.systemPink`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemPink"))]
+    pub fn system_pink(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.systemPurple`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemPurple"))]
+    pub fn system_purple(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.systemTeal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemTeal"))]
+    pub fn system_teal(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.systemIndigo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemIndigo"))]
+    pub fn system_indigo(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.systemBrown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemBrown"))]
+    pub fn system_brown(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.systemMint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemMint"))]
+    pub fn system_mint(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.systemCyan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemCyan"))]
+    pub fn system_cyan(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.systemGray`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGray"))]
+    pub fn system_gray(platform: Platform) -> UiColor {
+        platform.never()
     }
 }

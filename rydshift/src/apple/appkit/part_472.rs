@@ -3,195 +3,188 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsView {
-    /// `AppKit.NSView.accessibilityLabel()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
-    pub fn accessibility_label(&self) -> Option<String> {
+impl NsTextView {
+    /// `AppKit.NSTextView.allowedInputSourceLocales`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedInputSourceLocales"))]
+    pub fn allowed_input_source_locales(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityLabel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityLabel(_:)"))]
-    pub fn set_accessibility_label(&self, accessibility_label: Option<&str>) {
-        let _ = accessibility_label;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.isAccessibilityAlternateUIVisible()`.
+    /// Sets `AppKit.NSTextView.allowedInputSourceLocales`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "isAccessibilityAlternateUIVisible()")
+        rydshift_tool::apple(property = "allowedInputSourceLocales", set)
     )]
-    pub fn is_accessibility_alternate_ui_visible(&self) -> bool {
+    pub fn set_allowed_input_source_locales(&self, value: Option<&[&str]>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityAlternateUIVisible(_:)`.
+    /// `AppKit.NSTextView.isWritingToolsActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isWritingToolsActive"))]
+    pub fn is_writing_tools_active(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.writingToolsBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior"))]
+    pub fn writing_tools_behavior(&self) -> NsWritingToolsBehavior {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.writingToolsBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior", set))]
+    pub fn set_writing_tools_behavior(&self, value: NsWritingToolsBehavior) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.allowedWritingToolsResultOptions`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityAlternateUIVisible(_:)")
+        rydshift_tool::apple(property = "allowedWritingToolsResultOptions")
     )]
-    pub fn set_accessibility_alternate_ui_visible(&self, accessibility_alternate_ui_visible: bool) {
-        let _ = accessibility_alternate_ui_visible;
+    pub fn allowed_writing_tools_result_options(&self) -> NsWritingToolsResultOptions {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilitySharedFocusElements(_:)`.
+    /// Sets `AppKit.NSTextView.allowedWritingToolsResultOptions`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySharedFocusElements(_:)")
+        rydshift_tool::apple(property = "allowedWritingToolsResultOptions", set)
     )]
-    pub fn set_accessibility_shared_focus_elements(
-        &self,
-        accessibility_shared_focus_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_shared_focus_elements;
+    pub fn set_allowed_writing_tools_result_options(&self, value: NsWritingToolsResultOptions) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.isAccessibilityRequired()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityRequired()"))]
-    pub fn is_accessibility_required(&self) -> bool {
+    /// `AppKit.NSTextView.smartInsertDeleteEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartInsertDeleteEnabled"))]
+    pub fn smart_insert_delete_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityRequired(_:)`.
+    /// Sets `AppKit.NSTextView.smartInsertDeleteEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRequired(_:)")
+        rydshift_tool::apple(property = "smartInsertDeleteEnabled", set)
     )]
-    pub fn set_accessibility_required(&self, accessibility_required: bool) {
-        let _ = accessibility_required;
+    pub fn set_smart_insert_delete_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityCustomRotors()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityCustomRotors()"))]
-    pub fn accessibility_custom_rotors(&self) -> Vec<NsAccessibilityCustomRotor> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.setAccessibilityCustomRotors(_:)`.
+    /// `AppKit.NSTextView.smartDeleteRange(forProposedRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityCustomRotors(_:)")
+        rydshift_tool::apple(method = "smartDeleteRange(forProposedRange:)")
     )]
-    pub fn set_accessibility_custom_rotors(
-        &self,
-        accessibility_custom_rotors: &[&NsAccessibilityCustomRotor],
-    ) {
-        let _ = accessibility_custom_rotors;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityUserInputLabels()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityUserInputLabels()")
-    )]
-    pub fn accessibility_user_input_labels(&self) -> Option<Vec<String>> {
+    pub fn smart_delete_range(&self, proposed_char_range: NsRange) -> NsRange {
+        let _ = proposed_char_range;
         match self.absent {}
     }
 }
 
-impl NsView {
-    /// `AppKit.NSView.setAccessibilityUserInputLabels(_:)`.
+impl NsTextView {
+    /// `AppKit.NSTextView.toggleSmartInsertDelete(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleSmartInsertDelete(_:)"))]
+    pub fn toggle_smart_insert_delete(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.smartInsert(beforeStringFor:replacing:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityUserInputLabels(_:)")
+        rydshift_tool::apple(method = "smartInsert(beforeStringFor:replacing:)")
     )]
-    pub fn set_accessibility_user_input_labels(
+    pub fn smart_insert_before_string_for_replacing(
         &self,
-        accessibility_user_input_labels: Option<&[&str]>,
-    ) {
-        let _ = accessibility_user_input_labels;
+        paste_string: &str,
+        char_range_to_replace: NsRange,
+    ) -> Option<String> {
+        let _ = (paste_string, char_range_to_replace);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityAttributedUserInputLabels()`.
+    /// `AppKit.NSTextView.smartInsert(afterStringFor:replacing:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityAttributedUserInputLabels()")
+        rydshift_tool::apple(method = "smartInsert(afterStringFor:replacing:)")
     )]
-    pub fn accessibility_attributed_user_input_labels(&self) -> Option<Vec<NsAttributedString>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.setAccessibilityAttributedUserInputLabels(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityAttributedUserInputLabels(_:)")
-    )]
-    pub fn set_accessibility_attributed_user_input_labels(
+    pub fn smart_insert_after_string_for_replacing(
         &self,
-        accessibility_attributed_user_input_labels: Option<&[&NsAttributedString]>,
-    ) {
-        let _ = accessibility_attributed_user_input_labels;
+        paste_string: &str,
+        char_range_to_replace: NsRange,
+    ) -> Option<String> {
+        let _ = (paste_string, char_range_to_replace);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityApplicationFocusedUIElement(_:)`.
+    /// `AppKit.NSTextView.isAutomaticQuoteSubstitutionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityApplicationFocusedUIElement(_:)")
+        rydshift_tool::apple(property = "isAutomaticQuoteSubstitutionEnabled")
     )]
-    pub fn set_accessibility_application_focused_ui_element(
-        &self,
-        accessibility_application_focused_ui_element: Option<&NsObject>,
-    ) {
-        let _ = accessibility_application_focused_ui_element;
+    pub fn is_automatic_quote_substitution_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityMainWindow(_:)`.
+    /// Sets `AppKit.NSTextView.isAutomaticQuoteSubstitutionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMainWindow(_:)")
+        rydshift_tool::apple(property = "isAutomaticQuoteSubstitutionEnabled", set)
     )]
-    pub fn set_accessibility_main_window(&self, accessibility_main_window: Option<&NsObject>) {
-        let _ = accessibility_main_window;
+    pub fn set_is_automatic_quote_substitution_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.isAccessibilityHidden()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityHidden()"))]
-    pub fn is_accessibility_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.setAccessibilityHidden(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHidden(_:)"))]
-    pub fn set_accessibility_hidden(&self, accessibility_hidden: bool) {
-        let _ = accessibility_hidden;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.isAccessibilityFrontmost()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityFrontmost()"))]
-    pub fn is_accessibility_frontmost(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.setAccessibilityFrontmost(_:)`.
+    /// `AppKit.NSTextView.toggleAutomaticQuoteSubstitution(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityFrontmost(_:)")
+        rydshift_tool::apple(method = "toggleAutomaticQuoteSubstitution(_:)")
     )]
-    pub fn set_accessibility_frontmost(&self, accessibility_frontmost: bool) {
-        let _ = accessibility_frontmost;
+    pub fn toggle_automatic_quote_substitution(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setAccessibilityFocusedWindow(_:)`.
+    /// `AppKit.NSTextView.isAutomaticLinkDetectionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAccessibilityFocusedWindow(_:)")
+        rydshift_tool::apple(property = "isAutomaticLinkDetectionEnabled")
     )]
-    pub fn set_accessibility_focused_window(
-        &self,
-        accessibility_focused_window: Option<&NsObject>,
-    ) {
-        let _ = accessibility_focused_window;
+    pub fn is_automatic_link_detection_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.isAutomaticLinkDetectionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isAutomaticLinkDetectionEnabled", set)
+    )]
+    pub fn set_is_automatic_link_detection_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.toggleAutomaticLinkDetection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "toggleAutomaticLinkDetection(_:)")
+    )]
+    pub fn toggle_automatic_link_detection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.isAutomaticDataDetectionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isAutomaticDataDetectionEnabled")
+    )]
+    pub fn is_automatic_data_detection_enabled(&self) -> bool {
         match self.absent {}
     }
 }

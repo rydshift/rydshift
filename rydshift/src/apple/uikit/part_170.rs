@@ -3,65 +3,158 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiFontPickerViewController {
-    /// `UIKit.UIFontPickerViewController.init(configuration:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(configuration:)"))]
-    pub fn with_configuration(
-        main: MainThread,
-        configuration: &UiFontPickerViewControllerConfiguration,
-    ) -> UiFontPickerViewController {
-        let _ = configuration;
-        main.never()
-    }
-
-    /// `UIKit.UIFontPickerViewController.configuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configuration"))]
-    pub fn configuration(&self) -> UiFontPickerViewControllerConfiguration {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFontPickerViewController.selectedFontDescriptor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedFontDescriptor"))]
-    pub fn selected_font_descriptor(&self) -> Option<UiFontDescriptor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIFontPickerViewController.selectedFontDescriptor`.
+impl UiDocumentInteractionController {
+    /// `UIKit.UIDocumentInteractionController.presentOptionsMenu(from:in:animated:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "selectedFontDescriptor", set)
+        rydshift_tool::apple(method = "presentOptionsMenu(from:in:animated:)")
     )]
-    pub fn set_selected_font_descriptor(&self, value: Option<&UiFontDescriptor>) {
-        let _ = value;
+    pub fn present_options_menu_from_in_animated(
+        &self,
+        rect: CgRect,
+        view: &UiView,
+        animated: bool,
+    ) -> bool {
+        let _ = (rect, view, animated);
         match self.absent {}
     }
 
-    /// `UIKit.UIFontPickerViewController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiFontPickerViewController> {
-        let _ = coder;
-        main.never()
+    /// `UIKit.UIDocumentInteractionController.presentOptionsMenu(from:animated:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentOptionsMenu(from:animated:)")
+    )]
+    pub fn present_options_menu_from_animated(
+        &self,
+        item: &UiBarButtonItem,
+        animated: bool,
+    ) -> bool {
+        let _ = (item, animated);
+        match self.absent {}
     }
 
-    /// `UIKit.UIFontPickerViewController.init()`.
+    /// `UIKit.UIDocumentInteractionController.presentPreview(animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentPreview(animated:)"))]
+    pub fn present_preview(&self, animated: bool) -> bool {
+        let _ = animated;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentInteractionController.presentOpenInMenu(from:in:animated:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentOpenInMenu(from:in:animated:)")
+    )]
+    pub fn present_open_in_menu_from_in_animated(
+        &self,
+        rect: CgRect,
+        view: &UiView,
+        animated: bool,
+    ) -> bool {
+        let _ = (rect, view, animated);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentInteractionController.presentOpenInMenu(from:animated:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentOpenInMenu(from:animated:)")
+    )]
+    pub fn present_open_in_menu_from_animated(
+        &self,
+        item: &UiBarButtonItem,
+        animated: bool,
+    ) -> bool {
+        let _ = (item, animated);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentInteractionController.dismissPreview(animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismissPreview(animated:)"))]
+    pub fn dismiss_preview(&self, animated: bool) {
+        let _ = animated;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentInteractionController.dismissMenu(animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismissMenu(animated:)"))]
+    pub fn dismiss_menu(&self, animated: bool) {
+        let _ = animated;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentInteractionController.gestureRecognizers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers"))]
+    pub fn gesture_recognizers(&self) -> Vec<UiGestureRecognizer> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentInteractionController.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiFontPickerViewController {
+    pub fn new(main: MainThread) -> UiDocumentInteractionController {
         main.never()
     }
 }
 
-/// `UIKit.UIFontPickerViewController.Configuration`.
+/// `any UIKit.UIDocumentInteractionControllerDelegate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIFontPickerViewController.Configuration", main_actor)
+    rydshift_tool::apple(protocol = "UIKit.UIDocumentInteractionControllerDelegate")
 )]
-pub struct UiFontPickerViewControllerConfiguration {
+pub struct AnyUiDocumentInteractionControllerDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyUiDocumentInteractionControllerDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyUiDocumentInteractionControllerDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiDocumentInteractionControllerDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiDocumentInteractionControllerDelegate {
+    /// An object that conforms to `UIKit.UIDocumentInteractionControllerDelegate` by `value`'s impl of `UiDocumentInteractionControllerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiDocumentInteractionControllerDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiDocumentInteractionControllerDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `UIKit.UIDocumentInteractionControllerDelegate`, which a type conforms to through an adapter: `AnyUiDocumentInteractionControllerDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UIDocumentInteractionControllerDelegate")
+)]
+pub trait UiDocumentInteractionControllerDelegate: Sized + 'static {
+    optional_requirement!("documentInteractionControllerViewControllerForPreview(_:)" fn document_interaction_controller_view_controller_for_preview(&self, main: MainThread, controller: UiDocumentInteractionController) -> UiViewController);
+}
+
+/// `any UIKit.UIDocumentPickerDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIDocumentPickerDelegate", main_actor)
+)]
+pub struct AnyUiDocumentPickerDelegate {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiFontPickerViewControllerConfiguration {
+impl Clone for AnyUiDocumentPickerDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -69,150 +162,34 @@ impl Clone for UiFontPickerViewControllerConfiguration {
     }
 }
 
-impl UiFontPickerViewControllerConfiguration {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIFontPickerViewController.Configuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiFontPickerViewControllerConfiguration> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiDocumentPickerDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiFontPickerViewControllerConfiguration) -> bool {
+    pub fn identical(&self, other: &AnyUiDocumentPickerDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiFontPickerViewControllerConfiguration {
-    /// `UIKit.UIFontPickerViewController.Configuration.includeFaces`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "includeFaces"))]
-    pub fn include_faces(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIFontPickerViewController.Configuration.includeFaces`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "includeFaces", set))]
-    pub fn set_include_faces(&self, value: bool) {
+impl AnyUiDocumentPickerDelegate {
+    /// An object that conforms to `UIKit.UIDocumentPickerDelegate` by `value`'s impl of `UiDocumentPickerDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiDocumentPickerDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiDocumentPickerDelegate {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFontPickerViewController.Configuration.displayUsingSystemFont`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayUsingSystemFont"))]
-    pub fn display_using_system_font(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIFontPickerViewController.Configuration.displayUsingSystemFont`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "displayUsingSystemFont", set)
-    )]
-    pub fn set_display_using_system_font(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFontPickerViewController.Configuration.filteredTraits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filteredTraits"))]
-    pub fn filtered_traits(&self) -> UiFontDescriptorSymbolicTraits {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIFontPickerViewController.Configuration.filteredTraits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filteredTraits", set))]
-    pub fn set_filtered_traits(&self, value: &UiFontDescriptorSymbolicTraits) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFontPickerViewController.Configuration.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiFontPickerViewControllerConfiguration {
         main.never()
     }
 }
 
-/// `UIKit.UIFont.TextStyle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UIFont.TextStyle"))]
-pub struct UiFontTextStyle {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiFontTextStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiFontTextStyle {
-    /// `UIKit.UIFont.TextStyle.metrics`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "metrics"))]
-    pub fn metrics(&self) -> UiFontMetrics {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFont.TextStyle.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiFontTextStyle {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `UIKit.UIFont.TextStyle.largeTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "largeTitle"))]
-    pub fn large_title(platform: Platform) -> UiFontTextStyle {
-        platform.never()
-    }
-
-    /// `UIKit.UIFont.TextStyle.extraLargeTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "extraLargeTitle"))]
-    pub fn extra_large_title(platform: Platform) -> UiFontTextStyle {
-        platform.never()
-    }
-
-    /// `UIKit.UIFont.TextStyle.extraLargeTitle2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "extraLargeTitle2"))]
-    pub fn extra_large_title2(platform: Platform) -> UiFontTextStyle {
-        platform.never()
-    }
-
-    /// `UIKit.UIFont.TextStyle.title1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "title1"))]
-    pub fn title1(platform: Platform) -> UiFontTextStyle {
-        platform.never()
-    }
-
-    /// `UIKit.UIFont.TextStyle.title2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "title2"))]
-    pub fn title2(platform: Platform) -> UiFontTextStyle {
-        platform.never()
-    }
-
-    /// `UIKit.UIFont.TextStyle.title3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "title3"))]
-    pub fn title3(platform: Platform) -> UiFontTextStyle {
-        platform.never()
-    }
-
-    /// `UIKit.UIFont.TextStyle.headline`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "headline"))]
-    pub fn headline(platform: Platform) -> UiFontTextStyle {
-        platform.never()
-    }
-
-    /// `UIKit.UIFont.TextStyle.subheadline`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "subheadline"))]
-    pub fn subheadline(platform: Platform) -> UiFontTextStyle {
-        platform.never()
-    }
+/// `UIKit.UIDocumentPickerDelegate`, which a type conforms to through an adapter: `AnyUiDocumentPickerDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UIDocumentPickerDelegate")
+)]
+pub trait UiDocumentPickerDelegate: Sized + 'static {
+    optional_requirement!("documentPicker(_:didPickDocumentsAt:)" fn document_picker(&self, main: MainThread, controller: UiDocumentPickerViewController, urls: Vec<Url>));
+    optional_requirement!("documentPickerWasCancelled(_:)" fn document_picker_was_cancelled(&self, main: MainThread, controller: UiDocumentPickerViewController));
 }

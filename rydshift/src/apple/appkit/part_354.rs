@@ -3,213 +3,188 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSliderCell {
-    /// `AppKit.NSSliderCell.prefersTrackingUntilMouseUp`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "prefersTrackingUntilMouseUp")
-    )]
-    pub fn prefers_tracking_until_mouse_up(main: MainThread) -> bool {
+impl NsScrubberSelectionStyle {
+    /// `AppKit.NSScrubberSelectionStyle.outlineOverlay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "outlineOverlay"))]
+    pub fn outline_overlay(main: MainThread) -> NsScrubberSelectionStyle {
         main.never()
     }
 
-    /// `AppKit.NSSliderCell.minValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue"))]
-    pub fn min_value(&self) -> f64 {
-        match self.absent {}
+    /// `AppKit.NSScrubberSelectionStyle.roundedBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "roundedBackground"))]
+    pub fn rounded_background(main: MainThread) -> NsScrubberSelectionStyle {
+        main.never()
     }
 
-    /// Sets `AppKit.NSSliderCell.minValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue", set))]
-    pub fn set_min_value(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.maxValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue"))]
-    pub fn max_value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSliderCell.maxValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue", set))]
-    pub fn set_max_value(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.altIncrementValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "altIncrementValue"))]
-    pub fn alt_increment_value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSliderCell.altIncrementValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "altIncrementValue", set))]
-    pub fn set_alt_increment_value(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.sliderType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sliderType"))]
-    pub fn slider_type(&self) -> NsSliderSliderType {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSliderCell.sliderType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sliderType", set))]
-    pub fn set_slider_type(&self, value: NsSliderSliderType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.isVertical`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVertical"))]
-    pub fn is_vertical(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl NsSliderCell {
-    /// Sets `AppKit.NSSliderCell.isVertical`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVertical", set))]
-    pub fn set_is_vertical(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.trackRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackRect"))]
-    pub fn track_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.knobThickness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "knobThickness"))]
-    pub fn knob_thickness(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.knobRect(flipped:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "knobRect(flipped:)"))]
-    pub fn knob_rect(&self, flipped: bool) -> CgRect {
-        let _ = flipped;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.barRect(flipped:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "barRect(flipped:)"))]
-    pub fn bar_rect(&self, flipped: bool) -> CgRect {
-        let _ = flipped;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.drawKnob(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawKnob(_:)"))]
-    pub fn draw_knob_cg_rect(&self, knob_rect: CgRect) {
-        let _ = knob_rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.drawKnob()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawKnob()"))]
-    pub fn draw_knob(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.drawBar(inside:flipped:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawBar(inside:flipped:)"))]
-    pub fn draw_bar(&self, rect: CgRect, flipped: bool) {
-        let _ = (rect, flipped);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.numberOfTickMarks`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTickMarks"))]
-    pub fn number_of_tick_marks(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSliderCell.numberOfTickMarks`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTickMarks", set))]
-    pub fn set_number_of_tick_marks(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsSliderCell {
-    /// `AppKit.NSSliderCell.tickMarkPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tickMarkPosition"))]
-    pub fn tick_mark_position(&self) -> NsSliderTickMarkPosition {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSliderCell.tickMarkPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tickMarkPosition", set))]
-    pub fn set_tick_mark_position(&self, value: NsSliderTickMarkPosition) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.allowsTickMarkValuesOnly`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTickMarkValuesOnly"))]
-    pub fn allows_tick_mark_values_only(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSliderCell.allowsTickMarkValuesOnly`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsTickMarkValuesOnly", set)
-    )]
-    pub fn set_allows_tick_mark_values_only(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.tickMarkValue(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tickMarkValue(at:)"))]
-    pub fn tick_mark_value(&self, index: isize) -> f64 {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.rectOfTickMark(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rectOfTickMark(at:)"))]
-    pub fn rect_of_tick_mark(&self, index: isize) -> CgRect {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.indexOfTickMark(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfTickMark(at:)"))]
-    pub fn index_of_tick_mark(&self, point: CgPoint) -> isize {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.closestTickMarkValue(toValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "closestTickMarkValue(toValue:)")
-    )]
-    pub fn closest_tick_mark_value(&self, value: f64) -> f64 {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.drawTickMarks()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawTickMarks()"))]
-    pub fn draw_tick_marks(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.init()`.
+    /// `AppKit.NSScrubberSelectionStyle.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsSliderCell {
+    pub fn new(main: MainThread) -> NsScrubberSelectionStyle {
         main.never()
+    }
+
+    /// `AppKit.NSScrubberSelectionStyle.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsScrubberSelectionStyle {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSScrubberSelectionStyle.makeSelectionView()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeSelectionView()"))]
+    pub fn make_selection_view(&self) -> Option<NsScrubberSelectionView> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScrubberSelectionStyle.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSScrubberSelectionView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSScrubberSelectionView", main_actor)
+)]
+pub struct NsScrubberSelectionView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsScrubberSelectionView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsScrubberSelectionView {
+    /// The value as a `AppKit.NSScrubberArrangedView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_scrubber_arranged_view(&self) -> NsScrubberArrangedView {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view(&self) -> NsView {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSScrubberSelectionView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsScrubberSelectionView> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsScrubberSelectionView) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsScrubberSelectionView {
+    /// `AppKit.NSScrubberSelectionView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsScrubberSelectionView {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSScrubberSelectionView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsScrubberSelectionView> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSScrubberSelectionView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsScrubberSelectionView {
+        main.never()
+    }
+}
+
+/// `AppKit.NSScrubberTextItemView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSScrubberTextItemView", main_actor)
+)]
+pub struct NsScrubberTextItemView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsScrubberTextItemView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsScrubberTextItemView {
+    /// The value as a `AppKit.NSScrubberItemView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_scrubber_item_view(&self) -> NsScrubberItemView {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSScrubberArrangedView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_scrubber_arranged_view(&self) -> NsScrubberArrangedView {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view(&self) -> NsView {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSScrubberTextItemView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsScrubberTextItemView> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsScrubberTextItemView) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

@@ -3,163 +3,224 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiButton {
-    /// `UIKit.UIButton.init(configuration:primaryAction:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(configuration:primaryAction:)")
-    )]
-    pub fn with_configuration_primary_action(
+impl UiBarAppearance {
+    /// `UIKit.UIBarAppearance.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiBarAppearance {
+        main.never()
+    }
+
+    /// `UIKit.UIBarAppearance.init(idiom:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(idiom:)"))]
+    pub fn with_idiom(main: MainThread, idiom: UiUserInterfaceIdiom) -> UiBarAppearance {
+        let _ = idiom;
+        main.never()
+    }
+
+    /// `UIKit.UIBarAppearance.idiom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "idiom"))]
+    pub fn idiom(&self) -> UiUserInterfaceIdiom {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.init(barAppearance:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(barAppearance:)"))]
+    pub fn with_bar_appearance(
         main: MainThread,
-        configuration: &UiButtonConfiguration,
-        primary_action: Option<&UiAction>,
-    ) -> UiButton {
-        let _ = (configuration, primary_action);
+        bar_appearance: &UiBarAppearance,
+    ) -> UiBarAppearance {
+        let _ = bar_appearance;
         main.never()
     }
 
-    /// `UIKit.UIButton.configuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configuration"))]
-    pub fn configuration(&self) -> Option<UiButtonConfiguration> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIButton.configuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configuration", set))]
-    pub fn set_configuration(&self, value: Option<&UiButtonConfiguration>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.init(type:primaryAction:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(type:primaryAction:)"))]
-    pub fn with_type_primary_action(
-        main: MainThread,
-        button_type: UiButtonButtonType,
-        primary_action: Option<&UiAction>,
-    ) -> UiButton {
-        let _ = (button_type, primary_action);
-        main.never()
-    }
-
-    /// `UIKit.UIButton.behavioralStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "behavioralStyle"))]
-    pub fn behavioral_style(&self) -> UiBehavioralStyle {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.preferredBehavioralStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredBehavioralStyle"))]
-    pub fn preferred_behavioral_style(&self) -> UiBehavioralStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIButton.preferredBehavioralStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredBehavioralStyle", set)
-    )]
-    pub fn set_preferred_behavioral_style(&self, value: UiBehavioralStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiButton {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UIButton.init(coder:)`.
+    /// `UIKit.UIBarAppearance.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiButton> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> UiBarAppearance {
         let _ = coder;
         main.never()
     }
 
-    /// `UIKit.UIButton.init(frame:primaryAction:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
-    pub fn with_frame_primary_action(
-        main: MainThread,
-        frame: CgRect,
-        primary_action: Option<&UiAction>,
-    ) -> UiButton {
-        let _ = (frame, primary_action);
+    /// `UIKit.UIBarAppearance.copy()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "copy()"))]
+    pub fn copy(&self) -> UiBarAppearance {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.configureWithDefaultBackground()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "configureWithDefaultBackground()")
+    )]
+    pub fn configure_with_default_background(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.configureWithOpaqueBackground()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "configureWithOpaqueBackground()")
+    )]
+    pub fn configure_with_opaque_background(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.configureWithTransparentBackground()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "configureWithTransparentBackground()")
+    )]
+    pub fn configure_with_transparent_background(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.backgroundEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundEffect"))]
+    pub fn background_effect(&self) -> Option<UiBlurEffect> {
+        match self.absent {}
+    }
+}
+
+impl UiBarAppearance {
+    /// Sets `UIKit.UIBarAppearance.backgroundEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundEffect", set))]
+    pub fn set_background_effect(&self, value: Option<&UiBlurEffect>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarAppearance.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.backgroundImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundImage"))]
+    pub fn background_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarAppearance.backgroundImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundImage", set))]
+    pub fn set_background_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.backgroundImageContentMode`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "backgroundImageContentMode")
+    )]
+    pub fn background_image_content_mode(&self) -> UiViewContentMode {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarAppearance.backgroundImageContentMode`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "backgroundImageContentMode", set)
+    )]
+    pub fn set_background_image_content_mode(&self, value: UiViewContentMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.shadowColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowColor"))]
+    pub fn shadow_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarAppearance.shadowColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowColor", set))]
+    pub fn set_shadow_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.shadowImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowImage"))]
+    pub fn shadow_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+}
+
+impl UiBarAppearance {
+    /// Sets `UIKit.UIBarAppearance.shadowImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowImage", set))]
+    pub fn set_shadow_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarAppearance.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(main: MainThread) -> bool {
         main.never()
     }
 }
 
-impl UiButton {
-    /// `UIKit.UIButton.init(type:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(type:)"))]
-    pub fn with_type(main: MainThread, button_type: UiButtonButtonType) -> UiButton {
-        let _ = button_type;
-        main.never()
-    }
+/// `UIKit.UIBarButtonItem`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIBarButtonItem", main_actor)
+)]
+pub struct UiBarButtonItem {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `UIKit.UIButton.setNeedsUpdateConfiguration()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNeedsUpdateConfiguration()")
-    )]
-    pub fn set_needs_update_configuration(&self) {
+impl Clone for UiBarButtonItem {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiBarButtonItem {
+    /// The value as a `UIKit.UIBarItem`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_bar_item(&self) -> UiBarItem {
         match self.absent {}
     }
 
-    /// `UIKit.UIButton.updateConfiguration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateConfiguration()"))]
-    pub fn update_configuration(&self) {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIButton.automaticallyUpdatesConfiguration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyUpdatesConfiguration")
-    )]
-    pub fn automatically_updates_configuration(&self) -> bool {
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UIBarButtonItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiBarButtonItem> {
+        let _ = object;
+        None
     }
 
-    /// Sets `UIKit.UIButton.automaticallyUpdatesConfiguration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyUpdatesConfiguration", set)
-    )]
-    pub fn set_automatically_updates_configuration(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
-    pub fn tint_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIButton.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
-    pub fn set_tint_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.buttonType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonType"))]
-    pub fn button_type(&self) -> UiButtonButtonType {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.isHovered`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHovered"))]
-    pub fn is_hovered(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIButton.isHeld`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHeld"))]
-    pub fn is_held(&self) -> bool {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiBarButtonItem) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

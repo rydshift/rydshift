@@ -3,154 +3,177 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsObject {
-    /// `ObjectiveC.NSObject.accessibilityTextualContext`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityTextualContext",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_textual_context(
-        &self,
-        main: MainThread,
-    ) -> Option<UiAccessibilityTextualContext> {
+impl UiTextPosition {
+    /// `UIKit.UITextPosition.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextPosition {
         main.never()
+    }
+}
+
+/// `UIKit.UITextRange`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITextRange", main_actor)
+)]
+pub struct UiTextRange {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextRange {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTextRange {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// Sets `ObjectiveC.NSObject.accessibilityTextualContext`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityTextualContext",
-            set,
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn set_accessibility_textual_context(
-        &self,
-        main: MainThread,
-        value: Option<&UiAccessibilityTextualContext>,
-    ) {
-        let _ = value;
-        main.never()
+    /// The value, where `object` is a `UIKit.UITextRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextRange> {
+        let _ = object;
+        None
     }
 
-    /// `ObjectiveC.NSObject.accessibilityDirectTouchOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityDirectTouchOptions",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_direct_touch_options(
-        &self,
-        main: MainThread,
-    ) -> UiAccessibilityDirectTouchOptions {
-        main.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextRange) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTextRange {
+    /// `UIKit.UITextRange.isEmpty`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmpty"))]
+    pub fn is_empty(&self) -> bool {
+        match self.absent {}
     }
 
-    /// Sets `ObjectiveC.NSObject.accessibilityDirectTouchOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityDirectTouchOptions",
-            set,
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn set_accessibility_direct_touch_options(
-        &self,
-        main: MainThread,
-        value: &UiAccessibilityDirectTouchOptions,
-    ) {
-        let _ = value;
-        main.never()
+    /// `UIKit.UITextRange.start`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "start"))]
+    pub fn start(&self) -> UiTextPosition {
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityExpandedStatus`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityExpandedStatus",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_expanded_status(&self, main: MainThread) -> UiAccessibilityExpandedStatus {
-        main.never()
+    /// `UIKit.UITextRange.end`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "end"))]
+    pub fn end(&self) -> UiTextPosition {
+        match self.absent {}
     }
 
-    /// Sets `ObjectiveC.NSObject.accessibilityExpandedStatus`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityExpandedStatus",
-            set,
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn set_accessibility_expanded_status(
-        &self,
-        main: MainThread,
-        value: UiAccessibilityExpandedStatus,
-    ) {
-        let _ = value;
+    /// `UIKit.UITextRange.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextRange {
         main.never()
+    }
+}
+
+/// `UIKit.UITextSearchFoundTextStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UITextSearchFoundTextStyle")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextSearchFoundTextStyle(pub isize);
+
+impl UiTextSearchFoundTextStyle {
+    /// `UIKit.UITextSearchFoundTextStyle.normal`.
+    pub const NORMAL: UiTextSearchFoundTextStyle = UiTextSearchFoundTextStyle(0);
+
+    /// `UIKit.UITextSearchFoundTextStyle.found`.
+    pub const FOUND: UiTextSearchFoundTextStyle = UiTextSearchFoundTextStyle(1);
+
+    /// `UIKit.UITextSearchFoundTextStyle.highlighted`.
+    pub const HIGHLIGHTED: UiTextSearchFoundTextStyle = UiTextSearchFoundTextStyle(2);
+}
+
+/// `UIKit.UITextSearchOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITextSearchOptions", main_actor)
+)]
+pub struct UiTextSearchOptions {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextSearchOptions {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTextSearchOptions {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityElementDidBecomeFocused()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "accessibilityElementDidBecomeFocused()",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_element_did_become_focused(&self, main: MainThread) {
-        main.never()
+    /// The value, where `object` is a `UIKit.UITextSearchOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextSearchOptions> {
+        let _ = object;
+        None
     }
 
-    /// `ObjectiveC.NSObject.accessibilityElementDidLoseFocus()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "accessibilityElementDidLoseFocus()",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_element_did_lose_focus(&self, main: MainThread) {
-        main.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextSearchOptions) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTextSearchOptions {
+    /// `UIKit.UITextSearchOptions.wordMatchMethod`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wordMatchMethod"))]
+    pub fn word_match_method(&self) -> UiTextSearchOptionsWordMatchMethod {
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityElementIsFocused()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "accessibilityElementIsFocused()",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_element_is_focused(&self, main: MainThread) -> bool {
-        main.never()
+    /// `UIKit.UITextSearchOptions.stringCompareOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stringCompareOptions"))]
+    pub fn string_compare_options(&self) -> NsStringCompareOptions {
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityActivate()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityActivate()", main_actor, module = "UIKit")
-    )]
-    pub fn accessibility_activate(&self, main: MainThread) -> bool {
+    /// `UIKit.UITextSearchOptions.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextSearchOptions {
         main.never()
     }
+}
+
+/// `UIKit.UITextSearchOptions.WordMatchMethod`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UITextSearchOptions.WordMatchMethod")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextSearchOptionsWordMatchMethod(pub isize);
+
+impl UiTextSearchOptionsWordMatchMethod {
+    /// `UIKit.UITextSearchOptions.WordMatchMethod.contains`.
+    pub const CONTAINS: UiTextSearchOptionsWordMatchMethod = UiTextSearchOptionsWordMatchMethod(0);
+
+    /// `UIKit.UITextSearchOptions.WordMatchMethod.startsWith`.
+    pub const STARTS_WITH: UiTextSearchOptionsWordMatchMethod =
+        UiTextSearchOptionsWordMatchMethod(1);
+
+    /// `UIKit.UITextSearchOptions.WordMatchMethod.fullWord`.
+    pub const FULL_WORD: UiTextSearchOptionsWordMatchMethod = UiTextSearchOptionsWordMatchMethod(2);
 }

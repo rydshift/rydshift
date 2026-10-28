@@ -41,6 +41,10 @@ export type Model = {
 	readonly superclasses: ReadonlyMap<string, string>;
 	/** What each type conforms to. */
 	readonly conformances: ReadonlyMap<string, ReadonlySet<string>>;
+	/** The requirements of protocols, which a conforming type has: not what an extension adds. */
+	readonly requirements: ReadonlySet<string>;
+	/** The requirements a conforming type may leave out: Objective-C's `@optional`. */
+	readonly optional: ReadonlySet<string>;
 };
 
 /** The domains a platform's availability is said in, its own first. */
@@ -72,6 +76,13 @@ function deprecated(symbol: Symbol): boolean {
  * identified within the framework. */
 export const PLATFORM_MODULES: ReadonlySet<string> = new Set(["AppKit", "UIKit"]);
 
+/** The identifier the graphs give `precise`, an identifier of the model: without the framework
+ * it is identified within. */
+export function bare(precise: string): string {
+	const framework = [...PLATFORM_MODULES].find((module) => precise.startsWith(`${module}:`));
+	return framework === undefined ? precise : precise.slice(framework.length + 1);
+}
+
 /** The identifier `precise` has in the model, named in a graph of `module`'s: the framework's own
  * where it declares one of that identifier. */
 export function qualifiedIn(model: Model, module: string, precise: string): string {
@@ -96,6 +107,8 @@ export function buildModel(graphs: ReadonlyMap<Platform, readonly Graph[]>): Mod
 	const members = new Map<string, string[]>();
 	const superclasses = new Map<string, string>();
 	const conformances = new Map<string, Set<string>>();
+	const requirements = new Set<string>();
+	const optional = new Set<string>();
 	for (const platform of PLATFORMS) {
 		for (const graph of graphs.get(platform) ?? []) {
 			for (const symbol of graph.symbols) {
@@ -111,6 +124,8 @@ export function buildModel(graphs: ReadonlyMap<Platform, readonly Graph[]>): Mod
 					case "memberOf":
 					case "requirementOf":
 					case "optionalRequirementOf":
+						if (relation.kind !== "memberOf") requirements.add(relation.source);
+						if (relation.kind === "optionalRequirementOf") optional.add(relation.source);
 						if (!parents.has(relation.source)) {
 							parents.set(relation.source, relation.target);
 							members.set(relation.target, [...(members.get(relation.target) ?? []), relation.source]);
@@ -148,7 +163,7 @@ export function buildModel(graphs: ReadonlyMap<Platform, readonly Graph[]>): Mod
 			order: declarations.size,
 		});
 	}
-	return { declarations, parents, members, superclasses, conformances };
+	return { declarations, parents, members, superclasses, conformances, requirements, optional };
 }
 
 /** The identifier of Swift's `MainActor`, which an isolated declaration's attribute names. */

@@ -3,140 +3,61 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiContentUnavailableConfigurationTextProperties {
-    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
-    pub fn font(&self) -> UiFont {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
-    pub fn set_font(&mut self, value: &UiFont) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
-    pub fn color(&self) -> UiColor {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
-    pub fn set_color(&mut self, value: &UiColor) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.lineBreakMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode"))]
-    pub fn line_break_mode(&self) -> NsLineBreakMode {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.lineBreakMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode", set))]
-    pub fn set_line_break_mode(&mut self, value: NsLineBreakMode) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.numberOfLines`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfLines"))]
-    pub fn number_of_lines(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.numberOfLines`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfLines", set))]
-    pub fn set_number_of_lines(&mut self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.adjustsFontSizeToFitWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "adjustsFontSizeToFitWidth"))]
-    pub fn adjusts_font_size_to_fit_width(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.adjustsFontSizeToFitWidth`.
+impl UiCollectionViewFlowLayout {
+    /// `UIKit.UICollectionViewFlowLayout.sectionFootersPinToVisibleBounds`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "adjustsFontSizeToFitWidth", set)
+        rydshift_tool::apple(property = "sectionFootersPinToVisibleBounds")
     )]
-    pub fn set_adjusts_font_size_to_fit_width(&mut self, value: bool) {
+    pub fn section_footers_pin_to_visible_bounds(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionViewFlowLayout.sectionFootersPinToVisibleBounds`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "sectionFootersPinToVisibleBounds", set)
+    )]
+    pub fn set_section_footers_pin_to_visible_bounds(&self, value: bool) {
         let _ = value;
         match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewFlowLayout.automaticSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automaticSize"))]
+    pub fn automatic_size(main: MainThread) -> CgSize {
+        main.never()
+    }
+
+    /// `UIKit.UICollectionViewFlowLayout.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiCollectionViewFlowLayout {
+        main.never()
+    }
+
+    /// `UIKit.UICollectionViewFlowLayout.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCollectionViewFlowLayout> {
+        let _ = coder;
+        main.never()
     }
 }
 
-impl UiContentUnavailableConfigurationTextProperties {
-    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.minimumScaleFactor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumScaleFactor"))]
-    pub fn minimum_scale_factor(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.minimumScaleFactor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumScaleFactor", set))]
-    pub fn set_minimum_scale_factor(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.allowsDefaultTighteningForTruncation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsDefaultTighteningForTruncation")
-    )]
-    pub fn allows_default_tightening_for_truncation(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.allowsDefaultTighteningForTruncation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsDefaultTighteningForTruncation", set)
-    )]
-    pub fn set_allows_default_tightening_for_truncation(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIContentUnavailableView`.
+/// `UIKit.UICollectionViewFlowLayoutInvalidationContext`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIContentUnavailableView", main_actor)
+    rydshift_tool::apple(
+        class = "UIKit.UICollectionViewFlowLayoutInvalidationContext",
+        main_actor
+    )
 )]
-pub struct UiContentUnavailableView {
+pub struct UiCollectionViewFlowLayoutInvalidationContext {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiContentUnavailableView {
+impl Clone for UiCollectionViewFlowLayoutInvalidationContext {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -144,16 +65,12 @@ impl Clone for UiContentUnavailableView {
     }
 }
 
-impl UiContentUnavailableView {
-    /// The value as a `UIKit.UIView`, a class it descends from.
+impl UiCollectionViewFlowLayoutInvalidationContext {
+    /// The value as a `UIKit.UICollectionViewLayoutInvalidationContext`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view(&self) -> UiView {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
+    pub fn as_ui_collection_view_layout_invalidation_context(
+        &self,
+    ) -> UiCollectionViewLayoutInvalidationContext {
         match self.absent {}
     }
 
@@ -163,49 +80,132 @@ impl UiContentUnavailableView {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIContentUnavailableView`.
+    /// The value, where `object` is a `UIKit.UICollectionViewFlowLayoutInvalidationContext`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiContentUnavailableView> {
+    pub fn downcast(object: &NsObject) -> Option<UiCollectionViewFlowLayoutInvalidationContext> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiContentUnavailableView) -> bool {
+    pub fn identical(&self, other: &UiCollectionViewFlowLayoutInvalidationContext) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiContentUnavailableView {
-    /// `UIKit.UIContentUnavailableView.init(configuration:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(configuration:)"))]
-    pub fn with_configuration(
-        main: MainThread,
-        configuration: &UiContentUnavailableConfiguration,
-    ) -> UiContentUnavailableView {
-        let _ = configuration;
-        main.never()
-    }
-
-    /// `UIKit.UIContentUnavailableView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> UiContentUnavailableView {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIContentUnavailableView.isScrollEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollEnabled"))]
-    pub fn is_scroll_enabled(&self) -> bool {
+impl UiCollectionViewFlowLayoutInvalidationContext {
+    /// `UIKit.UICollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutDelegateMetrics`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "invalidateFlowLayoutDelegateMetrics")
+    )]
+    pub fn invalidate_flow_layout_delegate_metrics(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIContentUnavailableView.isScrollEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollEnabled", set))]
-    pub fn set_is_scroll_enabled(&self, value: bool) {
+    /// Sets `UIKit.UICollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutDelegateMetrics`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "invalidateFlowLayoutDelegateMetrics", set)
+    )]
+    pub fn set_invalidate_flow_layout_delegate_metrics(&self, value: bool) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutAttributes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "invalidateFlowLayoutAttributes")
+    )]
+    pub fn invalidate_flow_layout_attributes(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutAttributes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "invalidateFlowLayoutAttributes", set)
+    )]
+    pub fn set_invalidate_flow_layout_attributes(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewFlowLayoutInvalidationContext.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiCollectionViewFlowLayoutInvalidationContext {
+        main.never()
+    }
+}
+
+/// `UIKit.UICollectionViewFlowLayout.SectionInsetReference`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UICollectionViewFlowLayout.SectionInsetReference")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiCollectionViewFlowLayoutSectionInsetReference(pub isize);
+
+impl UiCollectionViewFlowLayoutSectionInsetReference {
+    /// `UIKit.UICollectionViewFlowLayout.SectionInsetReference.fromContentInset`.
+    pub const FROM_CONTENT_INSET: UiCollectionViewFlowLayoutSectionInsetReference =
+        UiCollectionViewFlowLayoutSectionInsetReference(0);
+
+    /// `UIKit.UICollectionViewFlowLayout.SectionInsetReference.fromSafeArea`.
+    pub const FROM_SAFE_AREA: UiCollectionViewFlowLayoutSectionInsetReference =
+        UiCollectionViewFlowLayoutSectionInsetReference(1);
+
+    /// `UIKit.UICollectionViewFlowLayout.SectionInsetReference.fromLayoutMargins`.
+    pub const FROM_LAYOUT_MARGINS: UiCollectionViewFlowLayoutSectionInsetReference =
+        UiCollectionViewFlowLayoutSectionInsetReference(2);
+}
+
+/// `UIKit.UICollectionViewFocusUpdateContext`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UICollectionViewFocusUpdateContext", main_actor)
+)]
+pub struct UiCollectionViewFocusUpdateContext {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiCollectionViewFocusUpdateContext {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiCollectionViewFocusUpdateContext {
+    /// The value as a `UIKit.UIFocusUpdateContext`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_focus_update_context(&self) -> UiFocusUpdateContext {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UICollectionViewFocusUpdateContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiCollectionViewFocusUpdateContext> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiCollectionViewFocusUpdateContext) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

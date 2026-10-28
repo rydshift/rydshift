@@ -3,193 +3,208 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Scanner {
-    /// `Foundation.Scanner.scanInt(representation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanInt(representation:)"))]
-    pub fn scan_int(&self, representation: ScannerNumberRepresentation) -> Option<isize> {
-        let _ = representation;
+impl Progress {
+    /// `Foundation.Progress.isIndeterminate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isIndeterminate"))]
+    pub fn is_indeterminate(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.scanInt32(representation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanInt32(representation:)"))]
-    pub fn scan_int32(&self, representation: ScannerNumberRepresentation) -> Option<i32> {
-        let _ = representation;
+    /// `Foundation.Progress.fractionCompleted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fractionCompleted"))]
+    pub fn fraction_completed(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.scanInt64(representation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanInt64(representation:)"))]
-    pub fn scan_int64(&self, representation: ScannerNumberRepresentation) -> Option<i64> {
-        let _ = representation;
+    /// `Foundation.Progress.isFinished`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFinished"))]
+    pub fn is_finished(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.scanUInt64(representation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanUInt64(representation:)"))]
-    pub fn scan_u_int64(&self, representation: ScannerNumberRepresentation) -> Option<u64> {
-        let _ = representation;
+    /// `Foundation.Progress.cancel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancel()"))]
+    pub fn cancel(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.scanFloat(representation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanFloat(representation:)"))]
-    pub fn scan_float(&self, representation: ScannerNumberRepresentation) -> Option<f32> {
-        let _ = representation;
+    /// `Foundation.Progress.pause()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pause()"))]
+    pub fn pause(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.scanDouble(representation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanDouble(representation:)"))]
-    pub fn scan_double(&self, representation: ScannerNumberRepresentation) -> Option<f64> {
-        let _ = representation;
+    /// `Foundation.Progress.resume()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resume()"))]
+    pub fn resume(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.scanDecimal()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanDecimal()"))]
-    pub fn scan_decimal(&self) -> Option<Decimal> {
+    /// `Foundation.Progress.kind`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "kind"))]
+    pub fn kind(&self) -> Option<ProgressKind> {
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.scanString(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanString(_:)"))]
-    pub fn scan_string(&self, search_string: &str) -> Option<String> {
-        let _ = search_string;
+    /// Sets `Foundation.Progress.kind`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "kind", set))]
+    pub fn set_kind(&self, value: Option<&ProgressKind>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.scanCharacters(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanCharacters(from:)"))]
-    pub fn scan_characters(&self, set: &CharacterSet) -> Option<String> {
-        let _ = set;
+    /// `Foundation.Progress.fileOperationKind`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileOperationKind"))]
+    pub fn file_operation_kind(&self) -> Option<ProgressFileOperationKind> {
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.scanUpToString(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanUpToString(_:)"))]
-    pub fn scan_up_to_string(&self, substring: &str) -> Option<String> {
-        let _ = substring;
+    /// Sets `Foundation.Progress.fileOperationKind`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileOperationKind", set))]
+    pub fn set_file_operation_kind(&self, value: Option<&ProgressFileOperationKind>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl Scanner {
-    /// `Foundation.Scanner.scanUpToCharacters(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanUpToCharacters(from:)"))]
-    pub fn scan_up_to_characters(&self, set: &CharacterSet) -> Option<String> {
-        let _ = set;
+impl Progress {
+    /// `Foundation.Progress.fileURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileURL"))]
+    pub fn file_url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.string`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "string"))]
-    pub fn string(&self) -> String {
+    /// Sets `Foundation.Progress.fileURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileURL", set))]
+    pub fn set_file_url(&self, value: Option<&Url>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.charactersToBeSkipped`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "charactersToBeSkipped"))]
-    pub fn characters_to_be_skipped(&self) -> Option<CharacterSet> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Scanner.charactersToBeSkipped`.
+    /// `Foundation.Progress.publish()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "charactersToBeSkipped", set)
+        rydshift_tool::apple(method = "publish()", available = "macOS 15.0")
     )]
-    pub fn set_characters_to_be_skipped(&self, value: Option<&CharacterSet>) {
-        let _ = value;
+    pub fn publish(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.caseSensitive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "caseSensitive"))]
-    pub fn case_sensitive(&self) -> bool {
+    /// `Foundation.Progress.unpublish()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "unpublish()", available = "macOS 15.0")
+    )]
+    pub fn unpublish(&self) {
         match self.absent {}
     }
 
-    /// Sets `Foundation.Scanner.caseSensitive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "caseSensitive", set))]
-    pub fn set_case_sensitive(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Scanner.init(string:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
-    pub fn with_string(platform: Platform, string: &str) -> Scanner {
-        let _ = string;
+    /// `Foundation.Progress.removeSubscriber(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "removeSubscriber(_:)", available = "macOS 15.0")
+    )]
+    pub fn remove_subscriber(platform: Platform, subscriber: &NsObject) {
+        let _ = subscriber;
         platform.never()
     }
 
-    /// `Foundation.Scanner.isAtEnd`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAtEnd"))]
-    pub fn is_at_end(&self) -> bool {
+    /// `Foundation.Progress.isOld`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isOld", available = "macOS 15.0")
+    )]
+    pub fn is_old(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.init()`.
+    /// `Foundation.Progress.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> Scanner {
+    pub fn new(platform: Platform) -> Progress {
         platform.never()
     }
 }
 
-/// `Foundation.Scanner.NumberRepresentation`.
+/// `Foundation.Progress.FileOperationKind`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "Foundation.Scanner.NumberRepresentation")
+    rydshift_tool::apple(structure = "Foundation.Progress.FileOperationKind")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum ScannerNumberRepresentation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "decimal"))]
-    Decimal,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "hexadecimal"))]
-    Hexadecimal,
-}
-
-/// `Foundation.SocketPort`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.SocketPort", available = "macOS 15.0")
-)]
-pub struct SocketPort {
+pub struct ProgressFileOperationKind {
     pub(crate) absent: Absent,
 }
 
-impl Clone for SocketPort {
+impl Clone for ProgressFileOperationKind {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl SocketPort {
-    /// The value as a `Foundation.Port`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_port(&self) -> Port {
-        match self.absent {}
+impl ProgressFileOperationKind {
+    /// `Foundation.Progress.FileOperationKind.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> ProgressFileOperationKind {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `Foundation.Progress.FileOperationKind.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> ProgressFileOperationKind {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// The value, where `object` is a `Foundation.SocketPort`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<SocketPort> {
-        let _ = object;
-        None
+    /// `Foundation.Progress.FileOperationKind.downloading`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "downloading"))]
+    pub fn downloading(platform: Platform) -> ProgressFileOperationKind {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &SocketPort) -> bool {
-        let _ = other;
+    /// `Foundation.Progress.FileOperationKind.decompressingAfterDownloading`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "decompressingAfterDownloading")
+    )]
+    pub fn decompressing_after_downloading(platform: Platform) -> ProgressFileOperationKind {
+        platform.never()
+    }
+
+    /// `Foundation.Progress.FileOperationKind.receiving`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "receiving"))]
+    pub fn receiving(platform: Platform) -> ProgressFileOperationKind {
+        platform.never()
+    }
+
+    /// `Foundation.Progress.FileOperationKind.copying`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "copying"))]
+    pub fn copying(platform: Platform) -> ProgressFileOperationKind {
+        platform.never()
+    }
+
+    /// `Foundation.Progress.FileOperationKind.uploading`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uploading"))]
+    pub fn uploading(platform: Platform) -> ProgressFileOperationKind {
+        platform.never()
+    }
+
+    /// `Foundation.Progress.FileOperationKind.duplicating`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "duplicating"))]
+    pub fn duplicating(platform: Platform) -> ProgressFileOperationKind {
+        platform.never()
+    }
+}
+
+/// `Foundation.ProgressKind`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.ProgressKind"))]
+pub struct ProgressKind {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for ProgressKind {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

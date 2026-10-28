@@ -3,208 +3,173 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTab {
-    /// `UIKit.UITab.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> String {
+impl UiResponder {
+    /// `UIKit.UIResponder.pasteAndMatchStyle(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAndMatchStyle(_:)"))]
+    pub fn paste_and_match_style(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `UIKit.UITab.isEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isEnabled", available = "iOS 18.4, macCatalyst 18.4")
-    )]
-    pub fn is_enabled(&self, since: SinceIos18_4Catalyst18_4) -> bool {
-        let _ = since;
+    /// `UIKit.UIResponder.pasteAndGo(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAndGo(_:)"))]
+    pub fn paste_and_go(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITab.isEnabled`.
+    /// `UIKit.UIResponder.pasteAndSearch(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAndSearch(_:)"))]
+    pub fn paste_and_search(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.newFromPasteboard(_:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "isEnabled",
-            set,
-            available = "iOS 18.4, macCatalyst 18.4"
+            method = "newFromPasteboard(_:)",
+            available = "iOS 26.0, macCatalyst 26.0"
         )
     )]
-    pub fn set_is_enabled(&self, since: SinceIos18_4Catalyst18_4, value: bool) {
-        let _ = (since, value);
+    pub fn new_from_pasteboard(&self, since: SinceIos26_0Catalyst26_0, sender: Option<&NsObject>) {
+        let _ = (since, sender);
         match self.absent {}
     }
 
-    /// `UIKit.UITab.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
+    /// `UIKit.UIResponder.select(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "select(_:)"))]
+    pub fn select(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITab.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: &str) {
-        let _ = value;
+    /// `UIKit.UIResponder.selectAll(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
+    pub fn select_all(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `UIKit.UITab.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<UiImage> {
+    /// `UIKit.UIResponder.delete(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "delete(_:)"))]
+    pub fn delete(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITab.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITab.subtitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle"))]
-    pub fn subtitle(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITab.subtitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle", set))]
-    pub fn set_subtitle(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITab.badgeValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badgeValue"))]
-    pub fn badge_value(&self) -> Option<String> {
-        match self.absent {}
-    }
-}
-
-impl UiTab {
-    /// Sets `UIKit.UITab.badgeValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badgeValue", set))]
-    pub fn set_badge_value(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITab.preferredPlacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredPlacement"))]
-    pub fn preferred_placement(&self) -> UiTabPlacement {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITab.preferredPlacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredPlacement", set))]
-    pub fn set_preferred_placement(&self, value: UiTabPlacement) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITab.parent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parent"))]
-    pub fn parent(&self) -> Option<UiTabGroup> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITab.tabBarController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabBarController"))]
-    pub fn tab_bar_controller(&self) -> Option<UiTabBarController> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITab.viewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewController"))]
-    pub fn view_controller(&self) -> Option<UiViewController> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITab.managingTabGroup`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "managingTabGroup"))]
-    pub fn managing_tab_group(&self) -> Option<UiTabGroup> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITab.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
-    pub fn is_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITab.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
-    pub fn set_is_hidden(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITab.isHiddenByDefault`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHiddenByDefault"))]
-    pub fn is_hidden_by_default(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl UiTab {
-    /// Sets `UIKit.UITab.isHiddenByDefault`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHiddenByDefault", set))]
-    pub fn set_is_hidden_by_default(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITab.allowsHiding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsHiding"))]
-    pub fn allows_hiding(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITab.allowsHiding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsHiding", set))]
-    pub fn set_allows_hiding(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITab.hasVisiblePlacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasVisiblePlacement"))]
-    pub fn has_visible_placement(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITab.accessibilityIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessibilityIdentifier"))]
-    pub fn accessibility_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITab.accessibilityIdentifier`.
+    /// `UIKit.UIResponder.makeTextWritingDirectionLeftToRight(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "accessibilityIdentifier", set)
+        rydshift_tool::apple(method = "makeTextWritingDirectionLeftToRight(_:)")
     )]
-    pub fn set_accessibility_identifier(&self, value: Option<&str>) {
-        let _ = value;
+    pub fn make_text_writing_direction_left_to_right(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `UIKit.UITab.frame(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(in:)"))]
-    pub fn frame(&self, reference_view: &UiView) -> Option<CgRect> {
-        let _ = reference_view;
+    /// `UIKit.UIResponder.makeTextWritingDirectionRightToLeft(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeTextWritingDirectionRightToLeft(_:)")
+    )]
+    pub fn make_text_writing_direction_right_to_left(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `UIKit.UITab.isSpringLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
-    pub fn is_spring_loaded(&self) -> bool {
+    /// `UIKit.UIResponder.toggleBoldface(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleBoldface(_:)"))]
+    pub fn toggle_boldface(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+}
+
+impl UiResponder {
+    /// `UIKit.UIResponder.toggleItalics(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleItalics(_:)"))]
+    pub fn toggle_italics(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITab.isSpringLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
-    pub fn set_is_spring_loaded(&self, value: bool) {
-        let _ = value;
+    /// `UIKit.UIResponder.toggleUnderline(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleUnderline(_:)"))]
+    pub fn toggle_underline(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.increaseSize(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "increaseSize(_:)"))]
+    pub fn increase_size(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.decreaseSize(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decreaseSize(_:)"))]
+    pub fn decrease_size(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.alignLeft(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "alignLeft(_:)", available = "iOS 26.0, macCatalyst 26.0")
+    )]
+    pub fn align_left(&self, since: SinceIos26_0Catalyst26_0, sender: Option<&NsObject>) {
+        let _ = (since, sender);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.alignCenter(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "alignCenter(_:)", available = "iOS 26.0, macCatalyst 26.0")
+    )]
+    pub fn align_center(&self, since: SinceIos26_0Catalyst26_0, sender: Option<&NsObject>) {
+        let _ = (since, sender);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.alignJustified(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "alignJustified(_:)",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn align_justified(&self, since: SinceIos26_0Catalyst26_0, sender: Option<&NsObject>) {
+        let _ = (since, sender);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.alignRight(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "alignRight(_:)", available = "iOS 26.0, macCatalyst 26.0")
+    )]
+    pub fn align_right(&self, since: SinceIos26_0Catalyst26_0, sender: Option<&NsObject>) {
+        let _ = (since, sender);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.find(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "find(_:)"))]
+    pub fn find(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.findAndReplace(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "findAndReplace(_:)"))]
+    pub fn find_and_replace(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }

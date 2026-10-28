@@ -3,152 +3,146 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextInputMode {
-    /// `UIKit.UITextInputMode.primaryLanguage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryLanguage"))]
-    pub fn primary_language(&self) -> Option<String> {
+impl UiStepper {
+    /// `UIKit.UIStepper.maximumValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValue"))]
+    pub fn maximum_value(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UITextInputMode.activeInputModes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "activeInputModes"))]
-    pub fn active_input_modes(main: MainThread) -> Vec<UiTextInputMode> {
+    /// Sets `UIKit.UIStepper.maximumValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValue", set))]
+    pub fn set_maximum_value(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStepper.stepValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stepValue"))]
+    pub fn step_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIStepper.stepValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stepValue", set))]
+    pub fn set_step_value(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStepper.setBackgroundImage(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setBackgroundImage(_:for:)"))]
+    pub fn set_background_image(&self, image: Option<&UiImage>, state: UiControlState) {
+        let _ = (image, state);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStepper.backgroundImage(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "backgroundImage(for:)"))]
+    pub fn background_image(&self, state: UiControlState) -> Option<UiImage> {
+        let _ = state;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStepper.setDividerImage(_:forLeftSegmentState:rightSegmentState:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setDividerImage(_:forLeftSegmentState:rightSegmentState:)")
+    )]
+    pub fn set_divider_image(
+        &self,
+        image: Option<&UiImage>,
+        left_state: UiControlState,
+        right_state: UiControlState,
+    ) {
+        let _ = (image, left_state, right_state);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStepper.dividerImage(forLeftSegmentState:rightSegmentState:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "dividerImage(forLeftSegmentState:rightSegmentState:)")
+    )]
+    pub fn divider_image(&self, state: UiControlState, state_: UiControlState) -> Option<UiImage> {
+        let _ = (state, state_);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStepper.setIncrementImage(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setIncrementImage(_:for:)"))]
+    pub fn set_increment_image(&self, image: Option<&UiImage>, state: UiControlState) {
+        let _ = (image, state);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStepper.incrementImage(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "incrementImage(for:)"))]
+    pub fn increment_image(&self, state: UiControlState) -> Option<UiImage> {
+        let _ = state;
+        match self.absent {}
+    }
+}
+
+impl UiStepper {
+    /// `UIKit.UIStepper.setDecrementImage(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDecrementImage(_:for:)"))]
+    pub fn set_decrement_image(&self, image: Option<&UiImage>, state: UiControlState) {
+        let _ = (image, state);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStepper.decrementImage(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decrementImage(for:)"))]
+    pub fn decrement_image(&self, state: UiControlState) -> Option<UiImage> {
+        let _ = state;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStepper.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiStepper {
+        let _ = frame;
         main.never()
     }
 
-    /// `UIKit.UITextInputMode.init(coder:)`.
+    /// `UIKit.UIStepper.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTextInputMode> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiStepper> {
         let _ = coder;
         main.never()
     }
 
-    /// `UIKit.UITextInputMode.currentInputModeDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "currentInputModeDidChangeNotification")
-    )]
-    pub fn current_input_mode_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UITextInputMode.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextInputMode {
-        main.never()
-    }
-
-    /// `UIKit.UITextInputMode.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextInputMode.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(main: MainThread) -> bool {
-        main.never()
-    }
-}
-
-/// `UIKit.UITextInputPasswordRules`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextInputPasswordRules", main_actor)
-)]
-pub struct UiTextInputPasswordRules {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextInputPasswordRules {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextInputPasswordRules {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UITextInputPasswordRules`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextInputPasswordRules> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextInputPasswordRules) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTextInputPasswordRules {
-    /// `UIKit.UITextInputPasswordRules.passwordRulesDescriptor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRulesDescriptor"))]
-    pub fn password_rules_descriptor(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextInputPasswordRules.init(descriptor:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(descriptor:)"))]
-    pub fn with_descriptor(
+    /// `UIKit.UIStepper.init(frame:primaryAction:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
+    pub fn with_frame_primary_action(
         main: MainThread,
-        password_rules_descriptor: &str,
-    ) -> UiTextInputPasswordRules {
-        let _ = password_rules_descriptor;
+        frame: CgRect,
+        primary_action: Option<&UiAction>,
+    ) -> UiStepper {
+        let _ = (frame, primary_action);
         main.never()
     }
 
-    /// `UIKit.UITextInputPasswordRules.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTextInputPasswordRules> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UITextInputPasswordRules.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextInputPasswordRules.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(main: MainThread) -> bool {
+    /// `UIKit.UIStepper.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiStepper {
         main.never()
     }
 }
 
-/// `UIKit.UITextInputStringTokenizer`.
+/// `UIKit.UIStoryboard`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextInputStringTokenizer", main_actor)
+    rydshift_tool::apple(class = "UIKit.UIStoryboard", main_actor)
 )]
-pub struct UiTextInputStringTokenizer {
+pub struct UiStoryboard {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiTextInputStringTokenizer {
+impl Clone for UiStoryboard {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -156,24 +150,62 @@ impl Clone for UiTextInputStringTokenizer {
     }
 }
 
-impl UiTextInputStringTokenizer {
+impl UiStoryboard {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITextInputStringTokenizer`.
+    /// The value, where `object` is a `UIKit.UIStoryboard`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextInputStringTokenizer> {
+    pub fn downcast(object: &NsObject) -> Option<UiStoryboard> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextInputStringTokenizer) -> bool {
+    pub fn identical(&self, other: &UiStoryboard) -> bool {
         let _ = other;
         match self.absent {}
+    }
+}
+
+impl UiStoryboard {
+    /// `UIKit.UIStoryboard.init(name:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:bundle:)"))]
+    pub fn with_name_bundle(
+        main: MainThread,
+        name: &str,
+        storyboard_bundle_or_nil: Option<&Bundle>,
+    ) -> UiStoryboard {
+        let _ = (name, storyboard_bundle_or_nil);
+        main.never()
+    }
+
+    /// `UIKit.UIStoryboard.instantiateInitialViewController()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "instantiateInitialViewController()")
+    )]
+    pub fn instantiate_initial_view_controller(&self) -> Option<UiViewController> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStoryboard.instantiateViewController(withIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "instantiateViewController(withIdentifier:)")
+    )]
+    pub fn instantiate_view_controller(&self, identifier: &str) -> UiViewController {
+        let _ = identifier;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStoryboard.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiStoryboard {
+        main.never()
     }
 }

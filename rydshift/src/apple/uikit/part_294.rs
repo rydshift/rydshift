@@ -3,241 +3,219 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSplitViewController {
-    /// `UIKit.UISplitViewController.preferredSecondaryColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "preferredSecondaryColumnWidth",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn preferred_secondary_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
-        let _ = since;
+impl UiPrintPageRenderer {
+    /// `UIKit.UIPrintPageRenderer.headerHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerHeight"))]
+    pub fn header_height(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.preferredSecondaryColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "preferredSecondaryColumnWidth",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_preferred_secondary_column_width(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-        value: f64,
-    ) {
-        let _ = (since, value);
+    /// Sets `UIKit.UIPrintPageRenderer.headerHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerHeight", set))]
+    pub fn set_header_height(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.minimumSecondaryColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "minimumSecondaryColumnWidth",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn minimum_secondary_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
-        let _ = since;
+    /// `UIKit.UIPrintPageRenderer.footerHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "footerHeight"))]
+    pub fn footer_height(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.minimumSecondaryColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "minimumSecondaryColumnWidth",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_minimum_secondary_column_width(&self, since: SinceIos26_0Catalyst26_0, value: f64) {
-        let _ = (since, value);
+    /// Sets `UIKit.UIPrintPageRenderer.footerHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "footerHeight", set))]
+    pub fn set_footer_height(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.preferredInspectorColumnWidthFraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "preferredInspectorColumnWidthFraction",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn preferred_inspector_column_width_fraction(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> f64 {
-        let _ = since;
+    /// `UIKit.UIPrintPageRenderer.paperRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paperRect"))]
+    pub fn paper_rect(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.preferredInspectorColumnWidthFraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "preferredInspectorColumnWidthFraction",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_preferred_inspector_column_width_fraction(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-        value: f64,
-    ) {
-        let _ = (since, value);
+    /// `UIKit.UIPrintPageRenderer.printableRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printableRect"))]
+    pub fn printable_rect(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.preferredInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "preferredInspectorColumnWidth",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn preferred_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
-        let _ = since;
+    /// `UIKit.UIPrintPageRenderer.numberOfPages`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfPages"))]
+    pub fn number_of_pages(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.preferredInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "preferredInspectorColumnWidth",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_preferred_inspector_column_width(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-        value: f64,
-    ) {
-        let _ = (since, value);
+    /// `UIKit.UIPrintPageRenderer.printFormatters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printFormatters"))]
+    pub fn print_formatters(&self) -> Option<Vec<UiPrintFormatter>> {
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.minimumInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "minimumInspectorColumnWidth",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn minimum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
-        let _ = since;
+    /// Sets `UIKit.UIPrintPageRenderer.printFormatters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printFormatters", set))]
+    pub fn set_print_formatters(&self, value: Option<&[&UiPrintFormatter]>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.minimumInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "minimumInspectorColumnWidth",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_minimum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0, value: f64) {
-        let _ = (since, value);
+    /// `UIKit.UIPrintPageRenderer.printFormattersForPage(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printFormattersForPage(at:)"))]
+    pub fn print_formatters_for_page(&self, page_index: isize) -> Option<Vec<UiPrintFormatter>> {
+        let _ = page_index;
         match self.absent {}
     }
 }
 
-impl UiSplitViewController {
-    /// `UIKit.UISplitViewController.maximumInspectorColumnWidth`.
+impl UiPrintPageRenderer {
+    /// `UIKit.UIPrintPageRenderer.addPrintFormatter(_:startingAtPageAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "maximumInspectorColumnWidth",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(method = "addPrintFormatter(_:startingAtPageAt:)")
     )]
-    pub fn maximum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
-        let _ = since;
+    pub fn add_print_formatter(&self, formatter: &UiPrintFormatter, page_index: isize) {
+        let _ = (formatter, page_index);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.maximumInspectorColumnWidth`.
+    /// `UIKit.UIPrintPageRenderer.currentRenderingQuality(forRequested:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "maximumInspectorColumnWidth",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(method = "currentRenderingQuality(forRequested:)")
     )]
-    pub fn set_maximum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0, value: f64) {
-        let _ = (since, value);
+    pub fn current_rendering_quality(
+        &self,
+        requested_rendering_quality: UiPrintRenderingQuality,
+    ) -> UiPrintRenderingQuality {
+        let _ = requested_rendering_quality;
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.primaryEdge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryEdge"))]
-    pub fn primary_edge(&self) -> UiSplitViewControllerPrimaryEdge {
+    /// `UIKit.UIPrintPageRenderer.prepare(forDrawingPages:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(forDrawingPages:)"))]
+    pub fn prepare(&self, range: NsRange) {
+        let _ = range;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.primaryEdge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryEdge", set))]
-    pub fn set_primary_edge(&self, value: UiSplitViewControllerPrimaryEdge) {
-        let _ = value;
+    /// `UIKit.UIPrintPageRenderer.drawPage(at:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawPage(at:in:)"))]
+    pub fn draw_page(&self, page_index: isize, printable_rect: CgRect) {
+        let _ = (page_index, printable_rect);
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.show(_:sender:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "show(_:sender:)"))]
-    pub fn show(&self, vc: &UiViewController, sender: Option<&NsObject>) {
-        let _ = (vc, sender);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISplitViewController.showDetailViewController(_:sender:)`.
+    /// `UIKit.UIPrintPageRenderer.drawPrintFormatter(_:forPageAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "showDetailViewController(_:sender:)")
+        rydshift_tool::apple(method = "drawPrintFormatter(_:forPageAt:)")
     )]
-    pub fn show_detail_view_controller(&self, vc: &UiViewController, sender: Option<&NsObject>) {
-        let _ = (vc, sender);
+    pub fn draw_print_formatter(&self, print_formatter: &UiPrintFormatter, page_index: isize) {
+        let _ = (print_formatter, page_index);
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.primaryBackgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryBackgroundStyle"))]
-    pub fn primary_background_style(&self) -> UiSplitViewControllerBackgroundStyle {
+    /// `UIKit.UIPrintPageRenderer.drawHeaderForPage(at:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawHeaderForPage(at:in:)"))]
+    pub fn draw_header_for_page(&self, page_index: isize, header_rect: CgRect) {
+        let _ = (page_index, header_rect);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.primaryBackgroundStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "primaryBackgroundStyle", set)
-    )]
-    pub fn set_primary_background_style(&self, value: UiSplitViewControllerBackgroundStyle) {
-        let _ = value;
+    /// `UIKit.UIPrintPageRenderer.drawContentForPage(at:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawContentForPage(at:in:)"))]
+    pub fn draw_content_for_page(&self, page_index: isize, content_rect: CgRect) {
+        let _ = (page_index, content_rect);
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.automaticDimension`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automaticDimension"))]
-    pub fn automatic_dimension(main: MainThread) -> f64 {
-        main.never()
+    /// `UIKit.UIPrintPageRenderer.drawFooterForPage(at:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawFooterForPage(at:in:)"))]
+    pub fn draw_footer_for_page(&self, page_index: isize, footer_rect: CgRect) {
+        let _ = (page_index, footer_rect);
+        match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.init()`.
+    /// `UIKit.UIPrintPageRenderer.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSplitViewController {
-        main.never()
+    pub fn new(platform: Platform) -> UiPrintPageRenderer {
+        platform.never()
+    }
+}
+
+/// `UIKit.UIPrintPaper`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIPrintPaper"))]
+pub struct UiPrintPaper {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiPrintPaper {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiPrintPaper {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIPrintPaper`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiPrintPaper> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiPrintPaper) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiPrintPaper {
+    /// `UIKit.UIPrintPaper.bestPaper(forPageSize:withPapersFrom:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "bestPaper(forPageSize:withPapersFrom:)")
+    )]
+    pub fn best_paper(
+        platform: Platform,
+        content_size: CgSize,
+        paper_list: &[&UiPrintPaper],
+    ) -> UiPrintPaper {
+        let _ = (content_size, paper_list);
+        platform.never()
+    }
+
+    /// `UIKit.UIPrintPaper.paperSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paperSize"))]
+    pub fn paper_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintPaper.printableRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printableRect"))]
+    pub fn printable_rect(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintPaper.printRect()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printRect()"))]
+    pub fn print_rect(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintPaper.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiPrintPaper {
+        platform.never()
     }
 }

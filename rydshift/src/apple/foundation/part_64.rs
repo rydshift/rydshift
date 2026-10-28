@@ -4,6 +4,30 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl FileManager {
+    /// `Foundation.FileManager.subpathsOfDirectory(atPath:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "subpathsOfDirectory(atPath:)", throws)
+    )]
+    pub fn subpaths_of_directory(&self, path: &str) -> Result<Vec<String>, Error> {
+        let _ = path;
+        match self.absent {}
+    }
+
+    /// `Foundation.FileManager.createSymbolicLink(atPath:withDestinationPath:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "createSymbolicLink(atPath:withDestinationPath:)", throws)
+    )]
+    pub fn create_symbolic_link_at_path_with_destination_path(
+        &self,
+        path: &str,
+        dest_path: &str,
+    ) -> Result<(), Error> {
+        let _ = (path, dest_path);
+        match self.absent {}
+    }
+
     /// `Foundation.FileManager.destinationOfSymbolicLink(atPath:)`.
     #[cfg_attr(
         rydshift,
@@ -71,7 +95,9 @@ impl FileManager {
         let _ = (src_url, dst_url);
         match self.absent {}
     }
+}
 
+impl FileManager {
     /// `Foundation.FileManager.removeItem(at:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItem(at:)", throws))]
     pub fn remove_item_at(&self, url: &Url) -> Result<(), Error> {
@@ -84,9 +110,7 @@ impl FileManager {
     pub fn current_directory_path(&self) -> String {
         match self.absent {}
     }
-}
 
-impl FileManager {
     /// `Foundation.FileManager.changeCurrentDirectoryPath(_:)`.
     #[cfg_attr(
         rydshift,
@@ -145,23 +169,6 @@ impl FileManager {
     /// `Foundation.FileManager.displayName(atPath:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayName(atPath:)"))]
     pub fn display_name(&self, path: &str) -> String {
-        let _ = path;
-        match self.absent {}
-    }
-
-    /// `Foundation.FileManager.componentsToDisplay(forPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "componentsToDisplay(forPath:)")
-    )]
-    pub fn components_to_display(&self, path: &str) -> Option<Vec<String>> {
-        let _ = path;
-        match self.absent {}
-    }
-
-    /// `Foundation.FileManager.enumerator(atPath:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enumerator(atPath:)"))]
-    pub fn enumerator(&self, path: &str) -> Option<FileManagerDirectoryEnumerator> {
         let _ = path;
         match self.absent {}
     }

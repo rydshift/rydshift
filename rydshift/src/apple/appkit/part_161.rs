@@ -3,196 +3,243 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsEventEventTypeMask {
-    /// `AppKit.NSEvent.EventTypeMask.keyDown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "keyDown"))]
-    pub fn key_down(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
+impl NsDiffableDataSourceSnapshotReference {
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.numberOfItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
+    pub fn number_of_items(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.EventTypeMask.keyUp`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "keyUp"))]
-    pub fn key_up(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.numberOfSections`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfSections"))]
+    pub fn number_of_sections(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.EventTypeMask.flagsChanged`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "flagsChanged"))]
-    pub fn flags_changed(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.numberOfItems(inSection:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "numberOfItems(inSection:)"))]
+    pub fn number_of_items_in_section(&self, section_identifier: &NsObject) -> isize {
+        let _ = section_identifier;
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.EventTypeMask.appKitDefined`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "appKitDefined"))]
-    pub fn app_kit_defined(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.index(ofItemIdentifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(ofItemIdentifier:)"))]
+    pub fn index_of_item_identifier(&self, item_identifier: &NsObject) -> isize {
+        let _ = item_identifier;
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.EventTypeMask.systemDefined`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemDefined"))]
-    pub fn system_defined(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.index(ofSectionIdentifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(ofSectionIdentifier:)"))]
+    pub fn index_of_section_identifier(&self, section_identifier: &NsObject) -> isize {
+        let _ = section_identifier;
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.EventTypeMask.applicationDefined`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "applicationDefined"))]
-    pub fn application_defined(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.periodic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "periodic"))]
-    pub fn periodic(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.cursorUpdate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cursorUpdate"))]
-    pub fn cursor_update(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.scrollWheel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "scrollWheel"))]
-    pub fn scroll_wheel(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.tabletPoint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tabletPoint"))]
-    pub fn tablet_point(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-}
-
-impl NsEventEventTypeMask {
-    /// `AppKit.NSEvent.EventTypeMask.tabletProximity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tabletProximity"))]
-    pub fn tablet_proximity(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.otherMouseDown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "otherMouseDown"))]
-    pub fn other_mouse_down(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.otherMouseUp`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "otherMouseUp"))]
-    pub fn other_mouse_up(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.otherMouseDragged`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "otherMouseDragged"))]
-    pub fn other_mouse_dragged(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.gesture`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gesture"))]
-    pub fn gesture(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.magnify`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "magnify"))]
-    pub fn magnify(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.swipe`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "swipe"))]
-    pub fn swipe(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.rotate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rotate"))]
-    pub fn rotate(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.beginGesture`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "beginGesture"))]
-    pub fn begin_gesture(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.endGesture`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "endGesture"))]
-    pub fn end_gesture(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-}
-
-impl NsEventEventTypeMask {
-    /// `AppKit.NSEvent.EventTypeMask.smartMagnify`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "smartMagnify"))]
-    pub fn smart_magnify(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.pressure`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pressure"))]
-    pub fn pressure(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.directTouch`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "directTouch"))]
-    pub fn direct_touch(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.changeMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "changeMode"))]
-    pub fn change_mode(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.mouseCancelled`.
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.appendItems(withIdentifiers:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "mouseCancelled", available = "macOS 26.0")
+        rydshift_tool::apple(method = "appendItems(withIdentifiers:)")
     )]
-    pub fn mouse_cancelled(platform: Platform, since: SinceMacos26_0) -> NsEventEventTypeMask {
-        let _ = since;
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.EventTypeMask.any`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "any"))]
-    pub fn any(platform: Platform) -> NsEventEventTypeMask {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSEvent.GestureAxis`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSEvent.GestureAxis"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsEventGestureAxis {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "horizontal"))]
-    Horizontal,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "vertical"))]
-    Vertical,
-}
-
-/// `AppKit.NSEvent.ModifierFlags`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSEvent.ModifierFlags")
-)]
-pub struct NsEventModifierFlags {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsEventModifierFlags {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    pub fn append_items_with_identifiers(&self, identifiers: &[&NsObject]) {
+        let _ = identifiers;
         match self.absent {}
+    }
+
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.appendItems(withIdentifiers:intoSectionWithIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "appendItems(withIdentifiers:intoSectionWithIdentifier:)")
+    )]
+    pub fn append_items_with_identifiers_into_section_with_identifier(
+        &self,
+        identifiers: &[&NsObject],
+        section_identifier: &NsObject,
+    ) {
+        let _ = (identifiers, section_identifier);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.insertItems(withIdentifiers:beforeItemWithIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertItems(withIdentifiers:beforeItemWithIdentifier:)")
+    )]
+    pub fn insert_items_with_identifiers_before_item_with_identifier(
+        &self,
+        identifiers: &[&NsObject],
+        item_identifier: &NsObject,
+    ) {
+        let _ = (identifiers, item_identifier);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.insertItems(withIdentifiers:afterItemWithIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertItems(withIdentifiers:afterItemWithIdentifier:)")
+    )]
+    pub fn insert_items_with_identifiers_after_item_with_identifier(
+        &self,
+        identifiers: &[&NsObject],
+        item_identifier: &NsObject,
+    ) {
+        let _ = (identifiers, item_identifier);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.deleteItems(withIdentifiers:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "deleteItems(withIdentifiers:)")
+    )]
+    pub fn delete_items(&self, identifiers: &[&NsObject]) {
+        let _ = identifiers;
+        match self.absent {}
+    }
+}
+
+impl NsDiffableDataSourceSnapshotReference {
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.deleteAllItems()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteAllItems()"))]
+    pub fn delete_all_items(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.moveItem(withIdentifier:beforeItemWithIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveItem(withIdentifier:beforeItemWithIdentifier:)")
+    )]
+    pub fn move_item_with_identifier_before_item_with_identifier(
+        &self,
+        from_identifier: &NsObject,
+        to_identifier: &NsObject,
+    ) {
+        let _ = (from_identifier, to_identifier);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.moveItem(withIdentifier:afterItemWithIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveItem(withIdentifier:afterItemWithIdentifier:)")
+    )]
+    pub fn move_item_with_identifier_after_item_with_identifier(
+        &self,
+        from_identifier: &NsObject,
+        to_identifier: &NsObject,
+    ) {
+        let _ = (from_identifier, to_identifier);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.reloadItems(withIdentifiers:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "reloadItems(withIdentifiers:)")
+    )]
+    pub fn reload_items(&self, identifiers: &[&NsObject]) {
+        let _ = identifiers;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.appendSections(withIdentifiers:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "appendSections(withIdentifiers:)")
+    )]
+    pub fn append_sections(&self, section_identifiers: &[&NsObject]) {
+        let _ = section_identifiers;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.insertSections(withIdentifiers:beforeSectionWithIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "insertSections(withIdentifiers:beforeSectionWithIdentifier:)"
+        )
+    )]
+    pub fn insert_sections_with_identifiers_before_section_with_identifier(
+        &self,
+        section_identifiers: &[&NsObject],
+        to_section_identifier: &NsObject,
+    ) {
+        let _ = (section_identifiers, to_section_identifier);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.insertSections(withIdentifiers:afterSectionWithIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "insertSections(withIdentifiers:afterSectionWithIdentifier:)"
+        )
+    )]
+    pub fn insert_sections_with_identifiers_after_section_with_identifier(
+        &self,
+        section_identifiers: &[&NsObject],
+        to_section_identifier: &NsObject,
+    ) {
+        let _ = (section_identifiers, to_section_identifier);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.deleteSections(withIdentifiers:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "deleteSections(withIdentifiers:)")
+    )]
+    pub fn delete_sections(&self, section_identifiers: &[&NsObject]) {
+        let _ = section_identifiers;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.moveSection(withIdentifier:beforeSectionWithIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveSection(withIdentifier:beforeSectionWithIdentifier:)")
+    )]
+    pub fn move_section_with_identifier_before_section_with_identifier(
+        &self,
+        from_section_identifier: &NsObject,
+        to_section_identifier: &NsObject,
+    ) {
+        let _ = (from_section_identifier, to_section_identifier);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.moveSection(withIdentifier:afterSectionWithIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveSection(withIdentifier:afterSectionWithIdentifier:)")
+    )]
+    pub fn move_section_with_identifier_after_section_with_identifier(
+        &self,
+        from_section_identifier: &NsObject,
+        to_section_identifier: &NsObject,
+    ) {
+        let _ = (from_section_identifier, to_section_identifier);
+        match self.absent {}
+    }
+}
+
+impl NsDiffableDataSourceSnapshotReference {
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.reloadSections(withIdentifiers:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "reloadSections(withIdentifiers:)")
+    )]
+    pub fn reload_sections(&self, section_identifiers: &[&NsObject]) {
+        let _ = section_identifiers;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDiffableDataSourceSnapshotReference.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsDiffableDataSourceSnapshotReference {
+        platform.never()
     }
 }

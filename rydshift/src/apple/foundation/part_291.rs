@@ -3,163 +3,175 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Url {
-    /// `Foundation.URL.init(string:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
-    pub fn with_string(platform: Platform, string: &str) -> Option<Url> {
-        let _ = string;
+impl UnitInformationStorage {
+    /// `Foundation.UnitInformationStorage.zebibytes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zebibytes"))]
+    pub fn zebibytes(platform: Platform) -> UnitInformationStorage {
         platform.never()
     }
 
-    /// `Foundation.URL.init(string:relativeTo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:relativeTo:)"))]
-    pub fn with_string_relative_to(
+    /// `Foundation.UnitInformationStorage.exbibytes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "exbibytes"))]
+    pub fn exbibytes(platform: Platform) -> UnitInformationStorage {
+        platform.never()
+    }
+
+    /// `Foundation.UnitInformationStorage.pebibytes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pebibytes"))]
+    pub fn pebibytes(platform: Platform) -> UnitInformationStorage {
+        platform.never()
+    }
+
+    /// `Foundation.UnitInformationStorage.tebibytes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tebibytes"))]
+    pub fn tebibytes(platform: Platform) -> UnitInformationStorage {
+        platform.never()
+    }
+
+    /// `Foundation.UnitInformationStorage.gibibytes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gibibytes"))]
+    pub fn gibibytes(platform: Platform) -> UnitInformationStorage {
+        platform.never()
+    }
+
+    /// `Foundation.UnitInformationStorage.mebibytes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mebibytes"))]
+    pub fn mebibytes(platform: Platform) -> UnitInformationStorage {
+        platform.never()
+    }
+
+    /// `Foundation.UnitInformationStorage.kibibytes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kibibytes"))]
+    pub fn kibibytes(platform: Platform) -> UnitInformationStorage {
+        platform.never()
+    }
+
+    /// `Foundation.UnitInformationStorage.yobibits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "yobibits"))]
+    pub fn yobibits(platform: Platform) -> UnitInformationStorage {
+        platform.never()
+    }
+
+    /// `Foundation.UnitInformationStorage.zebibits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zebibits"))]
+    pub fn zebibits(platform: Platform) -> UnitInformationStorage {
+        platform.never()
+    }
+
+    /// `Foundation.UnitInformationStorage.exbibits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "exbibits"))]
+    pub fn exbibits(platform: Platform) -> UnitInformationStorage {
+        platform.never()
+    }
+}
+
+impl UnitInformationStorage {
+    /// `Foundation.UnitInformationStorage.pebibits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pebibits"))]
+    pub fn pebibits(platform: Platform) -> UnitInformationStorage {
+        platform.never()
+    }
+
+    /// `Foundation.UnitInformationStorage.tebibits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tebibits"))]
+    pub fn tebibits(platform: Platform) -> UnitInformationStorage {
+        platform.never()
+    }
+
+    /// `Foundation.UnitInformationStorage.gibibits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gibibits"))]
+    pub fn gibibits(platform: Platform) -> UnitInformationStorage {
+        platform.never()
+    }
+
+    /// `Foundation.UnitInformationStorage.mebibits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mebibits"))]
+    pub fn mebibits(platform: Platform) -> UnitInformationStorage {
+        platform.never()
+    }
+
+    /// `Foundation.UnitInformationStorage.kibibits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kibibits"))]
+    pub fn kibibits(platform: Platform) -> UnitInformationStorage {
+        platform.never()
+    }
+
+    /// `Foundation.UnitInformationStorage.init(forLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
+    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitInformationStorage {
+        let _ = for_locale;
+        platform.never()
+    }
+
+    /// `Foundation.UnitInformationStorage.init(symbol:converter:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
+    pub fn with_symbol_converter(
         platform: Platform,
-        string: &str,
-        url: Option<&Url>,
-    ) -> Option<Url> {
-        let _ = (string, url);
+        symbol: &str,
+        converter: &UnitConverter,
+    ) -> UnitInformationStorage {
+        let _ = (symbol, converter);
         platform.never()
     }
 
-    /// `Foundation.URL.init(string:encodingInvalidCharacters:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(string:encodingInvalidCharacters:)")
-    )]
-    pub fn with_string_encoding_invalid_characters(
-        platform: Platform,
-        string: &str,
-        encoding_invalid_characters: bool,
-    ) -> Option<Url> {
-        let _ = (string, encoding_invalid_characters);
+    /// `Foundation.UnitInformationStorage.init(symbol:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitInformationStorage {
+        let _ = symbol;
         platform.never()
     }
 
-    /// `Foundation.URL.init(dataRepresentation:relativeTo:isAbsolute:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(dataRepresentation:relativeTo:isAbsolute:)")
-    )]
-    pub fn with_data_representation_relative_to_is_absolute(
-        platform: Platform,
-        data_representation: &[u8],
-        base: Option<&Url>,
-        is_absolute: bool,
-    ) -> Option<Url> {
-        let _ = (data_representation, base, is_absolute);
+    /// `Foundation.UnitInformationStorage.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitInformationStorage> {
+        let _ = coder;
         platform.never()
     }
+}
 
-    /// `Foundation.URL.init(resolvingAliasFileAt:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(resolvingAliasFileAt:options:)", throws)
-    )]
-    pub fn with_resolving_alias_file_at_options(
-        platform: Platform,
-        url: &Url,
-        options: NsurlBookmarkResolutionOptions,
-    ) -> Result<Url, Error> {
-        let _ = (url, options);
-        platform.never()
-    }
+/// `Foundation.UnitLength`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitLength"))]
+pub struct UnitLength {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.URL.dataRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataRepresentation"))]
-    pub fn data_representation(&self) -> Vec<u8> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.absoluteString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteString"))]
-    pub fn absolute_string(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.relativeString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "relativeString"))]
-    pub fn relative_string(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.baseURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseURL"))]
-    pub fn base_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.absoluteURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteURL"))]
-    pub fn absolute_url(&self) -> Url {
+impl Clone for UnitLength {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl Url {
-    /// `Foundation.URL.scheme`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scheme"))]
-    pub fn scheme(&self) -> Option<String> {
+impl UnitLength {
+    /// The value as a `Foundation.Dimension`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_dimension(&self) -> Dimension {
         match self.absent {}
     }
 
-    /// `Foundation.URL.isFileURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFileURL"))]
-    pub fn is_file_url(&self) -> bool {
+    /// The value as a `Foundation.Unit`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_unit(&self) -> Unit {
         match self.absent {}
     }
 
-    /// `Foundation.URL.host(percentEncoded:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "host(percentEncoded:)"))]
-    pub fn host(&self, percent_encoded: bool) -> Option<String> {
-        let _ = percent_encoded;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.URL.port`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port"))]
-    pub fn port(&self) -> Option<isize> {
-        match self.absent {}
+    /// The value, where `object` is a `Foundation.UnitLength`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UnitLength> {
+        let _ = object;
+        None
     }
 
-    /// `Foundation.URL.user(percentEncoded:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "user(percentEncoded:)"))]
-    pub fn user(&self, percent_encoded: bool) -> Option<String> {
-        let _ = percent_encoded;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.password(percentEncoded:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "password(percentEncoded:)"))]
-    pub fn password(&self, percent_encoded: bool) -> Option<String> {
-        let _ = percent_encoded;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.path(percentEncoded:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "path(percentEncoded:)"))]
-    pub fn path(&self, percent_encoded: bool) -> String {
-        let _ = percent_encoded;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.relativePath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "relativePath"))]
-    pub fn relative_path(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.query(percentEncoded:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "query(percentEncoded:)"))]
-    pub fn query(&self, percent_encoded: bool) -> Option<String> {
-        let _ = percent_encoded;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.fragment(percentEncoded:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fragment(percentEncoded:)"))]
-    pub fn fragment(&self, percent_encoded: bool) -> Option<String> {
-        let _ = percent_encoded;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UnitLength) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

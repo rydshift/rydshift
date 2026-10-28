@@ -3,216 +3,201 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsUserActivity {
-    /// Sets `Foundation.NSUserActivity.isEligibleForPrediction`.
+impl NsTextCheckingResult {
+    /// `Foundation.NSTextCheckingResult.linkCheckingResult(range:url:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "linkCheckingResult(range:url:)")
+    )]
+    pub fn link_checking_result(
+        platform: Platform,
+        range: NsRange,
+        url: &Url,
+    ) -> NsTextCheckingResult {
+        let _ = (range, url);
+        platform.never()
+    }
+
+    /// `Foundation.NSTextCheckingResult.quoteCheckingResult(range:replacementString:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "quoteCheckingResult(range:replacementString:)")
+    )]
+    pub fn quote_checking_result(
+        platform: Platform,
+        range: NsRange,
+        replacement_string: &str,
+    ) -> NsTextCheckingResult {
+        let _ = (range, replacement_string);
+        platform.never()
+    }
+
+    /// `Foundation.NSTextCheckingResult.dashCheckingResult(range:replacementString:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "dashCheckingResult(range:replacementString:)")
+    )]
+    pub fn dash_checking_result(
+        platform: Platform,
+        range: NsRange,
+        replacement_string: &str,
+    ) -> NsTextCheckingResult {
+        let _ = (range, replacement_string);
+        platform.never()
+    }
+
+    /// `Foundation.NSTextCheckingResult.replacementCheckingResult(range:replacementString:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "isEligibleForPrediction",
-            set,
-            available = "iOS 18.0, macCatalyst 18.0"
+            static_method = "replacementCheckingResult(range:replacementString:)"
         )
     )]
-    pub fn set_is_eligible_for_prediction(&self, value: bool) {
-        let _ = value;
+    pub fn replacement_checking_result(
+        platform: Platform,
+        range: NsRange,
+        replacement_string: &str,
+    ) -> NsTextCheckingResult {
+        let _ = (range, replacement_string);
+        platform.never()
+    }
+
+    /// `Foundation.NSTextCheckingResult.correctionCheckingResult(range:replacementString:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "correctionCheckingResult(range:replacementString:)")
+    )]
+    pub fn correction_checking_result_range_replacement_string(
+        platform: Platform,
+        range: NsRange,
+        replacement_string: &str,
+    ) -> NsTextCheckingResult {
+        let _ = (range, replacement_string);
+        platform.never()
+    }
+
+    /// `Foundation.NSTextCheckingResult.correctionCheckingResult(range:replacementString:alternativeStrings:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "correctionCheckingResult(range:replacementString:alternativeStrings:)"
+        )
+    )]
+    pub fn correction_checking_result_range_replacement_string_alternative_strings(
+        platform: Platform,
+        range: NsRange,
+        replacement_string: &str,
+        alternative_strings: &[&str],
+    ) -> NsTextCheckingResult {
+        let _ = (range, replacement_string, alternative_strings);
+        platform.never()
+    }
+
+    /// `Foundation.NSTextCheckingResult.phoneNumberCheckingResult(range:phoneNumber:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "phoneNumberCheckingResult(range:phoneNumber:)")
+    )]
+    pub fn phone_number_checking_result(
+        platform: Platform,
+        range: NsRange,
+        phone_number: &str,
+    ) -> NsTextCheckingResult {
+        let _ = (range, phone_number);
+        platform.never()
+    }
+
+    /// `Foundation.NSTextCheckingResult.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextCheckingResult {
+        platform.never()
+    }
+
+    /// `Foundation.NSTextCheckingResult.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
+    }
+
+    /// `Foundation.NSTextCheckingResult.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
 }
 
-/// `Foundation.NSUserAppleScriptTask`.
+/// `Foundation.NSTextCheckingResult.CheckingType`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "Foundation.NSUserAppleScriptTask", available = "macOS 15.0")
+    rydshift_tool::apple(raw = "Foundation.NSTextCheckingResult.CheckingType", options)
 )]
-pub struct NsUserAppleScriptTask {
-    pub(crate) absent: Absent,
-}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextCheckingResultCheckingType(pub u64);
 
-impl Clone for NsUserAppleScriptTask {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+impl std::ops::BitOr for NsTextCheckingResultCheckingType {
+    type Output = NsTextCheckingResultCheckingType;
+
+    fn bitor(self, other: NsTextCheckingResultCheckingType) -> NsTextCheckingResultCheckingType {
+        NsTextCheckingResultCheckingType(self.0 | other.0)
     }
 }
 
-impl NsUserAppleScriptTask {
-    /// The value as a `Foundation.NSUserScriptTask`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_user_script_task(&self) -> NsUserScriptTask {
-        match self.absent {}
-    }
+impl NsTextCheckingResultCheckingType {
+    /// `Foundation.NSTextCheckingResult.CheckingType.allSystemTypes`.
+    pub const ALL_SYSTEM_TYPES: NsTextCheckingResultCheckingType =
+        NsTextCheckingResultCheckingType(4294967295);
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
+    /// `Foundation.NSTextCheckingResult.CheckingType.allCustomTypes`.
+    pub const ALL_CUSTOM_TYPES: NsTextCheckingResultCheckingType =
+        NsTextCheckingResultCheckingType(18446744069414584320);
 
-    /// The value, where `object` is a `Foundation.NSUserAppleScriptTask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsUserAppleScriptTask> {
-        let _ = object;
-        None
-    }
+    /// `Foundation.NSTextCheckingResult.CheckingType.allTypes`.
+    pub const ALL_TYPES: NsTextCheckingResultCheckingType =
+        NsTextCheckingResultCheckingType(18446744073709551615);
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsUserAppleScriptTask) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
+    /// `Foundation.NSTextCheckingResult.CheckingType.orthography`.
+    pub const ORTHOGRAPHY: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(1);
 
-impl NsUserAppleScriptTask {
-    /// `Foundation.NSUserAppleScriptTask.init(url:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(url:)", throws, available = "macOS 15.0")
-    )]
-    pub fn with_url(platform: Platform, url: &Url) -> Result<NsUserAppleScriptTask, Error> {
-        let _ = url;
-        platform.never()
-    }
+    /// `Foundation.NSTextCheckingResult.CheckingType.spelling`.
+    pub const SPELLING: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(2);
 
-    /// `Foundation.NSUserAppleScriptTask.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
-    )]
-    pub fn new(platform: Platform) -> NsUserAppleScriptTask {
-        platform.never()
-    }
-}
+    /// `Foundation.NSTextCheckingResult.CheckingType.grammar`.
+    pub const GRAMMAR: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(4);
 
-/// `Foundation.NSUserAutomatorTask`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.NSUserAutomatorTask", available = "macOS 15.0")
-)]
-pub struct NsUserAutomatorTask {
-    pub(crate) absent: Absent,
-}
+    /// `Foundation.NSTextCheckingResult.CheckingType.date`.
+    pub const DATE: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(8);
 
-impl Clone for NsUserAutomatorTask {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
+    /// `Foundation.NSTextCheckingResult.CheckingType.address`.
+    pub const ADDRESS: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(16);
 
-impl NsUserAutomatorTask {
-    /// The value as a `Foundation.NSUserScriptTask`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_user_script_task(&self) -> NsUserScriptTask {
-        match self.absent {}
-    }
+    /// `Foundation.NSTextCheckingResult.CheckingType.link`.
+    pub const LINK: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(32);
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
+    /// `Foundation.NSTextCheckingResult.CheckingType.quote`.
+    pub const QUOTE: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(64);
 
-    /// The value, where `object` is a `Foundation.NSUserAutomatorTask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsUserAutomatorTask> {
-        let _ = object;
-        None
-    }
+    /// `Foundation.NSTextCheckingResult.CheckingType.dash`.
+    pub const DASH: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(128);
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsUserAutomatorTask) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
+    /// `Foundation.NSTextCheckingResult.CheckingType.replacement`.
+    pub const REPLACEMENT: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(256);
 
-impl NsUserAutomatorTask {
-    /// `Foundation.NSUserAutomatorTask.init(url:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(url:)", throws, available = "macOS 15.0")
-    )]
-    pub fn with_url(platform: Platform, url: &Url) -> Result<NsUserAutomatorTask, Error> {
-        let _ = url;
-        platform.never()
-    }
+    /// `Foundation.NSTextCheckingResult.CheckingType.correction`.
+    pub const CORRECTION: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(512);
 
-    /// `Foundation.NSUserAutomatorTask.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
-    )]
-    pub fn new(platform: Platform) -> NsUserAutomatorTask {
-        platform.never()
-    }
-}
+    /// `Foundation.NSTextCheckingResult.CheckingType.regularExpression`.
+    pub const REGULAR_EXPRESSION: NsTextCheckingResultCheckingType =
+        NsTextCheckingResultCheckingType(1024);
 
-/// `Foundation.NSUserScriptTask`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.NSUserScriptTask", available = "macOS 15.0")
-)]
-pub struct NsUserScriptTask {
-    pub(crate) absent: Absent,
-}
+    /// `Foundation.NSTextCheckingResult.CheckingType.phoneNumber`.
+    pub const PHONE_NUMBER: NsTextCheckingResultCheckingType =
+        NsTextCheckingResultCheckingType(2048);
 
-impl Clone for NsUserScriptTask {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsUserScriptTask {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.NSUserScriptTask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsUserScriptTask> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsUserScriptTask) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsUserScriptTask {
-    /// `Foundation.NSUserScriptTask.init(url:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(url:)", throws, available = "macOS 15.0")
-    )]
-    pub fn with_url(platform: Platform, url: &Url) -> Result<NsUserScriptTask, Error> {
-        let _ = url;
-        platform.never()
-    }
-
-    /// `Foundation.NSUserScriptTask.scriptURL`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "scriptURL", available = "macOS 15.0")
-    )]
-    pub fn script_url(&self) -> Url {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSUserScriptTask.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
-    )]
-    pub fn new(platform: Platform) -> NsUserScriptTask {
-        platform.never()
-    }
+    /// `Foundation.NSTextCheckingResult.CheckingType.transitInformation`.
+    pub const TRANSIT_INFORMATION: NsTextCheckingResultCheckingType =
+        NsTextCheckingResultCheckingType(4096);
 }

@@ -3,43 +3,115 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSceneWindowingBehaviors {
-    /// `UIKit.UISceneWindowingBehaviors.isClosable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isClosable"))]
-    pub fn is_closable(&self) -> bool {
+impl UiPageViewController {
+    /// `UIKit.UIPageViewController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPageViewController> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UIPageViewController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiPageViewControllerDelegate> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISceneWindowingBehaviors.isClosable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isClosable", set))]
-    pub fn set_is_closable(&self, value: bool) {
+    /// Sets `UIKit.UIPageViewController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiPageViewControllerDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISceneWindowingBehaviors.isMiniaturizable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMiniaturizable"))]
-    pub fn is_miniaturizable(&self) -> bool {
+    /// `UIKit.UIPageViewController.dataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource"))]
+    pub fn data_source(&self) -> Option<AnyUiPageViewControllerDataSource> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISceneWindowingBehaviors.isMiniaturizable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMiniaturizable", set))]
-    pub fn set_is_miniaturizable(&self, value: bool) {
+    /// Sets `UIKit.UIPageViewController.dataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource", set))]
+    pub fn set_data_source(&self, value: Option<&AnyUiPageViewControllerDataSource>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPageViewController.transitionStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transitionStyle"))]
+    pub fn transition_style(&self) -> UiPageViewControllerTransitionStyle {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPageViewController.navigationOrientation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "navigationOrientation"))]
+    pub fn navigation_orientation(&self) -> UiPageViewControllerNavigationOrientation {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPageViewController.spineLocation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spineLocation"))]
+    pub fn spine_location(&self) -> UiPageViewControllerSpineLocation {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPageViewController.isDoubleSided`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDoubleSided"))]
+    pub fn is_double_sided(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPageViewController.isDoubleSided`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDoubleSided", set))]
+    pub fn set_is_double_sided(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 }
 
-/// `UIKit.UIScreen`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIScreen", main_actor))]
-pub struct UiScreen {
+impl UiPageViewController {
+    /// `UIKit.UIPageViewController.gestureRecognizers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers"))]
+    pub fn gesture_recognizers(&self) -> Vec<UiGestureRecognizer> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPageViewController.viewControllers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewControllers"))]
+    pub fn view_controllers(&self) -> Option<Vec<UiViewController>> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPageViewController.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
+        main: MainThread,
+        nib_name_or_nil: Option<&str>,
+        nib_bundle_or_nil: Option<&Bundle>,
+    ) -> UiPageViewController {
+        let _ = (nib_name_or_nil, nib_bundle_or_nil);
+        main.never()
+    }
+
+    /// `UIKit.UIPageViewController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiPageViewController {
+        main.never()
+    }
+}
+
+/// `any UIKit.UIPageViewControllerDataSource`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIPageViewControllerDataSource", main_actor)
+)]
+pub struct AnyUiPageViewControllerDataSource {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiScreen {
+impl Clone for AnyUiPageViewControllerDataSource {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -47,158 +119,86 @@ impl Clone for UiScreen {
     }
 }
 
-impl UiScreen {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIScreen`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiScreen> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiPageViewControllerDataSource {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiScreen) -> bool {
+    pub fn identical(&self, other: &AnyUiPageViewControllerDataSource) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiScreen {
-    /// `UIKit.UIScreen.bounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
-    pub fn bounds(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreen.scale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scale"))]
-    pub fn scale(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreen.availableModes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availableModes"))]
-    pub fn available_modes(&self) -> Vec<UiScreenMode> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreen.preferredMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredMode"))]
-    pub fn preferred_mode(&self) -> Option<UiScreenMode> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreen.currentMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentMode"))]
-    pub fn current_mode(&self) -> Option<UiScreenMode> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIScreen.currentMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentMode", set))]
-    pub fn set_current_mode(&self, value: Option<&UiScreenMode>) {
+impl AnyUiPageViewControllerDataSource {
+    /// An object that conforms to `UIKit.UIPageViewControllerDataSource` by `value`'s impl of `UiPageViewControllerDataSource`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiPageViewControllerDataSource>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiPageViewControllerDataSource {
         let _ = value;
-        match self.absent {}
+        main.never()
     }
+}
 
-    /// `UIKit.UIScreen.overscanCompensation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "overscanCompensation"))]
-    pub fn overscan_compensation(&self) -> UiScreenOverscanCompensation {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIScreen.overscanCompensation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "overscanCompensation", set))]
-    pub fn set_overscan_compensation(&self, value: UiScreenOverscanCompensation) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreen.overscanCompensationInsets`.
+/// `UIKit.UIPageViewControllerDataSource`, which a type conforms to through an adapter: `AnyUiPageViewControllerDataSource::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UIPageViewControllerDataSource")
+)]
+pub trait UiPageViewControllerDataSource: Sized + 'static {
+    /// `UIKit.UIPageViewControllerDataSource.pageViewController(_:viewControllerAfter:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "overscanCompensationInsets")
+        rydshift_tool::apple(requirement = "pageViewController(_:viewControllerAfter:)")
     )]
-    pub fn overscan_compensation_insets(&self) -> UiEdgeInsets {
-        match self.absent {}
-    }
+    fn page_view_controller_view_controller_after(
+        &self,
+        main: MainThread,
+        page_view_controller: UiPageViewController,
+        view_controller: UiViewController,
+    ) -> Option<UiViewController>;
 
-    /// `UIKit.UIScreen.mirrored`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mirrored"))]
-    pub fn mirrored(&self) -> Option<UiScreen> {
+    /// `UIKit.UIPageViewControllerDataSource.pageViewController(_:viewControllerBefore:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "pageViewController(_:viewControllerBefore:)")
+    )]
+    fn page_view_controller_view_controller_before(
+        &self,
+        main: MainThread,
+        page_view_controller: UiPageViewController,
+        view_controller: UiViewController,
+    ) -> Option<UiViewController>;
+
+    optional_requirement!("presentationCount(for:)" fn presentation_count(&self, main: MainThread, page_view_controller: UiPageViewController) -> isize);
+    optional_requirement!("presentationIndex(for:)" fn presentation_index(&self, main: MainThread, page_view_controller: UiPageViewController) -> isize);
+}
+
+/// `any UIKit.UIPageViewControllerDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIPageViewControllerDelegate", main_actor)
+)]
+pub struct AnyUiPageViewControllerDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiPageViewControllerDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiScreen {
-    /// `UIKit.UIScreen.brightness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "brightness"))]
-    pub fn brightness(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIScreen.brightness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "brightness", set))]
-    pub fn set_brightness(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreen.wantsSoftwareDimming`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsSoftwareDimming"))]
-    pub fn wants_software_dimming(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIScreen.wantsSoftwareDimming`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsSoftwareDimming", set))]
-    pub fn set_wants_software_dimming(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreen.nativeBounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nativeBounds"))]
-    pub fn native_bounds(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreen.nativeScale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nativeScale"))]
-    pub fn native_scale(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreen.maximumFramesPerSecond`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumFramesPerSecond"))]
-    pub fn maximum_frames_per_second(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreen.calibratedLatency`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calibratedLatency"))]
-    pub fn calibrated_latency(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreen.referenceDisplayModeStatus`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "referenceDisplayModeStatus")
-    )]
-    pub fn reference_display_mode_status(&self) -> UiScreenReferenceDisplayModeStatus {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreen.currentEDRHeadroom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentEDRHeadroom"))]
-    pub fn current_edr_headroom(&self) -> f64 {
+impl AnyUiPageViewControllerDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiPageViewControllerDelegate) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

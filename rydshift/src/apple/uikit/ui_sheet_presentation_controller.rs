@@ -51,6 +51,19 @@ impl UiSheetPresentationController {
 }
 
 impl UiSheetPresentationController {
+    /// `UIKit.UISheetPresentationController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiSheetPresentationControllerDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISheetPresentationController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiSheetPresentationControllerDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
     /// `UIKit.UISheetPresentationController.sourceView`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceView"))]
     pub fn source_view(&self) -> Option<UiView> {
@@ -114,7 +127,9 @@ impl UiSheetPresentationController {
         let _ = value;
         match self.absent {}
     }
+}
 
+impl UiSheetPresentationController {
     /// `UIKit.UISheetPresentationController.prefersGrabberVisible`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersGrabberVisible"))]
     pub fn prefers_grabber_visible(&self) -> bool {
@@ -130,9 +145,7 @@ impl UiSheetPresentationController {
         let _ = value;
         match self.absent {}
     }
-}
 
-impl UiSheetPresentationController {
     /// `UIKit.UISheetPresentationController.detents`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "detents"))]
     pub fn detents(&self) -> Vec<UiSheetPresentationControllerDetent> {
@@ -203,26 +216,6 @@ impl UiSheetPresentationController {
         rydshift_tool::apple(property = "prefersScrollingExpandsWhenScrolledToEdge")
     )]
     pub fn prefers_scrolling_expands_when_scrolled_to_edge(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISheetPresentationController.prefersScrollingExpandsWhenScrolledToEdge`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "prefersScrollingExpandsWhenScrolledToEdge", set)
-    )]
-    pub fn set_prefers_scrolling_expands_when_scrolled_to_edge(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISheetPresentationController.animateChanges(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "animateChanges(_:)", callback = "during")
-    )]
-    pub fn animate_changes(&self, changes: Box<dyn FnMut()>) {
-        let _ = changes;
         match self.absent {}
     }
 }

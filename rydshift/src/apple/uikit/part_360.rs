@@ -3,159 +3,218 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextView {
-    /// `UIKit.UITextView.replaceAll(queryString:options:withText:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "replaceAll(queryString:options:withText:)")
-    )]
-    pub fn replace_all(&self, query_string: &str, options: &UiTextSearchOptions, text: &str) {
-        let _ = (query_string, options, text);
+impl UiTabBar {
+    /// `UIKit.UITabBar.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.selectedRanges`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "selectedRanges",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn selected_ranges(&self, since: SinceIos26_0Catalyst26_0) -> Vec<NsRange> {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.selectedRanges`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "selectedRanges",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_selected_ranges(&self, since: SinceIos26_0Catalyst26_0, value: &[NsRange]) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
-    pub fn text(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text", set))]
-    pub fn set_text(&self, value: Option<&str>) {
+    /// Sets `UIKit.UITabBar.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
-    pub fn font(&self) -> Option<UiFont> {
+    /// `UIKit.UITabBar.barTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barTintColor"))]
+    pub fn bar_tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextView.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
-    pub fn set_font(&self, value: Option<&UiFont>) {
+    /// Sets `UIKit.UITabBar.barTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barTintColor", set))]
+    pub fn set_bar_tint_color(&self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
-    pub fn text_color(&self) -> Option<UiColor> {
+    /// `UIKit.UITabBar.unselectedItemTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unselectedItemTintColor"))]
+    pub fn unselected_item_tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextView.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
-    pub fn set_text_color(&self, value: Option<&UiColor>) {
+    /// Sets `UIKit.UITabBar.unselectedItemTintColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "unselectedItemTintColor", set)
+    )]
+    pub fn set_unselected_item_tint_color(&self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.textAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment"))]
-    pub fn text_alignment(&self) -> NsTextAlignment {
+    /// `UIKit.UITabBar.backgroundImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundImage"))]
+    pub fn background_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBar.backgroundImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundImage", set))]
+    pub fn set_background_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBar.selectionIndicatorImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndicatorImage"))]
+    pub fn selection_indicator_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBar.selectionIndicatorImage`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "selectionIndicatorImage", set)
+    )]
+    pub fn set_selection_indicator_image(&self, value: Option<&UiImage>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiTextView {
-    /// Sets `UIKit.UITextView.textAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment", set))]
-    pub fn set_text_alignment(&self, value: NsTextAlignment) {
+impl UiTabBar {
+    /// `UIKit.UITabBar.shadowImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowImage"))]
+    pub fn shadow_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBar.shadowImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowImage", set))]
+    pub fn set_shadow_image(&self, value: Option<&UiImage>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
-    pub fn is_editable(&self) -> bool {
+    /// `UIKit.UITabBar.itemPositioning`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemPositioning"))]
+    pub fn item_positioning(&self) -> UiTabBarItemPositioning {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextView.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
-    pub fn set_is_editable(&self, value: bool) {
+    /// Sets `UIKit.UITabBar.itemPositioning`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemPositioning", set))]
+    pub fn set_item_positioning(&self, value: UiTabBarItemPositioning) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.isSelectable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable"))]
-    pub fn is_selectable(&self) -> bool {
+    /// `UIKit.UITabBar.itemWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemWidth"))]
+    pub fn item_width(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextView.isSelectable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable", set))]
-    pub fn set_is_selectable(&self, value: bool) {
+    /// Sets `UIKit.UITabBar.itemWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemWidth", set))]
+    pub fn set_item_width(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.dataDetectorTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataDetectorTypes"))]
-    pub fn data_detector_types(&self) -> UiDataDetectorTypes {
+    /// `UIKit.UITabBar.itemSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemSpacing"))]
+    pub fn item_spacing(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextView.dataDetectorTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataDetectorTypes", set))]
-    pub fn set_data_detector_types(&self, value: &UiDataDetectorTypes) {
+    /// Sets `UIKit.UITabBar.itemSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemSpacing", set))]
+    pub fn set_item_spacing(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.allowsEditingTextAttributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsEditingTextAttributes")
-    )]
-    pub fn allows_editing_text_attributes(&self) -> bool {
+    /// `UIKit.UITabBar.barStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barStyle"))]
+    pub fn bar_style(&self) -> UiBarStyle {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextView.allowsEditingTextAttributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsEditingTextAttributes", set)
-    )]
-    pub fn set_allows_editing_text_attributes(&self, value: bool) {
+    /// Sets `UIKit.UITabBar.barStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barStyle", set))]
+    pub fn set_bar_style(&self, value: UiBarStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiTabBar {
+    /// `UIKit.UITabBar.isTranslucent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTranslucent"))]
+    pub fn is_translucent(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBar.isTranslucent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTranslucent", set))]
+    pub fn set_is_translucent(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.attributedText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText"))]
-    pub fn attributed_text(&self) -> Option<NsAttributedString> {
+    /// `UIKit.UITabBar.standardAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardAppearance"))]
+    pub fn standard_appearance(&self) -> UiTabBarAppearance {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBar.standardAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardAppearance", set))]
+    pub fn set_standard_appearance(&self, value: &UiTabBarAppearance) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBar.scrollEdgeAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollEdgeAppearance"))]
+    pub fn scroll_edge_appearance(&self) -> Option<UiTabBarAppearance> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBar.scrollEdgeAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollEdgeAppearance", set))]
+    pub fn set_scroll_edge_appearance(&self, value: Option<&UiTabBarAppearance>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBar.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiTabBar {
+        let _ = frame;
+        main.never()
+    }
+
+    /// `UIKit.UITabBar.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTabBar> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UITabBar.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTabBar {
+        main.never()
+    }
+
+    /// `UIKit.UITabBar.isSpringLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
+    pub fn is_spring_loaded(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl UiTabBar {
+    /// Sets `UIKit.UITabBar.isSpringLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
+    pub fn set_is_spring_loaded(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }

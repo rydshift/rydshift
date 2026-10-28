@@ -7,6 +7,7 @@ use super::body::Body;
 use super::call::{ConstArgument, Proof};
 use super::expression::{Expression, ExpressionKind};
 use super::generics::{Generics, TraitRef};
+use super::host::HostProtocol;
 use super::symbol::{LocalId, SpanId, SymbolId};
 use super::types::{AssociatedTypeId, Type};
 use crate::island::home::Island;
@@ -115,6 +116,9 @@ pub struct Trait {
     pub associated_types: Vec<AssociatedTypeDeclaration>,
     pub associated_constants: Vec<AssociatedConstantDeclaration>,
     pub reachable: bool,
+    /// The platform's protocol the trait stands for, where it is one: its methods are the
+    /// protocol's requirements, which only the platform calls where an impl leaves one out.
+    pub host: Option<HostProtocol>,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug)]

@@ -3,217 +3,204 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsGradient {
-    /// `AppKit.NSGradient.init(starting:ending:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(starting:ending:)"))]
-    pub fn with_starting_ending(
+impl NsFont {
+    /// `AppKit.NSFont.monospacedSystemFont(ofSize:weight:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "monospacedSystemFont(ofSize:weight:)")
+    )]
+    pub fn monospaced_system_font(
         platform: Platform,
-        starting_color: &NsColor,
-        ending_color: &NsColor,
-    ) -> Option<NsGradient> {
-        let _ = (starting_color, ending_color);
+        font_size: f64,
+        weight: &NsFontWeight,
+    ) -> NsFont {
+        let _ = (font_size, weight);
         platform.never()
     }
 
-    /// `AppKit.NSGradient.init(colors:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(colors:)"))]
-    pub fn with_colors(platform: Platform, color_array: &[&NsColor]) -> Option<NsGradient> {
-        let _ = color_array;
+    /// `AppKit.NSFont.withSize(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withSize(_:)"))]
+    pub fn with_size(&self, font_size: f64) -> NsFont {
+        let _ = font_size;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.systemFontSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemFontSize"))]
+    pub fn system_font_size(platform: Platform) -> f64 {
         platform.never()
     }
 
-    /// `AppKit.NSGradient.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsGradient> {
-        let _ = coder;
+    /// `AppKit.NSFont.smallSystemFontSize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "smallSystemFontSize")
+    )]
+    pub fn small_system_font_size(platform: Platform) -> f64 {
         platform.never()
     }
 
-    /// `AppKit.NSGradient.draw(from:to:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(from:to:options:)"))]
-    pub fn draw_from_to_options(
-        &self,
-        starting_point: CgPoint,
-        ending_point: CgPoint,
-        options: &NsGradientDrawingOptions,
-    ) {
-        let _ = (starting_point, ending_point, options);
+    /// `AppKit.NSFont.labelFontSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "labelFontSize"))]
+    pub fn label_font_size(platform: Platform) -> f64 {
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.systemFontSize(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "systemFontSize(for:)"))]
+    pub fn system_font_size_for(platform: Platform, control_size: NsControlControlSize) -> f64 {
+        let _ = control_size;
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.fontName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fontName"))]
+    pub fn font_name(&self) -> String {
         match self.absent {}
     }
 
-    /// `AppKit.NSGradient.draw(in:angle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(in:angle:)"))]
-    pub fn draw_in_angle_cg_rect(&self, rect: CgRect, angle: f64) {
-        let _ = (rect, angle);
+    /// `AppKit.NSFont.pointSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pointSize"))]
+    pub fn point_size(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSGradient.draw(in:angle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(in:angle:)"))]
-    pub fn draw_in_angle_ns_bezier_path(&self, path: &NsBezierPath, angle: f64) {
-        let _ = (path, angle);
+    /// `AppKit.NSFont.familyName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "familyName"))]
+    pub fn family_name(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSGradient.draw(fromCenter:radius:toCenter:radius:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draw(fromCenter:radius:toCenter:radius:options:)")
-    )]
-    pub fn draw_from_center_radius_to_center_radius_options(
-        &self,
-        start_center: CgPoint,
-        start_radius: f64,
-        end_center: CgPoint,
-        end_radius: f64,
-        options: &NsGradientDrawingOptions,
-    ) {
-        let _ = (start_center, start_radius, end_center, end_radius, options);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGradient.draw(in:relativeCenterPosition:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draw(in:relativeCenterPosition:)")
-    )]
-    pub fn draw_in_relative_center_position_cg_rect(
-        &self,
-        rect: CgRect,
-        relative_center_position: CgPoint,
-    ) {
-        let _ = (rect, relative_center_position);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGradient.draw(in:relativeCenterPosition:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draw(in:relativeCenterPosition:)")
-    )]
-    pub fn draw_in_relative_center_position_ns_bezier_path(
-        &self,
-        path: &NsBezierPath,
-        relative_center_position: CgPoint,
-    ) {
-        let _ = (path, relative_center_position);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGradient.colorSpace`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorSpace"))]
-    pub fn color_space(&self) -> NsColorSpace {
+    /// `AppKit.NSFont.displayName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayName"))]
+    pub fn display_name(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
-impl NsGradient {
-    /// `AppKit.NSGradient.numberOfColorStops`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfColorStops"))]
-    pub fn number_of_color_stops(&self) -> isize {
+impl NsFont {
+    /// `AppKit.NSFont.fontDescriptor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fontDescriptor"))]
+    pub fn font_descriptor(&self) -> NsFontDescriptor {
         match self.absent {}
     }
 
-    /// `AppKit.NSGradient.interpolatedColor(atLocation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "interpolatedColor(atLocation:)")
-    )]
-    pub fn interpolated_color(&self, location: f64) -> NsColor {
-        let _ = location;
+    /// `AppKit.NSFont.textTransform`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textTransform"))]
+    pub fn text_transform(&self) -> AffineTransform {
         match self.absent {}
     }
 
-    /// `AppKit.NSGradient.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsGradient {
-        platform.never()
-    }
-
-    /// `AppKit.NSGradient.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+    /// `AppKit.NSFont.numberOfGlyphs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfGlyphs"))]
+    pub fn number_of_glyphs(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSGradient.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSGradient.DrawingOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSGradient.DrawingOptions")
-)]
-pub struct NsGradientDrawingOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsGradientDrawingOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSFont.coveredCharacterSet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "coveredCharacterSet"))]
+    pub fn covered_character_set(&self) -> CharacterSet {
         match self.absent {}
     }
-}
 
-impl NsGradientDrawingOptions {
-    /// `AppKit.NSGradient.DrawingOptions.drawsBeforeStartingLocation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "drawsBeforeStartingLocation")
-    )]
-    pub fn draws_before_starting_location(platform: Platform) -> NsGradientDrawingOptions {
-        platform.never()
+    /// `AppKit.NSFont.boundingRectForFont`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boundingRectForFont"))]
+    pub fn bounding_rect_for_font(&self) -> CgRect {
+        match self.absent {}
     }
 
-    /// `AppKit.NSGradient.DrawingOptions.drawsAfterEndingLocation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "drawsAfterEndingLocation")
-    )]
-    pub fn draws_after_ending_location(platform: Platform) -> NsGradientDrawingOptions {
-        platform.never()
+    /// `AppKit.NSFont.maximumAdvancement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumAdvancement"))]
+    pub fn maximum_advancement(&self) -> CgSize {
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSGraphicsContext`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSGraphicsContext"))]
-pub struct NsGraphicsContext {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSFont.ascender`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ascender"))]
+    pub fn ascender(&self) -> f64 {
+        match self.absent {}
+    }
 
-impl Clone for NsGraphicsContext {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSFont.descender`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "descender"))]
+    pub fn descender(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.leading`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leading"))]
+    pub fn leading(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.underlinePosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "underlinePosition"))]
+    pub fn underline_position(&self) -> f64 {
         match self.absent {}
     }
 }
 
-impl NsGraphicsContext {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsFont {
+    /// `AppKit.NSFont.underlineThickness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "underlineThickness"))]
+    pub fn underline_thickness(&self) -> f64 {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSGraphicsContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsGraphicsContext> {
-        let _ = object;
-        None
+    /// `AppKit.NSFont.italicAngle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "italicAngle"))]
+    pub fn italic_angle(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsGraphicsContext) -> bool {
-        let _ = other;
+    /// `AppKit.NSFont.capHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capHeight"))]
+    pub fn cap_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.xHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "xHeight"))]
+    pub fn x_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.isFixedPitch`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFixedPitch"))]
+    pub fn is_fixed_pitch(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.boundingRect(forCGGlyph:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "boundingRect(forCGGlyph:)"))]
+    pub fn bounding_rect(&self, glyph: u16) -> CgRect {
+        let _ = glyph;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.advancement(forCGGlyph:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "advancement(forCGGlyph:)"))]
+    pub fn advancement(&self, glyph: u16) -> CgSize {
+        let _ = glyph;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.set()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set()"))]
+    pub fn set(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.set(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(in:)"))]
+    pub fn set_in(&self, graphics_context: &NsGraphicsContext) {
+        let _ = graphics_context;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.vertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "vertical"))]
+    pub fn vertical(&self) -> NsFont {
         match self.absent {}
     }
 }

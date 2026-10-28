@@ -99,111 +99,93 @@ impl NsCollectionViewLayoutInvalidationContext {
     }
 }
 
-/// `AppKit.NSCollectionView.ScrollDirection`.
+/// `any AppKit.NSCollectionViewPrefetching`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSCollectionView.ScrollDirection")
+    rydshift_tool::apple(protocol = "AppKit.NSCollectionViewPrefetching")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsCollectionViewScrollDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "vertical"))]
-    Vertical,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "horizontal"))]
-    Horizontal,
-}
-
-/// `AppKit.NSCollectionView.ScrollPosition`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSCollectionView.ScrollPosition")
-)]
-pub struct NsCollectionViewScrollPosition {
+pub struct AnyNsCollectionViewPrefetching {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsCollectionViewScrollPosition {
+impl Clone for AnyNsCollectionViewPrefetching {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsCollectionViewScrollPosition {
-    /// `AppKit.NSCollectionView.ScrollPosition.top`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "top", main_actor))]
-    pub fn top(main: MainThread) -> NsCollectionViewScrollPosition {
+impl AnyNsCollectionViewPrefetching {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsCollectionViewPrefetching) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsCollectionViewPrefetching {
+    /// An object that conforms to `AppKit.NSCollectionViewPrefetching` by `value`'s impl of `NsCollectionViewPrefetching`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsCollectionViewPrefetching>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsCollectionViewPrefetching {
+        let _ = value;
         main.never()
     }
+}
 
-    /// `AppKit.NSCollectionView.ScrollPosition.centeredVertically`.
+/// `AppKit.NSCollectionViewPrefetching`, which a type conforms to through an adapter: `AnyNsCollectionViewPrefetching::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "AppKit.NSCollectionViewPrefetching")
+)]
+pub trait NsCollectionViewPrefetching: Sized + 'static {
+    optional_requirement!("collectionView(_:cancelPrefetchingForItemsAt:)" fn collection_view_cancel_prefetching_for_items_at(&self, main: MainThread, collection_view: NsCollectionView, index_paths: Vec<IndexPath>));
+
+    /// `AppKit.NSCollectionViewPrefetching.collectionView(_:prefetchItemsAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "centeredVertically", main_actor)
+        rydshift_tool::apple(requirement = "collectionView(_:prefetchItemsAt:)")
     )]
-    pub fn centered_vertically(main: MainThread) -> NsCollectionViewScrollPosition {
-        main.never()
-    }
+    fn collection_view_prefetch_items_at(
+        &self,
+        main: MainThread,
+        collection_view: NsCollectionView,
+        index_paths: Vec<IndexPath>,
+    );
+}
 
-    /// `AppKit.NSCollectionView.ScrollPosition.bottom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bottom", main_actor))]
-    pub fn bottom(main: MainThread) -> NsCollectionViewScrollPosition {
-        main.never()
-    }
+/// `AppKit.NSCollectionView.ScrollDirection`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSCollectionView.ScrollDirection")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsCollectionViewScrollDirection(pub isize);
 
-    /// `AppKit.NSCollectionView.ScrollPosition.nearestHorizontalEdge`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "nearestHorizontalEdge", main_actor)
-    )]
-    pub fn nearest_horizontal_edge(main: MainThread) -> NsCollectionViewScrollPosition {
-        main.never()
-    }
+impl NsCollectionViewScrollDirection {
+    /// `AppKit.NSCollectionView.ScrollDirection.vertical`.
+    pub const VERTICAL: NsCollectionViewScrollDirection = NsCollectionViewScrollDirection(0);
 
-    /// `AppKit.NSCollectionView.ScrollPosition.left`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "left", main_actor))]
-    pub fn left(main: MainThread) -> NsCollectionViewScrollPosition {
-        main.never()
-    }
+    /// `AppKit.NSCollectionView.ScrollDirection.horizontal`.
+    pub const HORIZONTAL: NsCollectionViewScrollDirection = NsCollectionViewScrollDirection(1);
+}
 
-    /// `AppKit.NSCollectionView.ScrollPosition.centeredHorizontally`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "centeredHorizontally", main_actor)
-    )]
-    pub fn centered_horizontally(main: MainThread) -> NsCollectionViewScrollPosition {
-        main.never()
-    }
+/// `AppKit.NSCollectionView.ScrollPosition`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSCollectionView.ScrollPosition", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsCollectionViewScrollPosition(pub usize);
 
-    /// `AppKit.NSCollectionView.ScrollPosition.right`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "right", main_actor))]
-    pub fn right(main: MainThread) -> NsCollectionViewScrollPosition {
-        main.never()
-    }
+impl std::ops::BitOr for NsCollectionViewScrollPosition {
+    type Output = NsCollectionViewScrollPosition;
 
-    /// `AppKit.NSCollectionView.ScrollPosition.leadingEdge`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "leadingEdge", main_actor)
-    )]
-    pub fn leading_edge(main: MainThread) -> NsCollectionViewScrollPosition {
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionView.ScrollPosition.trailingEdge`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "trailingEdge", main_actor)
-    )]
-    pub fn trailing_edge(main: MainThread) -> NsCollectionViewScrollPosition {
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionView.ScrollPosition.nearestVerticalEdge`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "nearestVerticalEdge", main_actor)
-    )]
-    pub fn nearest_vertical_edge(main: MainThread) -> NsCollectionViewScrollPosition {
-        main.never()
+    fn bitor(self, other: NsCollectionViewScrollPosition) -> NsCollectionViewScrollPosition {
+        NsCollectionViewScrollPosition(self.0 | other.0)
     }
 }

@@ -3,207 +3,182 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiUpdateLink {
-    /// Sets `UIKit.UIUpdateLink.wantsImmediatePresentation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "wantsImmediatePresentation", set, available = "iOS 18.0")
-    )]
-    pub fn set_wants_immediate_presentation(&self, value: bool) {
+impl UiTableViewController {
+    /// `UIKit.UITableViewController.init(style:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:)"))]
+    pub fn with_style(main: MainThread, style: UiTableViewStyle) -> UiTableViewController {
+        let _ = style;
+        main.never()
+    }
+
+    /// `UIKit.UITableViewController.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
+        main: MainThread,
+        nib_name_or_nil: Option<&str>,
+        nib_bundle_or_nil: Option<&Bundle>,
+    ) -> UiTableViewController {
+        let _ = (nib_name_or_nil, nib_bundle_or_nil);
+        main.never()
+    }
+
+    /// `UIKit.UITableViewController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTableViewController> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UITableViewController.tableView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableView"))]
+    pub fn table_view(&self) -> Option<UiTableView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableViewController.tableView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableView", set))]
+    pub fn set_table_view(&self, value: Option<&UiTableView>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.currentUpdateInfo()`.
+    /// `UIKit.UITableViewController.clearsSelectionOnViewWillAppear`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "currentUpdateInfo()", available = "iOS 18.0")
+        rydshift_tool::apple(property = "clearsSelectionOnViewWillAppear")
     )]
-    pub fn current_update_info(&self) -> Option<UiUpdateInfo> {
+    pub fn clears_selection_on_view_will_appear(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.addAction(handler:)`.
+    /// Sets `UIKit.UITableViewController.clearsSelectionOnViewWillAppear`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "addAction(handler:)",
-            available = "iOS 18.0",
-            callback = "main"
-        )
+        rydshift_tool::apple(property = "clearsSelectionOnViewWillAppear", set)
     )]
-    pub fn add_action_handler(&self, handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>) {
-        let _ = handler;
+    pub fn set_clears_selection_on_view_will_appear(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.init(windowScene:actionHandler:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(windowScene:actionHandler:)",
-            available = "iOS 18.0",
-            callback = "main"
-        )
-    )]
-    pub fn with_window_scene_action_handler(
-        main: MainThread,
-        window_scene: &UiWindowScene,
-        handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>,
-    ) -> UiUpdateLink {
-        let _ = (window_scene, handler);
-        main.never()
+    /// `UIKit.UITableViewController.refreshControl`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "refreshControl"))]
+    pub fn refresh_control(&self) -> Option<UiRefreshControl> {
+        match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.init(view:actionHandler:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(view:actionHandler:)",
-            available = "iOS 18.0",
-            callback = "main"
-        )
-    )]
-    pub fn with_view_action_handler(
-        main: MainThread,
-        view: &UiView,
-        handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>,
-    ) -> UiUpdateLink {
-        let _ = (view, handler);
+    /// Sets `UIKit.UITableViewController.refreshControl`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "refreshControl", set))]
+    pub fn set_refresh_control(&self, value: Option<&UiRefreshControl>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTableViewController {
         main.never()
     }
 }
 
-/// `UIKit.UIUserInterfaceActiveAppearance`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIUserInterfaceActiveAppearance")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiUserInterfaceActiveAppearance {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unspecified"))]
-    Unspecified,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "inactive"))]
-    Inactive,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "active"))]
-    Active,
-}
-
-/// `UIKit.UIUserInterfaceIdiom`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIUserInterfaceIdiom"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiUserInterfaceIdiom {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unspecified"))]
-    Unspecified,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "phone"))]
-    Phone,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pad"))]
-    Pad,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "tv"))]
-    Tv,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "carPlay"))]
-    CarPlay,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "mac"))]
-    Mac,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "vision"))]
-    Vision,
-}
-
-/// `UIKit.UIUserInterfaceLayoutDirection`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIUserInterfaceLayoutDirection")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiUserInterfaceLayoutDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leftToRight"))]
-    LeftToRight,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "rightToLeft"))]
-    RightToLeft,
-}
-
-/// `UIKit.UIUserInterfaceLevel`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIUserInterfaceLevel"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiUserInterfaceLevel {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unspecified"))]
-    Unspecified,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "base"))]
-    Base,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "elevated"))]
-    Elevated,
-}
-
-/// `UIKit.UIUserInterfaceSizeClass`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIUserInterfaceSizeClass")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiUserInterfaceSizeClass {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unspecified"))]
-    Unspecified,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "compact"))]
-    Compact,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "regular"))]
-    Regular,
-}
-
-/// `UIKit.UIUserInterfaceStyle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIUserInterfaceStyle"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiUserInterfaceStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unspecified"))]
-    Unspecified,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "light"))]
-    Light,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "dark"))]
-    Dark,
-}
-
-/// `UIKit.UIVibrancyEffect`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIVibrancyEffect", main_actor)
-)]
-pub struct UiVibrancyEffect {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiVibrancyEffect {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiVibrancyEffect {
-    /// The value as a `UIKit.UIVisualEffect`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_visual_effect(&self) -> UiVisualEffect {
+impl UiTableViewController {
+    /// `UIKit.UITableViewController.scrollViewDidScroll(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollViewDidScroll(_:)"))]
+    pub fn scroll_view_did_scroll(&self, scroll_view: &UiScrollView) {
+        let _ = scroll_view;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UITableViewController.scrollViewDidZoom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollViewDidZoom(_:)"))]
+    pub fn scroll_view_did_zoom(&self, scroll_view: &UiScrollView) {
+        let _ = scroll_view;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIVibrancyEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiVibrancyEffect> {
-        let _ = object;
-        None
+    /// `UIKit.UITableViewController.scrollViewWillBeginDragging(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollViewWillBeginDragging(_:)")
+    )]
+    pub fn scroll_view_will_begin_dragging(&self, scroll_view: &UiScrollView) {
+        let _ = scroll_view;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiVibrancyEffect) -> bool {
-        let _ = other;
+    /// `UIKit.UITableViewController.scrollViewDidEndDragging(_:willDecelerate:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollViewDidEndDragging(_:willDecelerate:)")
+    )]
+    pub fn scroll_view_did_end_dragging(&self, scroll_view: &UiScrollView, decelerate: bool) {
+        let _ = (scroll_view, decelerate);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.scrollViewWillBeginDecelerating(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollViewWillBeginDecelerating(_:)")
+    )]
+    pub fn scroll_view_will_begin_decelerating(&self, scroll_view: &UiScrollView) {
+        let _ = scroll_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.scrollViewDidEndDecelerating(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollViewDidEndDecelerating(_:)")
+    )]
+    pub fn scroll_view_did_end_decelerating(&self, scroll_view: &UiScrollView) {
+        let _ = scroll_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.scrollViewDidEndScrollingAnimation(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollViewDidEndScrollingAnimation(_:)")
+    )]
+    pub fn scroll_view_did_end_scrolling_animation(&self, scroll_view: &UiScrollView) {
+        let _ = scroll_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.viewForZooming(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewForZooming(in:)"))]
+    pub fn view_for_zooming(&self, scroll_view: &UiScrollView) -> Option<UiView> {
+        let _ = scroll_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.scrollViewWillBeginZooming(_:with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollViewWillBeginZooming(_:with:)")
+    )]
+    pub fn scroll_view_will_begin_zooming(
+        &self,
+        scroll_view: &UiScrollView,
+        view: Option<&UiView>,
+    ) {
+        let _ = (scroll_view, view);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.scrollViewDidEndZooming(_:with:atScale:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollViewDidEndZooming(_:with:atScale:)")
+    )]
+    pub fn scroll_view_did_end_zooming(
+        &self,
+        scroll_view: &UiScrollView,
+        view: Option<&UiView>,
+        scale: f64,
+    ) {
+        let _ = (scroll_view, view, scale);
         match self.absent {}
     }
 }
