@@ -3,6 +3,7 @@
 //! generates, and are held to what `expected/` says the Rust does.
 
 pub mod available;
+pub mod callbacks;
 pub mod cases;
 pub mod classes;
 pub mod counts;

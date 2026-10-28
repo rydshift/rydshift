@@ -24,7 +24,7 @@ impl OperationQueue {
 
     /// `Foundation.OperationQueue.addOperation(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "addOperation(_:)"))]
-    pub fn add_operation(&self, op: &Operation) {
+    pub fn add_operation_operation(&self, op: &Operation) {
         let _ = op;
         match self.absent {}
     }
@@ -36,6 +36,26 @@ impl OperationQueue {
     )]
     pub fn add_operations(&self, ops: &[&Operation], wait: bool) {
         let _ = (ops, wait);
+        match self.absent {}
+    }
+
+    /// `Foundation.OperationQueue.addOperation(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addOperation(_:)", callback = "hopped")
+    )]
+    pub fn add_operation_box_dyn_fn_mut(&self, block: Box<dyn FnMut()>) {
+        let _ = block;
+        match self.absent {}
+    }
+
+    /// `Foundation.OperationQueue.addBarrierBlock(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addBarrierBlock(_:)", callback = "hopped")
+    )]
+    pub fn add_barrier_block(&self, barrier: Box<dyn FnMut()>) {
+        let _ = barrier;
         match self.absent {}
     }
 
@@ -63,7 +83,9 @@ impl OperationQueue {
     pub fn is_suspended(&self) -> bool {
         match self.absent {}
     }
+}
 
+impl OperationQueue {
     /// Sets `Foundation.OperationQueue.isSuspended`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSuspended", set))]
     pub fn set_is_suspended(&self, value: bool) {
@@ -76,9 +98,7 @@ impl OperationQueue {
     pub fn name(&self) -> Option<String> {
         match self.absent {}
     }
-}
 
-impl OperationQueue {
     /// Sets `Foundation.OperationQueue.name`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
     pub fn set_name(&self, value: Option<&str>) {
@@ -134,7 +154,9 @@ impl OperationQueue {
     pub fn default_max_concurrent_operation_count(platform: Platform) -> isize {
         platform.never()
     }
+}
 
+impl OperationQueue {
     /// `Foundation.OperationQueue.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(platform: Platform) -> OperationQueue {

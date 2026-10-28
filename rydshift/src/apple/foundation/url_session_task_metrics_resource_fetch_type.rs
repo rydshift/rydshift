@@ -3,6 +3,88 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+/// `Foundation.URLSessionTaskMetrics.ResourceFetchType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.URLSessionTaskMetrics.ResourceFetchType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UrlSessionTaskMetricsResourceFetchType(pub isize);
+
+impl UrlSessionTaskMetricsResourceFetchType {
+    /// `Foundation.URLSessionTaskMetrics.ResourceFetchType.unknown`.
+    pub const UNKNOWN: UrlSessionTaskMetricsResourceFetchType =
+        UrlSessionTaskMetricsResourceFetchType(0);
+
+    /// `Foundation.URLSessionTaskMetrics.ResourceFetchType.networkLoad`.
+    pub const NETWORK_LOAD: UrlSessionTaskMetricsResourceFetchType =
+        UrlSessionTaskMetricsResourceFetchType(1);
+
+    /// `Foundation.URLSessionTaskMetrics.ResourceFetchType.localCache`.
+    pub const LOCAL_CACHE: UrlSessionTaskMetricsResourceFetchType =
+        UrlSessionTaskMetricsResourceFetchType(3);
+}
+
+/// `Foundation.URLSessionTask.State`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.URLSessionTask.State")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UrlSessionTaskState(pub isize);
+
+impl UrlSessionTaskState {
+    /// `Foundation.URLSessionTask.State.running`.
+    pub const RUNNING: UrlSessionTaskState = UrlSessionTaskState(0);
+
+    /// `Foundation.URLSessionTask.State.suspended`.
+    pub const SUSPENDED: UrlSessionTaskState = UrlSessionTaskState(1);
+
+    /// `Foundation.URLSessionTask.State.canceling`.
+    pub const CANCELING: UrlSessionTaskState = UrlSessionTaskState(2);
+
+    /// `Foundation.URLSessionTask.State.completed`.
+    pub const COMPLETED: UrlSessionTaskState = UrlSessionTaskState(3);
+}
+
+/// `Foundation.URLSessionTaskTransactionMetrics`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.URLSessionTaskTransactionMetrics")
+)]
+pub struct UrlSessionTaskTransactionMetrics {
+    absent: Absent,
+}
+
+impl Clone for UrlSessionTaskTransactionMetrics {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UrlSessionTaskTransactionMetrics {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.URLSessionTaskTransactionMetrics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UrlSessionTaskTransactionMetrics> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UrlSessionTaskTransactionMetrics) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
 impl UrlSessionTaskTransactionMetrics {
     /// `Foundation.URLSessionTaskTransactionMetrics.localPort`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "localPort"))]
@@ -126,97 +208,6 @@ impl UrlSessionTaskTransactionMetrics {
         rydshift_tool::apple(property = "countOfRequestHeaderBytesSent")
     )]
     pub fn count_of_request_header_bytes_sent(&self) -> i64 {
-        match self.absent {}
-    }
-}
-
-impl UrlSessionTaskTransactionMetrics {
-    /// `Foundation.URLSessionTaskTransactionMetrics.countOfRequestBodyBytesSent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "countOfRequestBodyBytesSent")
-    )]
-    pub fn count_of_request_body_bytes_sent(&self) -> i64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.countOfRequestBodyBytesBeforeEncoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "countOfRequestBodyBytesBeforeEncoding")
-    )]
-    pub fn count_of_request_body_bytes_before_encoding(&self) -> i64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.countOfResponseHeaderBytesReceived`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "countOfResponseHeaderBytesReceived")
-    )]
-    pub fn count_of_response_header_bytes_received(&self) -> i64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.countOfResponseBodyBytesReceived`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "countOfResponseBodyBytesReceived")
-    )]
-    pub fn count_of_response_body_bytes_received(&self) -> i64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.countOfResponseBodyBytesAfterDecoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "countOfResponseBodyBytesAfterDecoding")
-    )]
-    pub fn count_of_response_body_bytes_after_decoding(&self) -> i64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.localAddress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localAddress"))]
-    pub fn local_address(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.remoteAddress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "remoteAddress"))]
-    pub fn remote_address(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.isCellular`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCellular"))]
-    pub fn is_cellular(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.isExpensive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExpensive"))]
-    pub fn is_expensive(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.isConstrained`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isConstrained"))]
-    pub fn is_constrained(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl UrlSessionTaskTransactionMetrics {
-    /// `Foundation.URLSessionTaskTransactionMetrics.isMultipath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMultipath"))]
-    pub fn is_multipath(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskTransactionMetrics.domainResolutionProtocol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "domainResolutionProtocol"))]
-    pub fn domain_resolution_protocol(&self) -> UrlSessionTaskMetricsDomainResolutionProtocol {
         match self.absent {}
     }
 }

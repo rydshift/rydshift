@@ -8,8 +8,8 @@ const STRING = named("String", "s:SS");
 const INT = named("Int", "s:Si");
 
 const handles: Record<string, Bound> = {
-	"c:objc(cs)NSString": { rust: "NsString", swift: "Foundation.NSString", handle: true },
-	"c:@S@_NSRange": { rust: "NsRange", swift: "Foundation.NSRange", handle: false },
+	"c:objc(cs)NSString": { rust: "NsString", swift: "Foundation.NSString", handle: true, class: true },
+	"c:@S@_NSRange": { rust: "NsRange", swift: "Foundation.NSRange", handle: false, class: false },
 };
 const bound = (precise: string) => handles[precise] ?? null;
 
@@ -30,7 +30,7 @@ describe("types", () => {
 
 	it("says why a type does not cross", () => {
 		expect(parseType([text("["), STRING, text(" : "), INT, text("]")])).toEqual({ kind: "unsupported", reason: "a dictionary" });
-		expect(parseType([text("("), INT, text(") -> "), INT])).toEqual({ kind: "unsupported", reason: "a closure" });
+		expect(parseType([text("("), INT, text(") throws -> "), INT])).toEqual({ kind: "unsupported", reason: "a closure that throws" });
 		expect(parseType([{ kind: "keyword", spelling: "inout", precise: null }, text(" "), INT])).toEqual({ kind: "unsupported", reason: "a parameter Swift writes back to (`inout`)" });
 	});
 
@@ -55,5 +55,18 @@ describe("types", () => {
 		expect(mapType(parseType([named("UInt", "s:Su")]), "output", bound)).toEqual({ skipped: "a `UInt`, which no Rust integer crosses as" });
 		expect(mapType(parseType([text("["), named("UInt8", "s:s5UInt8V"), text("]")]), "output", bound)).toEqual({ skipped: "an array of `UInt8`, which `[u8]` crosses as `Data`" });
 		expect(mapType(parseType([named("NSCoder", "c:objc(cs)NSCoder")]), "parameter", bound)).toEqual({ skipped: "`NSCoder`, which is not bound" });
+	});
+
+	it("takes a closure as a boxed `FnMut`, called when its type says", () => {
+		const word = (spelling: string): Fragment => ({ kind: "attribute", spelling, precise: null });
+		const during = parseType([text("("), STRING, text(") -> "), INT]);
+		expect(during).toMatchObject({ kind: "function", delivery: "during" });
+		expect(mapType(during, "parameter", bound)).toEqual({ rust: "Box<dyn FnMut(String) -> isize>", swift: "(Swift.String) -> Swift.Int" });
+		const hopped = parseType([word("@escaping"), text(" "), word("@Sendable"), text(" () -> "), named("Void", "s:s4Voida")]);
+		expect(hopped).toMatchObject({ kind: "function", delivery: "hopped" });
+		const main = parseType([word("@escaping"), text(" ("), named("NSString", "c:objc(cs)NSString"), text(") -> ()")]);
+		expect(mapType(main, "parameter", bound)).toEqual({ rust: "Box<dyn FnMut(NsString)>", swift: "@escaping (Foundation.NSString) -> ()" });
+		const sent = parseType([word("@escaping"), text(" "), word("@Sendable"), text(" ("), named("NSString", "c:objc(cs)NSString"), text(") -> ()")]);
+		expect(mapType(sent, "parameter", bound)).toEqual({ skipped: "a closure called on another thread that takes `NsString`, a class's" });
 	});
 });

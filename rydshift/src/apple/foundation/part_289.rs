@@ -3,6 +3,97 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+impl UrlSessionTaskTransactionMetrics {
+    /// `Foundation.URLSessionTaskTransactionMetrics.countOfRequestBodyBytesSent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "countOfRequestBodyBytesSent")
+    )]
+    pub fn count_of_request_body_bytes_sent(&self) -> i64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTaskTransactionMetrics.countOfRequestBodyBytesBeforeEncoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "countOfRequestBodyBytesBeforeEncoding")
+    )]
+    pub fn count_of_request_body_bytes_before_encoding(&self) -> i64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTaskTransactionMetrics.countOfResponseHeaderBytesReceived`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "countOfResponseHeaderBytesReceived")
+    )]
+    pub fn count_of_response_header_bytes_received(&self) -> i64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTaskTransactionMetrics.countOfResponseBodyBytesReceived`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "countOfResponseBodyBytesReceived")
+    )]
+    pub fn count_of_response_body_bytes_received(&self) -> i64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTaskTransactionMetrics.countOfResponseBodyBytesAfterDecoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "countOfResponseBodyBytesAfterDecoding")
+    )]
+    pub fn count_of_response_body_bytes_after_decoding(&self) -> i64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTaskTransactionMetrics.localAddress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localAddress"))]
+    pub fn local_address(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTaskTransactionMetrics.remoteAddress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "remoteAddress"))]
+    pub fn remote_address(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTaskTransactionMetrics.isCellular`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCellular"))]
+    pub fn is_cellular(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTaskTransactionMetrics.isExpensive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExpensive"))]
+    pub fn is_expensive(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTaskTransactionMetrics.isConstrained`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isConstrained"))]
+    pub fn is_constrained(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl UrlSessionTaskTransactionMetrics {
+    /// `Foundation.URLSessionTaskTransactionMetrics.isMultipath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMultipath"))]
+    pub fn is_multipath(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTaskTransactionMetrics.domainResolutionProtocol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "domainResolutionProtocol"))]
+    pub fn domain_resolution_protocol(&self) -> UrlSessionTaskMetricsDomainResolutionProtocol {
+        match self.absent {}
+    }
+}
+
 /// `Foundation.URLSessionUploadTask`.
 #[cfg_attr(
     rydshift,
@@ -49,6 +140,18 @@ impl UrlSessionUploadTask {
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
     pub fn identical(&self, other: &UrlSessionUploadTask) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UrlSessionUploadTask {
+    /// `Foundation.URLSessionUploadTask.cancel(byProducingResumeData:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "cancel(byProducingResumeData:)", callback = "hopped")
+    )]
+    pub fn cancel(&self, completion_handler: Box<dyn FnMut(Option<Vec<u8>>)>) {
+        let _ = completion_handler;
         match self.absent {}
     }
 }
@@ -129,64 +232,4 @@ impl UrlSessionWebSocketTask {
     pub fn close_reason(&self) -> Option<Vec<u8>> {
         match self.absent {}
     }
-}
-
-/// `Foundation.URLSessionWebSocketTask.CloseCode`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.URLSessionWebSocketTask.CloseCode")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UrlSessionWebSocketTaskCloseCode(pub isize);
-
-impl UrlSessionWebSocketTaskCloseCode {
-    /// `Foundation.URLSessionWebSocketTask.CloseCode.invalid`.
-    pub const INVALID: UrlSessionWebSocketTaskCloseCode = UrlSessionWebSocketTaskCloseCode(0);
-
-    /// `Foundation.URLSessionWebSocketTask.CloseCode.normalClosure`.
-    pub const NORMAL_CLOSURE: UrlSessionWebSocketTaskCloseCode =
-        UrlSessionWebSocketTaskCloseCode(1000);
-
-    /// `Foundation.URLSessionWebSocketTask.CloseCode.goingAway`.
-    pub const GOING_AWAY: UrlSessionWebSocketTaskCloseCode = UrlSessionWebSocketTaskCloseCode(1001);
-
-    /// `Foundation.URLSessionWebSocketTask.CloseCode.protocolError`.
-    pub const PROTOCOL_ERROR: UrlSessionWebSocketTaskCloseCode =
-        UrlSessionWebSocketTaskCloseCode(1002);
-
-    /// `Foundation.URLSessionWebSocketTask.CloseCode.unsupportedData`.
-    pub const UNSUPPORTED_DATA: UrlSessionWebSocketTaskCloseCode =
-        UrlSessionWebSocketTaskCloseCode(1003);
-
-    /// `Foundation.URLSessionWebSocketTask.CloseCode.noStatusReceived`.
-    pub const NO_STATUS_RECEIVED: UrlSessionWebSocketTaskCloseCode =
-        UrlSessionWebSocketTaskCloseCode(1005);
-
-    /// `Foundation.URLSessionWebSocketTask.CloseCode.abnormalClosure`.
-    pub const ABNORMAL_CLOSURE: UrlSessionWebSocketTaskCloseCode =
-        UrlSessionWebSocketTaskCloseCode(1006);
-
-    /// `Foundation.URLSessionWebSocketTask.CloseCode.invalidFramePayloadData`.
-    pub const INVALID_FRAME_PAYLOAD_DATA: UrlSessionWebSocketTaskCloseCode =
-        UrlSessionWebSocketTaskCloseCode(1007);
-
-    /// `Foundation.URLSessionWebSocketTask.CloseCode.policyViolation`.
-    pub const POLICY_VIOLATION: UrlSessionWebSocketTaskCloseCode =
-        UrlSessionWebSocketTaskCloseCode(1008);
-
-    /// `Foundation.URLSessionWebSocketTask.CloseCode.messageTooBig`.
-    pub const MESSAGE_TOO_BIG: UrlSessionWebSocketTaskCloseCode =
-        UrlSessionWebSocketTaskCloseCode(1009);
-
-    /// `Foundation.URLSessionWebSocketTask.CloseCode.mandatoryExtensionMissing`.
-    pub const MANDATORY_EXTENSION_MISSING: UrlSessionWebSocketTaskCloseCode =
-        UrlSessionWebSocketTaskCloseCode(1010);
-
-    /// `Foundation.URLSessionWebSocketTask.CloseCode.internalServerError`.
-    pub const INTERNAL_SERVER_ERROR: UrlSessionWebSocketTaskCloseCode =
-        UrlSessionWebSocketTaskCloseCode(1011);
-
-    /// `Foundation.URLSessionWebSocketTask.CloseCode.tlsHandshakeFailure`.
-    pub const TLS_HANDSHAKE_FAILURE: UrlSessionWebSocketTaskCloseCode =
-        UrlSessionWebSocketTaskCloseCode(1015);
 }

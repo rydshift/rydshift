@@ -4,7 +4,8 @@
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{self, GenericArgsRef, IntTy, Ty, TyKind, UintTy};
 use rustc_span::Span;
-use rydshift_ir::host::swift::{Conversion, RecordMember, SwiftHostType};
+use rydshift_ir::host::CallbackKind;
+use rydshift_ir::host::swift::{Conversion, Delivery, RecordMember, SwiftHostType};
 use rydshift_ir::std_item::StdType;
 
 use crate::resolve::Resolver;
@@ -173,5 +174,102 @@ impl<'tcx> Resolver<'tcx> {
                 self.crosses_not(ty, span)
             }
         }
+    }
+}
+
+impl<'tcx> Resolver<'tcx> {
+    /// `Box<dyn FnMut(A) -> R>`, a closure the platform calls, which `delivery` says when:
+    /// `Some(None)` where `ty` is no closure, and `None` once what does not fit is reported.
+    pub(super) fn swift_callback(
+        &self,
+        ty: Ty<'tcx>,
+        delivery: Option<Delivery>,
+        span: Span,
+    ) -> Option<Option<Conversion>> {
+        let ty = self.normalized(ty);
+        let TyKind::Adt(adt, args) = ty.kind() else {
+            return Some(None);
+        };
+        if self.is_user(adt.did())
+            || StdType::parse(&std_path(self.tcx, adt.did())) != Some(StdType::Box)
+        {
+            return Some(None);
+        }
+        let Some(TyKind::Dynamic(predicates, ..)) = args.types().next().map(Ty::kind) else {
+            return Some(None);
+        };
+        let Some(principal) = predicates.principal() else {
+            return Some(None);
+        };
+        let principal = self.tcx.instantiate_bound_regions_with_erased(principal);
+        let kind = match self.tcx.fn_trait_kind_from_def_id(principal.def_id) {
+            Some(ty::ClosureKind::Fn) => CallbackKind::Shared,
+            Some(ty::ClosureKind::FnMut) => CallbackKind::Exclusive,
+            Some(ty::ClosureKind::FnOnce) => CallbackKind::Once,
+            None => return Some(None),
+        };
+        let Some(delivery) = delivery else {
+            self.error(
+                span,
+                "rydshift: a binding that takes a closure says when the platform calls it: `callback = \"during\"`, `\"main\"` or `\"hopped\"`",
+            );
+            return None;
+        };
+        let Some(TyKind::Tuple(inputs)) = principal.args.types().next().map(Ty::kind) else {
+            return self.crosses_not(ty, span).map(Some);
+        };
+        // `dyn FnMut(A)` always says its output, `()` when it writes none.
+        let Some(output) = predicates.projection_bounds().find_map(|projection| {
+            self.tcx
+                .instantiate_bound_regions_with_erased(projection)
+                .term
+                .as_type()
+        }) else {
+            return self.crosses_not(ty, span).map(Some);
+        };
+        let mut arguments = Vec::new();
+        for input in *inputs {
+            // What the platform hands a closure becomes Rust's: it is taken by value.
+            if input.is_ref() {
+                self.error(
+                    span,
+                    format!("rydshift: a closure the platform calls takes what it is handed by value, and not `{input}`"),
+                );
+                return None;
+            }
+            if delivery == Delivery::Hopped && self.is_apple_class(input) {
+                self.error(
+                    span,
+                    format!("rydshift: a closure the platform calls on another thread takes only what Swift can send there, and not `{input}`, a class's"),
+                );
+                return None;
+            }
+            arguments.push(self.swift_conversion(input, span)?);
+        }
+        let output = self.normalized(output);
+        if delivery == Delivery::Hopped && !output.is_unit() {
+            self.error(
+                span,
+                format!("rydshift: a closure the platform calls on another thread gives nothing back, and not `{output}`"),
+            );
+            return None;
+        }
+        Some(Some(Conversion::Callback {
+            kind,
+            delivery,
+            arguments,
+            output: Box::new(self.swift_conversion(output, span)?),
+        }))
+    }
+
+    /// Whether `ty` is an Apple class, a handle no other thread may be handed.
+    fn is_apple_class(&self, ty: Ty<'tcx>) -> bool {
+        matches!(
+            self.normalized(ty).kind(),
+            TyKind::Adt(adt, _) if matches!(
+                self.host_item(adt.did()),
+                Some(HostItem::Apple(AppleItem::Type(SwiftHostType::Class { .. })))
+            )
+        )
     }
 }

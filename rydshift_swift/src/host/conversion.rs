@@ -127,6 +127,13 @@ impl<'ir> Lowering<'ir, '_> {
                     .error(span, "rydshift: what a binding throws is handed to nothing");
                 return None;
             }
+            Conversion::Callback { .. } => {
+                self.module.error(
+                    span,
+                    "rydshift: a closure is handed to the platform only as a binding's argument",
+                );
+                return None;
+            }
         })
     }
 
@@ -224,6 +231,11 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             }
+            Conversion::Callback { .. } => {
+                self.module
+                    .error(span, "rydshift: the platform gives a binding no closure");
+                return None;
+            }
         })
     }
 
@@ -259,6 +271,20 @@ impl<'ir> Lowering<'ir, '_> {
                     _ => return None,
                 };
                 self.platform_type(inner, value, span)?
+            }
+            Conversion::Callback {
+                arguments, output, ..
+            } => {
+                let (params, given) = callback_signature(ty)?;
+                let mut platform = Vec::new();
+                for (conversion, param) in arguments.iter().zip(params) {
+                    platform.push(self.platform_type(conversion, param, span)?);
+                }
+                SwiftType::Function {
+                    params: platform,
+                    throws: None,
+                    output: Box::new(self.platform_type(output, given, span)?),
+                }
             }
         })
     }
@@ -318,6 +344,17 @@ impl<'ir> Lowering<'ir, '_> {
         }
         fields
     }
+}
+
+/// What the closure a box of `ty` holds takes and gives: `Box<dyn FnMut(A) -> R>`.
+pub(super) fn callback_signature(ty: &Type) -> Option<(&[Type], &Type)> {
+    let Type::Std(StdType::Box, held) = ty.peel_references() else {
+        return None;
+    };
+    let Some(Type::Function { params, output, .. }) = held.first() else {
+        return None;
+    };
+    Some((params, output))
 }
 
 /// Which way a value crosses.

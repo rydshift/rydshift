@@ -3,6 +3,44 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+/// `Foundation.URLSessionConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.URLSessionConfiguration")
+)]
+pub struct UrlSessionConfiguration {
+    absent: Absent,
+}
+
+impl Clone for UrlSessionConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UrlSessionConfiguration {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.URLSessionConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UrlSessionConfiguration> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UrlSessionConfiguration) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
 impl UrlSessionConfiguration {
     /// `Foundation.URLSessionConfiguration.default`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
@@ -170,82 +208,6 @@ impl UrlSessionConfiguration {
     )]
     pub fn set_allows_ultra_constrained_network_access(&self, since: Since26_1, value: bool) {
         let _ = (since, value);
-        match self.absent {}
-    }
-}
-
-impl UrlSessionConfiguration {
-    /// `Foundation.URLSessionConfiguration.requiresDNSSECValidation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresDNSSECValidation"))]
-    pub fn requires_dnssec_validation(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLSessionConfiguration.requiresDNSSECValidation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "requiresDNSSECValidation", set)
-    )]
-    pub fn set_requires_dnssec_validation(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionConfiguration.waitsForConnectivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "waitsForConnectivity"))]
-    pub fn waits_for_connectivity(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLSessionConfiguration.waitsForConnectivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "waitsForConnectivity", set))]
-    pub fn set_waits_for_connectivity(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionConfiguration.isDiscretionary`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDiscretionary"))]
-    pub fn is_discretionary(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLSessionConfiguration.isDiscretionary`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDiscretionary", set))]
-    pub fn set_is_discretionary(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionConfiguration.sharedContainerIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sharedContainerIdentifier"))]
-    pub fn shared_container_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLSessionConfiguration.sharedContainerIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sharedContainerIdentifier", set)
-    )]
-    pub fn set_shared_container_identifier(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionConfiguration.sessionSendsLaunchEvents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sessionSendsLaunchEvents"))]
-    pub fn session_sends_launch_events(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLSessionConfiguration.sessionSendsLaunchEvents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sessionSendsLaunchEvents", set)
-    )]
-    pub fn set_session_sends_launch_events(&self, value: bool) {
-        let _ = value;
         match self.absent {}
     }
 }

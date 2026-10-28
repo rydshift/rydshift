@@ -4,6 +4,78 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UserDefaults {
+    /// `Foundation.UserDefaults.double(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "double(forKey:)"))]
+    pub fn double(&self, default_name: &str) -> f64 {
+        let _ = default_name;
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.bool(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "bool(forKey:)"))]
+    pub fn bool(&self, default_name: &str) -> bool {
+        let _ = default_name;
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.url(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "url(forKey:)"))]
+    pub fn url(&self, default_name: &str) -> Option<Url> {
+        let _ = default_name;
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.set(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
+    pub fn set_for_key_isize(&self, value: isize, default_name: &str) {
+        let _ = (value, default_name);
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.set(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
+    pub fn set_for_key_f32(&self, value: f32, default_name: &str) {
+        let _ = (value, default_name);
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.set(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
+    pub fn set_for_key_f64(&self, value: f64, default_name: &str) {
+        let _ = (value, default_name);
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.set(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
+    pub fn set_for_key_bool(&self, value: bool, default_name: &str) {
+        let _ = (value, default_name);
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.set(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
+    pub fn set_for_key_option_url(&self, url: Option<&Url>, default_name: &str) {
+        let _ = (url, default_name);
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.addSuite(named:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addSuite(named:)"))]
+    pub fn add_suite(&self, suite_name: &str) {
+        let _ = suite_name;
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.removeSuite(named:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeSuite(named:)"))]
+    pub fn remove_suite(&self, suite_name: &str) {
+        let _ = suite_name;
+        match self.absent {}
+    }
+}
+
+impl UserDefaults {
     /// `Foundation.UserDefaults.volatileDomainNames`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "volatileDomainNames"))]
     pub fn volatile_domain_names(&self) -> Vec<String> {
@@ -120,105 +192,6 @@ impl Uuid {
     /// `Foundation.UUID.hashValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
     pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.ValueTransformer`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.ValueTransformer"))]
-pub struct ValueTransformer {
-    absent: Absent,
-}
-
-impl Clone for ValueTransformer {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl ValueTransformer {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.ValueTransformer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<ValueTransformer> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &ValueTransformer) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl ValueTransformer {
-    /// `Foundation.ValueTransformer.allowsReverseTransformation()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "allowsReverseTransformation()")
-    )]
-    pub fn allows_reverse_transformation(platform: Platform) -> bool {
-        platform.never()
-    }
-
-    /// `Foundation.ValueTransformer.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> ValueTransformer {
-        platform.never()
-    }
-}
-
-/// `Foundation.XMLDocument`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        class = "Foundation.XMLDocument",
-        available = "macOS 15.0, macCatalyst 18.0"
-    )
-)]
-pub struct XmlDocument {
-    absent: Absent,
-}
-
-impl Clone for XmlDocument {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl XmlDocument {
-    /// The value as a `Foundation.XMLNode`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_xml_node(&self) -> XmlNode {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.XMLDocument`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<XmlDocument> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &XmlDocument) -> bool {
-        let _ = other;
         match self.absent {}
     }
 }

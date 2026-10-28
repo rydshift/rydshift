@@ -8,7 +8,18 @@ export type SwiftType =
 	| { readonly kind: "optional"; readonly inner: SwiftType }
 	| { readonly kind: "array"; readonly element: SwiftType }
 	| { readonly kind: "tuple"; readonly parts: readonly SwiftType[] }
+	| { readonly kind: "function"; readonly params: readonly SwiftType[]; readonly output: SwiftType; readonly sendable: boolean; readonly delivery: Delivery }
 	| { readonly kind: "unsupported"; readonly reason: string };
+
+/** When the platform calls a closure, as its type says: one that does not escape during the call,
+ * one that escapes and is `Sendable` on any thread, and one that escapes and is not where it was
+ * handed from. */
+export type Delivery = "during" | "main" | "hopped";
+
+/** When the platform calls a closure that escapes or does not, and is `Sendable` or is not. */
+export function delivered(escaping: boolean, sendable: boolean): Delivery {
+	return !escaping ? "during" : sendable ? "hopped" : "main";
+}
 
 type Token =
 	| { readonly kind: "name"; readonly precise: string | null; readonly spelling: string }
@@ -46,7 +57,8 @@ function tokens(fragments: readonly Fragment[]): Token[] {
 				break;
 			}
 			default:
-				read.push({ kind: "word", spelling: fragment.spelling });
+				// The graphs write an attribute with the space after it: `@escaping `.
+				read.push({ kind: "word", spelling: fragment.spelling.trim() });
 		}
 	}
 	return read;
@@ -61,9 +73,7 @@ const WORDS: Readonly<Record<string, string>> = {
 	inout: "a parameter Swift writes back to (`inout`)",
 	some: "an opaque type (`some`)",
 	any: "an existential (`any`)",
-	"@escaping": "a closure",
-	"@Sendable": "a closure",
-	"@autoclosure": "a closure",
+	"@autoclosure": "a closure Swift makes of an expression (`@autoclosure`)",
 	borrowing: "a borrowed parameter",
 	consuming: "a consumed parameter",
 	sending: "a sent parameter",
@@ -87,6 +97,29 @@ class Parser {
 	}
 
 	type(): SwiftType {
+		// What a closure's type says of it before it: whether it escapes, and where it is called.
+		let escaping = false;
+		let sendable = false;
+		let isolated = false;
+		for (let said = this.peek(); said?.kind === "word" && said.spelling.startsWith("@"); said = this.peek()) {
+			if (said.spelling === "@escaping") escaping = true;
+			else if (said.spelling === "@Sendable") sendable = true;
+			else if (said.spelling === "@MainActor") isolated = true;
+			else if (said.spelling === "@") {
+				// `@` then `MainActor`, as the graphs write an attribute that names a type.
+				const named = this.read[this.position + 1];
+				if (named?.kind !== "name" || named.precise !== "s:ScM") break;
+				this.position += 1;
+				isolated = true;
+			} else break;
+			this.position += 1;
+		}
+		if (escaping || sendable || isolated) {
+			const closure = this.primary();
+			if (closure.kind !== "function") return closure.kind === "unsupported" ? closure : unsupported("an attribute of what is no closure");
+			if (isolated) return unsupported("a closure of the main actor");
+			return { ...closure, sendable, delivery: delivered(escaping, sendable) };
+		}
 		const token = this.peek();
 		if (token === undefined) return unsupported("no type");
 		if (token.kind === "word") {
@@ -125,7 +158,18 @@ class Parser {
 				parts.push(this.type());
 				this.mark(",");
 			}
-			if (this.peek()?.kind === "word" || (this.peek()?.kind === "mark" && this.peek()?.spelling === "->")) return unsupported("a closure");
+			const after = this.peek();
+			if (after?.kind === "word" && after.spelling === "async") return unsupported("an async closure");
+			if (after?.kind === "word" && after.spelling.startsWith("throws")) return unsupported("a closure that throws");
+			if (after?.kind === "word" && after.spelling === "rethrows") return unsupported("a closure that throws");
+			if (this.mark("->")) {
+				const output = this.type();
+				if (output.kind === "unsupported") return output;
+				const unsupportedPart = parts.find((part) => part.kind === "unsupported");
+				if (unsupportedPart !== undefined) return unsupportedPart;
+				// A closure of no attribute does not escape.
+				return { kind: "function", params: parts, output, sendable: false, delivery: "during" };
+			}
 			return parts.length === 1 && parts[0] !== undefined ? parts[0] : { kind: "tuple", parts };
 		}
 		if (token.kind !== "name") {
@@ -183,7 +227,7 @@ export type Mapping = Mapped | { readonly skipped: string };
 
 /** What a binding names of the bound types: a handle, which is borrowed where it is handed, or a
  * value, which crosses as itself. */
-export type Bound = { readonly rust: string; readonly swift: string; readonly handle: boolean };
+export type Bound = { readonly rust: string; readonly swift: string; readonly handle: boolean; readonly class: boolean };
 
 /** Swift's own types, by their identifiers, that cross as a Rust type of the same values. */
 const SCALARS: ReadonlyMap<string, Mapped> = new Map([
@@ -217,6 +261,8 @@ export function mapType(type: SwiftType, position: Position, bound: (precise: st
 			return { skipped: type.reason };
 		case "tuple":
 			return { skipped: type.parts.length === 0 ? "`()` as a value" : "a tuple" };
+		case "function":
+			return mapCallback(type, position, bound, nested);
 		case "optional": {
 			const inner = mapType(type.inner, position, bound, true);
 			if ("skipped" in inner) return inner;
@@ -245,4 +291,34 @@ export function mapType(type: SwiftType, position: Position, bound: (precise: st
 			return { rust: found.handle && position === "parameter" ? `&${found.rust}` : found.rust, swift: found.swift };
 		}
 	}
+}
+
+/** A closure the platform calls, which a binding takes as `Box<dyn FnMut(A) -> R>`: what the
+ * platform hands it becomes Rust's, and what it gives goes back, each as a value. */
+function mapCallback(type: Extract<SwiftType, { kind: "function" }>, position: Position, bound: (precise: string) => Bound | null, nested: boolean): Mapping {
+	if (position !== "parameter" || nested) return { skipped: "a closure that is not a parameter of its own" };
+	// A closure called on another thread is handed only what Swift can send there.
+	let classTaken: string | null = null;
+	const tracking = (precise: string) => {
+		const found = bound(precise);
+		if (found?.class === true) classTaken = found.rust;
+		return found;
+	};
+	const params: Mapped[] = [];
+	for (const param of type.params) {
+		const mapped = mapType(param, "output", tracking, false);
+		if ("skipped" in mapped) return { skipped: `a closure that takes ${mapped.skipped}` };
+		params.push(mapped);
+	}
+	if (type.delivery === "hopped" && classTaken !== null) return { skipped: `a closure called on another thread that takes \`${classTaken}\`, a class's` };
+	const unit = type.output.kind === "tuple" && type.output.parts.length === 0;
+	if (type.delivery === "hopped" && !unit) return { skipped: "a closure called on another thread that gives something back" };
+	const output = unit ? { rust: "()", swift: "()" } : mapType(type.output, "output", bound, false);
+	if ("skipped" in output) return { skipped: `a closure that gives ${output.skipped}` };
+	const rustOutput = unit ? "" : ` -> ${output.rust}`;
+	const attributes = type.delivery === "during" ? "" : type.delivery === "hopped" ? "@escaping @Sendable " : "@escaping ";
+	return {
+		rust: `Box<dyn FnMut(${params.map((param) => param.rust).join(", ")})${rustOutput}>`,
+		swift: `${attributes}(${params.map((param) => param.swift).join(", ")}) -> ${output.swift}`,
+	};
 }

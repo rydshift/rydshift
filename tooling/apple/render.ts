@@ -106,6 +106,7 @@ function entries(binding: Binding): string[] {
 		...(binding.isolation === null ? [] : [binding.isolation]),
 		...(everywhere(binding.availability) ? [] : [`available = ${quoted(availableText(binding.availability))}`]),
 		...(binding.declaredIn === null ? [] : [`module = ${quoted(binding.declaredIn)}`]),
+		...(binding.delivery === null ? [] : [`callback = ${quoted(binding.delivery)}`]),
 	];
 }
 

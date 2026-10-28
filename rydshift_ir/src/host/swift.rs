@@ -2,6 +2,7 @@
 //! code calls as Swift calls them. Names are Swift's: a type by its module and the names in it
 //! (`Foundation.NSString`), a member by its base name, its labels apart.
 
+use super::CallbackKind;
 use crate::strategies;
 use crate::symbol::SymbolId;
 
@@ -377,6 +378,39 @@ pub enum Conversion {
     },
     /// `Result<T, Error>` of a binding that throws: what it gives, or what it threw.
     Throws(Box<Conversion>),
+    /// A closure the platform calls, `Box<dyn FnMut(A) -> R>`: how each argument comes to Rust
+    /// and what it gives goes back, and when the platform calls it.
+    Callback {
+        kind: CallbackKind,
+        delivery: Delivery,
+        arguments: Vec<Conversion>,
+        output: Box<Conversion>,
+    },
+}
+
+/// When the platform calls a closure a binding hands it, which Swift's type of the closure says.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Delivery {
+    /// During the call, and not after: a closure that does not escape.
+    During,
+    /// Later, on the main thread the binding was called on: a closure that escapes and is not
+    /// `Sendable`, which Swift calls where it was handed from.
+    Main,
+    /// Later, on whatever thread the platform likes: a `Sendable` closure, whose call hops to
+    /// the main thread before Rust runs, in the order the platform made them.
+    Hopped,
+}
+
+impl Delivery {
+    /// The delivery an attribute names: `during`, `main` or `hopped`.
+    pub fn parse(text: &str) -> Option<Delivery> {
+        match text {
+            "during" => Some(Delivery::During),
+            "main" => Some(Delivery::Main),
+            "hopped" => Some(Delivery::Hopped),
+            _ => None,
+        }
+    }
 }
 
 /// How a raw value makes a value of the type it is of.

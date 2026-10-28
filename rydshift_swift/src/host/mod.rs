@@ -3,6 +3,7 @@
 //! `RydshiftApple`, which stands between the frameworks and the runtime.
 
 mod call;
+mod callback;
 mod conversion;
 
 use rydshift_ir::host::swift::{Availability, Since, SwiftHostType, SwiftPath};

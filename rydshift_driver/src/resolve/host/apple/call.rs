@@ -7,8 +7,8 @@ use rustc_span::Span;
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::swift::{
-    Access, Conversion, Detection, Isolation, Operand, SwiftCall, SwiftHostType, SwiftOperation,
-    SwiftPath,
+    Access, Conversion, Delivery, Detection, Isolation, Operand, SwiftCall, SwiftHostType,
+    SwiftOperation, SwiftPath,
 };
 use rydshift_ir::host::{HostCall, HostPlatform};
 use rydshift_ir::item::Param;
@@ -222,12 +222,26 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 *slot = Operand::Receiver(conversion);
             }
         }
+        let mut delivered = None;
         for (index, label) in arguments.iter().zip(labels) {
             let input = inputs.get(*index).copied()?;
-            let conversion = resolver.swift_conversion(input, span)?;
+            let conversion = match resolver.swift_callback(input, binding.delivery, span)? {
+                Some(callback) => {
+                    delivered = binding.delivery;
+                    callback
+                }
+                None => resolver.swift_conversion(input, span)?,
+            };
             if let Some(slot) = operands.get_mut(*index) {
                 *slot = Operand::Argument { label, conversion };
             }
+        }
+        if binding.delivery.is_some() && delivered.is_none() {
+            resolver.error(
+                span,
+                "rydshift: `callback` is said of a binding that takes a closure: `Box<dyn FnMut(..)>`",
+            );
+            return None;
         }
         let owner = || self.owner(def_id, span);
         let operation = match binding.operation {
@@ -328,6 +342,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 Some(_) | None => Isolation::Nonisolated,
             },
         };
+        // A closure the platform calls later where it was handed from runs on the main thread
+        // only where the binding does.
+        if delivered == Some(Delivery::Main) && isolation != Isolation::MainActor {
+            resolver.error(
+                span,
+                "rydshift: a binding whose closure the platform calls later where it was called runs on the main actor: `main_actor`",
+            );
+            return None;
+        }
         // A value of a class of the main actor is held only on the main thread, so one received
         // proves the call is made there.
         let proven = on_main_thread

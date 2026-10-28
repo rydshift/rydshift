@@ -191,3 +191,52 @@ impl Text {
         match self.absent {}
     }
 }
+
+/// Closures the platform calls, each said wrong.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.RunLoop"))]
+pub struct Looping {
+    absent: Absent,
+}
+
+impl Looping {
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "perform(_:)"))]
+    pub fn unsaid(&self, block: Box<dyn FnMut()>) {
+    //~^ ERROR rydshift: a binding that takes a closure says when the platform calls it
+        let _ = block;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancel()", callback = "hopped"))]
+    pub fn closureless(&self) {
+    //~^ ERROR rydshift: `callback` is said of a binding that takes a closure
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "perform(_:)", callback = "hopped"))]
+    pub fn borrowed(&self, block: Box<dyn FnMut(&str)>) {
+    //~^ ERROR rydshift: a closure the platform calls takes what it is handed by value, and not `&str`
+        let _ = block;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "perform(_:)", callback = "hopped"))]
+    pub fn sent_class(&self, block: Box<dyn FnMut(Text)>) {
+    //~^ ERROR rydshift: a closure the platform calls on another thread takes only what Swift can send there, and not `Text`, a class's
+        let _ = block;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "perform(_:)", callback = "hopped"))]
+    pub fn sent_back(&self, block: Box<dyn FnMut() -> bool>) {
+    //~^ ERROR rydshift: a closure the platform calls on another thread gives nothing back, and not `bool`
+        let _ = block;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "perform(_:)", callback = "main"))]
+    pub fn later(&self, block: Box<dyn FnMut()>) {
+    //~^ ERROR rydshift: a binding whose closure the platform calls later where it was called runs on the main actor
+        let _ = block;
+        match self.absent {}
+    }
+}

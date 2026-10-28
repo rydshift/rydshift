@@ -70,6 +70,8 @@ impl<'ir> Lowering<'ir, '_> {
         }
         let mut receiver = None;
         let mut handed = Vec::new();
+        // The closures the platform calls only during the call, dropped once it ends.
+        let mut during = Vec::new();
         for ((operand, value), argument) in call.operands.iter().zip(held).zip(arguments) {
             match operand {
                 Operand::Token => {}
@@ -79,6 +81,20 @@ impl<'ir> Lowering<'ir, '_> {
                     receiver = Some(match &argument.ty {
                         Type::Reference { mutable: true, .. } => value.member("value"),
                         _ => value,
+                    });
+                }
+                // A closure is handed as the platform's closure literal, which takes its type
+                // from where it is handed.
+                Operand::Argument {
+                    label,
+                    conversion: callback @ Conversion::Callback { .. },
+                } => {
+                    let (value, dropped) =
+                        self.callback_argument(callback, value, &argument.ty, span, out)?;
+                    during.extend(dropped);
+                    handed.push(Argument {
+                        label: label.clone(),
+                        value,
                     });
                 }
                 Operand::Argument { label, conversion } => {
@@ -187,8 +203,21 @@ impl<'ir> Lowering<'ir, '_> {
                     .call(Vec::new()),
             ),
         };
-        // What is newer than the oldest version the build runs on is called where Swift knows
-        // the platform has it, which the token the binding took proves.
+        let given = self.given_where_available(lowered, call, expression, span, out)?;
+        self.dropped_after(given, during, &expression.ty, span, out)
+    }
+
+    /// What `lowered` gives once made: where it is newer than the oldest version the build runs
+    /// on, it is made where Swift knows the platform has it, which the binding's token proves.
+    fn given_where_available(
+        &mut self,
+        lowered: Lowered,
+        call: &SwiftCall,
+        expression: &Expression,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let platform = self.module.context.program.platform;
         let Some(version) = self.module.newer(call.availability) else {
             return self.finished(lowered, &call.output, &expression.ty, span, out);
         };
@@ -369,7 +398,8 @@ impl<'ir> Lowering<'ir, '_> {
             | Conversion::Data
             | Conversion::Raw { .. }
             | Conversion::Cases { .. }
-            | Conversion::Record { .. } => self.rust_value(output, called, ty, span),
+            | Conversion::Record { .. }
+            | Conversion::Callback { .. } => self.rust_value(output, called, ty, span),
         }
     }
 }

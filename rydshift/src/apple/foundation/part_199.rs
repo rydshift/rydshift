@@ -3,6 +3,27 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+impl NsUserAutomatorTask {
+    /// `Foundation.NSUserAutomatorTask.init(url:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(url:)", throws, available = "macOS 15.0")
+    )]
+    pub fn with_url(platform: Platform, url: &Url) -> Result<NsUserAutomatorTask, Error> {
+        let _ = url;
+        platform.never()
+    }
+
+    /// `Foundation.NSUserAutomatorTask.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
+    )]
+    pub fn new(platform: Platform) -> NsUserAutomatorTask {
+        platform.never()
+    }
+}
+
 /// `Foundation.NSUserScriptTask`.
 #[cfg_attr(
     rydshift,

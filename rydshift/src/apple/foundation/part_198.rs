@@ -56,6 +56,36 @@ impl NsUserActivity {
         match self.absent {}
     }
 
+    /// `Foundation.NSUserActivity.deleteSavedUserActivities(withPersistentIdentifiers:completionHandler:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "deleteSavedUserActivities(withPersistentIdentifiers:completionHandler:)",
+            callback = "hopped"
+        )
+    )]
+    pub fn delete_saved_user_activities(
+        platform: Platform,
+        persistent_identifiers: &[&str],
+        handler: Box<dyn FnMut()>,
+    ) {
+        let _ = (persistent_identifiers, handler);
+        platform.never()
+    }
+
+    /// `Foundation.NSUserActivity.deleteAllSavedUserActivities(completionHandler:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "deleteAllSavedUserActivities(completionHandler:)",
+            callback = "hopped"
+        )
+    )]
+    pub fn delete_all_saved_user_activities(platform: Platform, handler: Box<dyn FnMut()>) {
+        let _ = handler;
+        platform.never()
+    }
+
     /// `Foundation.NSUserActivity.isEligibleForPrediction`.
     #[cfg_attr(
         rydshift,
@@ -67,7 +97,9 @@ impl NsUserActivity {
     pub fn is_eligible_for_prediction(&self) -> bool {
         match self.absent {}
     }
+}
 
+impl NsUserActivity {
     /// Sets `Foundation.NSUserActivity.isEligibleForPrediction`.
     #[cfg_attr(
         rydshift,
@@ -189,26 +221,5 @@ impl NsUserAutomatorTask {
     pub fn identical(&self, other: &NsUserAutomatorTask) -> bool {
         let _ = other;
         match self.absent {}
-    }
-}
-
-impl NsUserAutomatorTask {
-    /// `Foundation.NSUserAutomatorTask.init(url:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(url:)", throws, available = "macOS 15.0")
-    )]
-    pub fn with_url(platform: Platform, url: &Url) -> Result<NsUserAutomatorTask, Error> {
-        let _ = url;
-        platform.never()
-    }
-
-    /// `Foundation.NSUserAutomatorTask.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
-    )]
-    pub fn new(platform: Platform) -> NsUserAutomatorTask {
-        platform.never()
     }
 }

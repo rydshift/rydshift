@@ -4,7 +4,7 @@ import type { Fragment } from "./graph.ts";
 import { PLATFORMS } from "./inputs.ts";
 import { type Availability, type Declaration, isMainActor, type Model, NEVER } from "./model.ts";
 import { boundOf, type BoundType, isPublic, propertyFragments, type RustModule, rustModule, type Skip, swiftPath } from "./plan.ts";
-import { type Mapped, mapType, type Mapping, parameterType, parseType, type Position, type SwiftType } from "./types.ts";
+import { type Delivery, delivered, type Mapped, mapType, type Mapping, parameterType, parseType, type Position, type SwiftType } from "./types.ts";
 import { needsToken, nowhere, tokenName } from "./tokens.ts";
 
 export type Operation = "init" | "method" | "static_method" | "function" | "property" | "static_property" | "subscript";
@@ -35,6 +35,8 @@ export type Binding = {
 	readonly receiver: "none" | "shared" | "exclusive";
 	readonly proof: "platform" | "main_thread" | null;
 	readonly token: string | null;
+	/** When the platform calls the closure it takes, where it takes one. */
+	readonly delivery: Delivery | null;
 	readonly parameters: readonly Parameter[];
 	/** What it gives where it does not throw; `null` for `()`. */
 	readonly output: Mapped | null;
@@ -70,6 +72,8 @@ function resolved(model: Model, type: SwiftType, owner: string | null, depth = 0
 			return { kind: "array", element: resolved(model, type.element, owner, depth) };
 		case "tuple":
 			return { kind: "tuple", parts: type.parts.map((part) => resolved(model, part, owner, depth)) };
+		case "function":
+			return { ...type, params: type.params.map((param) => resolved(model, param, owner, depth)), output: resolved(model, type.output, owner, depth) };
 		case "unsupported":
 			return type;
 		case "named": {
@@ -83,6 +87,19 @@ function resolved(model: Model, type: SwiftType, owner: string | null, depth = 0
 			return resolved(model, parseType([{ kind: "text", spelling: after, precise: null }, ...alias.fragments.slice(equals + 1)]), owner, depth + 1);
 		}
 	}
+}
+
+/** Whether the declaration's parameter `name` is a closure that escapes: what is written between
+ * its name and the next parameter's says `@escaping`. */
+function escapes(fragments: readonly Fragment[], name: string): boolean {
+	const at = fragments.findIndex((fragment) => (fragment.kind === "internalParam" || fragment.kind === "externalParam") && fragment.spelling === name);
+	if (at === -1) return false;
+	for (const fragment of fragments.slice(at + 1)) {
+		if (fragment.kind === "externalParam" || fragment.kind === "internalParam") return false;
+		// The graphs write an attribute with the space after it.
+		if (fragment.kind === "attribute" && fragment.spelling.trim() === "@escaping") return true;
+	}
+	return false;
 }
 
 /** Where a member is: where both it and its type are. */
@@ -212,12 +229,17 @@ function binding(model: Model, types: ReadonlyMap<string, BoundType>, type: Boun
 	};
 	const map = (swift: SwiftType, position: Position): Mapping => mapType(resolved(model, swift, owner), position, bound);
 	const parameters: Parameter[] = [];
+	const deliveries = new Set<Delivery>();
 	const signature = declaration.parameters ?? [];
 	const isProperty = operation === "property" || operation === "static_property";
 	if (!isProperty) {
 		if (signature.length !== spelled.labels.length) return skip("parameters its name does not label");
 		for (const [index, parameter] of signature.entries()) {
-			const mapped = map(parameterType(parameter.fragments), "parameter");
+			const read = resolved(model, parameterType(parameter.fragments), owner);
+			// A parameter's own fragments leave out `@escaping`, which its declaration says.
+			const swift = read.kind === "function" && escapes(declaration.fragments, parameter.name) ? { ...read, delivery: delivered(true, read.sendable) } : read;
+			if (swift.kind === "function") deliveries.add(swift.delivery);
+			const mapped = map(swift, "parameter");
 			if ("skipped" in mapped) return skip(`it takes ${mapped.skipped}`);
 			parameters.push({ name: parameter.name, label: spelled.labels[index] ?? null, type: mapped });
 		}
@@ -255,6 +277,10 @@ function binding(model: Model, types: ReadonlyMap<string, BoundType>, type: Boun
 	const valued = type?.kind.kind === "record";
 	const proof = receiver !== "none" && !valued && (!mainActor || typeMain) ? null : mainActor ? "main_thread" : "platform";
 	const token = needsToken(availability) ? tokenName(availability) : null;
+	if (deliveries.size > 1) return skip("closures the platform calls at different times");
+	const [delivery = null] = deliveries;
+	// A closure called later where it was handed from runs on the main thread where the binding does.
+	if (delivery === "main" && !mainActor) return skip("a closure Swift calls later where it was handed from, of a binding not of the main actor");
 	const declaredIn = type === null || IMPORTED.has(declaration.module) || type.swift.startsWith(`${declaration.module}.`) ? null : declaration.module;
 	const throws = keyword(declaration.fragments, "throws");
 	const handed = parameters.length + (receiver === "none" ? 0 : 1) + (proof === null ? 0 : 1) + (token === null ? 0 : 1);
@@ -277,6 +303,7 @@ function binding(model: Model, types: ReadonlyMap<string, BoundType>, type: Boun
 		receiver,
 		proof,
 		token,
+		delivery,
 		parameters,
 		output,
 		references,

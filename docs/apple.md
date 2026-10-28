@@ -104,6 +104,23 @@ A binding says what it is in Swift with `#[cfg_attr(rydshift, rydshift_tool::app
   side holds; an option is Swift's optional, a vector or slice an array. What a binding gives is
   a value, never a borrow.
 
+A closure the platform calls is a parameter `Box<dyn FnMut(A) -> R>` (or `Fn`, or `FnOnce`), and
+the binding says when it is called with `callback = ".."`, which the generator reads off Swift's
+type of it:
+
+- `during`: during the call and not after, a closure that does not escape. It is dropped once
+  the call ends.
+- `main`: later, where it was handed from, a closure that escapes and is not `Sendable`. Only a
+  binding of the main actor hands one, so that is the main thread.
+- `hopped`: later, on whatever thread the platform likes, a `Sendable` closure. Each call hops to
+  the main thread before Rust runs, in the order the platform made them, so it takes only what
+  Swift can send (no class's value) and gives nothing back.
+
+A call is an entry into the program (`RydshiftApple`'s `Boundary`): a panic there has no Rust frame
+to unwind into and ends the process as one that leaves `main` does. The runtime's `Callback`
+refuses a call Rust would refuse: an `FnMut` while it runs, an `FnOnce` a second time. One the
+platform keeps is dropped when the platform lets go of it, on the main thread.
+
 Natively, what reaches the platform through no value of it takes a proof that no native code
 has: `Platform`, which `Platform::detect()` gives in every translation, or `MainThread`. Its
 body calls the proof's `never`, which returns nothing, since no proof exists.

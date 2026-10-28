@@ -3,6 +3,66 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+/// `Foundation.URLSessionWebSocketTask.CloseCode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.URLSessionWebSocketTask.CloseCode")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UrlSessionWebSocketTaskCloseCode(pub isize);
+
+impl UrlSessionWebSocketTaskCloseCode {
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.invalid`.
+    pub const INVALID: UrlSessionWebSocketTaskCloseCode = UrlSessionWebSocketTaskCloseCode(0);
+
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.normalClosure`.
+    pub const NORMAL_CLOSURE: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1000);
+
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.goingAway`.
+    pub const GOING_AWAY: UrlSessionWebSocketTaskCloseCode = UrlSessionWebSocketTaskCloseCode(1001);
+
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.protocolError`.
+    pub const PROTOCOL_ERROR: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1002);
+
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.unsupportedData`.
+    pub const UNSUPPORTED_DATA: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1003);
+
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.noStatusReceived`.
+    pub const NO_STATUS_RECEIVED: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1005);
+
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.abnormalClosure`.
+    pub const ABNORMAL_CLOSURE: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1006);
+
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.invalidFramePayloadData`.
+    pub const INVALID_FRAME_PAYLOAD_DATA: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1007);
+
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.policyViolation`.
+    pub const POLICY_VIOLATION: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1008);
+
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.messageTooBig`.
+    pub const MESSAGE_TOO_BIG: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1009);
+
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.mandatoryExtensionMissing`.
+    pub const MANDATORY_EXTENSION_MISSING: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1010);
+
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.internalServerError`.
+    pub const INTERNAL_SERVER_ERROR: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1011);
+
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.tlsHandshakeFailure`.
+    pub const TLS_HANDSHAKE_FAILURE: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1015);
+}
+
 /// `Foundation.UserDefaults`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UserDefaults"))]
 pub struct UserDefaults {
@@ -106,78 +166,6 @@ impl UserDefaults {
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "float(forKey:)"))]
     pub fn float(&self, default_name: &str) -> f32 {
         let _ = default_name;
-        match self.absent {}
-    }
-}
-
-impl UserDefaults {
-    /// `Foundation.UserDefaults.double(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "double(forKey:)"))]
-    pub fn double(&self, default_name: &str) -> f64 {
-        let _ = default_name;
-        match self.absent {}
-    }
-
-    /// `Foundation.UserDefaults.bool(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "bool(forKey:)"))]
-    pub fn bool(&self, default_name: &str) -> bool {
-        let _ = default_name;
-        match self.absent {}
-    }
-
-    /// `Foundation.UserDefaults.url(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "url(forKey:)"))]
-    pub fn url(&self, default_name: &str) -> Option<Url> {
-        let _ = default_name;
-        match self.absent {}
-    }
-
-    /// `Foundation.UserDefaults.set(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
-    pub fn set_for_key_isize(&self, value: isize, default_name: &str) {
-        let _ = (value, default_name);
-        match self.absent {}
-    }
-
-    /// `Foundation.UserDefaults.set(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
-    pub fn set_for_key_f32(&self, value: f32, default_name: &str) {
-        let _ = (value, default_name);
-        match self.absent {}
-    }
-
-    /// `Foundation.UserDefaults.set(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
-    pub fn set_for_key_f64(&self, value: f64, default_name: &str) {
-        let _ = (value, default_name);
-        match self.absent {}
-    }
-
-    /// `Foundation.UserDefaults.set(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
-    pub fn set_for_key_bool(&self, value: bool, default_name: &str) {
-        let _ = (value, default_name);
-        match self.absent {}
-    }
-
-    /// `Foundation.UserDefaults.set(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
-    pub fn set_for_key_option_url(&self, url: Option<&Url>, default_name: &str) {
-        let _ = (url, default_name);
-        match self.absent {}
-    }
-
-    /// `Foundation.UserDefaults.addSuite(named:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addSuite(named:)"))]
-    pub fn add_suite(&self, suite_name: &str) {
-        let _ = suite_name;
-        match self.absent {}
-    }
-
-    /// `Foundation.UserDefaults.removeSuite(named:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeSuite(named:)"))]
-    pub fn remove_suite(&self, suite_name: &str) {
-        let _ = suite_name;
         match self.absent {}
     }
 }

@@ -3,6 +3,15 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+impl RunLoopSchedulerTimeTypeStride {
+    /// `Foundation.RunLoop.SchedulerTimeType.Stride.nanoseconds(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "nanoseconds(_:)"))]
+    pub fn nanoseconds(platform: Platform, ns: isize) -> RunLoopSchedulerTimeTypeStride {
+        let _ = ns;
+        platform.never()
+    }
+}
+
 /// `Foundation.Scanner`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Scanner"))]
 pub struct Scanner {

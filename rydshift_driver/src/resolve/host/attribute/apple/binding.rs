@@ -2,7 +2,9 @@
 //! names it with its labels, and what is said of where and since when it runs.
 
 use rustc_span::Span;
-use rydshift_ir::host::swift::{Access, Availability, Detection, Isolation, is_identifier};
+use rydshift_ir::host::swift::{
+    Access, Availability, Delivery, Detection, Isolation, is_identifier,
+};
 
 use super::AppleItem;
 use crate::resolve::Resolver;
@@ -20,6 +22,8 @@ pub(in crate::resolve) struct AppleBinding {
     pub availability: Availability,
     /// The module that declares it, where its type's does not.
     pub module: Option<String>,
+    /// When the platform calls the closure it is handed, where it takes one.
+    pub delivery: Option<Delivery>,
 }
 
 /// A name as Swift writes it with its labels, `components(separatedBy:)`: each `None` a `_`.
@@ -69,6 +73,7 @@ impl Resolver<'_> {
         let mut isolation = None;
         let mut availability = Availability::ALWAYS;
         let mut module = None;
+        let mut delivery = None;
         for entry in entries {
             let read = match (entry.key.as_str(), &entry.value) {
                 ("throws", Value::Word) => {
@@ -81,6 +86,17 @@ impl Resolver<'_> {
                 }
                 ("set", Value::Word) => {
                     access = Access::Set;
+                    continue;
+                }
+                ("callback", Value::Text(text)) => {
+                    let Some(said) = Delivery::parse(text) else {
+                        self.error(
+                            entry.span,
+                            format!("rydshift: `{text}` is not when the platform calls a closure: `during`, `main` or `hopped`"),
+                        );
+                        return None;
+                    };
+                    delivery = Some(said);
                     continue;
                 }
                 ("module", Value::Text(name)) => {
@@ -223,6 +239,7 @@ impl Resolver<'_> {
             isolation,
             availability,
             module,
+            delivery,
         }))
     }
 

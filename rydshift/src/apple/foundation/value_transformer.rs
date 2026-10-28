@@ -3,6 +3,105 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+/// `Foundation.ValueTransformer`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.ValueTransformer"))]
+pub struct ValueTransformer {
+    absent: Absent,
+}
+
+impl Clone for ValueTransformer {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl ValueTransformer {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.ValueTransformer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<ValueTransformer> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &ValueTransformer) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl ValueTransformer {
+    /// `Foundation.ValueTransformer.allowsReverseTransformation()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "allowsReverseTransformation()")
+    )]
+    pub fn allows_reverse_transformation(platform: Platform) -> bool {
+        platform.never()
+    }
+
+    /// `Foundation.ValueTransformer.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> ValueTransformer {
+        platform.never()
+    }
+}
+
+/// `Foundation.XMLDocument`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "Foundation.XMLDocument",
+        available = "macOS 15.0, macCatalyst 18.0"
+    )
+)]
+pub struct XmlDocument {
+    absent: Absent,
+}
+
+impl Clone for XmlDocument {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl XmlDocument {
+    /// The value as a `Foundation.XMLNode`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_xml_node(&self) -> XmlNode {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.XMLDocument`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<XmlDocument> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &XmlDocument) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
 impl XmlDocument {
     /// `Foundation.XMLDocument.init()`.
     #[cfg_attr(

@@ -68,7 +68,9 @@ code in the parity suite and the vanilla playground.
       (`call.rs`). An Apple binding is named as Swift names it, its labels apart; one of the main
       actor takes `MainThread` unless it is on a value of a class of the main actor, which is not
       `Send`, so only the main thread holds one, and one newer than the runtime's baseline takes a
-      token whose availability covers it. Classification skips a platform type's fields
+      token whose availability covers it. A `Box<dyn FnMut(..)>` it takes is a closure the platform
+      calls, whose `callback` says when: during the call, later on the main thread (a binding of
+      the main actor's), or hopped there from another (`apple/conversion.rs`). Classification skips a platform type's fields
       and a binding's body: neither is translated.
 - `rydshift_ir/`: the Rydshift IR, the contract a back end implements, and island selection.
   Stable Rust: it knows neither rustc nor any output language, and depends on `serde` and on
@@ -186,7 +188,10 @@ code in the parity suite and the vanilla playground.
   frameworks it names, Foundation and `RydshiftApple`, and a framework the build's platform does
   not have is an error where it is named; a call is Swift's own, each operand held in Rust's order
   before it is converted, and each value crosses through `RydshiftApple`'s `Bridge`
-  (`host/conversion.rs`). An impl of a type of the platform's is a namespace of its own
+  (`host/conversion.rs`); a closure a binding hands the platform is a closure literal of the
+  platform's type over the runtime's `Callback`, each call entered through `Boundary`, one called
+  only during the call dropped once it ends (`host/callback.rs`). An impl of a type of the
+  platform's is a namespace of its own
   (`impl_<index>`), which nothing the framework declares can collide with. It declares three
   decisions of the program's (`decisions.rs`): `platform`, `macos` (the default), `ios` or
   `maccatalyst`; `isolation`, `nonisolated` (the default) or `main-actor`, under which every
@@ -207,7 +212,10 @@ code in the parity suite and the vanilla playground.
   them.
 - `mirror/swift/`: `RydshiftMirror`, the runtime generated Swift imports, and `RydshiftApple`,
   what a translation that calls Apple's frameworks stands on: the proofs (`Platform`,
-  `MainThread`, and `Available`, an availability token's) and the bridges each conversion of a binding crosses through. A SwiftPM package
+  `MainThread`, and `Available`, an availability token's), the bridges each conversion of a binding
+  crosses through, and what a closure the platform calls stands on (`Callbacks.swift`: `Boundary`,
+  where a panic ends the process as one leaving `main` does through the runtime's `Process.endWith`,
+  `Callback`, and `MainBound`, which a call hops to the main thread with). A SwiftPM package
   tested with Swift Testing (`pixi run test:mirror-swift`), one directory per `std` family as
   `mirror/typescript` has them. Its text is UTF-8 bytes (`Str`); `String`, `Vec` and `Box` are
   final classes (`RustString`, `Vec`, `Box`) that hold what they own alone, so a move shares the

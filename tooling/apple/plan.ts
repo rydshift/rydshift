@@ -236,7 +236,7 @@ export function chooseTypes(model: Model, raw: RawRead): { types: Map<string, Bo
 export function boundOf(types: ReadonlyMap<string, BoundType>, precise: string): Bound | null {
 	const type = types.get(precise);
 	if (type === undefined) return null;
-	return { rust: type.rust, swift: type.swift, handle: type.kind.kind === "class" || type.kind.kind === "structure" };
+	return { rust: type.rust, swift: type.swift, handle: type.kind.kind === "class" || type.kind.kind === "structure", class: type.kind.kind === "class" };
 }
 
 /** A structure of C's is a record where each of its fields crosses as a value, and otherwise a

@@ -4,6 +4,26 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UrlSession {
+    /// `Foundation.URLSession.reset(completionHandler:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "reset(completionHandler:)", callback = "hopped")
+    )]
+    pub fn reset(&self, completion_handler: Box<dyn FnMut()>) {
+        let _ = completion_handler;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.flush(completionHandler:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "flush(completionHandler:)", callback = "hopped")
+    )]
+    pub fn flush(&self, completion_handler: Box<dyn FnMut()>) {
+        let _ = completion_handler;
+        match self.absent {}
+    }
+
     /// `Foundation.URLSession.dataTask(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataTask(with:)"))]
     pub fn data_task_with_url_request(&self, request: &UrlRequest) -> UrlSessionDataTask {
@@ -70,7 +90,9 @@ impl UrlSession {
         let _ = url;
         match self.absent {}
     }
+}
 
+impl UrlSession {
     /// `Foundation.URLSession.downloadTask(withResumeData:)`.
     #[cfg_attr(
         rydshift,
@@ -90,9 +112,7 @@ impl UrlSession {
         let _ = (hostname, port);
         match self.absent {}
     }
-}
 
-impl UrlSession {
     /// `Foundation.URLSession.webSocketTask(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "webSocketTask(with:)"))]
     pub fn web_socket_task_with_url(&self, url: &Url) -> UrlSessionWebSocketTask {
@@ -195,42 +215,4 @@ impl UrlSessionAuthChallengeDisposition {
     /// `Foundation.URLSession.AuthChallengeDisposition.rejectProtectionSpace`.
     pub const REJECT_PROTECTION_SPACE: UrlSessionAuthChallengeDisposition =
         UrlSessionAuthChallengeDisposition(3);
-}
-
-/// `Foundation.URLSessionConfiguration`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.URLSessionConfiguration")
-)]
-pub struct UrlSessionConfiguration {
-    absent: Absent,
-}
-
-impl Clone for UrlSessionConfiguration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UrlSessionConfiguration {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.URLSessionConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UrlSessionConfiguration> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UrlSessionConfiguration) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
 }

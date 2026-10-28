@@ -4,6 +4,82 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UrlSessionConfiguration {
+    /// `Foundation.URLSessionConfiguration.requiresDNSSECValidation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresDNSSECValidation"))]
+    pub fn requires_dnssec_validation(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionConfiguration.requiresDNSSECValidation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "requiresDNSSECValidation", set)
+    )]
+    pub fn set_requires_dnssec_validation(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionConfiguration.waitsForConnectivity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "waitsForConnectivity"))]
+    pub fn waits_for_connectivity(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionConfiguration.waitsForConnectivity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "waitsForConnectivity", set))]
+    pub fn set_waits_for_connectivity(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionConfiguration.isDiscretionary`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDiscretionary"))]
+    pub fn is_discretionary(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionConfiguration.isDiscretionary`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDiscretionary", set))]
+    pub fn set_is_discretionary(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionConfiguration.sharedContainerIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sharedContainerIdentifier"))]
+    pub fn shared_container_identifier(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionConfiguration.sharedContainerIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "sharedContainerIdentifier", set)
+    )]
+    pub fn set_shared_container_identifier(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionConfiguration.sessionSendsLaunchEvents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sessionSendsLaunchEvents"))]
+    pub fn session_sends_launch_events(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionConfiguration.sessionSendsLaunchEvents`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "sessionSendsLaunchEvents", set)
+    )]
+    pub fn set_session_sends_launch_events(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UrlSessionConfiguration {
     /// `Foundation.URLSessionConfiguration.httpShouldSetCookies`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpShouldSetCookies"))]
     pub fn http_should_set_cookies(&self) -> bool {
@@ -149,90 +225,5 @@ impl UrlSessionConfiguration {
     pub fn set_enables_early_data(&self, since: Since26_0, value: bool) {
         let _ = (since, value);
         match self.absent {}
-    }
-}
-
-/// `Foundation.URLSessionDataTask`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.URLSessionDataTask")
-)]
-pub struct UrlSessionDataTask {
-    absent: Absent,
-}
-
-impl Clone for UrlSessionDataTask {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UrlSessionDataTask {
-    /// The value as a `Foundation.URLSessionTask`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_url_session_task(&self) -> UrlSessionTask {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.URLSessionDataTask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UrlSessionDataTask> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UrlSessionDataTask) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `Foundation.URLSession.DataTaskPublisher`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.URLSession.DataTaskPublisher")
-)]
-pub struct UrlSessionDataTaskPublisher {
-    absent: Absent,
-}
-
-impl Clone for UrlSessionDataTaskPublisher {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UrlSessionDataTaskPublisher {
-    /// `Foundation.URLSession.DataTaskPublisher.request`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "request"))]
-    pub fn request(&self) -> UrlRequest {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSession.DataTaskPublisher.session`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "session"))]
-    pub fn session(&self) -> UrlSession {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSession.DataTaskPublisher.init(request:session:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(request:session:)"))]
-    pub fn with_request_session(
-        platform: Platform,
-        request: &UrlRequest,
-        session: &UrlSession,
-    ) -> UrlSessionDataTaskPublisher {
-        let _ = (request, session);
-        platform.never()
     }
 }

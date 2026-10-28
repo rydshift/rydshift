@@ -4,6 +4,26 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl BlockOperation {
+    /// `Foundation.BlockOperation.init(block:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(block:)", callback = "hopped")
+    )]
+    pub fn with_block(platform: Platform, block: Box<dyn FnMut()>) -> BlockOperation {
+        let _ = block;
+        platform.never()
+    }
+
+    /// `Foundation.BlockOperation.addExecutionBlock(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addExecutionBlock(_:)", callback = "hopped")
+    )]
+    pub fn add_execution_block(&self, block: Box<dyn FnMut()>) {
+        let _ = block;
+        match self.absent {}
+    }
+
     /// `Foundation.BlockOperation.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(platform: Platform) -> BlockOperation {

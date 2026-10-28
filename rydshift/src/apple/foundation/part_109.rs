@@ -39,6 +39,23 @@ impl NsBundleResourceRequest {
         match self.absent {}
     }
 
+    /// `Foundation.NSBundleResourceRequest.conditionallyBeginAccessingResources(completionHandler:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "conditionallyBeginAccessingResources(completionHandler:)",
+            available = "iOS 18.0, macCatalyst 18.0",
+            callback = "hopped"
+        )
+    )]
+    pub fn conditionally_begin_accessing_resources(
+        &self,
+        completion_handler: Box<dyn FnMut(bool)>,
+    ) {
+        let _ = completion_handler;
+        match self.absent {}
+    }
+
     /// `Foundation.NSBundleResourceRequest.endAccessingResources()`.
     #[cfg_attr(
         rydshift,

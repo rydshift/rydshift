@@ -106,6 +106,12 @@ impl Text {
         match self.absent {}
     }
 
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "perform(_:)", callback = "later"))]
+    //~^ ERROR rydshift: `later` is not when the platform calls a closure: `during`, `main` or `hopped`
+    pub fn perform(&self) {
+        match self.absent {}
+    }
+
     #[cfg_attr(rydshift, rydshift_tool::apple(throws))]
     //~^ ERROR rydshift: a host binding names its operation
     pub fn unnamed(&self) {

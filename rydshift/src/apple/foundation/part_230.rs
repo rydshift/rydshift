@@ -153,6 +153,20 @@ impl ProcessInfo {
         match self.absent {}
     }
 
+    /// `Foundation.ProcessInfo.performExpiringActivity(withReason:using:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "performExpiringActivity(withReason:using:)",
+            available = "iOS 18.0, macCatalyst 18.0",
+            callback = "hopped"
+        )
+    )]
+    pub fn perform_expiring_activity(&self, reason: &str, block: Box<dyn FnMut(bool)>) {
+        let _ = (reason, block);
+        match self.absent {}
+    }
+
     /// `Foundation.ProcessInfo.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(platform: Platform) -> ProcessInfo {

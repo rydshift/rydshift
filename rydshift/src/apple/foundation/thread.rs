@@ -45,6 +45,16 @@ impl Thread {
         platform.never()
     }
 
+    /// `Foundation.Thread.detachNewThread(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "detachNewThread(_:)", callback = "hopped")
+    )]
+    pub fn detach_new_thread(platform: Platform, block: Box<dyn FnMut()>) {
+        let _ = block;
+        platform.never()
+    }
+
     /// `Foundation.Thread.isMultiThreaded()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "isMultiThreaded()"))]
     pub fn is_multi_threaded(platform: Platform) -> bool {
@@ -101,15 +111,15 @@ impl Thread {
     pub fn call_stack_return_addresses(platform: Platform) -> Vec<NsNumber> {
         platform.never()
     }
+}
 
+impl Thread {
     /// `Foundation.Thread.callStackSymbols`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "callStackSymbols"))]
     pub fn call_stack_symbols(platform: Platform) -> Vec<String> {
         platform.never()
     }
-}
 
-impl Thread {
     /// `Foundation.Thread.name`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
     pub fn name(&self) -> Option<String> {
@@ -142,6 +152,16 @@ impl Thread {
         platform.never()
     }
 
+    /// `Foundation.Thread.init(block:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(block:)", callback = "hopped")
+    )]
+    pub fn with_block(platform: Platform, block: Box<dyn FnMut()>) -> Thread {
+        let _ = block;
+        platform.never()
+    }
+
     /// `Foundation.Thread.isExecuting`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExecuting"))]
     pub fn is_executing(&self) -> bool {
@@ -159,7 +179,9 @@ impl Thread {
     pub fn is_cancelled(&self) -> bool {
         match self.absent {}
     }
+}
 
+impl Thread {
     /// `Foundation.Thread.cancel()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancel()"))]
     pub fn cancel(&self) {

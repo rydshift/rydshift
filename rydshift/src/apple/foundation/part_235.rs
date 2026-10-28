@@ -41,6 +41,16 @@ impl RunLoop {
         match self.absent {}
     }
 
+    /// `Foundation.RunLoop.perform(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "perform(_:)", callback = "hopped")
+    )]
+    pub fn perform(&self, block: Box<dyn FnMut()>) {
+        let _ = block;
+        match self.absent {}
+    }
+
     /// `Foundation.RunLoop.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(platform: Platform) -> RunLoop {
@@ -204,15 +214,6 @@ impl RunLoopSchedulerTimeTypeStride {
     #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "microseconds(_:)"))]
     pub fn microseconds(platform: Platform, us: isize) -> RunLoopSchedulerTimeTypeStride {
         let _ = us;
-        platform.never()
-    }
-}
-
-impl RunLoopSchedulerTimeTypeStride {
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.nanoseconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "nanoseconds(_:)"))]
-    pub fn nanoseconds(platform: Platform, ns: isize) -> RunLoopSchedulerTimeTypeStride {
-        let _ = ns;
         platform.never()
     }
 }
