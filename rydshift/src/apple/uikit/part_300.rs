@@ -3,223 +3,229 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTableViewCell {
-    /// Sets `UIKit.UITableViewCell.automaticallyUpdatesContentConfiguration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyUpdatesContentConfiguration", set)
-    )]
-    pub fn set_automatically_updates_content_configuration(&self, value: bool) {
-        let _ = value;
+impl UiStepper {
+    /// `UIKit.UIStepper.setDecrementImage(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDecrementImage(_:for:)"))]
+    pub fn set_decrement_image(&self, image: Option<&UiImage>, state: &UiControlState) {
+        let _ = (image, state);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewCell.contentView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentView"))]
-    pub fn content_view(&self) -> UiView {
+    /// `UIKit.UIStepper.decrementImage(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decrementImage(for:)"))]
+    pub fn decrement_image(&self, state: &UiControlState) -> Option<UiImage> {
+        let _ = state;
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewCell.automaticallyUpdatesBackgroundConfiguration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyUpdatesBackgroundConfiguration")
-    )]
-    pub fn automatically_updates_background_configuration(&self) -> bool {
-        match self.absent {}
+    /// `UIKit.UIStepper.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiStepper {
+        let _ = frame;
+        main.never()
     }
 
-    /// Sets `UIKit.UITableViewCell.automaticallyUpdatesBackgroundConfiguration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyUpdatesBackgroundConfiguration", set)
-    )]
-    pub fn set_automatically_updates_background_configuration(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIStepper.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiStepper> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `UIKit.UITableViewCell.backgroundView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundView"))]
-    pub fn background_view(&self) -> Option<UiView> {
-        match self.absent {}
+    /// `UIKit.UIStepper.init(frame:primaryAction:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
+    pub fn with_frame_primary_action(
+        main: MainThread,
+        frame: CgRect,
+        primary_action: Option<&UiAction>,
+    ) -> UiStepper {
+        let _ = (frame, primary_action);
+        main.never()
     }
 
-    /// Sets `UIKit.UITableViewCell.backgroundView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundView", set))]
-    pub fn set_background_view(&self, value: Option<&UiView>) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIStepper.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiStepper {
+        main.never()
     }
+}
 
-    /// `UIKit.UITableViewCell.selectedBackgroundView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedBackgroundView"))]
-    pub fn selected_background_view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
+/// `UIKit.UIStoryboard`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIStoryboard", main_actor)
+)]
+pub struct UiStoryboard {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// Sets `UIKit.UITableViewCell.selectedBackgroundView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "selectedBackgroundView", set)
-    )]
-    pub fn set_selected_background_view(&self, value: Option<&UiView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewCell.multipleSelectionBackgroundView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "multipleSelectionBackgroundView")
-    )]
-    pub fn multiple_selection_background_view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableViewCell.multipleSelectionBackgroundView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "multipleSelectionBackgroundView", set)
-    )]
-    pub fn set_multiple_selection_background_view(&self, value: Option<&UiView>) {
-        let _ = value;
+impl Clone for UiStoryboard {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiTableViewCell {
-    /// `UIKit.UITableViewCell.reuseIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "reuseIdentifier"))]
-    pub fn reuse_identifier(&self) -> Option<String> {
+impl UiStoryboard {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewCell.prepareForReuse()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepareForReuse()"))]
-    pub fn prepare_for_reuse(&self) {
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UIStoryboard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiStoryboard> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UITableViewCell.selectionStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionStyle"))]
-    pub fn selection_style(&self) -> UiTableViewCellSelectionStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableViewCell.selectionStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionStyle", set))]
-    pub fn set_selection_style(&self, value: UiTableViewCellSelectionStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewCell.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
-    pub fn is_selected(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableViewCell.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
-    pub fn set_is_selected(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewCell.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
-    pub fn is_highlighted(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableViewCell.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
-    pub fn set_is_highlighted(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewCell.setSelected(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelected(_:animated:)"))]
-    pub fn set_selected(&self, selected: bool, animated: bool) {
-        let _ = (selected, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewCell.setHighlighted(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setHighlighted(_:animated:)"))]
-    pub fn set_highlighted(&self, highlighted: bool, animated: bool) {
-        let _ = (highlighted, animated);
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiStoryboard) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl UiTableViewCell {
-    /// `UIKit.UITableViewCell.editingStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingStyle"))]
-    pub fn editing_style(&self) -> UiTableViewCellEditingStyle {
-        match self.absent {}
+impl UiStoryboard {
+    /// `UIKit.UIStoryboard.init(name:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:bundle:)"))]
+    pub fn with_name_bundle(
+        main: MainThread,
+        name: &str,
+        storyboard_bundle_or_nil: Option<&Bundle>,
+    ) -> UiStoryboard {
+        let _ = (name, storyboard_bundle_or_nil);
+        main.never()
     }
 
-    /// `UIKit.UITableViewCell.showsReorderControl`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsReorderControl"))]
-    pub fn shows_reorder_control(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableViewCell.showsReorderControl`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsReorderControl", set))]
-    pub fn set_shows_reorder_control(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewCell.shouldIndentWhileEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldIndentWhileEditing"))]
-    pub fn should_indent_while_editing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableViewCell.shouldIndentWhileEditing`.
+    /// `UIKit.UIStoryboard.instantiateInitialViewController()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "shouldIndentWhileEditing", set)
+        rydshift_tool::apple(method = "instantiateInitialViewController()")
     )]
-    pub fn set_should_indent_while_editing(&self, value: bool) {
-        let _ = value;
+    pub fn instantiate_initial_view_controller(&self) -> Option<UiViewController> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewCell.accessoryType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryType"))]
-    pub fn accessory_type(&self) -> UiTableViewCellAccessoryType {
+    /// `UIKit.UIStoryboard.instantiateViewController(withIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "instantiateViewController(withIdentifier:)")
+    )]
+    pub fn instantiate_view_controller(&self, identifier: &str) -> UiViewController {
+        let _ = identifier;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableViewCell.accessoryType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryType", set))]
-    pub fn set_accessory_type(&self, value: UiTableViewCellAccessoryType) {
-        let _ = value;
+    /// `UIKit.UIStoryboard.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiStoryboard {
+        main.never()
+    }
+}
+
+/// `UIKit.UIStoryboardSegue`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIStoryboardSegue", main_actor)
+)]
+pub struct UiStoryboardSegue {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiStoryboardSegue {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiStoryboardSegue {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewCell.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
-    pub fn accessory_view(&self) -> Option<UiView> {
+    /// The value, where `object` is a `UIKit.UIStoryboardSegue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiStoryboardSegue> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiStoryboardSegue) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiStoryboardSegue {
+    /// `UIKit.UIStoryboardSegue.init(identifier:source:destination:performHandler:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(identifier:source:destination:performHandler:)",
+            callback = "main"
+        )
+    )]
+    pub fn with_identifier_source_destination_perform_handler(
+        main: MainThread,
+        identifier: Option<&str>,
+        source: &UiViewController,
+        destination: &UiViewController,
+        perform_handler: Box<dyn FnMut()>,
+    ) -> UiStoryboardSegue {
+        let _ = (identifier, source, destination, perform_handler);
+        main.never()
+    }
+
+    /// `UIKit.UIStoryboardSegue.init(identifier:source:destination:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(identifier:source:destination:)")
+    )]
+    pub fn with_identifier_source_destination(
+        main: MainThread,
+        identifier: Option<&str>,
+        source: &UiViewController,
+        destination: &UiViewController,
+    ) -> UiStoryboardSegue {
+        let _ = (identifier, source, destination);
+        main.never()
+    }
+
+    /// `UIKit.UIStoryboardSegue.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableViewCell.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
-    pub fn set_accessory_view(&self, value: Option<&UiView>) {
-        let _ = value;
+    /// `UIKit.UIStoryboardSegue.source`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "source"))]
+    pub fn source(&self) -> UiViewController {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewCell.editingAccessoryType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingAccessoryType"))]
-    pub fn editing_accessory_type(&self) -> UiTableViewCellAccessoryType {
+    /// `UIKit.UIStoryboardSegue.destination`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "destination"))]
+    pub fn destination(&self) -> UiViewController {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStoryboardSegue.perform()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "perform()"))]
+    pub fn perform(&self) {
         match self.absent {}
     }
 }

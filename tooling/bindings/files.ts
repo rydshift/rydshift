@@ -48,6 +48,23 @@ export function includes(from: string, paths: readonly string[]): string {
 	return paths.map((path) => `include!("${path.slice(from.length + 1)}");\n`).join("");
 }
 
+/** What a module's root includes at most before its includes are listed in files of their own. */
+const ROOT_INCLUDES = 400;
+
+/** `paths`, files in `directory`, as its root includes them: themselves while they are few, and
+ * otherwise listed in files of includes (`includes_1.rs`), each starting with `header`, which the
+ * root includes in their place. */
+export function grouped(files: Map<string, string>, directory: string, header: string, paths: readonly string[]): string[] {
+	if (paths.length <= ROOT_INCLUDES) return [...paths];
+	const groups: string[] = [];
+	for (let start = 0; start < paths.length; start += ROOT_INCLUDES) {
+		const path = `${directory}/includes_${groups.length + 1}.rs`;
+		files.set(path, `${header}${includes(directory, paths.slice(start, start + ROOT_INCLUDES))}`);
+		groups.push(path);
+	}
+	return groups;
+}
+
 /** Empties a directory of generated files, which this run writes again. */
 export async function cleared(directory: string): Promise<void> {
 	try {

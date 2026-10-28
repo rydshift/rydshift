@@ -3,176 +3,220 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPrintInteractionController {
-    /// `UIKit.UIPrintInteractionController.isPrintingAvailable`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "isPrintingAvailable")
-    )]
-    pub fn is_printing_available(main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// `UIKit.UIPrintInteractionController.canPrint(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canPrint(_:)"))]
-    pub fn can_print_url(main: MainThread, url: &Url) -> bool {
-        let _ = url;
-        main.never()
-    }
-
-    /// `UIKit.UIPrintInteractionController.canPrint(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canPrint(_:)"))]
-    pub fn can_print_u8(main: MainThread, data: &[u8]) -> bool {
-        let _ = data;
-        main.never()
-    }
-
-    /// `UIKit.UIPrintInteractionController.shared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
-    pub fn shared(main: MainThread) -> UiPrintInteractionController {
-        main.never()
-    }
-
-    /// `UIKit.UIPrintInteractionController.printInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo"))]
-    pub fn print_info(&self) -> Option<UiPrintInfo> {
+impl UiPasteboard {
+    /// `UIKit.UIPasteboard.string`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "string"))]
+    pub fn string(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPrintInteractionController.printInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo", set))]
-    pub fn set_print_info(&self, value: Option<&UiPrintInfo>) {
+    /// Sets `UIKit.UIPasteboard.string`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "string", set))]
+    pub fn set_string(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPrintInteractionController.showsNumberOfCopies`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsNumberOfCopies"))]
-    pub fn shows_number_of_copies(&self) -> bool {
+    /// `UIKit.UIPasteboard.strings`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strings"))]
+    pub fn strings(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPrintInteractionController.showsNumberOfCopies`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsNumberOfCopies", set))]
-    pub fn set_shows_number_of_copies(&self, value: bool) {
+    /// Sets `UIKit.UIPasteboard.strings`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strings", set))]
+    pub fn set_strings(&self, value: Option<&[&str]>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPrintInteractionController.showsPaperSelectionForLoadedPapers`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsPaperSelectionForLoadedPapers")
-    )]
-    pub fn shows_paper_selection_for_loaded_papers(&self) -> bool {
+    /// `UIKit.UIPasteboard.url`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
+    pub fn url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPrintInteractionController.showsPaperSelectionForLoadedPapers`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsPaperSelectionForLoadedPapers", set)
-    )]
-    pub fn set_shows_paper_selection_for_loaded_papers(&self, value: bool) {
+    /// Sets `UIKit.UIPasteboard.url`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url", set))]
+    pub fn set_url(&self, value: Option<&Url>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.urls`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "urls"))]
+    pub fn urls(&self) -> Option<Vec<Url>> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPasteboard.urls`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "urls", set))]
+    pub fn set_urls(&self, value: Option<&[&Url]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPasteboard.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&self, value: Option<&UiImage>) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl UiPrintInteractionController {
-    /// `UIKit.UIPrintInteractionController.showsPaperOrientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsPaperOrientation"))]
-    pub fn shows_paper_orientation(&self) -> bool {
+impl UiPasteboard {
+    /// `UIKit.UIPasteboard.images`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "images"))]
+    pub fn images(&self) -> Option<Vec<UiImage>> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPrintInteractionController.showsPaperOrientation`.
+    /// Sets `UIKit.UIPasteboard.images`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "images", set))]
+    pub fn set_images(&self, value: Option<&[&UiImage]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.color`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
+    pub fn color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPasteboard.color`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
+    pub fn set_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.colors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colors"))]
+    pub fn colors(&self) -> Option<Vec<UiColor>> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPasteboard.colors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colors", set))]
+    pub fn set_colors(&self, value: Option<&[&UiColor]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.hasStrings`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasStrings"))]
+    pub fn has_strings(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.hasURLs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasURLs"))]
+    pub fn has_ur_ls(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.hasImages`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasImages"))]
+    pub fn has_images(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.hasColors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasColors"))]
+    pub fn has_colors(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl UiPasteboard {
+    /// `UIKit.UIPasteboard.changedNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "showsPaperOrientation", set)
+        rydshift_tool::apple(static_property = "changedNotification")
     )]
-    pub fn set_shows_paper_orientation(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    pub fn changed_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `UIKit.UIPrintInteractionController.printPaper`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printPaper"))]
-    pub fn print_paper(&self) -> Option<UiPrintPaper> {
-        match self.absent {}
+    /// `UIKit.UIPasteboard.changedTypesAddedUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "changedTypesAddedUserInfoKey")
+    )]
+    pub fn changed_types_added_user_info_key(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `UIKit.UIPrintInteractionController.printPageRenderer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printPageRenderer"))]
-    pub fn print_page_renderer(&self) -> Option<UiPrintPageRenderer> {
-        match self.absent {}
+    /// `UIKit.UIPasteboard.changedTypesRemovedUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "changedTypesRemovedUserInfoKey")
+    )]
+    pub fn changed_types_removed_user_info_key(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Sets `UIKit.UIPrintInteractionController.printPageRenderer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printPageRenderer", set))]
-    pub fn set_print_page_renderer(&self, value: Option<&UiPrintPageRenderer>) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIPasteboard.removedNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "removedNotification")
+    )]
+    pub fn removed_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `UIKit.UIPrintInteractionController.printFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printFormatter"))]
-    pub fn print_formatter(&self) -> Option<UiPrintFormatter> {
-        match self.absent {}
+    /// `UIKit.UIPasteboard.typeAutomatic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeAutomatic"))]
+    pub fn type_automatic(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Sets `UIKit.UIPrintInteractionController.printFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printFormatter", set))]
-    pub fn set_print_formatter(&self, value: Option<&UiPrintFormatter>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintInteractionController.dismiss(animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismiss(animated:)"))]
-    pub fn dismiss(&self, animated: bool) {
-        let _ = animated;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintInteractionController.init()`.
+    /// `UIKit.UIPasteboard.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiPrintInteractionController {
-        main.never()
+    pub fn new(platform: Platform) -> UiPasteboard {
+        platform.never()
     }
 }
 
-/// `UIKit.UIPrintPageRenderer`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIPrintPageRenderer"))]
-pub struct UiPrintPageRenderer {
+/// `UIKit.UIPasteboard.DetectedValues`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIPasteboard.DetectedValues")
+)]
+pub struct UiPasteboardDetectedValues {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiPrintPageRenderer {
+impl Clone for UiPasteboardDetectedValues {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiPrintPageRenderer {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl UiPasteboardDetectedValues {
+    /// `UIKit.UIPasteboard.DetectedValues.probableWebURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "probableWebURL"))]
+    pub fn probable_web_url(&self) -> String {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIPrintPageRenderer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPrintPageRenderer> {
-        let _ = object;
-        None
+    /// `UIKit.UIPasteboard.DetectedValues.probableWebSearch`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "probableWebSearch"))]
+    pub fn probable_web_search(&self) -> String {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPrintPageRenderer) -> bool {
-        let _ = other;
+    /// `UIKit.UIPasteboard.DetectedValues.number`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "number"))]
+    pub fn number(&self) -> Option<f64> {
         match self.absent {}
     }
 }

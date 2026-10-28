@@ -3,117 +3,107 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiImageReaderConfiguration {
-    /// `UIKit.UIImageReader.Configuration.prefersHighDynamicRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersHighDynamicRange"))]
-    pub fn prefers_high_dynamic_range(&self) -> bool {
-        match self.absent {}
+impl UiGraphicsImageRenderer {
+    /// `UIKit.UIGraphicsImageRenderer.init(size:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(size:)"))]
+    pub fn with_size(platform: Platform, size: CgSize) -> UiGraphicsImageRenderer {
+        let _ = size;
+        platform.never()
     }
 
-    /// Sets `UIKit.UIImageReader.Configuration.prefersHighDynamicRange`.
+    /// `UIKit.UIGraphicsImageRenderer.init(size:format:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(size:format:)"))]
+    pub fn with_size_format(
+        platform: Platform,
+        size: CgSize,
+        format: &UiGraphicsImageRendererFormat,
+    ) -> UiGraphicsImageRenderer {
+        let _ = (size, format);
+        platform.never()
+    }
+
+    /// `UIKit.UIGraphicsImageRenderer.init(bounds:format:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(bounds:format:)"))]
+    pub fn with_bounds_format(
+        platform: Platform,
+        bounds: CgRect,
+        format: &UiGraphicsImageRendererFormat,
+    ) -> UiGraphicsImageRenderer {
+        let _ = (bounds, format);
+        platform.never()
+    }
+
+    /// `UIKit.UIGraphicsImageRenderer.image(actions:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "prefersHighDynamicRange", set)
+        rydshift_tool::apple(method = "image(actions:)", callback = "during")
     )]
-    pub fn set_prefers_high_dynamic_range(&mut self, value: bool) {
-        let _ = value;
+    pub fn image(&self, actions: Box<dyn FnMut(UiGraphicsImageRendererContext)>) -> UiImage {
+        let _ = actions;
         match self.absent {}
     }
 
-    /// `UIKit.UIImageReader.Configuration.preparesImagesForDisplay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preparesImagesForDisplay"))]
-    pub fn prepares_images_for_display(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIImageReader.Configuration.preparesImagesForDisplay`.
+    /// `UIKit.UIGraphicsImageRenderer.pngData(actions:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preparesImagesForDisplay", set)
+        rydshift_tool::apple(method = "pngData(actions:)", callback = "during")
     )]
-    pub fn set_prepares_images_for_display(&mut self, value: bool) {
-        let _ = value;
+    pub fn png_data(&self, actions: Box<dyn FnMut(UiGraphicsImageRendererContext)>) -> Vec<u8> {
+        let _ = actions;
         match self.absent {}
     }
 
-    /// `UIKit.UIImageReader.Configuration.preferredThumbnailSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredThumbnailSize"))]
-    pub fn preferred_thumbnail_size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIImageReader.Configuration.preferredThumbnailSize`.
+    /// `UIKit.UIGraphicsImageRenderer.jpegData(withCompressionQuality:actions:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preferredThumbnailSize", set)
+        rydshift_tool::apple(
+            method = "jpegData(withCompressionQuality:actions:)",
+            callback = "during"
+        )
     )]
-    pub fn set_preferred_thumbnail_size(&mut self, value: CgSize) {
-        let _ = value;
+    pub fn jpeg_data(
+        &self,
+        compression_quality: f64,
+        actions: Box<dyn FnMut(UiGraphicsImageRendererContext)>,
+    ) -> Vec<u8> {
+        let _ = (compression_quality, actions);
         match self.absent {}
     }
 
-    /// `UIKit.UIImageReader.Configuration.pixelsPerInch`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pixelsPerInch"))]
-    pub fn pixels_per_inch(&self) -> f64 {
-        match self.absent {}
+    /// `UIKit.UIGraphicsImageRenderer.init(bounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(bounds:)"))]
+    pub fn with_bounds(platform: Platform, bounds: CgRect) -> UiGraphicsImageRenderer {
+        let _ = bounds;
+        platform.never()
     }
 
-    /// Sets `UIKit.UIImageReader.Configuration.pixelsPerInch`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pixelsPerInch", set))]
-    pub fn set_pixels_per_inch(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImageReader.Configuration.init()`.
+    /// `UIKit.UIGraphicsImageRenderer.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiImageReaderConfiguration {
+    pub fn new(platform: Platform) -> UiGraphicsImageRenderer {
         platform.never()
     }
 }
 
-/// `UIKit.UIImage.RenderingMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIImage.RenderingMode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiImageRenderingMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alwaysOriginal"))]
-    AlwaysOriginal,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alwaysTemplate"))]
-    AlwaysTemplate,
-}
-
-/// `UIKit.UIImage.ResizingMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIImage.ResizingMode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiImageResizingMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "tile"))]
-    Tile,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "stretch"))]
-    Stretch,
-}
-
-/// `UIKit.UIImage.SymbolConfiguration`.
+/// `UIKit.UIGraphicsImageRendererContext`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIImage.SymbolConfiguration")
+    rydshift_tool::apple(class = "UIKit.UIGraphicsImageRendererContext")
 )]
-pub struct UiImageSymbolConfiguration {
+pub struct UiGraphicsImageRendererContext {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiImageSymbolConfiguration {
+impl Clone for UiGraphicsImageRendererContext {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiImageSymbolConfiguration {
-    /// The value as a `UIKit.UIImage.Configuration`, a class it descends from.
+impl UiGraphicsImageRendererContext {
+    /// The value as a `UIKit.UIGraphicsRendererContext`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_image_configuration(&self) -> UiImageConfiguration {
+    pub fn as_ui_graphics_renderer_context(&self) -> UiGraphicsRendererContext {
         match self.absent {}
     }
 
@@ -123,111 +113,75 @@ impl UiImageSymbolConfiguration {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIImage.SymbolConfiguration`.
+    /// The value, where `object` is a `UIKit.UIGraphicsImageRendererContext`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiImageSymbolConfiguration> {
+    pub fn downcast(object: &NsObject) -> Option<UiGraphicsImageRendererContext> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiImageSymbolConfiguration) -> bool {
+    pub fn identical(&self, other: &UiGraphicsImageRendererContext) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiImageSymbolConfiguration {
-    /// `UIKit.UIImage.SymbolConfiguration.unspecified`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unspecified"))]
-    pub fn unspecified(platform: Platform) -> UiImageSymbolConfiguration {
-        platform.never()
+impl UiGraphicsImageRendererContext {
+    /// `UIKit.UIGraphicsImageRendererContext.currentImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentImage"))]
+    pub fn current_image(&self) -> UiImage {
+        match self.absent {}
     }
 
-    /// `UIKit.UIImage.SymbolConfiguration.init(scale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(scale:)"))]
-    pub fn with_scale(platform: Platform, scale: UiImageSymbolScale) -> UiImageSymbolConfiguration {
-        let _ = scale;
+    /// `UIKit.UIGraphicsImageRendererContext.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiGraphicsImageRendererContext {
         platform.never()
     }
+}
 
-    /// `UIKit.UIImage.SymbolConfiguration.init(pointSize:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pointSize:)"))]
-    pub fn with_point_size(platform: Platform, point_size: f64) -> UiImageSymbolConfiguration {
-        let _ = point_size;
-        platform.never()
+/// `UIKit.UIGraphicsImageRendererFormat`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIGraphicsImageRendererFormat")
+)]
+pub struct UiGraphicsImageRendererFormat {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiGraphicsImageRendererFormat {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiGraphicsImageRendererFormat {
+    /// The value as a `UIKit.UIGraphicsRendererFormat`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_graphics_renderer_format(&self) -> UiGraphicsRendererFormat {
+        match self.absent {}
     }
 
-    /// `UIKit.UIImage.SymbolConfiguration.init(weight:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(weight:)"))]
-    pub fn with_weight(
-        platform: Platform,
-        weight: UiImageSymbolWeight,
-    ) -> UiImageSymbolConfiguration {
-        let _ = weight;
-        platform.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `UIKit.UIImage.SymbolConfiguration.init(pointSize:weight:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pointSize:weight:)"))]
-    pub fn with_point_size_weight(
-        platform: Platform,
-        point_size: f64,
-        weight: UiImageSymbolWeight,
-    ) -> UiImageSymbolConfiguration {
-        let _ = (point_size, weight);
-        platform.never()
+    /// The value, where `object` is a `UIKit.UIGraphicsImageRendererFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiGraphicsImageRendererFormat> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIImage.SymbolConfiguration.init(pointSize:weight:scale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pointSize:weight:scale:)"))]
-    pub fn with_point_size_weight_scale(
-        platform: Platform,
-        point_size: f64,
-        weight: UiImageSymbolWeight,
-        scale: UiImageSymbolScale,
-    ) -> UiImageSymbolConfiguration {
-        let _ = (point_size, weight, scale);
-        platform.never()
-    }
-
-    /// `UIKit.UIImage.SymbolConfiguration.init(textStyle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textStyle:)"))]
-    pub fn with_text_style(
-        platform: Platform,
-        text_style: &UiFontTextStyle,
-    ) -> UiImageSymbolConfiguration {
-        let _ = text_style;
-        platform.never()
-    }
-
-    /// `UIKit.UIImage.SymbolConfiguration.init(textStyle:scale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textStyle:scale:)"))]
-    pub fn with_text_style_scale(
-        platform: Platform,
-        text_style: &UiFontTextStyle,
-        scale: UiImageSymbolScale,
-    ) -> UiImageSymbolConfiguration {
-        let _ = (text_style, scale);
-        platform.never()
-    }
-
-    /// `UIKit.UIImage.SymbolConfiguration.init(font:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(font:)"))]
-    pub fn with_font(platform: Platform, font: &UiFont) -> UiImageSymbolConfiguration {
-        let _ = font;
-        platform.never()
-    }
-
-    /// `UIKit.UIImage.SymbolConfiguration.init(font:scale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(font:scale:)"))]
-    pub fn with_font_scale(
-        platform: Platform,
-        font: &UiFont,
-        scale: UiImageSymbolScale,
-    ) -> UiImageSymbolConfiguration {
-        let _ = (font, scale);
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiGraphicsImageRendererFormat) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

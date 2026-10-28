@@ -3,222 +3,185 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiGraphicsRendererContext {
-    /// `UIKit.UIGraphicsRendererContext.cgContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgContext"))]
-    pub fn cg_context(&self) -> CgContext {
-        match self.absent {}
+impl UiFont {
+    /// `UIKit.UIFont.preferredFont(forTextStyle:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "preferredFont(forTextStyle:)")
+    )]
+    pub fn preferred_font_for_text_style(platform: Platform, style: &UiFontTextStyle) -> UiFont {
+        let _ = style;
+        platform.never()
     }
 
-    /// `UIKit.UIGraphicsRendererContext.format`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "format"))]
-    pub fn format(&self) -> UiGraphicsRendererFormat {
-        match self.absent {}
+    /// `UIKit.UIFont.preferredFont(forTextStyle:compatibleWith:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "preferredFont(forTextStyle:compatibleWith:)")
+    )]
+    pub fn preferred_font_for_text_style_compatible_with(
+        platform: Platform,
+        style: &UiFontTextStyle,
+        trait_collection: Option<&UiTraitCollection>,
+    ) -> UiFont {
+        let _ = (style, trait_collection);
+        platform.never()
     }
 
-    /// `UIKit.UIGraphicsRendererContext.fill(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fill(_:)"))]
-    pub fn fill(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
+    /// `UIKit.UIFont.init(name:size:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:size:)"))]
+    pub fn with_name_size(platform: Platform, font_name: &str, font_size: f64) -> Option<UiFont> {
+        let _ = (font_name, font_size);
+        platform.never()
     }
 
-    /// `UIKit.UIGraphicsRendererContext.fill(_:blendMode:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fill(_:blendMode:)"))]
-    pub fn fill_blend_mode(&self, rect: CgRect, blend_mode: CgBlendMode) {
-        let _ = (rect, blend_mode);
-        match self.absent {}
+    /// `UIKit.UIFont.familyNames`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "familyNames"))]
+    pub fn family_names(platform: Platform) -> Vec<String> {
+        platform.never()
     }
 
-    /// `UIKit.UIGraphicsRendererContext.stroke(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stroke(_:)"))]
-    pub fn stroke(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
+    /// `UIKit.UIFont.fontNames(forFamilyName:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "fontNames(forFamilyName:)")
+    )]
+    pub fn font_names(platform: Platform, family_name: &str) -> Vec<String> {
+        let _ = family_name;
+        platform.never()
     }
 
-    /// `UIKit.UIGraphicsRendererContext.stroke(_:blendMode:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stroke(_:blendMode:)"))]
-    pub fn stroke_blend_mode(&self, rect: CgRect, blend_mode: CgBlendMode) {
-        let _ = (rect, blend_mode);
-        match self.absent {}
+    /// `UIKit.UIFont.systemFont(ofSize:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "systemFont(ofSize:)"))]
+    pub fn system_font_of_size(platform: Platform, font_size: f64) -> UiFont {
+        let _ = font_size;
+        platform.never()
     }
 
-    /// `UIKit.UIGraphicsRendererContext.clip(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clip(to:)"))]
-    pub fn clip(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
+    /// `UIKit.UIFont.boldSystemFont(ofSize:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "boldSystemFont(ofSize:)")
+    )]
+    pub fn bold_system_font(platform: Platform, font_size: f64) -> UiFont {
+        let _ = font_size;
+        platform.never()
     }
 
-    /// `UIKit.UIGraphicsRendererContext.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiGraphicsRendererContext {
+    /// `UIKit.UIFont.italicSystemFont(ofSize:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "italicSystemFont(ofSize:)")
+    )]
+    pub fn italic_system_font(platform: Platform, font_size: f64) -> UiFont {
+        let _ = font_size;
+        platform.never()
+    }
+
+    /// `UIKit.UIFont.systemFont(ofSize:weight:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "systemFont(ofSize:weight:)")
+    )]
+    pub fn system_font_of_size_weight(
+        platform: Platform,
+        font_size: f64,
+        weight: &UiFontWeight,
+    ) -> UiFont {
+        let _ = (font_size, weight);
+        platform.never()
+    }
+
+    /// `UIKit.UIFont.monospacedDigitSystemFont(ofSize:weight:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "monospacedDigitSystemFont(ofSize:weight:)")
+    )]
+    pub fn monospaced_digit_system_font(
+        platform: Platform,
+        font_size: f64,
+        weight: &UiFontWeight,
+    ) -> UiFont {
+        let _ = (font_size, weight);
         platform.never()
     }
 }
 
-/// `UIKit.UIGraphicsRendererFormat`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIGraphicsRendererFormat")
-)]
-pub struct UiGraphicsRendererFormat {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiGraphicsRendererFormat {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiGraphicsRendererFormat {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIGraphicsRendererFormat`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiGraphicsRendererFormat> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiGraphicsRendererFormat) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiGraphicsRendererFormat {
-    /// `UIKit.UIGraphicsRendererFormat.default()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "default()"))]
-    pub fn default(platform: Platform) -> UiGraphicsRendererFormat {
+impl UiFont {
+    /// `UIKit.UIFont.systemFont(ofSize:weight:width:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "systemFont(ofSize:weight:width:)")
+    )]
+    pub fn system_font_of_size_weight_width(
+        platform: Platform,
+        font_size: f64,
+        weight: &UiFontWeight,
+        width: &UiFontWidth,
+    ) -> UiFont {
+        let _ = (font_size, weight, width);
         platform.never()
     }
 
-    /// `UIKit.UIGraphicsRendererFormat.preferred()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "preferred()"))]
-    pub fn preferred(platform: Platform) -> UiGraphicsRendererFormat {
+    /// `UIKit.UIFont.monospacedSystemFont(ofSize:weight:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "monospacedSystemFont(ofSize:weight:)")
+    )]
+    pub fn monospaced_system_font(
+        platform: Platform,
+        font_size: f64,
+        weight: &UiFontWeight,
+    ) -> UiFont {
+        let _ = (font_size, weight);
         platform.never()
     }
 
-    /// `UIKit.UIGraphicsRendererFormat.bounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
-    pub fn bounds(&self) -> CgRect {
+    /// `UIKit.UIFont.familyName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "familyName"))]
+    pub fn family_name(&self) -> String {
         match self.absent {}
     }
 
-    /// `UIKit.UIGraphicsRendererFormat.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiGraphicsRendererFormat {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIGravityBehavior`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIGravityBehavior", main_actor)
-)]
-pub struct UiGravityBehavior {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiGravityBehavior {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiGravityBehavior {
-    /// The value as a `UIKit.UIDynamicBehavior`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_dynamic_behavior(&self) -> UiDynamicBehavior {
+    /// `UIKit.UIFont.fontName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fontName"))]
+    pub fn font_name(&self) -> String {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UIFont.pointSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pointSize"))]
+    pub fn point_size(&self) -> f64 {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIGravityBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiGravityBehavior> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiGravityBehavior) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiGravityBehavior {
-    /// `UIKit.UIGravityBehavior.gravityDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gravityDirection"))]
-    pub fn gravity_direction(&self) -> CgVector {
+    /// `UIKit.UIFont.ascender`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ascender"))]
+    pub fn ascender(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIGravityBehavior.gravityDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gravityDirection", set))]
-    pub fn set_gravity_direction(&self, value: CgVector) {
-        let _ = value;
+    /// `UIKit.UIFont.descender`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "descender"))]
+    pub fn descender(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UIGravityBehavior.angle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "angle"))]
-    pub fn angle(&self) -> f64 {
+    /// `UIKit.UIFont.capHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capHeight"))]
+    pub fn cap_height(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIGravityBehavior.angle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "angle", set))]
-    pub fn set_angle(&self, value: f64) {
-        let _ = value;
+    /// `UIKit.UIFont.xHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "xHeight"))]
+    pub fn x_height(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UIGravityBehavior.magnitude`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnitude"))]
-    pub fn magnitude(&self) -> f64 {
+    /// `UIKit.UIFont.lineHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineHeight"))]
+    pub fn line_height(&self) -> f64 {
         match self.absent {}
-    }
-
-    /// Sets `UIKit.UIGravityBehavior.magnitude`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnitude", set))]
-    pub fn set_magnitude(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIGravityBehavior.setAngle(_:magnitude:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAngle(_:magnitude:)"))]
-    pub fn set_angle_magnitude(&self, angle: f64, magnitude: f64) {
-        let _ = (angle, magnitude);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIGravityBehavior.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiGravityBehavior {
-        main.never()
     }
 }

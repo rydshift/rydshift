@@ -3,235 +3,209 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsOpenPanel {
-    /// `AppKit.NSOpenPanel.urls`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "urls"))]
-    pub fn urls(&self) -> Vec<Url> {
+impl NsImageView {
+    /// `AppKit.NSImageView.init(image:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(image:)"))]
+    pub fn with_image(main: MainThread, image: &NsImage) -> NsImageView {
+        let _ = image;
+        main.never()
+    }
+
+    /// `AppKit.NSImageView.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<NsImage> {
         match self.absent {}
     }
 
-    /// `AppKit.NSOpenPanel.resolvesAliases`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resolvesAliases"))]
-    pub fn resolves_aliases(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSOpenPanel.resolvesAliases`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resolvesAliases", set))]
-    pub fn set_resolves_aliases(&self, value: bool) {
+    /// Sets `AppKit.NSImageView.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&self, value: Option<&NsImage>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSOpenPanel.canChooseDirectories`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canChooseDirectories"))]
-    pub fn can_choose_directories(&self) -> bool {
+    /// `AppKit.NSImageView.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
+    pub fn is_editable(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSOpenPanel.canChooseDirectories`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canChooseDirectories", set))]
-    pub fn set_can_choose_directories(&self, value: bool) {
+    /// Sets `AppKit.NSImageView.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
+    pub fn set_is_editable(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSOpenPanel.allowsMultipleSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMultipleSelection"))]
-    pub fn allows_multiple_selection(&self) -> bool {
+    /// `AppKit.NSImageView.imageAlignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageAlignment"))]
+    pub fn image_alignment(&self) -> NsImageAlignment {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSOpenPanel.allowsMultipleSelection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsMultipleSelection", set)
-    )]
-    pub fn set_allows_multiple_selection(&self, value: bool) {
+    /// Sets `AppKit.NSImageView.imageAlignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageAlignment", set))]
+    pub fn set_image_alignment(&self, value: NsImageAlignment) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSOpenPanel.canChooseFiles`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canChooseFiles"))]
-    pub fn can_choose_files(&self) -> bool {
+    /// `AppKit.NSImageView.imageScaling`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScaling"))]
+    pub fn image_scaling(&self) -> NsImageScaling {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSOpenPanel.canChooseFiles`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canChooseFiles", set))]
-    pub fn set_can_choose_files(&self, value: bool) {
+    /// Sets `AppKit.NSImageView.imageScaling`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScaling", set))]
+    pub fn set_image_scaling(&self, value: NsImageScaling) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSOpenPanel.canResolveUbiquitousConflicts`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "canResolveUbiquitousConflicts")
-    )]
-    pub fn can_resolve_ubiquitous_conflicts(&self) -> bool {
+    /// `AppKit.NSImageView.imageFrameStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageFrameStyle"))]
+    pub fn image_frame_style(&self) -> NsImageViewFrameStyle {
         match self.absent {}
     }
 }
 
-impl NsOpenPanel {
-    /// Sets `AppKit.NSOpenPanel.canResolveUbiquitousConflicts`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "canResolveUbiquitousConflicts", set)
-    )]
-    pub fn set_can_resolve_ubiquitous_conflicts(&self, value: bool) {
+impl NsImageView {
+    /// Sets `AppKit.NSImageView.imageFrameStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageFrameStyle", set))]
+    pub fn set_image_frame_style(&self, value: NsImageViewFrameStyle) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSOpenPanel.canDownloadUbiquitousContents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "canDownloadUbiquitousContents")
-    )]
-    pub fn can_download_ubiquitous_contents(&self) -> bool {
+    /// `AppKit.NSImageView.symbolConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolConfiguration"))]
+    pub fn symbol_configuration(&self) -> Option<NsImageSymbolConfiguration> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSOpenPanel.canDownloadUbiquitousContents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "canDownloadUbiquitousContents", set)
-    )]
-    pub fn set_can_download_ubiquitous_contents(&self, value: bool) {
+    /// Sets `AppKit.NSImageView.symbolConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolConfiguration", set))]
+    pub fn set_symbol_configuration(&self, value: Option<&NsImageSymbolConfiguration>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSOpenPanel.isAccessoryViewDisclosed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAccessoryViewDisclosed"))]
-    pub fn is_accessory_view_disclosed(&self) -> bool {
+    /// `AppKit.NSImageView.contentTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentTintColor"))]
+    pub fn content_tint_color(&self) -> Option<NsColor> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSOpenPanel.isAccessoryViewDisclosed`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAccessoryViewDisclosed", set)
-    )]
-    pub fn set_is_accessory_view_disclosed(&self, value: bool) {
+    /// Sets `AppKit.NSImageView.contentTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentTintColor", set))]
+    pub fn set_content_tint_color(&self, value: Option<&NsColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSOpenPanel.init(contentRect:styleMask:backing:defer:)`.
+    /// `AppKit.NSImageView.animates`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animates"))]
+    pub fn animates(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSImageView.animates`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animates", set))]
+    pub fn set_animates(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImageView.allowsCutCopyPaste`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCutCopyPaste"))]
+    pub fn allows_cut_copy_paste(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSImageView.allowsCutCopyPaste`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCutCopyPaste", set))]
+    pub fn set_allows_cut_copy_paste(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImageView.defaultPreferredImageDynamicRange`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:)")
+        rydshift_tool::apple(static_property = "defaultPreferredImageDynamicRange")
     )]
-    pub fn with_content_rect_style_mask_backing_defer(
-        main: MainThread,
-        content_rect: CgRect,
-        style: &NsWindowStyleMask,
-        backing_store_type: NsWindowBackingStoreType,
-        flag: bool,
-    ) -> NsOpenPanel {
-        let _ = (content_rect, style, backing_store_type, flag);
+    pub fn default_preferred_image_dynamic_range(main: MainThread) -> NsImageDynamicRange {
         main.never()
     }
+}
 
-    /// `AppKit.NSOpenPanel.init(contentRect:styleMask:backing:defer:screen:)`.
+impl NsImageView {
+    /// Sets `AppKit.NSImageView.defaultPreferredImageDynamicRange`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:screen:)")
+        rydshift_tool::apple(static_property = "defaultPreferredImageDynamicRange", set)
     )]
-    pub fn with_content_rect_style_mask_backing_defer_screen(
-        main: MainThread,
-        content_rect: CgRect,
-        style: &NsWindowStyleMask,
-        backing_store_type: NsWindowBackingStoreType,
-        flag: bool,
-        screen: Option<&NsScreen>,
-    ) -> NsOpenPanel {
-        let _ = (content_rect, style, backing_store_type, flag, screen);
+    pub fn set_default_preferred_image_dynamic_range(main: MainThread, value: NsImageDynamicRange) {
+        let _ = value;
         main.never()
     }
 
-    /// `AppKit.NSOpenPanel.init(contentViewController:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentViewController:)"))]
-    pub fn with_content_view_controller(
-        main: MainThread,
-        content_view_controller: &NsViewController,
-    ) -> NsOpenPanel {
-        let _ = content_view_controller;
+    /// `AppKit.NSImageView.preferredImageDynamicRange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredImageDynamicRange")
+    )]
+    pub fn preferred_image_dynamic_range(&self) -> NsImageDynamicRange {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSImageView.preferredImageDynamicRange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredImageDynamicRange", set)
+    )]
+    pub fn set_preferred_image_dynamic_range(&self, value: NsImageDynamicRange) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImageView.imageDynamicRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageDynamicRange"))]
+    pub fn image_dynamic_range(&self) -> NsImageDynamicRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImageView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsImageView {
+        let _ = frame_rect;
         main.never()
     }
 
-    /// `AppKit.NSOpenPanel.init()`.
+    /// `AppKit.NSImageView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsImageView> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSImageView.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsOpenPanel {
+    pub fn new(main: MainThread) -> NsImageView {
         main.never()
     }
-}
 
-/// `AppKit.NSOutlineView`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSOutlineView", main_actor)
-)]
-pub struct NsOutlineView {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsOutlineView {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsOutlineView {
-    /// The value as a `AppKit.NSTableView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_table_view(&self) -> NsTableView {
+    /// `AppKit.NSImageView.accessibilityLabel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
+    pub fn accessibility_label(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSControl`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_control(&self) -> NsControl {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSOutlineView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsOutlineView> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsOutlineView) -> bool {
-        let _ = other;
+    /// `AppKit.NSImageView.validateMenuItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateMenuItem(_:)"))]
+    pub fn validate_menu_item(&self, menu_item: &NsMenuItem) -> bool {
+        let _ = menu_item;
         match self.absent {}
     }
 }

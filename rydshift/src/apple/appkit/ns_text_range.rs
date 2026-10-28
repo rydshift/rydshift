@@ -204,19 +204,3 @@ impl NsTextSelection {
         match self.absent {}
     }
 }
-
-impl NsTextSelection {
-    /// Sets `AppKit.NSTextSelection.isLogical`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLogical", set))]
-    pub fn set_is_logical(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextSelection.textSelection(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textSelection(_:)"))]
-    pub fn text_selection(&self, text_ranges: &[&NsTextRange]) -> NsTextSelection {
-        let _ = text_ranges;
-        match self.absent {}
-    }
-}

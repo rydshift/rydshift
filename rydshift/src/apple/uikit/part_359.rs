@@ -3,159 +3,166 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewController {
-    /// `UIKit.UIViewController.loadView()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "loadView()"))]
-    pub fn load_view(&self) {
+impl UiTextSelectionRect {
+    /// `UIKit.UITextSelectionRect.rect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rect"))]
+    pub fn rect(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.loadViewIfNeeded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "loadViewIfNeeded()"))]
-    pub fn load_view_if_needed(&self) {
+    /// `UIKit.UITextSelectionRect.writingDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingDirection"))]
+    pub fn writing_direction(&self) -> NsWritingDirection {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.viewIfLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewIfLoaded"))]
-    pub fn view_if_loaded(&self) -> Option<UiView> {
+    /// `UIKit.UITextSelectionRect.containsStart`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "containsStart"))]
+    pub fn contains_start(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.viewDidLoad()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidLoad()"))]
-    pub fn view_did_load(&self) {
+    /// `UIKit.UITextSelectionRect.containsEnd`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "containsEnd"))]
+    pub fn contains_end(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.isViewLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isViewLoaded"))]
-    pub fn is_view_loaded(&self) -> bool {
+    /// `UIKit.UITextSelectionRect.isVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVertical"))]
+    pub fn is_vertical(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.nibName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nibName"))]
-    pub fn nib_name(&self) -> Option<String> {
+    /// `UIKit.UITextSelectionRect.transform`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transform"))]
+    pub fn transform(&self) -> CgAffineTransform {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.nibBundle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nibBundle"))]
-    pub fn nib_bundle(&self) -> Option<Bundle> {
-        match self.absent {}
+    /// `UIKit.UITextSelectionRect.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextSelectionRect {
+        main.never()
     }
+}
 
-    /// `UIKit.UIViewController.storyboard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "storyboard"))]
-    pub fn storyboard(&self) -> Option<UiStoryboard> {
-        match self.absent {}
-    }
+/// `UIKit.UITextSmartDashesType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UITextSmartDashesType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiTextSmartDashesType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
+    Default,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "no"))]
+    No,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "yes"))]
+    Yes,
+}
 
-    /// `UIKit.UIViewController.performSegue(withIdentifier:sender:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "performSegue(withIdentifier:sender:)")
-    )]
-    pub fn perform_segue(&self, identifier: &str, sender: Option<&NsObject>) {
-        let _ = (identifier, sender);
-        match self.absent {}
-    }
+/// `UIKit.UITextSmartInsertDeleteType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UITextSmartInsertDeleteType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiTextSmartInsertDeleteType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
+    Default,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "no"))]
+    No,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "yes"))]
+    Yes,
+}
 
-    /// `UIKit.UIViewController.shouldPerformSegue(withIdentifier:sender:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "shouldPerformSegue(withIdentifier:sender:)")
-    )]
-    pub fn should_perform_segue(&self, identifier: &str, sender: Option<&NsObject>) -> bool {
-        let _ = (identifier, sender);
+/// `UIKit.UITextSmartQuotesType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UITextSmartQuotesType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiTextSmartQuotesType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
+    Default,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "no"))]
+    No,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "yes"))]
+    Yes,
+}
+
+/// `UIKit.UITextSpellCheckingType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UITextSpellCheckingType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiTextSpellCheckingType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
+    Default,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "no"))]
+    No,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "yes"))]
+    Yes,
+}
+
+/// `UIKit.UITextStorageDirection`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UITextStorageDirection"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiTextStorageDirection {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "forward"))]
+    Forward,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "backward"))]
+    Backward,
+}
+
+/// `UIKit.UITextView`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UITextView", main_actor))]
+pub struct UiTextView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiViewController {
-    /// `UIKit.UIViewController.prepare(for:sender:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(for:sender:)"))]
-    pub fn prepare(&self, segue: &UiStoryboardSegue, sender: Option<&NsObject>) {
-        let _ = (segue, sender);
+impl UiTextView {
+    /// The value as a `UIKit.UIScrollView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_scroll_view(&self) -> UiScrollView {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.allowedChildrenForUnwinding(from:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "allowedChildrenForUnwinding(from:)")
-    )]
-    pub fn allowed_children_for_unwinding(
-        &self,
-        source: &UiStoryboardUnwindSegueSource,
-    ) -> Vec<UiViewController> {
-        let _ = source;
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.childContaining(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "childContaining(_:)"))]
-    pub fn child_containing(
-        &self,
-        source: &UiStoryboardUnwindSegueSource,
-    ) -> Option<UiViewController> {
-        let _ = source;
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.unwind(for:towards:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unwind(for:towards:)"))]
-    pub fn unwind(&self, unwind_segue: &UiStoryboardSegue, subsequent_vc: &UiViewController) {
-        let _ = (unwind_segue, subsequent_vc);
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.viewWillAppear(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillAppear(_:)"))]
-    pub fn view_will_appear(&self, animated: bool) {
-        let _ = animated;
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UITextView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextView> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIViewController.viewIsAppearing(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewIsAppearing(_:)"))]
-    pub fn view_is_appearing(&self, animated: bool) {
-        let _ = animated;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.viewDidAppear(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidAppear(_:)"))]
-    pub fn view_did_appear(&self, animated: bool) {
-        let _ = animated;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.viewWillDisappear(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillDisappear(_:)"))]
-    pub fn view_will_disappear(&self, animated: bool) {
-        let _ = animated;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.viewDidDisappear(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidDisappear(_:)"))]
-    pub fn view_did_disappear(&self, animated: bool) {
-        let _ = animated;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.setNeedsUpdateProperties()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "setNeedsUpdateProperties()",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_needs_update_properties(&self, since: SinceIos26_0Catalyst26_0) {
-        let _ = since;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextView) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

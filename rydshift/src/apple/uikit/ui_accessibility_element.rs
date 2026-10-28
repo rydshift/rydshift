@@ -168,6 +168,22 @@ impl UiAccessibilityElement {
     pub fn new(main: MainThread) -> UiAccessibilityElement {
         main.never()
     }
+
+    /// `UIKit.UIAccessibilityElement.accessibilityIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessibilityIdentifier"))]
+    pub fn accessibility_identifier(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIAccessibilityElement.accessibilityIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "accessibilityIdentifier", set)
+    )]
+    pub fn set_accessibility_identifier(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
 }
 
 /// `UIKit.UIAccessibility.ExpandedStatus`.
@@ -198,31 +214,5 @@ impl Clone for UiAccessibilityGuidedAccessError {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
-    }
-}
-
-impl UiAccessibilityGuidedAccessError {
-    /// `Foundation.UIAccessibility.GuidedAccessError.errorCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "errorCode"))]
-    pub fn error_code(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIAccessibility.GuidedAccessError.errorDomain`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "errorDomain"))]
-    pub fn error_domain(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.GuidedAccessError.permissionDenied`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "permissionDenied"))]
-    pub fn permission_denied(platform: Platform) -> UiAccessibilityGuidedAccessErrorCode {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.GuidedAccessError.failed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "failed"))]
-    pub fn failed(platform: Platform) -> UiAccessibilityGuidedAccessErrorCode {
-        platform.never()
     }
 }

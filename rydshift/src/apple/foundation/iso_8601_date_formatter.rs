@@ -115,6 +115,15 @@ impl Iso8601DateFormatter {
         let _ = coder;
         platform.never()
     }
+
+    /// `Foundation.ISO8601DateFormatter.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
 }
 
 /// `Foundation.ISO8601DateFormatter.Options`.

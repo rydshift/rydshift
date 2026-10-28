@@ -3,142 +3,138 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCollectionLayoutGroup {
-    /// `AppKit.NSCollectionLayoutGroup.horizontal(layoutSize:subitem:count:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "horizontal(layoutSize:subitem:count:)")
-    )]
-    pub fn horizontal_layout_size_subitem_count(
-        main: MainThread,
-        layout_size: &NsCollectionLayoutSize,
-        subitem: &NsCollectionLayoutItem,
-        count: isize,
-    ) -> NsCollectionLayoutGroup {
-        let _ = (layout_size, subitem, count);
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionLayoutGroup.horizontal(layoutSize:subitems:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "horizontal(layoutSize:subitems:)")
-    )]
-    pub fn horizontal_layout_size_subitems(
-        main: MainThread,
-        layout_size: &NsCollectionLayoutSize,
-        subitems: &[&NsCollectionLayoutItem],
-    ) -> NsCollectionLayoutGroup {
-        let _ = (layout_size, subitems);
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionLayoutGroup.vertical(layoutSize:subitem:count:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "vertical(layoutSize:subitem:count:)")
-    )]
-    pub fn vertical_layout_size_subitem_count(
-        main: MainThread,
-        layout_size: &NsCollectionLayoutSize,
-        subitem: &NsCollectionLayoutItem,
-        count: isize,
-    ) -> NsCollectionLayoutGroup {
-        let _ = (layout_size, subitem, count);
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionLayoutGroup.vertical(layoutSize:subitems:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "vertical(layoutSize:subitems:)")
-    )]
-    pub fn vertical_layout_size_subitems(
-        main: MainThread,
-        layout_size: &NsCollectionLayoutSize,
-        subitems: &[&NsCollectionLayoutItem],
-    ) -> NsCollectionLayoutGroup {
-        let _ = (layout_size, subitems);
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionLayoutGroup.supplementaryItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supplementaryItems"))]
-    pub fn supplementary_items(&self) -> Vec<NsCollectionLayoutSupplementaryItem> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCollectionLayoutGroup.supplementaryItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supplementaryItems", set))]
-    pub fn set_supplementary_items(&self, value: &[&NsCollectionLayoutSupplementaryItem]) {
+impl NsBrowser {
+    /// Sets `AppKit.NSBrowser.rowHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowHeight", set))]
+    pub fn set_row_height(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionLayoutGroup.interItemSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interItemSpacing"))]
-    pub fn inter_item_spacing(&self) -> Option<NsCollectionLayoutSpacing> {
+    /// `AppKit.NSBrowser.noteHeightOfRowsWithIndexesChanged(_:inColumn:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "noteHeightOfRowsWithIndexesChanged(_:inColumn:)")
+    )]
+    pub fn note_height_of_rows_with_indexes_changed(
+        &self,
+        index_set: &IndexSet,
+        column_index: isize,
+    ) {
+        let _ = (index_set, column_index);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCollectionLayoutGroup.interItemSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interItemSpacing", set))]
-    pub fn set_inter_item_spacing(&self, value: Option<&NsCollectionLayoutSpacing>) {
+    /// `AppKit.NSBrowser.setDefaultColumnWidth(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDefaultColumnWidth(_:)"))]
+    pub fn set_default_column_width(&self, column_width: f64) {
+        let _ = column_width;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.defaultColumnWidth()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "defaultColumnWidth()"))]
+    pub fn default_column_width(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.canDragRows(with:inColumn:with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "canDragRows(with:inColumn:with:)")
+    )]
+    pub fn can_drag_rows(&self, row_indexes: &IndexSet, column: isize, event: &NsEvent) -> bool {
+        let _ = (row_indexes, column, event);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.setDraggingSourceOperationMask(_:forLocal:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setDraggingSourceOperationMask(_:forLocal:)")
+    )]
+    pub fn set_dragging_source_operation_mask(&self, mask: &NsDragOperation, is_local: bool) {
+        let _ = (mask, is_local);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.allowsTypeSelect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTypeSelect"))]
+    pub fn allows_type_select(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSBrowser.allowsTypeSelect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTypeSelect", set))]
+    pub fn set_allows_type_select(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionLayoutGroup.subitems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subitems"))]
-    pub fn subitems(&self) -> Vec<NsCollectionLayoutItem> {
+    /// `AppKit.NSBrowser.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> NsColor {
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionLayoutGroup.visualDescription()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "visualDescription()"))]
-    pub fn visual_description(&self) -> String {
+    /// Sets `AppKit.NSBrowser.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: &NsColor) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsCollectionLayoutGroup {
-    /// `AppKit.NSCollectionLayoutGroup.init(layoutSize:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(layoutSize:)"))]
-    pub fn with_layout_size(
-        main: MainThread,
-        layout_size: &NsCollectionLayoutSize,
-    ) -> NsCollectionLayoutGroup {
-        let _ = layout_size;
-        main.never()
+impl NsBrowser {
+    /// `AppKit.NSBrowser.editItem(at:with:select:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "editItem(at:with:select:)"))]
+    pub fn edit_item(&self, index_path: &IndexPath, event: Option<&NsEvent>, select: bool) {
+        let _ = (index_path, event, select);
+        match self.absent {}
     }
 
-    /// `AppKit.NSCollectionLayoutGroup.init(layoutSize:supplementaryItems:)`.
+    /// `AppKit.NSBrowser.columnConfigurationDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(layoutSize:supplementaryItems:)")
+        rydshift_tool::apple(static_property = "columnConfigurationDidChangeNotification")
     )]
-    pub fn with_layout_size_supplementary_items(
-        main: MainThread,
-        layout_size: &NsCollectionLayoutSize,
-        supplementary_items: &[&NsCollectionLayoutSupplementaryItem],
-    ) -> NsCollectionLayoutGroup {
-        let _ = (layout_size, supplementary_items);
+    pub fn column_configuration_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSBrowser.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsBrowser {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSBrowser.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsBrowser> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSBrowser.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsBrowser {
         main.never()
     }
 }
 
-/// `AppKit.NSCollectionLayoutGroupCustomItem`.
+/// `AppKit.NSBrowserCell`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSCollectionLayoutGroupCustomItem", main_actor)
+    rydshift_tool::apple(class = "AppKit.NSBrowserCell", main_actor)
 )]
-pub struct NsCollectionLayoutGroupCustomItem {
+pub struct NsBrowserCell {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for NsCollectionLayoutGroupCustomItem {
+impl Clone for NsBrowserCell {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -146,56 +142,30 @@ impl Clone for NsCollectionLayoutGroupCustomItem {
     }
 }
 
-impl NsCollectionLayoutGroupCustomItem {
+impl NsBrowserCell {
+    /// The value as a `AppKit.NSCell`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_cell(&self) -> NsCell {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSCollectionLayoutGroupCustomItem`.
+    /// The value, where `object` is a `AppKit.NSBrowserCell`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCollectionLayoutGroupCustomItem> {
+    pub fn downcast(object: &NsObject) -> Option<NsBrowserCell> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCollectionLayoutGroupCustomItem) -> bool {
+    pub fn identical(&self, other: &NsBrowserCell) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsCollectionLayoutGroupCustomItem {
-    /// `AppKit.NSCollectionLayoutGroupCustomItem.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> NsCollectionLayoutGroupCustomItem {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionLayoutGroupCustomItem.init(frame:zIndex:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:zIndex:)"))]
-    pub fn with_frame_z_index(
-        main: MainThread,
-        frame: CgRect,
-        z_index: isize,
-    ) -> NsCollectionLayoutGroupCustomItem {
-        let _ = (frame, z_index);
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionLayoutGroupCustomItem.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
-    pub fn frame(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionLayoutGroupCustomItem.zIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zIndex"))]
-    pub fn z_index(&self) -> isize {
         match self.absent {}
     }
 }

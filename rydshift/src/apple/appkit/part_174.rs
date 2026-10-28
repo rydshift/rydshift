@@ -3,165 +3,198 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsImageSymbolConfiguration {
-    /// `AppKit.NSImage.SymbolConfiguration.applying(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "applying(_:)"))]
-    pub fn applying(
-        &self,
-        configuration: &NsImageSymbolConfiguration,
-    ) -> NsImageSymbolConfiguration {
-        let _ = configuration;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImage.SymbolConfiguration.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsImageSymbolConfiguration> {
-        let _ = coder;
+impl NsFontDescriptorSymbolicTraits {
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "classMask"))]
+    pub fn class_mask(platform: Platform) -> NsFontDescriptorSymbolicTraits {
         platform.never()
     }
 
-    /// `AppKit.NSImage.SymbolConfiguration.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsImageSymbolConfiguration {
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classOldStyleSerifs`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "classOldStyleSerifs")
+    )]
+    pub fn class_old_style_serifs(platform: Platform) -> NsFontDescriptorSymbolicTraits {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classTransitionalSerifs`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "classTransitionalSerifs")
+    )]
+    pub fn class_transitional_serifs(platform: Platform) -> NsFontDescriptorSymbolicTraits {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classModernSerifs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "classModernSerifs"))]
+    pub fn class_modern_serifs(platform: Platform) -> NsFontDescriptorSymbolicTraits {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classClarendonSerifs`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "classClarendonSerifs")
+    )]
+    pub fn class_clarendon_serifs(platform: Platform) -> NsFontDescriptorSymbolicTraits {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classSlabSerifs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "classSlabSerifs"))]
+    pub fn class_slab_serifs(platform: Platform) -> NsFontDescriptorSymbolicTraits {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classFreeformSerifs`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "classFreeformSerifs")
+    )]
+    pub fn class_freeform_serifs(platform: Platform) -> NsFontDescriptorSymbolicTraits {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classSansSerif`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "classSansSerif"))]
+    pub fn class_sans_serif(platform: Platform) -> NsFontDescriptorSymbolicTraits {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classOrnamentals`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "classOrnamentals"))]
+    pub fn class_ornamentals(platform: Platform) -> NsFontDescriptorSymbolicTraits {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classScripts`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "classScripts"))]
+    pub fn class_scripts(platform: Platform) -> NsFontDescriptorSymbolicTraits {
         platform.never()
     }
 }
 
-/// `AppKit.NSImage.SymbolScale`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSImage.SymbolScale"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsImageSymbolScale {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "small"))]
-    Small,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
-    Medium,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "large"))]
-    Large,
+impl NsFontDescriptorSymbolicTraits {
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classSymbolic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "classSymbolic"))]
+    pub fn class_symbolic(platform: Platform) -> NsFontDescriptorSymbolicTraits {
+        platform.never()
+    }
 }
 
-/// `AppKit.NSImageView`.
+/// `AppKit.NSFontDescriptor.SystemDesign`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSImageView", main_actor)
+    rydshift_tool::apple(structure = "AppKit.NSFontDescriptor.SystemDesign")
 )]
-pub struct NsImageView {
+pub struct NsFontDescriptorSystemDesign {
     pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsImageView {
+impl Clone for NsFontDescriptorSystemDesign {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsImageView {
-    /// The value as a `AppKit.NSControl`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_control(&self) -> NsControl {
-        match self.absent {}
+impl NsFontDescriptorSystemDesign {
+    /// `AppKit.NSFontDescriptor.SystemDesign.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontDescriptorSystemDesign {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// The value as a `AppKit.NSView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.SystemDesign.default`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
+    pub fn default(platform: Platform) -> NsFontDescriptorSystemDesign {
+        platform.never()
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.SystemDesign.serif`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "serif"))]
+    pub fn serif(platform: Platform) -> NsFontDescriptorSystemDesign {
+        platform.never()
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.SystemDesign.monospaced`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "monospaced"))]
+    pub fn monospaced(platform: Platform) -> NsFontDescriptorSystemDesign {
+        platform.never()
     }
 
-    /// The value, where `object` is a `AppKit.NSImageView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsImageView> {
-        let _ = object;
-        None
+    /// `AppKit.NSFontDescriptor.SystemDesign.rounded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rounded"))]
+    pub fn rounded(platform: Platform) -> NsFontDescriptorSystemDesign {
+        platform.never()
     }
+}
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsImageView) -> bool {
-        let _ = other;
+/// `AppKit.NSFontDescriptor.TraitKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSFontDescriptor.TraitKey")
+)]
+pub struct NsFontDescriptorTraitKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsFontDescriptorTraitKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsImageView {
-    /// `AppKit.NSImageView.init(image:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(image:)"))]
-    pub fn with_image(main: MainThread, image: &NsImage) -> NsImageView {
-        let _ = image;
-        main.never()
+impl NsFontDescriptorTraitKey {
+    /// `AppKit.NSFontDescriptor.TraitKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontDescriptorTraitKey {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSImageView.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<NsImage> {
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.TraitKey.symbolic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "symbolic"))]
+    pub fn symbolic(platform: Platform) -> NsFontDescriptorTraitKey {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSImageView.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&NsImage>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.TraitKey.weight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "weight"))]
+    pub fn weight(platform: Platform) -> NsFontDescriptorTraitKey {
+        platform.never()
     }
 
-    /// `AppKit.NSImageView.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
-    pub fn is_editable(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.TraitKey.width`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "width"))]
+    pub fn width(platform: Platform) -> NsFontDescriptorTraitKey {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSImageView.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
-    pub fn set_is_editable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.TraitKey.slant`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "slant"))]
+    pub fn slant(platform: Platform) -> NsFontDescriptorTraitKey {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSImageView.imageAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageAlignment"))]
-    pub fn image_alignment(&self) -> NsImageAlignment {
-        match self.absent {}
-    }
+/// `AppKit.NSFontDescriptor.VariationKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSFontDescriptor.VariationKey")
+)]
+pub struct NsFontDescriptorVariationKey {
+    pub(crate) absent: Absent,
+}
 
-    /// Sets `AppKit.NSImageView.imageAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageAlignment", set))]
-    pub fn set_image_alignment(&self, value: NsImageAlignment) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImageView.imageScaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScaling"))]
-    pub fn image_scaling(&self) -> NsImageScaling {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSImageView.imageScaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageScaling", set))]
-    pub fn set_image_scaling(&self, value: NsImageScaling) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImageView.imageFrameStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageFrameStyle"))]
-    pub fn image_frame_style(&self) -> NsImageViewFrameStyle {
+impl Clone for NsFontDescriptorVariationKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

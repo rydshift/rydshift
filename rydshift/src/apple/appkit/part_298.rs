@@ -3,219 +3,228 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTabView {
-    /// `AppKit.NSTabView.selectTabViewItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectTabViewItem(_:)"))]
-    pub fn select_tab_view_item(&self, tab_view_item: Option<&NsTabViewItem>) {
-        let _ = tab_view_item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.selectTabViewItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectTabViewItem(at:)"))]
-    pub fn select_tab_view_item_at(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.selectTabViewItem(withIdentifier:)`.
+impl NsPrintPanelOptions {
+    /// `AppKit.NSPrintPanel.Options.showsCopies`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "selectTabViewItem(withIdentifier:)")
+        rydshift_tool::apple(static_property = "showsCopies", main_actor)
     )]
-    pub fn select_tab_view_item_with_identifier(&self, identifier: &NsObject) {
-        let _ = identifier;
-        match self.absent {}
+    pub fn shows_copies(main: MainThread) -> NsPrintPanelOptions {
+        main.never()
     }
 
-    /// `AppKit.NSTabView.takeSelectedTabViewItemFromSender(_:)`.
+    /// `AppKit.NSPrintPanel.Options.showsPageRange`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "takeSelectedTabViewItemFromSender(_:)")
+        rydshift_tool::apple(static_property = "showsPageRange", main_actor)
     )]
-    pub fn take_selected_tab_view_item_from_sender(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    pub fn shows_page_range(main: MainThread) -> NsPrintPanelOptions {
+        main.never()
     }
 
-    /// `AppKit.NSTabView.selectFirstTabViewItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectFirstTabViewItem(_:)"))]
-    pub fn select_first_tab_view_item(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.selectLastTabViewItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectLastTabViewItem(_:)"))]
-    pub fn select_last_tab_view_item(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.selectNextTabViewItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectNextTabViewItem(_:)"))]
-    pub fn select_next_tab_view_item(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.selectPreviousTabViewItem(_:)`.
+    /// `AppKit.NSPrintPanel.Options.showsPaperSize`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "selectPreviousTabViewItem(_:)")
+        rydshift_tool::apple(static_property = "showsPaperSize", main_actor)
     )]
-    pub fn select_previous_tab_view_item(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    pub fn shows_paper_size(main: MainThread) -> NsPrintPanelOptions {
+        main.never()
     }
 
-    /// `AppKit.NSTabView.selectedTabViewItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedTabViewItem"))]
-    pub fn selected_tab_view_item(&self) -> Option<NsTabViewItem> {
-        match self.absent {}
+    /// `AppKit.NSPrintPanel.Options.showsOrientation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "showsOrientation", main_actor)
+    )]
+    pub fn shows_orientation(main: MainThread) -> NsPrintPanelOptions {
+        main.never()
     }
 
-    /// `AppKit.NSTabView.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
-    pub fn font(&self) -> NsFont {
+    /// `AppKit.NSPrintPanel.Options.showsScaling`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "showsScaling", main_actor)
+    )]
+    pub fn shows_scaling(main: MainThread) -> NsPrintPanelOptions {
+        main.never()
+    }
+
+    /// `AppKit.NSPrintPanel.Options.showsPrintSelection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "showsPrintSelection", main_actor)
+    )]
+    pub fn shows_print_selection(main: MainThread) -> NsPrintPanelOptions {
+        main.never()
+    }
+
+    /// `AppKit.NSPrintPanel.Options.showsPageSetupAccessory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "showsPageSetupAccessory", main_actor)
+    )]
+    pub fn shows_page_setup_accessory(main: MainThread) -> NsPrintPanelOptions {
+        main.never()
+    }
+
+    /// `AppKit.NSPrintPanel.Options.showsPreview`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "showsPreview", main_actor)
+    )]
+    pub fn shows_preview(main: MainThread) -> NsPrintPanelOptions {
+        main.never()
+    }
+}
+
+/// `AppKit.NSPrintPanel.Result`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSPrintPanel.Result"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsPrintPanelResult {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cancelled"))]
+    Cancelled,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "printed"))]
+    Printed,
+}
+
+/// `AppKit.NSPrinter`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSPrinter"))]
+pub struct NsPrinter {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsPrinter {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsTabView {
-    /// Sets `AppKit.NSTabView.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
-    pub fn set_font(&self, value: &NsFont) {
-        let _ = value;
+impl NsPrinter {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSTabView.tabViewType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabViewType"))]
-    pub fn tab_view_type(&self) -> NsTabViewTabType {
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSPrinter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsPrinter> {
+        let _ = object;
+        None
     }
 
-    /// Sets `AppKit.NSTabView.tabViewType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabViewType", set))]
-    pub fn set_tab_view_type(&self, value: NsTabViewTabType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.tabPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabPosition"))]
-    pub fn tab_position(&self) -> NsTabViewTabPosition {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTabView.tabPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabPosition", set))]
-    pub fn set_tab_position(&self, value: NsTabViewTabPosition) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.tabViewBorderType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabViewBorderType"))]
-    pub fn tab_view_border_type(&self) -> NsTabViewTabViewBorderType {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTabView.tabViewBorderType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabViewBorderType", set))]
-    pub fn set_tab_view_border_type(&self, value: NsTabViewTabViewBorderType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.tabViewItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabViewItems"))]
-    pub fn tab_view_items(&self) -> Vec<NsTabViewItem> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTabView.tabViewItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabViewItems", set))]
-    pub fn set_tab_view_items(&self, value: &[&NsTabViewItem]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.allowsTruncatedLabels`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTruncatedLabels"))]
-    pub fn allows_truncated_labels(&self) -> bool {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsPrinter) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl NsTabView {
-    /// Sets `AppKit.NSTabView.allowsTruncatedLabels`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsTruncatedLabels", set)
-    )]
-    pub fn set_allows_truncated_labels(&self, value: bool) {
-        let _ = value;
+impl NsPrinter {
+    /// `AppKit.NSPrinter.printerNames`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "printerNames"))]
+    pub fn printer_names(platform: Platform) -> Vec<String> {
+        platform.never()
+    }
+
+    /// `AppKit.NSPrinter.printerTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "printerTypes"))]
+    pub fn printer_types(platform: Platform) -> Vec<NsPrinterTypeName> {
+        platform.never()
+    }
+
+    /// `AppKit.NSPrinter.init(name:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:)"))]
+    pub fn with_name(platform: Platform, name: &str) -> Option<NsPrinter> {
+        let _ = name;
+        platform.never()
+    }
+
+    /// `AppKit.NSPrinter.init(type:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(type:)"))]
+    pub fn with_type(platform: Platform, type_: &NsPrinterTypeName) -> Option<NsPrinter> {
+        let _ = type_;
+        platform.never()
+    }
+
+    /// `AppKit.NSPrinter.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> String {
         match self.absent {}
     }
 
-    /// `AppKit.NSTabView.minimumSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumSize"))]
-    pub fn minimum_size(&self) -> CgSize {
+    /// `AppKit.NSPrinter.type`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "type"))]
+    pub fn type_(&self) -> NsPrinterTypeName {
         match self.absent {}
     }
 
-    /// `AppKit.NSTabView.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
-    pub fn draws_background(&self) -> bool {
+    /// `AppKit.NSPrinter.languageLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "languageLevel"))]
+    pub fn language_level(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTabView.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
-    pub fn set_draws_background(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSPrinter.pageSize(forPaper:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pageSize(forPaper:)"))]
+    pub fn page_size(&self, paper_name: &NsPrinterPaperName) -> CgSize {
+        let _ = paper_name;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabView.addTabViewItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTabViewItem(_:)"))]
-    pub fn add_tab_view_item(&self, tab_view_item: &NsTabViewItem) {
-        let _ = tab_view_item;
-        match self.absent {}
+    /// `AppKit.NSPrinter.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsPrinter> {
+        let _ = coder;
+        platform.never()
     }
 
-    /// `AppKit.NSTabView.insertTabViewItem(_:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertTabViewItem(_:at:)"))]
-    pub fn insert_tab_view_item(&self, tab_view_item: &NsTabViewItem, index: isize) {
-        let _ = (tab_view_item, index);
+    /// `AppKit.NSPrinter.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsPrinter {
+        platform.never()
+    }
+}
+
+impl NsPrinter {
+    /// `AppKit.NSPrinter.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
+}
 
-    /// `AppKit.NSTabView.removeTabViewItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeTabViewItem(_:)"))]
-    pub fn remove_tab_view_item(&self, tab_view_item: &NsTabViewItem) {
-        let _ = tab_view_item;
+/// `AppKit.NSPrinter.PaperName`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSPrinter.PaperName")
+)]
+pub struct NsPrinterPaperName {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsPrinterPaperName {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `AppKit.NSTabView.tabViewItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabViewItem(at:)"))]
-    pub fn tab_view_item_at_cg_point(&self, point: CgPoint) -> Option<NsTabViewItem> {
-        let _ = point;
-        match self.absent {}
+impl NsPrinterPaperName {
+    /// `AppKit.NSPrinter.PaperName.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsPrinterPaperName {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSTabView.contentRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentRect"))]
-    pub fn content_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabView.numberOfTabViewItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTabViewItems"))]
-    pub fn number_of_tab_view_items(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSPrinter.PaperName.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsPrinterPaperName {
+        let _ = raw_value;
+        platform.never()
     }
 }

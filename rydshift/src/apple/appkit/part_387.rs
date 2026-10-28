@@ -3,235 +3,227 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsViewControllerTransitionOptions {
-    /// `AppKit.NSViewController.TransitionOptions.crossfade`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "crossfade", main_actor)
-    )]
-    pub fn crossfade(main: MainThread) -> NsViewControllerTransitionOptions {
-        main.never()
+impl NsTableView {
+    /// `AppKit.NSTableView.selectedRowIndexes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRowIndexes"))]
+    pub fn selected_row_indexes(&self) -> IndexSet {
+        match self.absent {}
     }
 
-    /// `AppKit.NSViewController.TransitionOptions.slideUp`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "slideUp", main_actor)
-    )]
-    pub fn slide_up(main: MainThread) -> NsViewControllerTransitionOptions {
-        main.never()
+    /// `AppKit.NSTableView.deselectColumn(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectColumn(_:)"))]
+    pub fn deselect_column(&self, column: isize) {
+        let _ = column;
+        match self.absent {}
     }
 
-    /// `AppKit.NSViewController.TransitionOptions.slideDown`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "slideDown", main_actor)
-    )]
-    pub fn slide_down(main: MainThread) -> NsViewControllerTransitionOptions {
-        main.never()
+    /// `AppKit.NSTableView.deselectRow(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectRow(_:)"))]
+    pub fn deselect_row(&self, row: isize) {
+        let _ = row;
+        match self.absent {}
     }
 
-    /// `AppKit.NSViewController.TransitionOptions.slideLeft`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "slideLeft", main_actor)
-    )]
-    pub fn slide_left(main: MainThread) -> NsViewControllerTransitionOptions {
-        main.never()
+    /// `AppKit.NSTableView.selectedColumn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedColumn"))]
+    pub fn selected_column(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `AppKit.NSViewController.TransitionOptions.slideRight`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "slideRight", main_actor)
-    )]
-    pub fn slide_right(main: MainThread) -> NsViewControllerTransitionOptions {
-        main.never()
+    /// `AppKit.NSTableView.selectedRow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRow"))]
+    pub fn selected_row(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `AppKit.NSViewController.TransitionOptions.slideForward`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "slideForward", main_actor)
-    )]
-    pub fn slide_forward(main: MainThread) -> NsViewControllerTransitionOptions {
-        main.never()
+    /// `AppKit.NSTableView.isColumnSelected(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isColumnSelected(_:)"))]
+    pub fn is_column_selected(&self, column: isize) -> bool {
+        let _ = column;
+        match self.absent {}
     }
 
-    /// `AppKit.NSViewController.TransitionOptions.slideBackward`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "slideBackward", main_actor)
-    )]
-    pub fn slide_backward(main: MainThread) -> NsViewControllerTransitionOptions {
-        main.never()
+    /// `AppKit.NSTableView.isRowSelected(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isRowSelected(_:)"))]
+    pub fn is_row_selected(&self, row: isize) -> bool {
+        let _ = row;
+        match self.absent {}
     }
 
-    /// `AppKit.NSViewController.TransitionOptions.allowUserInteraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "allowUserInteraction", main_actor)
-    )]
-    pub fn allow_user_interaction(main: MainThread) -> NsViewControllerTransitionOptions {
-        main.never()
+    /// `AppKit.NSTableView.numberOfSelectedColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfSelectedColumns"))]
+    pub fn number_of_selected_columns(&self) -> isize {
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSView.DefinitionOptionKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSView.DefinitionOptionKey")
-)]
-pub struct NsViewDefinitionOptionKey {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSTableView.numberOfSelectedRows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfSelectedRows"))]
+    pub fn number_of_selected_rows(&self) -> isize {
+        match self.absent {}
+    }
 
-impl Clone for NsViewDefinitionOptionKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSTableView.allowsTypeSelect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTypeSelect"))]
+    pub fn allows_type_select(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsViewDefinitionOptionKey {
-    /// `AppKit.NSView.DefinitionOptionKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsViewDefinitionOptionKey {
-        let _ = raw_value;
-        main.never()
+impl NsTableView {
+    /// Sets `AppKit.NSTableView.allowsTypeSelect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTypeSelect", set))]
+    pub fn set_allows_type_select(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSView.DefinitionOptionKey.presentationType`.
+    /// `AppKit.NSTableView.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
+    pub fn style(&self) -> NsTableViewStyle {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableView.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
+    pub fn set_style(&self, value: NsTableViewStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.effectiveStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "effectiveStyle"))]
+    pub fn effective_style(&self) -> NsTableViewStyle {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.selectionHighlightStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionHighlightStyle"))]
+    pub fn selection_highlight_style(&self) -> NsTableViewSelectionHighlightStyle {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableView.selectionHighlightStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "presentationType", main_actor)
+        rydshift_tool::apple(property = "selectionHighlightStyle", set)
     )]
-    pub fn presentation_type(main: MainThread) -> NsViewDefinitionOptionKey {
-        main.never()
+    pub fn set_selection_highlight_style(&self, value: NsTableViewSelectionHighlightStyle) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSView.DefinitionPresentationType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSView.DefinitionPresentationType")
-)]
-pub struct NsViewDefinitionPresentationType {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSTableView.draggingDestinationFeedbackStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "draggingDestinationFeedbackStyle")
+    )]
+    pub fn dragging_destination_feedback_style(
+        &self,
+    ) -> NsTableViewDraggingDestinationFeedbackStyle {
+        match self.absent {}
+    }
 
-impl Clone for NsViewDefinitionPresentationType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Sets `AppKit.NSTableView.draggingDestinationFeedbackStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "draggingDestinationFeedbackStyle", set)
+    )]
+    pub fn set_dragging_destination_feedback_style(
+        &self,
+        value: NsTableViewDraggingDestinationFeedbackStyle,
+    ) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.rect(ofColumn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rect(ofColumn:)"))]
+    pub fn rect_of_column(&self, column: isize) -> CgRect {
+        let _ = column;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.rect(ofRow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rect(ofRow:)"))]
+    pub fn rect_of_row(&self, row: isize) -> CgRect {
+        let _ = row;
         match self.absent {}
     }
 }
 
-impl NsViewDefinitionPresentationType {
-    /// `AppKit.NSView.DefinitionPresentationType.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsViewDefinitionPresentationType {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `AppKit.NSView.DefinitionPresentationType.overlay`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "overlay", main_actor)
-    )]
-    pub fn overlay(main: MainThread) -> NsViewDefinitionPresentationType {
-        main.never()
-    }
-
-    /// `AppKit.NSView.DefinitionPresentationType.dictionaryApplication`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "dictionaryApplication", main_actor)
-    )]
-    pub fn dictionary_application(main: MainThread) -> NsViewDefinitionPresentationType {
-        main.never()
-    }
-}
-
-/// `AppKit.NSView.FullScreenModeOptionKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSView.FullScreenModeOptionKey")
-)]
-pub struct NsViewFullScreenModeOptionKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsViewFullScreenModeOptionKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl NsTableView {
+    /// `AppKit.NSTableView.columnIndexes(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "columnIndexes(in:)"))]
+    pub fn column_indexes(&self, rect: CgRect) -> IndexSet {
+        let _ = rect;
         match self.absent {}
     }
-}
 
-impl NsViewFullScreenModeOptionKey {
-    /// `AppKit.NSView.FullScreenModeOptionKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsViewFullScreenModeOptionKey {
-        let _ = raw_value;
-        main.never()
+    /// `AppKit.NSTableView.rows(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rows(in:)"))]
+    pub fn rows(&self, rect: CgRect) -> NsRange {
+        let _ = rect;
+        match self.absent {}
     }
 
-    /// `AppKit.NSView.FullScreenModeOptionKey.fullScreenModeAllScreens`.
+    /// `AppKit.NSTableView.column(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "column(at:)"))]
+    pub fn column_at(&self, point: CgPoint) -> isize {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.row(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "row(at:)"))]
+    pub fn row_at(&self, point: CgPoint) -> isize {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.frameOfCell(atColumn:row:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frameOfCell(atColumn:row:)"))]
+    pub fn frame_of_cell(&self, column: isize, row: isize) -> CgRect {
+        let _ = (column, row);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.autosaveTableColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosaveTableColumns"))]
+    pub fn autosave_table_columns(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTableView.autosaveTableColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosaveTableColumns", set))]
+    pub fn set_autosave_table_columns(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.editColumn(_:row:with:select:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "fullScreenModeAllScreens", main_actor)
+        rydshift_tool::apple(method = "editColumn(_:row:with:select:)")
     )]
-    pub fn full_screen_mode_all_screens(main: MainThread) -> NsViewFullScreenModeOptionKey {
-        main.never()
+    pub fn edit_column(&self, column: isize, row: isize, event: Option<&NsEvent>, select: bool) {
+        let _ = (column, row, event, select);
+        match self.absent {}
     }
 
-    /// `AppKit.NSView.FullScreenModeOptionKey.fullScreenModeSetting`.
+    /// `AppKit.NSTableView.drawRow(_:clipRect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawRow(_:clipRect:)"))]
+    pub fn draw_row(&self, row: isize, clip_rect: CgRect) {
+        let _ = (row, clip_rect);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTableView.highlightSelection(inClipRect:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "fullScreenModeSetting", main_actor)
+        rydshift_tool::apple(method = "highlightSelection(inClipRect:)")
     )]
-    pub fn full_screen_mode_setting(main: MainThread) -> NsViewFullScreenModeOptionKey {
-        main.never()
-    }
-
-    /// `AppKit.NSView.FullScreenModeOptionKey.fullScreenModeWindowLevel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fullScreenModeWindowLevel", main_actor)
-    )]
-    pub fn full_screen_mode_window_level(main: MainThread) -> NsViewFullScreenModeOptionKey {
-        main.never()
-    }
-
-    /// `AppKit.NSView.FullScreenModeOptionKey.fullScreenModeApplicationPresentationOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "fullScreenModeApplicationPresentationOptions",
-            main_actor
-        )
-    )]
-    pub fn full_screen_mode_application_presentation_options(
-        main: MainThread,
-    ) -> NsViewFullScreenModeOptionKey {
-        main.never()
-    }
-}
-
-/// `AppKit.NSView.Invalidations.Constraints`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSView.Invalidations.Constraints")
-)]
-pub struct NsViewInvalidationsConstraints {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsViewInvalidationsConstraints {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    pub fn highlight_selection(&self, clip_rect: CgRect) {
+        let _ = clip_rect;
         match self.absent {}
     }
 }

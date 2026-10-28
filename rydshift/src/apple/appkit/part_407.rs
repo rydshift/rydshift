@@ -3,169 +3,214 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWorkspace {
-    /// `AppKit.NSWorkspace.runningApplications`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "runningApplications"))]
-    pub fn running_applications(&self) -> Vec<NsRunningApplication> {
+impl NsTextField {
+    /// `AppKit.NSTextField.placeholderString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholderString"))]
+    pub fn placeholder_string(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.accessibilityDisplayShouldIncreaseContrast`.
+    /// Sets `AppKit.NSTextField.placeholderString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholderString", set))]
+    pub fn set_placeholder_string(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.placeholderAttributedString`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "accessibilityDisplayShouldIncreaseContrast")
+        rydshift_tool::apple(property = "placeholderAttributedString")
     )]
-    pub fn accessibility_display_should_increase_contrast(&self) -> bool {
+    pub fn placeholder_attributed_string(&self) -> Option<NsAttributedString> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.accessibilityDisplayShouldDifferentiateWithoutColor`.
+    /// Sets `AppKit.NSTextField.placeholderAttributedString`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "accessibilityDisplayShouldDifferentiateWithoutColor")
+        rydshift_tool::apple(property = "placeholderAttributedString", set)
     )]
-    pub fn accessibility_display_should_differentiate_without_color(&self) -> bool {
+    pub fn set_placeholder_attributed_string(&self, value: Option<&NsAttributedString>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.accessibilityDisplayShouldReduceTransparency`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "accessibilityDisplayShouldReduceTransparency")
-    )]
-    pub fn accessibility_display_should_reduce_transparency(&self) -> bool {
+    /// `AppKit.NSTextField.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<NsColor> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.accessibilityDisplayShouldReduceMotion`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "accessibilityDisplayShouldReduceMotion")
-    )]
-    pub fn accessibility_display_should_reduce_motion(&self) -> bool {
+    /// Sets `AppKit.NSTextField.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: Option<&NsColor>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.accessibilityDisplayShouldInvertColors`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "accessibilityDisplayShouldInvertColors")
-    )]
-    pub fn accessibility_display_should_invert_colors(&self) -> bool {
+    /// `AppKit.NSTextField.drawsBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
+    pub fn draws_background(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.isVoiceOverEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVoiceOverEnabled"))]
-    pub fn is_voice_over_enabled(&self) -> bool {
+    /// Sets `AppKit.NSTextField.drawsBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
+    pub fn set_draws_background(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.isSwitchControlEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSwitchControlEnabled"))]
-    pub fn is_switch_control_enabled(&self) -> bool {
+    /// `AppKit.NSTextField.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
+    pub fn text_color(&self) -> Option<NsColor> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.accessibilityDisplayOptionsDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "accessibilityDisplayOptionsDidChangeNotification")
-    )]
-    pub fn accessibility_display_options_did_change_notification(
-        platform: Platform,
-    ) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.shared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
-    pub fn shared(platform: Platform) -> NsWorkspace {
-        platform.never()
+    /// Sets `AppKit.NSTextField.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
+    pub fn set_text_color(&self, value: Option<&NsColor>) {
+        let _ = value;
+        match self.absent {}
     }
 }
 
-impl NsWorkspace {
-    /// `AppKit.NSWorkspace.notificationCenter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "notificationCenter"))]
-    pub fn notification_center(&self) -> NotificationCenter {
+impl NsTextField {
+    /// `AppKit.NSTextField.isBordered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered"))]
+    pub fn is_bordered(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.open(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "open(_:)"))]
-    pub fn open(&self, url: &Url) -> bool {
-        let _ = url;
+    /// Sets `AppKit.NSTextField.isBordered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered", set))]
+    pub fn set_is_bordered(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.selectFile(_:inFileViewerRootedAtPath:)`.
+    /// `AppKit.NSTextField.isBezeled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBezeled"))]
+    pub fn is_bezeled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextField.isBezeled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBezeled", set))]
+    pub fn set_is_bezeled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
+    pub fn is_editable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextField.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
+    pub fn set_is_editable(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.isSelectable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable"))]
+    pub fn is_selectable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextField.isSelectable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable", set))]
+    pub fn set_is_selectable(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.selectText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectText(_:)"))]
+    pub fn select_text(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.textShouldBeginEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textShouldBeginEditing(_:)"))]
+    pub fn text_should_begin_editing(&self, text_object: &NsText) -> bool {
+        let _ = text_object;
+        match self.absent {}
+    }
+}
+
+impl NsTextField {
+    /// `AppKit.NSTextField.textShouldEndEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textShouldEndEditing(_:)"))]
+    pub fn text_should_end_editing(&self, text_object: &NsText) -> bool {
+        let _ = text_object;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.textDidBeginEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textDidBeginEditing(_:)"))]
+    pub fn text_did_begin_editing(&self, notification: &Notification) {
+        let _ = notification;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.textDidEndEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textDidEndEditing(_:)"))]
+    pub fn text_did_end_editing(&self, notification: &Notification) {
+        let _ = notification;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.textDidChange(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textDidChange(_:)"))]
+    pub fn text_did_change(&self, notification: &Notification) {
+        let _ = notification;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.acceptsFirstResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptsFirstResponder"))]
+    pub fn accepts_first_responder(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.bezelStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bezelStyle"))]
+    pub fn bezel_style(&self) -> NsTextFieldBezelStyle {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextField.bezelStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bezelStyle", set))]
+    pub fn set_bezel_style(&self, value: NsTextFieldBezelStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.preferredMaxLayoutWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredMaxLayoutWidth"))]
+    pub fn preferred_max_layout_width(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextField.preferredMaxLayoutWidth`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "selectFile(_:inFileViewerRootedAtPath:)")
+        rydshift_tool::apple(property = "preferredMaxLayoutWidth", set)
     )]
-    pub fn select_file(&self, full_path: Option<&str>, root_full_path: &str) -> bool {
-        let _ = (full_path, root_full_path);
+    pub fn set_preferred_max_layout_width(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.activateFileViewerSelecting(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "activateFileViewerSelecting(_:)")
-    )]
-    pub fn activate_file_viewer_selecting(&self, file_ur_ls: &[&Url]) {
-        let _ = file_ur_ls;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWorkspace.showSearchResults(forQueryString:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "showSearchResults(forQueryString:)")
-    )]
-    pub fn show_search_results(&self, query_string: &str) -> bool {
-        let _ = query_string;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWorkspace.noteFileSystemChanged(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteFileSystemChanged(_:)"))]
-    pub fn note_file_system_changed(&self, path: &str) {
-        let _ = path;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWorkspace.isFilePackage(atPath:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isFilePackage(atPath:)"))]
-    pub fn is_file_package(&self, full_path: &str) -> bool {
-        let _ = full_path;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWorkspace.icon(forFile:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "icon(forFile:)"))]
-    pub fn icon_for_file(&self, full_path: &str) -> NsImage {
-        let _ = full_path;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWorkspace.icon(forFiles:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "icon(forFiles:)"))]
-    pub fn icon_for_files(&self, full_paths: &[&str]) -> Option<NsImage> {
-        let _ = full_paths;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWorkspace.setIcon(_:forFile:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setIcon(_:forFile:options:)"))]
-    pub fn set_icon(
-        &self,
-        image: Option<&NsImage>,
-        full_path: &str,
-        options: &NsWorkspaceIconCreationOptions,
-    ) -> bool {
-        let _ = (image, full_path, options);
+    /// `AppKit.NSTextField.maximumNumberOfLines`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumNumberOfLines"))]
+    pub fn maximum_number_of_lines(&self) -> isize {
         match self.absent {}
     }
 }

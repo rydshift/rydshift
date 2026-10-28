@@ -3,205 +3,206 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsEvent {
-    /// `AppKit.NSEvent.specialKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "specialKey"))]
-    pub fn special_key(&self) -> Option<NsEventSpecialKey> {
+impl NsColorSpace {
+    /// `AppKit.NSColorSpace.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsColorSpace> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSColorSpace.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsColorSpace {
+        platform.never()
+    }
+
+    /// `AppKit.NSColorSpace.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.timestamp`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timestamp"))]
-    pub fn timestamp(&self) -> f64 {
-        match self.absent {}
+    /// `AppKit.NSColorSpace.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSEvent.window`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "window"))]
-    pub fn window(&self) -> Option<NsWindow> {
-        match self.absent {}
-    }
+/// `AppKit.NSColorSpace.Model`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSColorSpace.Model"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsColorSpaceModel {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unknown"))]
+    Unknown,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "gray"))]
+    Gray,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "rgb"))]
+    Rgb,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cmyk"))]
+    Cmyk,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "lab"))]
+    Lab,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "deviceN"))]
+    DeviceN,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "indexed"))]
+    Indexed,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "patterned"))]
+    Patterned,
+}
 
-    /// `AppKit.NSEvent.windowNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowNumber"))]
-    pub fn window_number(&self) -> isize {
-        match self.absent {}
-    }
+/// `AppKit.NSColorSpaceName`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSColorSpaceName"))]
+pub struct NsColorSpaceName {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSEvent.clickCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clickCount"))]
-    pub fn click_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.buttonNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonNumber"))]
-    pub fn button_number(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.eventNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "eventNumber"))]
-    pub fn event_number(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.pressure`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pressure"))]
-    pub fn pressure(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.locationInWindow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locationInWindow"))]
-    pub fn location_in_window(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.deltaX`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "deltaX"))]
-    pub fn delta_x(&self) -> f64 {
+impl Clone for NsColorSpaceName {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsEvent {
-    /// `AppKit.NSEvent.deltaY`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "deltaY"))]
-    pub fn delta_y(&self) -> f64 {
-        match self.absent {}
+impl NsColorSpaceName {
+    /// `AppKit.NSColorSpaceName.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsColorSpaceName {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSEvent.deltaZ`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "deltaZ"))]
-    pub fn delta_z(&self) -> f64 {
-        match self.absent {}
+    /// `AppKit.NSColorSpaceName.calibratedWhite`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "calibratedWhite"))]
+    pub fn calibrated_white(platform: Platform) -> NsColorSpaceName {
+        platform.never()
     }
 
-    /// `AppKit.NSEvent.hasPreciseScrollingDeltas`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasPreciseScrollingDeltas"))]
-    pub fn has_precise_scrolling_deltas(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSColorSpaceName.calibratedRGB`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "calibratedRGB"))]
+    pub fn calibrated_rgb(platform: Platform) -> NsColorSpaceName {
+        platform.never()
     }
 
-    /// `AppKit.NSEvent.scrollingDeltaX`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollingDeltaX"))]
-    pub fn scrolling_delta_x(&self) -> f64 {
-        match self.absent {}
+    /// `AppKit.NSColorSpaceName.deviceWhite`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "deviceWhite"))]
+    pub fn device_white(platform: Platform) -> NsColorSpaceName {
+        platform.never()
     }
 
-    /// `AppKit.NSEvent.scrollingDeltaY`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollingDeltaY"))]
-    pub fn scrolling_delta_y(&self) -> f64 {
-        match self.absent {}
+    /// `AppKit.NSColorSpaceName.deviceRGB`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "deviceRGB"))]
+    pub fn device_rgb(platform: Platform) -> NsColorSpaceName {
+        platform.never()
     }
 
-    /// `AppKit.NSEvent.momentumPhase`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "momentumPhase"))]
-    pub fn momentum_phase(&self) -> NsEventPhase {
-        match self.absent {}
+    /// `AppKit.NSColorSpaceName.deviceCMYK`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "deviceCMYK"))]
+    pub fn device_cmyk(platform: Platform) -> NsColorSpaceName {
+        platform.never()
     }
 
-    /// `AppKit.NSEvent.isDirectionInvertedFromDevice`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isDirectionInvertedFromDevice")
-    )]
-    pub fn is_direction_inverted_from_device(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSColorSpaceName.named`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "named"))]
+    pub fn named(platform: Platform) -> NsColorSpaceName {
+        platform.never()
     }
 
-    /// `AppKit.NSEvent.characters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "characters"))]
-    pub fn characters(&self) -> Option<String> {
-        match self.absent {}
+    /// `AppKit.NSColorSpaceName.pattern`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pattern"))]
+    pub fn pattern(platform: Platform) -> NsColorSpaceName {
+        platform.never()
     }
 
-    /// `AppKit.NSEvent.charactersIgnoringModifiers`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "charactersIgnoringModifiers")
-    )]
-    pub fn characters_ignoring_modifiers(&self) -> Option<String> {
-        match self.absent {}
+    /// `AppKit.NSColorSpaceName.custom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "custom"))]
+    pub fn custom(platform: Platform) -> NsColorSpaceName {
+        platform.never()
     }
 
-    /// `AppKit.NSEvent.characters(byApplyingModifiers:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "characters(byApplyingModifiers:)")
-    )]
-    pub fn characters_by_applying_modifiers(
-        &self,
-        modifiers: &NsEventModifierFlags,
-    ) -> Option<String> {
-        let _ = modifiers;
+    /// `AppKit.NSColorSpaceName.numberOfColorComponents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfColorComponents"))]
+    pub fn number_of_color_components(&self) -> isize {
         match self.absent {}
     }
 }
 
-impl NsEvent {
-    /// `AppKit.NSEvent.isARepeat`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isARepeat"))]
-    pub fn is_a_repeat(&self) -> bool {
+/// `AppKit.NSColor.SystemEffect`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSColor.SystemEffect"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsColorSystemEffect {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pressed"))]
+    Pressed,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "deepPressed"))]
+    DeepPressed,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "disabled"))]
+    Disabled,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "rollover"))]
+    Rollover,
+}
+
+/// `AppKit.NSColorWell`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSColorWell", main_actor)
+)]
+pub struct NsColorWell {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsColorWell {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsColorWell {
+    /// The value as a `AppKit.NSControl`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_control(&self) -> NsControl {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.keyCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyCode"))]
-    pub fn key_code(&self) -> u16 {
+    /// The value as a `AppKit.NSView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view(&self) -> NsView {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.trackingNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackingNumber"))]
-    pub fn tracking_number(&self) -> isize {
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.trackingArea`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackingArea"))]
-    pub fn tracking_area(&self) -> Option<NsTrackingArea> {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.subtype`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtype"))]
-    pub fn subtype(&self) -> NsEventEventSubtype {
+    /// The value, where `object` is a `AppKit.NSColorWell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsColorWell> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsColorWell) -> bool {
+        let _ = other;
         match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.data1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "data1"))]
-    pub fn data1(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.data2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "data2"))]
-    pub fn data2(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.cgEvent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgEvent"))]
-    pub fn cg_event(&self) -> Option<CgEvent> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.init(cgEvent:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgEvent:)"))]
-    pub fn with_cg_event(platform: Platform, cg_event: &CgEvent) -> Option<NsEvent> {
-        let _ = cg_event;
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.isMouseCoalescingEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "isMouseCoalescingEnabled")
-    )]
-    pub fn is_mouse_coalescing_enabled(platform: Platform) -> bool {
-        platform.never()
     }
 }

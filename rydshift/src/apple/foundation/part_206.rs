@@ -3,232 +3,193 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsString {
-    /// `Foundation.NSString.init(string:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
-    pub fn with_string_ns_string(platform: Platform, a_string: &NsString) -> NsString {
-        let _ = a_string;
-        platform.never()
-    }
-
-    /// `Foundation.NSString.path(withComponents:)`.
+impl NsScriptSuiteRegistry {
+    /// `Foundation.NSScriptSuiteRegistry.shared()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "path(withComponents:)")
+        rydshift_tool::apple(
+            static_method = "shared()",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
     )]
-    pub fn path(platform: Platform, components: &[&str]) -> String {
-        let _ = components;
+    pub fn shared(platform: Platform) -> NsScriptSuiteRegistry {
         platform.never()
     }
 
-    /// `Foundation.NSString.pathComponents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pathComponents"))]
-    pub fn path_components(&self) -> Vec<String> {
+    /// `Foundation.NSScriptSuiteRegistry.setShared(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "setShared(_:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_shared(platform: Platform, registry: &NsScriptSuiteRegistry) {
+        let _ = registry;
+        platform.never()
+    }
+
+    /// `Foundation.NSScriptSuiteRegistry.loadSuites(from:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "loadSuites(from:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn load_suites(&self, bundle: &Bundle) {
+        let _ = bundle;
         match self.absent {}
     }
 
-    /// `Foundation.NSString.isAbsolutePath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAbsolutePath"))]
-    pub fn is_absolute_path(&self) -> bool {
+    /// `Foundation.NSScriptSuiteRegistry.register(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "register(_:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn register_ns_script_class_description(
+        &self,
+        class_description: &NsScriptClassDescription,
+    ) {
+        let _ = class_description;
         match self.absent {}
     }
 
-    /// `Foundation.NSString.lastPathComponent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastPathComponent"))]
-    pub fn last_path_component(&self) -> String {
+    /// `Foundation.NSScriptSuiteRegistry.register(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "register(_:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn register_ns_script_command_description(
+        &self,
+        command_description: &NsScriptCommandDescription,
+    ) {
+        let _ = command_description;
         match self.absent {}
     }
 
-    /// `Foundation.NSString.deletingLastPathComponent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "deletingLastPathComponent"))]
-    pub fn deleting_last_path_component(&self) -> String {
+    /// `Foundation.NSScriptSuiteRegistry.suiteNames`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "suiteNames", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn suite_names(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSString.appendingPathComponent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "appendingPathComponent(_:)"))]
-    pub fn appending_path_component(&self, str: &str) -> String {
-        let _ = str;
+    /// `Foundation.NSScriptSuiteRegistry.bundle(forSuite:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "bundle(forSuite:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn bundle(&self, suite_name: &str) -> Option<Bundle> {
+        let _ = suite_name;
         match self.absent {}
     }
 
-    /// `Foundation.NSString.pathExtension`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pathExtension"))]
-    pub fn path_extension(&self) -> String {
+    /// `Foundation.NSScriptSuiteRegistry.aeteResource(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "aeteResource(_:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn aete_resource(&self, language_name: &str) -> Option<Vec<u8>> {
+        let _ = language_name;
         match self.absent {}
     }
 
-    /// `Foundation.NSString.deletingPathExtension`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "deletingPathExtension"))]
-    pub fn deleting_path_extension(&self) -> String {
-        match self.absent {}
+    /// `Foundation.NSScriptSuiteRegistry.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn new(platform: Platform) -> NsScriptSuiteRegistry {
+        platform.never()
     }
+}
 
-    /// `Foundation.NSString.appendingPathExtension(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "appendingPathExtension(_:)"))]
-    pub fn appending_path_extension(&self, str: &str) -> Option<String> {
-        let _ = str;
+/// `Foundation.NSScriptWhoseTest`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "Foundation.NSScriptWhoseTest",
+        available = "macOS 15.0, macCatalyst 18.0"
+    )
+)]
+pub struct NsScriptWhoseTest {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsScriptWhoseTest {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsString {
-    /// `Foundation.NSString.abbreviatingWithTildeInPath`.
+impl NsScriptWhoseTest {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.NSScriptWhoseTest`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsScriptWhoseTest> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsScriptWhoseTest) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsScriptWhoseTest {
+    /// `Foundation.NSScriptWhoseTest.isTrue()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "abbreviatingWithTildeInPath")
+        rydshift_tool::apple(method = "isTrue()", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn abbreviating_with_tilde_in_path(&self) -> String {
+    pub fn is_true(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.NSString.expandingTildeInPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "expandingTildeInPath"))]
-    pub fn expanding_tilde_in_path(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.standardizingPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardizingPath"))]
-    pub fn standardizing_path(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.resolvingSymlinksInPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resolvingSymlinksInPath"))]
-    pub fn resolving_symlinks_in_path(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.strings(byAppendingPaths:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "strings(byAppendingPaths:)"))]
-    pub fn strings(&self, paths: &[&str]) -> Vec<String> {
-        let _ = paths;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.length`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "length"))]
-    pub fn length(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.character(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "character(at:)"))]
-    pub fn character(&self, index: isize) -> u16 {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsString {
+    /// `Foundation.NSScriptWhoseTest.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn new(platform: Platform) -> NsScriptWhoseTest {
         platform.never()
     }
 
-    /// `Foundation.NSString.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsString> {
+    /// `Foundation.NSScriptWhoseTest.init(coder:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsScriptWhoseTest> {
+        let _ = in_coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSScriptWhoseTest.encode(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "encode(with:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSString.substring(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "substring(from:)"))]
-    pub fn substring_from(&self, from: isize) -> String {
-        let _ = from;
-        match self.absent {}
-    }
-}
-
-impl NsString {
-    /// `Foundation.NSString.substring(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "substring(to:)"))]
-    pub fn substring_to(&self, to: isize) -> String {
-        let _ = to;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.substring(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "substring(with:)"))]
-    pub fn substring_with(&self, range: NsRange) -> String {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.compare(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:)"))]
-    pub fn compare(&self, string: &str) -> ComparisonResult {
-        let _ = string;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.compare(_:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:options:)"))]
-    pub fn compare_options(&self, string: &str, mask: NsStringCompareOptions) -> ComparisonResult {
-        let _ = (string, mask);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.compare(_:options:range:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:options:range:)"))]
-    pub fn compare_options_range(
-        &self,
-        string: &str,
-        mask: NsStringCompareOptions,
-        range_of_receiver_to_compare: NsRange,
-    ) -> ComparisonResult {
-        let _ = (string, mask, range_of_receiver_to_compare);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.compare(_:options:range:locale:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "compare(_:options:range:locale:)")
-    )]
-    pub fn compare_options_range_locale(
-        &self,
-        string: &str,
-        mask: NsStringCompareOptions,
-        range_of_receiver_to_compare: NsRange,
-        locale: Option<&NsObject>,
-    ) -> ComparisonResult {
-        let _ = (string, mask, range_of_receiver_to_compare, locale);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.caseInsensitiveCompare(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caseInsensitiveCompare(_:)"))]
-    pub fn case_insensitive_compare(&self, string: &str) -> ComparisonResult {
-        let _ = string;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.localizedCompare(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "localizedCompare(_:)"))]
-    pub fn localized_compare(&self, string: &str) -> ComparisonResult {
-        let _ = string;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.localizedCaseInsensitiveCompare(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "localizedCaseInsensitiveCompare(_:)")
-    )]
-    pub fn localized_case_insensitive_compare(&self, string: &str) -> ComparisonResult {
-        let _ = string;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.localizedStandardCompare(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "localizedStandardCompare(_:)")
-    )]
-    pub fn localized_standard_compare(&self, string: &str) -> ComparisonResult {
-        let _ = string;
         match self.absent {}
     }
 }

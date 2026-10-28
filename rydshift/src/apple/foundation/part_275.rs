@@ -3,84 +3,143 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UnitEnergy {
-    /// `Foundation.UnitEnergy.kilojoules`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kilojoules"))]
-    pub fn kilojoules(platform: Platform) -> UnitEnergy {
+impl UnitArea {
+    /// `Foundation.UnitArea.squareMegameters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMegameters"))]
+    pub fn square_megameters(platform: Platform) -> UnitArea {
         platform.never()
     }
 
-    /// `Foundation.UnitEnergy.joules`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "joules"))]
-    pub fn joules(platform: Platform) -> UnitEnergy {
+    /// `Foundation.UnitArea.squareKilometers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareKilometers"))]
+    pub fn square_kilometers(platform: Platform) -> UnitArea {
         platform.never()
     }
 
-    /// `Foundation.UnitEnergy.kilocalories`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kilocalories"))]
-    pub fn kilocalories(platform: Platform) -> UnitEnergy {
+    /// `Foundation.UnitArea.squareMeters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMeters"))]
+    pub fn square_meters(platform: Platform) -> UnitArea {
         platform.never()
     }
 
-    /// `Foundation.UnitEnergy.calories`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "calories"))]
-    pub fn calories(platform: Platform) -> UnitEnergy {
+    /// `Foundation.UnitArea.squareCentimeters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareCentimeters"))]
+    pub fn square_centimeters(platform: Platform) -> UnitArea {
         platform.never()
     }
 
-    /// `Foundation.UnitEnergy.kilowattHours`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kilowattHours"))]
-    pub fn kilowatt_hours(platform: Platform) -> UnitEnergy {
+    /// `Foundation.UnitArea.squareMillimeters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMillimeters"))]
+    pub fn square_millimeters(platform: Platform) -> UnitArea {
         platform.never()
     }
 
-    /// `Foundation.UnitEnergy.init(forLocale:)`.
+    /// `Foundation.UnitArea.squareMicrometers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMicrometers"))]
+    pub fn square_micrometers(platform: Platform) -> UnitArea {
+        platform.never()
+    }
+
+    /// `Foundation.UnitArea.squareNanometers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareNanometers"))]
+    pub fn square_nanometers(platform: Platform) -> UnitArea {
+        platform.never()
+    }
+
+    /// `Foundation.UnitArea.squareInches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareInches"))]
+    pub fn square_inches(platform: Platform) -> UnitArea {
+        platform.never()
+    }
+
+    /// `Foundation.UnitArea.squareFeet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareFeet"))]
+    pub fn square_feet(platform: Platform) -> UnitArea {
+        platform.never()
+    }
+
+    /// `Foundation.UnitArea.squareYards`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareYards"))]
+    pub fn square_yards(platform: Platform) -> UnitArea {
+        platform.never()
+    }
+}
+
+impl UnitArea {
+    /// `Foundation.UnitArea.squareMiles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMiles"))]
+    pub fn square_miles(platform: Platform) -> UnitArea {
+        platform.never()
+    }
+
+    /// `Foundation.UnitArea.acres`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "acres"))]
+    pub fn acres(platform: Platform) -> UnitArea {
+        platform.never()
+    }
+
+    /// `Foundation.UnitArea.ares`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ares"))]
+    pub fn ares(platform: Platform) -> UnitArea {
+        platform.never()
+    }
+
+    /// `Foundation.UnitArea.hectares`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hectares"))]
+    pub fn hectares(platform: Platform) -> UnitArea {
+        platform.never()
+    }
+
+    /// `Foundation.UnitArea.init(forLocale:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
-    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitEnergy {
+    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitArea {
         let _ = for_locale;
         platform.never()
     }
 
-    /// `Foundation.UnitEnergy.init(symbol:converter:)`.
+    /// `Foundation.UnitArea.init(symbol:converter:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
     pub fn with_symbol_converter(
         platform: Platform,
         symbol: &str,
         converter: &UnitConverter,
-    ) -> UnitEnergy {
+    ) -> UnitArea {
         let _ = (symbol, converter);
         platform.never()
     }
 
-    /// `Foundation.UnitEnergy.init(symbol:)`.
+    /// `Foundation.UnitArea.init(symbol:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
-    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitEnergy {
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitArea {
         let _ = symbol;
         platform.never()
     }
 
-    /// `Foundation.UnitEnergy.init(coder:)`.
+    /// `Foundation.UnitArea.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitEnergy> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitArea> {
         let _ = coder;
         platform.never()
     }
 }
 
-/// `Foundation.UnitFrequency`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitFrequency"))]
-pub struct UnitFrequency {
+/// `Foundation.UnitConcentrationMass`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.UnitConcentrationMass")
+)]
+pub struct UnitConcentrationMass {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UnitFrequency {
+impl Clone for UnitConcentrationMass {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UnitFrequency {
+impl UnitConcentrationMass {
     /// The value as a `Foundation.Dimension`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_dimension(&self) -> Dimension {
@@ -99,107 +158,17 @@ impl UnitFrequency {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.UnitFrequency`.
+    /// The value, where `object` is a `Foundation.UnitConcentrationMass`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UnitFrequency> {
+    pub fn downcast(object: &NsObject) -> Option<UnitConcentrationMass> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UnitFrequency) -> bool {
+    pub fn identical(&self, other: &UnitConcentrationMass) -> bool {
         let _ = other;
         match self.absent {}
-    }
-}
-
-impl UnitFrequency {
-    /// `Foundation.UnitFrequency.terahertz`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "terahertz"))]
-    pub fn terahertz(platform: Platform) -> UnitFrequency {
-        platform.never()
-    }
-
-    /// `Foundation.UnitFrequency.gigahertz`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gigahertz"))]
-    pub fn gigahertz(platform: Platform) -> UnitFrequency {
-        platform.never()
-    }
-
-    /// `Foundation.UnitFrequency.megahertz`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "megahertz"))]
-    pub fn megahertz(platform: Platform) -> UnitFrequency {
-        platform.never()
-    }
-
-    /// `Foundation.UnitFrequency.kilohertz`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kilohertz"))]
-    pub fn kilohertz(platform: Platform) -> UnitFrequency {
-        platform.never()
-    }
-
-    /// `Foundation.UnitFrequency.hertz`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hertz"))]
-    pub fn hertz(platform: Platform) -> UnitFrequency {
-        platform.never()
-    }
-
-    /// `Foundation.UnitFrequency.millihertz`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "millihertz"))]
-    pub fn millihertz(platform: Platform) -> UnitFrequency {
-        platform.never()
-    }
-
-    /// `Foundation.UnitFrequency.microhertz`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "microhertz"))]
-    pub fn microhertz(platform: Platform) -> UnitFrequency {
-        platform.never()
-    }
-
-    /// `Foundation.UnitFrequency.nanohertz`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nanohertz"))]
-    pub fn nanohertz(platform: Platform) -> UnitFrequency {
-        platform.never()
-    }
-
-    /// `Foundation.UnitFrequency.framesPerSecond`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "framesPerSecond"))]
-    pub fn frames_per_second(platform: Platform) -> UnitFrequency {
-        platform.never()
-    }
-
-    /// `Foundation.UnitFrequency.init(forLocale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
-    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitFrequency {
-        let _ = for_locale;
-        platform.never()
-    }
-}
-
-impl UnitFrequency {
-    /// `Foundation.UnitFrequency.init(symbol:converter:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
-    pub fn with_symbol_converter(
-        platform: Platform,
-        symbol: &str,
-        converter: &UnitConverter,
-    ) -> UnitFrequency {
-        let _ = (symbol, converter);
-        platform.never()
-    }
-
-    /// `Foundation.UnitFrequency.init(symbol:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
-    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitFrequency {
-        let _ = symbol;
-        platform.never()
-    }
-
-    /// `Foundation.UnitFrequency.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitFrequency> {
-        let _ = coder;
-        platform.never()
     }
 }

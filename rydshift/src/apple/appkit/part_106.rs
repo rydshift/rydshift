@@ -3,213 +3,156 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsControl {
-    /// Sets `AppKit.NSControl.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
+impl NsCollectionView {
+    /// Sets `AppKit.NSCollectionView.allowsEmptySelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsEmptySelection", set))]
+    pub fn set_allows_empty_selection(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.refusesFirstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "refusesFirstResponder"))]
-    pub fn refuses_first_responder(&self) -> bool {
+    /// `AppKit.NSCollectionView.allowsMultipleSelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMultipleSelection"))]
+    pub fn allows_multiple_selection(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSControl.refusesFirstResponder`.
+    /// Sets `AppKit.NSCollectionView.allowsMultipleSelection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "refusesFirstResponder", set)
+        rydshift_tool::apple(property = "allowsMultipleSelection", set)
     )]
-    pub fn set_refuses_first_responder(&self, value: bool) {
+    pub fn set_allows_multiple_selection(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
-    pub fn is_highlighted(&self) -> bool {
+    /// `AppKit.NSCollectionView.selectionIndexes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndexes"))]
+    pub fn selection_indexes(&self) -> IndexSet {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSControl.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
-    pub fn set_is_highlighted(&self, value: bool) {
+    /// Sets `AppKit.NSCollectionView.selectionIndexes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndexes", set))]
+    pub fn set_selection_indexes(&self, value: &IndexSet) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.formatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatter"))]
-    pub fn formatter(&self) -> Option<Formatter> {
+    /// `AppKit.NSCollectionView.selectAll(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
+    pub fn select_all(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSControl.formatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatter", set))]
-    pub fn set_formatter(&self, value: Option<&Formatter>) {
-        let _ = value;
+    /// `AppKit.NSCollectionView.deselectAll(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectAll(_:)"))]
+    pub fn deselect_all(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.stringValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stringValue"))]
-    pub fn string_value(&self) -> String {
+    /// `AppKit.NSCollectionView.register(_:forItemWithIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "register(_:forItemWithIdentifier:)")
+    )]
+    pub fn register(&self, nib: Option<&NsNib>, identifier: &NsUserInterfaceItemIdentifier) {
+        let _ = (nib, identifier);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSControl.stringValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stringValue", set))]
-    pub fn set_string_value(&self, value: &str) {
-        let _ = value;
+    /// `AppKit.NSCollectionView.makeItem(withIdentifier:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeItem(withIdentifier:for:)")
+    )]
+    pub fn make_item(
+        &self,
+        identifier: &NsUserInterfaceItemIdentifier,
+        index_path: &IndexPath,
+    ) -> NsCollectionViewItem {
+        let _ = (identifier, index_path);
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.attributedStringValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedStringValue"))]
-    pub fn attributed_string_value(&self) -> NsAttributedString {
+    /// `AppKit.NSCollectionView.item(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(at:)"))]
+    pub fn item_at_isize(&self, index: isize) -> Option<NsCollectionViewItem> {
+        let _ = index;
         match self.absent {}
     }
 }
 
-impl NsControl {
-    /// Sets `AppKit.NSControl.attributedStringValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "attributedStringValue", set)
-    )]
-    pub fn set_attributed_string_value(&self, value: &NsAttributedString) {
-        let _ = value;
+impl NsCollectionView {
+    /// `AppKit.NSCollectionView.item(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(at:)"))]
+    pub fn item_at_index_path(&self, index_path: &IndexPath) -> Option<NsCollectionViewItem> {
+        let _ = index_path;
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.intValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue"))]
-    pub fn int_value(&self) -> i32 {
+    /// `AppKit.NSCollectionView.visibleItems()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "visibleItems()"))]
+    pub fn visible_items(&self) -> Vec<NsCollectionViewItem> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSControl.intValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue", set))]
-    pub fn set_int_value(&self, value: i32) {
-        let _ = value;
+    /// `AppKit.NSCollectionView.indexPath(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexPath(for:)"))]
+    pub fn index_path(&self, item: &NsCollectionViewItem) -> Option<IndexPath> {
+        let _ = item;
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.integerValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "integerValue"))]
-    pub fn integer_value(&self) -> isize {
+    /// `AppKit.NSCollectionView.indexPathForItem(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexPathForItem(at:)"))]
+    pub fn index_path_for_item(&self, point: CgPoint) -> Option<IndexPath> {
+        let _ = point;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSControl.integerValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "integerValue", set))]
-    pub fn set_integer_value(&self, value: isize) {
-        let _ = value;
+    /// `AppKit.NSCollectionView.insertSections(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertSections(_:)"))]
+    pub fn insert_sections(&self, sections: &IndexSet) {
+        let _ = sections;
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.floatValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue"))]
-    pub fn float_value(&self) -> f32 {
+    /// `AppKit.NSCollectionView.deleteSections(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteSections(_:)"))]
+    pub fn delete_sections(&self, sections: &IndexSet) {
+        let _ = sections;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSControl.floatValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue", set))]
-    pub fn set_float_value(&self, value: f32) {
-        let _ = value;
+    /// `AppKit.NSCollectionView.reloadSections(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadSections(_:)"))]
+    pub fn reload_sections(&self, sections: &IndexSet) {
+        let _ = sections;
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.doubleValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue"))]
-    pub fn double_value(&self) -> f64 {
+    /// `AppKit.NSCollectionView.moveSection(_:toSection:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveSection(_:toSection:)"))]
+    pub fn move_section(&self, section: isize, new_section: isize) {
+        let _ = (section, new_section);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSControl.doubleValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue", set))]
-    pub fn set_double_value(&self, value: f64) {
-        let _ = value;
+    /// `AppKit.NSCollectionView.moveItem(at:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveItem(at:to:)"))]
+    pub fn move_item(&self, index_path: &IndexPath, new_index_path: &IndexPath) {
+        let _ = (index_path, new_index_path);
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.sizeThatFits(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeThatFits(_:)"))]
-    pub fn size_that_fits(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
-    }
-}
-
-impl NsControl {
-    /// `AppKit.NSControl.sizeToFit()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
-    pub fn size_to_fit(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.sendAction(on:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendAction(on:)"))]
-    pub fn send_action(&self, mask: &NsEventEventTypeMask) -> isize {
-        let _ = mask;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.takeIntValueFrom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeIntValueFrom(_:)"))]
-    pub fn take_int_value_from(&self, sender: Option<&NsObject>) {
+    /// `AppKit.NSCollectionView.toggleSectionCollapse(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleSectionCollapse(_:)"))]
+    pub fn toggle_section_collapse(&self, sender: &NsObject) {
         let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.takeFloatValueFrom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeFloatValueFrom(_:)"))]
-    pub fn take_float_value_from(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.takeDoubleValueFrom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeDoubleValueFrom(_:)"))]
-    pub fn take_double_value_from(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.takeStringValueFrom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeStringValueFrom(_:)"))]
-    pub fn take_string_value_from(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.takeObjectValueFrom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeObjectValueFrom(_:)"))]
-    pub fn take_object_value_from(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.takeIntegerValueFrom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeIntegerValueFrom(_:)"))]
-    pub fn take_integer_value_from(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.performClick(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClick(_:)"))]
-    pub fn perform_click(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
-    pub fn font(&self) -> Option<NsFont> {
         match self.absent {}
     }
 }

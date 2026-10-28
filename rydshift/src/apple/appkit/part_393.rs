@@ -3,219 +3,216 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindow {
-    /// `AppKit.NSWindow.setFrame(_:display:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFrame(_:display:)"))]
-    pub fn set_frame_display(&self, frame_rect: CgRect, flag: bool) {
-        let _ = (frame_rect, flag);
+impl NsText {
+    /// `AppKit.NSText.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsText {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSText.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsText> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSText.string`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "string"))]
+    pub fn string(&self) -> String {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setContentSize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setContentSize(_:)"))]
-    pub fn set_content_size(&self, size: CgSize) {
-        let _ = size;
+    /// Sets `AppKit.NSText.string`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "string", set))]
+    pub fn set_string(&self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setFrameOrigin(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFrameOrigin(_:)"))]
-    pub fn set_frame_origin(&self, point: CgPoint) {
-        let _ = point;
+    /// `AppKit.NSText.replaceCharacters(in:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replaceCharacters(in:with:)"))]
+    pub fn replace_characters_in_with(&self, range: NsRange, string: &str) {
+        let _ = (range, string);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.setFrameTopLeftPoint(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFrameTopLeftPoint(_:)"))]
-    pub fn set_frame_top_left_point(&self, point: CgPoint) {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.cascadeTopLeft(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cascadeTopLeft(from:)"))]
-    pub fn cascade_top_left(&self, top_left_point: CgPoint) -> CgPoint {
-        let _ = top_left_point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.cascadingReferenceFrame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cascadingReferenceFrame"))]
-    pub fn cascading_reference_frame(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
-    pub fn frame(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.animationResizeTime(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animationResizeTime(_:)"))]
-    pub fn animation_resize_time(&self, new_frame: CgRect) -> f64 {
-        let _ = new_frame;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setFrame(_:display:animate:)`.
+    /// `AppKit.NSText.replaceCharacters(in:withRTF:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setFrame(_:display:animate:)")
+        rydshift_tool::apple(method = "replaceCharacters(in:withRTF:)")
     )]
-    pub fn set_frame_display_animate(
-        &self,
-        frame_rect: CgRect,
-        display_flag: bool,
-        animate_flag: bool,
-    ) {
-        let _ = (frame_rect, display_flag, animate_flag);
+    pub fn replace_characters_in_with_rtf(&self, range: NsRange, rtf_data: &[u8]) {
+        let _ = (range, rtf_data);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.inLiveResize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inLiveResize"))]
-    pub fn in_live_resize(&self) -> bool {
+    /// `AppKit.NSText.replaceCharacters(in:withRTFD:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "replaceCharacters(in:withRTFD:)")
+    )]
+    pub fn replace_characters_in_with_rtfd(&self, range: NsRange, rtfd_data: &[u8]) {
+        let _ = (range, rtfd_data);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.rtf(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rtf(from:)"))]
+    pub fn rtf(&self, range: NsRange) -> Option<Vec<u8>> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.rtfd(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rtfd(from:)"))]
+    pub fn rtfd(&self, range: NsRange) -> Option<Vec<u8>> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.writeRTFD(toFile:atomically:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "writeRTFD(toFile:atomically:)")
+    )]
+    pub fn write_rtfd(&self, path: &str, flag: bool) -> bool {
+        let _ = (path, flag);
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.resizeIncrements`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizeIncrements"))]
-    pub fn resize_increments(&self) -> CgSize {
+impl NsText {
+    /// `AppKit.NSText.readRTFD(fromFile:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "readRTFD(fromFile:)"))]
+    pub fn read_rtfd(&self, path: &str) -> bool {
+        let _ = path;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.resizeIncrements`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizeIncrements", set))]
-    pub fn set_resize_increments(&self, value: CgSize) {
+    /// `AppKit.NSText.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
+    pub fn is_editable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSText.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
+    pub fn set_is_editable(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.aspectRatio`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "aspectRatio"))]
-    pub fn aspect_ratio(&self) -> CgSize {
+    /// `AppKit.NSText.isSelectable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable"))]
+    pub fn is_selectable(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.aspectRatio`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "aspectRatio", set))]
-    pub fn set_aspect_ratio(&self, value: CgSize) {
+    /// Sets `AppKit.NSText.isSelectable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable", set))]
+    pub fn set_is_selectable(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.contentResizeIncrements`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentResizeIncrements"))]
-    pub fn content_resize_increments(&self) -> CgSize {
+    /// `AppKit.NSText.isRichText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRichText"))]
+    pub fn is_rich_text(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.contentResizeIncrements`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "contentResizeIncrements", set)
-    )]
-    pub fn set_content_resize_increments(&self, value: CgSize) {
+    /// Sets `AppKit.NSText.isRichText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRichText", set))]
+    pub fn set_is_rich_text(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.contentAspectRatio`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentAspectRatio"))]
-    pub fn content_aspect_ratio(&self) -> CgSize {
+    /// `AppKit.NSText.importsGraphics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "importsGraphics"))]
+    pub fn imports_graphics(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.contentAspectRatio`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentAspectRatio", set))]
-    pub fn set_content_aspect_ratio(&self, value: CgSize) {
+    /// Sets `AppKit.NSText.importsGraphics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "importsGraphics", set))]
+    pub fn set_imports_graphics(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.viewsNeedDisplay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewsNeedDisplay"))]
-    pub fn views_need_display(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.viewsNeedDisplay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewsNeedDisplay", set))]
-    pub fn set_views_need_display(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSText.isFieldEditor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFieldEditor"))]
+    pub fn is_field_editor(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.displayIfNeeded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayIfNeeded()"))]
-    pub fn display_if_needed(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.display()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "display()"))]
-    pub fn display(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.preservesContentDuringLiveResize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preservesContentDuringLiveResize")
-    )]
-    pub fn preserves_content_during_live_resize(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.preservesContentDuringLiveResize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preservesContentDuringLiveResize", set)
-    )]
-    pub fn set_preserves_content_during_live_resize(&self, value: bool) {
+impl NsText {
+    /// Sets `AppKit.NSText.isFieldEditor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFieldEditor", set))]
+    pub fn set_is_field_editor(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.update()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update()"))]
-    pub fn update(&self) {
+    /// `AppKit.NSText.usesFontPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontPanel"))]
+    pub fn uses_font_panel(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.makeFirstResponder(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeFirstResponder(_:)"))]
-    pub fn make_first_responder(&self, responder: Option<&NsResponder>) -> bool {
-        let _ = responder;
+    /// Sets `AppKit.NSText.usesFontPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontPanel", set))]
+    pub fn set_uses_font_panel(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.firstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstResponder"))]
-    pub fn first_responder(&self) -> Option<NsResponder> {
+    /// `AppKit.NSText.drawsBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
+    pub fn draws_background(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.resizeFlags`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizeFlags"))]
-    pub fn resize_flags(&self) -> NsEventModifierFlags {
+    /// Sets `AppKit.NSText.drawsBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
+    pub fn set_draws_background(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.close()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
-    pub fn close(&self) {
+    /// `AppKit.NSText.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<NsColor> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isReleasedWhenClosed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReleasedWhenClosed"))]
-    pub fn is_released_when_closed(&self) -> bool {
+    /// Sets `AppKit.NSText.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: Option<&NsColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.isRulerVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRulerVisible"))]
+    pub fn is_ruler_visible(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.selectedRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRange"))]
+    pub fn selected_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSText.selectedRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRange", set))]
+    pub fn set_selected_range(&self, value: NsRange) {
+        let _ = value;
         match self.absent {}
     }
 }

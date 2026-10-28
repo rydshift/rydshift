@@ -1,0 +1,209 @@
+// UIKit, the interface of iOS and Mac Catalyst.
+//
+// Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
+// `pixi run generate:apple` writes it again; never edit it.
+
+/// `UIKit.UITextItem.MenuConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITextItem.MenuConfiguration", main_actor)
+)]
+pub struct UiTextItemMenuConfiguration {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextItemMenuConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTextItemMenuConfiguration {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UITextItem.MenuConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextItemMenuConfiguration> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextItemMenuConfiguration) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UITextLayoutDirection`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UITextLayoutDirection"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiTextLayoutDirection {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "right"))]
+    Right,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "left"))]
+    Left,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "up"))]
+    Up,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "down"))]
+    Down,
+}
+
+/// `UIKit.UITextLoupeSession`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITextLoupeSession", main_actor)
+)]
+pub struct UiTextLoupeSession {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextLoupeSession {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTextLoupeSession {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UITextLoupeSession`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextLoupeSession> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextLoupeSession) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTextLoupeSession {
+    /// `UIKit.UITextLoupeSession.begin(at:fromSelectionWidgetView:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "begin(at:fromSelectionWidgetView:in:)")
+    )]
+    pub fn begin(
+        main: MainThread,
+        point: CgPoint,
+        selection_widget: Option<&UiView>,
+        interaction_view: &UiView,
+    ) -> Option<UiTextLoupeSession> {
+        let _ = (point, selection_widget, interaction_view);
+        main.never()
+    }
+
+    /// `UIKit.UITextLoupeSession.move(to:withCaretRect:trackingCaret:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "move(to:withCaretRect:trackingCaret:)")
+    )]
+    pub fn move_(&self, point: CgPoint, caret_rect: CgRect, tracks_caret: bool) {
+        let _ = (point, caret_rect, tracks_caret);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextLoupeSession.invalidate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidate()"))]
+    pub fn invalidate(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextLoupeSession.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextLoupeSession {
+        main.never()
+    }
+}
+
+/// `UIKit.UITextMathExpressionCompletionType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UITextMathExpressionCompletionType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiTextMathExpressionCompletionType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
+    Default,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "no"))]
+    No,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "yes"))]
+    Yes,
+}
+
+/// `UIKit.UITextPlaceholder`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITextPlaceholder", main_actor)
+)]
+pub struct UiTextPlaceholder {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextPlaceholder {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTextPlaceholder {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UITextPlaceholder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextPlaceholder> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextPlaceholder) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTextPlaceholder {
+    /// `UIKit.UITextPlaceholder.rects`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rects"))]
+    pub fn rects(&self) -> Vec<UiTextSelectionRect> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextPlaceholder.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextPlaceholder {
+        main.never()
+    }
+}

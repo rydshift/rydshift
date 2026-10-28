@@ -3,229 +3,218 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsColor {
-    /// `AppKit.NSColor.linearExposure`.
+impl NsCell {
+    /// `AppKit.NSCell.accessibilityRowIndexRange()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "linearExposure", available = "macOS 26.0")
+        rydshift_tool::apple(method = "accessibilityRowIndexRange()")
     )]
-    pub fn linear_exposure(&self, since: SinceMacos26_0) -> f64 {
-        let _ = since;
+    pub fn accessibility_row_index_range(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// `AppKit.NSColor.init(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(from:)"))]
-    pub fn with_from(platform: Platform, paste_board: &NsPasteboard) -> Option<NsColor> {
-        let _ = paste_board;
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.write(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(to:)"))]
-    pub fn write(&self, paste_board: &NsPasteboard) {
-        let _ = paste_board;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColor.drawSwatch(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawSwatch(in:)"))]
-    pub fn draw_swatch(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColor.init(cgColor:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgColor:)"))]
-    pub fn with_cg_color(platform: Platform, cg_color: &CgColor) -> Option<NsColor> {
-        let _ = cg_color;
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.cgColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgColor"))]
-    pub fn cg_color(&self) -> CgColor {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColor.init(pasteboardPropertyList:ofType:)`.
+    /// `AppKit.NSCell.setAccessibilityRowIndexRange(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)")
+        rydshift_tool::apple(method = "setAccessibilityRowIndexRange(_:)")
     )]
-    pub fn with_pasteboard_property_list_of_type(
-        platform: Platform,
-        property_list: &NsObject,
-        type_: &NsPasteboardPasteboardType,
-    ) -> Option<NsColor> {
-        let _ = (property_list, type_);
-        platform.never()
+    pub fn set_accessibility_row_index_range(&self, accessibility_row_index_range: NsRange) {
+        let _ = accessibility_row_index_range;
+        match self.absent {}
     }
 
-    /// `AppKit.NSColor.systemColorsDidChangeNotification`.
+    /// `AppKit.NSCell.accessibilityColumnIndexRange()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "systemColorsDidChangeNotification")
+        rydshift_tool::apple(method = "accessibilityColumnIndexRange()")
     )]
-    pub fn system_colors_did_change_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSColor.ColorType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSColor.ColorType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsColorColorType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "componentBased"))]
-    ComponentBased,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pattern"))]
-    Pattern,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "catalog"))]
-    Catalog,
-}
-
-/// `AppKit.NSColorList`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSColorList"))]
-pub struct NsColorList {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsColorList {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsColorList {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    pub fn accessibility_column_index_range(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSColorList`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsColorList> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsColorList) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsColorList {
-    /// `AppKit.NSColorList.availableColorLists`.
+    /// `AppKit.NSCell.setAccessibilityColumnIndexRange(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "availableColorLists")
+        rydshift_tool::apple(method = "setAccessibilityColumnIndexRange(_:)")
     )]
-    pub fn available_color_lists(platform: Platform) -> Vec<NsColorList> {
-        platform.never()
-    }
-
-    /// `AppKit.NSColorList.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
-    pub fn is_editable(&self) -> bool {
+    pub fn set_accessibility_column_index_range(&self, accessibility_column_index_range: NsRange) {
+        let _ = accessibility_column_index_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSColorList.write(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(to:)", throws))]
-    pub fn write(&self, url: Option<&Url>) -> Result<(), Error> {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColorList.removeFile()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeFile()"))]
-    pub fn remove_file(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSColorList.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsColorList> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSColorList.didChangeNotification`.
+    /// `AppKit.NSCell.accessibilityInsertionPointLineNumber()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didChangeNotification")
+        rydshift_tool::apple(method = "accessibilityInsertionPointLineNumber()")
     )]
-    pub fn did_change_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn accessibility_insertion_point_line_number(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `AppKit.NSColorList.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsColorList {
-        platform.never()
+    /// `AppKit.NSCell.setAccessibilityInsertionPointLineNumber(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityInsertionPointLineNumber(_:)")
+    )]
+    pub fn set_accessibility_insertion_point_line_number(
+        &self,
+        accessibility_insertion_point_line_number: isize,
+    ) {
+        let _ = accessibility_insertion_point_line_number;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSColorPanel`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSColorPanel", main_actor)
-)]
-pub struct NsColorPanel {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
+    /// `AppKit.NSCell.accessibilitySharedCharacterRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySharedCharacterRange()")
+    )]
+    pub fn accessibility_shared_character_range(&self) -> NsRange {
+        match self.absent {}
+    }
 
-impl Clone for NsColorPanel {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `AppKit.NSCell.setAccessibilitySharedCharacterRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySharedCharacterRange(_:)")
+    )]
+    pub fn set_accessibility_shared_character_range(
+        &self,
+        accessibility_shared_character_range: NsRange,
+    ) {
+        let _ = accessibility_shared_character_range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilitySharedTextUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySharedTextUIElements(_:)")
+    )]
+    pub fn set_accessibility_shared_text_ui_elements(
+        &self,
+        accessibility_shared_text_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_shared_text_ui_elements;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.accessibilityVisibleCharacterRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityVisibleCharacterRange()")
+    )]
+    pub fn accessibility_visible_character_range(&self) -> NsRange {
         match self.absent {}
     }
 }
 
-impl NsColorPanel {
-    /// The value as a `AppKit.NSPanel`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_panel(&self) -> NsPanel {
+impl NsCell {
+    /// `AppKit.NSCell.setAccessibilityVisibleCharacterRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleCharacterRange(_:)")
+    )]
+    pub fn set_accessibility_visible_character_range(
+        &self,
+        accessibility_visible_character_range: NsRange,
+    ) {
+        let _ = accessibility_visible_character_range;
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSWindow`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_window(&self) -> NsWindow {
+    /// `AppKit.NSCell.accessibilityNumberOfCharacters()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityNumberOfCharacters()")
+    )]
+    pub fn accessibility_number_of_characters(&self) -> isize {
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+    /// `AppKit.NSCell.setAccessibilityNumberOfCharacters(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityNumberOfCharacters(_:)")
+    )]
+    pub fn set_accessibility_number_of_characters(
+        &self,
+        accessibility_number_of_characters: isize,
+    ) {
+        let _ = accessibility_number_of_characters;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSCell.accessibilitySelectedText()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilitySelectedText()"))]
+    pub fn accessibility_selected_text(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSColorPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsColorPanel> {
-        let _ = object;
-        None
+    /// `AppKit.NSCell.setAccessibilitySelectedText(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedText(_:)")
+    )]
+    pub fn set_accessibility_selected_text(&self, accessibility_selected_text: Option<&str>) {
+        let _ = accessibility_selected_text;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsColorPanel) -> bool {
-        let _ = other;
+    /// `AppKit.NSCell.accessibilitySelectedTextRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySelectedTextRange()")
+    )]
+    pub fn accessibility_selected_text_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilitySelectedTextRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedTextRange(_:)")
+    )]
+    pub fn set_accessibility_selected_text_range(
+        &self,
+        accessibility_selected_text_range: NsRange,
+    ) {
+        let _ = accessibility_selected_text_range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.accessibilitySelectedTextRanges()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySelectedTextRanges()")
+    )]
+    pub fn accessibility_selected_text_ranges(&self) -> Option<Vec<NsValue>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilitySelectedTextRanges(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedTextRanges(_:)")
+    )]
+    pub fn set_accessibility_selected_text_ranges(
+        &self,
+        accessibility_selected_text_ranges: Option<&[&NsValue]>,
+    ) {
+        let _ = accessibility_selected_text_ranges;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityToolbarButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityToolbarButton(_:)")
+    )]
+    pub fn set_accessibility_toolbar_button(
+        &self,
+        accessibility_toolbar_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_toolbar_button;
         match self.absent {}
     }
 }

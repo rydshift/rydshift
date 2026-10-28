@@ -3,89 +3,104 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMutableDictionary {
-    /// `Foundation.NSMutableDictionary.removeObject(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeObject(forKey:)"))]
-    pub fn remove_object(&self, a_key: &NsObject) {
-        let _ = a_key;
+impl NsMutableAttributedString {
+    /// `Foundation.NSMutableAttributedString.endEditing()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endEditing()"))]
+    pub fn end_editing(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableDictionary.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsMutableDictionary {
+    /// `Foundation.NSMutableAttributedString.init(contentsOf:options:baseURL:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentsOf:options:baseURL:)", throws)
+    )]
+    pub fn with_contents_of_options_base_url(
+        platform: Platform,
+        url: &Url,
+        options: &AttributedStringMarkdownParsingOptions,
+        base_url: Option<&Url>,
+    ) -> Result<NsMutableAttributedString, Error> {
+        let _ = (url, options, base_url);
         platform.never()
     }
 
-    /// `Foundation.NSMutableDictionary.init(capacity:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(capacity:)"))]
-    pub fn with_capacity(platform: Platform, num_items: isize) -> NsMutableDictionary {
-        let _ = num_items;
+    /// `Foundation.NSMutableAttributedString.init(markdown:options:baseURL:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(markdown:options:baseURL:)", throws)
+    )]
+    pub fn with_markdown_options_base_url(
+        platform: Platform,
+        markdown: &[u8],
+        options: &AttributedStringMarkdownParsingOptions,
+        base_url: Option<&Url>,
+    ) -> Result<NsMutableAttributedString, Error> {
+        let _ = (markdown, options, base_url);
         platform.never()
     }
 
-    /// `Foundation.NSMutableDictionary.init(coder:)`.
+    /// `Foundation.NSMutableAttributedString.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new_attributed_string(
+        platform: Platform,
+        attr_str: &AttributedString,
+    ) -> NsMutableAttributedString {
+        let _ = attr_str;
+        platform.never()
+    }
+
+    /// `Foundation.NSMutableAttributedString.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsMutableDictionary> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsMutableAttributedString> {
         let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.NSMutableDictionary.removeAllObjects()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllObjects()"))]
-    pub fn remove_all_objects(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableDictionary.removeObjects(forKeys:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeObjects(forKeys:)"))]
-    pub fn remove_objects(&self, key_array: &[&NsObject]) {
-        let _ = key_array;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableDictionary.init(sharedKeySet:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(sharedKeySet:)"))]
-    pub fn with_shared_key_set(platform: Platform, keyset: &NsObject) -> NsMutableDictionary {
-        let _ = keyset;
+    /// `Foundation.NSMutableAttributedString.init(string:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
+    pub fn with_string(platform: Platform, str: &str) -> NsMutableAttributedString {
+        let _ = str;
         platform.never()
     }
 
-    /// `Foundation.NSMutableDictionary.setValue(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setValue(_:forKey:)"))]
-    pub fn set_value(&self, value: Option<&NsObject>, key: &str) {
-        let _ = (value, key);
-        match self.absent {}
+    /// `Foundation.NSMutableAttributedString.init(attributedString:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(attributedString:)"))]
+    pub fn with_attributed_string(
+        platform: Platform,
+        attr_str: &NsAttributedString,
+    ) -> NsMutableAttributedString {
+        let _ = attr_str;
+        platform.never()
     }
 
-    /// `Foundation.NSMutableDictionary.init(dictionary:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(dictionary:)"))]
-    pub fn with_dictionary(
-        platform: Platform,
-        other_dictionary: &NsDictionary,
-    ) -> NsMutableDictionary {
-        let _ = other_dictionary;
+    /// `Foundation.NSMutableAttributedString.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsMutableAttributedString {
         platform.never()
     }
 }
 
-/// `Foundation.NSMutableIndexSet`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSMutableIndexSet"))]
-pub struct NsMutableIndexSet {
+/// `Foundation.NSMutableCharacterSet`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.NSMutableCharacterSet")
+)]
+pub struct NsMutableCharacterSet {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsMutableIndexSet {
+impl Clone for NsMutableCharacterSet {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsMutableIndexSet {
-    /// The value as a `Foundation.NSIndexSet`, a class it descends from.
+impl NsMutableCharacterSet {
+    /// The value as a `Foundation.NSCharacterSet`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_index_set(&self) -> NsIndexSet {
+    pub fn as_ns_character_set(&self) -> NsCharacterSet {
         match self.absent {}
     }
 
@@ -95,113 +110,88 @@ impl NsMutableIndexSet {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSMutableIndexSet`.
+    /// The value, where `object` is a `Foundation.NSMutableCharacterSet`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsMutableIndexSet> {
+    pub fn downcast(object: &NsObject) -> Option<NsMutableCharacterSet> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsMutableIndexSet) -> bool {
+    pub fn identical(&self, other: &NsMutableCharacterSet) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsMutableIndexSet {
-    /// `Foundation.NSMutableIndexSet.add(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "add(_:)"))]
-    pub fn add_index_set(&self, index_set: &IndexSet) {
-        let _ = index_set;
+impl NsMutableCharacterSet {
+    /// `Foundation.NSMutableCharacterSet.addCharacters(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addCharacters(in:)"))]
+    pub fn add_characters_in_ns_range(&self, a_range: NsRange) {
+        let _ = a_range;
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableIndexSet.remove(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
-    pub fn remove_index_set(&self, index_set: &IndexSet) {
-        let _ = index_set;
+    /// `Foundation.NSMutableCharacterSet.removeCharacters(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeCharacters(in:)"))]
+    pub fn remove_characters_in_ns_range(&self, a_range: NsRange) {
+        let _ = a_range;
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableIndexSet.removeAllIndexes()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllIndexes()"))]
-    pub fn remove_all_indexes(&self) {
+    /// `Foundation.NSMutableCharacterSet.addCharacters(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addCharacters(in:)"))]
+    pub fn add_characters_in_str(&self, a_string: &str) {
+        let _ = a_string;
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableIndexSet.add(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "add(_:)"))]
-    pub fn add_isize(&self, value: isize) {
-        let _ = value;
+    /// `Foundation.NSMutableCharacterSet.removeCharacters(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeCharacters(in:)"))]
+    pub fn remove_characters_in_str(&self, a_string: &str) {
+        let _ = a_string;
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableIndexSet.remove(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
-    pub fn remove_isize(&self, value: isize) {
-        let _ = value;
+    /// `Foundation.NSMutableCharacterSet.formUnion(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formUnion(with:)"))]
+    pub fn form_union(&self, other_set: &CharacterSet) {
+        let _ = other_set;
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableIndexSet.add(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "add(in:)"))]
-    pub fn add_in(&self, range: NsRange) {
-        let _ = range;
+    /// `Foundation.NSMutableCharacterSet.formIntersection(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formIntersection(with:)"))]
+    pub fn form_intersection(&self, other_set: &CharacterSet) {
+        let _ = other_set;
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableIndexSet.remove(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(in:)"))]
-    pub fn remove_in(&self, range: NsRange) {
-        let _ = range;
+    /// `Foundation.NSMutableCharacterSet.invert()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invert()"))]
+    pub fn invert(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableIndexSet.shiftIndexesStarting(at:by:)`.
+    /// `Foundation.NSMutableCharacterSet.control()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "control()"))]
+    pub fn control(platform: Platform) -> NsMutableCharacterSet {
+        platform.never()
+    }
+
+    /// `Foundation.NSMutableCharacterSet.whitespace()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "whitespace()"))]
+    pub fn whitespace(platform: Platform) -> NsMutableCharacterSet {
+        platform.never()
+    }
+
+    /// `Foundation.NSMutableCharacterSet.whitespaceAndNewline()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "shiftIndexesStarting(at:by:)")
+        rydshift_tool::apple(static_method = "whitespaceAndNewline()")
     )]
-    pub fn shift_indexes_starting(&self, index: isize, delta: isize) {
-        let _ = (index, delta);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableIndexSet.init(indexesIn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(indexesIn:)"))]
-    pub fn with_indexes_in(platform: Platform, range: NsRange) -> NsMutableIndexSet {
-        let _ = range;
-        platform.never()
-    }
-
-    /// `Foundation.NSMutableIndexSet.init(indexSet:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(indexSet:)"))]
-    pub fn with_index_set(platform: Platform, index_set: &IndexSet) -> NsMutableIndexSet {
-        let _ = index_set;
-        platform.never()
-    }
-}
-
-impl NsMutableIndexSet {
-    /// `Foundation.NSMutableIndexSet.init(index:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(index:)"))]
-    pub fn with_index(platform: Platform, value: isize) -> NsMutableIndexSet {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSMutableIndexSet.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsMutableIndexSet> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSMutableIndexSet.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsMutableIndexSet {
+    pub fn whitespace_and_newline(platform: Platform) -> NsMutableCharacterSet {
         platform.never()
     }
 }

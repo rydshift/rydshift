@@ -3,249 +3,243 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsBezierPath {
-    /// `AppKit.NSBezierPath.defaultMiterLimit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultMiterLimit"))]
-    pub fn default_miter_limit(platform: Platform) -> f64 {
-        platform.never()
+impl NsApplication {
+    /// `AppKit.NSApplication.accessibilityString(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
+    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
+        let _ = range;
+        match self.absent {}
     }
 
-    /// Sets `AppKit.NSBezierPath.defaultMiterLimit`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultMiterLimit", set)
-    )]
-    pub fn set_default_miter_limit(platform: Platform, value: f64) {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `AppKit.NSBezierPath.defaultFlatness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultFlatness"))]
-    pub fn default_flatness(platform: Platform) -> f64 {
-        platform.never()
-    }
-
-    /// Sets `AppKit.NSBezierPath.defaultFlatness`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultFlatness", set)
-    )]
-    pub fn set_default_flatness(platform: Platform, value: f64) {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `AppKit.NSBezierPath.defaultWindingRule`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultWindingRule"))]
-    pub fn default_winding_rule(platform: Platform) -> NsBezierPathWindingRule {
-        platform.never()
-    }
-
-    /// Sets `AppKit.NSBezierPath.defaultWindingRule`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultWindingRule", set)
-    )]
-    pub fn set_default_winding_rule(platform: Platform, value: NsBezierPathWindingRule) {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `AppKit.NSBezierPath.defaultLineCapStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultLineCapStyle")
-    )]
-    pub fn default_line_cap_style(platform: Platform) -> NsBezierPathLineCapStyle {
-        platform.never()
-    }
-
-    /// Sets `AppKit.NSBezierPath.defaultLineCapStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultLineCapStyle", set)
-    )]
-    pub fn set_default_line_cap_style(platform: Platform, value: NsBezierPathLineCapStyle) {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `AppKit.NSBezierPath.defaultLineJoinStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultLineJoinStyle")
-    )]
-    pub fn default_line_join_style(platform: Platform) -> NsBezierPathLineJoinStyle {
-        platform.never()
-    }
-
-    /// Sets `AppKit.NSBezierPath.defaultLineJoinStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultLineJoinStyle", set)
-    )]
-    pub fn set_default_line_join_style(platform: Platform, value: NsBezierPathLineJoinStyle) {
-        let _ = value;
-        platform.never()
-    }
-}
-
-impl NsBezierPath {
-    /// `AppKit.NSBezierPath.defaultLineWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultLineWidth"))]
-    pub fn default_line_width(platform: Platform) -> f64 {
-        platform.never()
-    }
-
-    /// Sets `AppKit.NSBezierPath.defaultLineWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultLineWidth", set)
-    )]
-    pub fn set_default_line_width(platform: Platform, value: f64) {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `AppKit.NSBezierPath.move(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "move(to:)"))]
-    pub fn move_(&self, point: CgPoint) {
+    /// `AppKit.NSApplication.accessibilityRange(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRange(for:)"))]
+    pub fn accessibility_range_for(&self, point: CgPoint) -> NsRange {
         let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSBezierPath.line(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "line(to:)"))]
-    pub fn line(&self, point: CgPoint) {
-        let _ = point;
+    /// `AppKit.NSApplication.accessibilityFrame(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
+    pub fn accessibility_frame_for(&self, range: NsRange) -> CgRect {
+        let _ = range;
         match self.absent {}
     }
 
-    /// `AppKit.NSBezierPath.curve(to:controlPoint1:controlPoint2:)`.
+    /// `AppKit.NSApplication.accessibilityRTF(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRTF(for:)"))]
+    pub fn accessibility_rtf(&self, range: NsRange) -> Option<Vec<u8>> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.accessibilityStyleRange(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "curve(to:controlPoint1:controlPoint2:)")
+        rydshift_tool::apple(method = "accessibilityStyleRange(for:)")
     )]
-    pub fn curve_to_control_point1_control_point2(
-        &self,
-        end_point: CgPoint,
-        control_point_1: CgPoint,
-        control_point_2: CgPoint,
-    ) {
-        let _ = (end_point, control_point_1, control_point_2);
+    pub fn accessibility_style_range(&self, index: isize) -> NsRange {
+        let _ = index;
         match self.absent {}
     }
 
-    /// `AppKit.NSBezierPath.curve(to:controlPoint:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "curve(to:controlPoint:)"))]
-    pub fn curve_to_control_point(&self, end_point: CgPoint, control_point: CgPoint) {
-        let _ = (end_point, control_point);
+    /// `AppKit.NSApplication.accessibilityLine(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLine(for:)"))]
+    pub fn accessibility_line(&self, index: isize) -> isize {
+        let _ = index;
         match self.absent {}
     }
 
-    /// `AppKit.NSBezierPath.close()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
-    pub fn close(&self) {
+    /// `AppKit.NSApplication.accessibilityPerformCancel()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPerformCancel()")
+    )]
+    pub fn accessibility_perform_cancel(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSBezierPath.removeAllPoints()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllPoints()"))]
-    pub fn remove_all_points(&self) {
+    /// `AppKit.NSApplication.accessibilityPerformConfirm()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPerformConfirm()")
+    )]
+    pub fn accessibility_perform_confirm(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSBezierPath.relativeMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "relativeMove(to:)"))]
-    pub fn relative_move(&self, point: CgPoint) {
-        let _ = point;
+    /// `AppKit.NSApplication.accessibilityPerformDecrement()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPerformDecrement()")
+    )]
+    pub fn accessibility_perform_decrement(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSBezierPath.relativeLine(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "relativeLine(to:)"))]
-    pub fn relative_line(&self, point: CgPoint) {
-        let _ = point;
+    /// `AppKit.NSApplication.accessibilityPerformDelete()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPerformDelete()")
+    )]
+    pub fn accessibility_perform_delete(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsBezierPath {
-    /// `AppKit.NSBezierPath.relativeCurve(to:controlPoint1:controlPoint2:)`.
+impl NsApplication {
+    /// `AppKit.NSApplication.accessibilityPerformIncrement()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "relativeCurve(to:controlPoint1:controlPoint2:)")
+        rydshift_tool::apple(method = "accessibilityPerformIncrement()")
     )]
-    pub fn relative_curve_to_control_point1_control_point2(
+    pub fn accessibility_perform_increment(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.accessibilityPerformPick()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformPick()"))]
+    pub fn accessibility_perform_pick(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.accessibilityPerformPress()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformPress()"))]
+    pub fn accessibility_perform_press(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.accessibilityPerformRaise()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformRaise()"))]
+    pub fn accessibility_perform_raise(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.accessibilityPerformShowAlternateUI()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPerformShowAlternateUI()")
+    )]
+    pub fn accessibility_perform_show_alternate_ui(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.accessibilityPerformShowDefaultUI()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPerformShowDefaultUI()")
+    )]
+    pub fn accessibility_perform_show_default_ui(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.accessibilityPerformShowMenu()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPerformShowMenu()")
+    )]
+    pub fn accessibility_perform_show_menu(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.isAccessibilityElement()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityElement()"))]
+    pub fn is_accessibility_element(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityElement(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityElement(_:)"))]
+    pub fn set_accessibility_element(&self, accessibility_element: bool) {
+        let _ = accessibility_element;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.accessibilityFrame()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame()"))]
+    pub fn accessibility_frame(&self) -> CgRect {
+        match self.absent {}
+    }
+}
+
+impl NsApplication {
+    /// `AppKit.NSApplication.setAccessibilityFrame(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityFrame(_:)"))]
+    pub fn set_accessibility_frame(&self, accessibility_frame: CgRect) {
+        let _ = accessibility_frame;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.isAccessibilityFocused()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityFocused()"))]
+    pub fn is_accessibility_focused(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityFocused(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityFocused(_:)"))]
+    pub fn set_accessibility_focused(&self, accessibility_focused: bool) {
+        let _ = accessibility_focused;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.accessibilityActivationPoint()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityActivationPoint()")
+    )]
+    pub fn accessibility_activation_point(&self) -> CgPoint {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityActivationPoint(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityActivationPoint(_:)")
+    )]
+    pub fn set_accessibility_activation_point(&self, accessibility_activation_point: CgPoint) {
+        let _ = accessibility_activation_point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityTopLevelUIElement(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityTopLevelUIElement(_:)")
+    )]
+    pub fn set_accessibility_top_level_ui_element(
         &self,
-        end_point: CgPoint,
-        control_point_1: CgPoint,
-        control_point_2: CgPoint,
+        accessibility_top_level_ui_element: Option<&NsObject>,
     ) {
-        let _ = (end_point, control_point_1, control_point_2);
+        let _ = accessibility_top_level_ui_element;
         match self.absent {}
     }
 
-    /// `AppKit.NSBezierPath.relativeCurve(to:controlPoint:)`.
+    /// `AppKit.NSApplication.accessibilityURL()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityURL()"))]
+    pub fn accessibility_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityURL(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityURL(_:)"))]
+    pub fn set_accessibility_url(&self, accessibility_url: Option<&Url>) {
+        let _ = accessibility_url;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityValue(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityValue(_:)"))]
+    pub fn set_accessibility_value(&self, accessibility_value: Option<&NsObject>) {
+        let _ = accessibility_value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.accessibilityValueDescription()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "relativeCurve(to:controlPoint:)")
+        rydshift_tool::apple(method = "accessibilityValueDescription()")
     )]
-    pub fn relative_curve_to_control_point(&self, end_point: CgPoint, control_point: CgPoint) {
-        let _ = (end_point, control_point);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBezierPath.lineWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineWidth"))]
-    pub fn line_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSBezierPath.lineWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineWidth", set))]
-    pub fn set_line_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBezierPath.lineCapStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineCapStyle"))]
-    pub fn line_cap_style(&self) -> NsBezierPathLineCapStyle {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSBezierPath.lineCapStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineCapStyle", set))]
-    pub fn set_line_cap_style(&self, value: NsBezierPathLineCapStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBezierPath.lineJoinStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineJoinStyle"))]
-    pub fn line_join_style(&self) -> NsBezierPathLineJoinStyle {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSBezierPath.lineJoinStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineJoinStyle", set))]
-    pub fn set_line_join_style(&self, value: NsBezierPathLineJoinStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBezierPath.windingRule`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windingRule"))]
-    pub fn winding_rule(&self) -> NsBezierPathWindingRule {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSBezierPath.windingRule`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windingRule", set))]
-    pub fn set_winding_rule(&self, value: NsBezierPathWindingRule) {
-        let _ = value;
+    pub fn accessibility_value_description(&self) -> Option<String> {
         match self.absent {}
     }
 }

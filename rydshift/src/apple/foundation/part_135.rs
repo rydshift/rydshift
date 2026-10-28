@@ -3,220 +3,203 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsDateInterval {
-    /// `Foundation.NSDateInterval.startDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startDate"))]
-    pub fn start_date(&self) -> Date {
+impl NsDateComponents {
+    /// `Foundation.NSDateComponents.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
+    pub fn calendar(&self) -> Option<Calendar> {
         match self.absent {}
     }
 
-    /// `Foundation.NSDateInterval.endDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endDate"))]
-    pub fn end_date(&self) -> Date {
+    /// Sets `Foundation.NSDateComponents.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
+    pub fn set_calendar(&self, value: Option<&Calendar>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSDateInterval.duration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration"))]
-    pub fn duration(&self) -> f64 {
+    /// `Foundation.NSDateComponents.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
+    pub fn time_zone(&self) -> Option<TimeZone> {
         match self.absent {}
     }
 
-    /// `Foundation.NSDateInterval.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsDateInterval {
-        platform.never()
-    }
-
-    /// `Foundation.NSDateInterval.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> NsDateInterval {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSDateInterval.init(start:duration:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(start:duration:)"))]
-    pub fn with_start_duration(
-        platform: Platform,
-        start_date: &Date,
-        duration: f64,
-    ) -> NsDateInterval {
-        let _ = (start_date, duration);
-        platform.never()
-    }
-
-    /// `Foundation.NSDateInterval.init(start:end:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(start:end:)"))]
-    pub fn with_start_end(
-        platform: Platform,
-        start_date: &Date,
-        end_date: &Date,
-    ) -> NsDateInterval {
-        let _ = (start_date, end_date);
-        platform.never()
-    }
-
-    /// `Foundation.NSDateInterval.compare(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:)"))]
-    pub fn compare(&self, date_interval: &DateInterval) -> ComparisonResult {
-        let _ = date_interval;
+    /// Sets `Foundation.NSDateComponents.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone", set))]
+    pub fn set_time_zone(&self, value: Option<&TimeZone>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSDateInterval.isEqual(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
-    pub fn is_equal(&self, date_interval: &DateInterval) -> bool {
-        let _ = date_interval;
+    /// `Foundation.NSDateComponents.era`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "era"))]
+    pub fn era(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.NSDateInterval.intersects(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersects(_:)"))]
-    pub fn intersects(&self, date_interval: &DateInterval) -> bool {
-        let _ = date_interval;
+    /// Sets `Foundation.NSDateComponents.era`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "era", set))]
+    pub fn set_era(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDateComponents.year`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "year"))]
+    pub fn year(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSDateComponents.year`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "year", set))]
+    pub fn set_year(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDateComponents.month`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "month"))]
+    pub fn month(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSDateComponents.month`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "month", set))]
+    pub fn set_month(&self, value: isize) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsDateInterval {
-    /// `Foundation.NSDateInterval.intersection(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersection(with:)"))]
-    pub fn intersection(&self, date_interval: &DateInterval) -> Option<DateInterval> {
-        let _ = date_interval;
+impl NsDateComponents {
+    /// `Foundation.NSDateComponents.day`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "day"))]
+    pub fn day(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.NSDateInterval.contains(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
-    pub fn contains(&self, date: &Date) -> bool {
-        let _ = date;
+    /// Sets `Foundation.NSDateComponents.day`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "day", set))]
+    pub fn set_day(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDateComponents.hour`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hour"))]
+    pub fn hour(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSDateComponents.hour`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hour", set))]
+    pub fn set_hour(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDateComponents.minute`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minute"))]
+    pub fn minute(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSDateComponents.minute`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minute", set))]
+    pub fn set_minute(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDateComponents.second`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "second"))]
+    pub fn second(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSDateComponents.second`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "second", set))]
+    pub fn set_second(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDateComponents.nanosecond`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nanosecond"))]
+    pub fn nanosecond(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSDateComponents.nanosecond`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nanosecond", set))]
+    pub fn set_nanosecond(&self, value: isize) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-/// `Foundation.NSDecimalNumber`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSDecimalNumber"))]
-pub struct NsDecimalNumber {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsDecimalNumber {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsDecimalNumber {
-    /// The value as a `Foundation.NSNumber`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_number(&self) -> NsNumber {
+impl NsDateComponents {
+    /// `Foundation.NSDateComponents.weekday`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekday"))]
+    pub fn weekday(&self) -> isize {
         match self.absent {}
     }
 
-    /// The value as a `Foundation.NSValue`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_value(&self) -> NsValue {
+    /// Sets `Foundation.NSDateComponents.weekday`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekday", set))]
+    pub fn set_weekday(&self, value: isize) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `Foundation.NSDateComponents.weekdayOrdinal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekdayOrdinal"))]
+    pub fn weekday_ordinal(&self) -> isize {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSDecimalNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsDecimalNumber> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsDecimalNumber) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsDecimalNumber {
-    /// `Foundation.NSDecimalNumber.init(mantissa:exponent:isNegative:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(mantissa:exponent:isNegative:)")
-    )]
-    pub fn with_mantissa_exponent_is_negative(
-        platform: Platform,
-        mantissa: u64,
-        exponent: i16,
-        flag: bool,
-    ) -> NsDecimalNumber {
-        let _ = (mantissa, exponent, flag);
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.init(decimal:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(decimal:)"))]
-    pub fn with_decimal(platform: Platform, dcm: &Decimal) -> NsDecimalNumber {
-        let _ = dcm;
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.init(string:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
-    pub fn with_string(platform: Platform, number_value: Option<&str>) -> NsDecimalNumber {
-        let _ = number_value;
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.init(string:locale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:locale:)"))]
-    pub fn with_string_locale(
-        platform: Platform,
-        number_value: Option<&str>,
-        locale: Option<&NsObject>,
-    ) -> NsDecimalNumber {
-        let _ = (number_value, locale);
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.description(withLocale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "description(withLocale:)"))]
-    pub fn description(&self, locale: Option<&NsObject>) -> String {
-        let _ = locale;
+    /// Sets `Foundation.NSDateComponents.weekdayOrdinal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekdayOrdinal", set))]
+    pub fn set_weekday_ordinal(&self, value: isize) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSDecimalNumber.decimalValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decimalValue"))]
-    pub fn decimal_value(&self) -> Decimal {
+    /// `Foundation.NSDateComponents.quarter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "quarter"))]
+    pub fn quarter(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.NSDecimalNumber.zero`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zero"))]
-    pub fn zero(platform: Platform) -> NsDecimalNumber {
-        platform.never()
+    /// Sets `Foundation.NSDateComponents.quarter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "quarter", set))]
+    pub fn set_quarter(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.NSDecimalNumber.one`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "one"))]
-    pub fn one(platform: Platform) -> NsDecimalNumber {
-        platform.never()
+    /// `Foundation.NSDateComponents.weekOfMonth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekOfMonth"))]
+    pub fn week_of_month(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `Foundation.NSDecimalNumber.minimum`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "minimum"))]
-    pub fn minimum(platform: Platform) -> NsDecimalNumber {
-        platform.never()
+    /// Sets `Foundation.NSDateComponents.weekOfMonth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekOfMonth", set))]
+    pub fn set_week_of_month(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.NSDecimalNumber.maximum`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "maximum"))]
-    pub fn maximum(platform: Platform) -> NsDecimalNumber {
-        platform.never()
+    /// `Foundation.NSDateComponents.weekOfYear`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekOfYear"))]
+    pub fn week_of_year(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSDateComponents.weekOfYear`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekOfYear", set))]
+    pub fn set_week_of_year(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
     }
 }

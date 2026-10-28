@@ -3,169 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsLayoutManager {
-    /// `AppKit.NSLayoutManager.glyphIndex(for:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "glyphIndex(for:in:)"))]
-    pub fn glyph_index(&self, point: CgPoint, container: &NsTextContainer) -> isize {
-        let _ = (point, container);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.fractionOfDistanceThroughGlyph(for:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fractionOfDistanceThroughGlyph(for:in:)")
-    )]
-    pub fn fraction_of_distance_through_glyph(
+impl NsGestureRecognizer {
+    /// `AppKit.NSGestureRecognizer.shouldBeRequiredToFail(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shouldBeRequiredToFail(by:)"))]
+    pub fn should_be_required_to_fail(
         &self,
-        point: CgPoint,
-        container: &NsTextContainer,
-    ) -> f64 {
-        let _ = (point, container);
+        other_gesture_recognizer: &NsGestureRecognizer,
+    ) -> bool {
+        let _ = other_gesture_recognizer;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.drawBackground(forGlyphRange:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "drawBackground(forGlyphRange:at:)")
-    )]
-    pub fn draw_background(&self, glyphs_to_show: NsRange, origin: CgPoint) {
-        let _ = (glyphs_to_show, origin);
+    /// `AppKit.NSGestureRecognizer.mouseDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDown(with:)"))]
+    pub fn mouse_down(&self, event: &NsEvent) {
+        let _ = event;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.drawGlyphs(forGlyphRange:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "drawGlyphs(forGlyphRange:at:)")
-    )]
-    pub fn draw_glyphs(&self, glyphs_to_show: NsRange, origin: CgPoint) {
-        let _ = (glyphs_to_show, origin);
+    /// `AppKit.NSGestureRecognizer.rightMouseDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDown(with:)"))]
+    pub fn right_mouse_down(&self, event: &NsEvent) {
+        let _ = event;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.drawUnderline(forGlyphRange:underlineType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "drawUnderline(forGlyphRange:underlineType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)"
-        )
-    )]
-    pub fn draw_underline(
-        &self,
-        glyph_range: NsRange,
-        underline_val: &NsUnderlineStyle,
-        baseline_offset: f64,
-        line_rect: CgRect,
-        line_glyph_range: NsRange,
-        container_origin: CgPoint,
-    ) {
-        let _ = (
-            glyph_range,
-            underline_val,
-            baseline_offset,
-            line_rect,
-            line_glyph_range,
-            container_origin,
-        );
+    /// `AppKit.NSGestureRecognizer.otherMouseDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDown(with:)"))]
+    pub fn other_mouse_down(&self, event: &NsEvent) {
+        let _ = event;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.underlineGlyphRange(_:underlineType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "underlineGlyphRange(_:underlineType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)"
-        )
-    )]
-    pub fn underline_glyph_range(
-        &self,
-        glyph_range: NsRange,
-        underline_val: &NsUnderlineStyle,
-        line_rect: CgRect,
-        line_glyph_range: NsRange,
-        container_origin: CgPoint,
-    ) {
-        let _ = (
-            glyph_range,
-            underline_val,
-            line_rect,
-            line_glyph_range,
-            container_origin,
-        );
+    /// `AppKit.NSGestureRecognizer.mouseUp(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseUp(with:)"))]
+    pub fn mouse_up(&self, event: &NsEvent) {
+        let _ = event;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.drawStrikethrough(forGlyphRange:strikethroughType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "drawStrikethrough(forGlyphRange:strikethroughType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)"
-        )
-    )]
-    pub fn draw_strikethrough(
-        &self,
-        glyph_range: NsRange,
-        strikethrough_val: &NsUnderlineStyle,
-        baseline_offset: f64,
-        line_rect: CgRect,
-        line_glyph_range: NsRange,
-        container_origin: CgPoint,
-    ) {
-        let _ = (
-            glyph_range,
-            strikethrough_val,
-            baseline_offset,
-            line_rect,
-            line_glyph_range,
-            container_origin,
-        );
+    /// `AppKit.NSGestureRecognizer.rightMouseUp(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseUp(with:)"))]
+    pub fn right_mouse_up(&self, event: &NsEvent) {
+        let _ = event;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.strikethroughGlyphRange(_:strikethroughType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "strikethroughGlyphRange(_:strikethroughType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:)"
-        )
-    )]
-    pub fn strikethrough_glyph_range(
-        &self,
-        glyph_range: NsRange,
-        strikethrough_val: &NsUnderlineStyle,
-        line_rect: CgRect,
-        line_glyph_range: NsRange,
-        container_origin: CgPoint,
-    ) {
-        let _ = (
-            glyph_range,
-            strikethrough_val,
-            line_rect,
-            line_glyph_range,
-            container_origin,
-        );
+    /// `AppKit.NSGestureRecognizer.otherMouseUp(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseUp(with:)"))]
+    pub fn other_mouse_up(&self, event: &NsEvent) {
+        let _ = event;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.showAttachmentCell(_:in:characterIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "showAttachmentCell(_:in:characterIndex:)")
-    )]
-    pub fn show_attachment_cell(&self, cell: &NsCell, rect: CgRect, attachment_index: isize) {
-        let _ = (cell, rect, attachment_index);
+    /// `AppKit.NSGestureRecognizer.mouseDragged(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDragged(with:)"))]
+    pub fn mouse_dragged(&self, event: &NsEvent) {
+        let _ = event;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.setLayoutRect(_:for:glyphRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setLayoutRect(_:for:glyphRange:)")
-    )]
-    pub fn set_layout_rect(&self, rect: CgRect, block: &NsTextBlock, glyph_range: NsRange) {
-        let _ = (rect, block, glyph_range);
+    /// `AppKit.NSGestureRecognizer.rightMouseDragged(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDragged(with:)"))]
+    pub fn right_mouse_dragged(&self, event: &NsEvent) {
+        let _ = event;
         match self.absent {}
     }
+
+    /// `AppKit.NSGestureRecognizer.otherMouseDragged(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDragged(with:)"))]
+    pub fn other_mouse_dragged(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+}
+
+impl NsGestureRecognizer {
+    /// `AppKit.NSGestureRecognizer.mouseCancelled(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "mouseCancelled(with:)", available = "macOS 26.0")
+    )]
+    pub fn mouse_cancelled(&self, since: SinceMacos26_0, event: &NsEvent) {
+        let _ = (since, event);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGestureRecognizer.keyDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyDown(with:)"))]
+    pub fn key_down(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGestureRecognizer.keyUp(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyUp(with:)"))]
+    pub fn key_up(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGestureRecognizer.flagsChanged(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "flagsChanged(with:)"))]
+    pub fn flags_changed(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGestureRecognizer.tabletPoint(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabletPoint(with:)"))]
+    pub fn tablet_point(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGestureRecognizer.magnify(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "magnify(with:)"))]
+    pub fn magnify(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGestureRecognizer.rotate(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rotate(with:)"))]
+    pub fn rotate(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGestureRecognizer.pressureChange(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pressureChange(with:)"))]
+    pub fn pressure_change(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGestureRecognizer.touchesBegan(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesBegan(with:)"))]
+    pub fn touches_began(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGestureRecognizer.touchesMoved(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesMoved(with:)"))]
+    pub fn touches_moved(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+}
+
+impl NsGestureRecognizer {
+    /// `AppKit.NSGestureRecognizer.touchesEnded(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesEnded(with:)"))]
+    pub fn touches_ended(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGestureRecognizer.touchesCancelled(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesCancelled(with:)"))]
+    pub fn touches_cancelled(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGestureRecognizer.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsGestureRecognizer {
+        main.never()
+    }
+
+    /// `AppKit.NSGestureRecognizer.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSGestureRecognizer.State`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "AppKit.NSGestureRecognizer.State")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsGestureRecognizerState {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "possible"))]
+    Possible,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "began"))]
+    Began,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "changed"))]
+    Changed,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "ended"))]
+    Ended,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cancelled"))]
+    Cancelled,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "failed"))]
+    Failed,
 }

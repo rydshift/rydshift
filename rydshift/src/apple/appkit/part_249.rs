@@ -3,226 +3,186 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsRunningApplication {
-    /// `AppKit.NSRunningApplication.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> NsRunningApplication {
-        platform.never()
-    }
-
-    /// `AppKit.NSRunningApplication.terminateAutomaticallyTerminableApplications()`.
+impl NsMenuItem {
+    /// `AppKit.NSMenuItem.setAccessibilityZoomButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "terminateAutomaticallyTerminableApplications()")
+        rydshift_tool::apple(method = "setAccessibilityZoomButton(_:)")
     )]
-    pub fn terminate_automatically_terminable_applications(platform: Platform) {
-        platform.never()
-    }
-
-    /// `AppKit.NSRunningApplication.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsRunningApplication {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSSavePanel`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSSavePanel", main_actor)
-)]
-pub struct NsSavePanel {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsSavePanel {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsSavePanel {
-    /// The value as a `AppKit.NSPanel`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_panel(&self) -> NsPanel {
+    pub fn set_accessibility_zoom_button(&self, accessibility_zoom_button: Option<&NsObject>) {
+        let _ = accessibility_zoom_button;
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSWindow`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_window(&self) -> NsWindow {
+    /// `AppKit.NSMenuItem.setAccessibilityMinimizeButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMinimizeButton(_:)")
+    )]
+    pub fn set_accessibility_minimize_button(
+        &self,
+        accessibility_minimize_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_minimize_button;
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+    /// `AppKit.NSMenuItem.isAccessibilityMinimized()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMinimized()"))]
+    pub fn is_accessibility_minimized(&self) -> bool {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSMenuItem.setAccessibilityMinimized(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMinimized(_:)")
+    )]
+    pub fn set_accessibility_minimized(&self, accessibility_minimized: bool) {
+        let _ = accessibility_minimized;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSSavePanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsSavePanel> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsSavePanel) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsSavePanel {
-    /// `AppKit.NSSavePanel.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
-    pub fn url(&self) -> Option<Url> {
+    /// `AppKit.NSMenuItem.accessibilityCustomActions()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityCustomActions()")
+    )]
+    pub fn accessibility_custom_actions(&self) -> Option<Vec<NsAccessibilityCustomAction>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSavePanel.identifier`.
+    /// `AppKit.NSMenuItem.setAccessibilityCustomActions(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCustomActions(_:)")
+    )]
+    pub fn set_accessibility_custom_actions(
+        &self,
+        accessibility_custom_actions: Option<&[&NsAccessibilityCustomAction]>,
+    ) {
+        let _ = accessibility_custom_actions;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.identifier`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
     pub fn identifier(&self) -> Option<NsUserInterfaceItemIdentifier> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSavePanel.identifier`.
+    /// Sets `AppKit.NSMenuItem.identifier`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
     pub fn set_identifier(&self, value: Option<&NsUserInterfaceItemIdentifier>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSavePanel.directoryURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "directoryURL"))]
-    pub fn directory_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSavePanel.directoryURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "directoryURL", set))]
-    pub fn set_directory_url(&self, value: Option<&Url>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSavePanel.allowsOtherFileTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsOtherFileTypes"))]
-    pub fn allows_other_file_types(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSavePanel.allowsOtherFileTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsOtherFileTypes", set))]
-    pub fn set_allows_other_file_types(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSavePanel.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
-    pub fn accessory_view(&self) -> Option<NsView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSavePanel.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
-    pub fn set_accessory_view(&self, value: Option<&NsView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSavePanel.isExpanded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExpanded"))]
-    pub fn is_expanded(&self) -> bool {
+    /// `AppKit.NSMenuItem.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }
 
-impl NsSavePanel {
-    /// `AppKit.NSSavePanel.canCreateDirectories`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canCreateDirectories"))]
-    pub fn can_create_directories(&self) -> bool {
+/// `AppKit.NSMenuItemBadge`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSMenuItemBadge"))]
+pub struct NsMenuItemBadge {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsMenuItemBadge {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsMenuItemBadge {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSavePanel.canCreateDirectories`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canCreateDirectories", set))]
-    pub fn set_can_create_directories(&self, value: bool) {
-        let _ = value;
+    /// The value, where `object` is a `AppKit.NSMenuItemBadge`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsMenuItemBadge> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsMenuItemBadge) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsMenuItemBadge {
+    /// `AppKit.NSMenuItemBadge.updates(count:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "updates(count:)"))]
+    pub fn updates(platform: Platform, item_count: isize) -> NsMenuItemBadge {
+        let _ = item_count;
+        platform.never()
+    }
+
+    /// `AppKit.NSMenuItemBadge.newItems(count:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "newItems(count:)"))]
+    pub fn new_items(platform: Platform, item_count: isize) -> NsMenuItemBadge {
+        let _ = item_count;
+        platform.never()
+    }
+
+    /// `AppKit.NSMenuItemBadge.alerts(count:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "alerts(count:)"))]
+    pub fn alerts(platform: Platform, item_count: isize) -> NsMenuItemBadge {
+        let _ = item_count;
+        platform.never()
+    }
+
+    /// `AppKit.NSMenuItemBadge.init(count:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(count:)"))]
+    pub fn with_count(platform: Platform, item_count: isize) -> NsMenuItemBadge {
+        let _ = item_count;
+        platform.never()
+    }
+
+    /// `AppKit.NSMenuItemBadge.init(string:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
+    pub fn with_string(platform: Platform, string: &str) -> NsMenuItemBadge {
+        let _ = string;
+        platform.never()
+    }
+
+    /// `AppKit.NSMenuItemBadge.itemCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemCount"))]
+    pub fn item_count(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSSavePanel.canSelectHiddenExtension`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canSelectHiddenExtension"))]
-    pub fn can_select_hidden_extension(&self) -> bool {
+    /// `AppKit.NSMenuItemBadge.type`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "type"))]
+    pub fn type_(&self) -> NsMenuItemBadgeBadgeType {
         match self.absent {}
     }
+}
 
-    /// Sets `AppKit.NSSavePanel.canSelectHiddenExtension`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "canSelectHiddenExtension", set)
-    )]
-    pub fn set_can_select_hidden_extension(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSavePanel.isExtensionHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExtensionHidden"))]
-    pub fn is_extension_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSavePanel.isExtensionHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExtensionHidden", set))]
-    pub fn set_is_extension_hidden(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSavePanel.treatsFilePackagesAsDirectories`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "treatsFilePackagesAsDirectories")
-    )]
-    pub fn treats_file_packages_as_directories(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSavePanel.treatsFilePackagesAsDirectories`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "treatsFilePackagesAsDirectories", set)
-    )]
-    pub fn set_treats_file_packages_as_directories(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSavePanel.prompt`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prompt"))]
-    pub fn prompt(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSavePanel.prompt`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prompt", set))]
-    pub fn set_prompt(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `AppKit.NSMenuItemBadge.BadgeType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "AppKit.NSMenuItemBadge.BadgeType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsMenuItemBadgeBadgeType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "updates"))]
+    Updates,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "newItems"))]
+    NewItems,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alerts"))]
+    Alerts,
 }

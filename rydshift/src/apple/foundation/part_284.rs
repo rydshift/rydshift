@@ -3,185 +3,175 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UnitVolume {
-    /// `Foundation.UnitVolume.cubicMillimeters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicMillimeters"))]
-    pub fn cubic_millimeters(platform: Platform) -> UnitVolume {
+impl UnitInformationStorage {
+    /// `Foundation.UnitInformationStorage.zebibytes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zebibytes"))]
+    pub fn zebibytes(platform: Platform) -> UnitInformationStorage {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.cubicInches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicInches"))]
-    pub fn cubic_inches(platform: Platform) -> UnitVolume {
+    /// `Foundation.UnitInformationStorage.exbibytes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "exbibytes"))]
+    pub fn exbibytes(platform: Platform) -> UnitInformationStorage {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.cubicFeet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicFeet"))]
-    pub fn cubic_feet(platform: Platform) -> UnitVolume {
+    /// `Foundation.UnitInformationStorage.pebibytes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pebibytes"))]
+    pub fn pebibytes(platform: Platform) -> UnitInformationStorage {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.cubicYards`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicYards"))]
-    pub fn cubic_yards(platform: Platform) -> UnitVolume {
+    /// `Foundation.UnitInformationStorage.tebibytes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tebibytes"))]
+    pub fn tebibytes(platform: Platform) -> UnitInformationStorage {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.cubicMiles`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicMiles"))]
-    pub fn cubic_miles(platform: Platform) -> UnitVolume {
+    /// `Foundation.UnitInformationStorage.gibibytes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gibibytes"))]
+    pub fn gibibytes(platform: Platform) -> UnitInformationStorage {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.acreFeet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "acreFeet"))]
-    pub fn acre_feet(platform: Platform) -> UnitVolume {
+    /// `Foundation.UnitInformationStorage.mebibytes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mebibytes"))]
+    pub fn mebibytes(platform: Platform) -> UnitInformationStorage {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.bushels`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bushels"))]
-    pub fn bushels(platform: Platform) -> UnitVolume {
+    /// `Foundation.UnitInformationStorage.kibibytes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kibibytes"))]
+    pub fn kibibytes(platform: Platform) -> UnitInformationStorage {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.teaspoons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "teaspoons"))]
-    pub fn teaspoons(platform: Platform) -> UnitVolume {
+    /// `Foundation.UnitInformationStorage.yobibits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "yobibits"))]
+    pub fn yobibits(platform: Platform) -> UnitInformationStorage {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.tablespoons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tablespoons"))]
-    pub fn tablespoons(platform: Platform) -> UnitVolume {
+    /// `Foundation.UnitInformationStorage.zebibits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zebibits"))]
+    pub fn zebibits(platform: Platform) -> UnitInformationStorage {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.fluidOunces`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fluidOunces"))]
-    pub fn fluid_ounces(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-}
-
-impl UnitVolume {
-    /// `Foundation.UnitVolume.cups`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cups"))]
-    pub fn cups(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.pints`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pints"))]
-    pub fn pints(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.quarts`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "quarts"))]
-    pub fn quarts(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.gallons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gallons"))]
-    pub fn gallons(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.imperialTeaspoons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialTeaspoons"))]
-    pub fn imperial_teaspoons(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.imperialTablespoons`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "imperialTablespoons")
-    )]
-    pub fn imperial_tablespoons(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.imperialFluidOunces`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "imperialFluidOunces")
-    )]
-    pub fn imperial_fluid_ounces(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.imperialPints`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialPints"))]
-    pub fn imperial_pints(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.imperialQuarts`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialQuarts"))]
-    pub fn imperial_quarts(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.imperialGallons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialGallons"))]
-    pub fn imperial_gallons(platform: Platform) -> UnitVolume {
+    /// `Foundation.UnitInformationStorage.exbibits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "exbibits"))]
+    pub fn exbibits(platform: Platform) -> UnitInformationStorage {
         platform.never()
     }
 }
 
-impl UnitVolume {
-    /// `Foundation.UnitVolume.metricCups`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "metricCups"))]
-    pub fn metric_cups(platform: Platform) -> UnitVolume {
+impl UnitInformationStorage {
+    /// `Foundation.UnitInformationStorage.pebibits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pebibits"))]
+    pub fn pebibits(platform: Platform) -> UnitInformationStorage {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.init(forLocale:)`.
+    /// `Foundation.UnitInformationStorage.tebibits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tebibits"))]
+    pub fn tebibits(platform: Platform) -> UnitInformationStorage {
+        platform.never()
+    }
+
+    /// `Foundation.UnitInformationStorage.gibibits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gibibits"))]
+    pub fn gibibits(platform: Platform) -> UnitInformationStorage {
+        platform.never()
+    }
+
+    /// `Foundation.UnitInformationStorage.mebibits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mebibits"))]
+    pub fn mebibits(platform: Platform) -> UnitInformationStorage {
+        platform.never()
+    }
+
+    /// `Foundation.UnitInformationStorage.kibibits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kibibits"))]
+    pub fn kibibits(platform: Platform) -> UnitInformationStorage {
+        platform.never()
+    }
+
+    /// `Foundation.UnitInformationStorage.init(forLocale:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
-    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitVolume {
+    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitInformationStorage {
         let _ = for_locale;
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.init(symbol:converter:)`.
+    /// `Foundation.UnitInformationStorage.init(symbol:converter:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
     pub fn with_symbol_converter(
         platform: Platform,
         symbol: &str,
         converter: &UnitConverter,
-    ) -> UnitVolume {
+    ) -> UnitInformationStorage {
         let _ = (symbol, converter);
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.init(symbol:)`.
+    /// `Foundation.UnitInformationStorage.init(symbol:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
-    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitVolume {
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitInformationStorage {
         let _ = symbol;
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.init(coder:)`.
+    /// `Foundation.UnitInformationStorage.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitVolume> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitInformationStorage> {
         let _ = coder;
         platform.never()
     }
 }
 
-/// `Foundation.URL`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.URL"))]
-pub struct Url {
+/// `Foundation.UnitLength`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitLength"))]
+pub struct UnitLength {
     pub(crate) absent: Absent,
 }
 
-impl Clone for Url {
+impl Clone for UnitLength {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UnitLength {
+    /// The value as a `Foundation.Dimension`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_dimension(&self) -> Dimension {
+        match self.absent {}
+    }
+
+    /// The value as a `Foundation.Unit`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_unit(&self) -> Unit {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.UnitLength`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UnitLength> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UnitLength) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

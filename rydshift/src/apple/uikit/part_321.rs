@@ -3,187 +3,213 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextFormattingViewControllerTextAlignment {
-    /// `UIKit.UITextFormattingViewController.TextAlignment.init(nsTextAlignment:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(nsTextAlignment:)", main_actor, available = "iOS 18.0")
-    )]
-    pub fn with_ns_text_alignment(
-        main: MainThread,
-        ns_text_alignment: NsTextAlignment,
-    ) -> UiTextFormattingViewControllerTextAlignment {
-        let _ = ns_text_alignment;
-        main.never()
+impl UiTableViewCell {
+    /// `UIKit.UITableViewCell.editingStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingStyle"))]
+    pub fn editing_style(&self) -> UiTableViewCellEditingStyle {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.nsTextAlignment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "nsTextAlignment", main_actor, available = "iOS 18.0")
-    )]
-    pub fn ns_text_alignment(&self, main: MainThread) -> NsTextAlignment {
-        main.never()
+    /// `UIKit.UITableViewCell.showsReorderControl`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsReorderControl"))]
+    pub fn shows_reorder_control(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.init(rawValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(rawValue:)", main_actor, available = "iOS 18.0")
-    )]
-    pub fn with_raw_value(
-        main: MainThread,
-        raw_value: &str,
-    ) -> UiTextFormattingViewControllerTextAlignment {
-        let _ = raw_value;
-        main.never()
+    /// Sets `UIKit.UITableViewCell.showsReorderControl`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsReorderControl", set))]
+    pub fn set_shows_reorder_control(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.left`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "left", main_actor, available = "iOS 18.0")
-    )]
-    pub fn left(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
+    /// `UIKit.UITableViewCell.shouldIndentWhileEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldIndentWhileEditing"))]
+    pub fn should_indent_while_editing(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.center`.
+    /// Sets `UIKit.UITableViewCell.shouldIndentWhileEditing`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "center", main_actor, available = "iOS 18.0")
+        rydshift_tool::apple(property = "shouldIndentWhileEditing", set)
     )]
-    pub fn center(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
+    pub fn set_should_indent_while_editing(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.right`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "right", main_actor, available = "iOS 18.0")
-    )]
-    pub fn right(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
+    /// `UIKit.UITableViewCell.accessoryType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryType"))]
+    pub fn accessory_type(&self) -> UiTableViewCellAccessoryType {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.justified`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "justified", main_actor, available = "iOS 18.0")
-    )]
-    pub fn justified(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
+    /// Sets `UIKit.UITableViewCell.accessoryType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryType", set))]
+    pub fn set_accessory_type(&self, value: UiTableViewCellAccessoryType) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.natural`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "natural", main_actor, available = "iOS 18.0")
-    )]
-    pub fn natural(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
-        main.never()
+    /// `UIKit.UITableViewCell.accessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
+    pub fn accessory_view(&self) -> Option<UiView> {
+        match self.absent {}
     }
-}
 
-/// `UIKit.UITextFormattingViewController.TextList`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "UIKit.UITextFormattingViewController.TextList",
-        available = "iOS 18.0"
-    )
-)]
-pub struct UiTextFormattingViewControllerTextList {
-    pub(crate) absent: Absent,
-}
+    /// Sets `UIKit.UITableViewCell.accessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
+    pub fn set_accessory_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl Clone for UiTextFormattingViewControllerTextList {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UITableViewCell.editingAccessoryType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingAccessoryType"))]
+    pub fn editing_accessory_type(&self) -> UiTableViewCellAccessoryType {
         match self.absent {}
     }
 }
 
-impl UiTextFormattingViewControllerTextList {
-    /// `UIKit.UITextFormattingViewController.TextList.init(rawValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(rawValue:)", main_actor, available = "iOS 18.0")
-    )]
-    pub fn with_raw_value(
-        main: MainThread,
-        raw_value: &str,
-    ) -> UiTextFormattingViewControllerTextList {
-        let _ = raw_value;
-        main.never()
+impl UiTableViewCell {
+    /// Sets `UIKit.UITableViewCell.editingAccessoryType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingAccessoryType", set))]
+    pub fn set_editing_accessory_type(&self, value: UiTableViewCellAccessoryType) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.TextList.disc`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "disc", main_actor, available = "iOS 18.0")
-    )]
-    pub fn disc(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
+    /// `UIKit.UITableViewCell.editingAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingAccessoryView"))]
+    pub fn editing_accessory_view(&self) -> Option<UiView> {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.TextList.hyphen`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "hyphen", main_actor, available = "iOS 18.0")
-    )]
-    pub fn hyphen(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
+    /// Sets `UIKit.UITableViewCell.editingAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editingAccessoryView", set))]
+    pub fn set_editing_accessory_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.TextList.decimal`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "decimal", main_actor, available = "iOS 18.0")
-    )]
-    pub fn decimal(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
+    /// `UIKit.UITableViewCell.indentationLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationLevel"))]
+    pub fn indentation_level(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.TextList.other`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "other", main_actor, available = "iOS 18.0")
-    )]
-    pub fn other(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
+    /// Sets `UIKit.UITableViewCell.indentationLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationLevel", set))]
+    pub fn set_indentation_level(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.indentationWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationWidth"))]
+    pub fn indentation_width(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableViewCell.indentationWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationWidth", set))]
+    pub fn set_indentation_width(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.separatorInset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorInset"))]
+    pub fn separator_inset(&self) -> UiEdgeInsets {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableViewCell.separatorInset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorInset", set))]
+    pub fn set_separator_inset(&self, value: &UiEdgeInsets) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
+    pub fn is_editing(&self) -> bool {
+        match self.absent {}
     }
 }
 
-/// `UIKit.UITextGranularity`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UITextGranularity"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiTextGranularity {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "character"))]
-    Character,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "word"))]
-    Word,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sentence"))]
-    Sentence,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "paragraph"))]
-    Paragraph,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "line"))]
-    Line,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "document"))]
-    Document,
-}
+impl UiTableViewCell {
+    /// Sets `UIKit.UITableViewCell.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing", set))]
+    pub fn set_is_editing(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 
-/// `UIKit.UITextInlinePredictionType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UITextInlinePredictionType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiTextInlinePredictionType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "no"))]
-    No,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "yes"))]
-    Yes,
+    /// `UIKit.UITableViewCell.setEditing(_:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setEditing(_:animated:)"))]
+    pub fn set_editing(&self, editing: bool, animated: bool) {
+        let _ = (editing, animated);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.showingDeleteConfirmation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showingDeleteConfirmation"))]
+    pub fn showing_delete_confirmation(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.focusStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusStyle"))]
+    pub fn focus_style(&self) -> UiTableViewCellFocusStyle {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableViewCell.focusStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusStyle", set))]
+    pub fn set_focus_style(&self, value: UiTableViewCellFocusStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.willTransition(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willTransition(to:)"))]
+    pub fn will_transition(&self, state: &UiTableViewCellStateMask) {
+        let _ = state;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.didTransition(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didTransition(to:)"))]
+    pub fn did_transition(&self, state: &UiTableViewCellStateMask) {
+        let _ = state;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.dragStateDidChange(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dragStateDidChange(_:)"))]
+    pub fn drag_state_did_change(&self, drag_state: UiTableViewCellDragState) {
+        let _ = drag_state;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewCell.userInteractionEnabledWhileDragging`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "userInteractionEnabledWhileDragging")
+    )]
+    pub fn user_interaction_enabled_while_dragging(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableViewCell.userInteractionEnabledWhileDragging`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "userInteractionEnabledWhileDragging", set)
+    )]
+    pub fn set_user_interaction_enabled_while_dragging(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 }

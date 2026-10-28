@@ -3,163 +3,227 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsGestureRecognizer {
-    /// `AppKit.NSGestureRecognizer.delaysSecondaryMouseButtonEvents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "delaysSecondaryMouseButtonEvents")
-    )]
-    pub fn delays_secondary_mouse_button_events(&self) -> bool {
+impl NsDocument {
+    /// `AppKit.NSDocument.isInViewingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isInViewingMode"))]
+    pub fn is_in_viewing_mode(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSGestureRecognizer.delaysSecondaryMouseButtonEvents`.
+    /// `AppKit.NSDocument.updateChangeCount(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateChangeCount(_:)"))]
+    pub fn update_change_count(&self, change: NsDocumentChangeType) {
+        let _ = change;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.updateChangeCount(withToken:for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "delaysSecondaryMouseButtonEvents", set)
+        rydshift_tool::apple(method = "updateChangeCount(withToken:for:)")
     )]
-    pub fn set_delays_secondary_mouse_button_events(&self, value: bool) {
+    pub fn update_change_count_with_token_for(
+        &self,
+        change_count_token: &NsObject,
+        save_operation: NsDocumentSaveOperationType,
+    ) {
+        let _ = (change_count_token, save_operation);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.undoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager"))]
+    pub fn undo_manager(&self) -> Option<UndoManager> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDocument.undoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager", set))]
+    pub fn set_undo_manager(&self, value: Option<&UndoManager>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.delaysOtherMouseButtonEvents`.
+    /// `AppKit.NSDocument.hasUndoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUndoManager"))]
+    pub fn has_undo_manager(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDocument.hasUndoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUndoManager", set))]
+    pub fn set_has_undo_manager(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.makeWindowControllers()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeWindowControllers()"))]
+    pub fn make_window_controllers(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.windowControllerWillLoadNib(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "delaysOtherMouseButtonEvents")
+        rydshift_tool::apple(method = "windowControllerWillLoadNib(_:)")
     )]
-    pub fn delays_other_mouse_button_events(&self) -> bool {
+    pub fn window_controller_will_load_nib(&self, window_controller: &NsWindowController) {
+        let _ = window_controller;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSGestureRecognizer.delaysOtherMouseButtonEvents`.
+    /// `AppKit.NSDocument.windowControllerDidLoadNib(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "delaysOtherMouseButtonEvents", set)
+        rydshift_tool::apple(method = "windowControllerDidLoadNib(_:)")
     )]
-    pub fn set_delays_other_mouse_button_events(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.delaysKeyEvents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysKeyEvents"))]
-    pub fn delays_key_events(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGestureRecognizer.delaysKeyEvents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysKeyEvents", set))]
-    pub fn set_delays_key_events(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.delaysMagnificationEvents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysMagnificationEvents"))]
-    pub fn delays_magnification_events(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGestureRecognizer.delaysMagnificationEvents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "delaysMagnificationEvents", set)
-    )]
-    pub fn set_delays_magnification_events(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.delaysRotationEvents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysRotationEvents"))]
-    pub fn delays_rotation_events(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGestureRecognizer.delaysRotationEvents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysRotationEvents", set))]
-    pub fn set_delays_rotation_events(&self, value: bool) {
-        let _ = value;
+    pub fn window_controller_did_load_nib(&self, window_controller: &NsWindowController) {
+        let _ = window_controller;
         match self.absent {}
     }
 }
 
-impl NsGestureRecognizer {
-    /// `AppKit.NSGestureRecognizer.location(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(in:)"))]
-    pub fn location(&self, view: Option<&NsView>) -> CgPoint {
-        let _ = view;
+impl NsDocument {
+    /// `AppKit.NSDocument.setWindow(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setWindow(_:)"))]
+    pub fn set_window(&self, window: Option<&NsWindow>) {
+        let _ = window;
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.name`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "name", available = "macOS 26.0")
-    )]
-    pub fn name(&self, since: SinceMacos26_0) -> Option<String> {
-        let _ = since;
+    /// `AppKit.NSDocument.addWindowController(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addWindowController(_:)"))]
+    pub fn add_window_controller(&self, window_controller: &NsWindowController) {
+        let _ = window_controller;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSGestureRecognizer.name`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "name", set, available = "macOS 26.0")
-    )]
-    pub fn set_name(&self, since: SinceMacos26_0, value: Option<&str>) {
-        let _ = (since, value);
+    /// `AppKit.NSDocument.removeWindowController(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeWindowController(_:)"))]
+    pub fn remove_window_controller(&self, window_controller: &NsWindowController) {
+        let _ = window_controller;
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.modifierFlags`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "modifierFlags", available = "macOS 26.0")
-    )]
-    pub fn modifier_flags(&self, since: SinceMacos26_0) -> NsEventModifierFlags {
-        let _ = since;
+    /// `AppKit.NSDocument.showWindows()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showWindows()"))]
+    pub fn show_windows(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.allowedTouchTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes"))]
-    pub fn allowed_touch_types(&self) -> NsTouchTouchTypeMask {
+    /// `AppKit.NSDocument.windowControllers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowControllers"))]
+    pub fn window_controllers(&self) -> Vec<NsWindowController> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSGestureRecognizer.allowedTouchTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes", set))]
-    pub fn set_allowed_touch_types(&self, value: &NsTouchTouchTypeMask) {
+    /// `AppKit.NSDocument.displayName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayName"))]
+    pub fn display_name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDocument.displayName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayName", set))]
+    pub fn set_display_name(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.reset()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reset()"))]
-    pub fn reset(&self) {
+    /// `AppKit.NSDocument.defaultDraftName()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "defaultDraftName()"))]
+    pub fn default_draft_name(&self) -> String {
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.canPrevent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canPrevent(_:)"))]
-    pub fn can_prevent(&self, prevented_gesture_recognizer: &NsGestureRecognizer) -> bool {
-        let _ = prevented_gesture_recognizer;
+    /// `AppKit.NSDocument.windowForSheet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowForSheet"))]
+    pub fn window_for_sheet(&self) -> Option<NsWindow> {
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.canBePrevented(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canBePrevented(by:)"))]
-    pub fn can_be_prevented(&self, preventing_gesture_recognizer: &NsGestureRecognizer) -> bool {
-        let _ = preventing_gesture_recognizer;
+    /// `AppKit.NSDocument.readableTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "readableTypes"))]
+    pub fn readable_types(main: MainThread) -> Vec<String> {
+        main.never()
+    }
+}
+
+impl NsDocument {
+    /// `AppKit.NSDocument.writableTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "writableTypes"))]
+    pub fn writable_types(main: MainThread) -> Vec<String> {
+        main.never()
+    }
+
+    /// `AppKit.NSDocument.isNativeType(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "isNativeType(_:)"))]
+    pub fn is_native_type(main: MainThread, type_: &str) -> bool {
+        let _ = type_;
+        main.never()
+    }
+
+    /// `AppKit.NSDocument.writableTypes(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writableTypes(for:)"))]
+    pub fn writable_types_for(&self, save_operation: NsDocumentSaveOperationType) -> Vec<String> {
+        let _ = save_operation;
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.shouldRequireFailure(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shouldRequireFailure(of:)"))]
-    pub fn should_require_failure(&self, other_gesture_recognizer: &NsGestureRecognizer) -> bool {
-        let _ = other_gesture_recognizer;
+    /// `AppKit.NSDocument.fileNameExtension(forType:saveOperation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "fileNameExtension(forType:saveOperation:)")
+    )]
+    pub fn file_name_extension(
+        &self,
+        type_name: &str,
+        save_operation: NsDocumentSaveOperationType,
+    ) -> Option<String> {
+        let _ = (type_name, save_operation);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.usesUbiquitousStorage`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "usesUbiquitousStorage")
+    )]
+    pub fn uses_ubiquitous_storage(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `AppKit.NSDocument.presentedItemURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentedItemURL"))]
+    pub fn presented_item_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.presentedItemDidMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidMove(to:)"))]
+    pub fn presented_item_did_move(&self, new_url: &Url) {
+        let _ = new_url;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.presentedItemDidChange()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidChange()"))]
+    pub fn presented_item_did_change(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.presentedItemDidGain(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidGain(_:)"))]
+    pub fn presented_item_did_gain(&self, version: &NsFileVersion) {
+        let _ = version;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.presentedItemDidLose(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidLose(_:)"))]
+    pub fn presented_item_did_lose(&self, version: &NsFileVersion) {
+        let _ = version;
         match self.absent {}
     }
 }

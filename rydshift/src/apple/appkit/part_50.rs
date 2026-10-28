@@ -3,200 +3,198 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsBitmapImageRep {
-    /// `AppKit.NSBitmapImageRep.colorAt(x:y:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "colorAt(x:y:)"))]
-    pub fn color_at(&self, x: isize, y: isize) -> Option<NsColor> {
-        let _ = (x, y);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBitmapImageRep.cgImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgImage"))]
-    pub fn cg_image(&self) -> Option<CgImage> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBitmapImageRep.colorSpace`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorSpace"))]
-    pub fn color_space(&self) -> NsColorSpace {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBitmapImageRep.converting(to:renderingIntent:)`.
+impl NsApplication {
+    /// `AppKit.NSApplication.setAccessibilitySharedTextUIElements(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "converting(to:renderingIntent:)")
+        rydshift_tool::apple(method = "setAccessibilitySharedTextUIElements(_:)")
     )]
-    pub fn converting(
+    pub fn set_accessibility_shared_text_ui_elements(
         &self,
-        target_space: &NsColorSpace,
-        rendering_intent: NsColorRenderingIntent,
-    ) -> Option<NsBitmapImageRep> {
-        let _ = (target_space, rendering_intent);
+        accessibility_shared_text_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_shared_text_ui_elements;
         match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.retagging(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "retagging(with:)"))]
-    pub fn retagging(&self, new_space: &NsColorSpace) -> Option<NsBitmapImageRep> {
-        let _ = new_space;
+    /// `AppKit.NSApplication.accessibilityVisibleCharacterRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityVisibleCharacterRange()")
+    )]
+    pub fn accessibility_visible_character_range(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.setProperty(_:withValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setProperty(_:withValue:)"))]
-    pub fn set_property(&self, property: &NsBitmapImageRepPropertyKey, value: Option<&NsObject>) {
-        let _ = (property, value);
+    /// `AppKit.NSApplication.setAccessibilityVisibleCharacterRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleCharacterRange(_:)")
+    )]
+    pub fn set_accessibility_visible_character_range(
+        &self,
+        accessibility_visible_character_range: NsRange,
+    ) {
+        let _ = accessibility_visible_character_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsBitmapImageRep {
-        platform.never()
+    /// `AppKit.NSApplication.accessibilityNumberOfCharacters()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityNumberOfCharacters()")
+    )]
+    pub fn accessibility_number_of_characters(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsBitmapImageRep> {
-        let _ = coder;
-        platform.never()
+    /// `AppKit.NSApplication.setAccessibilityNumberOfCharacters(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityNumberOfCharacters(_:)")
+    )]
+    pub fn set_accessibility_number_of_characters(
+        &self,
+        accessibility_number_of_characters: isize,
+    ) {
+        let _ = accessibility_number_of_characters;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSBitmapImageRep.FileType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSBitmapImageRep.FileType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsBitmapImageRepFileType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "tiff"))]
-    Tiff,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bmp"))]
-    Bmp,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "gif"))]
-    Gif,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "jpeg"))]
-    Jpeg,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "png"))]
-    Png,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "jpeg2000"))]
-    Jpeg2000,
-}
+    /// `AppKit.NSApplication.accessibilitySelectedText()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilitySelectedText()"))]
+    pub fn accessibility_selected_text(&self) -> Option<String> {
+        match self.absent {}
+    }
 
-/// `AppKit.NSBitmapImageRep.Format`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSBitmapImageRep.Format")
-)]
-pub struct NsBitmapImageRepFormat {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSApplication.setAccessibilitySelectedText(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedText(_:)")
+    )]
+    pub fn set_accessibility_selected_text(&self, accessibility_selected_text: Option<&str>) {
+        let _ = accessibility_selected_text;
+        match self.absent {}
+    }
 
-impl Clone for NsBitmapImageRepFormat {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSApplication.accessibilitySelectedTextRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySelectedTextRange()")
+    )]
+    pub fn accessibility_selected_text_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilitySelectedTextRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedTextRange(_:)")
+    )]
+    pub fn set_accessibility_selected_text_range(
+        &self,
+        accessibility_selected_text_range: NsRange,
+    ) {
+        let _ = accessibility_selected_text_range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.accessibilitySelectedTextRanges()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySelectedTextRanges()")
+    )]
+    pub fn accessibility_selected_text_ranges(&self) -> Option<Vec<NsValue>> {
         match self.absent {}
     }
 }
 
-impl NsBitmapImageRepFormat {
-    /// `AppKit.NSBitmapImageRep.Format.alphaFirst`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "alphaFirst"))]
-    pub fn alpha_first(platform: Platform) -> NsBitmapImageRepFormat {
-        platform.never()
-    }
-
-    /// `AppKit.NSBitmapImageRep.Format.alphaNonpremultiplied`.
+impl NsApplication {
+    /// `AppKit.NSApplication.setAccessibilitySelectedTextRanges(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "alphaNonpremultiplied")
+        rydshift_tool::apple(method = "setAccessibilitySelectedTextRanges(_:)")
     )]
-    pub fn alpha_nonpremultiplied(platform: Platform) -> NsBitmapImageRepFormat {
-        platform.never()
+    pub fn set_accessibility_selected_text_ranges(
+        &self,
+        accessibility_selected_text_ranges: Option<&[&NsValue]>,
+    ) {
+        let _ = accessibility_selected_text_ranges;
+        match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.Format.floatingPointSamples`.
+    /// `AppKit.NSApplication.setAccessibilityToolbarButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "floatingPointSamples")
+        rydshift_tool::apple(method = "setAccessibilityToolbarButton(_:)")
     )]
-    pub fn floating_point_samples(platform: Platform) -> NsBitmapImageRepFormat {
-        platform.never()
+    pub fn set_accessibility_toolbar_button(
+        &self,
+        accessibility_toolbar_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_toolbar_button;
+        match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.Format.sixteenBitLittleEndian`.
+    /// `AppKit.NSApplication.isAccessibilityModal()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityModal()"))]
+    pub fn is_accessibility_modal(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityModal(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityModal(_:)"))]
+    pub fn set_accessibility_modal(&self, accessibility_modal: bool) {
+        let _ = accessibility_modal;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityProxy(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityProxy(_:)"))]
+    pub fn set_accessibility_proxy(&self, accessibility_proxy: Option<&NsObject>) {
+        let _ = accessibility_proxy;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.isAccessibilityMain()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMain()"))]
+    pub fn is_accessibility_main(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityMain(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMain(_:)"))]
+    pub fn set_accessibility_main(&self, accessibility_main: bool) {
+        let _ = accessibility_main;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityFullScreenButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "sixteenBitLittleEndian")
+        rydshift_tool::apple(method = "setAccessibilityFullScreenButton(_:)")
     )]
-    pub fn sixteen_bit_little_endian(platform: Platform) -> NsBitmapImageRepFormat {
-        platform.never()
+    pub fn set_accessibility_full_screen_button(
+        &self,
+        accessibility_full_screen_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_full_screen_button;
+        match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.Format.thirtyTwoBitLittleEndian`.
+    /// `AppKit.NSApplication.setAccessibilityGrowArea(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "thirtyTwoBitLittleEndian")
+        rydshift_tool::apple(method = "setAccessibilityGrowArea(_:)")
     )]
-    pub fn thirty_two_bit_little_endian(platform: Platform) -> NsBitmapImageRepFormat {
-        platform.never()
+    pub fn set_accessibility_grow_area(&self, accessibility_grow_area: Option<&NsObject>) {
+        let _ = accessibility_grow_area;
+        match self.absent {}
     }
 
-    /// `AppKit.NSBitmapImageRep.Format.sixteenBitBigEndian`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "sixteenBitBigEndian")
-    )]
-    pub fn sixteen_bit_big_endian(platform: Platform) -> NsBitmapImageRepFormat {
-        platform.never()
-    }
-
-    /// `AppKit.NSBitmapImageRep.Format.thirtyTwoBitBigEndian`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "thirtyTwoBitBigEndian")
-    )]
-    pub fn thirty_two_bit_big_endian(platform: Platform) -> NsBitmapImageRepFormat {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSBitmapImageRep.LoadStatus`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSBitmapImageRep.LoadStatus")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsBitmapImageRepLoadStatus {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unknownType"))]
-    UnknownType,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "readingHeader"))]
-    ReadingHeader,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "willNeedAllData"))]
-    WillNeedAllData,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "invalidData"))]
-    InvalidData,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unexpectedEOF"))]
-    UnexpectedEof,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "completed"))]
-    Completed,
-}
-
-/// `AppKit.NSBitmapImageRep.PropertyKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSBitmapImageRep.PropertyKey")
-)]
-pub struct NsBitmapImageRepPropertyKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsBitmapImageRepPropertyKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSApplication.accessibilityDocument()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityDocument()"))]
+    pub fn accessibility_document(&self) -> Option<String> {
         match self.absent {}
     }
 }

@@ -3,195 +3,170 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTableHeaderView {
-    /// `AppKit.NSTableHeaderView.tableView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableView"))]
-    pub fn table_view(&self) -> Option<NsTableView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableHeaderView.tableView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableView", set))]
-    pub fn set_table_view(&self, value: Option<&NsTableView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableHeaderView.draggedColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggedColumn"))]
-    pub fn dragged_column(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableHeaderView.draggedDistance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggedDistance"))]
-    pub fn dragged_distance(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableHeaderView.resizedColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizedColumn"))]
-    pub fn resized_column(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableHeaderView.headerRect(ofColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "headerRect(ofColumn:)"))]
-    pub fn header_rect(&self, column: isize) -> CgRect {
-        let _ = column;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableHeaderView.column(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "column(at:)"))]
-    pub fn column(&self, point: CgPoint) -> isize {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableHeaderView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsTableHeaderView {
-        let _ = frame_rect;
-        main.never()
-    }
-
-    /// `AppKit.NSTableHeaderView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTableHeaderView> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSTableHeaderView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTableHeaderView {
-        main.never()
-    }
-}
-
-/// `AppKit.NSTableRowView`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSTableRowView", main_actor)
-)]
-pub struct NsTableRowView {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsTableRowView {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsTableRowView {
-    /// The value as a `AppKit.NSView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSTableRowView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTableRowView> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTableRowView) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsTableRowView {
-    /// `AppKit.NSTableRowView.selectionHighlightStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionHighlightStyle"))]
-    pub fn selection_highlight_style(&self) -> NsTableViewSelectionHighlightStyle {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableRowView.selectionHighlightStyle`.
+impl NsResponder {
+    /// `AppKit.NSResponder.moveParagraphBackwardAndModifySelection(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "selectionHighlightStyle", set)
+        rydshift_tool::apple(method = "moveParagraphBackwardAndModifySelection(_:)")
     )]
-    pub fn set_selection_highlight_style(&self, value: NsTableViewSelectionHighlightStyle) {
-        let _ = value;
+    pub fn move_paragraph_backward_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableRowView.isEmphasized`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmphasized"))]
-    pub fn is_emphasized(&self) -> bool {
+    /// `AppKit.NSResponder.moveWordRight(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveWordRight(_:)"))]
+    pub fn move_word_right(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableRowView.isEmphasized`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmphasized", set))]
-    pub fn set_is_emphasized(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSResponder.moveWordLeft(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveWordLeft(_:)"))]
+    pub fn move_word_left(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableRowView.isGroupRowStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isGroupRowStyle"))]
-    pub fn is_group_row_style(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableRowView.isGroupRowStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isGroupRowStyle", set))]
-    pub fn set_is_group_row_style(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableRowView.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
-    pub fn is_selected(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableRowView.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
-    pub fn set_is_selected(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableRowView.isPreviousRowSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPreviousRowSelected"))]
-    pub fn is_previous_row_selected(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableRowView.isPreviousRowSelected`.
+    /// `AppKit.NSResponder.moveRightAndModifySelection(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isPreviousRowSelected", set)
+        rydshift_tool::apple(method = "moveRightAndModifySelection(_:)")
     )]
-    pub fn set_is_previous_row_selected(&self, value: bool) {
-        let _ = value;
+    pub fn move_right_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveLeftAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveLeftAndModifySelection(_:)")
+    )]
+    pub fn move_left_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveWordRightAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveWordRightAndModifySelection(_:)")
+    )]
+    pub fn move_word_right_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveWordLeftAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveWordLeftAndModifySelection(_:)")
+    )]
+    pub fn move_word_left_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveToLeftEndOfLine(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToLeftEndOfLine(_:)"))]
+    pub fn move_to_left_end_of_line(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveToRightEndOfLine(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToRightEndOfLine(_:)"))]
+    pub fn move_to_right_end_of_line(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveToLeftEndOfLineAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveToLeftEndOfLineAndModifySelection(_:)")
+    )]
+    pub fn move_to_left_end_of_line_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+}
+
+impl NsResponder {
+    /// `AppKit.NSResponder.moveToRightEndOfLineAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveToRightEndOfLineAndModifySelection(_:)")
+    )]
+    pub fn move_to_right_end_of_line_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.scrollPageUp(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollPageUp(_:)"))]
+    pub fn scroll_page_up(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.scrollPageDown(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollPageDown(_:)"))]
+    pub fn scroll_page_down(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.scrollLineUp(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollLineUp(_:)"))]
+    pub fn scroll_line_up(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.scrollLineDown(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollLineDown(_:)"))]
+    pub fn scroll_line_down(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.scrollToBeginningOfDocument(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollToBeginningOfDocument(_:)")
+    )]
+    pub fn scroll_to_beginning_of_document(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.scrollToEndOfDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollToEndOfDocument(_:)"))]
+    pub fn scroll_to_end_of_document(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.transpose(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "transpose(_:)"))]
+    pub fn transpose(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.transposeWords(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "transposeWords(_:)"))]
+    pub fn transpose_words(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.selectAll(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
+    pub fn select_all(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }

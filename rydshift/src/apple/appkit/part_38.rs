@@ -3,202 +3,220 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAttributedStringDocumentAttributeKey {
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.title`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "title", module = "AppKit")
-    )]
-    pub fn title(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+impl NsApplication {
+    /// `AppKit.NSApplication.window(withWindowNumber:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "window(withWindowNumber:)"))]
+    pub fn window(&self, window_num: isize) -> Option<NsWindow> {
+        let _ = window_num;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.company`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "company", module = "AppKit")
-    )]
-    pub fn company(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.mainWindow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mainWindow"))]
+    pub fn main_window(&self) -> Option<NsWindow> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.copyright`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "copyright", module = "AppKit")
-    )]
-    pub fn copyright(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.keyWindow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyWindow"))]
+    pub fn key_window(&self) -> Option<NsWindow> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.subject`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "subject", module = "AppKit")
-    )]
-    pub fn subject(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.isActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive"))]
+    pub fn is_active(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.author`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "author", module = "AppKit")
-    )]
-    pub fn author(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.keywords`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "keywords", module = "AppKit")
-    )]
-    pub fn keywords(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.isRunning`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRunning"))]
+    pub fn is_running(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.comment`.
+    /// `AppKit.NSApplication.applicationShouldSuppressHighDynamicRangeContent`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "comment", module = "AppKit")
+        rydshift_tool::apple(
+            property = "applicationShouldSuppressHighDynamicRangeContent",
+            available = "macOS 26.0"
+        )
     )]
-    pub fn comment(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    pub fn application_should_suppress_high_dynamic_range_content(
+        &self,
+        since: SinceMacos26_0,
+    ) -> bool {
+        let _ = since;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.editor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "editor", module = "AppKit")
-    )]
-    pub fn editor(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.deactivate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deactivate()"))]
+    pub fn deactivate(&self) {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.creationTime`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "creationTime", module = "AppKit")
-    )]
-    pub fn creation_time(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.activate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activate()"))]
+    pub fn activate(&self) {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.modificationTime`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "modificationTime", module = "AppKit")
-    )]
-    pub fn modification_time(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.yieldActivation(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "yieldActivation(to:)"))]
+    pub fn yield_activation_to(&self, application: &NsRunningApplication) {
+        let _ = application;
+        match self.absent {}
     }
 }
 
-impl NsAttributedStringDocumentAttributeKey {
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.manager`.
+impl NsApplication {
+    /// `AppKit.NSApplication.yieldActivation(toApplicationWithBundleIdentifier:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "manager", module = "AppKit")
+        rydshift_tool::apple(method = "yieldActivation(toApplicationWithBundleIdentifier:)")
     )]
-    pub fn manager(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    pub fn yield_activation_to_application_with_bundle_identifier(&self, bundle_identifier: &str) {
+        let _ = bundle_identifier;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.category`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "category", module = "AppKit")
-    )]
-    pub fn category(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.hideOtherApplications(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hideOtherApplications(_:)"))]
+    pub fn hide_other_applications(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.appearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "appearance", module = "AppKit")
-    )]
-    pub fn appearance(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.unhideAllApplications(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unhideAllApplications(_:)"))]
+    pub fn unhide_all_applications(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.excludedElements`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "excludedElements", module = "AppKit")
-    )]
-    pub fn excluded_elements(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.finishLaunching()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "finishLaunching()"))]
+    pub fn finish_launching(&self) {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.textEncodingName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textEncodingName", module = "AppKit")
-    )]
-    pub fn text_encoding_name(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.run()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "run()"))]
+    pub fn run(&self) {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.prefixSpaces`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "prefixSpaces", module = "AppKit")
-    )]
-    pub fn prefix_spaces(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.runModal(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runModal(for:)"))]
+    pub fn run_modal(&self, window: &NsWindow) -> NsApplicationModalResponse {
+        let _ = window;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.leftMargin`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "leftMargin", module = "AppKit")
-    )]
-    pub fn left_margin(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.stop(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stop(_:)"))]
+    pub fn stop(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.rightMargin`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "rightMargin", module = "AppKit")
-    )]
-    pub fn right_margin(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.stopModal()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopModal()"))]
+    pub fn stop_modal(&self) {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.topMargin`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "topMargin", module = "AppKit")
-    )]
-    pub fn top_margin(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.stopModal(withCode:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopModal(withCode:)"))]
+    pub fn stop_modal_with_code(&self, return_code: &NsApplicationModalResponse) {
+        let _ = return_code;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.bottomMargin`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "bottomMargin", module = "AppKit")
-    )]
-    pub fn bottom_margin(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.abortModal()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "abortModal()"))]
+    pub fn abort_modal(&self) {
+        match self.absent {}
     }
 }
 
-/// `Foundation.NSAttributedString.DocumentReadingOptionKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.NSAttributedString.DocumentReadingOptionKey")
-)]
-pub struct NsAttributedStringDocumentReadingOptionKey {
-    pub(crate) absent: Absent,
-}
+impl NsApplication {
+    /// `AppKit.NSApplication.modalWindow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modalWindow"))]
+    pub fn modal_window(&self) -> Option<NsWindow> {
+        match self.absent {}
+    }
 
-impl Clone for NsAttributedStringDocumentReadingOptionKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSApplication.terminate(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "terminate(_:)"))]
+    pub fn terminate(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.requestUserAttention(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "requestUserAttention(_:)"))]
+    pub fn request_user_attention(
+        &self,
+        request_type: NsApplicationRequestUserAttentionType,
+    ) -> isize {
+        let _ = request_type;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.cancelUserAttentionRequest(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "cancelUserAttentionRequest(_:)")
+    )]
+    pub fn cancel_user_attention_request(&self, request: isize) {
+        let _ = request;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.preventWindowOrdering()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "preventWindowOrdering()"))]
+    pub fn prevent_window_ordering(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.windows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windows"))]
+    pub fn windows(&self) -> Vec<NsWindow> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setWindowsNeedUpdate(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setWindowsNeedUpdate(_:)"))]
+    pub fn set_windows_need_update(&self, need_update: bool) {
+        let _ = need_update;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.updateWindows()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateWindows()"))]
+    pub fn update_windows(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.mainMenu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mainMenu"))]
+    pub fn main_menu(&self) -> Option<NsMenu> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSApplication.mainMenu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mainMenu", set))]
+    pub fn set_main_menu(&self, value: Option<&NsMenu>) {
+        let _ = value;
         match self.absent {}
     }
 }

@@ -3,238 +3,233 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.isUbiquitousItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUbiquitousItem"))]
-    pub fn is_ubiquitous_item(&self) -> Option<bool> {
-        match self.absent {}
+impl UrlResourceKey {
+    /// `Foundation.URLResourceKey.linkCountKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "linkCountKey"))]
+    pub fn link_count_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.ubiquitousItemHasUnresolvedConflicts`.
+    /// `Foundation.URLResourceKey.parentDirectoryURLKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "ubiquitousItemHasUnresolvedConflicts")
+        rydshift_tool::apple(static_property = "parentDirectoryURLKey")
     )]
-    pub fn ubiquitous_item_has_unresolved_conflicts(&self) -> Option<bool> {
-        match self.absent {}
+    pub fn parent_directory_url_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.ubiquitousItemIsDownloading`.
+    /// `Foundation.URLResourceKey.volumeURLKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "volumeURLKey"))]
+    pub fn volume_url_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.contentTypeKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentTypeKey"))]
+    pub fn content_type_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.localizedTypeDescriptionKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "ubiquitousItemIsDownloading")
+        rydshift_tool::apple(static_property = "localizedTypeDescriptionKey")
     )]
-    pub fn ubiquitous_item_is_downloading(&self) -> Option<bool> {
-        match self.absent {}
+    pub fn localized_type_description_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.ubiquitousItemIsUploaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ubiquitousItemIsUploaded"))]
-    pub fn ubiquitous_item_is_uploaded(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.URLResourceKey.labelNumberKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "labelNumberKey"))]
+    pub fn label_number_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.ubiquitousItemIsUploading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ubiquitousItemIsUploading"))]
-    pub fn ubiquitous_item_is_uploading(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.URLResourceKey.labelColorKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "labelColorKey"))]
+    pub fn label_color_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.ubiquitousItemDownloadingStatus`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "ubiquitousItemDownloadingStatus")
-    )]
-    pub fn ubiquitous_item_downloading_status(&self) -> Option<UrlUbiquitousItemDownloadingStatus> {
-        match self.absent {}
+    /// `Foundation.URLResourceKey.localizedLabelKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "localizedLabelKey"))]
+    pub fn localized_label_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.ubiquitousItemDownloadingError`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "ubiquitousItemDownloadingError")
-    )]
-    pub fn ubiquitous_item_downloading_error(&self) -> Option<NsError> {
-        match self.absent {}
+    /// `Foundation.URLResourceKey.effectiveIconKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "effectiveIconKey"))]
+    pub fn effective_icon_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.ubiquitousItemUploadingError`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "ubiquitousItemUploadingError")
-    )]
-    pub fn ubiquitous_item_uploading_error(&self) -> Option<NsError> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.ubiquitousItemDownloadRequested`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "ubiquitousItemDownloadRequested")
-    )]
-    pub fn ubiquitous_item_download_requested(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.ubiquitousItemContainerDisplayName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "ubiquitousItemContainerDisplayName")
-    )]
-    pub fn ubiquitous_item_container_display_name(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.URLResourceKey.customIconKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "customIconKey"))]
+    pub fn custom_icon_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 }
 
-impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.ubiquitousItemIsExcludedFromSync`.
+impl UrlResourceKey {
+    /// `Foundation.URLResourceKey.fileResourceIdentifierKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "ubiquitousItemIsExcludedFromSync")
+        rydshift_tool::apple(static_property = "fileResourceIdentifierKey")
     )]
-    pub fn ubiquitous_item_is_excluded_from_sync(&self) -> Option<bool> {
-        match self.absent {}
+    pub fn file_resource_identifier_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// Sets `Foundation.URLResourceValues.ubiquitousItemIsExcludedFromSync`.
+    /// `Foundation.URLResourceKey.volumeIdentifierKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "ubiquitousItemIsExcludedFromSync", set)
+        rydshift_tool::apple(static_property = "volumeIdentifierKey")
     )]
-    pub fn set_ubiquitous_item_is_excluded_from_sync(&mut self, value: Option<bool>) {
-        let _ = value;
-        match self.absent {}
+    pub fn volume_identifier_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.ubiquitousItemIsShared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ubiquitousItemIsShared"))]
-    pub fn ubiquitous_item_is_shared(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.ubiquitousSharedItemCurrentUserRole`.
+    /// `Foundation.URLResourceKey.preferredIOBlockSizeKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "ubiquitousSharedItemCurrentUserRole")
+        rydshift_tool::apple(static_property = "preferredIOBlockSizeKey")
     )]
-    pub fn ubiquitous_shared_item_current_user_role(&self) -> Option<UrlUbiquitousSharedItemRole> {
-        match self.absent {}
+    pub fn preferred_io_block_size_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.ubiquitousSharedItemCurrentUserPermissions`.
+    /// `Foundation.URLResourceKey.isReadableKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isReadableKey"))]
+    pub fn is_readable_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.isWritableKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isWritableKey"))]
+    pub fn is_writable_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.isExecutableKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isExecutableKey"))]
+    pub fn is_executable_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.fileSecurityKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileSecurityKey"))]
+    pub fn file_security_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.isExcludedFromBackupKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "ubiquitousSharedItemCurrentUserPermissions")
+        rydshift_tool::apple(static_property = "isExcludedFromBackupKey")
     )]
-    pub fn ubiquitous_shared_item_current_user_permissions(
-        &self,
-    ) -> Option<UrlUbiquitousSharedItemPermissions> {
-        match self.absent {}
+    pub fn is_excluded_from_backup_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.ubiquitousSharedItemOwnerNameComponents`.
+    /// `Foundation.URLResourceKey.tagNamesKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "ubiquitousSharedItemOwnerNameComponents")
+        rydshift_tool::apple(static_property = "tagNamesKey", available = "macOS 15.0")
     )]
-    pub fn ubiquitous_shared_item_owner_name_components(&self) -> Option<PersonNameComponents> {
-        match self.absent {}
+    pub fn tag_names_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.ubiquitousSharedItemMostRecentEditorNameComponents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "ubiquitousSharedItemMostRecentEditorNameComponents")
-    )]
-    pub fn ubiquitous_shared_item_most_recent_editor_name_components(
-        &self,
-    ) -> Option<PersonNameComponents> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.fileProtection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileProtection"))]
-    pub fn file_protection(&self) -> Option<UrlFileProtection> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.fileSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileSize"))]
-    pub fn file_size(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.fileAllocatedSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileAllocatedSize"))]
-    pub fn file_allocated_size(&self) -> Option<isize> {
-        match self.absent {}
+    /// `Foundation.URLResourceKey.pathKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pathKey"))]
+    pub fn path_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 }
 
-impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.totalFileSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "totalFileSize"))]
-    pub fn total_file_size(&self) -> Option<isize> {
-        match self.absent {}
+impl UrlResourceKey {
+    /// `Foundation.URLResourceKey.canonicalPathKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "canonicalPathKey"))]
+    pub fn canonical_path_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.totalFileAllocatedSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "totalFileAllocatedSize"))]
-    pub fn total_file_allocated_size(&self) -> Option<isize> {
-        match self.absent {}
+    /// `Foundation.URLResourceKey.isMountTriggerKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isMountTriggerKey"))]
+    pub fn is_mount_trigger_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.isAliasFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAliasFile"))]
-    pub fn is_alias_file(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.URLResourceKey.generationIdentifierKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "generationIdentifierKey")
+    )]
+    pub fn generation_identifier_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.ubiquitousItemIsSyncPaused`.
+    /// `Foundation.URLResourceKey.documentIdentifierKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "documentIdentifierKey")
+    )]
+    pub fn document_identifier_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.addedToDirectoryDateKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "addedToDirectoryDateKey")
+    )]
+    pub fn added_to_directory_date_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.quarantinePropertiesKey`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "ubiquitousItemIsSyncPaused",
-            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+            static_property = "quarantinePropertiesKey",
+            available = "macOS 15.0"
         )
     )]
-    pub fn ubiquitous_item_is_sync_paused(&self, since: Since26_0) -> Option<bool> {
-        let _ = since;
-        match self.absent {}
-    }
-}
-
-/// `Foundation.URLResponse`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.URLResponse"))]
-pub struct UrlResponse {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UrlResponse {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UrlResponse {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    pub fn quarantine_properties_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// The value, where `object` is a `Foundation.URLResponse`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UrlResponse> {
-        let _ = object;
-        None
+    /// `Foundation.URLResourceKey.fileResourceTypeKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fileResourceTypeKey")
+    )]
+    pub fn file_resource_type_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UrlResponse) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `Foundation.URLResourceKey.fileIdentifierKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileIdentifierKey"))]
+    pub fn file_identifier_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.fileContentIdentifierKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fileContentIdentifierKey")
+    )]
+    pub fn file_content_identifier_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.mayShareFileContentKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "mayShareFileContentKey")
+    )]
+    pub fn may_share_file_content_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 }

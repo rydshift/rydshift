@@ -3,203 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsEvent {
-    /// Sets `AppKit.NSEvent.isMouseCoalescingEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "isMouseCoalescingEnabled", set)
-    )]
-    pub fn set_is_mouse_coalescing_enabled(platform: Platform, value: bool) {
+impl NsColorWell {
+    /// `AppKit.NSColorWell.init(style:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:)"))]
+    pub fn with_style(main: MainThread, style: NsColorWellStyle) -> NsColorWell {
+        let _ = style;
+        main.never()
+    }
+
+    /// `AppKit.NSColorWell.deactivate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deactivate()"))]
+    pub fn deactivate(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColorWell.activate(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activate(_:)"))]
+    pub fn activate(&self, exclusive: bool) {
+        let _ = exclusive;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColorWell.isActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive"))]
+    pub fn is_active(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColorWell.drawWell(inside:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawWell(inside:)"))]
+    pub fn draw_well(&self, inside_rect: CgRect) {
+        let _ = inside_rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColorWell.takeColorFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeColorFrom(_:)"))]
+    pub fn take_color_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColorWell.color`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
+    pub fn color(&self) -> NsColor {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSColorWell.color`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
+    pub fn set_color(&self, value: &NsColor) {
         let _ = value;
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.magnification`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnification"))]
-    pub fn magnification(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.deviceID`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "deviceID"))]
-    pub fn device_id(&self) -> isize {
+    /// `AppKit.NSColorWell.colorWellStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorWellStyle"))]
+    pub fn color_well_style(&self) -> NsColorWellStyle {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.rotation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rotation"))]
-    pub fn rotation(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.absoluteX`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteX"))]
-    pub fn absolute_x(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.absoluteY`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteY"))]
-    pub fn absolute_y(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.absoluteZ`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteZ"))]
-    pub fn absolute_z(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.buttonMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonMask"))]
-    pub fn button_mask(&self) -> NsEventButtonMask {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.tilt`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tilt"))]
-    pub fn tilt(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.tangentialPressure`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tangentialPressure"))]
-    pub fn tangential_pressure(&self) -> f32 {
+    /// Sets `AppKit.NSColorWell.colorWellStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorWellStyle", set))]
+    pub fn set_color_well_style(&self, value: NsColorWellStyle) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsEvent {
-    /// `AppKit.NSEvent.vendorID`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "vendorID"))]
-    pub fn vendor_id(&self) -> isize {
+impl NsColorWell {
+    /// `AppKit.NSColorWell.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<NsImage> {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.tabletID`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabletID"))]
-    pub fn tablet_id(&self) -> isize {
+    /// Sets `AppKit.NSColorWell.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&self, value: Option<&NsImage>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.pointingDeviceID`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pointingDeviceID"))]
-    pub fn pointing_device_id(&self) -> isize {
+    /// `AppKit.NSColorWell.supportsAlpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportsAlpha"))]
+    pub fn supports_alpha(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.systemTabletID`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "systemTabletID"))]
-    pub fn system_tablet_id(&self) -> isize {
+    /// Sets `AppKit.NSColorWell.supportsAlpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportsAlpha", set))]
+    pub fn set_supports_alpha(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.vendorPointingDeviceType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "vendorPointingDeviceType"))]
-    pub fn vendor_pointing_device_type(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.pointingDeviceSerialNumber`.
+    /// `AppKit.NSColorWell.maximumLinearExposure`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "pointingDeviceSerialNumber")
+        rydshift_tool::apple(property = "maximumLinearExposure", available = "macOS 26.0")
     )]
-    pub fn pointing_device_serial_number(&self) -> isize {
+    pub fn maximum_linear_exposure(&self, since: SinceMacos26_0) -> f64 {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.uniqueID`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uniqueID"))]
-    pub fn unique_id(&self) -> u64 {
+    /// Sets `AppKit.NSColorWell.maximumLinearExposure`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "maximumLinearExposure", set, available = "macOS 26.0")
+    )]
+    pub fn set_maximum_linear_exposure(&self, since: SinceMacos26_0, value: f64) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.capabilityMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capabilityMask"))]
-    pub fn capability_mask(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSColorWell.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsColorWell {
+        let _ = frame_rect;
+        main.never()
     }
 
-    /// `AppKit.NSEvent.pointingDeviceType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pointingDeviceType"))]
-    pub fn pointing_device_type(&self) -> NsEventPointingDeviceType {
-        match self.absent {}
+    /// `AppKit.NSColorWell.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsColorWell> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `AppKit.NSEvent.isEnteringProximity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnteringProximity"))]
-    pub fn is_entering_proximity(&self) -> bool {
+    /// `AppKit.NSColorWell.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsColorWell {
+        main.never()
+    }
+}
+
+/// `AppKit.NSColorWell.Style`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSColorWell.Style"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsColorWellStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
+    Default,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "minimal"))]
+    Minimal,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "expanded"))]
+    Expanded,
+}
+
+/// `AppKit.NSComboBox`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSComboBox", main_actor)
+)]
+pub struct NsComboBox {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsComboBox {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsEvent {
-    /// `AppKit.NSEvent.coalescedTouches(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "coalescedTouches(for:)"))]
-    pub fn coalesced_touches(&self, touch: &NsTouch) -> Vec<NsTouch> {
-        let _ = touch;
+impl NsComboBox {
+    /// The value as a `AppKit.NSTextField`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_text_field(&self) -> NsTextField {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.phase`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "phase"))]
-    pub fn phase(&self) -> NsEventPhase {
+    /// The value as a `AppKit.NSControl`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_control(&self) -> NsControl {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.stage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stage"))]
-    pub fn stage(&self) -> isize {
+    /// The value as a `AppKit.NSView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view(&self) -> NsView {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.stageTransition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stageTransition"))]
-    pub fn stage_transition(&self) -> f64 {
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.associatedEventsMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "associatedEventsMask"))]
-    pub fn associated_events_mask(&self) -> NsEventEventTypeMask {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.pressureBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pressureBehavior"))]
-    pub fn pressure_behavior(&self) -> NsEventPressureBehavior {
+    /// The value, where `object` is a `AppKit.NSComboBox`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsComboBox> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsComboBox) -> bool {
+        let _ = other;
         match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.isSwipeTrackingFromScrollEventsEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "isSwipeTrackingFromScrollEventsEnabled")
-    )]
-    pub fn is_swipe_tracking_from_scroll_events_enabled(platform: Platform) -> bool {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.startPeriodicEvents(afterDelay:withPeriod:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "startPeriodicEvents(afterDelay:withPeriod:)")
-    )]
-    pub fn start_periodic_events(platform: Platform, delay: f64, period: f64) {
-        let _ = (delay, period);
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.stopPeriodicEvents()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "stopPeriodicEvents()"))]
-    pub fn stop_periodic_events(platform: Platform) {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.mouseLocation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mouseLocation"))]
-    pub fn mouse_location(platform: Platform) -> CgPoint {
-        platform.never()
     }
 }

@@ -3,218 +3,226 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlFormatStyle {
-    /// `Foundation.URL.FormatStyle.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.FormatStyle.scheme(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scheme(_:)"))]
-    pub fn scheme(&self, strategy: &UrlFormatStyleComponentDisplayOption) -> UrlFormatStyle {
-        let _ = strategy;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.FormatStyle.user(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "user(_:)"))]
-    pub fn user(&self, strategy: &UrlFormatStyleComponentDisplayOption) -> UrlFormatStyle {
-        let _ = strategy;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.FormatStyle.password(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "password(_:)"))]
-    pub fn password(&self, strategy: &UrlFormatStyleComponentDisplayOption) -> UrlFormatStyle {
-        let _ = strategy;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.FormatStyle.host(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "host(_:)"))]
-    pub fn host(&self, strategy: &UrlFormatStyleHostDisplayOption) -> UrlFormatStyle {
-        let _ = strategy;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.FormatStyle.port(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "port(_:)"))]
-    pub fn port(&self, strategy: &UrlFormatStyleComponentDisplayOption) -> UrlFormatStyle {
-        let _ = strategy;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.FormatStyle.path(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "path(_:)"))]
-    pub fn path(&self, strategy: &UrlFormatStyleComponentDisplayOption) -> UrlFormatStyle {
-        let _ = strategy;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.FormatStyle.query(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "query(_:)"))]
-    pub fn query(&self, strategy: &UrlFormatStyleComponentDisplayOption) -> UrlFormatStyle {
-        let _ = strategy;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.FormatStyle.fragment(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fragment(_:)"))]
-    pub fn fragment(&self, strategy: &UrlFormatStyleComponentDisplayOption) -> UrlFormatStyle {
-        let _ = strategy;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.FormatStyle.parseStrategy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parseStrategy"))]
-    pub fn parse_strategy(&self) -> UrlParseStrategy {
-        match self.absent {}
-    }
-}
-
-impl UrlFormatStyle {
-    /// `Foundation.URL.FormatStyle.format(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
-    pub fn format(&self, value: &Url) -> String {
+impl UrlComponents {
+    /// Sets `Foundation.URLComponents.user`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "user", set))]
+    pub fn set_user(&mut self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
-}
 
-/// `Foundation.URL.FormatStyle.Component`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "Foundation.URL.FormatStyle.Component")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UrlFormatStyleComponent {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "scheme"))]
-    Scheme,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "user"))]
-    User,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "password"))]
-    Password,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "host"))]
-    Host,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "port"))]
-    Port,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "path"))]
-    Path,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "query"))]
-    Query,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fragment"))]
-    Fragment,
-}
+    /// `Foundation.URLComponents.password`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "password"))]
+    pub fn password(&self) -> Option<String> {
+        match self.absent {}
+    }
 
-/// `Foundation.URL.FormatStyle.ComponentDisplayOption`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.URL.FormatStyle.ComponentDisplayOption")
-)]
-pub struct UrlFormatStyleComponentDisplayOption {
-    pub(crate) absent: Absent,
-}
+    /// Sets `Foundation.URLComponents.password`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "password", set))]
+    pub fn set_password(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl Clone for UrlFormatStyleComponentDisplayOption {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.URLComponents.host`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "host"))]
+    pub fn host(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLComponents.host`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "host", set))]
+    pub fn set_host(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLComponents.port`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port"))]
+    pub fn port(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLComponents.port`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port", set))]
+    pub fn set_port(&mut self, value: Option<isize>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLComponents.path`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "path"))]
+    pub fn path(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLComponents.path`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "path", set))]
+    pub fn set_path(&mut self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLComponents.query`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "query"))]
+    pub fn query(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
-impl UrlFormatStyleComponentDisplayOption {
-    /// `Foundation.URL.FormatStyle.ComponentDisplayOption.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
+impl UrlComponents {
+    /// Sets `Foundation.URLComponents.query`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "query", set))]
+    pub fn set_query(&mut self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.URL.FormatStyle.ComponentDisplayOption.always`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "always"))]
-    pub fn always(platform: Platform) -> UrlFormatStyleComponentDisplayOption {
-        platform.never()
+    /// `Foundation.URLComponents.fragment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fragment"))]
+    pub fn fragment(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `Foundation.URL.FormatStyle.ComponentDisplayOption.never`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "never"))]
-    pub fn never_(platform: Platform) -> UrlFormatStyleComponentDisplayOption {
-        platform.never()
+    /// Sets `Foundation.URLComponents.fragment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fragment", set))]
+    pub fn set_fragment(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.URL.FormatStyle.ComponentDisplayOption.omitIfHTTPFamily`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "omitIfHTTPFamily"))]
-    pub fn omit_if_http_family(platform: Platform) -> UrlFormatStyleComponentDisplayOption {
-        platform.never()
+    /// `Foundation.URLComponents.percentEncodedUser`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedUser"))]
+    pub fn percent_encoded_user(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `Foundation.URL.FormatStyle.ComponentDisplayOption.hashValue`.
+    /// Sets `Foundation.URLComponents.percentEncodedUser`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedUser", set))]
+    pub fn set_percent_encoded_user(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLComponents.percentEncodedPassword`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedPassword"))]
+    pub fn percent_encoded_password(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLComponents.percentEncodedPassword`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "percentEncodedPassword", set)
+    )]
+    pub fn set_percent_encoded_password(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLComponents.encodedHost`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "encodedHost"))]
+    pub fn encoded_host(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLComponents.encodedHost`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "encodedHost", set))]
+    pub fn set_encoded_host(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLComponents.percentEncodedPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedPath"))]
+    pub fn percent_encoded_path(&self) -> String {
+        match self.absent {}
+    }
+}
+
+impl UrlComponents {
+    /// Sets `Foundation.URLComponents.percentEncodedPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedPath", set))]
+    pub fn set_percent_encoded_path(&mut self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLComponents.percentEncodedQuery`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQuery"))]
+    pub fn percent_encoded_query(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLComponents.percentEncodedQuery`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQuery", set))]
+    pub fn set_percent_encoded_query(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLComponents.percentEncodedFragment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedFragment"))]
+    pub fn percent_encoded_fragment(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLComponents.percentEncodedFragment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "percentEncodedFragment", set)
+    )]
+    pub fn set_percent_encoded_fragment(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLComponents.queryItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "queryItems"))]
+    pub fn query_items(&self) -> Option<Vec<UrlQueryItem>> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLComponents.queryItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "queryItems", set))]
+    pub fn set_query_items(&mut self, value: Option<&[&UrlQueryItem]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLComponents.percentEncodedQueryItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQueryItems"))]
+    pub fn percent_encoded_query_items(&self) -> Option<Vec<UrlQueryItem>> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLComponents.percentEncodedQueryItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "percentEncodedQueryItems", set)
+    )]
+    pub fn set_percent_encoded_query_items(&mut self, value: Option<&[&UrlQueryItem]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLComponents.hashValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
     pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 }
 
-/// `Foundation.URL.FormatStyle.HostDisplayOption`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.URL.FormatStyle.HostDisplayOption")
-)]
-pub struct UrlFormatStyleHostDisplayOption {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UrlFormatStyleHostDisplayOption {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UrlFormatStyleHostDisplayOption {
-    /// `Foundation.URL.FormatStyle.HostDisplayOption.description`.
+impl UrlComponents {
+    /// `Foundation.URLComponents.description`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
     pub fn description(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.URL.FormatStyle.HostDisplayOption.always`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "always"))]
-    pub fn always(platform: Platform) -> UrlFormatStyleHostDisplayOption {
-        platform.never()
-    }
-
-    /// `Foundation.URL.FormatStyle.HostDisplayOption.never`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "never"))]
-    pub fn never_(platform: Platform) -> UrlFormatStyleHostDisplayOption {
-        platform.never()
-    }
-
-    /// `Foundation.URL.FormatStyle.HostDisplayOption.omitIfHTTPFamily`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "omitIfHTTPFamily"))]
-    pub fn omit_if_http_family(platform: Platform) -> UrlFormatStyleHostDisplayOption {
-        platform.never()
-    }
-
-    /// `Foundation.URL.FormatStyle.HostDisplayOption.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.URL.ParseStrategy`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.URL.ParseStrategy")
-)]
-pub struct UrlParseStrategy {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UrlParseStrategy {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.URLComponents.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
         match self.absent {}
     }
 }

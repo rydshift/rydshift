@@ -3,184 +3,222 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCollectionView {
-    /// `UIKit.UICollectionView.contextMenuInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contextMenuInteraction"))]
-    pub fn context_menu_interaction(&self) -> Option<UiContextMenuInteraction> {
+impl UiCellConfigurationState {
+    /// `UIKit.UICellConfigurationState.traitCollection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection"))]
+    pub fn trait_collection(&self) -> UiTraitCollection {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.reorderingCadence`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "reorderingCadence"))]
-    pub fn reordering_cadence(&self) -> UiCollectionViewReorderingCadence {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionView.reorderingCadence`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "reorderingCadence", set))]
-    pub fn set_reordering_cadence(&self, value: UiCollectionViewReorderingCadence) {
+    /// Sets `UIKit.UICellConfigurationState.traitCollection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection", set))]
+    pub fn set_trait_collection(&mut self, value: &UiTraitCollection) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.selfSizingInvalidation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selfSizingInvalidation"))]
-    pub fn self_sizing_invalidation(&self) -> UiCollectionViewSelfSizingInvalidation {
+    /// `UIKit.UICellConfigurationState.isDisabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDisabled"))]
+    pub fn is_disabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionView.selfSizingInvalidation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "selfSizingInvalidation", set)
-    )]
-    pub fn set_self_sizing_invalidation(&self, value: UiCollectionViewSelfSizingInvalidation) {
+    /// Sets `UIKit.UICellConfigurationState.isDisabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDisabled", set))]
+    pub fn set_is_disabled(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.backgroundView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundView"))]
-    pub fn background_view(&self) -> Option<UiView> {
+    /// `UIKit.UICellConfigurationState.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
+    pub fn is_highlighted(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionView.backgroundView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundView", set))]
-    pub fn set_background_view(&self, value: Option<&UiView>) {
+    /// Sets `UIKit.UICellConfigurationState.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
+    pub fn set_is_highlighted(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.register(_:forCellWithReuseIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "register(_:forCellWithReuseIdentifier:)")
-    )]
-    pub fn register_for_cell_with_reuse_identifier(&self, nib: Option<&UiNib>, identifier: &str) {
-        let _ = (nib, identifier);
+    /// `UIKit.UICellConfigurationState.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
+    pub fn is_selected(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.register(_:forSupplementaryViewOfKind:withReuseIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "register(_:forSupplementaryViewOfKind:withReuseIdentifier:)"
-        )
-    )]
-    pub fn register_for_supplementary_view_of_kind_with_reuse_identifier(
-        &self,
-        nib: Option<&UiNib>,
-        kind: &str,
-        identifier: &str,
-    ) {
-        let _ = (nib, kind, identifier);
+    /// Sets `UIKit.UICellConfigurationState.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
+    pub fn set_is_selected(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.dequeueReusableCell(withReuseIdentifier:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "dequeueReusableCell(withReuseIdentifier:for:)")
-    )]
-    pub fn dequeue_reusable_cell(
-        &self,
-        identifier: &str,
-        index_path: &IndexPath,
-    ) -> UiCollectionViewCell {
-        let _ = (identifier, index_path);
+    /// `UIKit.UICellConfigurationState.isFocused`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFocused"))]
+    pub fn is_focused(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellConfigurationState.isFocused`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFocused", set))]
+    pub fn set_is_focused(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiCollectionView {
-    /// `UIKit.UICollectionView.dequeueReusableSupplementaryView(ofKind:withReuseIdentifier:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "dequeueReusableSupplementaryView(ofKind:withReuseIdentifier:for:)"
-        )
-    )]
-    pub fn dequeue_reusable_supplementary_view(
-        &self,
-        element_kind: &str,
-        identifier: &str,
-        index_path: &IndexPath,
-    ) -> UiCollectionReusableView {
-        let _ = (element_kind, identifier, index_path);
+impl UiCellConfigurationState {
+    /// `UIKit.UICellConfigurationState.isPinned`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPinned"))]
+    pub fn is_pinned(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.allowsSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelection"))]
-    pub fn allows_selection(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionView.allowsSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelection", set))]
-    pub fn set_allows_selection(&self, value: bool) {
+    /// Sets `UIKit.UICellConfigurationState.isPinned`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPinned", set))]
+    pub fn set_is_pinned(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.allowsMultipleSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMultipleSelection"))]
-    pub fn allows_multiple_selection(&self) -> bool {
+    /// `UIKit.UICellConfigurationState.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
+    pub fn is_editing(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionView.allowsMultipleSelection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsMultipleSelection", set)
-    )]
-    pub fn set_allows_multiple_selection(&self, value: bool) {
+    /// Sets `UIKit.UICellConfigurationState.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing", set))]
+    pub fn set_is_editing(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.indexPathsForSelectedItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "indexPathsForSelectedItems")
-    )]
-    pub fn index_paths_for_selected_items(&self) -> Option<Vec<IndexPath>> {
+    /// `UIKit.UICellConfigurationState.isExpanded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExpanded"))]
+    pub fn is_expanded(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.selectItem(at:animated:scrollPosition:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "selectItem(at:animated:scrollPosition:)")
-    )]
-    pub fn select_item(
-        &self,
-        index_path: Option<&IndexPath>,
-        animated: bool,
-        scroll_position: &UiCollectionViewScrollPosition,
-    ) {
-        let _ = (index_path, animated, scroll_position);
+    /// Sets `UIKit.UICellConfigurationState.isExpanded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExpanded", set))]
+    pub fn set_is_expanded(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.deselectItem(at:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectItem(at:animated:)"))]
-    pub fn deselect_item(&self, index_path: &IndexPath, animated: bool) {
-        let _ = (index_path, animated);
+    /// `UIKit.UICellConfigurationState.isSwiped`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSwiped"))]
+    pub fn is_swiped(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.hasUncommittedUpdates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUncommittedUpdates"))]
-    pub fn has_uncommitted_updates(&self) -> bool {
+    /// Sets `UIKit.UICellConfigurationState.isSwiped`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSwiped", set))]
+    pub fn set_is_swiped(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.reloadData()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadData()"))]
-    pub fn reload_data(&self) {
+    /// `UIKit.UICellConfigurationState.isReordering`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReordering"))]
+    pub fn is_reordering(&self) -> bool {
         match self.absent {}
     }
+
+    /// Sets `UIKit.UICellConfigurationState.isReordering`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReordering", set))]
+    pub fn set_is_reordering(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiCellConfigurationState {
+    /// `UIKit.UICellConfigurationState.cellDragState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDragState"))]
+    pub fn cell_drag_state(&self) -> UiCellConfigurationStateDragState {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellConfigurationState.cellDragState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDragState", set))]
+    pub fn set_cell_drag_state(&mut self, value: UiCellConfigurationStateDragState) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellConfigurationState.cellDropState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDropState"))]
+    pub fn cell_drop_state(&self) -> UiCellConfigurationStateDropState {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellConfigurationState.cellDropState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellDropState", set))]
+    pub fn set_cell_drop_state(&mut self, value: UiCellConfigurationStateDropState) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellConfigurationState.init(traitCollection:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(traitCollection:)"))]
+    pub fn with_trait_collection(
+        platform: Platform,
+        trait_collection: &UiTraitCollection,
+    ) -> UiCellConfigurationState {
+        let _ = trait_collection;
+        platform.never()
+    }
+
+    /// `UIKit.UICellConfigurationState.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellConfigurationState.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellConfigurationState.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UICellConfigurationState.DragState`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UICellConfigurationState.DragState")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiCellConfigurationStateDragState {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "lifting"))]
+    Lifting,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "dragging"))]
+    Dragging,
+}
+
+/// `UIKit.UICellConfigurationState.DropState`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UICellConfigurationState.DropState")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiCellConfigurationStateDropState {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "notTargeted"))]
+    NotTargeted,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "targeted"))]
+    Targeted,
 }

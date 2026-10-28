@@ -3,195 +3,226 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextView {
-    /// `AppKit.NSTextView.writingToolsBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior"))]
-    pub fn writing_tools_behavior(&self) -> NsWritingToolsBehavior {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.writingToolsBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior", set))]
-    pub fn set_writing_tools_behavior(&self, value: NsWritingToolsBehavior) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.allowedWritingToolsResultOptions`.
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.setAccessibilitySortDirection(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowedWritingToolsResultOptions")
+        rydshift_tool::apple(method = "setAccessibilitySortDirection(_:)")
     )]
-    pub fn allowed_writing_tools_result_options(&self) -> NsWritingToolsResultOptions {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.allowedWritingToolsResultOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowedWritingToolsResultOptions", set)
-    )]
-    pub fn set_allowed_writing_tools_result_options(&self, value: &NsWritingToolsResultOptions) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.smartInsertDeleteEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartInsertDeleteEnabled"))]
-    pub fn smart_insert_delete_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.smartInsertDeleteEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "smartInsertDeleteEnabled", set)
-    )]
-    pub fn set_smart_insert_delete_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.smartDeleteRange(forProposedRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "smartDeleteRange(forProposedRange:)")
-    )]
-    pub fn smart_delete_range(&self, proposed_char_range: NsRange) -> NsRange {
-        let _ = proposed_char_range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.toggleSmartInsertDelete(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleSmartInsertDelete(_:)"))]
-    pub fn toggle_smart_insert_delete(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.smartInsert(beforeStringFor:replacing:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "smartInsert(beforeStringFor:replacing:)")
-    )]
-    pub fn smart_insert_before_string_for_replacing(
+    pub fn set_accessibility_sort_direction(
         &self,
-        paste_string: &str,
-        char_range_to_replace: NsRange,
-    ) -> Option<String> {
-        let _ = (paste_string, char_range_to_replace);
+        accessibility_sort_direction: NsAccessibilitySortDirection,
+    ) {
+        let _ = accessibility_sort_direction;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.smartInsert(afterStringFor:replacing:)`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityRowHeaderUIElements(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "smartInsert(afterStringFor:replacing:)")
+        rydshift_tool::apple(method = "setAccessibilityRowHeaderUIElements(_:)")
     )]
-    pub fn smart_insert_after_string_for_replacing(
+    pub fn set_accessibility_row_header_ui_elements(
         &self,
-        paste_string: &str,
-        char_range_to_replace: NsRange,
-    ) -> Option<String> {
-        let _ = (paste_string, char_range_to_replace);
+        accessibility_row_header_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_row_header_ui_elements;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilitySelectedCells(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedCells(_:)")
+    )]
+    pub fn set_accessibility_selected_cells(
+        &self,
+        accessibility_selected_cells: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_cells;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityVisibleCells(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleCells(_:)")
+    )]
+    pub fn set_accessibility_visible_cells(
+        &self,
+        accessibility_visible_cells: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_visible_cells;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityColumnHeaderUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityColumnHeaderUIElements(_:)")
+    )]
+    pub fn set_accessibility_column_header_ui_elements(
+        &self,
+        accessibility_column_header_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_column_header_ui_elements;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.accessibilityRowIndexRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityRowIndexRange()")
+    )]
+    pub fn accessibility_row_index_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityRowIndexRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRowIndexRange(_:)")
+    )]
+    pub fn set_accessibility_row_index_range(&self, accessibility_row_index_range: NsRange) {
+        let _ = accessibility_row_index_range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.accessibilityColumnIndexRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityColumnIndexRange()")
+    )]
+    pub fn accessibility_column_index_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityColumnIndexRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityColumnIndexRange(_:)")
+    )]
+    pub fn set_accessibility_column_index_range(&self, accessibility_column_index_range: NsRange) {
+        let _ = accessibility_column_index_range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.accessibilityInsertionPointLineNumber()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityInsertionPointLineNumber()")
+    )]
+    pub fn accessibility_insertion_point_line_number(&self) -> isize {
         match self.absent {}
     }
 }
 
-impl NsTextView {
-    /// `AppKit.NSTextView.isAutomaticQuoteSubstitutionEnabled`.
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.setAccessibilityInsertionPointLineNumber(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isAutomaticQuoteSubstitutionEnabled")
+        rydshift_tool::apple(method = "setAccessibilityInsertionPointLineNumber(_:)")
     )]
-    pub fn is_automatic_quote_substitution_enabled(&self) -> bool {
+    pub fn set_accessibility_insertion_point_line_number(
+        &self,
+        accessibility_insertion_point_line_number: isize,
+    ) {
+        let _ = accessibility_insertion_point_line_number;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.isAutomaticQuoteSubstitutionEnabled`.
+    /// `AppKit.NSSliderAccessory.accessibilitySharedCharacterRange()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isAutomaticQuoteSubstitutionEnabled", set)
+        rydshift_tool::apple(method = "accessibilitySharedCharacterRange()")
     )]
-    pub fn set_is_automatic_quote_substitution_enabled(&self, value: bool) {
-        let _ = value;
+    pub fn accessibility_shared_character_range(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.toggleAutomaticQuoteSubstitution(_:)`.
+    /// `AppKit.NSSliderAccessory.setAccessibilitySharedCharacterRange(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticQuoteSubstitution(_:)")
+        rydshift_tool::apple(method = "setAccessibilitySharedCharacterRange(_:)")
     )]
-    pub fn toggle_automatic_quote_substitution(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_shared_character_range(
+        &self,
+        accessibility_shared_character_range: NsRange,
+    ) {
+        let _ = accessibility_shared_character_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.isAutomaticLinkDetectionEnabled`.
+    /// `AppKit.NSSliderAccessory.setAccessibilitySharedTextUIElements(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isAutomaticLinkDetectionEnabled")
+        rydshift_tool::apple(method = "setAccessibilitySharedTextUIElements(_:)")
     )]
-    pub fn is_automatic_link_detection_enabled(&self) -> bool {
+    pub fn set_accessibility_shared_text_ui_elements(
+        &self,
+        accessibility_shared_text_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_shared_text_ui_elements;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.isAutomaticLinkDetectionEnabled`.
+    /// `AppKit.NSSliderAccessory.accessibilityVisibleCharacterRange()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isAutomaticLinkDetectionEnabled", set)
+        rydshift_tool::apple(method = "accessibilityVisibleCharacterRange()")
     )]
-    pub fn set_is_automatic_link_detection_enabled(&self, value: bool) {
-        let _ = value;
+    pub fn accessibility_visible_character_range(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.toggleAutomaticLinkDetection(_:)`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityVisibleCharacterRange(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticLinkDetection(_:)")
+        rydshift_tool::apple(method = "setAccessibilityVisibleCharacterRange(_:)")
     )]
-    pub fn toggle_automatic_link_detection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_accessibility_visible_character_range(
+        &self,
+        accessibility_visible_character_range: NsRange,
+    ) {
+        let _ = accessibility_visible_character_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.isAutomaticDataDetectionEnabled`.
+    /// `AppKit.NSSliderAccessory.accessibilityNumberOfCharacters()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isAutomaticDataDetectionEnabled")
+        rydshift_tool::apple(method = "accessibilityNumberOfCharacters()")
     )]
-    pub fn is_automatic_data_detection_enabled(&self) -> bool {
+    pub fn accessibility_number_of_characters(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.isAutomaticDataDetectionEnabled`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityNumberOfCharacters(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isAutomaticDataDetectionEnabled", set)
+        rydshift_tool::apple(method = "setAccessibilityNumberOfCharacters(_:)")
     )]
-    pub fn set_is_automatic_data_detection_enabled(&self, value: bool) {
-        let _ = value;
+    pub fn set_accessibility_number_of_characters(
+        &self,
+        accessibility_number_of_characters: isize,
+    ) {
+        let _ = accessibility_number_of_characters;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.toggleAutomaticDataDetection(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticDataDetection(_:)")
-    )]
-    pub fn toggle_automatic_data_detection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSSliderAccessory.accessibilitySelectedText()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilitySelectedText()"))]
+    pub fn accessibility_selected_text(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.isAutomaticDashSubstitutionEnabled`.
+    /// `AppKit.NSSliderAccessory.setAccessibilitySelectedText(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isAutomaticDashSubstitutionEnabled")
+        rydshift_tool::apple(method = "setAccessibilitySelectedText(_:)")
     )]
-    pub fn is_automatic_dash_substitution_enabled(&self) -> bool {
+    pub fn set_accessibility_selected_text(&self, accessibility_selected_text: Option<&str>) {
+        let _ = accessibility_selected_text;
         match self.absent {}
     }
 }

@@ -3,195 +3,226 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPrintOperation {
-    /// `AppKit.NSPrintOperation.init(view:printInfo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:printInfo:)"))]
-    pub fn with_view_print_info(
-        main: MainThread,
-        view: &NsView,
-        print_info: &NsPrintInfo,
-    ) -> NsPrintOperation {
-        let _ = (view, print_info);
-        main.never()
-    }
-
-    /// `AppKit.NSPrintOperation.pdfOperation(with:inside:to:printInfo:)`.
+impl NsMenu {
+    /// `AppKit.NSMenu.setAccessibilitySortDirection(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "pdfOperation(with:inside:to:printInfo:)")
+        rydshift_tool::apple(method = "setAccessibilitySortDirection(_:)")
     )]
-    pub fn pdf_operation_with_inside_to_print_info(
-        main: MainThread,
-        view: &NsView,
-        rect: CgRect,
-        data: &NsMutableData,
-        print_info: &NsPrintInfo,
-    ) -> NsPrintOperation {
-        let _ = (view, rect, data, print_info);
-        main.never()
+    pub fn set_accessibility_sort_direction(
+        &self,
+        accessibility_sort_direction: NsAccessibilitySortDirection,
+    ) {
+        let _ = accessibility_sort_direction;
+        match self.absent {}
     }
 
-    /// `AppKit.NSPrintOperation.pdfOperation(with:inside:toPath:printInfo:)`.
+    /// `AppKit.NSMenu.setAccessibilityRowHeaderUIElements(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "pdfOperation(with:inside:toPath:printInfo:)")
+        rydshift_tool::apple(method = "setAccessibilityRowHeaderUIElements(_:)")
     )]
-    pub fn pdf_operation_with_inside_to_path_print_info(
-        main: MainThread,
-        view: &NsView,
-        rect: CgRect,
-        path: &str,
-        print_info: &NsPrintInfo,
-    ) -> NsPrintOperation {
-        let _ = (view, rect, path, print_info);
-        main.never()
+    pub fn set_accessibility_row_header_ui_elements(
+        &self,
+        accessibility_row_header_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_row_header_ui_elements;
+        match self.absent {}
     }
 
-    /// `AppKit.NSPrintOperation.epsOperation(with:inside:to:printInfo:)`.
+    /// `AppKit.NSMenu.setAccessibilitySelectedCells(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "epsOperation(with:inside:to:printInfo:)")
+        rydshift_tool::apple(method = "setAccessibilitySelectedCells(_:)")
     )]
-    pub fn eps_operation_with_inside_to_print_info(
-        main: MainThread,
-        view: &NsView,
-        rect: CgRect,
-        data: &NsMutableData,
-        print_info: &NsPrintInfo,
-    ) -> NsPrintOperation {
-        let _ = (view, rect, data, print_info);
-        main.never()
+    pub fn set_accessibility_selected_cells(
+        &self,
+        accessibility_selected_cells: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_cells;
+        match self.absent {}
     }
 
-    /// `AppKit.NSPrintOperation.epsOperation(with:inside:toPath:printInfo:)`.
+    /// `AppKit.NSMenu.setAccessibilityVisibleCells(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "epsOperation(with:inside:toPath:printInfo:)")
+        rydshift_tool::apple(method = "setAccessibilityVisibleCells(_:)")
     )]
-    pub fn eps_operation_with_inside_to_path_print_info(
-        main: MainThread,
-        view: &NsView,
-        rect: CgRect,
-        path: &str,
-        print_info: &NsPrintInfo,
-    ) -> NsPrintOperation {
-        let _ = (view, rect, path, print_info);
-        main.never()
+    pub fn set_accessibility_visible_cells(
+        &self,
+        accessibility_visible_cells: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_visible_cells;
+        match self.absent {}
     }
 
-    /// `AppKit.NSPrintOperation.init(view:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
-    pub fn with_view(main: MainThread, view: &NsView) -> NsPrintOperation {
-        let _ = view;
-        main.never()
-    }
-
-    /// `AppKit.NSPrintOperation.pdfOperation(with:inside:to:)`.
+    /// `AppKit.NSMenu.setAccessibilityColumnHeaderUIElements(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "pdfOperation(with:inside:to:)")
+        rydshift_tool::apple(method = "setAccessibilityColumnHeaderUIElements(_:)")
     )]
-    pub fn pdf_operation_with_inside_to(
-        main: MainThread,
-        view: &NsView,
-        rect: CgRect,
-        data: &NsMutableData,
-    ) -> NsPrintOperation {
-        let _ = (view, rect, data);
-        main.never()
+    pub fn set_accessibility_column_header_ui_elements(
+        &self,
+        accessibility_column_header_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_column_header_ui_elements;
+        match self.absent {}
     }
 
-    /// `AppKit.NSPrintOperation.epsOperation(with:inside:to:)`.
+    /// `AppKit.NSMenu.accessibilityRowIndexRange()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "epsOperation(with:inside:to:)")
+        rydshift_tool::apple(method = "accessibilityRowIndexRange()")
     )]
-    pub fn eps_operation_with_inside_to(
-        main: MainThread,
-        view: &NsView,
-        rect: CgRect,
-        data: Option<&NsMutableData>,
-    ) -> NsPrintOperation {
-        let _ = (view, rect, data);
-        main.never()
+    pub fn accessibility_row_index_range(&self) -> NsRange {
+        match self.absent {}
     }
 
-    /// `AppKit.NSPrintOperation.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(main: MainThread) -> Option<NsPrintOperation> {
-        main.never()
+    /// `AppKit.NSMenu.setAccessibilityRowIndexRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRowIndexRange(_:)")
+    )]
+    pub fn set_accessibility_row_index_range(&self, accessibility_row_index_range: NsRange) {
+        let _ = accessibility_row_index_range;
+        match self.absent {}
     }
 
-    /// Sets `AppKit.NSPrintOperation.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current", set))]
-    pub fn set_current(main: MainThread, value: Option<&NsPrintOperation>) {
-        let _ = value;
-        main.never()
+    /// `AppKit.NSMenu.accessibilityColumnIndexRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityColumnIndexRange()")
+    )]
+    pub fn accessibility_column_index_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.setAccessibilityColumnIndexRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityColumnIndexRange(_:)")
+    )]
+    pub fn set_accessibility_column_index_range(&self, accessibility_column_index_range: NsRange) {
+        let _ = accessibility_column_index_range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.accessibilityInsertionPointLineNumber()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityInsertionPointLineNumber()")
+    )]
+    pub fn accessibility_insertion_point_line_number(&self) -> isize {
+        match self.absent {}
     }
 }
 
-impl NsPrintOperation {
-    /// `AppKit.NSPrintOperation.isCopyingOperation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCopyingOperation"))]
-    pub fn is_copying_operation(&self) -> bool {
+impl NsMenu {
+    /// `AppKit.NSMenu.setAccessibilityInsertionPointLineNumber(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityInsertionPointLineNumber(_:)")
+    )]
+    pub fn set_accessibility_insertion_point_line_number(
+        &self,
+        accessibility_insertion_point_line_number: isize,
+    ) {
+        let _ = accessibility_insertion_point_line_number;
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintOperation.preferredRenderingQuality`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredRenderingQuality"))]
-    pub fn preferred_rendering_quality(&self) -> NsPrintOperationRenderingQuality {
+    /// `AppKit.NSMenu.accessibilitySharedCharacterRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySharedCharacterRange()")
+    )]
+    pub fn accessibility_shared_character_range(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintOperation.jobTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "jobTitle"))]
-    pub fn job_title(&self) -> Option<String> {
+    /// `AppKit.NSMenu.setAccessibilitySharedCharacterRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySharedCharacterRange(_:)")
+    )]
+    pub fn set_accessibility_shared_character_range(
+        &self,
+        accessibility_shared_character_range: NsRange,
+    ) {
+        let _ = accessibility_shared_character_range;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPrintOperation.jobTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "jobTitle", set))]
-    pub fn set_job_title(&self, value: Option<&str>) {
-        let _ = value;
+    /// `AppKit.NSMenu.setAccessibilitySharedTextUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySharedTextUIElements(_:)")
+    )]
+    pub fn set_accessibility_shared_text_ui_elements(
+        &self,
+        accessibility_shared_text_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_shared_text_ui_elements;
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintOperation.showsPrintPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsPrintPanel"))]
-    pub fn shows_print_panel(&self) -> bool {
+    /// `AppKit.NSMenu.accessibilityVisibleCharacterRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityVisibleCharacterRange()")
+    )]
+    pub fn accessibility_visible_character_range(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPrintOperation.showsPrintPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsPrintPanel", set))]
-    pub fn set_shows_print_panel(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSMenu.setAccessibilityVisibleCharacterRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleCharacterRange(_:)")
+    )]
+    pub fn set_accessibility_visible_character_range(
+        &self,
+        accessibility_visible_character_range: NsRange,
+    ) {
+        let _ = accessibility_visible_character_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintOperation.showsProgressPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsProgressPanel"))]
-    pub fn shows_progress_panel(&self) -> bool {
+    /// `AppKit.NSMenu.accessibilityNumberOfCharacters()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityNumberOfCharacters()")
+    )]
+    pub fn accessibility_number_of_characters(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPrintOperation.showsProgressPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsProgressPanel", set))]
-    pub fn set_shows_progress_panel(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSMenu.setAccessibilityNumberOfCharacters(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityNumberOfCharacters(_:)")
+    )]
+    pub fn set_accessibility_number_of_characters(
+        &self,
+        accessibility_number_of_characters: isize,
+    ) {
+        let _ = accessibility_number_of_characters;
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintOperation.printPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printPanel"))]
-    pub fn print_panel(&self) -> NsPrintPanel {
+    /// `AppKit.NSMenu.accessibilitySelectedText()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilitySelectedText()"))]
+    pub fn accessibility_selected_text(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPrintOperation.printPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printPanel", set))]
-    pub fn set_print_panel(&self, value: &NsPrintPanel) {
-        let _ = value;
+    /// `AppKit.NSMenu.setAccessibilitySelectedText(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedText(_:)")
+    )]
+    pub fn set_accessibility_selected_text(&self, accessibility_selected_text: Option<&str>) {
+        let _ = accessibility_selected_text;
         match self.absent {}
     }
 }

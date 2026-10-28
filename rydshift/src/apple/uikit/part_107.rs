@@ -3,77 +3,53 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCollectionViewScrollPosition {
-    /// `UIKit.UICollectionView.ScrollPosition.top`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "top", main_actor))]
-    pub fn top(main: MainThread) -> UiCollectionViewScrollPosition {
-        main.never()
-    }
-
-    /// `UIKit.UICollectionView.ScrollPosition.centeredVertically`.
+impl UiCollectionViewController {
+    /// `UIKit.UICollectionViewController.scrollViewShouldScrollToTop(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "centeredVertically", main_actor)
+        rydshift_tool::apple(method = "scrollViewShouldScrollToTop(_:)")
     )]
-    pub fn centered_vertically(main: MainThread) -> UiCollectionViewScrollPosition {
-        main.never()
+    pub fn scroll_view_should_scroll_to_top(&self, scroll_view: &UiScrollView) -> bool {
+        let _ = scroll_view;
+        match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.ScrollPosition.bottom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bottom", main_actor))]
-    pub fn bottom(main: MainThread) -> UiCollectionViewScrollPosition {
-        main.never()
-    }
-
-    /// `UIKit.UICollectionView.ScrollPosition.left`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "left", main_actor))]
-    pub fn left(main: MainThread) -> UiCollectionViewScrollPosition {
-        main.never()
-    }
-
-    /// `UIKit.UICollectionView.ScrollPosition.centeredHorizontally`.
+    /// `UIKit.UICollectionViewController.scrollViewDidScrollToTop(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "centeredHorizontally", main_actor)
+        rydshift_tool::apple(method = "scrollViewDidScrollToTop(_:)")
     )]
-    pub fn centered_horizontally(main: MainThread) -> UiCollectionViewScrollPosition {
-        main.never()
+    pub fn scroll_view_did_scroll_to_top(&self, scroll_view: &UiScrollView) {
+        let _ = scroll_view;
+        match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.ScrollPosition.right`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "right", main_actor))]
-    pub fn right(main: MainThread) -> UiCollectionViewScrollPosition {
-        main.never()
+    /// `UIKit.UICollectionViewController.scrollViewDidChangeAdjustedContentInset(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollViewDidChangeAdjustedContentInset(_:)")
+    )]
+    pub fn scroll_view_did_change_adjusted_content_inset(&self, scroll_view: &UiScrollView) {
+        let _ = scroll_view;
+        match self.absent {}
     }
 }
 
-/// `UIKit.UICollectionView.SelfSizingInvalidation`.
+/// `UIKit.UICollectionViewDiffableDataSourceReference`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UICollectionView.SelfSizingInvalidation")
+    rydshift_tool::apple(
+        class = "UIKit.UICollectionViewDiffableDataSourceReference",
+        main_actor
+    )
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiCollectionViewSelfSizingInvalidation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "disabled"))]
-    Disabled,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "enabled"))]
-    Enabled,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "enabledIncludingConstraints"))]
-    EnabledIncludingConstraints,
-}
-
-/// `UIKit.UICollectionViewTransitionLayout`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UICollectionViewTransitionLayout", main_actor)
-)]
-pub struct UiCollectionViewTransitionLayout {
+pub struct UiCollectionViewDiffableDataSourceReference {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiCollectionViewTransitionLayout {
+impl Clone for UiCollectionViewDiffableDataSourceReference {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -81,139 +57,139 @@ impl Clone for UiCollectionViewTransitionLayout {
     }
 }
 
-impl UiCollectionViewTransitionLayout {
-    /// The value as a `UIKit.UICollectionViewLayout`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_collection_view_layout(&self) -> UiCollectionViewLayout {
-        match self.absent {}
-    }
-
+impl UiCollectionViewDiffableDataSourceReference {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UICollectionViewTransitionLayout`.
+    /// The value, where `object` is a `UIKit.UICollectionViewDiffableDataSourceReference`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiCollectionViewTransitionLayout> {
+    pub fn downcast(object: &NsObject) -> Option<UiCollectionViewDiffableDataSourceReference> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiCollectionViewTransitionLayout) -> bool {
+    pub fn identical(&self, other: &UiCollectionViewDiffableDataSourceReference) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiCollectionViewTransitionLayout {
-    /// `UIKit.UICollectionViewTransitionLayout.transitionProgress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transitionProgress"))]
-    pub fn transition_progress(&self) -> f64 {
+impl UiCollectionViewDiffableDataSourceReference {
+    /// `UIKit.UICollectionViewDiffableDataSourceReference.snapshot()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "snapshot()"))]
+    pub fn snapshot(&self) -> NsDiffableDataSourceSnapshotReference {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionViewTransitionLayout.transitionProgress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transitionProgress", set))]
-    pub fn set_transition_progress(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewTransitionLayout.currentLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentLayout"))]
-    pub fn current_layout(&self) -> UiCollectionViewLayout {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewTransitionLayout.nextLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextLayout"))]
-    pub fn next_layout(&self) -> UiCollectionViewLayout {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewTransitionLayout.init(currentLayout:nextLayout:)`.
+    /// `UIKit.UICollectionViewDiffableDataSourceReference.applySnapshot(_:animatingDifferences:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(currentLayout:nextLayout:)")
+        rydshift_tool::apple(method = "applySnapshot(_:animatingDifferences:)")
     )]
-    pub fn with_current_layout_next_layout(
-        main: MainThread,
-        current_layout: &UiCollectionViewLayout,
-        new_layout: &UiCollectionViewLayout,
-    ) -> UiCollectionViewTransitionLayout {
-        let _ = (current_layout, new_layout);
-        main.never()
+    pub fn apply_snapshot_animating_differences(
+        &self,
+        snapshot: &NsDiffableDataSourceSnapshotReference,
+        animating_differences: bool,
+    ) {
+        let _ = (snapshot, animating_differences);
+        match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewTransitionLayout.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(
-        main: MainThread,
-        coder: &NsCoder,
-    ) -> Option<UiCollectionViewTransitionLayout> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UICollectionViewTransitionLayout.updateValue(_:forAnimatedKey:)`.
+    /// `UIKit.UICollectionViewDiffableDataSourceReference.applySnapshot(usingReloadData:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "updateValue(_:forAnimatedKey:)")
+        rydshift_tool::apple(method = "applySnapshot(usingReloadData:)")
     )]
-    pub fn update_value(&self, value: f64, key: &str) {
-        let _ = (value, key);
+    pub fn apply_snapshot_using_reload_data(
+        &self,
+        snapshot: &NsDiffableDataSourceSnapshotReference,
+    ) {
+        let _ = snapshot;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewTransitionLayout.value(forAnimatedKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "value(forAnimatedKey:)"))]
-    pub fn value(&self, key: &str) -> f64 {
-        let _ = key;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UICollectionViewUpdateItem`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UICollectionViewUpdateItem", main_actor)
-)]
-pub struct UiCollectionViewUpdateItem {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiCollectionViewUpdateItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiCollectionViewUpdateItem {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UICollectionViewDiffableDataSourceReference.index(forSectionIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "index(forSectionIdentifier:)")
+    )]
+    pub fn index_(&self, identifier: &NsObject) -> isize {
+        let _ = identifier;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UICollectionViewUpdateItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiCollectionViewUpdateItem> {
-        let _ = object;
-        None
+    /// `UIKit.UICollectionViewDiffableDataSourceReference.indexPath(forItemIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "indexPath(forItemIdentifier:)")
+    )]
+    pub fn index_path(&self, identifier: &NsObject) -> Option<IndexPath> {
+        let _ = identifier;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiCollectionViewUpdateItem) -> bool {
-        let _ = other;
+    /// `UIKit.UICollectionViewDiffableDataSourceReference.applySnapshot(_:toSection:animatingDifferences:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "applySnapshot(_:toSection:animatingDifferences:)")
+    )]
+    pub fn apply_snapshot_to_section_animating_differences(
+        &self,
+        snapshot: &NsDiffableDataSourceSectionSnapshotReference,
+        section_identifier: &NsObject,
+        animating_differences: bool,
+    ) {
+        let _ = (snapshot, section_identifier, animating_differences);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewDiffableDataSourceReference.snapshot(forSection:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "snapshot(forSection:)"))]
+    pub fn snapshot_for_section(
+        &self,
+        section: &NsObject,
+    ) -> NsDiffableDataSourceSectionSnapshotReference {
+        let _ = section;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewDiffableDataSourceReference.collectionView(_:numberOfItemsInSection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:numberOfItemsInSection:)")
+    )]
+    pub fn collection_view_number_of_items_in_section(
+        &self,
+        collection_view: &UiCollectionView,
+        section: isize,
+    ) -> isize {
+        let _ = (collection_view, section);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewDiffableDataSourceReference.collectionView(_:cellForItemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:cellForItemAt:)")
+    )]
+    pub fn collection_view_cell_for_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        index_path: &IndexPath,
+    ) -> UiCollectionViewCell {
+        let _ = (collection_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewDiffableDataSourceReference.numberOfSections(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "numberOfSections(in:)"))]
+    pub fn number_of_sections(&self, collection_view: &UiCollectionView) -> isize {
+        let _ = collection_view;
         match self.absent {}
     }
 }

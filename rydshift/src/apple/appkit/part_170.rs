@@ -3,212 +3,205 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsImage {
-    /// `AppKit.NSImage.touchBarSlideshowTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarSlideshowTemplateName")
-    )]
-    pub fn touch_bar_slideshow_template_name(platform: Platform) -> String {
+impl NsFontCollection {
+    /// `AppKit.NSFontCollection.init(descriptors:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(descriptors:)"))]
+    pub fn with_descriptors(
+        platform: Platform,
+        query_descriptors: &[&NsFontDescriptor],
+    ) -> NsFontCollection {
+        let _ = query_descriptors;
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarTagIconTemplateName`.
+    /// `AppKit.NSFontCollection.withAllAvailableDescriptors`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarTagIconTemplateName")
+        rydshift_tool::apple(static_property = "withAllAvailableDescriptors")
     )]
-    pub fn touch_bar_tag_icon_template_name(platform: Platform) -> String {
+    pub fn with_all_available_descriptors(platform: Platform) -> NsFontCollection {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarTextBoldTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextBoldTemplateName")
-    )]
-    pub fn touch_bar_text_bold_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFontCollection.init(locale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(locale:)"))]
+    pub fn with_locale(platform: Platform, locale: &Locale) -> Option<NsFontCollection> {
+        let _ = locale;
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarTextBoxTemplateName`.
+    /// `AppKit.NSFontCollection.show(_:withName:visibility:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextBoxTemplateName")
+        rydshift_tool::apple(static_method = "show(_:withName:visibility:)", throws)
     )]
-    pub fn touch_bar_text_box_template_name(platform: Platform) -> String {
+    pub fn show(
+        platform: Platform,
+        collection: &NsFontCollection,
+        name: &NsFontCollectionName,
+        visibility: &NsFontCollectionVisibility,
+    ) -> Result<(), Error> {
+        let _ = (collection, name, visibility);
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarTextCenterAlignTemplateName`.
+    /// `AppKit.NSFontCollection.hide(withName:visibility:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextCenterAlignTemplateName")
+        rydshift_tool::apple(static_method = "hide(withName:visibility:)", throws)
     )]
-    pub fn touch_bar_text_center_align_template_name(platform: Platform) -> String {
+    pub fn hide(
+        platform: Platform,
+        name: &NsFontCollectionName,
+        visibility: &NsFontCollectionVisibility,
+    ) -> Result<(), Error> {
+        let _ = (name, visibility);
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarTextItalicTemplateName`.
+    /// `AppKit.NSFontCollection.rename(fromName:visibility:toName:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextItalicTemplateName")
+        rydshift_tool::apple(static_method = "rename(fromName:visibility:toName:)", throws)
     )]
-    pub fn touch_bar_text_italic_template_name(platform: Platform) -> String {
+    pub fn rename(
+        platform: Platform,
+        old_name: &NsFontCollectionName,
+        visibility: &NsFontCollectionVisibility,
+        new_name: &NsFontCollectionName,
+    ) -> Result<(), Error> {
+        let _ = (old_name, visibility, new_name);
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarTextJustifiedAlignTemplateName`.
+    /// `AppKit.NSFontCollection.allFontCollectionNames`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextJustifiedAlignTemplateName")
+        rydshift_tool::apple(static_property = "allFontCollectionNames")
     )]
-    pub fn touch_bar_text_justified_align_template_name(platform: Platform) -> String {
+    pub fn all_font_collection_names(platform: Platform) -> Vec<NsFontCollectionName> {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarTextLeftAlignTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextLeftAlignTemplateName")
-    )]
-    pub fn touch_bar_text_left_align_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFontCollection.init(name:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:)"))]
+    pub fn with_name(platform: Platform, name: &NsFontCollectionName) -> Option<NsFontCollection> {
+        let _ = name;
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarTextListTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextListTemplateName")
-    )]
-    pub fn touch_bar_text_list_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFontCollection.init(name:visibility:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:visibility:)"))]
+    pub fn with_name_visibility(
+        platform: Platform,
+        name: &NsFontCollectionName,
+        visibility: &NsFontCollectionVisibility,
+    ) -> Option<NsFontCollection> {
+        let _ = (name, visibility);
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarTextRightAlignTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextRightAlignTemplateName")
-    )]
-    pub fn touch_bar_text_right_align_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSFontCollection.queryDescriptors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "queryDescriptors"))]
+    pub fn query_descriptors(&self) -> Option<Vec<NsFontDescriptor>> {
+        match self.absent {}
     }
 }
 
-impl NsImage {
-    /// `AppKit.NSImage.touchBarTextStrikethroughTemplateName`.
+impl NsFontCollection {
+    /// `AppKit.NSFontCollection.exclusionDescriptors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exclusionDescriptors"))]
+    pub fn exclusion_descriptors(&self) -> Option<Vec<NsFontDescriptor>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFontCollection.matchingDescriptors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "matchingDescriptors"))]
+    pub fn matching_descriptors(&self) -> Option<Vec<NsFontDescriptor>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFontCollection.matchingDescriptors(forFamily:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextStrikethroughTemplateName")
+        rydshift_tool::apple(method = "matchingDescriptors(forFamily:)")
     )]
-    pub fn touch_bar_text_strikethrough_template_name(platform: Platform) -> String {
+    pub fn matching_descriptors_for_family(&self, family: &str) -> Option<Vec<NsFontDescriptor>> {
+        let _ = family;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFontCollection.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsFontCollection> {
+        let _ = coder;
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarTextUnderlineTemplateName`.
+    /// `AppKit.NSFontCollection.didChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarTextUnderlineTemplateName")
+        rydshift_tool::apple(static_property = "didChangeNotification")
     )]
-    pub fn touch_bar_text_underline_template_name(platform: Platform) -> String {
+    pub fn did_change_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarUserAddTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarUserAddTemplateName")
-    )]
-    pub fn touch_bar_user_add_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFontCollection.actionUserInfoKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "actionUserInfoKey"))]
+    pub fn action_user_info_key(platform: Platform) -> NsFontCollectionUserInfoKey {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarUserGroupTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarUserGroupTemplateName")
-    )]
-    pub fn touch_bar_user_group_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFontCollection.nameUserInfoKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nameUserInfoKey"))]
+    pub fn name_user_info_key(platform: Platform) -> NsFontCollectionUserInfoKey {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarUserTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarUserTemplateName")
-    )]
-    pub fn touch_bar_user_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFontCollection.oldNameUserInfoKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "oldNameUserInfoKey"))]
+    pub fn old_name_user_info_key(platform: Platform) -> NsFontCollectionUserInfoKey {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarVolumeDownTemplateName`.
+    /// `AppKit.NSFontCollection.visibilityUserInfoKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarVolumeDownTemplateName")
+        rydshift_tool::apple(static_property = "visibilityUserInfoKey")
     )]
-    pub fn touch_bar_volume_down_template_name(platform: Platform) -> String {
+    pub fn visibility_user_info_key(platform: Platform) -> NsFontCollectionUserInfoKey {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarVolumeUpTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarVolumeUpTemplateName")
-    )]
-    pub fn touch_bar_volume_up_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.touchBarPlayheadTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarPlayheadTemplateName")
-    )]
-    pub fn touch_bar_playhead_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.init()`.
+    /// `AppKit.NSFontCollection.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsImage {
+    pub fn new(platform: Platform) -> NsFontCollection {
         platform.never()
     }
 }
 
-/// `AppKit.NSImageAlignment`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSImageAlignment"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsImageAlignment {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignCenter"))]
-    AlignCenter,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignTop"))]
-    AlignTop,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignTopLeft"))]
-    AlignTopLeft,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignTopRight"))]
-    AlignTopRight,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignLeft"))]
-    AlignLeft,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignBottom"))]
-    AlignBottom,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignBottomLeft"))]
-    AlignBottomLeft,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignBottomRight"))]
-    AlignBottomRight,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignRight"))]
-    AlignRight,
+impl NsFontCollection {
+    /// `AppKit.NSFontCollection.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
 }
 
-/// `AppKit.NSImage.CacheMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSImage.CacheMode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsImageCacheMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "always"))]
-    Always,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bySize"))]
-    BySize,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "never"))]
-    Never,
+/// `AppKit.NSFontCollection.ActionTypeKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSFontCollection.ActionTypeKey")
+)]
+pub struct NsFontCollectionActionTypeKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsFontCollectionActionTypeKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
 }

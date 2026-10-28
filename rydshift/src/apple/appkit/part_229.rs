@@ -3,203 +3,207 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPredicateEditor {
-    /// `AppKit.NSPredicateEditor.rowTemplates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowTemplates"))]
-    pub fn row_templates(&self) -> Vec<NsPredicateEditorRowTemplate> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPredicateEditor.rowTemplates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowTemplates", set))]
-    pub fn set_row_templates(&self, value: &[&NsPredicateEditorRowTemplate]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPredicateEditor.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsPredicateEditor {
-        let _ = frame_rect;
-        main.never()
-    }
-
-    /// `AppKit.NSPredicateEditor.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsPredicateEditor> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSPredicateEditor.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsPredicateEditor {
-        main.never()
-    }
-}
-
-/// `AppKit.NSPredicateEditorRowTemplate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSPredicateEditorRowTemplate")
-)]
-pub struct NsPredicateEditorRowTemplate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsPredicateEditorRowTemplate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsPredicateEditorRowTemplate {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSPredicateEditorRowTemplate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsPredicateEditorRowTemplate> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsPredicateEditorRowTemplate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsPredicateEditorRowTemplate {
-    /// `AppKit.NSPredicateEditorRowTemplate.match(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "match(for:)"))]
-    pub fn match_(&self, predicate: &NsPredicate) -> f64 {
-        let _ = predicate;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.templateViews`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "templateViews"))]
-    pub fn template_views(&self) -> Vec<NsView> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.setPredicate(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setPredicate(_:)"))]
-    pub fn set_predicate(&self, predicate: &NsPredicate) {
-        let _ = predicate;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.predicate(withSubpredicates:)`.
+impl NsMenu {
+    /// `AppKit.NSMenu.setAccessibilityNextContents(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "predicate(withSubpredicates:)")
+        rydshift_tool::apple(method = "setAccessibilityNextContents(_:)")
     )]
-    pub fn predicate(&self, subpredicates: Option<&[&NsPredicate]>) -> NsPredicate {
-        let _ = subpredicates;
+    pub fn set_accessibility_next_contents(
+        &self,
+        accessibility_next_contents: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_next_contents;
         match self.absent {}
     }
 
-    /// `AppKit.NSPredicateEditorRowTemplate.displayableSubpredicates(of:)`.
+    /// `AppKit.NSMenu.accessibilityOrientation()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityOrientation()"))]
+    pub fn accessibility_orientation(&self) -> NsAccessibilityOrientation {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.setAccessibilityOrientation(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "displayableSubpredicates(of:)")
+        rydshift_tool::apple(method = "setAccessibilityOrientation(_:)")
     )]
-    pub fn displayable_subpredicates(&self, predicate: &NsPredicate) -> Option<Vec<NsPredicate>> {
-        let _ = predicate;
+    pub fn set_accessibility_orientation(
+        &self,
+        accessibility_orientation: NsAccessibilityOrientation,
+    ) {
+        let _ = accessibility_orientation;
         match self.absent {}
     }
 
-    /// `AppKit.NSPredicateEditorRowTemplate.init(leftExpressions:rightExpressions:modifier:operators:options:)`.
+    /// `AppKit.NSMenu.setAccessibilityOverflowButton(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            init = "init(leftExpressions:rightExpressions:modifier:operators:options:)"
-        )
+        rydshift_tool::apple(method = "setAccessibilityOverflowButton(_:)")
     )]
-    pub fn with_left_expressions_right_expressions_modifier_operators_options(
-        platform: Platform,
-        left_expressions: &[&NsExpression],
-        right_expressions: &[&NsExpression],
-        modifier: NsComparisonPredicateModifier,
-        operators: &[&NsNumber],
-        options: isize,
-    ) -> NsPredicateEditorRowTemplate {
-        let _ = (
-            left_expressions,
-            right_expressions,
-            modifier,
-            operators,
-            options,
-        );
-        platform.never()
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.init(compoundTypes:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(compoundTypes:)"))]
-    pub fn with_compound_types(
-        platform: Platform,
-        compound_types: &[&NsNumber],
-    ) -> NsPredicateEditorRowTemplate {
-        let _ = compound_types;
-        platform.never()
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.leftExpressions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftExpressions"))]
-    pub fn left_expressions(&self) -> Option<Vec<NsExpression>> {
+    pub fn set_accessibility_overflow_button(
+        &self,
+        accessibility_overflow_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_overflow_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSPredicateEditorRowTemplate.rightExpressions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightExpressions"))]
-    pub fn right_expressions(&self) -> Option<Vec<NsExpression>> {
+    /// `AppKit.NSMenu.setAccessibilityParent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityParent(_:)"))]
+    pub fn set_accessibility_parent(&self, accessibility_parent: Option<&NsObject>) {
+        let _ = accessibility_parent;
         match self.absent {}
     }
 
-    /// `AppKit.NSPredicateEditorRowTemplate.modifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modifier"))]
-    pub fn modifier(&self) -> NsComparisonPredicateModifier {
+    /// `AppKit.NSMenu.accessibilityPlaceholderValue()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPlaceholderValue()")
+    )]
+    pub fn accessibility_placeholder_value(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.setAccessibilityPlaceholderValue(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityPlaceholderValue(_:)")
+    )]
+    pub fn set_accessibility_placeholder_value(
+        &self,
+        accessibility_placeholder_value: Option<&str>,
+    ) {
+        let _ = accessibility_placeholder_value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.setAccessibilityPreviousContents(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityPreviousContents(_:)")
+    )]
+    pub fn set_accessibility_previous_contents(
+        &self,
+        accessibility_previous_contents: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_previous_contents;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.accessibilityRole()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRole()"))]
+    pub fn accessibility_role(&self) -> Option<NsAccessibilityRole> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.setAccessibilityRole(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityRole(_:)"))]
+    pub fn set_accessibility_role(&self, accessibility_role: Option<&NsAccessibilityRole>) {
+        let _ = accessibility_role;
         match self.absent {}
     }
 }
 
-impl NsPredicateEditorRowTemplate {
-    /// `AppKit.NSPredicateEditorRowTemplate.operators`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "operators"))]
-    pub fn operators(&self) -> Option<Vec<NsNumber>> {
+impl NsMenu {
+    /// `AppKit.NSMenu.accessibilityRoleDescription()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityRoleDescription()")
+    )]
+    pub fn accessibility_role_description(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSPredicateEditorRowTemplate.options`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "options"))]
-    pub fn options(&self) -> isize {
+    /// `AppKit.NSMenu.setAccessibilityRoleDescription(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRoleDescription(_:)")
+    )]
+    pub fn set_accessibility_role_description(&self, accessibility_role_description: Option<&str>) {
+        let _ = accessibility_role_description;
         match self.absent {}
     }
 
-    /// `AppKit.NSPredicateEditorRowTemplate.compoundTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compoundTypes"))]
-    pub fn compound_types(&self) -> Option<Vec<NsNumber>> {
+    /// `AppKit.NSMenu.setAccessibilitySearchButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySearchButton(_:)")
+    )]
+    pub fn set_accessibility_search_button(&self, accessibility_search_button: Option<&NsObject>) {
+        let _ = accessibility_search_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSPredicateEditorRowTemplate.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsPredicateEditorRowTemplate> {
-        let _ = coder;
-        platform.never()
+    /// `AppKit.NSMenu.setAccessibilitySearchMenu(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySearchMenu(_:)")
+    )]
+    pub fn set_accessibility_search_menu(&self, accessibility_search_menu: Option<&NsObject>) {
+        let _ = accessibility_search_menu;
+        match self.absent {}
     }
 
-    /// `AppKit.NSPredicateEditorRowTemplate.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsPredicateEditorRowTemplate {
-        platform.never()
+    /// `AppKit.NSMenu.isAccessibilitySelected()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilitySelected()"))]
+    pub fn is_accessibility_selected(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.setAccessibilitySelected(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelected(_:)")
+    )]
+    pub fn set_accessibility_selected(&self, accessibility_selected: bool) {
+        let _ = accessibility_selected;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.setAccessibilitySelectedChildren(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedChildren(_:)")
+    )]
+    pub fn set_accessibility_selected_children(
+        &self,
+        accessibility_selected_children: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_children;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.setAccessibilityServesAsTitleForUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityServesAsTitleForUIElements(_:)")
+    )]
+    pub fn set_accessibility_serves_as_title_for_ui_elements(
+        &self,
+        accessibility_serves_as_title_for_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_serves_as_title_for_ui_elements;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.setAccessibilityShownMenu(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityShownMenu(_:)")
+    )]
+    pub fn set_accessibility_shown_menu(&self, accessibility_shown_menu: Option<&NsObject>) {
+        let _ = accessibility_shown_menu;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.setAccessibilityMinValue(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMinValue(_:)")
+    )]
+    pub fn set_accessibility_min_value(&self, accessibility_min_value: Option<&NsObject>) {
+        let _ = accessibility_min_value;
+        match self.absent {}
     }
 }

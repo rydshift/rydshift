@@ -3,188 +3,192 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAttributedStringDocumentAttributeKey {
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", module = "AppKit"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsAttributedStringDocumentAttributeKey {
+impl NsAppearanceName {
+    /// `AppKit.NSAppearance.Name.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsAppearanceName {
         let _ = raw_value;
         platform.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.init(rawValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(rawValue:)", module = "AppKit")
-    )]
-    pub fn with_raw_value(
-        platform: Platform,
-        raw_value: &str,
-    ) -> NsAttributedStringDocumentAttributeKey {
+    /// `AppKit.NSAppearance.Name.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsAppearanceName {
         let _ = raw_value;
         platform.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.documentType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "documentType", module = "AppKit")
-    )]
-    pub fn document_type(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+    /// `AppKit.NSAppearance.Name.aqua`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "aqua"))]
+    pub fn aqua(platform: Platform) -> NsAppearanceName {
         platform.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.characterEncoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "characterEncoding", module = "AppKit")
-    )]
-    pub fn character_encoding(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+    /// `AppKit.NSAppearance.Name.darkAqua`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "darkAqua"))]
+    pub fn dark_aqua(platform: Platform) -> NsAppearanceName {
         platform.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.defaultAttributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultAttributes", module = "AppKit")
-    )]
-    pub fn default_attributes(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+    /// `AppKit.NSAppearance.Name.vibrantDark`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "vibrantDark"))]
+    pub fn vibrant_dark(platform: Platform) -> NsAppearanceName {
         platform.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.paperSize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "paperSize", module = "AppKit")
-    )]
-    pub fn paper_size(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+    /// `AppKit.NSAppearance.Name.vibrantLight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "vibrantLight"))]
+    pub fn vibrant_light(platform: Platform) -> NsAppearanceName {
         platform.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.viewSize`.
+    /// `AppKit.NSAppearance.Name.accessibilityHighContrastAqua`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "viewSize", module = "AppKit")
+        rydshift_tool::apple(static_property = "accessibilityHighContrastAqua")
     )]
-    pub fn view_size(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+    pub fn accessibility_high_contrast_aqua(platform: Platform) -> NsAppearanceName {
         platform.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.viewZoom`.
+    /// `AppKit.NSAppearance.Name.accessibilityHighContrastDarkAqua`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "viewZoom", module = "AppKit")
+        rydshift_tool::apple(static_property = "accessibilityHighContrastDarkAqua")
     )]
-    pub fn view_zoom(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+    pub fn accessibility_high_contrast_dark_aqua(platform: Platform) -> NsAppearanceName {
         platform.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.viewMode`.
+    /// `AppKit.NSAppearance.Name.accessibilityHighContrastVibrantLight`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "viewMode", module = "AppKit")
+        rydshift_tool::apple(static_property = "accessibilityHighContrastVibrantLight")
     )]
-    pub fn view_mode(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+    pub fn accessibility_high_contrast_vibrant_light(platform: Platform) -> NsAppearanceName {
         platform.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.defaultFontExcluded`.
+    /// `AppKit.NSAppearance.Name.accessibilityHighContrastVibrantDark`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "defaultFontExcluded", module = "AppKit")
+        rydshift_tool::apple(static_property = "accessibilityHighContrastVibrantDark")
     )]
-    pub fn default_font_excluded(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+    pub fn accessibility_high_contrast_vibrant_dark(platform: Platform) -> NsAppearanceName {
         platform.never()
     }
 }
 
-impl NsAttributedStringDocumentAttributeKey {
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.readOnly`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "readOnly", module = "AppKit")
-    )]
-    pub fn read_only(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+/// `AppKit.NSApplication`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSApplication", main_actor)
+)]
+pub struct NsApplication {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsApplication {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsApplication {
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.backgroundColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "backgroundColor", module = "AppKit")
-    )]
-    pub fn background_color(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.hyphenationFactor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "hyphenationFactor", module = "AppKit")
-    )]
-    pub fn hyphenation_factor(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// The value, where `object` is a `AppKit.NSApplication`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsApplication> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.defaultTabInterval`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultTabInterval", module = "AppKit")
-    )]
-    pub fn default_tab_interval(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsApplication) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsApplication {
+    /// `AppKit.NSApplication.loadApplication()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "loadApplication()"))]
+    pub fn load_application(main: MainThread) {
+        main.never()
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.textLayoutSections`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textLayoutSections", module = "AppKit")
-    )]
-    pub fn text_layout_sections(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.orderedDocuments`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orderedDocuments"))]
+    pub fn ordered_documents(&self) -> Vec<NsDocument> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.textScaling`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textScaling", module = "AppKit")
-    )]
-    pub fn text_scaling(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.orderedWindows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orderedWindows"))]
+    pub fn ordered_windows(&self) -> Vec<NsWindow> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.sourceTextScaling`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "sourceTextScaling", module = "AppKit")
-    )]
-    pub fn source_text_scaling(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.activateContextHelpMode(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activateContextHelpMode(_:)"))]
+    pub fn activate_context_help_mode(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.cocoaVersion`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "cocoaVersion", module = "AppKit")
-    )]
-    pub fn cocoa_version(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.showHelp(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showHelp(_:)"))]
+    pub fn show_help(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.converted`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "converted", module = "AppKit")
-    )]
-    pub fn converted(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.runPageLayout(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runPageLayout(_:)"))]
+    pub fn run_page_layout(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAttributedString.DocumentAttributeKey.fileType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileType", module = "AppKit")
-    )]
-    pub fn file_type(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
-        platform.never()
+    /// `AppKit.NSApplication.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(main: MainThread) -> NsApplication {
+        main.never()
+    }
+
+    /// `AppKit.NSApplication.hide(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hide(_:)"))]
+    pub fn hide(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.unhide(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unhide(_:)"))]
+    pub fn unhide(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.unhideWithoutActivation()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unhideWithoutActivation()"))]
+    pub fn unhide_without_activation(&self) {
+        match self.absent {}
     }
 }

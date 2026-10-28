@@ -3,162 +3,197 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsControl {
-    /// Sets `AppKit.NSControl.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
-    pub fn set_font(&self, value: Option<&NsFont>) {
-        let _ = value;
+impl NsCollectionView {
+    /// `AppKit.NSCollectionView.setDraggingSourceOperationMask(_:forLocal:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setDraggingSourceOperationMask(_:forLocal:)")
+    )]
+    pub fn set_dragging_source_operation_mask(
+        &self,
+        drag_operation_mask: &NsDragOperation,
+        local_destination: bool,
+    ) {
+        let _ = (drag_operation_mask, local_destination);
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.usesSingleLineMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesSingleLineMode"))]
-    pub fn uses_single_line_mode(&self) -> bool {
+    /// `AppKit.NSCollectionView.elementKindInterItemGapIndicator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "elementKindInterItemGapIndicator")
+    )]
+    pub fn element_kind_inter_item_gap_indicator(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsCollectionView {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsCollectionView> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsCollectionView {
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionView.draggingSession(_:sourceOperationMaskFor:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "draggingSession(_:sourceOperationMaskFor:)")
+    )]
+    pub fn dragging_session_source_operation_mask_for(
+        &self,
+        session: &NsDraggingSession,
+        context: NsDraggingContext,
+    ) -> NsDragOperation {
+        let _ = (session, context);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSControl.usesSingleLineMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesSingleLineMode", set))]
-    pub fn set_uses_single_line_mode(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSCollectionView.draggingSession(_:willBeginAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "draggingSession(_:willBeginAt:)")
+    )]
+    pub fn dragging_session_will_begin_at(
+        &self,
+        session: &NsDraggingSession,
+        screen_point: CgPoint,
+    ) {
+        let _ = (session, screen_point);
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.lineBreakMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode"))]
-    pub fn line_break_mode(&self) -> NsLineBreakMode {
+    /// `AppKit.NSCollectionView.draggingSession(_:movedTo:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draggingSession(_:movedTo:)"))]
+    pub fn dragging_session_moved_to(&self, session: &NsDraggingSession, screen_point: CgPoint) {
+        let _ = (session, screen_point);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSControl.lineBreakMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode", set))]
-    pub fn set_line_break_mode(&self, value: NsLineBreakMode) {
-        let _ = value;
+    /// `AppKit.NSCollectionView.draggingSession(_:endedAt:operation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "draggingSession(_:endedAt:operation:)")
+    )]
+    pub fn dragging_session_ended_at_operation(
+        &self,
+        session: &NsDraggingSession,
+        screen_point: CgPoint,
+        operation: &NsDragOperation,
+    ) {
+        let _ = (session, screen_point, operation);
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
-    pub fn alignment(&self) -> NsTextAlignment {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSControl.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
-    pub fn set_alignment(&self, value: NsTextAlignment) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.baseWritingDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection"))]
-    pub fn base_writing_direction(&self) -> NsWritingDirection {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSControl.baseWritingDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection", set))]
-    pub fn set_base_writing_direction(&self, value: NsWritingDirection) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.allowsExpansionToolTips`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsExpansionToolTips"))]
-    pub fn allows_expansion_tool_tips(&self) -> bool {
+    /// `AppKit.NSCollectionView.ignoreModifierKeys(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ignoreModifierKeys(for:)"))]
+    pub fn ignore_modifier_keys(&self, session: &NsDraggingSession) -> bool {
+        let _ = session;
         match self.absent {}
     }
 }
 
-impl NsControl {
-    /// Sets `AppKit.NSControl.allowsExpansionToolTips`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsExpansionToolTips", set)
-    )]
-    pub fn set_allows_expansion_tool_tips(&self, value: bool) {
+/// `AppKit.NSCollectionViewCompositionalLayout`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSCollectionViewCompositionalLayout", main_actor)
+)]
+pub struct NsCollectionViewCompositionalLayout {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsCollectionViewCompositionalLayout {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsCollectionViewCompositionalLayout {
+    /// The value as a `AppKit.NSCollectionViewLayout`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_collection_view_layout(&self) -> NsCollectionViewLayout {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSCollectionViewCompositionalLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsCollectionViewCompositionalLayout> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsCollectionViewCompositionalLayout) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsCollectionViewCompositionalLayout {
+    /// `AppKit.NSCollectionViewCompositionalLayout.init(section:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(section:)"))]
+    pub fn with_section(
+        main: MainThread,
+        section: &NsCollectionLayoutSection,
+    ) -> NsCollectionViewCompositionalLayout {
+        let _ = section;
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionViewCompositionalLayout.init(section:configuration:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(section:configuration:)"))]
+    pub fn with_section_configuration(
+        main: MainThread,
+        section: &NsCollectionLayoutSection,
+        configuration: &NsCollectionViewCompositionalLayoutConfiguration,
+    ) -> NsCollectionViewCompositionalLayout {
+        let _ = (section, configuration);
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionViewCompositionalLayout.configuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configuration"))]
+    pub fn configuration(&self) -> NsCollectionViewCompositionalLayoutConfiguration {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCollectionViewCompositionalLayout.configuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configuration", set))]
+    pub fn set_configuration(&self, value: &NsCollectionViewCompositionalLayoutConfiguration) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSControl.expansionFrame(withFrame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "expansionFrame(withFrame:)"))]
-    pub fn expansion_frame(&self, content_frame: CgRect) -> CgRect {
-        let _ = content_frame;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.draw(withExpansionFrame:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draw(withExpansionFrame:in:)")
-    )]
-    pub fn draw(&self, content_frame: CgRect, view: &NsView) {
-        let _ = (content_frame, view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.currentEditor()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "currentEditor()"))]
-    pub fn current_editor(&self) -> Option<NsText> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.abortEditing()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "abortEditing()"))]
-    pub fn abort_editing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.validateEditing()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateEditing()"))]
-    pub fn validate_editing(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.edit(withFrame:editor:delegate:event:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "edit(withFrame:editor:delegate:event:)")
-    )]
-    pub fn edit(
-        &self,
-        rect: CgRect,
-        text_obj: &NsText,
-        delegate: Option<&NsObject>,
-        event: &NsEvent,
-    ) {
-        let _ = (rect, text_obj, delegate, event);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.select(withFrame:editor:delegate:start:length:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "select(withFrame:editor:delegate:start:length:)")
-    )]
-    pub fn select(
-        &self,
-        rect: CgRect,
-        text_obj: &NsText,
-        delegate: Option<&NsObject>,
-        sel_start: isize,
-        sel_length: isize,
-    ) {
-        let _ = (rect, text_obj, delegate, sel_start, sel_length);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.endEditing(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endEditing(_:)"))]
-    pub fn end_editing(&self, text_obj: &NsText) {
-        let _ = text_obj;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSControl.cell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cell"))]
-    pub fn cell(&self) -> Option<NsCell> {
-        match self.absent {}
+    /// `AppKit.NSCollectionViewCompositionalLayout.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(
+        main: MainThread,
+        coder: &NsCoder,
+    ) -> Option<NsCollectionViewCompositionalLayout> {
+        let _ = coder;
+        main.never()
     }
 }

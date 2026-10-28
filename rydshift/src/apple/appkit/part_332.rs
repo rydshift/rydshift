@@ -3,203 +3,210 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextLayoutFragment {
-    /// `AppKit.NSTextLayoutFragment.init(textElement:range:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textElement:range:)"))]
-    pub fn with_text_element_range(
-        platform: Platform,
-        text_element: &NsTextElement,
-        range_in_element: Option<&NsTextRange>,
-    ) -> NsTextLayoutFragment {
-        let _ = (text_element, range_in_element);
-        platform.never()
-    }
-
-    /// `AppKit.NSTextLayoutFragment.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextLayoutFragment> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSTextLayoutFragment.textLayoutManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLayoutManager"))]
-    pub fn text_layout_manager(&self) -> Option<NsTextLayoutManager> {
+impl NsSearchToolbarItem {
+    /// `AppKit.NSSearchToolbarItem.searchField`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchField"))]
+    pub fn search_field(&self) -> NsSearchField {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextLayoutFragment.textElement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textElement"))]
-    pub fn text_element(&self) -> Option<NsTextElement> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.rangeInElement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeInElement"))]
-    pub fn range_in_element(&self) -> NsTextRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.textLineFragments`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLineFragments"))]
-    pub fn text_line_fragments(&self) -> Vec<NsTextLineFragment> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.textLineFragment(forVerticalOffset:requiresExactMatch:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textLineFragment(forVerticalOffset:requiresExactMatch:)")
-    )]
-    pub fn text_line_fragment(
-        &self,
-        vertical_offset: f64,
-        requires_exact_match: bool,
-    ) -> Option<NsTextLineFragment> {
-        let _ = (vertical_offset, requires_exact_match);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.layoutQueue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutQueue"))]
-    pub fn layout_queue(&self) -> Option<OperationQueue> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextLayoutFragment.layoutQueue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutQueue", set))]
-    pub fn set_layout_queue(&self, value: Option<&OperationQueue>) {
+    /// Sets `AppKit.NSSearchToolbarItem.searchField`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchField", set))]
+    pub fn set_search_field(&self, value: &NsSearchField) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextLayoutFragment.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
-    pub fn state(&self) -> NsTextLayoutFragmentState {
-        match self.absent {}
-    }
-}
-
-impl NsTextLayoutFragment {
-    /// `AppKit.NSTextLayoutFragment.invalidateLayout()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateLayout()"))]
-    pub fn invalidate_layout(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.layoutFragmentFrame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutFragmentFrame"))]
-    pub fn layout_fragment_frame(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.renderingSurfaceBounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "renderingSurfaceBounds"))]
-    pub fn rendering_surface_bounds(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.leadingPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leadingPadding"))]
-    pub fn leading_padding(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.trailingPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailingPadding"))]
-    pub fn trailing_padding(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.topMargin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topMargin"))]
-    pub fn top_margin(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.bottomMargin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomMargin"))]
-    pub fn bottom_margin(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.draw(at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(at:in:)"))]
-    pub fn draw(&self, point: CgPoint, context: &CgContext) {
-        let _ = (point, context);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextLayoutFragment.textAttachmentViewProviders`.
+    /// `AppKit.NSSearchToolbarItem.resignsFirstResponderWithCancel`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "textAttachmentViewProviders")
+        rydshift_tool::apple(property = "resignsFirstResponderWithCancel")
     )]
-    pub fn text_attachment_view_providers(&self) -> Vec<NsTextAttachmentViewProvider> {
+    pub fn resigns_first_responder_with_cancel(&self) -> bool {
         match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSearchToolbarItem.resignsFirstResponderWithCancel`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "resignsFirstResponderWithCancel", set)
+    )]
+    pub fn set_resigns_first_responder_with_cancel(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSearchToolbarItem.preferredWidthForSearchField`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredWidthForSearchField")
+    )]
+    pub fn preferred_width_for_search_field(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSearchToolbarItem.preferredWidthForSearchField`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredWidthForSearchField", set)
+    )]
+    pub fn set_preferred_width_for_search_field(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSearchToolbarItem.beginSearchInteraction()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginSearchInteraction()"))]
+    pub fn begin_search_interaction(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSearchToolbarItem.endSearchInteraction()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endSearchInteraction()"))]
+    pub fn end_search_interaction(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSearchToolbarItem.init(itemIdentifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(itemIdentifier:)"))]
+    pub fn with_item_identifier(
+        main: MainThread,
+        item_identifier: &NsToolbarItemIdentifier,
+    ) -> NsSearchToolbarItem {
+        let _ = item_identifier;
+        main.never()
+    }
+
+    /// `AppKit.NSSearchToolbarItem.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsSearchToolbarItem {
+        main.never()
     }
 }
 
-/// `AppKit.NSTextLayoutFragment.EnumerationOptions`.
+/// `AppKit.NSSecureTextField`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSTextLayoutFragment.EnumerationOptions")
+    rydshift_tool::apple(class = "AppKit.NSSecureTextField", main_actor)
 )]
-pub struct NsTextLayoutFragmentEnumerationOptions {
+pub struct NsSecureTextField {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsTextLayoutFragmentEnumerationOptions {
+impl Clone for NsSecureTextField {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsTextLayoutFragmentEnumerationOptions {
-    /// `AppKit.NSTextLayoutFragment.EnumerationOptions.reverse`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "reverse"))]
-    pub fn reverse(platform: Platform) -> NsTextLayoutFragmentEnumerationOptions {
-        platform.never()
+impl NsSecureTextField {
+    /// The value as a `AppKit.NSTextField`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_text_field(&self) -> NsTextField {
+        match self.absent {}
     }
 
-    /// `AppKit.NSTextLayoutFragment.EnumerationOptions.estimatesSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "estimatesSize"))]
-    pub fn estimates_size(platform: Platform) -> NsTextLayoutFragmentEnumerationOptions {
-        platform.never()
+    /// The value as a `AppKit.NSControl`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_control(&self) -> NsControl {
+        match self.absent {}
     }
 
-    /// `AppKit.NSTextLayoutFragment.EnumerationOptions.ensuresLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ensuresLayout"))]
-    pub fn ensures_layout(platform: Platform) -> NsTextLayoutFragmentEnumerationOptions {
-        platform.never()
+    /// The value as a `AppKit.NSView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view(&self) -> NsView {
+        match self.absent {}
     }
 
-    /// `AppKit.NSTextLayoutFragment.EnumerationOptions.ensuresExtraLineFragment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "ensuresExtraLineFragment")
-    )]
-    pub fn ensures_extra_line_fragment(
-        platform: Platform,
-    ) -> NsTextLayoutFragmentEnumerationOptions {
-        platform.never()
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSSecureTextField`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsSecureTextField> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsSecureTextField) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }
 
-/// `AppKit.NSTextLayoutFragment.State`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSTextLayoutFragment.State")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsTextLayoutFragmentState {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "estimatedUsageBounds"))]
-    EstimatedUsageBounds,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "calculatedUsageBounds"))]
-    CalculatedUsageBounds,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "layoutAvailable"))]
-    LayoutAvailable,
+impl NsSecureTextField {
+    /// `AppKit.NSSecureTextField.init(labelWithString:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(labelWithString:)"))]
+    pub fn with_label_with_string(main: MainThread, string_value: &str) -> NsSecureTextField {
+        let _ = string_value;
+        main.never()
+    }
+
+    /// `AppKit.NSSecureTextField.init(wrappingLabelWithString:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(wrappingLabelWithString:)")
+    )]
+    pub fn with_wrapping_label_with_string(
+        main: MainThread,
+        string_value: &str,
+    ) -> NsSecureTextField {
+        let _ = string_value;
+        main.never()
+    }
+
+    /// `AppKit.NSSecureTextField.init(labelWithAttributedString:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(labelWithAttributedString:)")
+    )]
+    pub fn with_label_with_attributed_string(
+        main: MainThread,
+        attributed_string_value: &NsAttributedString,
+    ) -> NsSecureTextField {
+        let _ = attributed_string_value;
+        main.never()
+    }
+
+    /// `AppKit.NSSecureTextField.init(string:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
+    pub fn with_string(main: MainThread, string_value: &str) -> NsSecureTextField {
+        let _ = string_value;
+        main.never()
+    }
+
+    /// `AppKit.NSSecureTextField.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsSecureTextField {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSSecureTextField.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsSecureTextField> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSSecureTextField.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsSecureTextField {
+        main.never()
+    }
 }

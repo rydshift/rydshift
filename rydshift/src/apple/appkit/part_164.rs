@@ -3,248 +3,188 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsImage {
-    /// `AppKit.NSImage.prefersColorMatch`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersColorMatch"))]
-    pub fn prefers_color_match(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSImage.prefersColorMatch`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersColorMatch", set))]
-    pub fn set_prefers_color_match(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImage.matchesOnMultipleResolution`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "matchesOnMultipleResolution")
-    )]
-    pub fn matches_on_multiple_resolution(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSImage.matchesOnMultipleResolution`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "matchesOnMultipleResolution", set)
-    )]
-    pub fn set_matches_on_multiple_resolution(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImage.matchesOnlyOnBestFittingAxis`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "matchesOnlyOnBestFittingAxis")
-    )]
-    pub fn matches_only_on_best_fitting_axis(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSImage.matchesOnlyOnBestFittingAxis`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "matchesOnlyOnBestFittingAxis", set)
-    )]
-    pub fn set_matches_only_on_best_fitting_axis(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImage.draw(at:from:operation:fraction:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draw(at:from:operation:fraction:)")
-    )]
-    pub fn draw_at_from_operation_fraction(
-        &self,
-        point: CgPoint,
-        from_rect: CgRect,
-        op: NsCompositingOperation,
-        delta: f64,
-    ) {
-        let _ = (point, from_rect, op, delta);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImage.draw(in:from:operation:fraction:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draw(in:from:operation:fraction:)")
-    )]
-    pub fn draw_in_from_operation_fraction(
-        &self,
-        rect: CgRect,
-        from_rect: CgRect,
-        op: NsCompositingOperation,
-        delta: f64,
-    ) {
-        let _ = (rect, from_rect, op, delta);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImage.drawRepresentation(_:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawRepresentation(_:in:)"))]
-    pub fn draw_representation(&self, image_rep: &NsImageRep, rect: CgRect) -> bool {
-        let _ = (image_rep, rect);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImage.draw(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(in:)"))]
-    pub fn draw_in(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
-}
-
-impl NsImage {
-    /// `AppKit.NSImage.recache()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "recache()"))]
-    pub fn recache(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImage.tiffRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tiffRepresentation"))]
-    pub fn tiff_representation(&self) -> Option<Vec<u8>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImage.tiffRepresentation(using:factor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tiffRepresentation(using:factor:)")
-    )]
-    pub fn tiff_representation_using_factor(
-        &self,
-        comp: NsBitmapImageRepTiffCompression,
-        factor: f32,
-    ) -> Option<Vec<u8>> {
-        let _ = (comp, factor);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImage.representations`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representations"))]
-    pub fn representations(&self) -> Vec<NsImageRep> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImage.addRepresentations(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRepresentations(_:)"))]
-    pub fn add_representations(&self, image_reps: &[&NsImageRep]) {
-        let _ = image_reps;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImage.addRepresentation(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRepresentation(_:)"))]
-    pub fn add_representation(&self, image_rep: &NsImageRep) {
-        let _ = image_rep;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImage.removeRepresentation(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeRepresentation(_:)"))]
-    pub fn remove_representation(&self, image_rep: &NsImageRep) {
-        let _ = image_rep;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImage.isValid`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isValid"))]
-    pub fn is_valid(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImage.imageTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imageTypes"))]
-    pub fn image_types(platform: Platform) -> Vec<String> {
+impl NsEventSpecialKey {
+    /// `AppKit.NSEvent.SpecialKey.f25`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f25"))]
+    pub fn f25(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSImage.imageUnfilteredTypes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "imageUnfilteredTypes")
-    )]
-    pub fn image_unfiltered_types(platform: Platform) -> Vec<String> {
+    /// `AppKit.NSEvent.SpecialKey.f26`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f26"))]
+    pub fn f26(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f27`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f27"))]
+    pub fn f27(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f28`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f28"))]
+    pub fn f28(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f29`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f29"))]
+    pub fn f29(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f30`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f30"))]
+    pub fn f30(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f31`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f31"))]
+    pub fn f31(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f32`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f32"))]
+    pub fn f32(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f33`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f33"))]
+    pub fn f33(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.f34`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f34"))]
+    pub fn f34(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 }
 
-impl NsImage {
-    /// `AppKit.NSImage.canInit(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canInit(with:)"))]
-    pub fn can_init(platform: Platform, pasteboard: &NsPasteboard) -> bool {
-        let _ = pasteboard;
+impl NsEventSpecialKey {
+    /// `AppKit.NSEvent.SpecialKey.f35`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f35"))]
+    pub fn f35(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSImage.cacheMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cacheMode"))]
-    pub fn cache_mode(&self) -> NsImageCacheMode {
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.insert`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "insert"))]
+    pub fn insert(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSImage.cacheMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cacheMode", set))]
-    pub fn set_cache_mode(&self, value: NsImageCacheMode) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.deleteForward`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "deleteForward"))]
+    pub fn delete_forward(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// `AppKit.NSImage.alignmentRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignmentRect"))]
-    pub fn alignment_rect(&self) -> CgRect {
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.home`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "home"))]
+    pub fn home(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSImage.alignmentRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignmentRect", set))]
-    pub fn set_alignment_rect(&self, value: CgRect) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.begin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "begin"))]
+    pub fn begin(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// `AppKit.NSImage.isTemplate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTemplate"))]
-    pub fn is_template(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.end`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "end"))]
+    pub fn end(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSImage.isTemplate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTemplate", set))]
-    pub fn set_is_template(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.pageUp`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pageUp"))]
+    pub fn page_up(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// `AppKit.NSImage.accessibilityDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessibilityDescription"))]
-    pub fn accessibility_description(&self) -> Option<String> {
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.pageDown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pageDown"))]
+    pub fn page_down(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSImage.accessibilityDescription`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "accessibilityDescription", set)
-    )]
-    pub fn set_accessibility_description(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.printScreen`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "printScreen"))]
+    pub fn print_screen(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// `AppKit.NSImage.init(cgImage:size:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgImage:size:)"))]
-    pub fn with_cg_image_size(platform: Platform, cg_image: &CgImage, size: CgSize) -> NsImage {
-        let _ = (cg_image, size);
+    /// `AppKit.NSEvent.SpecialKey.scrollLock`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "scrollLock"))]
+    pub fn scroll_lock(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+}
+
+impl NsEventSpecialKey {
+    /// `AppKit.NSEvent.SpecialKey.pause`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pause"))]
+    pub fn pause(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.sysReq`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sysReq"))]
+    pub fn sys_req(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.break`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "break"))]
+    pub fn break_(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.reset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "reset"))]
+    pub fn reset(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.stop`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "stop"))]
+    pub fn stop(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.menu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "menu"))]
+    pub fn menu(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.user`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "user"))]
+    pub fn user(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.system`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "system"))]
+    pub fn system(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.print`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "print"))]
+    pub fn print(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.SpecialKey.clearLine`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "clearLine"))]
+    pub fn clear_line(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 }

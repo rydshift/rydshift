@@ -3,272 +3,221 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsValue {
-    /// `Foundation.NSValue.init(cgPoint:)`.
+impl UiView {
+    /// Sets `UIKit.UIView.directionalLayoutMargins`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(cgPoint:)", module = "UIKit")
+        rydshift_tool::apple(property = "directionalLayoutMargins", set)
     )]
-    pub fn with_cg_point(platform: Platform, point: CgPoint) -> NsValue {
-        let _ = point;
-        platform.never()
+    pub fn set_directional_layout_margins(&self, value: &NsDirectionalEdgeInsets) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.NSValue.init(cgVector:)`.
+    /// `UIKit.UIView.preservesSuperviewLayoutMargins`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(cgVector:)", module = "UIKit")
+        rydshift_tool::apple(property = "preservesSuperviewLayoutMargins")
     )]
-    pub fn with_cg_vector(platform: Platform, vector: CgVector) -> NsValue {
-        let _ = vector;
-        platform.never()
+    pub fn preserves_superview_layout_margins(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSValue.init(cgSize:)`.
+    /// Sets `UIKit.UIView.preservesSuperviewLayoutMargins`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(cgSize:)", module = "UIKit")
+        rydshift_tool::apple(property = "preservesSuperviewLayoutMargins", set)
     )]
-    pub fn with_cg_size(platform: Platform, size: CgSize) -> NsValue {
-        let _ = size;
-        platform.never()
+    pub fn set_preserves_superview_layout_margins(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.NSValue.init(cgRect:)`.
+    /// `UIKit.UIView.insetsLayoutMarginsFromSafeArea`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(cgRect:)", module = "UIKit")
+        rydshift_tool::apple(property = "insetsLayoutMarginsFromSafeArea")
     )]
-    pub fn with_cg_rect(platform: Platform, rect: CgRect) -> NsValue {
+    pub fn insets_layout_margins_from_safe_area(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIView.insetsLayoutMarginsFromSafeArea`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "insetsLayoutMarginsFromSafeArea", set)
+    )]
+    pub fn set_insets_layout_margins_from_safe_area(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.layoutMarginsDidChange()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutMarginsDidChange()"))]
+    pub fn layout_margins_did_change(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.safeAreaInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaInsets"))]
+    pub fn safe_area_insets(&self) -> UiEdgeInsets {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.safeAreaInsetsDidChange()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "safeAreaInsetsDidChange()"))]
+    pub fn safe_area_insets_did_change(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.layoutMarginsGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutMarginsGuide"))]
+    pub fn layout_margins_guide(&self) -> UiLayoutGuide {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.readableContentGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "readableContentGuide"))]
+    pub fn readable_content_guide(&self) -> UiLayoutGuide {
+        match self.absent {}
+    }
+}
+
+impl UiView {
+    /// `UIKit.UIView.safeAreaLayoutGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaLayoutGuide"))]
+    pub fn safe_area_layout_guide(&self) -> UiLayoutGuide {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.keyboardLayoutGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardLayoutGuide"))]
+    pub fn keyboard_layout_guide(&self) -> UiKeyboardLayoutGuide {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.draw(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(_:)"))]
+    pub fn draw(&self, rect: CgRect) {
         let _ = rect;
-        platform.never()
-    }
-
-    /// `Foundation.NSValue.init(cgAffineTransform:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(cgAffineTransform:)", module = "UIKit")
-    )]
-    pub fn with_cg_affine_transform(platform: Platform, transform: CgAffineTransform) -> NsValue {
-        let _ = transform;
-        platform.never()
-    }
-
-    /// `Foundation.NSValue.init(uiEdgeInsets:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(uiEdgeInsets:)", module = "UIKit")
-    )]
-    pub fn with_ui_edge_insets(platform: Platform, insets: &UiEdgeInsets) -> NsValue {
-        let _ = insets;
-        platform.never()
-    }
-
-    /// `Foundation.NSValue.init(directionalEdgeInsets:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(directionalEdgeInsets:)", module = "UIKit")
-    )]
-    pub fn with_directional_edge_insets(
-        platform: Platform,
-        insets: &NsDirectionalEdgeInsets,
-    ) -> NsValue {
-        let _ = insets;
-        platform.never()
-    }
-
-    /// `Foundation.NSValue.init(uiOffset:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(uiOffset:)", module = "UIKit")
-    )]
-    pub fn with_ui_offset(platform: Platform, insets: &UiOffset) -> NsValue {
-        let _ = insets;
-        platform.never()
-    }
-
-    /// `Foundation.NSValue.cgPointValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "cgPointValue", module = "UIKit")
-    )]
-    pub fn cg_point_value(&self) -> CgPoint {
         match self.absent {}
     }
 
-    /// `Foundation.NSValue.cgVectorValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "cgVectorValue", module = "UIKit")
-    )]
-    pub fn cg_vector_value(&self) -> CgVector {
+    /// `UIKit.UIView.setNeedsDisplay()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsDisplay()"))]
+    pub fn set_needs_display(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.setNeedsDisplay(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsDisplay(_:)"))]
+    pub fn set_needs_display_cg_rect(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.clipsToBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clipsToBounds"))]
+    pub fn clips_to_bounds(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIView.clipsToBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clipsToBounds", set))]
+    pub fn set_clips_to_bounds(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIView.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.alpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha"))]
+    pub fn alpha(&self) -> f64 {
         match self.absent {}
     }
 }
 
-impl NsValue {
-    /// `Foundation.NSValue.cgSizeValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "cgSizeValue", module = "UIKit")
-    )]
-    pub fn cg_size_value(&self) -> CgSize {
+impl UiView {
+    /// Sets `UIKit.UIView.alpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha", set))]
+    pub fn set_alpha(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSValue.cgRectValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "cgRectValue", module = "UIKit")
-    )]
-    pub fn cg_rect_value(&self) -> CgRect {
+    /// `UIKit.UIView.isOpaque`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque"))]
+    pub fn is_opaque(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.NSValue.cgAffineTransformValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "cgAffineTransformValue", module = "UIKit")
-    )]
-    pub fn cg_affine_transform_value(&self) -> CgAffineTransform {
+    /// Sets `UIKit.UIView.isOpaque`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque", set))]
+    pub fn set_is_opaque(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSValue.uiEdgeInsetsValue`.
+    /// `UIKit.UIView.clearsContextBeforeDrawing`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "uiEdgeInsetsValue", module = "UIKit")
+        rydshift_tool::apple(property = "clearsContextBeforeDrawing")
     )]
-    pub fn ui_edge_insets_value(&self) -> UiEdgeInsets {
+    pub fn clears_context_before_drawing(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.NSValue.directionalEdgeInsetsValue`.
+    /// Sets `UIKit.UIView.clearsContextBeforeDrawing`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "directionalEdgeInsetsValue", module = "UIKit")
+        rydshift_tool::apple(property = "clearsContextBeforeDrawing", set)
     )]
-    pub fn directional_edge_insets_value(&self) -> NsDirectionalEdgeInsets {
+    pub fn set_clears_context_before_drawing(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSValue.uiOffsetValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "uiOffsetValue", module = "UIKit")
-    )]
-    pub fn ui_offset_value(&self) -> UiOffset {
+    /// `UIKit.UIView.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
-}
 
-impl RunLoopMode {
-    /// `Foundation.RunLoop.Mode.tracking`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "tracking", module = "UIKit")
-    )]
-    pub fn tracking(platform: Platform) -> RunLoopMode {
-        platform.never()
+    /// Sets `UIKit.UIView.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `UIKit.UIGraphicsAddPDFContextDestinationAtPoint(_:_:)`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(function = "UIKit.UIGraphicsAddPDFContextDestinationAtPoint(_:_:)")
-)]
-pub fn ui_graphics_add_pdf_context_destination_at_point(
-    platform: Platform,
-    name: &str,
-    point: CgPoint,
-) {
-    let _ = (name, point);
-    platform.never()
-}
+    /// `UIKit.UIView.contentMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentMode"))]
+    pub fn content_mode(&self) -> UiViewContentMode {
+        match self.absent {}
+    }
 
-/// `UIKit.UIGraphicsBeginPDFPage()`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(function = "UIKit.UIGraphicsBeginPDFPage()")
-)]
-pub fn ui_graphics_begin_pdf_page(platform: Platform) {
-    platform.never()
-}
+    /// Sets `UIKit.UIView.contentMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentMode", set))]
+    pub fn set_content_mode(&self, value: UiViewContentMode) {
+        let _ = value;
+        match self.absent {}
+    }
 
-/// `UIKit.UIGraphicsEndPDFContext()`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(function = "UIKit.UIGraphicsEndPDFContext()")
-)]
-pub fn ui_graphics_end_pdf_context(platform: Platform) {
-    platform.never()
-}
-
-/// `UIKit.UIGraphicsGetCurrentContext()`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(function = "UIKit.UIGraphicsGetCurrentContext()")
-)]
-pub fn ui_graphics_get_current_context(platform: Platform) -> Option<CgContext> {
-    platform.never()
-}
-
-/// `UIKit.UIGraphicsGetPDFContextBounds()`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(function = "UIKit.UIGraphicsGetPDFContextBounds()")
-)]
-pub fn ui_graphics_get_pdf_context_bounds(platform: Platform) -> CgRect {
-    platform.never()
-}
-
-/// `UIKit.UIGraphicsPopContext()`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(function = "UIKit.UIGraphicsPopContext()")
-)]
-pub fn ui_graphics_pop_context(platform: Platform) {
-    platform.never()
-}
-
-/// `UIKit.UIGraphicsPushContext(_:)`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(function = "UIKit.UIGraphicsPushContext(_:)")
-)]
-pub fn ui_graphics_push_context(platform: Platform, context: &CgContext) {
-    let _ = context;
-    platform.never()
-}
-
-/// `UIKit.UIGraphicsSetPDFContextDestinationForRect(_:_:)`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(function = "UIKit.UIGraphicsSetPDFContextDestinationForRect(_:_:)")
-)]
-pub fn ui_graphics_set_pdf_context_destination_for_rect(
-    platform: Platform,
-    name: &str,
-    rect: CgRect,
-) {
-    let _ = (name, rect);
-    platform.never()
-}
-
-/// `UIKit.UIGraphicsSetPDFContextURLForRect(_:_:)`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(function = "UIKit.UIGraphicsSetPDFContextURLForRect(_:_:)")
-)]
-pub fn ui_graphics_set_pdf_context_url_for_rect(platform: Platform, url: &Url, rect: CgRect) {
-    let _ = (url, rect);
-    platform.never()
-}
-
-/// `UIKit.UIRectClip(_:)`.
-#[cfg_attr(rydshift, rydshift_tool::apple(function = "UIKit.UIRectClip(_:)"))]
-pub fn ui_rect_clip(platform: Platform, rect: CgRect) {
-    let _ = rect;
-    platform.never()
+    /// `UIKit.UIView.mask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mask"))]
+    pub fn mask(&self) -> Option<UiView> {
+        match self.absent {}
+    }
 }

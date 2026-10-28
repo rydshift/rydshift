@@ -33,7 +33,7 @@ export type Declaration = {
 
 export type Model = {
 	readonly declarations: ReadonlyMap<string, Declaration>;
-	/** What each symbol is a member of. */
+	/** What each symbol is a member of: a protocol, for its requirements. */
 	readonly parents: ReadonlyMap<string, string>;
 	/** Each type's members, in the order the graphs list them. */
 	readonly members: ReadonlyMap<string, readonly string[]>;
@@ -107,7 +107,10 @@ export function buildModel(graphs: ReadonlyMap<Platform, readonly Graph[]>): Mod
 			for (const named of graph.relationships) {
 				const relation = { kind: named.kind, source: qualified(graph, named.source), target: qualified(graph, named.target) };
 				switch (relation.kind) {
+					// A protocol's requirements are its members, as a type's are.
 					case "memberOf":
+					case "requirementOf":
+					case "optionalRequirementOf":
 						if (!parents.has(relation.source)) {
 							parents.set(relation.source, relation.target);
 							members.set(relation.target, [...(members.get(relation.target) ?? []), relation.source]);

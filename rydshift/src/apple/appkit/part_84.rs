@@ -3,141 +3,183 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCollectionViewItem {
-    /// `AppKit.NSCollectionViewItem.collectionView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionView"))]
-    pub fn collection_view(&self) -> Option<NsCollectionView> {
+impl NsCell {
+    /// `AppKit.NSCell.edit(withFrame:in:editor:delegate:event:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "edit(withFrame:in:editor:delegate:event:)")
+    )]
+    pub fn edit(
+        &self,
+        rect: CgRect,
+        control_view: &NsView,
+        text_obj: &NsText,
+        delegate: Option<&NsObject>,
+        event: Option<&NsEvent>,
+    ) {
+        let _ = (rect, control_view, text_obj, delegate, event);
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionViewItem.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
-    pub fn is_selected(&self) -> bool {
+    /// `AppKit.NSCell.select(withFrame:in:editor:delegate:start:length:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "select(withFrame:in:editor:delegate:start:length:)")
+    )]
+    pub fn select(
+        &self,
+        rect: CgRect,
+        control_view: &NsView,
+        text_obj: &NsText,
+        delegate: Option<&NsObject>,
+        sel_start: isize,
+        sel_length: isize,
+    ) {
+        let _ = (
+            rect,
+            control_view,
+            text_obj,
+            delegate,
+            sel_start,
+            sel_length,
+        );
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCollectionViewItem.isSelected`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
-    pub fn set_is_selected(&self, value: bool) {
+    /// `AppKit.NSCell.endEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endEditing(_:)"))]
+    pub fn end_editing(&self, text_obj: &NsText) {
+        let _ = text_obj;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.resetCursorRect(_:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetCursorRect(_:in:)"))]
+    pub fn reset_cursor_rect(&self, cell_frame: CgRect, control_view: &NsView) {
+        let _ = (cell_frame, control_view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.menu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu"))]
+    pub fn menu(&self) -> Option<NsMenu> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.menu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu", set))]
+    pub fn set_menu(&self, value: Option<&NsMenu>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionViewItem.highlightState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightState"))]
-    pub fn highlight_state(&self) -> NsCollectionViewItemHighlightState {
+    /// `AppKit.NSCell.menu(for:in:of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "menu(for:in:of:)"))]
+    pub fn menu_for_in_of(
+        &self,
+        event: &NsEvent,
+        cell_frame: CgRect,
+        view: &NsView,
+    ) -> Option<NsMenu> {
+        let _ = (event, cell_frame, view);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCollectionViewItem.highlightState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightState", set))]
-    pub fn set_highlight_state(&self, value: NsCollectionViewItemHighlightState) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewItem.imageView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageView"))]
-    pub fn image_view(&self) -> Option<NsImageView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCollectionViewItem.imageView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageView", set))]
-    pub fn set_image_view(&self, value: Option<&NsImageView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewItem.textField`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textField"))]
-    pub fn text_field(&self) -> Option<NsTextField> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCollectionViewItem.textField`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textField", set))]
-    pub fn set_text_field(&self, value: Option<&NsTextField>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewItem.draggingImageComponents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "draggingImageComponents"))]
-    pub fn dragging_image_components(&self) -> Vec<NsDraggingImageComponent> {
-        match self.absent {}
-    }
-}
-
-impl NsCollectionViewItem {
-    /// `AppKit.NSCollectionViewItem.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsCollectionViewItem> {
-        let _ = coder;
+    /// `AppKit.NSCell.defaultMenu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultMenu"))]
+    pub fn default_menu(main: MainThread) -> Option<NsMenu> {
         main.never()
     }
 
-    /// `AppKit.NSCollectionViewItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsCollectionViewItem {
-        main.never()
+    /// `AppKit.NSCell.sendsActionOnEndEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sendsActionOnEndEditing"))]
+    pub fn sends_action_on_end_editing(&self) -> bool {
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSCollectionViewItem.HighlightState`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSCollectionViewItem.HighlightState")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsCollectionViewItemHighlightState {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "forSelection"))]
-    ForSelection,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "forDeselection"))]
-    ForDeselection,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "asDropTarget"))]
-    AsDropTarget,
-}
-
-/// `AppKit.NSCollectionViewLayout`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSCollectionViewLayout", main_actor)
-)]
-pub struct NsCollectionViewLayout {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsCollectionViewLayout {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// Sets `AppKit.NSCell.sendsActionOnEndEditing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "sendsActionOnEndEditing", set)
+    )]
+    pub fn set_sends_action_on_end_editing(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsCollectionViewLayout {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsCell {
+    /// `AppKit.NSCell.baseWritingDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection"))]
+    pub fn base_writing_direction(&self) -> NsWritingDirection {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSCollectionViewLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCollectionViewLayout> {
-        let _ = object;
-        None
+    /// Sets `AppKit.NSCell.baseWritingDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection", set))]
+    pub fn set_base_writing_direction(&self, value: NsWritingDirection) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCollectionViewLayout) -> bool {
-        let _ = other;
+    /// `AppKit.NSCell.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode"))]
+    pub fn line_break_mode(&self) -> NsLineBreakMode {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode", set))]
+    pub fn set_line_break_mode(&self, value: NsLineBreakMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.allowsUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsUndo"))]
+    pub fn allows_undo(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.allowsUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsUndo", set))]
+    pub fn set_allows_undo(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.truncatesLastVisibleLine`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "truncatesLastVisibleLine"))]
+    pub fn truncates_last_visible_line(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.truncatesLastVisibleLine`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "truncatesLastVisibleLine", set)
+    )]
+    pub fn set_truncates_last_visible_line(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.userInterfaceLayoutDirection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
+    )]
+    pub fn user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.userInterfaceLayoutDirection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "userInterfaceLayoutDirection", set)
+    )]
+    pub fn set_user_interface_layout_direction(&self, value: NsUserInterfaceLayoutDirection) {
+        let _ = value;
         match self.absent {}
     }
 }

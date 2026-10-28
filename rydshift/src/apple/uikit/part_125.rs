@@ -3,92 +3,123 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiControlState {
-    /// `UIKit.UIControl.State.normal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "normal", main_actor))]
-    pub fn normal(main: MainThread) -> UiControlState {
-        main.never()
+impl UiCommand {
+    /// `UIKit.UICommand.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> String {
+        match self.absent {}
     }
 
-    /// `UIKit.UIControl.State.highlighted`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "highlighted", main_actor)
-    )]
-    pub fn highlighted(main: MainThread) -> UiControlState {
-        main.never()
+    /// Sets `UIKit.UICommand.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIControl.State.disabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "disabled", main_actor)
-    )]
-    pub fn disabled(main: MainThread) -> UiControlState {
-        main.never()
+    /// `UIKit.UICommand.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<UiImage> {
+        match self.absent {}
     }
 
-    /// `UIKit.UIControl.State.selected`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "selected", main_actor)
-    )]
-    pub fn selected(main: MainThread) -> UiControlState {
-        main.never()
+    /// Sets `UIKit.UICommand.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIControl.State.focused`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "focused", main_actor)
-    )]
-    pub fn focused(main: MainThread) -> UiControlState {
-        main.never()
+    /// `UIKit.UICommand.discoverabilityTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "discoverabilityTitle"))]
+    pub fn discoverability_title(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `UIKit.UIControl.State.application`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "application", main_actor)
-    )]
-    pub fn application(main: MainThread) -> UiControlState {
-        main.never()
+    /// Sets `UIKit.UICommand.discoverabilityTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "discoverabilityTitle", set))]
+    pub fn set_discoverability_title(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIControl.State.reserved`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "reserved", main_actor)
-    )]
-    pub fn reserved(main: MainThread) -> UiControlState {
-        main.never()
+    /// `UIKit.UICommand.attributes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributes"))]
+    pub fn attributes(&self) -> UiMenuElementAttributes {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICommand.attributes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributes", set))]
+    pub fn set_attributes(&self, value: &UiMenuElementAttributes) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICommand.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
+    pub fn state(&self) -> UiMenuElementState {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICommand.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state", set))]
+    pub fn set_state(&self, value: UiMenuElementState) {
+        let _ = value;
+        match self.absent {}
     }
 }
 
-/// `UIKit.UICornerCurve`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UICornerCurve"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiCornerCurve {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "circular"))]
-    Circular,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "continuous"))]
-    Continuous,
+impl UiCommand {
+    /// `UIKit.UICommand.alternates`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternates"))]
+    pub fn alternates(&self) -> Vec<UiCommandAlternate> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UICommand.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCommand> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UICommand.selectedImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedImage"))]
+    pub fn selected_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICommand.selectedImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedImage", set))]
+    pub fn set_selected_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICommand.performWithSender(_:target:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "performWithSender(_:target:)")
+    )]
+    pub fn perform_with_sender(&self, sender: Option<&NsObject>, target: Option<&NsObject>) {
+        let _ = (sender, target);
+        match self.absent {}
+    }
 }
 
-/// `UIKit.UICubicTimingParameters`.
+/// `UIKit.UICommandAlternate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UICubicTimingParameters", main_actor)
+    rydshift_tool::apple(class = "UIKit.UICommandAlternate", main_actor)
 )]
-pub struct UiCubicTimingParameters {
+pub struct UiCommandAlternate {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiCubicTimingParameters {
+impl Clone for UiCommandAlternate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -96,97 +127,104 @@ impl Clone for UiCubicTimingParameters {
     }
 }
 
-impl UiCubicTimingParameters {
+impl UiCommandAlternate {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UICubicTimingParameters`.
+    /// The value, where `object` is a `UIKit.UICommandAlternate`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiCubicTimingParameters> {
+    pub fn downcast(object: &NsObject) -> Option<UiCommandAlternate> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiCubicTimingParameters) -> bool {
+    pub fn identical(&self, other: &UiCommandAlternate) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiCubicTimingParameters {
-    /// `UIKit.UICubicTimingParameters.animationCurve`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationCurve"))]
-    pub fn animation_curve(&self) -> UiViewAnimationCurve {
+impl UiCommandAlternate {
+    /// `UIKit.UICommandAlternate.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> String {
         match self.absent {}
     }
 
-    /// `UIKit.UICubicTimingParameters.controlPoint1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlPoint1"))]
-    pub fn control_point1(&self) -> CgPoint {
+    /// `UIKit.UICommandAlternate.modifierFlags`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modifierFlags"))]
+    pub fn modifier_flags(&self) -> UiKeyModifierFlags {
         match self.absent {}
     }
 
-    /// `UIKit.UICubicTimingParameters.controlPoint2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlPoint2"))]
-    pub fn control_point2(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICubicTimingParameters.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCubicTimingParameters {
-        main.never()
-    }
-
-    /// `UIKit.UICubicTimingParameters.init(coder:)`.
+    /// `UIKit.UICommandAlternate.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCubicTimingParameters> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCommandAlternate> {
         let _ = coder;
         main.never()
     }
 
-    /// `UIKit.UICubicTimingParameters.init(animationCurve:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(animationCurve:)"))]
-    pub fn with_animation_curve(
-        main: MainThread,
-        curve: UiViewAnimationCurve,
-    ) -> UiCubicTimingParameters {
-        let _ = curve;
-        main.never()
+    /// `UIKit.UICommandAlternate.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
     }
 
-    /// `UIKit.UICubicTimingParameters.init(controlPoint1:controlPoint2:)`.
+    /// `UIKit.UICommandAlternate.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(controlPoint1:controlPoint2:)")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn with_control_point1_control_point2(
-        main: MainThread,
-        point_1: CgPoint,
-        point_2: CgPoint,
-    ) -> UiCubicTimingParameters {
-        let _ = (point_1, point_2);
+    pub fn supports_secure_coding(main: MainThread) -> bool {
         main.never()
     }
 }
 
-/// `UIKit.UIDataDetectorTypes`.
+/// `UIKit.UIConfigurationColorTransformer`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIDataDetectorTypes")
+    rydshift_tool::apple(structure = "UIKit.UIConfigurationColorTransformer")
 )]
-pub struct UiDataDetectorTypes {
+pub struct UiConfigurationColorTransformer {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiDataDetectorTypes {
+impl Clone for UiConfigurationColorTransformer {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
+    }
+}
+
+impl UiConfigurationColorTransformer {
+    /// `UIKit.UIConfigurationColorTransformer.callAsFunction(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "callAsFunction(_:)"))]
+    pub fn call_as_function(&self, input: &UiColor) -> UiColor {
+        let _ = input;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIConfigurationColorTransformer.grayscale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "grayscale"))]
+    pub fn grayscale(platform: Platform) -> UiConfigurationColorTransformer {
+        platform.never()
+    }
+
+    /// `UIKit.UIConfigurationColorTransformer.preferredTint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "preferredTint"))]
+    pub fn preferred_tint(platform: Platform) -> UiConfigurationColorTransformer {
+        platform.never()
+    }
+
+    /// `UIKit.UIConfigurationColorTransformer.monochromeTint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "monochromeTint"))]
+    pub fn monochrome_tint(platform: Platform) -> UiConfigurationColorTransformer {
+        platform.never()
     }
 }

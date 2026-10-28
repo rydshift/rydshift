@@ -3,149 +3,207 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextView {
-    /// `AppKit.NSTextView.loosenKerning(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "loosenKerning(_:)"))]
-    pub fn loosen_kerning(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.setAccessibilityNextContents(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityNextContents(_:)")
+    )]
+    pub fn set_accessibility_next_contents(
+        &self,
+        accessibility_next_contents: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_next_contents;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.useStandardKerning(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "useStandardKerning(_:)"))]
-    pub fn use_standard_kerning(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSSliderAccessory.accessibilityOrientation()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityOrientation()"))]
+    pub fn accessibility_orientation(&self) -> NsAccessibilityOrientation {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.turnOffLigatures(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "turnOffLigatures(_:)"))]
-    pub fn turn_off_ligatures(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSSliderAccessory.setAccessibilityOrientation(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityOrientation(_:)")
+    )]
+    pub fn set_accessibility_orientation(
+        &self,
+        accessibility_orientation: NsAccessibilityOrientation,
+    ) {
+        let _ = accessibility_orientation;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.useStandardLigatures(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "useStandardLigatures(_:)"))]
-    pub fn use_standard_ligatures(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSSliderAccessory.setAccessibilityOverflowButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityOverflowButton(_:)")
+    )]
+    pub fn set_accessibility_overflow_button(
+        &self,
+        accessibility_overflow_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_overflow_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.useAllLigatures(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "useAllLigatures(_:)"))]
-    pub fn use_all_ligatures(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSSliderAccessory.setAccessibilityParent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityParent(_:)"))]
+    pub fn set_accessibility_parent(&self, accessibility_parent: Option<&NsObject>) {
+        let _ = accessibility_parent;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.raiseBaseline(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "raiseBaseline(_:)"))]
-    pub fn raise_baseline(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSSliderAccessory.accessibilityPlaceholderValue()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPlaceholderValue()")
+    )]
+    pub fn accessibility_placeholder_value(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.lowerBaseline(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lowerBaseline(_:)"))]
-    pub fn lower_baseline(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSSliderAccessory.setAccessibilityPlaceholderValue(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityPlaceholderValue(_:)")
+    )]
+    pub fn set_accessibility_placeholder_value(
+        &self,
+        accessibility_placeholder_value: Option<&str>,
+    ) {
+        let _ = accessibility_placeholder_value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.outline(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "outline(_:)"))]
-    pub fn outline(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSSliderAccessory.setAccessibilityPreviousContents(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityPreviousContents(_:)")
+    )]
+    pub fn set_accessibility_previous_contents(
+        &self,
+        accessibility_previous_contents: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_previous_contents;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.performFindPanelAction(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performFindPanelAction(_:)"))]
-    pub fn perform_find_panel_action(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSSliderAccessory.accessibilityRole()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRole()"))]
+    pub fn accessibility_role(&self) -> Option<NsAccessibilityRole> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.alignJustified(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "alignJustified(_:)"))]
-    pub fn align_justified(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSSliderAccessory.setAccessibilityRole(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityRole(_:)"))]
+    pub fn set_accessibility_role(&self, accessibility_role: Option<&NsAccessibilityRole>) {
+        let _ = accessibility_role;
         match self.absent {}
     }
 }
 
-impl NsTextView {
-    /// `AppKit.NSTextView.changeColor(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "changeColor(_:)"))]
-    pub fn change_color(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.changeAttributes(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "changeAttributes(_:)"))]
-    pub fn change_attributes(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.changeDocumentBackgroundColor(_:)`.
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.accessibilityRoleDescription()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "changeDocumentBackgroundColor(_:)")
+        rydshift_tool::apple(method = "accessibilityRoleDescription()")
     )]
-    pub fn change_document_background_color(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn accessibility_role_description(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.orderFrontSpacingPanel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontSpacingPanel(_:)"))]
-    pub fn order_front_spacing_panel(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSSliderAccessory.setAccessibilityRoleDescription(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRoleDescription(_:)")
+    )]
+    pub fn set_accessibility_role_description(&self, accessibility_role_description: Option<&str>) {
+        let _ = accessibility_role_description;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.orderFrontLinkPanel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontLinkPanel(_:)"))]
-    pub fn order_front_link_panel(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSSliderAccessory.setAccessibilitySearchButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySearchButton(_:)")
+    )]
+    pub fn set_accessibility_search_button(&self, accessibility_search_button: Option<&NsObject>) {
+        let _ = accessibility_search_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.orderFrontListPanel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontListPanel(_:)"))]
-    pub fn order_front_list_panel(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSSliderAccessory.setAccessibilitySearchMenu(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySearchMenu(_:)")
+    )]
+    pub fn set_accessibility_search_menu(&self, accessibility_search_menu: Option<&NsObject>) {
+        let _ = accessibility_search_menu;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.orderFrontTablePanel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontTablePanel(_:)"))]
-    pub fn order_front_table_panel(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSSliderAccessory.isAccessibilitySelected()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilitySelected()"))]
+    pub fn is_accessibility_selected(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.rulerView(_:didMove:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didMove:)"))]
-    pub fn ruler_view_did_move(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
-        let _ = (ruler, marker);
+    /// `AppKit.NSSliderAccessory.setAccessibilitySelected(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelected(_:)")
+    )]
+    pub fn set_accessibility_selected(&self, accessibility_selected: bool) {
+        let _ = accessibility_selected;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.rulerView(_:didRemove:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didRemove:)"))]
-    pub fn ruler_view_did_remove(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
-        let _ = (ruler, marker);
+    /// `AppKit.NSSliderAccessory.setAccessibilitySelectedChildren(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedChildren(_:)")
+    )]
+    pub fn set_accessibility_selected_children(
+        &self,
+        accessibility_selected_children: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_children;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.rulerView(_:didAdd:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didAdd:)"))]
-    pub fn ruler_view_did_add(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
-        let _ = (ruler, marker);
+    /// `AppKit.NSSliderAccessory.setAccessibilityServesAsTitleForUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityServesAsTitleForUIElements(_:)")
+    )]
+    pub fn set_accessibility_serves_as_title_for_ui_elements(
+        &self,
+        accessibility_serves_as_title_for_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_serves_as_title_for_ui_elements;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityShownMenu(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityShownMenu(_:)")
+    )]
+    pub fn set_accessibility_shown_menu(&self, accessibility_shown_menu: Option<&NsObject>) {
+        let _ = accessibility_shown_menu;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityMinValue(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMinValue(_:)")
+    )]
+    pub fn set_accessibility_min_value(&self, accessibility_min_value: Option<&NsObject>) {
+        let _ = accessibility_min_value;
         match self.absent {}
     }
 }

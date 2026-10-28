@@ -3,224 +3,232 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSearchFieldCell {
-    /// `AppKit.NSSearchFieldCell.cancelButtonRect(forBounds:)`.
+impl NsPasteboardPasteboardType {
+    /// `AppKit.NSPasteboard.PasteboardType.tabularText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tabularText"))]
+    pub fn tabular_text(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "font"))]
+    pub fn font(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.ruler`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ruler"))]
+    pub fn ruler(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.color`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "color"))]
+    pub fn color(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.sound`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sound"))]
+    pub fn sound(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.multipleTextSelection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "cancelButtonRect(forBounds:)")
+        rydshift_tool::apple(static_property = "multipleTextSelection")
     )]
-    pub fn cancel_button_rect(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
-        match self.absent {}
+    pub fn multiple_text_selection(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
     }
 
-    /// `AppKit.NSSearchFieldCell.searchMenuTemplate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchMenuTemplate"))]
-    pub fn search_menu_template(&self) -> Option<NsMenu> {
-        match self.absent {}
+    /// `AppKit.NSPasteboard.PasteboardType.textFinderOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textFinderOptions"))]
+    pub fn text_finder_options(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSSearchFieldCell.searchMenuTemplate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchMenuTemplate", set))]
-    pub fn set_search_menu_template(&self, value: Option<&NsMenu>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSPasteboard.PasteboardType.URL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "URL"))]
+    pub fn url(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
     }
 
-    /// `AppKit.NSSearchFieldCell.sendsWholeSearchString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sendsWholeSearchString"))]
-    pub fn sends_whole_search_string(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSPasteboard.PasteboardType.fileURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileURL"))]
+    pub fn file_url(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSSearchFieldCell.sendsWholeSearchString`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sendsWholeSearchString", set)
-    )]
-    pub fn set_sends_whole_search_string(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSearchFieldCell.maximumRecents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumRecents"))]
-    pub fn maximum_recents(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSearchFieldCell.maximumRecents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumRecents", set))]
-    pub fn set_maximum_recents(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSearchFieldCell.recentSearches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "recentSearches"))]
-    pub fn recent_searches(&self) -> Option<Vec<String>> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSearchFieldCell.recentSearches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "recentSearches", set))]
-    pub fn set_recent_searches(&self, value: Option<&[&str]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSearchFieldCell.sendsSearchStringImmediately`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sendsSearchStringImmediately")
-    )]
-    pub fn sends_search_string_immediately(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSPasteboard.PasteboardType.fileContents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileContents"))]
+    pub fn file_contents(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
     }
 }
 
-impl NsSearchFieldCell {
-    /// Sets `AppKit.NSSearchFieldCell.sendsSearchStringImmediately`.
+impl NsPasteboardPasteboardType {
+    /// `AppKit.NSPasteboard.PasteboardType.fileNameType(forPathExtension:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "sendsSearchStringImmediately", set)
+        rydshift_tool::apple(static_method = "fileNameType(forPathExtension:)")
     )]
-    pub fn set_sends_search_string_immediately(&self, value: bool) {
-        let _ = value;
+    pub fn file_name_type(
+        platform: Platform,
+        file_type: &str,
+    ) -> Option<NsPasteboardPasteboardType> {
+        let _ = file_type;
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.fileContentsType(forPathExtension:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "fileContentsType(forPathExtension:)")
+    )]
+    pub fn file_contents_type(
+        platform: Platform,
+        file_type: &str,
+    ) -> Option<NsPasteboardPasteboardType> {
+        let _ = file_type;
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.representedPathExtension`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedPathExtension"))]
+    pub fn represented_path_extension(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSearchFieldCell.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsSearchFieldCell {
-        main.never()
+    /// `AppKit.NSPasteboard.PasteboardType.representedPathExtensions(from:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "representedPathExtensions(from:)")
+    )]
+    pub fn represented_path_extensions(
+        platform: Platform,
+        pboard_types: &[&NsPasteboardPasteboardType],
+    ) -> Option<Vec<String>> {
+        let _ = pboard_types;
+        platform.never()
     }
 }
 
-/// `AppKit.NSSearchToolbarItem`.
+/// `AppKit.NSPasteboard.PasteboardType.FindPanelSearchOptionKey`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSSearchToolbarItem", main_actor)
+    rydshift_tool::apple(
+        structure = "AppKit.NSPasteboard.PasteboardType.FindPanelSearchOptionKey"
+    )
 )]
-pub struct NsSearchToolbarItem {
+pub struct NsPasteboardPasteboardTypeFindPanelSearchOptionKey {
     pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsSearchToolbarItem {
+impl Clone for NsPasteboardPasteboardTypeFindPanelSearchOptionKey {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsSearchToolbarItem {
-    /// The value as a `AppKit.NSToolbarItem`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_toolbar_item(&self) -> NsToolbarItem {
-        match self.absent {}
+impl NsPasteboardPasteboardTypeFindPanelSearchOptionKey {
+    /// `AppKit.NSPasteboard.PasteboardType.FindPanelSearchOptionKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: &str,
+    ) -> NsPasteboardPasteboardTypeFindPanelSearchOptionKey {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `AppKit.NSPasteboard.PasteboardType.FindPanelSearchOptionKey.findPanelCaseInsensitiveSearch`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "findPanelCaseInsensitiveSearch")
+    )]
+    pub fn find_panel_case_insensitive_search(
+        platform: Platform,
+    ) -> NsPasteboardPasteboardTypeFindPanelSearchOptionKey {
+        platform.never()
     }
 
-    /// The value, where `object` is a `AppKit.NSSearchToolbarItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsSearchToolbarItem> {
-        let _ = object;
-        None
+    /// `AppKit.NSPasteboard.PasteboardType.FindPanelSearchOptionKey.findPanelSubstringMatch`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "findPanelSubstringMatch")
+    )]
+    pub fn find_panel_substring_match(
+        platform: Platform,
+    ) -> NsPasteboardPasteboardTypeFindPanelSearchOptionKey {
+        platform.never()
     }
+}
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsSearchToolbarItem) -> bool {
-        let _ = other;
+/// `AppKit.NSPasteboard.PasteboardType.TextFinderOptionKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSPasteboard.PasteboardType.TextFinderOptionKey")
+)]
+pub struct NsPasteboardPasteboardTypeTextFinderOptionKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsPasteboardPasteboardTypeTextFinderOptionKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsSearchToolbarItem {
-    /// `AppKit.NSSearchToolbarItem.searchField`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchField"))]
-    pub fn search_field(&self) -> NsSearchField {
-        match self.absent {}
+impl NsPasteboardPasteboardTypeTextFinderOptionKey {
+    /// `AppKit.NSPasteboard.PasteboardType.TextFinderOptionKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: &str,
+    ) -> NsPasteboardPasteboardTypeTextFinderOptionKey {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// Sets `AppKit.NSSearchToolbarItem.searchField`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchField", set))]
-    pub fn set_search_field(&self, value: &NsSearchField) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSearchToolbarItem.resignsFirstResponderWithCancel`.
+    /// `AppKit.NSPasteboard.PasteboardType.TextFinderOptionKey.textFinderCaseInsensitiveKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "resignsFirstResponderWithCancel")
+        rydshift_tool::apple(static_property = "textFinderCaseInsensitiveKey")
     )]
-    pub fn resigns_first_responder_with_cancel(&self) -> bool {
-        match self.absent {}
+    pub fn text_finder_case_insensitive_key(
+        platform: Platform,
+    ) -> NsPasteboardPasteboardTypeTextFinderOptionKey {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSSearchToolbarItem.resignsFirstResponderWithCancel`.
+    /// `AppKit.NSPasteboard.PasteboardType.TextFinderOptionKey.textFinderMatchingTypeKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "resignsFirstResponderWithCancel", set)
+        rydshift_tool::apple(static_property = "textFinderMatchingTypeKey")
     )]
-    pub fn set_resigns_first_responder_with_cancel(&self, value: bool) {
-        let _ = value;
+    pub fn text_finder_matching_type_key(
+        platform: Platform,
+    ) -> NsPasteboardPasteboardTypeTextFinderOptionKey {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSPasteboard.ReadingOptionKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSPasteboard.ReadingOptionKey")
+)]
+pub struct NsPasteboardReadingOptionKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsPasteboardReadingOptionKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
-    }
-
-    /// `AppKit.NSSearchToolbarItem.preferredWidthForSearchField`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredWidthForSearchField")
-    )]
-    pub fn preferred_width_for_search_field(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSearchToolbarItem.preferredWidthForSearchField`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredWidthForSearchField", set)
-    )]
-    pub fn set_preferred_width_for_search_field(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSearchToolbarItem.beginSearchInteraction()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginSearchInteraction()"))]
-    pub fn begin_search_interaction(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSearchToolbarItem.endSearchInteraction()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endSearchInteraction()"))]
-    pub fn end_search_interaction(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSearchToolbarItem.init(itemIdentifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(itemIdentifier:)"))]
-    pub fn with_item_identifier(
-        main: MainThread,
-        item_identifier: &NsToolbarItemIdentifier,
-    ) -> NsSearchToolbarItem {
-        let _ = item_identifier;
-        main.never()
-    }
-
-    /// `AppKit.NSSearchToolbarItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsSearchToolbarItem {
-        main.never()
     }
 }

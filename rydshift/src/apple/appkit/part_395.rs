@@ -3,212 +3,183 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindow {
-    /// `AppKit.NSWindow.isVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVisible"))]
-    pub fn is_visible(&self) -> bool {
+impl NsText {
+    /// `AppKit.NSText.alignLeft(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "alignLeft(_:)"))]
+    pub fn align_left(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isKeyWindow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isKeyWindow"))]
-    pub fn is_key_window(&self) -> bool {
+    /// `AppKit.NSText.alignRight(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "alignRight(_:)"))]
+    pub fn align_right(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isMainWindow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMainWindow"))]
-    pub fn is_main_window(&self) -> bool {
+    /// `AppKit.NSText.alignCenter(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "alignCenter(_:)"))]
+    pub fn align_center(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.canBecomeKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canBecomeKey"))]
-    pub fn can_become_key(&self) -> bool {
+    /// `AppKit.NSText.subscript(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "subscript(_:)"))]
+    pub fn subscript(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.canBecomeMain`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canBecomeMain"))]
-    pub fn can_become_main(&self) -> bool {
+    /// `AppKit.NSText.superscript(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "superscript(_:)"))]
+    pub fn superscript(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.makeKey()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeKey()"))]
-    pub fn make_key(&self) {
+    /// `AppKit.NSText.underline(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "underline(_:)"))]
+    pub fn underline(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.makeMain()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeMain()"))]
-    pub fn make_main(&self) {
+    /// `AppKit.NSText.unscript(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unscript(_:)"))]
+    pub fn unscript(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.becomeKey()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "becomeKey()"))]
-    pub fn become_key(&self) {
+    /// `AppKit.NSText.showGuessPanel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showGuessPanel(_:)"))]
+    pub fn show_guess_panel(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.resignKey()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resignKey()"))]
-    pub fn resign_key(&self) {
+    /// `AppKit.NSText.checkSpelling(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "checkSpelling(_:)"))]
+    pub fn check_spelling(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.becomeMain()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "becomeMain()"))]
-    pub fn become_main(&self) {
+    /// `AppKit.NSText.toggleRuler(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleRuler(_:)"))]
+    pub fn toggle_ruler(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.resignMain()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resignMain()"))]
-    pub fn resign_main(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.worksWhenModal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "worksWhenModal"))]
-    pub fn works_when_modal(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.preventsApplicationTerminationWhenModal`.
+impl NsText {
+    /// `AppKit.NSText.didBeginEditingNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preventsApplicationTerminationWhenModal")
+        rydshift_tool::apple(static_property = "didBeginEditingNotification")
     )]
-    pub fn prevents_application_termination_when_modal(&self) -> bool {
-        match self.absent {}
+    pub fn did_begin_editing_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// Sets `AppKit.NSWindow.preventsApplicationTerminationWhenModal`.
+    /// `AppKit.NSText.didEndEditingNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preventsApplicationTerminationWhenModal", set)
+        rydshift_tool::apple(static_property = "didEndEditingNotification")
     )]
-    pub fn set_prevents_application_termination_when_modal(&self, value: bool) {
-        let _ = value;
+    pub fn did_end_editing_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSText.didChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeNotification")
+    )]
+    pub fn did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSText.movementUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "movementUserInfoKey")
+    )]
+    pub fn movement_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `AppKit.NSText.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsText {
+        main.never()
+    }
+
+    /// `AppKit.NSText.changeSpelling(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "changeSpelling(_:)"))]
+    pub fn change_spelling(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.convertToScreen(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToScreen(_:)"))]
-    pub fn convert_to_screen(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.convertFromScreen(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromScreen(_:)"))]
-    pub fn convert_from_screen(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.convertPoint(toScreen:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertPoint(toScreen:)"))]
-    pub fn convert_point_to_screen(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.convertPoint(fromScreen:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertPoint(fromScreen:)"))]
-    pub fn convert_point_from_screen(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.convertToBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToBacking(_:)"))]
-    pub fn convert_to_backing(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.convertFromBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromBacking(_:)"))]
-    pub fn convert_from_backing(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
+    /// `AppKit.NSText.ignoreSpelling(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ignoreSpelling(_:)"))]
+    pub fn ignore_spelling(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.convertPointToBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertPointToBacking(_:)"))]
-    pub fn convert_point_to_backing(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
+/// `AppKit.NSTextAlignment`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSTextAlignment"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsTextAlignment {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "left"))]
+    Left,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "center"))]
+    Center,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "right"))]
+    Right,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "justified"))]
+    Justified,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "natural"))]
+    Natural,
+}
+
+/// `AppKit.NSTextAlternatives`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextAlternatives"))]
+pub struct NsTextAlternatives {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsTextAlternatives {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsTextAlternatives {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.convertPointFromBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertPointFromBacking(_:)"))]
-    pub fn convert_point_from_backing(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSTextAlternatives`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTextAlternatives> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSWindow.backingScaleFactor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backingScaleFactor"))]
-    pub fn backing_scale_factor(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.performClose(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClose(_:)"))]
-    pub fn perform_close(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.performMiniaturize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performMiniaturize(_:)"))]
-    pub fn perform_miniaturize(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.performZoom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performZoom(_:)"))]
-    pub fn perform_zoom(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.dataWithEPS(inside:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataWithEPS(inside:)"))]
-    pub fn data_with_eps(&self, rect: CgRect) -> Vec<u8> {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.dataWithPDF(inside:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataWithPDF(inside:)"))]
-    pub fn data_with_pdf(&self, rect: CgRect) -> Vec<u8> {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.printWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printWindow(_:)"))]
-    pub fn print_window(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.allowsToolTipsWhenApplicationIsInactive`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsToolTipsWhenApplicationIsInactive")
-    )]
-    pub fn allows_tool_tips_when_application_is_inactive(&self) -> bool {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsTextAlternatives) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

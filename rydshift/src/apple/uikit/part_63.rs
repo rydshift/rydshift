@@ -3,189 +3,241 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiBackgroundConfiguration {
-    /// `UIKit.UIBackgroundConfiguration.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBackgroundConfiguration.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&mut self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBackgroundConfiguration.imageContentMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageContentMode"))]
-    pub fn image_content_mode(&self) -> UiViewContentMode {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBackgroundConfiguration.imageContentMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageContentMode", set))]
-    pub fn set_image_content_mode(&mut self, value: UiViewContentMode) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBackgroundConfiguration.strokeColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeColor"))]
-    pub fn stroke_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBackgroundConfiguration.strokeColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeColor", set))]
-    pub fn set_stroke_color(&mut self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBackgroundConfiguration.strokeColorTransformer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeColorTransformer"))]
-    pub fn stroke_color_transformer(&self) -> Option<UiConfigurationColorTransformer> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBackgroundConfiguration.strokeColorTransformer`.
+impl UiApplication {
+    /// `UIKit.UIApplication.didReceiveMemoryWarningNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "strokeColorTransformer", set)
+        rydshift_tool::apple(static_property = "didReceiveMemoryWarningNotification")
     )]
-    pub fn set_stroke_color_transformer(
-        &mut self,
-        value: Option<&UiConfigurationColorTransformer>,
-    ) {
-        let _ = value;
-        match self.absent {}
+    pub fn did_receive_memory_warning_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `UIKit.UIBackgroundConfiguration.resolvedStrokeColor(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resolvedStrokeColor(for:)"))]
-    pub fn resolved_stroke_color(&self, tint_color: &UiColor) -> UiColor {
-        let _ = tint_color;
-        match self.absent {}
+    /// `UIKit.UIApplication.willTerminateNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willTerminateNotification")
+    )]
+    pub fn will_terminate_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `UIKit.UIBackgroundConfiguration.strokeWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeWidth"))]
-    pub fn stroke_width(&self) -> f64 {
-        match self.absent {}
+    /// `UIKit.UIApplication.significantTimeChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "significantTimeChangeNotification")
+    )]
+    pub fn significant_time_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.backgroundRefreshStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "backgroundRefreshStatusDidChangeNotification")
+    )]
+    pub fn background_refresh_status_did_change_notification(
+        main: MainThread,
+    ) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.protectedDataWillBecomeUnavailableNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "protectedDataWillBecomeUnavailableNotification")
+    )]
+    pub fn protected_data_will_become_unavailable_notification(
+        main: MainThread,
+    ) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.protectedDataDidBecomeAvailableNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "protectedDataDidBecomeAvailableNotification")
+    )]
+    pub fn protected_data_did_become_available_notification(
+        main: MainThread,
+    ) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.openSettingsURLString`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "openSettingsURLString")
+    )]
+    pub fn open_settings_url_string(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.openDefaultApplicationsSettingsURLString`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "openDefaultApplicationsSettingsURLString",
+            available = "iOS 18.3, macCatalyst 18.3"
+        )
+    )]
+    pub fn open_default_applications_settings_url_string(
+        main: MainThread,
+        since: SinceIos18_3Catalyst18_3,
+    ) -> String {
+        let _ = since;
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.userDidTakeScreenshotNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "userDidTakeScreenshotNotification")
+    )]
+    pub fn user_did_take_screenshot_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.invalidInterfaceOrientationException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "invalidInterfaceOrientationException")
+    )]
+    pub fn invalid_interface_orientation_exception(main: MainThread) -> NsExceptionName {
+        main.never()
     }
 }
 
-impl UiBackgroundConfiguration {
-    /// Sets `UIKit.UIBackgroundConfiguration.strokeWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeWidth", set))]
-    pub fn set_stroke_width(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
+impl UiApplication {
+    /// `UIKit.UIApplication.backgroundFetchIntervalMinimum`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "backgroundFetchIntervalMinimum")
+    )]
+    pub fn background_fetch_interval_minimum(main: MainThread) -> f64 {
+        main.never()
     }
 
-    /// `UIKit.UIBackgroundConfiguration.strokeOutset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeOutset"))]
-    pub fn stroke_outset(&self) -> f64 {
-        match self.absent {}
+    /// `UIKit.UIApplication.backgroundFetchIntervalNever`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "backgroundFetchIntervalNever")
+    )]
+    pub fn background_fetch_interval_never(main: MainThread) -> f64 {
+        main.never()
     }
 
-    /// Sets `UIKit.UIBackgroundConfiguration.strokeOutset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strokeOutset", set))]
-    pub fn set_stroke_outset(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBackgroundConfiguration.shadowProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowProperties"))]
-    pub fn shadow_properties(&self) -> UiShadowProperties {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBackgroundConfiguration.shadowProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowProperties", set))]
-    pub fn set_shadow_properties(&mut self, value: &UiShadowProperties) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBackgroundConfiguration.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBackgroundConfiguration.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBackgroundConfiguration.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
+    /// `UIKit.UIApplication.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiApplication {
+        main.never()
     }
 }
 
-/// `UIKit.UIBackgroundFetchResult`.
+/// `UIKit.UIApplication.ExtensionPointIdentifier`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIBackgroundFetchResult")
+    rydshift_tool::apple(structure = "UIKit.UIApplication.ExtensionPointIdentifier")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiBackgroundFetchResult {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "newData"))]
-    NewData,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "noData"))]
-    NoData,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "failed"))]
-    Failed,
-}
-
-/// `UIKit.UIBackgroundRefreshStatus`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIBackgroundRefreshStatus")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiBackgroundRefreshStatus {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "restricted"))]
-    Restricted,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "denied"))]
-    Denied,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "available"))]
-    Available,
-}
-
-/// `UIKit.UIBackgroundTaskIdentifier`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIBackgroundTaskIdentifier")
-)]
-pub struct UiBackgroundTaskIdentifier {
+pub struct UiApplicationExtensionPointIdentifier {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiBackgroundTaskIdentifier {
+impl Clone for UiApplicationExtensionPointIdentifier {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiBackgroundTaskIdentifier {
-    /// `UIKit.UIBackgroundTaskIdentifier.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: isize) -> UiBackgroundTaskIdentifier {
+impl UiApplicationExtensionPointIdentifier {
+    /// `UIKit.UIApplication.ExtensionPointIdentifier.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(
+        main: MainThread,
+        raw_value: &str,
+    ) -> UiApplicationExtensionPointIdentifier {
         let _ = raw_value;
-        platform.never()
+        main.never()
     }
 
-    /// `UIKit.UIBackgroundTaskIdentifier.invalid`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "invalid"))]
-    pub fn invalid(platform: Platform) -> UiBackgroundTaskIdentifier {
-        platform.never()
+    /// `UIKit.UIApplication.ExtensionPointIdentifier.keyboard`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboard", main_actor)
+    )]
+    pub fn keyboard(main: MainThread) -> UiApplicationExtensionPointIdentifier {
+        main.never()
+    }
+}
+
+/// `UIKit.UIApplication.LaunchOptionsKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIApplication.LaunchOptionsKey")
+)]
+pub struct UiApplicationLaunchOptionsKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiApplicationLaunchOptionsKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiApplicationLaunchOptionsKey {
+    /// `UIKit.UIApplication.LaunchOptionsKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(main: MainThread, raw_value: &str) -> UiApplicationLaunchOptionsKey {
+        let _ = raw_value;
+        main.never()
+    }
+}
+
+/// `UIKit.UIApplication.OpenExternalURLOptionsKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIApplication.OpenExternalURLOptionsKey")
+)]
+pub struct UiApplicationOpenExternalUrlOptionsKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiApplicationOpenExternalUrlOptionsKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiApplicationOpenExternalUrlOptionsKey {
+    /// `UIKit.UIApplication.OpenExternalURLOptionsKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(
+        main: MainThread,
+        raw_value: &str,
+    ) -> UiApplicationOpenExternalUrlOptionsKey {
+        let _ = raw_value;
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.OpenExternalURLOptionsKey.universalLinksOnly`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "universalLinksOnly", main_actor)
+    )]
+    pub fn universal_links_only(main: MainThread) -> UiApplicationOpenExternalUrlOptionsKey {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.OpenExternalURLOptionsKey.eventAttribution`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "eventAttribution", main_actor)
+    )]
+    pub fn event_attribution(main: MainThread) -> UiApplicationOpenExternalUrlOptionsKey {
+        main.never()
     }
 }

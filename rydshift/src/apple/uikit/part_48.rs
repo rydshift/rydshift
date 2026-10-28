@@ -3,207 +3,175 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiAccessibilityNotification {
-    /// `UIKit.UIAccessibility.Notification.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: u32) -> UiAccessibilityNotification {
-        let _ = raw_value;
-        platform.never()
+impl UiAccessibilityCustomRotorItemResult {
+    /// `UIKit.UIAccessibilityCustomRotorItemResult.targetRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "targetRange"))]
+    pub fn target_range(&self) -> Option<UiTextRange> {
+        match self.absent {}
     }
 
-    /// `UIKit.UIAccessibility.Notification.screenChanged`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "screenChanged"))]
-    pub fn screen_changed(platform: Platform) -> UiAccessibilityNotification {
-        platform.never()
+    /// Sets `UIKit.UIAccessibilityCustomRotorItemResult.targetRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "targetRange", set))]
+    pub fn set_target_range(&self, value: Option<&UiTextRange>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIAccessibility.Notification.layoutChanged`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "layoutChanged"))]
-    pub fn layout_changed(platform: Platform) -> UiAccessibilityNotification {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.Notification.announcement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "announcement"))]
-    pub fn announcement(platform: Platform) -> UiAccessibilityNotification {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.Notification.pageScrolled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pageScrolled"))]
-    pub fn page_scrolled(platform: Platform) -> UiAccessibilityNotification {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.Notification.pauseAssistiveTechnology`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "pauseAssistiveTechnology")
-    )]
-    pub fn pause_assistive_technology(platform: Platform) -> UiAccessibilityNotification {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.Notification.resumeAssistiveTechnology`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "resumeAssistiveTechnology")
-    )]
-    pub fn resume_assistive_technology(platform: Platform) -> UiAccessibilityNotification {
-        platform.never()
+    /// `UIKit.UIAccessibilityCustomRotorItemResult.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiAccessibilityCustomRotorItemResult {
+        main.never()
     }
 }
 
-/// `UIKit.UIAccessibilityPriority`.
+/// `UIKit.UIAccessibilityCustomRotorSearchPredicate`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIAccessibilityPriority")
+    rydshift_tool::apple(class = "UIKit.UIAccessibilityCustomRotorSearchPredicate", main_actor)
 )]
-pub struct UiAccessibilityPriority {
+pub struct UiAccessibilityCustomRotorSearchPredicate {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiAccessibilityPriority {
+impl Clone for UiAccessibilityCustomRotorSearchPredicate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiAccessibilityPriority {
-    /// `UIKit.UIAccessibilityPriority.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiAccessibilityPriority {
-        let _ = raw_value;
-        platform.never()
+impl UiAccessibilityCustomRotorSearchPredicate {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `UIKit.UIAccessibilityPriority.high`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "high"))]
-    pub fn high(platform: Platform) -> UiAccessibilityPriority {
-        platform.never()
+    /// The value, where `object` is a `UIKit.UIAccessibilityCustomRotorSearchPredicate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiAccessibilityCustomRotorSearchPredicate> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIAccessibilityPriority.default`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
-    pub fn default(platform: Platform) -> UiAccessibilityPriority {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibilityPriority.low`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "low"))]
-    pub fn low(platform: Platform) -> UiAccessibilityPriority {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiAccessibilityCustomRotorSearchPredicate) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }
 
-/// `UIKit.UIAccessibilityScrollDirection`.
+impl UiAccessibilityCustomRotorSearchPredicate {
+    /// `UIKit.UIAccessibilityCustomRotorSearchPredicate.currentItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentItem"))]
+    pub fn current_item(&self) -> UiAccessibilityCustomRotorItemResult {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIAccessibilityCustomRotorSearchPredicate.currentItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentItem", set))]
+    pub fn set_current_item(&self, value: &UiAccessibilityCustomRotorItemResult) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIAccessibilityCustomRotorSearchPredicate.searchDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchDirection"))]
+    pub fn search_direction(&self) -> UiAccessibilityCustomRotorDirection {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIAccessibilityCustomRotorSearchPredicate.searchDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchDirection", set))]
+    pub fn set_search_direction(&self, value: UiAccessibilityCustomRotorDirection) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIAccessibilityCustomRotorSearchPredicate.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiAccessibilityCustomRotorSearchPredicate {
+        main.never()
+    }
+}
+
+/// `UIKit.UIAccessibilityCustomRotor.SystemRotorType`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIAccessibilityScrollDirection")
+    rydshift_tool::apple(cases = "UIKit.UIAccessibilityCustomRotor.SystemRotorType")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiAccessibilityScrollDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "right"))]
-    Right,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "left"))]
-    Left,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "up"))]
-    Up,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "down"))]
-    Down,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "next"))]
-    Next,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "previous"))]
-    Previous,
+pub enum UiAccessibilityCustomRotorSystemRotorType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "link"))]
+    Link,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "visitedLink"))]
+    VisitedLink,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "heading"))]
+    Heading,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "headingLevel1"))]
+    HeadingLevel1,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "headingLevel2"))]
+    HeadingLevel2,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "headingLevel3"))]
+    HeadingLevel3,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "headingLevel4"))]
+    HeadingLevel4,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "headingLevel5"))]
+    HeadingLevel5,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "headingLevel6"))]
+    HeadingLevel6,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "boldText"))]
+    BoldText,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "italicText"))]
+    ItalicText,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "underlineText"))]
+    UnderlineText,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "misspelledWord"))]
+    MisspelledWord,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "image"))]
+    Image,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "textField"))]
+    TextField,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "table"))]
+    Table,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "list"))]
+    List,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "landmark"))]
+    Landmark,
 }
 
-/// `UIKit.UIAccessibilityTextualContext`.
+/// `UIKit.UIAccessibility.DirectTouchOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIAccessibilityTextualContext")
+    rydshift_tool::apple(structure = "UIKit.UIAccessibility.DirectTouchOptions")
 )]
-pub struct UiAccessibilityTextualContext {
+pub struct UiAccessibilityDirectTouchOptions {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiAccessibilityTextualContext {
+impl Clone for UiAccessibilityDirectTouchOptions {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiAccessibilityTextualContext {
-    /// `UIKit.UIAccessibilityTextualContext.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> UiAccessibilityTextualContext {
-        let _ = raw_value;
+impl UiAccessibilityDirectTouchOptions {
+    /// `UIKit.UIAccessibility.DirectTouchOptions.silentOnTouch`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "silentOnTouch"))]
+    pub fn silent_on_touch(platform: Platform) -> UiAccessibilityDirectTouchOptions {
         platform.never()
     }
 
-    /// `UIKit.UIAccessibilityTextualContext.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiAccessibilityTextualContext {
-        let _ = raw_value;
+    /// `UIKit.UIAccessibility.DirectTouchOptions.requiresActivation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "requiresActivation"))]
+    pub fn requires_activation(platform: Platform) -> UiAccessibilityDirectTouchOptions {
         platform.never()
-    }
-
-    /// `UIKit.UIAccessibilityTextualContext.wordProcessing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "wordProcessing"))]
-    pub fn word_processing(platform: Platform) -> UiAccessibilityTextualContext {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibilityTextualContext.narrative`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "narrative"))]
-    pub fn narrative(platform: Platform) -> UiAccessibilityTextualContext {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibilityTextualContext.messaging`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "messaging"))]
-    pub fn messaging(platform: Platform) -> UiAccessibilityTextualContext {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibilityTextualContext.spreadsheet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "spreadsheet"))]
-    pub fn spreadsheet(platform: Platform) -> UiAccessibilityTextualContext {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibilityTextualContext.fileSystem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileSystem"))]
-    pub fn file_system(platform: Platform) -> UiAccessibilityTextualContext {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibilityTextualContext.sourceCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sourceCode"))]
-    pub fn source_code(platform: Platform) -> UiAccessibilityTextualContext {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibilityTextualContext.console`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "console"))]
-    pub fn console(platform: Platform) -> UiAccessibilityTextualContext {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIAccessibilityTraits`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIAccessibilityTraits")
-)]
-pub struct UiAccessibilityTraits {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiAccessibilityTraits {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
     }
 }

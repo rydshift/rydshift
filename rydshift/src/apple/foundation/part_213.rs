@@ -3,212 +3,239 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTimeZone {
-    /// `Foundation.NSTimeZone.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> String {
+impl NsString {
+    /// `Foundation.NSString.components(separatedBy:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "components(separatedBy:)"))]
+    pub fn components_separated_by_character_set(&self, separator: &CharacterSet) -> Vec<String> {
+        let _ = separator;
         match self.absent {}
     }
 
-    /// `Foundation.NSTimeZone.data`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "data"))]
-    pub fn data(&self) -> Vec<u8> {
+    /// `Foundation.NSString.trimmingCharacters(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "trimmingCharacters(in:)"))]
+    pub fn trimming_characters(&self, set: &CharacterSet) -> String {
+        let _ = set;
         match self.absent {}
     }
 
-    /// `Foundation.NSTimeZone.secondsFromGMT(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "secondsFromGMT(for:)"))]
-    pub fn seconds_from_gmt_for(&self, a_date: &Date) -> isize {
-        let _ = a_date;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTimeZone.abbreviation(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "abbreviation(for:)"))]
-    pub fn abbreviation_for(&self, a_date: &Date) -> Option<String> {
-        let _ = a_date;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTimeZone.isDaylightSavingTime(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDaylightSavingTime(for:)"))]
-    pub fn is_daylight_saving_time_for(&self, a_date: &Date) -> bool {
-        let _ = a_date;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTimeZone.daylightSavingTimeOffset(for:)`.
+    /// `Foundation.NSString.padding(toLength:withPad:startingAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "daylightSavingTimeOffset(for:)")
+        rydshift_tool::apple(method = "padding(toLength:withPad:startingAt:)")
     )]
-    pub fn daylight_saving_time_offset_for(&self, a_date: &Date) -> f64 {
-        let _ = a_date;
+    pub fn padding(&self, new_length: isize, pad_string: &str, pad_index: isize) -> String {
+        let _ = (new_length, pad_string, pad_index);
         match self.absent {}
     }
 
-    /// `Foundation.NSTimeZone.nextDaylightSavingTimeTransition(after:)`.
+    /// `Foundation.NSString.folding(options:locale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "folding(options:locale:)"))]
+    pub fn folding(&self, options: NsStringCompareOptions, locale: Option<&Locale>) -> String {
+        let _ = (options, locale);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.replacingOccurrences(of:with:options:range:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "nextDaylightSavingTimeTransition(after:)")
+        rydshift_tool::apple(method = "replacingOccurrences(of:with:options:range:)")
     )]
-    pub fn next_daylight_saving_time_transition_after(&self, a_date: &Date) -> Option<Date> {
-        let _ = a_date;
+    pub fn replacing_occurrences_of_with_options_range(
+        &self,
+        target: &str,
+        replacement: &str,
+        options: NsStringCompareOptions,
+        search_range: NsRange,
+    ) -> String {
+        let _ = (target, replacement, options, search_range);
         match self.absent {}
     }
 
-    /// `Foundation.NSTimeZone.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTimeZone> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSTimeZone.system`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "system"))]
-    pub fn system(platform: Platform) -> TimeZone {
-        platform.never()
-    }
-
-    /// `Foundation.NSTimeZone.resetSystemTimeZone()`.
+    /// `Foundation.NSString.replacingOccurrences(of:with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "resetSystemTimeZone()")
+        rydshift_tool::apple(method = "replacingOccurrences(of:with:)")
     )]
-    pub fn reset_system_time_zone(platform: Platform) {
-        platform.never()
-    }
-}
-
-impl NsTimeZone {
-    /// `Foundation.NSTimeZone.default`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
-    pub fn default(platform: Platform) -> TimeZone {
-        platform.never()
+    pub fn replacing_occurrences_of_with(&self, target: &str, replacement: &str) -> String {
+        let _ = (target, replacement);
+        match self.absent {}
     }
 
-    /// Sets `Foundation.NSTimeZone.default`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default", set))]
-    pub fn set_default(platform: Platform, value: &TimeZone) {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSTimeZone.local`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "local"))]
-    pub fn local(platform: Platform) -> TimeZone {
-        platform.never()
-    }
-
-    /// `Foundation.NSTimeZone.knownTimeZoneNames`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "knownTimeZoneNames"))]
-    pub fn known_time_zone_names(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `Foundation.NSTimeZone.timeZoneDataVersion`.
+    /// `Foundation.NSString.replacingCharacters(in:with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "timeZoneDataVersion")
+        rydshift_tool::apple(method = "replacingCharacters(in:with:)")
     )]
-    pub fn time_zone_data_version(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `Foundation.NSTimeZone.secondsFromGMT`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondsFromGMT"))]
-    pub fn seconds_from_gmt(&self) -> isize {
+    pub fn replacing_characters(&self, range: NsRange, replacement: &str) -> String {
+        let _ = (range, replacement);
         match self.absent {}
     }
 
-    /// `Foundation.NSTimeZone.abbreviation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "abbreviation"))]
-    pub fn abbreviation(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTimeZone.isDaylightSavingTime`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDaylightSavingTime"))]
-    pub fn is_daylight_saving_time(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTimeZone.daylightSavingTimeOffset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "daylightSavingTimeOffset"))]
-    pub fn daylight_saving_time_offset(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTimeZone.nextDaylightSavingTimeTransition`.
+    /// `Foundation.NSString.applyingTransform(_:reverse:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "nextDaylightSavingTimeTransition")
+        rydshift_tool::apple(method = "applyingTransform(_:reverse:)")
     )]
-    pub fn next_daylight_saving_time_transition(&self) -> Option<Date> {
+    pub fn applying_transform(&self, transform: &StringTransform, reverse: bool) -> Option<String> {
+        let _ = (transform, reverse);
         match self.absent {}
     }
-}
 
-impl NsTimeZone {
-    /// `Foundation.NSTimeZone.description`.
+    /// `Foundation.NSString.description`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
     pub fn description(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.NSTimeZone.isEqual(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
-    pub fn is_equal(&self, a_time_zone: &TimeZone) -> bool {
-        let _ = a_time_zone;
+    /// `Foundation.NSString.hash`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hash"))]
+    pub fn hash_(&self) -> isize {
         match self.absent {}
     }
+}
 
-    /// `Foundation.NSTimeZone.localizedName(_:locale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "localizedName(_:locale:)"))]
-    pub fn localized_name(
-        &self,
-        style: NsTimeZoneNameStyle,
-        locale: Option<&Locale>,
-    ) -> Option<String> {
-        let _ = (style, locale);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTimeZone.init(name:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:)"))]
-    pub fn with_name(platform: Platform, tz_name: &str) -> Option<NsTimeZone> {
-        let _ = tz_name;
+impl NsString {
+    /// `Foundation.NSString.init(string:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
+    pub fn with_string_str(platform: Platform, a_string: &str) -> NsString {
+        let _ = a_string;
         platform.never()
     }
 
-    /// `Foundation.NSTimeZone.init(name:data:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:data:)"))]
-    pub fn with_name_data(
+    /// `Foundation.NSString.variantFittingPresentationWidth(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "variantFittingPresentationWidth(_:)")
+    )]
+    pub fn variant_fitting_presentation_width(&self, width: isize) -> String {
+        let _ = width;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.addingPercentEncoding(withAllowedCharacters:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addingPercentEncoding(withAllowedCharacters:)")
+    )]
+    pub fn adding_percent_encoding(&self, allowed_characters: &CharacterSet) -> Option<String> {
+        let _ = allowed_characters;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.removingPercentEncoding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "removingPercentEncoding"))]
+    pub fn removing_percent_encoding(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.readableTypeIdentifiersForItemProvider`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "readableTypeIdentifiersForItemProvider")
+    )]
+    pub fn readable_type_identifiers_for_item_provider(platform: Platform) -> Vec<String> {
+        platform.never()
+    }
+
+    /// `Foundation.NSString.object(withItemProviderData:typeIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "object(withItemProviderData:typeIdentifier:)",
+            throws
+        )
+    )]
+    pub fn object(
         platform: Platform,
-        tz_name: &str,
-        a_data: Option<&[u8]>,
-    ) -> Option<NsTimeZone> {
-        let _ = (tz_name, a_data);
+        data: &[u8],
+        type_identifier: &str,
+    ) -> Result<NsString, Error> {
+        let _ = (data, type_identifier);
         platform.never()
     }
 
-    /// `Foundation.NSTimeZone.init(forSecondsFromGMT:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forSecondsFromGMT:)"))]
-    pub fn with_for_seconds_from_gmt(platform: Platform, seconds: isize) -> NsTimeZone {
-        let _ = seconds;
+    /// `Foundation.NSString.writableTypeIdentifiersForItemProvider`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "writableTypeIdentifiersForItemProvider")
+    )]
+    pub fn writable_type_identifiers_for_item_provider(platform: Platform) -> Vec<String> {
         platform.never()
     }
 
-    /// `Foundation.NSTimeZone.init(abbreviation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(abbreviation:)"))]
-    pub fn with_abbreviation(platform: Platform, abbreviation: &str) -> Option<NsTimeZone> {
-        let _ = abbreviation;
+    /// `Foundation.NSString.itemProviderVisibilityForRepresentation(withTypeIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "itemProviderVisibilityForRepresentation(withTypeIdentifier:)"
+        )
+    )]
+    pub fn item_provider_visibility_for_representation(
+        platform: Platform,
+        type_identifier: &str,
+    ) -> NsItemProviderRepresentationVisibility {
+        let _ = type_identifier;
         platform.never()
     }
 
-    /// `Foundation.NSTimeZone.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTimeZone {
+    /// `Foundation.NSString.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
+    }
+}
+
+/// `Foundation.NSString.CompareOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NSString.CompareOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsStringCompareOptions(pub usize);
+
+impl NsStringCompareOptions {
+    /// `Foundation.NSString.CompareOptions.caseInsensitive`.
+    pub const CASE_INSENSITIVE: NsStringCompareOptions = NsStringCompareOptions(1);
+
+    /// `Foundation.NSString.CompareOptions.literal`.
+    pub const LITERAL: NsStringCompareOptions = NsStringCompareOptions(2);
+
+    /// `Foundation.NSString.CompareOptions.backwards`.
+    pub const BACKWARDS: NsStringCompareOptions = NsStringCompareOptions(4);
+
+    /// `Foundation.NSString.CompareOptions.anchored`.
+    pub const ANCHORED: NsStringCompareOptions = NsStringCompareOptions(8);
+
+    /// `Foundation.NSString.CompareOptions.numeric`.
+    pub const NUMERIC: NsStringCompareOptions = NsStringCompareOptions(64);
+
+    /// `Foundation.NSString.CompareOptions.diacriticInsensitive`.
+    pub const DIACRITIC_INSENSITIVE: NsStringCompareOptions = NsStringCompareOptions(128);
+
+    /// `Foundation.NSString.CompareOptions.widthInsensitive`.
+    pub const WIDTH_INSENSITIVE: NsStringCompareOptions = NsStringCompareOptions(256);
+
+    /// `Foundation.NSString.CompareOptions.forcedOrdering`.
+    pub const FORCED_ORDERING: NsStringCompareOptions = NsStringCompareOptions(512);
+
+    /// `Foundation.NSString.CompareOptions.regularExpression`.
+    pub const REGULAR_EXPRESSION: NsStringCompareOptions = NsStringCompareOptions(1024);
+}
+
+impl std::ops::BitOr for NsStringCompareOptions {
+    type Output = NsStringCompareOptions;
+
+    fn bitor(self, other: NsStringCompareOptions) -> NsStringCompareOptions {
+        NsStringCompareOptions(self.0 | other.0)
     }
 }

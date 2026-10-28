@@ -3,244 +3,233 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsObject {
-    /// `ObjectiveC.NSObject.accessibilityIncrement()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityIncrement()", main_actor, module = "UIKit")
-    )]
-    pub fn accessibility_increment(&self, main: MainThread) {
-        main.never()
+impl UiView {
+    /// `UIKit.UIView.sizeThatFits(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeThatFits(_:)"))]
+    pub fn size_that_fits(&self, size: CgSize) -> CgSize {
+        let _ = size;
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityDecrement()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityDecrement()", main_actor, module = "UIKit")
-    )]
-    pub fn accessibility_decrement(&self, main: MainThread) {
-        main.never()
+    /// `UIKit.UIView.sizeToFit()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
+    pub fn size_to_fit(&self) {
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityZoomIn(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityZoomIn(at:)", main_actor, module = "UIKit")
-    )]
-    pub fn accessibility_zoom_in(&self, main: MainThread, point: CgPoint) -> bool {
-        let _ = point;
-        main.never()
+    /// `UIKit.UIView.superview`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "superview"))]
+    pub fn superview(&self) -> Option<UiView> {
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityZoomOut(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityZoomOut(at:)", main_actor, module = "UIKit")
-    )]
-    pub fn accessibility_zoom_out(&self, main: MainThread, point: CgPoint) -> bool {
-        let _ = point;
-        main.never()
+    /// `UIKit.UIView.subviews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subviews"))]
+    pub fn subviews(&self) -> Vec<UiView> {
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityScroll(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScroll(_:)", main_actor, module = "UIKit")
-    )]
-    pub fn accessibility_scroll(
-        &self,
-        main: MainThread,
-        direction: UiAccessibilityScrollDirection,
-    ) -> bool {
-        let _ = direction;
-        main.never()
+    /// `UIKit.UIView.window`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "window"))]
+    pub fn window(&self) -> Option<UiWindow> {
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityPerformEscape()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "accessibilityPerformEscape()",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_perform_escape(&self, main: MainThread) -> bool {
-        main.never()
+    /// `UIKit.UIView.removeFromSuperview()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeFromSuperview()"))]
+    pub fn remove_from_superview(&self) {
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityPerformMagicTap()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "accessibilityPerformMagicTap()",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_perform_magic_tap(&self, main: MainThread) -> bool {
-        main.never()
+    /// `UIKit.UIView.insertSubview(_:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertSubview(_:at:)"))]
+    pub fn insert_subview_at(&self, view: &UiView, index: isize) {
+        let _ = (view, index);
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityCustomActions`.
+    /// `UIKit.UIView.exchangeSubview(at:withSubviewAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityCustomActions",
-            main_actor,
-            module = "UIKit"
-        )
+        rydshift_tool::apple(method = "exchangeSubview(at:withSubviewAt:)")
     )]
-    pub fn accessibility_custom_actions(
-        &self,
-        main: MainThread,
-    ) -> Option<Vec<UiAccessibilityCustomAction>> {
-        main.never()
+    pub fn exchange_subview(&self, index_1: isize, index_2: isize) {
+        let _ = (index_1, index_2);
+        match self.absent {}
     }
 
-    /// Sets `ObjectiveC.NSObject.accessibilityCustomActions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityCustomActions",
-            set,
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn set_accessibility_custom_actions(
-        &self,
-        main: MainThread,
-        value: Option<&[&UiAccessibilityCustomAction]>,
-    ) {
-        let _ = value;
-        main.never()
+    /// `UIKit.UIView.addSubview(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addSubview(_:)"))]
+    pub fn add_subview(&self, view: &UiView) {
+        let _ = view;
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityDragSourceDescriptors`.
+    /// `UIKit.UIView.insertSubview(_:belowSubview:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityDragSourceDescriptors",
-            main_actor,
-            module = "UIKit"
-        )
+        rydshift_tool::apple(method = "insertSubview(_:belowSubview:)")
     )]
-    pub fn accessibility_drag_source_descriptors(
-        &self,
-        main: MainThread,
-    ) -> Option<Vec<UiAccessibilityLocationDescriptor>> {
-        main.never()
+    pub fn insert_subview_below_subview(&self, view: &UiView, sibling_subview: &UiView) {
+        let _ = (view, sibling_subview);
+        match self.absent {}
     }
 }
 
-impl NsObject {
-    /// Sets `ObjectiveC.NSObject.accessibilityDragSourceDescriptors`.
+impl UiView {
+    /// `UIKit.UIView.insertSubview(_:aboveSubview:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertSubview(_:aboveSubview:)")
+    )]
+    pub fn insert_subview_above_subview(&self, view: &UiView, sibling_subview: &UiView) {
+        let _ = (view, sibling_subview);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.bringSubviewToFront(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "bringSubviewToFront(_:)"))]
+    pub fn bring_subview_to_front(&self, view: &UiView) {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.sendSubviewToBack(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendSubviewToBack(_:)"))]
+    pub fn send_subview_to_back(&self, view: &UiView) {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.didAddSubview(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didAddSubview(_:)"))]
+    pub fn did_add_subview(&self, subview: &UiView) {
+        let _ = subview;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.willRemoveSubview(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willRemoveSubview(_:)"))]
+    pub fn will_remove_subview(&self, subview: &UiView) {
+        let _ = subview;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.willMove(toSuperview:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(toSuperview:)"))]
+    pub fn will_move_to_superview(&self, new_superview: Option<&UiView>) {
+        let _ = new_superview;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.didMoveToSuperview()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMoveToSuperview()"))]
+    pub fn did_move_to_superview(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.willMove(toWindow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(toWindow:)"))]
+    pub fn will_move_to_window(&self, new_window: Option<&UiWindow>) {
+        let _ = new_window;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.didMoveToWindow()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMoveToWindow()"))]
+    pub fn did_move_to_window(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.isDescendant(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDescendant(of:)"))]
+    pub fn is_descendant(&self, view: &UiView) -> bool {
+        let _ = view;
+        match self.absent {}
+    }
+}
+
+impl UiView {
+    /// `UIKit.UIView.viewWithTag(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWithTag(_:)"))]
+    pub fn view_with_tag(&self, tag: isize) -> Option<UiView> {
+        let _ = tag;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.setNeedsUpdateProperties()`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "accessibilityDragSourceDescriptors",
-            set,
-            main_actor,
-            module = "UIKit"
+            method = "setNeedsUpdateProperties()",
+            available = "iOS 26.0, macCatalyst 26.0"
         )
     )]
-    pub fn set_accessibility_drag_source_descriptors(
-        &self,
-        main: MainThread,
-        value: Option<&[&UiAccessibilityLocationDescriptor]>,
-    ) {
+    pub fn set_needs_update_properties(&self, since: SinceIos26_0Catalyst26_0) {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.updateProperties()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "updateProperties()",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn update_properties(&self, since: SinceIos26_0Catalyst26_0) {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.updatePropertiesIfNeeded()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "updatePropertiesIfNeeded()",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn update_properties_if_needed(&self, since: SinceIos26_0Catalyst26_0) {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.setNeedsLayout()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsLayout()"))]
+    pub fn set_needs_layout(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.layoutIfNeeded()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutIfNeeded()"))]
+    pub fn layout_if_needed(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.layoutSubviews()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutSubviews()"))]
+    pub fn layout_subviews(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.layoutMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutMargins"))]
+    pub fn layout_margins(&self) -> UiEdgeInsets {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIView.layoutMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutMargins", set))]
+    pub fn set_layout_margins(&self, value: &UiEdgeInsets) {
         let _ = value;
-        main.never()
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityDropPointDescriptors`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityDropPointDescriptors",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_drop_point_descriptors(
-        &self,
-        main: MainThread,
-    ) -> Option<Vec<UiAccessibilityLocationDescriptor>> {
-        main.never()
-    }
-
-    /// Sets `ObjectiveC.NSObject.accessibilityDropPointDescriptors`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityDropPointDescriptors",
-            set,
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn set_accessibility_drop_point_descriptors(
-        &self,
-        main: MainThread,
-        value: Option<&[&UiAccessibilityLocationDescriptor]>,
-    ) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `ObjectiveC.NSObject.accessibilityElementCount()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityElementCount()", main_actor, module = "UIKit")
-    )]
-    pub fn accessibility_element_count(&self, main: MainThread) -> isize {
-        main.never()
-    }
-
-    /// `ObjectiveC.NSObject.index(ofAccessibilityElement:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "index(ofAccessibilityElement:)",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn index_(&self, main: MainThread, element: &NsObject) -> isize {
-        let _ = element;
-        main.never()
-    }
-
-    /// `ObjectiveC.NSObject.accessibilityContainerType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityContainerType",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_container_type(&self, main: MainThread) -> UiAccessibilityContainerType {
-        main.never()
-    }
-
-    /// Sets `ObjectiveC.NSObject.accessibilityContainerType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityContainerType",
-            set,
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn set_accessibility_container_type(
-        &self,
-        main: MainThread,
-        value: UiAccessibilityContainerType,
-    ) {
-        let _ = value;
-        main.never()
+    /// `UIKit.UIView.directionalLayoutMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "directionalLayoutMargins"))]
+    pub fn directional_layout_margins(&self) -> NsDirectionalEdgeInsets {
+        match self.absent {}
     }
 }

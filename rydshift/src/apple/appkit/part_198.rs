@@ -3,219 +3,186 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMenuItem {
-    /// Sets `AppKit.NSMenuItem.allowsAutomaticKeyEquivalentMirroring`.
+impl NsImage {
+    /// `AppKit.NSImage.touchBarAudioOutputVolumeOffTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsAutomaticKeyEquivalentMirroring", set)
+        rydshift_tool::apple(static_property = "touchBarAudioOutputVolumeOffTemplateName")
     )]
-    pub fn set_allows_automatic_key_equivalent_mirroring(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    pub fn touch_bar_audio_output_volume_off_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItem.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<NsImage> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenuItem.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&NsImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
-    pub fn state(&self) -> NsControlStateValue {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenuItem.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state", set))]
-    pub fn set_state(&self, value: &NsControlStateValue) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.onStateImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "onStateImage"))]
-    pub fn on_state_image(&self) -> Option<NsImage> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenuItem.onStateImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "onStateImage", set))]
-    pub fn set_on_state_image(&self, value: Option<&NsImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.offStateImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "offStateImage"))]
-    pub fn off_state_image(&self) -> Option<NsImage> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenuItem.offStateImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "offStateImage", set))]
-    pub fn set_off_state_image(&self, value: Option<&NsImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.mixedStateImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mixedStateImage"))]
-    pub fn mixed_state_image(&self) -> Option<NsImage> {
-        match self.absent {}
-    }
-}
-
-impl NsMenuItem {
-    /// Sets `AppKit.NSMenuItem.mixedStateImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mixedStateImage", set))]
-    pub fn set_mixed_state_image(&self, value: Option<&NsImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenuItem.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.isAlternate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAlternate"))]
-    pub fn is_alternate(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenuItem.isAlternate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAlternate", set))]
-    pub fn set_is_alternate(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.indentationLevel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationLevel"))]
-    pub fn indentation_level(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenuItem.indentationLevel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationLevel", set))]
-    pub fn set_indentation_level(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.tag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag"))]
-    pub fn tag(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenuItem.tag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag", set))]
-    pub fn set_tag(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> Option<NsView> {
-        match self.absent {}
-    }
-}
-
-impl NsMenuItem {
-    /// Sets `AppKit.NSMenuItem.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view", set))]
-    pub fn set_view(&self, value: Option<&NsView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
-    pub fn is_highlighted(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
-    pub fn is_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenuItem.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
-    pub fn set_is_hidden(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.isHiddenOrHasHiddenAncestor`.
+    /// `AppKit.NSImage.touchBarBookmarksTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isHiddenOrHasHiddenAncestor")
+        rydshift_tool::apple(static_property = "touchBarBookmarksTemplateName")
     )]
-    pub fn is_hidden_or_has_hidden_ancestor(&self) -> bool {
-        match self.absent {}
+    pub fn touch_bar_bookmarks_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItem.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip"))]
-    pub fn tool_tip(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenuItem.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip", set))]
-    pub fn set_tool_tip(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.badge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badge"))]
-    pub fn badge(&self) -> Option<NsMenuItemBadge> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenuItem.badge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badge", set))]
-    pub fn set_badge(&self, value: Option<&NsMenuItemBadge>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.importFromDeviceIdentifier`.
+    /// `AppKit.NSImage.touchBarColorPickerFillName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "importFromDeviceIdentifier")
+        rydshift_tool::apple(static_property = "touchBarColorPickerFillName")
     )]
-    pub fn import_from_device_identifier(platform: Platform) -> NsUserInterfaceItemIdentifier {
+    pub fn touch_bar_color_picker_fill_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarColorPickerFontName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarColorPickerFontName")
+    )]
+    pub fn touch_bar_color_picker_font_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarColorPickerStrokeName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarColorPickerStrokeName")
+    )]
+    pub fn touch_bar_color_picker_stroke_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarCommunicationAudioTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarCommunicationAudioTemplateName")
+    )]
+    pub fn touch_bar_communication_audio_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarCommunicationVideoTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarCommunicationVideoTemplateName")
+    )]
+    pub fn touch_bar_communication_video_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarComposeTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarComposeTemplateName")
+    )]
+    pub fn touch_bar_compose_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarDeleteTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarDeleteTemplateName")
+    )]
+    pub fn touch_bar_delete_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarDownloadTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarDownloadTemplateName")
+    )]
+    pub fn touch_bar_download_template_name(platform: Platform) -> String {
         platform.never()
     }
 }
 
-impl NsMenuItem {
-    /// `AppKit.NSMenuItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsMenuItem {
+impl NsImage {
+    /// `AppKit.NSImage.touchBarEnterFullScreenTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarEnterFullScreenTemplateName")
+    )]
+    pub fn touch_bar_enter_full_screen_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarExitFullScreenTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarExitFullScreenTemplateName")
+    )]
+    pub fn touch_bar_exit_full_screen_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarFastForwardTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarFastForwardTemplateName")
+    )]
+    pub fn touch_bar_fast_forward_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarFolderCopyToTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarFolderCopyToTemplateName")
+    )]
+    pub fn touch_bar_folder_copy_to_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarFolderMoveToTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarFolderMoveToTemplateName")
+    )]
+    pub fn touch_bar_folder_move_to_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarFolderTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarFolderTemplateName")
+    )]
+    pub fn touch_bar_folder_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarGetInfoTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarGetInfoTemplateName")
+    )]
+    pub fn touch_bar_get_info_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarGoBackTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarGoBackTemplateName")
+    )]
+    pub fn touch_bar_go_back_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarGoDownTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarGoDownTemplateName")
+    )]
+    pub fn touch_bar_go_down_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarGoForwardTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarGoForwardTemplateName")
+    )]
+    pub fn touch_bar_go_forward_template_name(platform: Platform) -> String {
         platform.never()
     }
 }

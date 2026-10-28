@@ -3,163 +3,235 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPopUpButtonCell {
-    /// `AppKit.NSPopUpButtonCell.performClick(withFrame:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClick(withFrame:in:)"))]
-    pub fn perform_click(&self, frame: CgRect, control_view: &NsView) {
-        let _ = (frame, control_view);
+impl NsMenu {
+    /// `AppKit.NSMenu.item(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(at:)"))]
+    pub fn item_at(&self, index: isize) -> Option<NsMenuItem> {
+        let _ = index;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButtonCell.arrowPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrowPosition"))]
-    pub fn arrow_position(&self) -> NsPopUpButtonArrowPosition {
+    /// `AppKit.NSMenu.index(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
+    pub fn index_(&self, item: &NsMenuItem) -> isize {
+        let _ = item;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPopUpButtonCell.arrowPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrowPosition", set))]
-    pub fn set_arrow_position(&self, value: NsPopUpButtonArrowPosition) {
-        let _ = value;
+    /// `AppKit.NSMenu.indexOfItem(withTitle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withTitle:)"))]
+    pub fn index_of_item_with_title(&self, title: &str) -> isize {
+        let _ = title;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButtonCell.willPopUpNotification`.
+    /// `AppKit.NSMenu.indexOfItem(withTag:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withTag:)"))]
+    pub fn index_of_item_with_tag(&self, tag: isize) -> isize {
+        let _ = tag;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.indexOfItem(withRepresentedObject:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "willPopUpNotification")
+        rydshift_tool::apple(method = "indexOfItem(withRepresentedObject:)")
     )]
-    pub fn will_pop_up_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSPopUpButtonCell.init(textCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
-    pub fn with_text_cell(main: MainThread, string: &str) -> NsPopUpButtonCell {
-        let _ = string;
-        main.never()
-    }
-
-    /// `AppKit.NSPopUpButtonCell.init(imageCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(imageCell:)"))]
-    pub fn with_image_cell(main: MainThread, image: Option<&NsImage>) -> NsPopUpButtonCell {
-        let _ = image;
-        main.never()
-    }
-
-    /// `AppKit.NSPopUpButtonCell.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsPopUpButtonCell {
-        main.never()
-    }
-}
-
-/// `AppKit.NSPopover`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSPopover", main_actor))]
-pub struct NsPopover {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsPopover {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsPopover {
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSPopover`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsPopover> {
+    pub fn index_of_item_with_represented_object(&self, object: Option<&NsObject>) -> isize {
         let _ = object;
-        None
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsPopover) -> bool {
-        let _ = other;
+    /// `AppKit.NSMenu.indexOfItem(withSubmenu:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withSubmenu:)"))]
+    pub fn index_of_item_with_submenu(&self, submenu: Option<&NsMenu>) -> isize {
+        let _ = submenu;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.item(withTitle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(withTitle:)"))]
+    pub fn item_with_title(&self, title: &str) -> Option<NsMenuItem> {
+        let _ = title;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.item(withTag:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(withTag:)"))]
+    pub fn item_with_tag(&self, tag: isize) -> Option<NsMenuItem> {
+        let _ = tag;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.autoenablesItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoenablesItems"))]
+    pub fn autoenables_items(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMenu.autoenablesItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoenablesItems", set))]
+    pub fn set_autoenables_items(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsPopover {
-    /// `AppKit.NSPopover.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsPopover {
-        main.never()
-    }
-
-    /// `AppKit.NSPopover.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsPopover> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSPopover.appearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appearance"))]
-    pub fn appearance(&self) -> Option<NsAppearance> {
+impl NsMenu {
+    /// `AppKit.NSMenu.update()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update()"))]
+    pub fn update(&self) {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPopover.appearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "appearance", set))]
-    pub fn set_appearance(&self, value: Option<&NsAppearance>) {
+    /// `AppKit.NSMenu.performKeyEquivalent(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performKeyEquivalent(with:)"))]
+    pub fn perform_key_equivalent(&self, event: &NsEvent) -> bool {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.itemChanged(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "itemChanged(_:)"))]
+    pub fn item_changed(&self, item: &NsMenuItem) {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.performActionForItem(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performActionForItem(at:)"))]
+    pub fn perform_action_for_item(&self, index: isize) {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.menuBarHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuBarHeight"))]
+    pub fn menu_bar_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.cancelTracking()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancelTracking()"))]
+    pub fn cancel_tracking(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.cancelTrackingWithoutAnimation()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "cancelTrackingWithoutAnimation()")
+    )]
+    pub fn cancel_tracking_without_animation(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.highlightedItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightedItem"))]
+    pub fn highlighted_item(&self) -> Option<NsMenuItem> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.minimumWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumWidth"))]
+    pub fn minimum_width(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMenu.minimumWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumWidth", set))]
+    pub fn set_minimum_width(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsMenu {
+    /// `AppKit.NSMenu.size`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size"))]
+    pub fn size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
+    pub fn font(&self) -> Option<NsFont> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMenu.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
+    pub fn set_font(&self, value: Option<&NsFont>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.effectiveAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "effectiveAppearance"))]
-    pub fn effective_appearance(&self) -> NsAppearance {
+    /// `AppKit.NSMenu.allowsContextMenuPlugIns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsContextMenuPlugIns"))]
+    pub fn allows_context_menu_plug_ins(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.behavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "behavior"))]
-    pub fn behavior(&self) -> NsPopoverBehavior {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPopover.behavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "behavior", set))]
-    pub fn set_behavior(&self, value: NsPopoverBehavior) {
+    /// Sets `AppKit.NSMenu.allowsContextMenuPlugIns`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsContextMenuPlugIns", set)
+    )]
+    pub fn set_allows_context_menu_plug_ins(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.animates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animates"))]
-    pub fn animates(&self) -> bool {
+    /// `AppKit.NSMenu.automaticallyInsertsWritingToolsItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "automaticallyInsertsWritingToolsItems",
+            available = "macOS 15.2"
+        )
+    )]
+    pub fn automatically_inserts_writing_tools_items(&self, since: SinceMacos15_2) -> bool {
+        let _ = since;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPopover.animates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animates", set))]
-    pub fn set_animates(&self, value: bool) {
+    /// Sets `AppKit.NSMenu.automaticallyInsertsWritingToolsItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "automaticallyInsertsWritingToolsItems",
+            set,
+            available = "macOS 15.2"
+        )
+    )]
+    pub fn set_automatically_inserts_writing_tools_items(
+        &self,
+        since: SinceMacos15_2,
+        value: bool,
+    ) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.showsStateColumn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsStateColumn"))]
+    pub fn shows_state_column(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMenu.showsStateColumn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsStateColumn", set))]
+    pub fn set_shows_state_column(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.contentViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentViewController"))]
-    pub fn content_view_controller(&self) -> Option<NsViewController> {
+    /// `AppKit.NSMenu.userInterfaceLayoutDirection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
+    )]
+    pub fn user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
         match self.absent {}
     }
 }

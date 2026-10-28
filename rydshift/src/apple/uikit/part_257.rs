@@ -3,218 +3,235 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSearchBar {
-    /// Sets `UIKit.UISearchBar.placeholder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholder", set))]
-    pub fn set_placeholder(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.showsBookmarkButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsBookmarkButton"))]
-    pub fn shows_bookmark_button(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.showsBookmarkButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsBookmarkButton", set))]
-    pub fn set_shows_bookmark_button(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.searchTextField`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchTextField"))]
-    pub fn search_text_field(&self) -> UiSearchTextField {
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.showsCancelButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsCancelButton"))]
-    pub fn shows_cancel_button(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.showsCancelButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsCancelButton", set))]
-    pub fn set_shows_cancel_button(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.showsSearchResultsButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsSearchResultsButton"))]
-    pub fn shows_search_results_button(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.showsSearchResultsButton`.
+impl UiResponder {
+    /// `UIKit.UIResponder.keyboardWillShowNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "showsSearchResultsButton", set)
+        rydshift_tool::apple(static_property = "keyboardWillShowNotification")
     )]
-    pub fn set_shows_search_results_button(&self, value: bool) {
-        let _ = value;
+    pub fn keyboard_will_show_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.keyboardDidShowNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboardDidShowNotification")
+    )]
+    pub fn keyboard_did_show_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.keyboardWillHideNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboardWillHideNotification")
+    )]
+    pub fn keyboard_will_hide_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.keyboardDidHideNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboardDidHideNotification")
+    )]
+    pub fn keyboard_did_hide_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.keyboardFrameBeginUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboardFrameBeginUserInfoKey")
+    )]
+    pub fn keyboard_frame_begin_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.keyboardFrameEndUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboardFrameEndUserInfoKey")
+    )]
+    pub fn keyboard_frame_end_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.keyboardAnimationDurationUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboardAnimationDurationUserInfoKey")
+    )]
+    pub fn keyboard_animation_duration_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.keyboardAnimationCurveUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboardAnimationCurveUserInfoKey")
+    )]
+    pub fn keyboard_animation_curve_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.keyboardIsLocalUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboardIsLocalUserInfoKey")
+    )]
+    pub fn keyboard_is_local_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.keyboardWillChangeFrameNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboardWillChangeFrameNotification")
+    )]
+    pub fn keyboard_will_change_frame_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+}
+
+impl UiResponder {
+    /// `UIKit.UIResponder.keyboardDidChangeFrameNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboardDidChangeFrameNotification")
+    )]
+    pub fn keyboard_did_change_frame_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.next`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "next"))]
+    pub fn next_(&self) -> Option<UiResponder> {
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.isSearchResultsButtonSelected`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isSearchResultsButtonSelected")
-    )]
-    pub fn is_search_results_button_selected(&self) -> bool {
+    /// `UIKit.UIResponder.canBecomeFirstResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canBecomeFirstResponder"))]
+    pub fn can_become_first_responder(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.isSearchResultsButtonSelected`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isSearchResultsButtonSelected", set)
-    )]
-    pub fn set_is_search_results_button_selected(&self, value: bool) {
-        let _ = value;
+    /// `UIKit.UIResponder.becomeFirstResponder()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "becomeFirstResponder()"))]
+    pub fn become_first_responder(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.canResignFirstResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canResignFirstResponder"))]
+    pub fn can_resign_first_responder(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.resignFirstResponder()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resignFirstResponder()"))]
+    pub fn resign_first_responder(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.isFirstResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFirstResponder"))]
+    pub fn is_first_responder(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.motionBegan(_:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "motionBegan(_:with:)"))]
+    pub fn motion_began(&self, motion: UiEventEventSubtype, event: Option<&UiEvent>) {
+        let _ = (motion, event);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.motionEnded(_:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "motionEnded(_:with:)"))]
+    pub fn motion_ended(&self, motion: UiEventEventSubtype, event: Option<&UiEvent>) {
+        let _ = (motion, event);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.motionCancelled(_:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "motionCancelled(_:with:)"))]
+    pub fn motion_cancelled(&self, motion: UiEventEventSubtype, event: Option<&UiEvent>) {
+        let _ = (motion, event);
         match self.absent {}
     }
 }
 
-impl UiSearchBar {
-    /// `UIKit.UISearchBar.setShowsCancelButton(_:animated:)`.
+impl UiResponder {
+    /// `UIKit.UIResponder.remoteControlReceived(with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setShowsCancelButton(_:animated:)")
+        rydshift_tool::apple(method = "remoteControlReceived(with:)")
     )]
-    pub fn set_shows_cancel_button_animated(&self, shows_cancel_button: bool, animated: bool) {
-        let _ = (shows_cancel_button, animated);
+    pub fn remote_control_received(&self, event: Option<&UiEvent>) {
+        let _ = event;
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.inputAssistantItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAssistantItem"))]
-    pub fn input_assistant_item(&self) -> UiTextInputAssistantItem {
+    /// `UIKit.UIResponder.validate(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validate(_:)"))]
+    pub fn validate(&self, command: &UiCommand) {
+        let _ = command;
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
-    pub fn tint_color(&self) -> Option<UiColor> {
+    /// `UIKit.UIResponder.undoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager"))]
+    pub fn undo_manager(&self) -> Option<UndoManager> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
-    pub fn set_tint_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.barTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barTintColor"))]
-    pub fn bar_tint_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.barTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barTintColor", set))]
-    pub fn set_bar_tint_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.searchBarStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchBarStyle"))]
-    pub fn search_bar_style(&self) -> UiSearchBarStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.searchBarStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchBarStyle", set))]
-    pub fn set_search_bar_style(&self, value: UiSearchBarStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.isTranslucent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTranslucent"))]
-    pub fn is_translucent(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.isTranslucent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTranslucent", set))]
-    pub fn set_is_translucent(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiSearchBar {
-    /// `UIKit.UISearchBar.scopeButtonTitles`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scopeButtonTitles"))]
-    pub fn scope_button_titles(&self) -> Option<Vec<String>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.scopeButtonTitles`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scopeButtonTitles", set))]
-    pub fn set_scope_button_titles(&self, value: Option<&[&str]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.selectedScopeButtonIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedScopeButtonIndex"))]
-    pub fn selected_scope_button_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.selectedScopeButtonIndex`.
+    /// `UIKit.UIResponder.editingInteractionConfiguration`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "selectedScopeButtonIndex", set)
+        rydshift_tool::apple(property = "editingInteractionConfiguration")
     )]
-    pub fn set_selected_scope_button_index(&self, value: isize) {
-        let _ = value;
+    pub fn editing_interaction_configuration(&self) -> UiEditingInteractionConfiguration {
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.showsScopeBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsScopeBar"))]
-    pub fn shows_scope_bar(&self) -> bool {
+    /// `UIKit.UIResponder.keyCommands`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyCommands"))]
+    pub fn key_commands(&self) -> Option<Vec<UiKeyCommand>> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.showsScopeBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsScopeBar", set))]
-    pub fn set_shows_scope_bar(&self, value: bool) {
-        let _ = value;
+    /// `UIKit.UIResponder.inputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputView"))]
+    pub fn input_view(&self) -> Option<UiView> {
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.setShowsScope(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setShowsScope(_:animated:)"))]
-    pub fn set_shows_scope(&self, show: bool, animate: bool) {
-        let _ = (show, animate);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.inputAccessoryView`.
+    /// `UIKit.UIResponder.inputAccessoryView`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAccessoryView"))]
     pub fn input_accessory_view(&self) -> Option<UiView> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.inputAccessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAccessoryView", set))]
-    pub fn set_input_accessory_view(&self, value: Option<&UiView>) {
-        let _ = value;
+    /// `UIKit.UIResponder.inputAssistantItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAssistantItem"))]
+    pub fn input_assistant_item(&self) -> UiTextInputAssistantItem {
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
+    /// `UIKit.UIResponder.inputViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputViewController"))]
+    pub fn input_view_controller(&self) -> Option<UiInputViewController> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.inputAccessoryViewController`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "inputAccessoryViewController")
+    )]
+    pub fn input_accessory_view_controller(&self) -> Option<UiInputViewController> {
         match self.absent {}
     }
 }

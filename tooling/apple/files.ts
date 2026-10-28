@@ -7,7 +7,7 @@ import type { Availability } from "./model.ts";
 import { type BoundType, type RustModule, RUST_MODULES } from "./plan.ts";
 import { bindingKey } from "./probe.ts";
 import { renderBinding, renderCasts, renderToken, renderType } from "./render.ts";
-import { includes, type Item, parts } from "../bindings/files.ts";
+import { grouped, includes, type Item, parts } from "../bindings/files.ts";
 import { codeUnitOrder } from "../bindings/order.ts";
 
 /** The functions an impl block holds at most, so that no one item outgrows a file. */
@@ -131,7 +131,8 @@ export function rustFiles(generated: Generated): Map<string, string> {
 			items.push({ text: `${chunk.map((binding) => rendered(binding, "")).join("\n")}\n`, defines: chunk.map((binding) => names.get(bindingKey(binding)) ?? "") });
 		}
 		const directory = config.name;
-		const paths = parts(files, directory, `// ${config.title}\n//\n${note("//")}\n\n`, items);
+		const header = `// ${config.title}\n//\n${note("//")}\n\n`;
+		const paths = grouped(files, directory, header, parts(files, directory, header, items));
 		files.set(`${directory}/mod.rs`, `//! ${config.title}\n//!\n${note("//!")}\n\n${uses.text()}${includes(directory, paths)}`);
 	}
 	const tokenItems: Item[] = [...tokens.entries()].sort(([first], [second]) => codeUnitOrder(first, second)).map(([name, availability]) => ({ text: renderToken(name, availability), defines: [name] }));

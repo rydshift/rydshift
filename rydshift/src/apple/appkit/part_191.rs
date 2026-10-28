@@ -3,212 +3,235 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMatrix {
-    /// `AppKit.NSMatrix.drawsCellBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsCellBackground"))]
-    pub fn draws_cell_background(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMatrix.drawsCellBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsCellBackground", set))]
-    pub fn set_draws_cell_background(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
-    pub fn draws_background(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMatrix.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
-    pub fn set_draws_background(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.setState(_:atRow:column:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setState(_:atRow:column:)"))]
-    pub fn set_state(&self, value: isize, row: isize, col: isize) {
-        let _ = (value, row, col);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.numberOfRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfRows"))]
-    pub fn number_of_rows(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.numberOfColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfColumns"))]
-    pub fn number_of_columns(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.cell(atRow:column:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cell(atRow:column:)"))]
-    pub fn cell_at_row_column(&self, row: isize, col: isize) -> Option<NsCell> {
-        let _ = (row, col);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.cellFrame(atRow:column:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellFrame(atRow:column:)"))]
-    pub fn cell_frame(&self, row: isize, col: isize) -> CgRect {
-        let _ = (row, col);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.renewRows(_:columns:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "renewRows(_:columns:)"))]
-    pub fn renew_rows(&self, new_rows: isize, new_cols: isize) {
-        let _ = (new_rows, new_cols);
-        match self.absent {}
-    }
-}
-
-impl NsMatrix {
-    /// `AppKit.NSMatrix.putCell(_:atRow:column:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "putCell(_:atRow:column:)"))]
-    pub fn put_cell(&self, new_cell: &NsCell, row: isize, col: isize) {
-        let _ = (new_cell, row, col);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.addRow()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRow()"))]
-    pub fn add_row(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.addRow(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRow(with:)"))]
-    pub fn add_row_with(&self, new_cells: &[&NsCell]) {
-        let _ = new_cells;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.insertRow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertRow(_:)"))]
-    pub fn insert_row(&self, row: isize) {
-        let _ = row;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.insertRow(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertRow(_:with:)"))]
-    pub fn insert_row_with(&self, row: isize, new_cells: Option<&[&NsCell]>) {
-        let _ = (row, new_cells);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.removeRow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeRow(_:)"))]
-    pub fn remove_row(&self, row: isize) {
-        let _ = row;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.addColumn()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addColumn()"))]
-    pub fn add_column(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.addColumn(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addColumn(with:)"))]
-    pub fn add_column_with(&self, new_cells: &[&NsCell]) {
-        let _ = new_cells;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.insertColumn(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertColumn(_:)"))]
-    pub fn insert_column(&self, column: isize) {
-        let _ = column;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.insertColumn(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertColumn(_:with:)"))]
-    pub fn insert_column_with(&self, column: isize, new_cells: Option<&[&NsCell]>) {
-        let _ = (column, new_cells);
-        match self.absent {}
-    }
-}
-
-impl NsMatrix {
-    /// `AppKit.NSMatrix.removeColumn(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeColumn(_:)"))]
-    pub fn remove_column(&self, col: isize) {
-        let _ = col;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.cell(withTag:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cell(withTag:)"))]
-    pub fn cell_with_tag(&self, tag: isize) -> Option<NsCell> {
-        let _ = tag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.autosizesCells`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosizesCells"))]
-    pub fn autosizes_cells(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMatrix.autosizesCells`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosizesCells", set))]
-    pub fn set_autosizes_cells(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.sizeToCells()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToCells()"))]
-    pub fn size_to_cells(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.setValidateSize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setValidateSize(_:)"))]
-    pub fn set_validate_size(&self, flag: bool) {
-        let _ = flag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.drawCell(atRow:column:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawCell(atRow:column:)"))]
-    pub fn draw_cell(&self, row: isize, col: isize) {
-        let _ = (row, col);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.highlightCell(_:atRow:column:)`.
+impl NsGridView {
+    /// `AppKit.NSGridView.mergeCells(inHorizontalRange:verticalRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "highlightCell(_:atRow:column:)")
+        rydshift_tool::apple(method = "mergeCells(inHorizontalRange:verticalRange:)")
     )]
-    pub fn highlight_cell(&self, flag: bool, row: isize, col: isize) {
-        let _ = (flag, row, col);
+    pub fn merge_cells(&self, h_range: NsRange, v_range: NsRange) {
+        let _ = (h_range, v_range);
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.isAutoscroll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAutoscroll"))]
-    pub fn is_autoscroll(&self) -> bool {
+    /// `AppKit.NSGridView.sizedForContent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sizedForContent"))]
+    pub fn sized_for_content(main: MainThread) -> f64 {
+        main.never()
+    }
+
+    /// `AppKit.NSGridView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsGridView {
+        main.never()
+    }
+}
+
+/// `AppKit.NSGroupTouchBarItem`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSGroupTouchBarItem", main_actor)
+)]
+pub struct NsGroupTouchBarItem {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsGroupTouchBarItem {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsGroupTouchBarItem {
+    /// The value as a `AppKit.NSTouchBarItem`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_touch_bar_item(&self) -> NsTouchBarItem {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMatrix.isAutoscroll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAutoscroll", set))]
-    pub fn set_is_autoscroll(&self, value: bool) {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSGroupTouchBarItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsGroupTouchBarItem> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsGroupTouchBarItem) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsGroupTouchBarItem {
+    /// `AppKit.NSGroupTouchBarItem.init(identifier:items:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:items:)"))]
+    pub fn with_identifier_items(
+        main: MainThread,
+        identifier: &NsTouchBarItemIdentifier,
+        items: &[&NsTouchBarItem],
+    ) -> NsGroupTouchBarItem {
+        let _ = (identifier, items);
+        main.never()
+    }
+
+    /// `AppKit.NSGroupTouchBarItem.init(identifier:items:allowedCompressionOptions:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(identifier:items:allowedCompressionOptions:)")
+    )]
+    pub fn with_identifier_items_allowed_compression_options(
+        main: MainThread,
+        identifier: &NsTouchBarItemIdentifier,
+        items: &[&NsTouchBarItem],
+        allowed_compression_options: &NsUserInterfaceCompressionOptions,
+    ) -> NsGroupTouchBarItem {
+        let _ = (identifier, items, allowed_compression_options);
+        main.never()
+    }
+
+    /// `AppKit.NSGroupTouchBarItem.init(alertStyleWithIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(alertStyleWithIdentifier:)")
+    )]
+    pub fn with_alert_style_with_identifier(
+        main: MainThread,
+        identifier: &NsTouchBarItemIdentifier,
+    ) -> NsGroupTouchBarItem {
+        let _ = identifier;
+        main.never()
+    }
+
+    /// `AppKit.NSGroupTouchBarItem.groupTouchBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupTouchBar"))]
+    pub fn group_touch_bar(&self) -> NsTouchBar {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSGroupTouchBarItem.groupTouchBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupTouchBar", set))]
+    pub fn set_group_touch_bar(&self, value: &NsTouchBar) {
         let _ = value;
         match self.absent {}
+    }
+
+    /// `AppKit.NSGroupTouchBarItem.customizationLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel"))]
+    pub fn customization_label(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSGroupTouchBarItem.customizationLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel", set))]
+    pub fn set_customization_label(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGroupTouchBarItem.groupUserInterfaceLayoutDirection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "groupUserInterfaceLayoutDirection")
+    )]
+    pub fn group_user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSGroupTouchBarItem.groupUserInterfaceLayoutDirection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "groupUserInterfaceLayoutDirection", set)
+    )]
+    pub fn set_group_user_interface_layout_direction(&self, value: NsUserInterfaceLayoutDirection) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGroupTouchBarItem.prefersEqualWidths`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersEqualWidths"))]
+    pub fn prefers_equal_widths(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl NsGroupTouchBarItem {
+    /// Sets `AppKit.NSGroupTouchBarItem.prefersEqualWidths`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersEqualWidths", set))]
+    pub fn set_prefers_equal_widths(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGroupTouchBarItem.preferredItemWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredItemWidth"))]
+    pub fn preferred_item_width(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSGroupTouchBarItem.preferredItemWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredItemWidth", set))]
+    pub fn set_preferred_item_width(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGroupTouchBarItem.effectiveCompressionOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "effectiveCompressionOptions")
+    )]
+    pub fn effective_compression_options(&self) -> NsUserInterfaceCompressionOptions {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGroupTouchBarItem.prioritizedCompressionOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "prioritizedCompressionOptions")
+    )]
+    pub fn prioritized_compression_options(&self) -> Vec<NsUserInterfaceCompressionOptions> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSGroupTouchBarItem.prioritizedCompressionOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "prioritizedCompressionOptions", set)
+    )]
+    pub fn set_prioritized_compression_options(
+        &self,
+        value: &[&NsUserInterfaceCompressionOptions],
+    ) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGroupTouchBarItem.init(identifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
+    pub fn with_identifier(
+        main: MainThread,
+        identifier: &NsTouchBarItemIdentifier,
+    ) -> NsGroupTouchBarItem {
+        let _ = identifier;
+        main.never()
+    }
+
+    /// `AppKit.NSGroupTouchBarItem.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsGroupTouchBarItem> {
+        let _ = coder;
+        main.never()
     }
 }

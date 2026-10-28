@@ -3,185 +3,239 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWhoseSpecifier {
-    /// `Foundation.NSWhoseSpecifier.init(coder:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsWhoseSpecifier> {
-        let _ = in_coder;
+impl NsUserActivity {
+    /// `Foundation.NSUserActivity.init(activityType:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(activityType:)"))]
+    pub fn with_activity_type(platform: Platform, activity_type: &str) -> NsUserActivity {
+        let _ = activity_type;
         platform.never()
     }
 
-    /// `Foundation.NSWhoseSpecifier.init(containerClassDescription:containerSpecifier:key:test:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(containerClassDescription:containerSpecifier:key:test:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_container_class_description_container_specifier_key_test(
-        platform: Platform,
-        class_desc: &NsScriptClassDescription,
-        container: Option<&NsScriptObjectSpecifier>,
-        property: &str,
-        test: &NsScriptWhoseTest,
-    ) -> NsWhoseSpecifier {
-        let _ = (class_desc, container, property, test);
-        platform.never()
-    }
-
-    /// `Foundation.NSWhoseSpecifier.test`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "test", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn test(&self) -> NsScriptWhoseTest {
+    /// `Foundation.NSUserActivity.activityType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activityType"))]
+    pub fn activity_type(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSWhoseSpecifier.test`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "test", set, available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn set_test(&self, value: &NsScriptWhoseTest) {
+    /// `Foundation.NSUserActivity.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSUserActivity.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSWhoseSpecifier.startSubelementIndex`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "startSubelementIndex",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn start_subelement_index(&self) -> isize {
+    /// `Foundation.NSUserActivity.needsSave`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsSave"))]
+    pub fn needs_save(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSWhoseSpecifier.startSubelementIndex`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "startSubelementIndex",
-            set,
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn set_start_subelement_index(&self, value: isize) {
+    /// Sets `Foundation.NSUserActivity.needsSave`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsSave", set))]
+    pub fn set_needs_save(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSWhoseSpecifier.endSubelementIndex`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "endSubelementIndex",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn end_subelement_index(&self) -> isize {
+    /// `Foundation.NSUserActivity.webpageURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "webpageURL"))]
+    pub fn webpage_url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSWhoseSpecifier.endSubelementIndex`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "endSubelementIndex",
-            set,
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn set_end_subelement_index(&self, value: isize) {
+    /// Sets `Foundation.NSUserActivity.webpageURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "webpageURL", set))]
+    pub fn set_webpage_url(&self, value: Option<&Url>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSWhoseSpecifier.init(containerSpecifier:key:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(containerSpecifier:key:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_container_specifier_key(
-        platform: Platform,
-        container: &NsScriptObjectSpecifier,
-        property: &str,
-    ) -> NsWhoseSpecifier {
-        let _ = (container, property);
-        platform.never()
+    /// `Foundation.NSUserActivity.referrerURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "referrerURL"))]
+    pub fn referrer_url(&self) -> Option<Url> {
+        match self.absent {}
     }
 
-    /// `Foundation.NSWhoseSpecifier.init(containerClassDescription:containerSpecifier:key:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(containerClassDescription:containerSpecifier:key:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_container_class_description_container_specifier_key(
-        platform: Platform,
-        class_desc: &NsScriptClassDescription,
-        container: Option<&NsScriptObjectSpecifier>,
-        property: &str,
-    ) -> NsWhoseSpecifier {
-        let _ = (class_desc, container, property);
-        platform.never()
-    }
-}
-
-impl NsWhoseSpecifier {
-    /// `Foundation.NSWhoseSpecifier.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsWhoseSpecifier {
-        platform.never()
-    }
-}
-
-/// `Foundation.NSURL`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSURL"))]
-pub struct Nsurl {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for Nsurl {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Sets `Foundation.NSUserActivity.referrerURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "referrerURL", set))]
+    pub fn set_referrer_url(&self, value: Option<&Url>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl Nsurl {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsUserActivity {
+    /// `Foundation.NSUserActivity.expirationDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "expirationDate"))]
+    pub fn expiration_date(&self) -> Option<Date> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<Nsurl> {
-        let _ = object;
-        None
+    /// Sets `Foundation.NSUserActivity.expirationDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "expirationDate", set))]
+    pub fn set_expiration_date(&self, value: Option<&Date>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &Nsurl) -> bool {
-        let _ = other;
+    /// `Foundation.NSUserActivity.supportsContinuationStreams`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "supportsContinuationStreams")
+    )]
+    pub fn supports_continuation_streams(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSUserActivity.supportsContinuationStreams`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "supportsContinuationStreams", set)
+    )]
+    pub fn set_supports_continuation_streams(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSUserActivity.targetContentIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "targetContentIdentifier"))]
+    pub fn target_content_identifier(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSUserActivity.targetContentIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "targetContentIdentifier", set)
+    )]
+    pub fn set_target_content_identifier(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSUserActivity.becomeCurrent()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "becomeCurrent()"))]
+    pub fn become_current(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSUserActivity.resignCurrent()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resignCurrent()"))]
+    pub fn resign_current(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSUserActivity.invalidate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidate()"))]
+    pub fn invalidate(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSUserActivity.isEligibleForHandoff`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEligibleForHandoff"))]
+    pub fn is_eligible_for_handoff(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl NsUserActivity {
+    /// Sets `Foundation.NSUserActivity.isEligibleForHandoff`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEligibleForHandoff", set))]
+    pub fn set_is_eligible_for_handoff(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSUserActivity.isEligibleForSearch`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEligibleForSearch"))]
+    pub fn is_eligible_for_search(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSUserActivity.isEligibleForSearch`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEligibleForSearch", set))]
+    pub fn set_is_eligible_for_search(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSUserActivity.isEligibleForPublicIndexing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isEligibleForPublicIndexing")
+    )]
+    pub fn is_eligible_for_public_indexing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSUserActivity.isEligibleForPublicIndexing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isEligibleForPublicIndexing", set)
+    )]
+    pub fn set_is_eligible_for_public_indexing(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSUserActivity.persistentIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "persistentIdentifier"))]
+    pub fn persistent_identifier(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSUserActivity.persistentIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "persistentIdentifier", set))]
+    pub fn set_persistent_identifier(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSUserActivity.deleteSavedUserActivities(withPersistentIdentifiers:completionHandler:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "deleteSavedUserActivities(withPersistentIdentifiers:completionHandler:)",
+            callback = "hopped"
+        )
+    )]
+    pub fn delete_saved_user_activities(
+        platform: Platform,
+        persistent_identifiers: &[&str],
+        handler: Box<dyn FnMut()>,
+    ) {
+        let _ = (persistent_identifiers, handler);
+        platform.never()
+    }
+
+    /// `Foundation.NSUserActivity.deleteAllSavedUserActivities(completionHandler:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "deleteAllSavedUserActivities(completionHandler:)",
+            callback = "hopped"
+        )
+    )]
+    pub fn delete_all_saved_user_activities(platform: Platform, handler: Box<dyn FnMut()>) {
+        let _ = handler;
+        platform.never()
+    }
+
+    /// `Foundation.NSUserActivity.isEligibleForPrediction`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "isEligibleForPrediction",
+            available = "iOS 18.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn is_eligible_for_prediction(&self) -> bool {
         match self.absent {}
     }
 }

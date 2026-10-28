@@ -3,159 +3,185 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPasteboard {
-    /// `AppKit.NSPasteboard.general`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "general"))]
-    pub fn general(platform: Platform) -> NsPasteboard {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.init(name:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:)"))]
-    pub fn with_name(platform: Platform, name: &NsPasteboardName) -> NsPasteboard {
-        let _ = name;
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.withUniqueName()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "withUniqueName()"))]
-    pub fn with_unique_name(platform: Platform) -> NsPasteboard {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> NsPasteboardName {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.changeCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "changeCount"))]
-    pub fn change_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.releaseGlobally()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "releaseGlobally()"))]
-    pub fn release_globally(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.prepareForNewContents(with:)`.
+impl NsLayoutManager {
+    /// `AppKit.NSLayoutManager.setLocation(_:forStartOfGlyphRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "prepareForNewContents(with:)")
+        rydshift_tool::apple(method = "setLocation(_:forStartOfGlyphRange:)")
     )]
-    pub fn prepare_for_new_contents(&self, options: &NsPasteboardContentsOptions) -> isize {
-        let _ = options;
+    pub fn set_location(&self, location: CgPoint, glyph_range: NsRange) {
+        let _ = (location, glyph_range);
         match self.absent {}
     }
 
-    /// `AppKit.NSPasteboard.clearContents()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clearContents()"))]
-    pub fn clear_contents(&self) -> isize {
+    /// `AppKit.NSLayoutManager.setNotShownAttribute(_:forGlyphAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setNotShownAttribute(_:forGlyphAt:)")
+    )]
+    pub fn set_not_shown_attribute(&self, flag: bool, glyph_index: isize) {
+        let _ = (flag, glyph_index);
         match self.absent {}
     }
 
-    /// `AppKit.NSPasteboard.pasteboardItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pasteboardItems"))]
-    pub fn pasteboard_items(&self) -> Option<Vec<NsPasteboardItem>> {
+    /// `AppKit.NSLayoutManager.setDrawsOutsideLineFragment(_:forGlyphAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setDrawsOutsideLineFragment(_:forGlyphAt:)")
+    )]
+    pub fn set_draws_outside_line_fragment(&self, flag: bool, glyph_index: isize) {
+        let _ = (flag, glyph_index);
         match self.absent {}
     }
 
-    /// `AppKit.NSPasteboard.index(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
-    pub fn index_(&self, pasteboard_item: &NsPasteboardItem) -> isize {
-        let _ = pasteboard_item;
+    /// `AppKit.NSLayoutManager.setAttachmentSize(_:forGlyphRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAttachmentSize(_:forGlyphRange:)")
+    )]
+    pub fn set_attachment_size(&self, attachment_size: CgSize, glyph_range: NsRange) {
+        let _ = (attachment_size, glyph_range);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.firstUnlaidCharacterIndex()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstUnlaidCharacterIndex()"))]
+    pub fn first_unlaid_character_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.firstUnlaidGlyphIndex()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstUnlaidGlyphIndex()"))]
+    pub fn first_unlaid_glyph_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.usedRect(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "usedRect(for:)"))]
+    pub fn used_rect(&self, container: &NsTextContainer) -> CgRect {
+        let _ = container;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.extraLineFragmentRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "extraLineFragmentRect"))]
+    pub fn extra_line_fragment_rect(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.extraLineFragmentUsedRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "extraLineFragmentUsedRect"))]
+    pub fn extra_line_fragment_used_rect(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.extraLineFragmentTextContainer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "extraLineFragmentTextContainer")
+    )]
+    pub fn extra_line_fragment_text_container(&self) -> Option<NsTextContainer> {
         match self.absent {}
     }
 }
 
-impl NsPasteboard {
-    /// `AppKit.NSPasteboard.canReadItem(withDataConformingToTypes:)`.
+impl NsLayoutManager {
+    /// `AppKit.NSLayoutManager.location(forGlyphAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(forGlyphAt:)"))]
+    pub fn location(&self, glyph_index: isize) -> CgPoint {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.notShownAttribute(forGlyphAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "canReadItem(withDataConformingToTypes:)")
+        rydshift_tool::apple(method = "notShownAttribute(forGlyphAt:)")
     )]
-    pub fn can_read_item(&self, types: &[&str]) -> bool {
-        let _ = types;
+    pub fn not_shown_attribute(&self, glyph_index: isize) -> bool {
+        let _ = glyph_index;
         match self.absent {}
     }
 
-    /// `AppKit.NSPasteboard.declareTypes(_:owner:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "declareTypes(_:owner:)"))]
-    pub fn declare_types(
+    /// `AppKit.NSLayoutManager.drawsOutsideLineFragment(forGlyphAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "drawsOutsideLineFragment(forGlyphAt:)")
+    )]
+    pub fn draws_outside_line_fragment(&self, glyph_index: isize) -> bool {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.attachmentSize(forGlyphAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attachmentSize(forGlyphAt:)"))]
+    pub fn attachment_size(&self, glyph_index: isize) -> CgSize {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.truncatedGlyphRange(inLineFragmentForGlyphAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "truncatedGlyphRange(inLineFragmentForGlyphAt:)")
+    )]
+    pub fn truncated_glyph_range(&self, glyph_index: isize) -> NsRange {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.glyphRange(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "glyphRange(for:)"))]
+    pub fn glyph_range_for(&self, container: &NsTextContainer) -> NsRange {
+        let _ = container;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.range(ofNominallySpacedGlyphsContaining:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "range(ofNominallySpacedGlyphsContaining:)")
+    )]
+    pub fn range(&self, glyph_index: isize) -> NsRange {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.boundingRect(forGlyphRange:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "boundingRect(forGlyphRange:in:)")
+    )]
+    pub fn bounding_rect(&self, glyph_range: NsRange, container: &NsTextContainer) -> CgRect {
+        let _ = (glyph_range, container);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.glyphRange(forBoundingRect:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "glyphRange(forBoundingRect:in:)")
+    )]
+    pub fn glyph_range_for_bounding_rect_in(
         &self,
-        new_types: &[&NsPasteboardPasteboardType],
-        new_owner: Option<&NsObject>,
-    ) -> isize {
-        let _ = (new_types, new_owner);
+        bounds: CgRect,
+        container: &NsTextContainer,
+    ) -> NsRange {
+        let _ = (bounds, container);
         match self.absent {}
     }
 
-    /// `AppKit.NSPasteboard.addTypes(_:owner:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTypes(_:owner:)"))]
-    pub fn add_types(
+    /// `AppKit.NSLayoutManager.glyphRange(forBoundingRectWithoutAdditionalLayout:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "glyphRange(forBoundingRectWithoutAdditionalLayout:in:)")
+    )]
+    pub fn glyph_range_for_bounding_rect_without_additional_layout_in(
         &self,
-        new_types: &[&NsPasteboardPasteboardType],
-        new_owner: Option<&NsObject>,
-    ) -> isize {
-        let _ = (new_types, new_owner);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.types`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "types"))]
-    pub fn types(&self) -> Option<Vec<NsPasteboardPasteboardType>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.availableType(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "availableType(from:)"))]
-    pub fn available_type(
-        &self,
-        types: &[&NsPasteboardPasteboardType],
-    ) -> Option<NsPasteboardPasteboardType> {
-        let _ = types;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.setData(_:forType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setData(_:forType:)"))]
-    pub fn set_data(&self, data: Option<&[u8]>, data_type: &NsPasteboardPasteboardType) -> bool {
-        let _ = (data, data_type);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.setPropertyList(_:forType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setPropertyList(_:forType:)"))]
-    pub fn set_property_list(
-        &self,
-        plist: &NsObject,
-        data_type: &NsPasteboardPasteboardType,
-    ) -> bool {
-        let _ = (plist, data_type);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.setString(_:forType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setString(_:forType:)"))]
-    pub fn set_string(&self, string: &str, data_type: &NsPasteboardPasteboardType) -> bool {
-        let _ = (string, data_type);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.data(forType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "data(forType:)"))]
-    pub fn data(&self, data_type: &NsPasteboardPasteboardType) -> Option<Vec<u8>> {
-        let _ = data_type;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.string(forType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(forType:)"))]
-    pub fn string(&self, data_type: &NsPasteboardPasteboardType) -> Option<String> {
-        let _ = data_type;
+        bounds: CgRect,
+        container: &NsTextContainer,
+    ) -> NsRange {
+        let _ = (bounds, container);
         match self.absent {}
     }
 }

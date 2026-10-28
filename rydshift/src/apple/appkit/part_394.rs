@@ -3,211 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindow {
-    /// Sets `AppKit.NSWindow.isReleasedWhenClosed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReleasedWhenClosed", set))]
-    pub fn set_is_released_when_closed(&self, value: bool) {
+impl NsText {
+    /// `AppKit.NSText.scrollRangeToVisible(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollRangeToVisible(_:)"))]
+    pub fn scroll_range_to_visible(&self, range: NsRange) {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
+    pub fn font(&self) -> Option<NsFont> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSText.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
+    pub fn set_font(&self, value: Option<&NsFont>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.miniaturize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "miniaturize(_:)"))]
-    pub fn miniaturize(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSText.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
+    pub fn text_color(&self) -> Option<NsColor> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.deminiaturize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deminiaturize(_:)"))]
-    pub fn deminiaturize(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.isZoomed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isZoomed"))]
-    pub fn is_zoomed(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.zoom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "zoom(_:)"))]
-    pub fn zoom(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.isMiniaturized`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMiniaturized"))]
-    pub fn is_miniaturized(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> Option<NsColor> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&self, value: Option<&NsColor>) {
+    /// Sets `AppKit.NSText.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
+    pub fn set_text_color(&self, value: Option<&NsColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isMovable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMovable"))]
-    pub fn is_movable(&self) -> bool {
+    /// `AppKit.NSText.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
+    pub fn alignment(&self) -> NsTextAlignment {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.isMovable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMovable", set))]
-    pub fn set_is_movable(&self, value: bool) {
+    /// Sets `AppKit.NSText.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
+    pub fn set_alignment(&self, value: NsTextAlignment) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.baseWritingDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection"))]
+    pub fn base_writing_direction(&self) -> NsWritingDirection {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSText.baseWritingDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection", set))]
+    pub fn set_base_writing_direction(&self, value: NsWritingDirection) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.setTextColor(_:range:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTextColor(_:range:)"))]
+    pub fn set_text_color_range(&self, color: Option<&NsColor>, range: NsRange) {
+        let _ = (color, range);
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.isMovableByWindowBackground`.
+impl NsText {
+    /// `AppKit.NSText.setFont(_:range:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFont(_:range:)"))]
+    pub fn set_font_range(&self, font: &NsFont, range: NsRange) {
+        let _ = (font, range);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.maxSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxSize"))]
+    pub fn max_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSText.maxSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxSize", set))]
+    pub fn set_max_size(&self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.minSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minSize"))]
+    pub fn min_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSText.minSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minSize", set))]
+    pub fn set_min_size(&self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSText.isHorizontallyResizable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHorizontallyResizable"))]
+    pub fn is_horizontally_resizable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSText.isHorizontallyResizable`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isMovableByWindowBackground")
+        rydshift_tool::apple(property = "isHorizontallyResizable", set)
     )]
-    pub fn is_movable_by_window_background(&self) -> bool {
+    pub fn set_is_horizontally_resizable(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.isMovableByWindowBackground`.
+    /// `AppKit.NSText.isVerticallyResizable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVerticallyResizable"))]
+    pub fn is_vertically_resizable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSText.isVerticallyResizable`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isMovableByWindowBackground", set)
+        rydshift_tool::apple(property = "isVerticallyResizable", set)
     )]
-    pub fn set_is_movable_by_window_background(&self, value: bool) {
+    pub fn set_is_vertically_resizable(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.hidesOnDeactivate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesOnDeactivate"))]
-    pub fn hides_on_deactivate(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.hidesOnDeactivate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesOnDeactivate", set))]
-    pub fn set_hides_on_deactivate(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.canHide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canHide"))]
-    pub fn can_hide(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.canHide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canHide", set))]
-    pub fn set_can_hide(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.center()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "center()"))]
-    pub fn center(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.makeKeyAndOrderFront(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeKeyAndOrderFront(_:)"))]
-    pub fn make_key_and_order_front(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.orderFront(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFront(_:)"))]
-    pub fn order_front(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.orderBack(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderBack(_:)"))]
-    pub fn order_back(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSText.sizeToFit()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
+    pub fn size_to_fit(&self) {
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.orderOut(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderOut(_:)"))]
-    pub fn order_out(&self, sender: Option<&NsObject>) {
+impl NsText {
+    /// `AppKit.NSText.copy(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "copy(_:)"))]
+    pub fn copy(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.order(_:relativeTo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "order(_:relativeTo:)"))]
-    pub fn order(&self, place: NsWindowOrderingMode, other_win: isize) {
-        let _ = (place, other_win);
+    /// `AppKit.NSText.copyFont(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "copyFont(_:)"))]
+    pub fn copy_font(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.orderFrontRegardless()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontRegardless()"))]
-    pub fn order_front_regardless(&self) {
+    /// `AppKit.NSText.copyRuler(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "copyRuler(_:)"))]
+    pub fn copy_ruler(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.miniwindowImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowImage"))]
-    pub fn miniwindow_image(&self) -> Option<NsImage> {
+    /// `AppKit.NSText.cut(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cut(_:)"))]
+    pub fn cut(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.miniwindowImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowImage", set))]
-    pub fn set_miniwindow_image(&self, value: Option<&NsImage>) {
-        let _ = value;
+    /// `AppKit.NSText.delete(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "delete(_:)"))]
+    pub fn delete(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.miniwindowTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowTitle"))]
-    pub fn miniwindow_title(&self) -> Option<String> {
+    /// `AppKit.NSText.paste(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "paste(_:)"))]
+    pub fn paste(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.miniwindowTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowTitle", set))]
-    pub fn set_miniwindow_title(&self, value: Option<&str>) {
-        let _ = value;
+    /// `AppKit.NSText.pasteFont(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteFont(_:)"))]
+    pub fn paste_font(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.dockTile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dockTile"))]
-    pub fn dock_tile(&self) -> NsDockTile {
+    /// `AppKit.NSText.pasteRuler(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteRuler(_:)"))]
+    pub fn paste_ruler(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.isDocumentEdited`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDocumentEdited"))]
-    pub fn is_document_edited(&self) -> bool {
+    /// `AppKit.NSText.selectAll(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
+    pub fn select_all(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.isDocumentEdited`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDocumentEdited", set))]
-    pub fn set_is_document_edited(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSText.changeFont(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "changeFont(_:)"))]
+    pub fn change_font(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }

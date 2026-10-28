@@ -3,221 +3,246 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCollectionViewLayout {
-    /// `AppKit.NSCollectionViewLayout.collectionView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionView"))]
-    pub fn collection_view(&self) -> Option<NsCollectionView> {
+impl NsCell {
+    /// `AppKit.NSCell.fieldEditor(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fieldEditor(for:)"))]
+    pub fn field_editor(&self, control_view: &NsView) -> Option<NsTextView> {
+        let _ = control_view;
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionViewLayout.invalidateLayout()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateLayout()"))]
-    pub fn invalidate_layout(&self) {
+    /// `AppKit.NSCell.usesSingleLineMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesSingleLineMode"))]
+    pub fn uses_single_line_mode(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionViewLayout.invalidateLayout(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateLayout(with:)"))]
-    pub fn invalidate_layout_with(&self, context: &NsCollectionViewLayoutInvalidationContext) {
-        let _ = context;
+    /// Sets `AppKit.NSCell.usesSingleLineMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesSingleLineMode", set))]
+    pub fn set_uses_single_line_mode(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionViewLayout.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsCollectionViewLayout> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionViewLayout.prepare()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare()"))]
-    pub fn prepare(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewLayout.layoutAttributesForElements(in:)`.
+    /// `AppKit.NSCell.draggingImageComponents(withFrame:in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "layoutAttributesForElements(in:)")
+        rydshift_tool::apple(method = "draggingImageComponents(withFrame:in:)")
     )]
-    pub fn layout_attributes_for_elements(
+    pub fn dragging_image_components(
         &self,
-        rect: CgRect,
-    ) -> Vec<NsCollectionViewLayoutAttributes> {
-        let _ = rect;
+        frame: CgRect,
+        view: &NsView,
+    ) -> Vec<NsDraggingImageComponent> {
+        let _ = (frame, view);
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionViewLayout.layoutAttributesForItem(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "layoutAttributesForItem(at:)")
-    )]
-    pub fn layout_attributes_for_item(
-        &self,
-        index_path: &IndexPath,
-    ) -> Option<NsCollectionViewLayoutAttributes> {
-        let _ = index_path;
+    /// `AppKit.NSCell.refusesFirstResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "refusesFirstResponder"))]
+    pub fn refuses_first_responder(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionViewLayout.layoutAttributesForDropTarget(at:)`.
+    /// Sets `AppKit.NSCell.refusesFirstResponder`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "layoutAttributesForDropTarget(at:)")
+        rydshift_tool::apple(property = "refusesFirstResponder", set)
     )]
-    pub fn layout_attributes_for_drop_target(
-        &self,
-        point_in_collection_view: CgPoint,
-    ) -> Option<NsCollectionViewLayoutAttributes> {
-        let _ = point_in_collection_view;
+    pub fn set_refuses_first_responder(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionViewLayout.layoutAttributesForInterItemGap(before:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "layoutAttributesForInterItemGap(before:)")
-    )]
-    pub fn layout_attributes_for_inter_item_gap(
-        &self,
-        index_path: &IndexPath,
-    ) -> Option<NsCollectionViewLayoutAttributes> {
-        let _ = index_path;
+    /// `AppKit.NSCell.acceptsFirstResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptsFirstResponder"))]
+    pub fn accepts_first_responder(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionViewLayout.shouldInvalidateLayout(forBoundsChange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "shouldInvalidateLayout(forBoundsChange:)")
-    )]
-    pub fn should_invalidate_layout_for_bounds_change(&self, new_bounds: CgRect) -> bool {
-        let _ = new_bounds;
+    /// `AppKit.NSCell.showsFirstResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsFirstResponder"))]
+    pub fn shows_first_responder(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.showsFirstResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsFirstResponder", set))]
+    pub fn set_shows_first_responder(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.performClick(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClick(_:)"))]
+    pub fn perform_click(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
 
-impl NsCollectionViewLayout {
-    /// `AppKit.NSCollectionViewLayout.invalidationContext(forBoundsChange:)`.
+impl NsCell {
+    /// `AppKit.NSCell.focusRingType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusRingType"))]
+    pub fn focus_ring_type(&self) -> NsFocusRingType {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.focusRingType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusRingType", set))]
+    pub fn set_focus_ring_type(&self, value: NsFocusRingType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.defaultFocusRingType`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "invalidationContext(forBoundsChange:)")
+        rydshift_tool::apple(static_property = "defaultFocusRingType")
     )]
-    pub fn invalidation_context_for_bounds_change(
+    pub fn default_focus_ring_type(main: MainThread) -> NsFocusRingType {
+        main.never()
+    }
+
+    /// `AppKit.NSCell.drawFocusRingMask(withFrame:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "drawFocusRingMask(withFrame:in:)")
+    )]
+    pub fn draw_focus_ring_mask(&self, cell_frame: CgRect, control_view: &NsView) {
+        let _ = (cell_frame, control_view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.focusRingMaskBounds(forFrame:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "focusRingMaskBounds(forFrame:in:)")
+    )]
+    pub fn focus_ring_mask_bounds(&self, cell_frame: CgRect, control_view: &NsView) -> CgRect {
+        let _ = (cell_frame, control_view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.wantsNotificationForMarkedText`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "wantsNotificationForMarkedText")
+    )]
+    pub fn wants_notification_for_marked_text(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.attributedStringValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedStringValue"))]
+    pub fn attributed_string_value(&self) -> NsAttributedString {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.attributedStringValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedStringValue", set)
+    )]
+    pub fn set_attributed_string_value(&self, value: &NsAttributedString) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.allowsEditingTextAttributes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsEditingTextAttributes")
+    )]
+    pub fn allows_editing_text_attributes(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.allowsEditingTextAttributes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsEditingTextAttributes", set)
+    )]
+    pub fn set_allows_editing_text_attributes(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsCell {
+    /// `AppKit.NSCell.importsGraphics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "importsGraphics"))]
+    pub fn imports_graphics(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.importsGraphics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "importsGraphics", set))]
+    pub fn set_imports_graphics(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.allowsMixedState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMixedState"))]
+    pub fn allows_mixed_state(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.allowsMixedState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMixedState", set))]
+    pub fn set_allows_mixed_state(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.nextState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextState"))]
+    pub fn next_state(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setNextState()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNextState()"))]
+    pub fn set_next_state(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.hitTest(for:in:of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hitTest(for:in:of:)"))]
+    pub fn hit_test(
         &self,
-        new_bounds: CgRect,
-    ) -> NsCollectionViewLayoutInvalidationContext {
-        let _ = new_bounds;
+        event: &NsEvent,
+        cell_frame: CgRect,
+        control_view: &NsView,
+    ) -> NsCellHitResult {
+        let _ = (event, cell_frame, control_view);
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionViewLayout.shouldInvalidateLayout(forPreferredLayoutAttributes:withOriginalAttributes:)`.
+    /// `AppKit.NSCell.expansionFrame(withFrame:in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "shouldInvalidateLayout(forPreferredLayoutAttributes:withOriginalAttributes:)"
-        )
+        rydshift_tool::apple(method = "expansionFrame(withFrame:in:)")
     )]
-    pub fn should_invalidate_layout_for_preferred_layout_attributes_with_original_attributes(
-        &self,
-        preferred_attributes: &NsCollectionViewLayoutAttributes,
-        original_attributes: &NsCollectionViewLayoutAttributes,
-    ) -> bool {
-        let _ = (preferred_attributes, original_attributes);
+    pub fn expansion_frame(&self, cell_frame: CgRect, view: &NsView) -> CgRect {
+        let _ = (cell_frame, view);
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionViewLayout.invalidationContext(forPreferredLayoutAttributes:withOriginalAttributes:)`.
+    /// `AppKit.NSCell.draw(withExpansionFrame:in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "invalidationContext(forPreferredLayoutAttributes:withOriginalAttributes:)"
-        )
+        rydshift_tool::apple(method = "draw(withExpansionFrame:in:)")
     )]
-    pub fn invalidation_context_for_preferred_layout_attributes_with_original_attributes(
-        &self,
-        preferred_attributes: &NsCollectionViewLayoutAttributes,
-        original_attributes: &NsCollectionViewLayoutAttributes,
-    ) -> NsCollectionViewLayoutInvalidationContext {
-        let _ = (preferred_attributes, original_attributes);
+    pub fn draw_with_expansion_frame_in(&self, cell_frame: CgRect, view: &NsView) {
+        let _ = (cell_frame, view);
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionViewLayout.targetContentOffset(forProposedContentOffset:withScrollingVelocity:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "targetContentOffset(forProposedContentOffset:withScrollingVelocity:)"
-        )
-    )]
-    pub fn target_content_offset_for_proposed_content_offset_with_scrolling_velocity(
-        &self,
-        proposed_content_offset: CgPoint,
-        velocity: CgPoint,
-    ) -> CgPoint {
-        let _ = (proposed_content_offset, velocity);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewLayout.targetContentOffset(forProposedContentOffset:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "targetContentOffset(forProposedContentOffset:)")
-    )]
-    pub fn target_content_offset_for_proposed_content_offset(
-        &self,
-        proposed_content_offset: CgPoint,
-    ) -> CgPoint {
-        let _ = proposed_content_offset;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewLayout.collectionViewContentSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionViewContentSize"))]
-    pub fn collection_view_content_size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewLayout.prepare(forCollectionViewUpdates:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "prepare(forCollectionViewUpdates:)")
-    )]
-    pub fn prepare_for_collection_view_updates(
-        &self,
-        update_items: &[&NsCollectionViewUpdateItem],
-    ) {
-        let _ = update_items;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewLayout.finalizeCollectionViewUpdates()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "finalizeCollectionViewUpdates()")
-    )]
-    pub fn finalize_collection_view_updates(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewLayout.prepare(forAnimatedBoundsChange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "prepare(forAnimatedBoundsChange:)")
-    )]
-    pub fn prepare_for_animated_bounds_change(&self, old_bounds: CgRect) {
-        let _ = old_bounds;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewLayout.finalizeAnimatedBoundsChange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "finalizeAnimatedBoundsChange()")
-    )]
-    pub fn finalize_animated_bounds_change(&self) {
+    /// `AppKit.NSCell.backgroundStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundStyle"))]
+    pub fn background_style(&self) -> NsViewBackgroundStyle {
         match self.absent {}
     }
 }

@@ -3,117 +3,113 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiDragInteraction {
-    /// `UIKit.UIDragInteraction.allowsSimultaneousRecognitionDuringLift`.
+impl UiDatePicker {
+    /// Sets `UIKit.UIDatePicker.preferredDatePickerStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsSimultaneousRecognitionDuringLift")
+        rydshift_tool::apple(property = "preferredDatePickerStyle", set)
     )]
-    pub fn allows_simultaneous_recognition_during_lift(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDragInteraction.allowsSimultaneousRecognitionDuringLift`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsSimultaneousRecognitionDuringLift", set)
-    )]
-    pub fn set_allows_simultaneous_recognition_during_lift(&self, value: bool) {
+    pub fn set_preferred_date_picker_style(&self, value: UiDatePickerStyle) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIDragInteraction.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
+    /// `UIKit.UIDatePicker.datePickerStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerStyle"))]
+    pub fn date_picker_style(&self) -> UiDatePickerStyle {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDragInteraction.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
+    /// `UIKit.UIDatePicker.roundsToMinuteInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundsToMinuteInterval"))]
+    pub fn rounds_to_minute_interval(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDatePicker.roundsToMinuteInterval`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "roundsToMinuteInterval", set)
+    )]
+    pub fn set_rounds_to_minute_interval(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIDragInteraction.isEnabledByDefault`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isEnabledByDefault"))]
-    pub fn is_enabled_by_default(main: MainThread) -> bool {
+    /// `UIKit.UIDatePicker.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiDatePicker {
+        let _ = frame;
+        main.never()
+    }
+
+    /// `UIKit.UIDatePicker.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiDatePicker> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UIDatePicker.init(frame:primaryAction:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
+    pub fn with_frame_primary_action(
+        main: MainThread,
+        frame: CgRect,
+        primary_action: Option<&UiAction>,
+    ) -> UiDatePicker {
+        let _ = (frame, primary_action);
+        main.never()
+    }
+
+    /// `UIKit.UIDatePicker.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiDatePicker {
         main.never()
     }
 }
 
-/// `UIKit.UIDragItem`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIDragItem", main_actor))]
-pub struct UiDragItem {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
+/// `UIKit.UIDatePicker.Mode`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIDatePicker.Mode"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiDatePickerMode {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "time"))]
+    Time,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "date"))]
+    Date,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "dateAndTime"))]
+    DateAndTime,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "countDownTimer"))]
+    CountDownTimer,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "yearAndMonth"))]
+    YearAndMonth,
 }
 
-impl Clone for UiDragItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
+/// `UIKit.UIDatePickerStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIDatePickerStyle"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiDatePickerStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
+    Automatic,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "wheels"))]
+    Wheels,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "compact"))]
+    Compact,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "inline"))]
+    Inline,
 }
 
-impl UiDragItem {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIDragItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiDragItem> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiDragItem) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiDragItem {
-    /// `UIKit.UIDragItem.init(itemProvider:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(itemProvider:)"))]
-    pub fn with_item_provider(main: MainThread, item_provider: &NsItemProvider) -> UiDragItem {
-        let _ = item_provider;
-        main.never()
-    }
-
-    /// `UIKit.UIDragItem.itemProvider`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemProvider"))]
-    pub fn item_provider(&self) -> NsItemProvider {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDragItem.setNeedsDropPreviewUpdate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsDropPreviewUpdate()"))]
-    pub fn set_needs_drop_preview_update(&self) {
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIDragPreview`.
+/// `UIKit.UIDeferredMenuElement`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIDragPreview", main_actor)
+    rydshift_tool::apple(class = "UIKit.UIDeferredMenuElement", main_actor)
 )]
-pub struct UiDragPreview {
+pub struct UiDeferredMenuElement {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiDragPreview {
+impl Clone for UiDeferredMenuElement {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -121,70 +117,77 @@ impl Clone for UiDragPreview {
     }
 }
 
-impl UiDragPreview {
+impl UiDeferredMenuElement {
+    /// The value as a `UIKit.UIMenuElement`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_menu_element(&self) -> UiMenuElement {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIDragPreview`.
+    /// The value, where `object` is a `UIKit.UIDeferredMenuElement`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiDragPreview> {
+    pub fn downcast(object: &NsObject) -> Option<UiDeferredMenuElement> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiDragPreview) -> bool {
+    pub fn identical(&self, other: &UiDeferredMenuElement) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiDragPreview {
-    /// `UIKit.UIDragPreview.init(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:)"))]
-    pub fn with_for(main: MainThread, url: &Url) -> UiDragPreview {
-        let _ = url;
+impl UiDeferredMenuElement {
+    /// `UIKit.UIDeferredMenuElement.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiDeferredMenuElement> {
+        let _ = coder;
         main.never()
     }
+}
 
-    /// `UIKit.UIDragPreview.init(for:title:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:title:)"))]
-    pub fn with_for_title(main: MainThread, url: &Url, title: Option<&str>) -> UiDragPreview {
-        let _ = (url, title);
-        main.never()
+/// `UIKit.UIDevice`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIDevice", main_actor))]
+pub struct UiDevice {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiDevice {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
     }
+}
 
-    /// `UIKit.UIDragPreview.init(view:parameters:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:parameters:)"))]
-    pub fn with_view_parameters(
-        main: MainThread,
-        view: &UiView,
-        parameters: &UiDragPreviewParameters,
-    ) -> UiDragPreview {
-        let _ = (view, parameters);
-        main.never()
-    }
-
-    /// `UIKit.UIDragPreview.init(view:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
-    pub fn with_view(main: MainThread, view: &UiView) -> UiDragPreview {
-        let _ = view;
-        main.never()
-    }
-
-    /// `UIKit.UIDragPreview.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> UiView {
+impl UiDevice {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIDragPreview.parameters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parameters"))]
-    pub fn parameters(&self) -> UiDragPreviewParameters {
+    /// The value, where `object` is a `UIKit.UIDevice`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiDevice> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiDevice) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

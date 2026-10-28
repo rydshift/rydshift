@@ -3,71 +3,126 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTableView {
-    /// Sets `AppKit.NSTableView.allowsMultipleSelection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsMultipleSelection", set)
-    )]
-    pub fn set_allows_multiple_selection(&self, value: bool) {
+impl NsRuleEditor {
+    /// Sets `AppKit.NSRuleEditor.canRemoveAllRows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canRemoveAllRows", set))]
+    pub fn set_can_remove_all_rows(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.allowsEmptySelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsEmptySelection"))]
-    pub fn allows_empty_selection(&self) -> bool {
+    /// `AppKit.NSRuleEditor.predicate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "predicate"))]
+    pub fn predicate(&self) -> Option<NsPredicate> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableView.allowsEmptySelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsEmptySelection", set))]
-    pub fn set_allows_empty_selection(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSRuleEditor.reloadPredicate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadPredicate()"))]
+    pub fn reload_predicate(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.allowsColumnSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsColumnSelection"))]
-    pub fn allows_column_selection(&self) -> bool {
+    /// `AppKit.NSRuleEditor.predicate(forRow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "predicate(forRow:)"))]
+    pub fn predicate_for_row(&self, row: isize) -> Option<NsPredicate> {
+        let _ = row;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableView.allowsColumnSelection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsColumnSelection", set)
-    )]
-    pub fn set_allows_column_selection(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSRuleEditor.numberOfRows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfRows"))]
+    pub fn number_of_rows(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.selectAll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
-    pub fn select_all(&self, sender: Option<&NsObject>) {
+    /// `AppKit.NSRuleEditor.subrowIndexes(forRow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "subrowIndexes(forRow:)"))]
+    pub fn subrow_indexes(&self, row_index: isize) -> IndexSet {
+        let _ = row_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRuleEditor.row(forDisplayValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "row(forDisplayValue:)"))]
+    pub fn row(&self, display_value: &NsObject) -> isize {
+        let _ = display_value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRuleEditor.rowType(forRow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rowType(forRow:)"))]
+    pub fn row_type(&self, row_index: isize) -> NsRuleEditorRowType {
+        let _ = row_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRuleEditor.parentRow(forRow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "parentRow(forRow:)"))]
+    pub fn parent_row(&self, row_index: isize) -> isize {
+        let _ = row_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRuleEditor.addRow(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRow(_:)"))]
+    pub fn add_row(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
+}
 
-    /// `AppKit.NSTableView.deselectAll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectAll(_:)"))]
-    pub fn deselect_all(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.selectColumnIndexes(_:byExtendingSelection:)`.
+impl NsRuleEditor {
+    /// `AppKit.NSRuleEditor.insertRow(at:with:asSubrowOfRow:animate:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "selectColumnIndexes(_:byExtendingSelection:)")
+        rydshift_tool::apple(method = "insertRow(at:with:asSubrowOfRow:animate:)")
     )]
-    pub fn select_column_indexes(&self, indexes: &IndexSet, extend: bool) {
-        let _ = (indexes, extend);
+    pub fn insert_row(
+        &self,
+        row_index: isize,
+        row_type: NsRuleEditorRowType,
+        parent_row: isize,
+        should_animate: bool,
+    ) {
+        let _ = (row_index, row_type, parent_row, should_animate);
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.selectRowIndexes(_:byExtendingSelection:)`.
+    /// `AppKit.NSRuleEditor.setCriteria(_:andDisplayValues:forRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setCriteria(_:andDisplayValues:forRowAt:)")
+    )]
+    pub fn set_criteria(&self, criteria: &[&NsObject], values: &[&NsObject], row_index: isize) {
+        let _ = (criteria, values, row_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRuleEditor.removeRow(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeRow(at:)"))]
+    pub fn remove_row(&self, row_index: isize) {
+        let _ = row_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRuleEditor.removeRows(at:includeSubrows:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeRows(at:includeSubrows:)")
+    )]
+    pub fn remove_rows(&self, row_indexes: &IndexSet, include_subrows: bool) {
+        let _ = (row_indexes, include_subrows);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRuleEditor.selectedRowIndexes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRowIndexes"))]
+    pub fn selected_row_indexes(&self) -> IndexSet {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRuleEditor.selectRowIndexes(_:byExtendingSelection:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(method = "selectRowIndexes(_:byExtendingSelection:)")
@@ -77,157 +132,86 @@ impl NsTableView {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.selectedColumnIndexes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedColumnIndexes"))]
-    pub fn selected_column_indexes(&self) -> IndexSet {
+    /// `AppKit.NSRuleEditor.rowTypeKeyPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowTypeKeyPath"))]
+    pub fn row_type_key_path(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSRuleEditor.rowTypeKeyPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowTypeKeyPath", set))]
+    pub fn set_row_type_key_path(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRuleEditor.subrowsKeyPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subrowsKeyPath"))]
+    pub fn subrows_key_path(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSRuleEditor.subrowsKeyPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subrowsKeyPath", set))]
+    pub fn set_subrows_key_path(&self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsTableView {
-    /// `AppKit.NSTableView.selectedRowIndexes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRowIndexes"))]
-    pub fn selected_row_indexes(&self) -> IndexSet {
+impl NsRuleEditor {
+    /// `AppKit.NSRuleEditor.criteriaKeyPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "criteriaKeyPath"))]
+    pub fn criteria_key_path(&self) -> String {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.deselectColumn(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectColumn(_:)"))]
-    pub fn deselect_column(&self, column: isize) {
-        let _ = column;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.deselectRow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectRow(_:)"))]
-    pub fn deselect_row(&self, row: isize) {
-        let _ = row;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.selectedColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedColumn"))]
-    pub fn selected_column(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.selectedRow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRow"))]
-    pub fn selected_row(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.isColumnSelected(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isColumnSelected(_:)"))]
-    pub fn is_column_selected(&self, column: isize) -> bool {
-        let _ = column;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.isRowSelected(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isRowSelected(_:)"))]
-    pub fn is_row_selected(&self, row: isize) -> bool {
-        let _ = row;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.numberOfSelectedColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfSelectedColumns"))]
-    pub fn number_of_selected_columns(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.numberOfSelectedRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfSelectedRows"))]
-    pub fn number_of_selected_rows(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.allowsTypeSelect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTypeSelect"))]
-    pub fn allows_type_select(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl NsTableView {
-    /// Sets `AppKit.NSTableView.allowsTypeSelect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTypeSelect", set))]
-    pub fn set_allows_type_select(&self, value: bool) {
+    /// Sets `AppKit.NSRuleEditor.criteriaKeyPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "criteriaKeyPath", set))]
+    pub fn set_criteria_key_path(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
-    pub fn style(&self) -> NsTableViewStyle {
+    /// `AppKit.NSRuleEditor.displayValuesKeyPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayValuesKeyPath"))]
+    pub fn display_values_key_path(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableView.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
-    pub fn set_style(&self, value: NsTableViewStyle) {
+    /// Sets `AppKit.NSRuleEditor.displayValuesKeyPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayValuesKeyPath", set))]
+    pub fn set_display_values_key_path(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableView.effectiveStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "effectiveStyle"))]
-    pub fn effective_style(&self) -> NsTableViewStyle {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.selectionHighlightStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionHighlightStyle"))]
-    pub fn selection_highlight_style(&self) -> NsTableViewSelectionHighlightStyle {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableView.selectionHighlightStyle`.
+    /// `AppKit.NSRuleEditor.rowsDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "selectionHighlightStyle", set)
+        rydshift_tool::apple(static_property = "rowsDidChangeNotification")
     )]
-    pub fn set_selection_highlight_style(&self, value: NsTableViewSelectionHighlightStyle) {
-        let _ = value;
-        match self.absent {}
+    pub fn rows_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `AppKit.NSTableView.draggingDestinationFeedbackStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "draggingDestinationFeedbackStyle")
-    )]
-    pub fn dragging_destination_feedback_style(
-        &self,
-    ) -> NsTableViewDraggingDestinationFeedbackStyle {
-        match self.absent {}
+    /// `AppKit.NSRuleEditor.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsRuleEditor {
+        let _ = frame_rect;
+        main.never()
     }
 
-    /// Sets `AppKit.NSTableView.draggingDestinationFeedbackStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "draggingDestinationFeedbackStyle", set)
-    )]
-    pub fn set_dragging_destination_feedback_style(
-        &self,
-        value: NsTableViewDraggingDestinationFeedbackStyle,
-    ) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSRuleEditor.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsRuleEditor> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `AppKit.NSTableView.rect(ofColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rect(ofColumn:)"))]
-    pub fn rect_of_column(&self, column: isize) -> CgRect {
-        let _ = column;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableView.rect(ofRow:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rect(ofRow:)"))]
-    pub fn rect_of_row(&self, row: isize) -> CgRect {
-        let _ = row;
-        match self.absent {}
+    /// `AppKit.NSRuleEditor.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsRuleEditor {
+        main.never()
     }
 }

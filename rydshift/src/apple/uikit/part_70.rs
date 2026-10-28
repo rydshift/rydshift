@@ -3,235 +3,196 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiBarButtonItemStateAppearance {
-    /// `UIKit.UIBarButtonItemStateAppearance.titlePositionAdjustment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titlePositionAdjustment"))]
-    pub fn title_position_adjustment(&self) -> UiOffset {
+impl UiBarButtonItem {
+    /// `UIKit.UIBarButtonItem.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected"))]
+    pub fn is_selected(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIBarButtonItemStateAppearance.titlePositionAdjustment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titlePositionAdjustment", set)
-    )]
-    pub fn set_title_position_adjustment(&self, value: &UiOffset) {
+    /// Sets `UIKit.UIBarButtonItem.isSelected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelected", set))]
+    pub fn set_is_selected(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIBarButtonItemStateAppearance.backgroundImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundImage"))]
-    pub fn background_image(&self) -> Option<UiImage> {
+    /// `UIKit.UIBarButtonItem.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIBarButtonItemStateAppearance.backgroundImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundImage", set))]
-    pub fn set_background_image(&self, value: Option<&UiImage>) {
+    /// Sets `UIKit.UIBarButtonItem.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIBarButtonItemStateAppearance.backgroundImagePositionAdjustment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "backgroundImagePositionAdjustment")
-    )]
-    pub fn background_image_position_adjustment(&self) -> UiOffset {
+    /// `UIKit.UIBarButtonItem.isSymbolAnimationEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSymbolAnimationEnabled"))]
+    pub fn is_symbol_animation_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIBarButtonItemStateAppearance.backgroundImagePositionAdjustment`.
+    /// Sets `UIKit.UIBarButtonItem.isSymbolAnimationEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "backgroundImagePositionAdjustment", set)
+        rydshift_tool::apple(property = "isSymbolAnimationEnabled", set)
     )]
-    pub fn set_background_image_position_adjustment(&self, value: &UiOffset) {
+    pub fn set_is_symbol_animation_enabled(&self, value: bool) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.menuRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuRepresentation"))]
+    pub fn menu_representation(&self) -> Option<UiMenuElement> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItem.menuRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuRepresentation", set))]
+    pub fn set_menu_representation(&self, value: Option<&UiMenuElement>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.hidesSharedBackground`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "hidesSharedBackground",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn hides_shared_background(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItem.hidesSharedBackground`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "hidesSharedBackground",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_hides_shared_background(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
+        let _ = (since, value);
         match self.absent {}
     }
 }
 
-/// `UIKit.UIBarItem`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIBarItem", main_actor))]
-pub struct UiBarItem {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiBarItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiBarItem {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIBarItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiBarItem> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiBarItem) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiBarItem {
-    /// `UIKit.UIBarItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiBarItem {
-        main.never()
-    }
-
-    /// `UIKit.UIBarItem.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiBarItem> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIBarItem.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarItem.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarItem.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarItem.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarItem.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarItem.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarItem.landscapeImagePhone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "landscapeImagePhone"))]
-    pub fn landscape_image_phone(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarItem.landscapeImagePhone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "landscapeImagePhone", set))]
-    pub fn set_landscape_image_phone(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiBarItem {
-    /// `UIKit.UIBarItem.largeContentSizeImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "largeContentSizeImage"))]
-    pub fn large_content_size_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarItem.largeContentSizeImage`.
+impl UiBarButtonItem {
+    /// `UIKit.UIBarButtonItem.sharesBackground`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "largeContentSizeImage", set)
+        rydshift_tool::apple(
+            property = "sharesBackground",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn set_large_content_size_image(&self, value: Option<&UiImage>) {
-        let _ = value;
+    pub fn shares_background(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `UIKit.UIBarItem.imageInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageInsets"))]
-    pub fn image_insets(&self) -> UiEdgeInsets {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarItem.imageInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageInsets", set))]
-    pub fn set_image_insets(&self, value: &UiEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIBarItem.landscapeImagePhoneInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "landscapeImagePhoneInsets"))]
-    pub fn landscape_image_phone_insets(&self) -> UiEdgeInsets {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIBarItem.landscapeImagePhoneInsets`.
+    /// Sets `UIKit.UIBarButtonItem.sharesBackground`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "landscapeImagePhoneInsets", set)
+        rydshift_tool::apple(
+            property = "sharesBackground",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn set_landscape_image_phone_insets(&self, value: &UiEdgeInsets) {
-        let _ = value;
+    pub fn set_shares_background(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `UIKit.UIBarItem.largeContentSizeImageInsets`.
+    /// `UIKit.UIBarButtonItem.identifier`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "largeContentSizeImageInsets")
+        rydshift_tool::apple(property = "identifier", available = "iOS 26.0, macCatalyst 26.0")
     )]
-    pub fn large_content_size_image_insets(&self) -> UiEdgeInsets {
+    pub fn identifier(&self, since: SinceIos26_0Catalyst26_0) -> Option<String> {
+        let _ = since;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIBarItem.largeContentSizeImageInsets`.
+    /// Sets `UIKit.UIBarButtonItem.identifier`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "largeContentSizeImageInsets", set)
+        rydshift_tool::apple(
+            property = "identifier",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn set_large_content_size_image_insets(&self, value: &UiEdgeInsets) {
-        let _ = value;
+    pub fn set_identifier(&self, since: SinceIos26_0Catalyst26_0, value: Option<&str>) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `UIKit.UIBarItem.tag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag"))]
-    pub fn tag(&self) -> isize {
+    /// `UIKit.UIBarButtonItem.creatingFixedGroup()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "creatingFixedGroup()"))]
+    pub fn creating_fixed_group(&self) -> UiBarButtonItemGroup {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIBarItem.tag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag", set))]
-    pub fn set_tag(&self, value: isize) {
+    /// `UIKit.UIBarButtonItem.creatingMovableGroup(customizationIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "creatingMovableGroup(customizationIdentifier:)")
+    )]
+    pub fn creating_movable_group(&self, customization_identifier: &str) -> UiBarButtonItemGroup {
+        let _ = customization_identifier;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.setBackgroundImage(_:for:barMetrics:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setBackgroundImage(_:for:barMetrics:)")
+    )]
+    pub fn set_background_image(
+        &self,
+        background_image: Option<&UiImage>,
+        state: &UiControlState,
+        bar_metrics: UiBarMetrics,
+    ) {
+        let _ = (background_image, state, bar_metrics);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.backgroundImage(for:barMetrics:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "backgroundImage(for:barMetrics:)")
+    )]
+    pub fn background_image(
+        &self,
+        state: &UiControlState,
+        bar_metrics: UiBarMetrics,
+    ) -> Option<UiImage> {
+        let _ = (state, bar_metrics);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIBarButtonItem.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIBarButtonItem.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }

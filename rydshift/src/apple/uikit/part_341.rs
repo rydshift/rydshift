@@ -3,218 +3,226 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTraitToolbarItemPresentationSize {
-    /// `UIKit.UITraitToolbarItemPresentationSize.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UinsToolbarItemPresentationSize {
-        platform.never()
+impl UiTextField {
+    /// Sets `UIKit.UITextField.inputAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAccessoryView", set))]
+    pub fn set_input_accessory_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitToolbarItemPresentationSize.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
+    /// `UIKit.UITextField.clearsOnInsertion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnInsertion"))]
+    pub fn clears_on_insertion(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitToolbarItemPresentationSize.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
+    /// Sets `UIKit.UITextField.clearsOnInsertion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnInsertion", set))]
+    pub fn set_clears_on_insertion(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitToolbarItemPresentationSize.affectsColorAppearance`.
+    /// `UIKit.UITextField.textDidBeginEditingNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
+        rydshift_tool::apple(static_property = "textDidBeginEditingNotification")
     )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
+    pub fn text_did_begin_editing_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UITextField.textDidEndEditingNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textDidEndEditingNotification")
+    )]
+    pub fn text_did_end_editing_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UITextField.textDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textDidChangeNotification")
+    )]
+    pub fn text_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UITextField.didEndEditingReasonUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didEndEditingReasonUserInfoKey")
+    )]
+    pub fn did_end_editing_reason_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UITextField.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiTextField {
+        let _ = frame;
+        main.never()
+    }
+
+    /// `UIKit.UITextField.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTextField> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UITextField.init(frame:primaryAction:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
+    pub fn with_frame_primary_action(
+        main: MainThread,
+        frame: CgRect,
+        primary_action: Option<&UiAction>,
+    ) -> UiTextField {
+        let _ = (frame, primary_action);
+        main.never()
     }
 }
 
-/// `UIKit.UITraitTypesettingLanguage`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitTypesettingLanguage")
-)]
-pub struct UiTraitTypesettingLanguage {
-    pub(crate) absent: Absent,
-}
+impl UiTextField {
+    /// `UIKit.UITextField.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextField {
+        main.never()
+    }
 
-impl Clone for UiTraitTypesettingLanguage {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UITextField.adjustsFontForContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory")
+    )]
+    pub fn adjusts_font_for_content_size_category(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.adjustsFontForContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory", set)
+    )]
+    pub fn set_adjusts_font_for_content_size_category(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.hasText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasText"))]
+    pub fn has_text(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.insertText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertText(_:)"))]
+    pub fn insert_text(&self, text: &str) {
+        let _ = text;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.deleteBackward()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteBackward()"))]
+    pub fn delete_backward(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.sizingRule`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizingRule"))]
+    pub fn sizing_rule(&self) -> UiLetterformAwareSizingRule {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.sizingRule`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizingRule", set))]
+    pub fn set_sizing_rule(&self, value: UiLetterformAwareSizingRule) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.textDragInteraction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragInteraction"))]
+    pub fn text_drag_interaction(&self) -> Option<UiDragInteraction> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.isTextDragActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTextDragActive"))]
+    pub fn is_text_drag_active(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl UiTraitTypesettingLanguage {
-    /// `UIKit.UITraitTypesettingLanguage.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> Option<LocaleLanguage> {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitTypesettingLanguage.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitTypesettingLanguage.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitUserInterfaceIdiom`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitUserInterfaceIdiom")
-)]
-pub struct UiTraitUserInterfaceIdiom {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitUserInterfaceIdiom {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl UiTextField {
+    /// `UIKit.UITextField.textDragOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragOptions"))]
+    pub fn text_drag_options(&self) -> UiTextDragOptions {
         match self.absent {}
     }
-}
 
-impl UiTraitUserInterfaceIdiom {
-    /// `UIKit.UITraitUserInterfaceIdiom.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiUserInterfaceIdiom {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitUserInterfaceIdiom.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitUserInterfaceIdiom.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitUserInterfaceIdiom.affectsColorAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
-    )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitUserInterfaceLevel`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitUserInterfaceLevel")
-)]
-pub struct UiTraitUserInterfaceLevel {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitUserInterfaceLevel {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Sets `UIKit.UITextField.textDragOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragOptions", set))]
+    pub fn set_text_drag_options(&self, value: &UiTextDragOptions) {
+        let _ = value;
         match self.absent {}
     }
-}
 
-impl UiTraitUserInterfaceLevel {
-    /// `UIKit.UITraitUserInterfaceLevel.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiUserInterfaceLevel {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitUserInterfaceLevel.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitUserInterfaceLevel.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitUserInterfaceLevel.affectsColorAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
-    )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitUserInterfaceStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitUserInterfaceStyle")
-)]
-pub struct UiTraitUserInterfaceStyle {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitUserInterfaceStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UITextField.textDropInteraction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropInteraction"))]
+    pub fn text_drop_interaction(&self) -> Option<UiDropInteraction> {
         match self.absent {}
     }
-}
 
-impl UiTraitUserInterfaceStyle {
-    /// `UIKit.UITraitUserInterfaceStyle.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiUserInterfaceStyle {
-        platform.never()
+    /// `UIKit.UITextField.isTextDropActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTextDropActive"))]
+    pub fn is_text_drop_active(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitUserInterfaceStyle.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
+    /// `UIKit.UITextField.text(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "text(in:)"))]
+    pub fn text_in(&self, range: &UiTextRange) -> Option<String> {
+        let _ = range;
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitUserInterfaceStyle.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
+    /// `UIKit.UITextField.replace(_:withText:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replace(_:withText:)"))]
+    pub fn replace_with_text(&self, range: &UiTextRange, text: &str) {
+        let _ = (range, text);
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitUserInterfaceStyle.affectsColorAppearance`.
+    /// `UIKit.UITextField.selectedTextRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedTextRange"))]
+    pub fn selected_text_range(&self) -> Option<UiTextRange> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.selectedTextRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedTextRange", set))]
+    pub fn set_selected_text_range(&self, value: Option<&UiTextRange>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.markedTextRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markedTextRange"))]
+    pub fn marked_text_range(&self) -> Option<UiTextRange> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.setMarkedText(_:selectedRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
+        rydshift_tool::apple(method = "setMarkedText(_:selectedRange:)")
     )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitVerticalSizeClass`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitVerticalSizeClass")
-)]
-pub struct UiTraitVerticalSizeClass {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitVerticalSizeClass {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    pub fn set_marked_text(&self, marked_text: Option<&str>, selected_range: NsRange) {
+        let _ = (marked_text, selected_range);
         match self.absent {}
     }
 }

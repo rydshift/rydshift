@@ -3,201 +3,164 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindowController {
-    /// `AppKit.NSWindowController.init(window:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(window:)"))]
-    pub fn with_window(main: MainThread, window: Option<&NsWindow>) -> NsWindowController {
-        let _ = window;
-        main.never()
+impl NsTextContentManager {
+    /// `AppKit.NSTextContentManager.recordEditAction(in:newTextRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "recordEditAction(in:newTextRange:)")
+    )]
+    pub fn record_edit_action(
+        &self,
+        original_text_range: &NsTextRange,
+        new_text_range: &NsTextRange,
+    ) {
+        let _ = (original_text_range, new_text_range);
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindowController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsWindowController> {
+    /// `AppKit.NSTextContentManager.automaticallySynchronizesTextLayoutManagers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallySynchronizesTextLayoutManagers")
+    )]
+    pub fn automatically_synchronizes_text_layout_managers(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextContentManager.automaticallySynchronizesTextLayoutManagers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallySynchronizesTextLayoutManagers", set)
+    )]
+    pub fn set_automatically_synchronizes_text_layout_managers(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.automaticallySynchronizesToBackingStore`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallySynchronizesToBackingStore")
+    )]
+    pub fn automatically_synchronizes_to_backing_store(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextContentManager.automaticallySynchronizesToBackingStore`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallySynchronizesToBackingStore", set)
+    )]
+    pub fn set_automatically_synchronizes_to_backing_store(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.documentRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentRange"))]
+    pub fn document_range(&self) -> NsTextRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.replaceContents(in:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replaceContents(in:with:)"))]
+    pub fn replace_contents(&self, range: &NsTextRange, text_elements: Option<&[&NsTextElement]>) {
+        let _ = (range, text_elements);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.adjustedRange(from:forEditingTextSelection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "adjustedRange(from:forEditingTextSelection:)")
+    )]
+    pub fn adjusted_range(
+        &self,
+        text_range: &NsTextRange,
+        for_editing_text_selection: bool,
+    ) -> Option<NsTextRange> {
+        let _ = (text_range, for_editing_text_selection);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentManager.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSWindowController.init(windowNibPath:owner:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(windowNibPath:owner:)"))]
-    pub fn with_window_nib_path_owner(
-        main: MainThread,
-        window_nib_path: &str,
-        owner: &NsObject,
-    ) -> NsWindowController {
-        let _ = (window_nib_path, owner);
-        main.never()
-    }
-
-    /// `AppKit.NSWindowController.windowNibPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowNibPath"))]
-    pub fn window_nib_path(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowController.shouldCascadeWindows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCascadeWindows"))]
-    pub fn should_cascade_windows(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindowController.shouldCascadeWindows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCascadeWindows", set))]
-    pub fn set_should_cascade_windows(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.setDocumentEdited(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDocumentEdited(_:)"))]
-    pub fn set_document_edited(&self, dirty_flag: bool) {
-        let _ = dirty_flag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.shouldCloseDocument`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCloseDocument"))]
-    pub fn should_close_document(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindowController.shouldCloseDocument`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCloseDocument", set))]
-    pub fn set_should_close_document(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.synchronizeWindowTitleWithDocumentName()`.
+    /// `AppKit.NSTextContentManager.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "synchronizeWindowTitleWithDocumentName()")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn synchronize_window_title_with_document_name(&self) {
-        match self.absent {}
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
 }
 
-impl NsWindowController {
-    /// `AppKit.NSWindowController.windowTitle(forDocumentDisplayName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "windowTitle(forDocumentDisplayName:)")
-    )]
-    pub fn window_title(&self, display_name: &str) -> String {
-        let _ = display_name;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.contentViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentViewController"))]
-    pub fn content_view_controller(&self) -> Option<NsViewController> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindowController.contentViewController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "contentViewController", set)
-    )]
-    pub fn set_content_view_controller(&self, value: Option<&NsViewController>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.window`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "window"))]
-    pub fn window(&self) -> Option<NsWindow> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindowController.window`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "window", set))]
-    pub fn set_window(&self, value: Option<&NsWindow>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.isWindowLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isWindowLoaded"))]
-    pub fn is_window_loaded(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.windowWillLoad()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "windowWillLoad()"))]
-    pub fn window_will_load(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.windowDidLoad()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "windowDidLoad()"))]
-    pub fn window_did_load(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.loadWindow()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "loadWindow()"))]
-    pub fn load_window(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.close()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
-    pub fn close(&self) {
-        match self.absent {}
-    }
-}
-
-impl NsWindowController {
-    /// `AppKit.NSWindowController.showWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showWindow(_:)"))]
-    pub fn show_window(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.storyboard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "storyboard"))]
-    pub fn storyboard(&self) -> Option<NsStoryboard> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.dismissController(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismissController(_:)"))]
-    pub fn dismiss_controller(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsWindowController {
-        main.never()
-    }
-}
-
-/// `AppKit.NSWindow.Depth`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSWindow.Depth"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsWindowDepth {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "twentyfourBitRGB"))]
-    TwentyfourBitRgb,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sixtyfourBitRGB"))]
-    SixtyfourBitRgb,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "onehundredtwentyeightBitRGB"))]
-    OnehundredtwentyeightBitRgb,
-}
-
-/// `AppKit.NSWindow.Level`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSWindow.Level"))]
-pub struct NsWindowLevel {
+/// `AppKit.NSTextContentManager.EnumerationOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSTextContentManager.EnumerationOptions")
+)]
+pub struct NsTextContentManagerEnumerationOptions {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsWindowLevel {
+impl Clone for NsTextContentManagerEnumerationOptions {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsTextContentManagerEnumerationOptions {
+    /// `AppKit.NSTextContentManager.EnumerationOptions.reverse`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "reverse"))]
+    pub fn reverse(platform: Platform) -> NsTextContentManagerEnumerationOptions {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSTextContentStorage`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextContentStorage"))]
+pub struct NsTextContentStorage {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsTextContentStorage {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsTextContentStorage {
+    /// The value as a `AppKit.NSTextContentManager`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_text_content_manager(&self) -> NsTextContentManager {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSTextContentStorage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTextContentStorage> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsTextContentStorage) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

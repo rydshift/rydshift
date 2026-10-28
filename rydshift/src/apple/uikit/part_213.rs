@@ -3,239 +3,227 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPageControl {
-    /// `UIKit.UIPageControl.numberOfPages`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfPages"))]
-    pub fn number_of_pages(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.numberOfPages`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfPages", set))]
-    pub fn set_number_of_pages(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.currentPage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentPage"))]
-    pub fn current_page(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.currentPage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentPage", set))]
-    pub fn set_current_page(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.hidesForSinglePage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesForSinglePage"))]
-    pub fn hides_for_single_page(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.hidesForSinglePage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesForSinglePage", set))]
-    pub fn set_hides_for_single_page(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.progress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progress"))]
-    pub fn progress(&self) -> Option<UiPageControlProgress> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.progress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progress", set))]
-    pub fn set_progress(&self, value: Option<&UiPageControlProgress>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.pageIndicatorTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageIndicatorTintColor"))]
-    pub fn page_indicator_tint_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.pageIndicatorTintColor`.
+impl UiMenuIdentifier {
+    /// `UIKit.UIMenu.Identifier.substitutionsPanel`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "pageIndicatorTintColor", set)
+        rydshift_tool::apple(static_property = "substitutionsPanel", main_actor)
     )]
-    pub fn set_page_indicator_tint_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiPageControl {
-    /// `UIKit.UIPageControl.currentPageIndicatorTintColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "currentPageIndicatorTintColor")
-    )]
-    pub fn current_page_indicator_tint_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.currentPageIndicatorTintColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "currentPageIndicatorTintColor", set)
-    )]
-    pub fn set_current_page_indicator_tint_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.backgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundStyle"))]
-    pub fn background_style(&self) -> UiPageControlBackgroundStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.backgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundStyle", set))]
-    pub fn set_background_style(&self, value: UiPageControlBackgroundStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.direction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "direction"))]
-    pub fn direction(&self) -> UiPageControlDirection {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.direction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "direction", set))]
-    pub fn set_direction(&self, value: UiPageControlDirection) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.interactionState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interactionState"))]
-    pub fn interaction_state(&self) -> UiPageControlInteractionState {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.allowsContinuousInteraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsContinuousInteraction")
-    )]
-    pub fn allows_continuous_interaction(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.allowsContinuousInteraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsContinuousInteraction", set)
-    )]
-    pub fn set_allows_continuous_interaction(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.preferredIndicatorImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredIndicatorImage"))]
-    pub fn preferred_indicator_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-}
-
-impl UiPageControl {
-    /// Sets `UIKit.UIPageControl.preferredIndicatorImage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredIndicatorImage", set)
-    )]
-    pub fn set_preferred_indicator_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.indicatorImage(forPage:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indicatorImage(forPage:)"))]
-    pub fn indicator_image(&self, page: isize) -> Option<UiImage> {
-        let _ = page;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.setIndicatorImage(_:forPage:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setIndicatorImage(_:forPage:)")
-    )]
-    pub fn set_indicator_image(&self, image: Option<&UiImage>, page: isize) {
-        let _ = (image, page);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.preferredCurrentPageIndicatorImage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredCurrentPageIndicatorImage")
-    )]
-    pub fn preferred_current_page_indicator_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControl.preferredCurrentPageIndicatorImage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredCurrentPageIndicatorImage", set)
-    )]
-    pub fn set_preferred_current_page_indicator_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.currentPageIndicatorImage(forPage:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "currentPageIndicatorImage(forPage:)")
-    )]
-    pub fn current_page_indicator_image(&self, page: isize) -> Option<UiImage> {
-        let _ = page;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.setCurrentPageIndicatorImage(_:forPage:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setCurrentPageIndicatorImage(_:forPage:)")
-    )]
-    pub fn set_current_page_indicator_image(&self, image: Option<&UiImage>, page: isize) {
-        let _ = (image, page);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.size(forNumberOfPages:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "size(forNumberOfPages:)"))]
-    pub fn size(&self, page_count: isize) -> CgSize {
-        let _ = page_count;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControl.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiPageControl {
-        let _ = frame;
+    pub fn substitutions_panel(main: MainThread) -> UiMenuIdentifier {
         main.never()
     }
 
-    /// `UIKit.UIPageControl.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPageControl> {
-        let _ = coder;
+    /// `UIKit.UIMenu.Identifier.substitutionOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "substitutionOptions", main_actor)
+    )]
+    pub fn substitution_options(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.transformations`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "transformations", main_actor)
+    )]
+    pub fn transformations(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.speech`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "speech", main_actor))]
+    pub fn speech(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.lookup`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lookup", main_actor))]
+    pub fn lookup(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.learn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "learn", main_actor))]
+    pub fn learn(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.format`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "format", main_actor))]
+    pub fn format(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.autoFill`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "autoFill", main_actor)
+    )]
+    pub fn auto_fill(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "font", main_actor))]
+    pub fn font(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.textSize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textSize", main_actor)
+    )]
+    pub fn text_size(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+}
+
+impl UiMenuIdentifier {
+    /// `UIKit.UIMenu.Identifier.textColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textColor", main_actor)
+    )]
+    pub fn text_color(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.textStylePasteboard`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textStylePasteboard", main_actor)
+    )]
+    pub fn text_style_pasteboard(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "text", main_actor))]
+    pub fn text(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.writingDirection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "writingDirection", main_actor)
+    )]
+    pub fn writing_direction(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.alignment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "alignment", main_actor)
+    )]
+    pub fn alignment(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.toolbar`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "toolbar", main_actor)
+    )]
+    pub fn toolbar(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.sidebar`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "sidebar", main_actor)
+    )]
+    pub fn sidebar(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.fullscreen`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fullscreen", main_actor)
+    )]
+    pub fn fullscreen(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.minimizeAndZoom`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "minimizeAndZoom", main_actor)
+    )]
+    pub fn minimize_and_zoom(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.bringAllToFront`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "bringAllToFront", main_actor)
+    )]
+    pub fn bring_all_to_front(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+}
+
+impl UiMenuIdentifier {
+    /// `UIKit.UIMenu.Identifier.root`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "root", main_actor))]
+    pub fn root(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+}
+
+/// `UIKit.UIMenu.Options`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UIMenu.Options"))]
+pub struct UiMenuOptions {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiMenuOptions {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiMenuOptions {
+    /// `UIKit.UIMenu.Options.displayInline`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "displayInline", main_actor)
+    )]
+    pub fn display_inline(main: MainThread) -> UiMenuOptions {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Options.destructive`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "destructive", main_actor)
+    )]
+    pub fn destructive(main: MainThread) -> UiMenuOptions {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Options.singleSelection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "singleSelection", main_actor)
+    )]
+    pub fn single_selection(main: MainThread) -> UiMenuOptions {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Options.displayAsPalette`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "displayAsPalette", main_actor)
+    )]
+    pub fn display_as_palette(main: MainThread) -> UiMenuOptions {
         main.never()
     }
 }

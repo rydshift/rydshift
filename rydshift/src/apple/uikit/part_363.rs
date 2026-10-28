@@ -3,190 +3,176 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewController {
-    /// `UIKit.UIViewController.extensionContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "extensionContext"))]
-    pub fn extension_context(&self) -> Option<NsExtensionContext> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.presentationController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentationController"))]
-    pub fn presentation_controller(&self) -> Option<UiPresentationController> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.sheetPresentationController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sheetPresentationController")
-    )]
-    pub fn sheet_presentation_controller(&self) -> Option<UiSheetPresentationController> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.popoverPresentationController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "popoverPresentationController")
-    )]
-    pub fn popover_presentation_controller(&self) -> Option<UiPopoverPresentationController> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.activePresentationController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "activePresentationController")
-    )]
-    pub fn active_presentation_controller(&self) -> Option<UiPresentationController> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.isModalInPresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isModalInPresentation"))]
-    pub fn is_modal_in_presentation(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.isModalInPresentation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isModalInPresentation", set)
-    )]
-    pub fn set_is_modal_in_presentation(&self, value: bool) {
+impl UiTextView {
+    /// Sets `UIKit.UITextView.textDragOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragOptions", set))]
+    pub fn set_text_drag_options(&self, value: &UiTextDragOptions) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.childForScreenEdgesDeferringSystemGestures`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "childForScreenEdgesDeferringSystemGestures")
-    )]
-    pub fn child_for_screen_edges_deferring_system_gestures(&self) -> Option<UiViewController> {
+    /// `UIKit.UITextView.textDropInteraction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropInteraction"))]
+    pub fn text_drop_interaction(&self) -> Option<UiDropInteraction> {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.setNeedsUpdateOfScreenEdgesDeferringSystemGestures()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNeedsUpdateOfScreenEdgesDeferringSystemGestures()")
-    )]
-    pub fn set_needs_update_of_screen_edges_deferring_system_gestures(&self) {
+    /// `UIKit.UITextView.isTextDropActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTextDropActive"))]
+    pub fn is_text_drop_active(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.childForHomeIndicatorAutoHidden`.
+    /// `UIKit.UITextView.text(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "text(in:)"))]
+    pub fn text_in(&self, range: &UiTextRange) -> Option<String> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.replace(_:withText:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replace(_:withText:)"))]
+    pub fn replace_with_text(&self, range: &UiTextRange, text: &str) {
+        let _ = (range, text);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.selectedTextRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedTextRange"))]
+    pub fn selected_text_range(&self) -> Option<UiTextRange> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.selectedTextRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedTextRange", set))]
+    pub fn set_selected_text_range(&self, value: Option<&UiTextRange>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.markedTextRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markedTextRange"))]
+    pub fn marked_text_range(&self) -> Option<UiTextRange> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.setMarkedText(_:selectedRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "childForHomeIndicatorAutoHidden")
+        rydshift_tool::apple(method = "setMarkedText(_:selectedRange:)")
     )]
-    pub fn child_for_home_indicator_auto_hidden(&self) -> Option<UiViewController> {
+    pub fn set_marked_text(&self, marked_text: Option<&str>, selected_range: NsRange) {
+        let _ = (marked_text, selected_range);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.unmarkText()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unmarkText()"))]
+    pub fn unmark_text(&self) {
         match self.absent {}
     }
 }
 
-impl UiViewController {
-    /// `UIKit.UIViewController.prefersHomeIndicatorAutoHidden`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "prefersHomeIndicatorAutoHidden")
-    )]
-    pub fn prefers_home_indicator_auto_hidden(&self) -> bool {
+impl UiTextView {
+    /// `UIKit.UITextView.beginningOfDocument`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "beginningOfDocument"))]
+    pub fn beginning_of_document(&self) -> UiTextPosition {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.setNeedsUpdateOfHomeIndicatorAutoHidden()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNeedsUpdateOfHomeIndicatorAutoHidden()")
-    )]
-    pub fn set_needs_update_of_home_indicator_auto_hidden(&self) {
+    /// `UIKit.UITextView.endOfDocument`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endOfDocument"))]
+    pub fn end_of_document(&self) -> UiTextPosition {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.childViewControllerForPointerLock`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "childViewControllerForPointerLock")
-    )]
-    pub fn child_view_controller_for_pointer_lock(&self) -> Option<UiViewController> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.prefersPointerLocked`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersPointerLocked"))]
-    pub fn prefers_pointer_locked(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.setNeedsUpdateOfPrefersPointerLocked()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNeedsUpdateOfPrefersPointerLocked()")
-    )]
-    pub fn set_needs_update_of_prefers_pointer_locked(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.setNeedsUpdateContentUnavailableConfiguration()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNeedsUpdateContentUnavailableConfiguration()")
-    )]
-    pub fn set_needs_update_content_unavailable_configuration(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.childForInterfaceOrientationLock`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "childForInterfaceOrientationLock",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn child_for_interface_orientation_lock(
+    /// `UIKit.UITextView.textRange(from:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textRange(from:to:)"))]
+    pub fn text_range(
         &self,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> Option<UiViewController> {
-        let _ = since;
+        from_position: &UiTextPosition,
+        to_position: &UiTextPosition,
+    ) -> Option<UiTextRange> {
+        let _ = (from_position, to_position);
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.prefersInterfaceOrientationLocked`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "prefersInterfaceOrientationLocked",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn prefers_interface_orientation_locked(&self, since: SinceIos26_0Catalyst26_0) -> bool {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.setNeedsUpdateOfPrefersInterfaceOrientationLocked()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "setNeedsUpdateOfPrefersInterfaceOrientationLocked()",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_needs_update_of_prefers_interface_orientation_locked(
+    /// `UIKit.UITextView.position(from:offset:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "position(from:offset:)"))]
+    pub fn position_from_offset(
         &self,
-        since: SinceIos26_0Catalyst26_0,
-    ) {
-        let _ = since;
+        position: &UiTextPosition,
+        offset: isize,
+    ) -> Option<UiTextPosition> {
+        let _ = (position, offset);
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.updateTraitsIfNeeded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateTraitsIfNeeded()"))]
-    pub fn update_traits_if_needed(&self) {
+    /// `UIKit.UITextView.position(from:in:offset:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "position(from:in:offset:)"))]
+    pub fn position_from_in_offset(
+        &self,
+        position: &UiTextPosition,
+        direction: UiTextLayoutDirection,
+        offset: isize,
+    ) -> Option<UiTextPosition> {
+        let _ = (position, direction, offset);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.compare(_:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:to:)"))]
+    pub fn compare(&self, position: &UiTextPosition, other: &UiTextPosition) -> ComparisonResult {
+        let _ = (position, other);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.offset(from:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "offset(from:to:)"))]
+    pub fn offset(&self, from: &UiTextPosition, to_position: &UiTextPosition) -> isize {
+        let _ = (from, to_position);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.position(within:farthestIn:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "position(within:farthestIn:)")
+    )]
+    pub fn position_within_farthest_in(
+        &self,
+        range: &UiTextRange,
+        direction: UiTextLayoutDirection,
+    ) -> Option<UiTextPosition> {
+        let _ = (range, direction);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.characterRange(byExtending:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "characterRange(byExtending:in:)")
+    )]
+    pub fn character_range_by_extending_in(
+        &self,
+        position: &UiTextPosition,
+        direction: UiTextLayoutDirection,
+    ) -> Option<UiTextRange> {
+        let _ = (position, direction);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.baseWritingDirection(for:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "baseWritingDirection(for:in:)")
+    )]
+    pub fn base_writing_direction(
+        &self,
+        position: &UiTextPosition,
+        direction: UiTextStorageDirection,
+    ) -> NsWritingDirection {
+        let _ = (position, direction);
         match self.absent {}
     }
 }

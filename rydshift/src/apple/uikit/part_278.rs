@@ -3,162 +3,131 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiStackView {
-    /// Sets `UIKit.UIStackView.distribution`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "distribution", set))]
-    pub fn set_distribution(&self, value: UiStackViewDistribution) {
+impl UiSearchBar {
+    /// `UIKit.UISearchBar.textContentType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType"))]
+    pub fn text_content_type(&self) -> Option<UiTextContentType> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.textContentType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType", set))]
+    pub fn set_text_content_type(&self, value: Option<&UiTextContentType>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIStackView.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
-    pub fn alignment(&self) -> UiStackViewAlignment {
+    /// `UIKit.UISearchBar.passwordRules`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules"))]
+    pub fn password_rules(&self) -> Option<UiTextInputPasswordRules> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIStackView.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
-    pub fn set_alignment(&self, value: UiStackViewAlignment) {
+    /// Sets `UIKit.UISearchBar.passwordRules`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules", set))]
+    pub fn set_password_rules(&self, value: Option<&UiTextInputPasswordRules>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIStackView.spacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spacing"))]
-    pub fn spacing(&self) -> f64 {
+    /// `UIKit.UISearchBar.writingToolsBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior"))]
+    pub fn writing_tools_behavior(&self) -> UiWritingToolsBehavior {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIStackView.spacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spacing", set))]
-    pub fn set_spacing(&self, value: f64) {
+    /// Sets `UIKit.UISearchBar.writingToolsBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior", set))]
+    pub fn set_writing_tools_behavior(&self, value: UiWritingToolsBehavior) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIStackView.setCustomSpacing(_:after:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setCustomSpacing(_:after:)"))]
-    pub fn set_custom_spacing(&self, spacing: f64, arranged_subview: &UiView) {
-        let _ = (spacing, arranged_subview);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStackView.customSpacing(after:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "customSpacing(after:)"))]
-    pub fn custom_spacing(&self, arranged_subview: &UiView) -> f64 {
-        let _ = arranged_subview;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStackView.isBaselineRelativeArrangement`.
+    /// `UIKit.UISearchBar.allowedWritingToolsResultOptions`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isBaselineRelativeArrangement")
+        rydshift_tool::apple(property = "allowedWritingToolsResultOptions")
     )]
-    pub fn is_baseline_relative_arrangement(&self) -> bool {
+    pub fn allowed_writing_tools_result_options(&self) -> UiWritingToolsResultOptions {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIStackView.isBaselineRelativeArrangement`.
+    /// Sets `UIKit.UISearchBar.allowedWritingToolsResultOptions`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isBaselineRelativeArrangement", set)
+        rydshift_tool::apple(property = "allowedWritingToolsResultOptions", set)
     )]
-    pub fn set_is_baseline_relative_arrangement(&self, value: bool) {
+    pub fn set_allowed_writing_tools_result_options(&self, value: &UiWritingToolsResultOptions) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIStackView.isLayoutMarginsRelativeArrangement`.
+    /// `UIKit.UISearchBar.allowsNumberPadPopover`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isLayoutMarginsRelativeArrangement")
+        rydshift_tool::apple(
+            property = "allowsNumberPadPopover",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn is_layout_margins_relative_arrangement(&self) -> bool {
+    pub fn allows_number_pad_popover(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.allowsNumberPadPopover`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "allowsNumberPadPopover",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_allows_number_pad_popover(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
+        let _ = (since, value);
         match self.absent {}
     }
 }
 
-impl UiStackView {
-    /// Sets `UIKit.UIStackView.isLayoutMarginsRelativeArrangement`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isLayoutMarginsRelativeArrangement", set)
-    )]
-    pub fn set_is_layout_margins_relative_arrangement(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStackView.spacingUseDefault`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "spacingUseDefault"))]
-    pub fn spacing_use_default(main: MainThread) -> f64 {
-        main.never()
-    }
-
-    /// `UIKit.UIStackView.spacingUseSystem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "spacingUseSystem"))]
-    pub fn spacing_use_system(main: MainThread) -> f64 {
-        main.never()
-    }
-
-    /// `UIKit.UIStackView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiStackView {
-        main.never()
-    }
-}
-
-/// `UIKit.UIStackView.Alignment`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIStackView.Alignment"))]
+/// `UIKit.UISearchBar.Icon`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UISearchBar.Icon"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiStackViewAlignment {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fill"))]
-    Fill,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leading"))]
-    Leading,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "firstBaseline"))]
-    FirstBaseline,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "center"))]
-    Center,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "trailing"))]
-    Trailing,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "lastBaseline"))]
-    LastBaseline,
+pub enum UiSearchBarIcon {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "search"))]
+    Search,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "clear"))]
+    Clear,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bookmark"))]
+    Bookmark,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "resultsList"))]
+    ResultsList,
 }
 
-/// `UIKit.UIStackView.Distribution`.
+/// `UIKit.UISearchBar.Style`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UISearchBar.Style"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiSearchBarStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
+    Default,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "prominent"))]
+    Prominent,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "minimal"))]
+    Minimal,
+}
+
+/// `UIKit.UISearchContainerViewController`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIStackView.Distribution")
+    rydshift_tool::apple(class = "UIKit.UISearchContainerViewController", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiStackViewDistribution {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fill"))]
-    Fill,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fillEqually"))]
-    FillEqually,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fillProportionally"))]
-    FillProportionally,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "equalSpacing"))]
-    EqualSpacing,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "equalCentering"))]
-    EqualCentering,
-}
-
-/// `UIKit.UIStandardTextCursorView`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIStandardTextCursorView", main_actor)
-)]
-pub struct UiStandardTextCursorView {
+pub struct UiSearchContainerViewController {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiStandardTextCursorView {
+impl Clone for UiSearchContainerViewController {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -166,10 +135,10 @@ impl Clone for UiStandardTextCursorView {
     }
 }
 
-impl UiStandardTextCursorView {
-    /// The value as a `UIKit.UIView`, a class it descends from.
+impl UiSearchContainerViewController {
+    /// The value as a `UIKit.UIViewController`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view(&self) -> UiView {
+    pub fn as_ui_view_controller(&self) -> UiViewController {
         match self.absent {}
     }
 
@@ -185,39 +154,62 @@ impl UiStandardTextCursorView {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIStandardTextCursorView`.
+    /// The value, where `object` is a `UIKit.UISearchContainerViewController`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiStandardTextCursorView> {
+    pub fn downcast(object: &NsObject) -> Option<UiSearchContainerViewController> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiStandardTextCursorView) -> bool {
+    pub fn identical(&self, other: &UiSearchContainerViewController) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiStandardTextCursorView {
-    /// `UIKit.UIStandardTextCursorView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiStandardTextCursorView {
-        let _ = frame;
+impl UiSearchContainerViewController {
+    /// `UIKit.UISearchContainerViewController.searchController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchController"))]
+    pub fn search_controller(&self) -> UiSearchController {
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchContainerViewController.init(searchController:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(searchController:)"))]
+    pub fn with_search_controller(
+        main: MainThread,
+        search_controller: &UiSearchController,
+    ) -> UiSearchContainerViewController {
+        let _ = search_controller;
         main.never()
     }
 
-    /// `UIKit.UIStandardTextCursorView.init(coder:)`.
+    /// `UIKit.UISearchContainerViewController.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
+        main: MainThread,
+        nib_name_or_nil: Option<&str>,
+        nib_bundle_or_nil: Option<&Bundle>,
+    ) -> UiSearchContainerViewController {
+        let _ = (nib_name_or_nil, nib_bundle_or_nil);
+        main.never()
+    }
+
+    /// `UIKit.UISearchContainerViewController.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiStandardTextCursorView> {
+    pub fn with_coder(
+        main: MainThread,
+        coder: &NsCoder,
+    ) -> Option<UiSearchContainerViewController> {
         let _ = coder;
         main.never()
     }
 
-    /// `UIKit.UIStandardTextCursorView.init()`.
+    /// `UIKit.UISearchContainerViewController.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiStandardTextCursorView {
+    pub fn new(main: MainThread) -> UiSearchContainerViewController {
         main.never()
     }
 }

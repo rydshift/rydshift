@@ -188,43 +188,11 @@ impl Port {
     }
 }
 
-/// `Foundation.PortMessage`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        class = "Foundation.PortMessage",
-        available = "macOS 15.0, macCatalyst 18.0"
-    )
-)]
-pub struct PortMessage {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for PortMessage {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PortMessage {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.PortMessage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<PortMessage> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &PortMessage) -> bool {
-        let _ = other;
+impl Port {
+    /// `Foundation.Port.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }

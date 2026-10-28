@@ -3,219 +3,197 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsResponder {
-    /// `AppKit.NSResponder.updateUserActivityState(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateUserActivityState(_:)"))]
-    pub fn update_user_activity_state(&self, user_activity: &NsUserActivity) {
-        let _ = user_activity;
+impl NsMenuItem {
+    /// `AppKit.NSMenuItem.setAccessibilitySubrole(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilitySubrole(_:)"))]
+    pub fn set_accessibility_subrole(
+        &self,
+        accessibility_subrole: Option<&NsAccessibilitySubrole>,
+    ) {
+        let _ = accessibility_subrole;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsResponder {
-        main.never()
-    }
-
-    /// `AppKit.NSResponder.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsResponder> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSResponder.nextResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextResponder"))]
-    pub fn next_responder(&self) -> Option<NsResponder> {
+    /// `AppKit.NSMenuItem.accessibilityTitle()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityTitle()"))]
+    pub fn accessibility_title(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSResponder.nextResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextResponder", set))]
-    pub fn set_next_responder(&self, value: Option<&NsResponder>) {
-        let _ = value;
+    /// `AppKit.NSMenuItem.setAccessibilityTitle(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityTitle(_:)"))]
+    pub fn set_accessibility_title(&self, accessibility_title: Option<&str>) {
+        let _ = accessibility_title;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.performKeyEquivalent(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performKeyEquivalent(with:)"))]
-    pub fn perform_key_equivalent(&self, event: &NsEvent) -> bool {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.mouseDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDown(with:)"))]
-    pub fn mouse_down(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.rightMouseDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDown(with:)"))]
-    pub fn right_mouse_down(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.otherMouseDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDown(with:)"))]
-    pub fn other_mouse_down(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.mouseUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseUp(with:)"))]
-    pub fn mouse_up(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-}
-
-impl NsResponder {
-    /// `AppKit.NSResponder.rightMouseUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseUp(with:)"))]
-    pub fn right_mouse_up(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.otherMouseUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseUp(with:)"))]
-    pub fn other_mouse_up(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.mouseMoved(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseMoved(with:)"))]
-    pub fn mouse_moved(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.mouseDragged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDragged(with:)"))]
-    pub fn mouse_dragged(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.mouseCancelled(with:)`.
+    /// `AppKit.NSMenuItem.setAccessibilityTitleUIElement(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "mouseCancelled(with:)", available = "macOS 26.0")
+        rydshift_tool::apple(method = "setAccessibilityTitleUIElement(_:)")
     )]
-    pub fn mouse_cancelled(&self, since: SinceMacos26_0, event: &NsEvent) {
-        let _ = (since, event);
+    pub fn set_accessibility_title_ui_element(
+        &self,
+        accessibility_title_ui_element: Option<&NsObject>,
+    ) {
+        let _ = accessibility_title_ui_element;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.scrollWheel(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollWheel(with:)"))]
-    pub fn scroll_wheel(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSMenuItem.setAccessibilityNextContents(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityNextContents(_:)")
+    )]
+    pub fn set_accessibility_next_contents(
+        &self,
+        accessibility_next_contents: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_next_contents;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.rightMouseDragged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDragged(with:)"))]
-    pub fn right_mouse_dragged(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSMenuItem.accessibilityOrientation()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityOrientation()"))]
+    pub fn accessibility_orientation(&self) -> NsAccessibilityOrientation {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.otherMouseDragged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDragged(with:)"))]
-    pub fn other_mouse_dragged(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSMenuItem.setAccessibilityOrientation(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityOrientation(_:)")
+    )]
+    pub fn set_accessibility_orientation(
+        &self,
+        accessibility_orientation: NsAccessibilityOrientation,
+    ) {
+        let _ = accessibility_orientation;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.mouseEntered(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseEntered(with:)"))]
-    pub fn mouse_entered(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSMenuItem.setAccessibilityOverflowButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityOverflowButton(_:)")
+    )]
+    pub fn set_accessibility_overflow_button(
+        &self,
+        accessibility_overflow_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_overflow_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.mouseExited(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseExited(with:)"))]
-    pub fn mouse_exited(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSMenuItem.setAccessibilityParent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityParent(_:)"))]
+    pub fn set_accessibility_parent(&self, accessibility_parent: Option<&NsObject>) {
+        let _ = accessibility_parent;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.accessibilityPlaceholderValue()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPlaceholderValue()")
+    )]
+    pub fn accessibility_placeholder_value(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
-impl NsResponder {
-    /// `AppKit.NSResponder.keyDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyDown(with:)"))]
-    pub fn key_down(&self, event: &NsEvent) {
-        let _ = event;
+impl NsMenuItem {
+    /// `AppKit.NSMenuItem.setAccessibilityPlaceholderValue(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityPlaceholderValue(_:)")
+    )]
+    pub fn set_accessibility_placeholder_value(
+        &self,
+        accessibility_placeholder_value: Option<&str>,
+    ) {
+        let _ = accessibility_placeholder_value;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.keyUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyUp(with:)"))]
-    pub fn key_up(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSMenuItem.setAccessibilityPreviousContents(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityPreviousContents(_:)")
+    )]
+    pub fn set_accessibility_previous_contents(
+        &self,
+        accessibility_previous_contents: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_previous_contents;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.flagsChanged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "flagsChanged(with:)"))]
-    pub fn flags_changed(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSMenuItem.accessibilityRole()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRole()"))]
+    pub fn accessibility_role(&self) -> Option<NsAccessibilityRole> {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.tabletPoint(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabletPoint(with:)"))]
-    pub fn tablet_point(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSMenuItem.setAccessibilityRole(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityRole(_:)"))]
+    pub fn set_accessibility_role(&self, accessibility_role: Option<&NsAccessibilityRole>) {
+        let _ = accessibility_role;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.tabletProximity(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabletProximity(with:)"))]
-    pub fn tablet_proximity(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSMenuItem.accessibilityRoleDescription()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityRoleDescription()")
+    )]
+    pub fn accessibility_role_description(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.cursorUpdate(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cursorUpdate(with:)"))]
-    pub fn cursor_update(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSMenuItem.setAccessibilityRoleDescription(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRoleDescription(_:)")
+    )]
+    pub fn set_accessibility_role_description(&self, accessibility_role_description: Option<&str>) {
+        let _ = accessibility_role_description;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.magnify(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "magnify(with:)"))]
-    pub fn magnify(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSMenuItem.setAccessibilitySearchButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySearchButton(_:)")
+    )]
+    pub fn set_accessibility_search_button(&self, accessibility_search_button: Option<&NsObject>) {
+        let _ = accessibility_search_button;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.rotate(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rotate(with:)"))]
-    pub fn rotate(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSMenuItem.setAccessibilitySearchMenu(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySearchMenu(_:)")
+    )]
+    pub fn set_accessibility_search_menu(&self, accessibility_search_menu: Option<&NsObject>) {
+        let _ = accessibility_search_menu;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.swipe(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "swipe(with:)"))]
-    pub fn swipe(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSMenuItem.isAccessibilitySelected()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilitySelected()"))]
+    pub fn is_accessibility_selected(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.beginGesture(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginGesture(with:)"))]
-    pub fn begin_gesture(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSMenuItem.setAccessibilitySelected(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelected(_:)")
+    )]
+    pub fn set_accessibility_selected(&self, accessibility_selected: bool) {
+        let _ = accessibility_selected;
         match self.absent {}
     }
 }

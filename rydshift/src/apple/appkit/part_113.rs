@@ -3,160 +3,221 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsDatePicker {
-    /// `AppKit.NSDatePicker.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
-    pub fn time_zone(&self) -> Option<TimeZone> {
+impl NsCollectionViewLayout {
+    /// `AppKit.NSCollectionViewLayout.collectionView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionView"))]
+    pub fn collection_view(&self) -> Option<NsCollectionView> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSDatePicker.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone", set))]
-    pub fn set_time_zone(&self, value: Option<&TimeZone>) {
-        let _ = value;
+    /// `AppKit.NSCollectionViewLayout.invalidateLayout()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateLayout()"))]
+    pub fn invalidate_layout(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSDatePicker.dateValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateValue"))]
-    pub fn date_value(&self) -> Date {
+    /// `AppKit.NSCollectionViewLayout.invalidateLayout(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateLayout(with:)"))]
+    pub fn invalidate_layout_with(&self, context: &NsCollectionViewLayoutInvalidationContext) {
+        let _ = context;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSDatePicker.dateValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateValue", set))]
-    pub fn set_date_value(&self, value: &Date) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDatePicker.timeInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeInterval"))]
-    pub fn time_interval(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePicker.timeInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeInterval", set))]
-    pub fn set_time_interval(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDatePicker.minDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minDate"))]
-    pub fn min_date(&self) -> Option<Date> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePicker.minDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minDate", set))]
-    pub fn set_min_date(&self, value: Option<&Date>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDatePicker.maxDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxDate"))]
-    pub fn max_date(&self) -> Option<Date> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePicker.maxDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxDate", set))]
-    pub fn set_max_date(&self, value: Option<&Date>) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsDatePicker {
-    /// `AppKit.NSDatePicker.presentsCalendarOverlay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentsCalendarOverlay"))]
-    pub fn presents_calendar_overlay(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDatePicker.presentsCalendarOverlay`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "presentsCalendarOverlay", set)
-    )]
-    pub fn set_presents_calendar_overlay(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDatePicker.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsDatePicker {
-        let _ = frame_rect;
-        main.never()
-    }
-
-    /// `AppKit.NSDatePicker.init(coder:)`.
+    /// `AppKit.NSCollectionViewLayout.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsDatePicker> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsCollectionViewLayout> {
         let _ = coder;
         main.never()
     }
 
-    /// `AppKit.NSDatePicker.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsDatePicker {
-        main.never()
+    /// `AppKit.NSCollectionViewLayout.prepare()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare()"))]
+    pub fn prepare(&self) {
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSDatePickerCell`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSDatePickerCell", main_actor)
-)]
-pub struct NsDatePickerCell {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
+    /// `AppKit.NSCollectionViewLayout.layoutAttributesForElements(in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "layoutAttributesForElements(in:)")
+    )]
+    pub fn layout_attributes_for_elements(
+        &self,
+        rect: CgRect,
+    ) -> Vec<NsCollectionViewLayoutAttributes> {
+        let _ = rect;
+        match self.absent {}
+    }
 
-impl Clone for NsDatePickerCell {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `AppKit.NSCollectionViewLayout.layoutAttributesForItem(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "layoutAttributesForItem(at:)")
+    )]
+    pub fn layout_attributes_for_item(
+        &self,
+        index_path: &IndexPath,
+    ) -> Option<NsCollectionViewLayoutAttributes> {
+        let _ = index_path;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.layoutAttributesForDropTarget(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "layoutAttributesForDropTarget(at:)")
+    )]
+    pub fn layout_attributes_for_drop_target(
+        &self,
+        point_in_collection_view: CgPoint,
+    ) -> Option<NsCollectionViewLayoutAttributes> {
+        let _ = point_in_collection_view;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.layoutAttributesForInterItemGap(before:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "layoutAttributesForInterItemGap(before:)")
+    )]
+    pub fn layout_attributes_for_inter_item_gap(
+        &self,
+        index_path: &IndexPath,
+    ) -> Option<NsCollectionViewLayoutAttributes> {
+        let _ = index_path;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.shouldInvalidateLayout(forBoundsChange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "shouldInvalidateLayout(forBoundsChange:)")
+    )]
+    pub fn should_invalidate_layout_for_bounds_change(&self, new_bounds: CgRect) -> bool {
+        let _ = new_bounds;
         match self.absent {}
     }
 }
 
-impl NsDatePickerCell {
-    /// The value as a `AppKit.NSActionCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_action_cell(&self) -> NsActionCell {
+impl NsCollectionViewLayout {
+    /// `AppKit.NSCollectionViewLayout.invalidationContext(forBoundsChange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "invalidationContext(forBoundsChange:)")
+    )]
+    pub fn invalidation_context_for_bounds_change(
+        &self,
+        new_bounds: CgRect,
+    ) -> NsCollectionViewLayoutInvalidationContext {
+        let _ = new_bounds;
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_cell(&self) -> NsCell {
+    /// `AppKit.NSCollectionViewLayout.shouldInvalidateLayout(forPreferredLayoutAttributes:withOriginalAttributes:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "shouldInvalidateLayout(forPreferredLayoutAttributes:withOriginalAttributes:)"
+        )
+    )]
+    pub fn should_invalidate_layout_for_preferred_layout_attributes_with_original_attributes(
+        &self,
+        preferred_attributes: &NsCollectionViewLayoutAttributes,
+        original_attributes: &NsCollectionViewLayoutAttributes,
+    ) -> bool {
+        let _ = (preferred_attributes, original_attributes);
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSCollectionViewLayout.invalidationContext(forPreferredLayoutAttributes:withOriginalAttributes:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "invalidationContext(forPreferredLayoutAttributes:withOriginalAttributes:)"
+        )
+    )]
+    pub fn invalidation_context_for_preferred_layout_attributes_with_original_attributes(
+        &self,
+        preferred_attributes: &NsCollectionViewLayoutAttributes,
+        original_attributes: &NsCollectionViewLayoutAttributes,
+    ) -> NsCollectionViewLayoutInvalidationContext {
+        let _ = (preferred_attributes, original_attributes);
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSDatePickerCell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsDatePickerCell> {
-        let _ = object;
-        None
+    /// `AppKit.NSCollectionViewLayout.targetContentOffset(forProposedContentOffset:withScrollingVelocity:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "targetContentOffset(forProposedContentOffset:withScrollingVelocity:)"
+        )
+    )]
+    pub fn target_content_offset_for_proposed_content_offset_with_scrolling_velocity(
+        &self,
+        proposed_content_offset: CgPoint,
+        velocity: CgPoint,
+    ) -> CgPoint {
+        let _ = (proposed_content_offset, velocity);
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsDatePickerCell) -> bool {
-        let _ = other;
+    /// `AppKit.NSCollectionViewLayout.targetContentOffset(forProposedContentOffset:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "targetContentOffset(forProposedContentOffset:)")
+    )]
+    pub fn target_content_offset_for_proposed_content_offset(
+        &self,
+        proposed_content_offset: CgPoint,
+    ) -> CgPoint {
+        let _ = proposed_content_offset;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.collectionViewContentSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionViewContentSize"))]
+    pub fn collection_view_content_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.prepare(forCollectionViewUpdates:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "prepare(forCollectionViewUpdates:)")
+    )]
+    pub fn prepare_for_collection_view_updates(
+        &self,
+        update_items: &[&NsCollectionViewUpdateItem],
+    ) {
+        let _ = update_items;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.finalizeCollectionViewUpdates()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "finalizeCollectionViewUpdates()")
+    )]
+    pub fn finalize_collection_view_updates(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.prepare(forAnimatedBoundsChange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "prepare(forAnimatedBoundsChange:)")
+    )]
+    pub fn prepare_for_animated_bounds_change(&self, old_bounds: CgRect) {
+        let _ = old_bounds;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewLayout.finalizeAnimatedBoundsChange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "finalizeAnimatedBoundsChange()")
+    )]
+    pub fn finalize_animated_bounds_change(&self) {
         match self.absent {}
     }
 }

@@ -3,58 +3,162 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiActivityActivityType {
-    /// `UIKit.UIActivity.ActivityType.collaborationCopyLink`.
+impl UiAccessibilityTraits {
+    /// `UIKit.UIAccessibilityTraits.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: u64) -> UiAccessibilityTraits {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTraits.none`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "none"))]
+    pub fn none(platform: Platform) -> UiAccessibilityTraits {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTraits.button`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "button"))]
+    pub fn button(platform: Platform) -> UiAccessibilityTraits {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTraits.link`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "link"))]
+    pub fn link(platform: Platform) -> UiAccessibilityTraits {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTraits.header`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "header"))]
+    pub fn header(platform: Platform) -> UiAccessibilityTraits {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTraits.searchField`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "searchField"))]
+    pub fn search_field(platform: Platform) -> UiAccessibilityTraits {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTraits.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "image"))]
+    pub fn image(platform: Platform) -> UiAccessibilityTraits {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTraits.selected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selected"))]
+    pub fn selected(platform: Platform) -> UiAccessibilityTraits {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTraits.playsSound`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "playsSound"))]
+    pub fn plays_sound(platform: Platform) -> UiAccessibilityTraits {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTraits.keyboardKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "keyboardKey"))]
+    pub fn keyboard_key(platform: Platform) -> UiAccessibilityTraits {
+        platform.never()
+    }
+}
+
+impl UiAccessibilityTraits {
+    /// `UIKit.UIAccessibilityTraits.staticText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "staticText"))]
+    pub fn static_text(platform: Platform) -> UiAccessibilityTraits {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTraits.summaryElement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "summaryElement"))]
+    pub fn summary_element(platform: Platform) -> UiAccessibilityTraits {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTraits.notEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "notEnabled"))]
+    pub fn not_enabled(platform: Platform) -> UiAccessibilityTraits {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTraits.updatesFrequently`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "updatesFrequently"))]
+    pub fn updates_frequently(platform: Platform) -> UiAccessibilityTraits {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTraits.startsMediaSession`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "startsMediaSession"))]
+    pub fn starts_media_session(platform: Platform) -> UiAccessibilityTraits {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTraits.adjustable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "adjustable"))]
+    pub fn adjustable(platform: Platform) -> UiAccessibilityTraits {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTraits.allowsDirectInteraction`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "collaborationCopyLink")
+        rydshift_tool::apple(static_property = "allowsDirectInteraction")
     )]
-    pub fn collaboration_copy_link(platform: Platform) -> UiActivityActivityType {
+    pub fn allows_direct_interaction(platform: Platform) -> UiAccessibilityTraits {
         platform.never()
     }
 
-    /// `UIKit.UIActivity.ActivityType.addToHomeScreen`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "addToHomeScreen"))]
-    pub fn add_to_home_screen(platform: Platform) -> UiActivityActivityType {
+    /// `UIKit.UIAccessibilityTraits.causesPageTurn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "causesPageTurn"))]
+    pub fn causes_page_turn(platform: Platform) -> UiAccessibilityTraits {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTraits.tabBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tabBar"))]
+    pub fn tab_bar(platform: Platform) -> UiAccessibilityTraits {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibilityTraits.toggleButton`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toggleButton"))]
+    pub fn toggle_button(platform: Platform) -> UiAccessibilityTraits {
         platform.never()
     }
 }
 
-/// `UIKit.UIActivity.Category`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIActivity.Category"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiActivityCategory {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "action"))]
-    Action,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "share"))]
-    Share,
+impl UiAccessibilityTraits {
+    /// `UIKit.UIAccessibilityTraits.supportsZoom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "supportsZoom"))]
+    pub fn supports_zoom(platform: Platform) -> UiAccessibilityTraits {
+        platform.never()
+    }
 }
 
-/// `UIKit.UIActivityCollaborationMode`.
+/// `UIKit.UIAccessibility.ZoomType`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIActivityCollaborationMode")
+    rydshift_tool::apple(cases = "UIKit.UIAccessibility.ZoomType")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiActivityCollaborationMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sendCopy"))]
-    SendCopy,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "collaborate"))]
-    Collaborate,
+pub enum UiAccessibilityZoomType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "insertionPoint"))]
+    InsertionPoint,
 }
 
-/// `UIKit.UIActivityIndicatorView`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIActivityIndicatorView", main_actor)
-)]
-pub struct UiActivityIndicatorView {
+/// `UIKit.UIAction`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIAction", main_actor))]
+pub struct UiAction {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiActivityIndicatorView {
+impl Clone for UiAction {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -62,16 +166,10 @@ impl Clone for UiActivityIndicatorView {
     }
 }
 
-impl UiActivityIndicatorView {
-    /// The value as a `UIKit.UIView`, a class it descends from.
+impl UiAction {
+    /// The value as a `UIKit.UIMenuElement`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view(&self) -> UiView {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
+    pub fn as_ui_menu_element(&self) -> UiMenuElement {
         match self.absent {}
     }
 
@@ -81,121 +179,17 @@ impl UiActivityIndicatorView {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIActivityIndicatorView`.
+    /// The value, where `object` is a `UIKit.UIAction`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiActivityIndicatorView> {
+    pub fn downcast(object: &NsObject) -> Option<UiAction> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiActivityIndicatorView) -> bool {
+    pub fn identical(&self, other: &UiAction) -> bool {
         let _ = other;
         match self.absent {}
     }
-}
-
-impl UiActivityIndicatorView {
-    /// `UIKit.UIActivityIndicatorView.init(style:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:)"))]
-    pub fn with_style(
-        main: MainThread,
-        style: UiActivityIndicatorViewStyle,
-    ) -> UiActivityIndicatorView {
-        let _ = style;
-        main.never()
-    }
-
-    /// `UIKit.UIActivityIndicatorView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiActivityIndicatorView {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UIActivityIndicatorView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> UiActivityIndicatorView {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIActivityIndicatorView.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
-    pub fn style(&self) -> UiActivityIndicatorViewStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIActivityIndicatorView.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
-    pub fn set_style(&self, value: UiActivityIndicatorViewStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIActivityIndicatorView.hidesWhenStopped`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesWhenStopped"))]
-    pub fn hides_when_stopped(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIActivityIndicatorView.hidesWhenStopped`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesWhenStopped", set))]
-    pub fn set_hides_when_stopped(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIActivityIndicatorView.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
-    pub fn color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIActivityIndicatorView.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
-    pub fn set_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIActivityIndicatorView.startAnimating()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startAnimating()"))]
-    pub fn start_animating(&self) {
-        match self.absent {}
-    }
-}
-
-impl UiActivityIndicatorView {
-    /// `UIKit.UIActivityIndicatorView.stopAnimating()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopAnimating()"))]
-    pub fn stop_animating(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIActivityIndicatorView.isAnimating`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAnimating"))]
-    pub fn is_animating(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIActivityIndicatorView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiActivityIndicatorView {
-        main.never()
-    }
-}
-
-/// `UIKit.UIActivityIndicatorView.Style`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIActivityIndicatorView.Style")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiActivityIndicatorViewStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
-    Medium,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "large"))]
-    Large,
 }

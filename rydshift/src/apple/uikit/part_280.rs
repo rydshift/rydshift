@@ -3,150 +3,78 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiStepper {
-    /// `UIKit.UIStepper.maximumValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValue"))]
-    pub fn maximum_value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIStepper.maximumValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValue", set))]
-    pub fn set_maximum_value(&self, value: f64) {
+impl UiSearchController {
+    /// Sets `UIKit.UISearchController.ignoresSearchSuggestionsForSearchBarPlacementStacked`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "ignoresSearchSuggestionsForSearchBarPlacementStacked",
+            set
+        )
+    )]
+    pub fn set_ignores_search_suggestions_for_search_bar_placement_stacked(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIStepper.stepValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stepValue"))]
-    pub fn step_value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIStepper.stepValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stepValue", set))]
-    pub fn set_step_value(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStepper.setBackgroundImage(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setBackgroundImage(_:for:)"))]
-    pub fn set_background_image(&self, image: Option<&UiImage>, state: &UiControlState) {
-        let _ = (image, state);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStepper.backgroundImage(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "backgroundImage(for:)"))]
-    pub fn background_image(&self, state: &UiControlState) -> Option<UiImage> {
-        let _ = state;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStepper.setDividerImage(_:forLeftSegmentState:rightSegmentState:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setDividerImage(_:forLeftSegmentState:rightSegmentState:)")
-    )]
-    pub fn set_divider_image(
-        &self,
-        image: Option<&UiImage>,
-        left_state: &UiControlState,
-        right_state: &UiControlState,
-    ) {
-        let _ = (image, left_state, right_state);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStepper.dividerImage(forLeftSegmentState:rightSegmentState:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "dividerImage(forLeftSegmentState:rightSegmentState:)")
-    )]
-    pub fn divider_image(
-        &self,
-        state: &UiControlState,
-        state_: &UiControlState,
-    ) -> Option<UiImage> {
-        let _ = (state, state_);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStepper.setIncrementImage(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setIncrementImage(_:for:)"))]
-    pub fn set_increment_image(&self, image: Option<&UiImage>, state: &UiControlState) {
-        let _ = (image, state);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStepper.incrementImage(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "incrementImage(for:)"))]
-    pub fn increment_image(&self, state: &UiControlState) -> Option<UiImage> {
-        let _ = state;
-        match self.absent {}
-    }
-}
-
-impl UiStepper {
-    /// `UIKit.UIStepper.setDecrementImage(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDecrementImage(_:for:)"))]
-    pub fn set_decrement_image(&self, image: Option<&UiImage>, state: &UiControlState) {
-        let _ = (image, state);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStepper.decrementImage(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decrementImage(for:)"))]
-    pub fn decrement_image(&self, state: &UiControlState) -> Option<UiImage> {
-        let _ = state;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStepper.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiStepper {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UIStepper.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiStepper> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIStepper.init(frame:primaryAction:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
-    pub fn with_frame_primary_action(
-        main: MainThread,
-        frame: CgRect,
-        primary_action: Option<&UiAction>,
-    ) -> UiStepper {
-        let _ = (frame, primary_action);
-        main.never()
-    }
-
-    /// `UIKit.UIStepper.init()`.
+    /// `UIKit.UISearchController.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiStepper {
+    pub fn new(main: MainThread) -> UiSearchController {
         main.never()
+    }
+
+    /// `UIKit.UISearchController.animationEnded(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animationEnded(_:)"))]
+    pub fn animation_ended(&self, transition_completed: bool) {
+        let _ = transition_completed;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchController.presentationController(forPresented:presenting:source:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentationController(forPresented:presenting:source:)")
+    )]
+    pub fn presentation_controller(
+        &self,
+        presented: &UiViewController,
+        presenting: Option<&UiViewController>,
+        source: &UiViewController,
+    ) -> Option<UiPresentationController> {
+        let _ = (presented, presenting, source);
+        match self.absent {}
     }
 }
 
-/// `UIKit.UIStoryboard`.
+/// `UIKit.UISearchController.ScopeBarActivation`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIStoryboard", main_actor)
+    rydshift_tool::apple(cases = "UIKit.UISearchController.ScopeBarActivation")
 )]
-pub struct UiStoryboard {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiSearchControllerScopeBarActivation {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
+    Automatic,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "manual"))]
+    Manual,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "onTextEntry"))]
+    OnTextEntry,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "onSearchActivation"))]
+    OnSearchActivation,
+}
+
+/// `UIKit.UISearchSuggestionItem`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UISearchSuggestionItem", main_actor)
+)]
+pub struct UiSearchSuggestionItem {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiStoryboard {
+impl Clone for UiSearchSuggestionItem {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -154,62 +82,141 @@ impl Clone for UiStoryboard {
     }
 }
 
-impl UiStoryboard {
+impl UiSearchSuggestionItem {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIStoryboard`.
+    /// The value, where `object` is a `UIKit.UISearchSuggestionItem`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiStoryboard> {
+    pub fn downcast(object: &NsObject) -> Option<UiSearchSuggestionItem> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiStoryboard) -> bool {
+    pub fn identical(&self, other: &UiSearchSuggestionItem) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiStoryboard {
-    /// `UIKit.UIStoryboard.init(name:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:bundle:)"))]
-    pub fn with_name_bundle(
-        main: MainThread,
-        name: &str,
-        storyboard_bundle_or_nil: Option<&Bundle>,
-    ) -> UiStoryboard {
-        let _ = (name, storyboard_bundle_or_nil);
+impl UiSearchSuggestionItem {
+    /// `UIKit.UISearchSuggestionItem.init(localizedSuggestion:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(localizedSuggestion:)"))]
+    pub fn with_localized_suggestion(main: MainThread, suggestion: &str) -> UiSearchSuggestionItem {
+        let _ = suggestion;
         main.never()
     }
 
-    /// `UIKit.UIStoryboard.instantiateInitialViewController()`.
+    /// `UIKit.UISearchSuggestionItem.init(localizedSuggestion:localizedDescription:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "instantiateInitialViewController()")
+        rydshift_tool::apple(init = "init(localizedSuggestion:localizedDescription:)")
     )]
-    pub fn instantiate_initial_view_controller(&self) -> Option<UiViewController> {
+    pub fn with_localized_suggestion_localized_description(
+        main: MainThread,
+        suggestion: &str,
+        description: Option<&str>,
+    ) -> UiSearchSuggestionItem {
+        let _ = (suggestion, description);
+        main.never()
+    }
+
+    /// `UIKit.UISearchSuggestionItem.init(localizedSuggestion:localizedDescription:iconImage:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(localizedSuggestion:localizedDescription:iconImage:)")
+    )]
+    pub fn with_localized_suggestion_localized_description_icon_image(
+        main: MainThread,
+        suggestion: &str,
+        description: Option<&str>,
+        icon_image: Option<&UiImage>,
+    ) -> UiSearchSuggestionItem {
+        let _ = (suggestion, description, icon_image);
+        main.never()
+    }
+
+    /// `UIKit.UISearchSuggestionItem.init(localizedAttributedSuggestion:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(localizedAttributedSuggestion:)")
+    )]
+    pub fn with_localized_attributed_suggestion(
+        main: MainThread,
+        suggestion: &NsAttributedString,
+    ) -> UiSearchSuggestionItem {
+        let _ = suggestion;
+        main.never()
+    }
+
+    /// `UIKit.UISearchSuggestionItem.init(localizedAttributedSuggestion:localizedDescription:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(localizedAttributedSuggestion:localizedDescription:)")
+    )]
+    pub fn with_localized_attributed_suggestion_localized_description(
+        main: MainThread,
+        suggestion: &NsAttributedString,
+        description: Option<&str>,
+    ) -> UiSearchSuggestionItem {
+        let _ = (suggestion, description);
+        main.never()
+    }
+
+    /// `UIKit.UISearchSuggestionItem.init(localizedAttributedSuggestion:localizedDescription:iconImage:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(localizedAttributedSuggestion:localizedDescription:iconImage:)"
+        )
+    )]
+    pub fn with_localized_attributed_suggestion_localized_description_icon_image(
+        main: MainThread,
+        suggestion: &NsAttributedString,
+        description: Option<&str>,
+        icon_image: Option<&UiImage>,
+    ) -> UiSearchSuggestionItem {
+        let _ = (suggestion, description, icon_image);
+        main.never()
+    }
+
+    /// `UIKit.UISearchSuggestionItem.localizedAttributedSuggestion`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "localizedAttributedSuggestion")
+    )]
+    pub fn localized_attributed_suggestion(&self) -> Option<NsAttributedString> {
         match self.absent {}
     }
 
-    /// `UIKit.UIStoryboard.instantiateViewController(withIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "instantiateViewController(withIdentifier:)")
-    )]
-    pub fn instantiate_view_controller(&self, identifier: &str) -> UiViewController {
-        let _ = identifier;
+    /// `UIKit.UISearchSuggestionItem.localizedSuggestion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedSuggestion"))]
+    pub fn localized_suggestion(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UIStoryboard.init()`.
+    /// `UIKit.UISearchSuggestionItem.localizedDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedDescription"))]
+    pub fn localized_description(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchSuggestionItem.iconImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "iconImage"))]
+    pub fn icon_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+}
+
+impl UiSearchSuggestionItem {
+    /// `UIKit.UISearchSuggestionItem.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiStoryboard {
+    pub fn new(main: MainThread) -> UiSearchSuggestionItem {
         main.never()
     }
 }

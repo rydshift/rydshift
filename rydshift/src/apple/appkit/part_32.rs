@@ -3,233 +3,220 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsApplication {
-    /// `AppKit.NSApplication.launchUserNotificationUserInfoKey`.
+impl NsAnimation {
+    /// `AppKit.NSAnimation.init(duration:animationCurve:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "launchUserNotificationUserInfoKey")
+        rydshift_tool::apple(init = "init(duration:animationCurve:)")
     )]
-    pub fn launch_user_notification_user_info_key(main: MainThread) -> String {
-        main.never()
+    pub fn with_duration_animation_curve(
+        platform: Platform,
+        duration: f64,
+        animation_curve: NsAnimationCurve,
+    ) -> NsAnimation {
+        let _ = (duration, animation_curve);
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.didChangeOcclusionStateNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeOcclusionStateNotification")
-    )]
-    pub fn did_change_occlusion_state_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAnimation.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsAnimation> {
+        let _ = coder;
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.updateWindowsRunLoopOrdering`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "updateWindowsRunLoopOrdering")
-    )]
-    pub fn update_windows_run_loop_ordering(main: MainThread) -> isize {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.extendStateRestoration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "extendStateRestoration()"))]
-    pub fn extend_state_restoration(&self) {
+    /// `AppKit.NSAnimation.start()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "start()"))]
+    pub fn start(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.completeStateRestoration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "completeStateRestoration()"))]
-    pub fn complete_state_restoration(&self) {
+    /// `AppKit.NSAnimation.stop()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stop()"))]
+    pub fn stop(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.didFinishRestoringWindowsNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didFinishRestoringWindowsNotification")
-    )]
-    pub fn did_finish_restoring_windows_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.orderFrontColorPanel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontColorPanel(_:)"))]
-    pub fn order_front_color_panel(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSAnimation.isAnimating`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAnimating"))]
+    pub fn is_animating(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.isAutomaticCustomizeTouchBarMenuItemEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticCustomizeTouchBarMenuItemEnabled")
-    )]
-    pub fn is_automatic_customize_touch_bar_menu_item_enabled(&self) -> bool {
+    /// `AppKit.NSAnimation.duration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration"))]
+    pub fn duration(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSApplication.isAutomaticCustomizeTouchBarMenuItemEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticCustomizeTouchBarMenuItemEnabled", set)
-    )]
-    pub fn set_is_automatic_customize_touch_bar_menu_item_enabled(&self, value: bool) {
+    /// Sets `AppKit.NSAnimation.duration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration", set))]
+    pub fn set_duration(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.toggleTouchBarCustomizationPalette(_:)`.
+    /// `AppKit.NSAnimation.animationBlockingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationBlockingMode"))]
+    pub fn animation_blocking_mode(&self) -> NsAnimationBlockingMode {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSAnimation.animationBlockingMode`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "toggleTouchBarCustomizationPalette(_:)")
+        rydshift_tool::apple(property = "animationBlockingMode", set)
     )]
-    pub fn toggle_touch_bar_customization_palette(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn set_animation_blocking_mode(&self, value: NsAnimationBlockingMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAnimation.frameRate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frameRate"))]
+    pub fn frame_rate(&self) -> f32 {
         match self.absent {}
     }
 }
 
-impl NsApplication {
-    /// `AppKit.NSApplication.displayWindowRunLoopOrdering`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "displayWindowRunLoopOrdering")
-    )]
-    pub fn display_window_run_loop_ordering(main: MainThread) -> isize {
-        main.never()
+impl NsAnimation {
+    /// Sets `AppKit.NSAnimation.frameRate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frameRate", set))]
+    pub fn set_frame_rate(&self, value: f32) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.resetCursorRectsRunLoopOrdering`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "resetCursorRectsRunLoopOrdering")
-    )]
-    pub fn reset_cursor_rects_run_loop_ordering(main: MainThread) -> isize {
-        main.never()
+    /// `AppKit.NSAnimation.animationCurve`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationCurve"))]
+    pub fn animation_curve(&self) -> NsAnimationCurve {
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.init()`.
+    /// Sets `AppKit.NSAnimation.animationCurve`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationCurve", set))]
+    pub fn set_animation_curve(&self, value: NsAnimationCurve) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAnimation.currentValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentValue"))]
+    pub fn current_value(&self) -> f32 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAnimation.progressMarks`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progressMarks"))]
+    pub fn progress_marks(&self) -> Vec<NsNumber> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSAnimation.progressMarks`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progressMarks", set))]
+    pub fn set_progress_marks(&self, value: &[&NsNumber]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAnimation.clearStart()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clearStart()"))]
+    pub fn clear_start(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAnimation.clearStop()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clearStop()"))]
+    pub fn clear_stop(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAnimation.runLoopModesForAnimating`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "runLoopModesForAnimating"))]
+    pub fn run_loop_modes_for_animating(&self) -> Option<Vec<RunLoopMode>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAnimation.progressMarkNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "progressMarkNotification")
+    )]
+    pub fn progress_mark_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+}
+
+impl NsAnimation {
+    /// `AppKit.NSAnimation.progressMarkUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "progressMarkUserInfoKey")
+    )]
+    pub fn progress_mark_user_info_key(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSAnimation.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsApplication {
-        main.never()
+    pub fn new(platform: Platform) -> NsAnimation {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsApplication> {
+    /// `AppKit.NSAnimation.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
-        main.never()
-    }
-}
-
-/// `AppKit.NSApplication.AboutPanelOptionKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSApplication.AboutPanelOptionKey")
-)]
-pub struct NsApplicationAboutPanelOptionKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsApplicationAboutPanelOptionKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsApplicationAboutPanelOptionKey {
-    /// `AppKit.NSApplication.AboutPanelOptionKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsApplicationAboutPanelOptionKey {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.AboutPanelOptionKey.credits`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "credits", main_actor)
-    )]
-    pub fn credits(main: MainThread) -> NsApplicationAboutPanelOptionKey {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.AboutPanelOptionKey.applicationName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "applicationName", main_actor)
-    )]
-    pub fn application_name(main: MainThread) -> NsApplicationAboutPanelOptionKey {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.AboutPanelOptionKey.applicationIcon`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "applicationIcon", main_actor)
-    )]
-    pub fn application_icon(main: MainThread) -> NsApplicationAboutPanelOptionKey {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.AboutPanelOptionKey.version`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "version", main_actor)
-    )]
-    pub fn version(main: MainThread) -> NsApplicationAboutPanelOptionKey {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.AboutPanelOptionKey.applicationVersion`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "applicationVersion", main_actor)
-    )]
-    pub fn application_version(main: MainThread) -> NsApplicationAboutPanelOptionKey {
-        main.never()
-    }
-}
-
-/// `AppKit.NSApplication.ActivationOptions`.
+/// `AppKit.NSAnimation.BlockingMode`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSApplication.ActivationOptions")
-)]
-pub struct NsApplicationActivationOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsApplicationActivationOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsApplicationActivationOptions {
-    /// `AppKit.NSApplication.ActivationOptions.activateAllWindows`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "activateAllWindows", main_actor)
-    )]
-    pub fn activate_all_windows(main: MainThread) -> NsApplicationActivationOptions {
-        main.never()
-    }
-}
-
-/// `AppKit.NSApplication.ActivationPolicy`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSApplication.ActivationPolicy")
+    rydshift_tool::apple(cases = "AppKit.NSAnimation.BlockingMode")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsApplicationActivationPolicy {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "regular"))]
-    Regular,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "accessory"))]
-    Accessory,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "prohibited"))]
-    Prohibited,
+pub enum NsAnimationBlockingMode {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "blocking"))]
+    Blocking,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "nonblocking"))]
+    Nonblocking,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "nonblockingThreaded"))]
+    NonblockingThreaded,
+}
+
+/// `AppKit.NSAnimationContext`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSAnimationContext"))]
+pub struct NsAnimationContext {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsAnimationContext {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsAnimationContext {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSAnimationContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsAnimationContext> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsAnimationContext) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
 }

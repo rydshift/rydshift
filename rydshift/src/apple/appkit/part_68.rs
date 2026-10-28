@@ -3,192 +3,209 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCell {
-    /// Sets `AppKit.NSCell.backgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundStyle", set))]
-    pub fn set_background_style(&self, value: NsViewBackgroundStyle) {
-        let _ = value;
+impl NsBitmapImageRep {
+    /// `AppKit.NSBitmapImageRep.colorAt(x:y:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "colorAt(x:y:)"))]
+    pub fn color_at(&self, x: isize, y: isize) -> Option<NsColor> {
+        let _ = (x, y);
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.interiorBackgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interiorBackgroundStyle"))]
-    pub fn interior_background_style(&self) -> NsViewBackgroundStyle {
+    /// `AppKit.NSBitmapImageRep.cgImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgImage"))]
+    pub fn cg_image(&self) -> Option<CgImage> {
         match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.colorSpace`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorSpace"))]
+    pub fn color_space(&self) -> NsColorSpace {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.converting(to:renderingIntent:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "converting(to:renderingIntent:)")
+    )]
+    pub fn converting(
+        &self,
+        target_space: &NsColorSpace,
+        rendering_intent: NsColorRenderingIntent,
+    ) -> Option<NsBitmapImageRep> {
+        let _ = (target_space, rendering_intent);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.retagging(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "retagging(with:)"))]
+    pub fn retagging(&self, new_space: &NsColorSpace) -> Option<NsBitmapImageRep> {
+        let _ = new_space;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.setProperty(_:withValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setProperty(_:withValue:)"))]
+    pub fn set_property(&self, property: &NsBitmapImageRepPropertyKey, value: Option<&NsObject>) {
+        let _ = (property, value);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBitmapImageRep.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsBitmapImageRep {
+        platform.never()
+    }
+
+    /// `AppKit.NSBitmapImageRep.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsBitmapImageRep> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSBitmapImageRep.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
 }
 
-/// `AppKit.NSCell.Attribute`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSCell.Attribute"))]
+/// `AppKit.NSBitmapImageRep.FileType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "AppKit.NSBitmapImageRep.FileType")
+)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsCellAttribute {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cellDisabled"))]
-    CellDisabled,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cellState"))]
-    CellState,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pushInCell"))]
-    PushInCell,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cellEditable"))]
-    CellEditable,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "changeGrayCell"))]
-    ChangeGrayCell,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cellHighlighted"))]
-    CellHighlighted,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cellLightsByContents"))]
-    CellLightsByContents,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cellLightsByGray"))]
-    CellLightsByGray,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "changeBackgroundCell"))]
-    ChangeBackgroundCell,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cellLightsByBackground"))]
-    CellLightsByBackground,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cellIsBordered"))]
-    CellIsBordered,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cellHasOverlappingImage"))]
-    CellHasOverlappingImage,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cellHasImageHorizontal"))]
-    CellHasImageHorizontal,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cellHasImageOnLeftOrBottom"))]
-    CellHasImageOnLeftOrBottom,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cellChangesContents"))]
-    CellChangesContents,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cellIsInsetButton"))]
-    CellIsInsetButton,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cellAllowsMixedState"))]
-    CellAllowsMixedState,
+pub enum NsBitmapImageRepFileType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "tiff"))]
+    Tiff,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bmp"))]
+    Bmp,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "gif"))]
+    Gif,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "jpeg"))]
+    Jpeg,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "png"))]
+    Png,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "jpeg2000"))]
+    Jpeg2000,
 }
 
-/// `AppKit.NSCell.CellType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSCell.CellType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsCellCellType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "nullCellType"))]
-    NullCellType,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "textCellType"))]
-    TextCellType,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "imageCellType"))]
-    ImageCellType,
-}
-
-/// `AppKit.NSCell.HitResult`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSCell.HitResult"))]
-pub struct NsCellHitResult {
+/// `AppKit.NSBitmapImageRep.Format`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSBitmapImageRep.Format")
+)]
+pub struct NsBitmapImageRepFormat {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsCellHitResult {
+impl Clone for NsBitmapImageRepFormat {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsCellHitResult {
-    /// `AppKit.NSCell.HitResult.contentArea`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "contentArea", main_actor)
-    )]
-    pub fn content_area(main: MainThread) -> NsCellHitResult {
-        main.never()
+impl NsBitmapImageRepFormat {
+    /// `AppKit.NSBitmapImageRep.Format.alphaFirst`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "alphaFirst"))]
+    pub fn alpha_first(platform: Platform) -> NsBitmapImageRepFormat {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.HitResult.editableTextArea`.
+    /// `AppKit.NSBitmapImageRep.Format.alphaNonpremultiplied`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "editableTextArea", main_actor)
+        rydshift_tool::apple(static_property = "alphaNonpremultiplied")
     )]
-    pub fn editable_text_area(main: MainThread) -> NsCellHitResult {
-        main.never()
+    pub fn alpha_nonpremultiplied(platform: Platform) -> NsBitmapImageRepFormat {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.HitResult.trackableArea`.
+    /// `AppKit.NSBitmapImageRep.Format.floatingPointSamples`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "trackableArea", main_actor)
+        rydshift_tool::apple(static_property = "floatingPointSamples")
     )]
-    pub fn trackable_area(main: MainThread) -> NsCellHitResult {
-        main.never()
+    pub fn floating_point_samples(platform: Platform) -> NsBitmapImageRepFormat {
+        platform.never()
+    }
+
+    /// `AppKit.NSBitmapImageRep.Format.sixteenBitLittleEndian`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "sixteenBitLittleEndian")
+    )]
+    pub fn sixteen_bit_little_endian(platform: Platform) -> NsBitmapImageRepFormat {
+        platform.never()
+    }
+
+    /// `AppKit.NSBitmapImageRep.Format.thirtyTwoBitLittleEndian`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "thirtyTwoBitLittleEndian")
+    )]
+    pub fn thirty_two_bit_little_endian(platform: Platform) -> NsBitmapImageRepFormat {
+        platform.never()
+    }
+
+    /// `AppKit.NSBitmapImageRep.Format.sixteenBitBigEndian`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "sixteenBitBigEndian")
+    )]
+    pub fn sixteen_bit_big_endian(platform: Platform) -> NsBitmapImageRepFormat {
+        platform.never()
+    }
+
+    /// `AppKit.NSBitmapImageRep.Format.thirtyTwoBitBigEndian`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "thirtyTwoBitBigEndian")
+    )]
+    pub fn thirty_two_bit_big_endian(platform: Platform) -> NsBitmapImageRepFormat {
+        platform.never()
     }
 }
 
-/// `AppKit.NSCell.StyleMask`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSCell.StyleMask"))]
-pub struct NsCellStyleMask {
+/// `AppKit.NSBitmapImageRep.LoadStatus`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "AppKit.NSBitmapImageRep.LoadStatus")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsBitmapImageRepLoadStatus {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unknownType"))]
+    UnknownType,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "readingHeader"))]
+    ReadingHeader,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "willNeedAllData"))]
+    WillNeedAllData,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "invalidData"))]
+    InvalidData,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unexpectedEOF"))]
+    UnexpectedEof,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "completed"))]
+    Completed,
+}
+
+/// `AppKit.NSBitmapImageRep.PropertyKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSBitmapImageRep.PropertyKey")
+)]
+pub struct NsBitmapImageRepPropertyKey {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsCellStyleMask {
+impl Clone for NsBitmapImageRepPropertyKey {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
-}
-
-impl NsCellStyleMask {
-    /// `AppKit.NSCell.StyleMask.contentsCellMask`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "contentsCellMask", main_actor)
-    )]
-    pub fn contents_cell_mask(main: MainThread) -> NsCellStyleMask {
-        main.never()
-    }
-
-    /// `AppKit.NSCell.StyleMask.pushInCellMask`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "pushInCellMask", main_actor)
-    )]
-    pub fn push_in_cell_mask(main: MainThread) -> NsCellStyleMask {
-        main.never()
-    }
-
-    /// `AppKit.NSCell.StyleMask.changeGrayCellMask`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "changeGrayCellMask", main_actor)
-    )]
-    pub fn change_gray_cell_mask(main: MainThread) -> NsCellStyleMask {
-        main.never()
-    }
-
-    /// `AppKit.NSCell.StyleMask.changeBackgroundCellMask`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "changeBackgroundCellMask", main_actor)
-    )]
-    pub fn change_background_cell_mask(main: MainThread) -> NsCellStyleMask {
-        main.never()
-    }
-}
-
-/// `AppKit.NSCharacterCollection`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSCharacterCollection"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsCharacterCollection {
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(case = "identityMappingCharacterCollection")
-    )]
-    IdentityMappingCharacterCollection,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "adobeCNS1CharacterCollection"))]
-    AdobeCns1CharacterCollection,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "adobeGB1CharacterCollection"))]
-    AdobeGb1CharacterCollection,
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(case = "adobeJapan1CharacterCollection")
-    )]
-    AdobeJapan1CharacterCollection,
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(case = "adobeJapan2CharacterCollection")
-    )]
-    AdobeJapan2CharacterCollection,
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(case = "adobeKorea1CharacterCollection")
-    )]
-    AdobeKorea1CharacterCollection,
 }

@@ -3,197 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsParagraphStyle {
-    /// `AppKit.NSParagraphStyle.baseWritingDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection"))]
-    pub fn base_writing_direction(&self) -> NsWritingDirection {
+impl NsLayoutManager {
+    /// `AppKit.NSLayoutManager.typesetterBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typesetterBehavior"))]
+    pub fn typesetter_behavior(&self) -> NsLayoutManagerTypesetterBehavior {
         match self.absent {}
     }
 
-    /// `AppKit.NSParagraphStyle.lineHeightMultiple`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineHeightMultiple"))]
-    pub fn line_height_multiple(&self) -> f64 {
+    /// Sets `AppKit.NSLayoutManager.typesetterBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typesetterBehavior", set))]
+    pub fn set_typesetter_behavior(&self, value: NsLayoutManagerTypesetterBehavior) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSParagraphStyle.paragraphSpacingBefore`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphSpacingBefore"))]
-    pub fn paragraph_spacing_before(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSParagraphStyle.hyphenationFactor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hyphenationFactor"))]
-    pub fn hyphenation_factor(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSParagraphStyle.usesDefaultHyphenation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesDefaultHyphenation"))]
-    pub fn uses_default_hyphenation(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSParagraphStyle.tabStops`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabStops"))]
-    pub fn tab_stops(&self) -> Vec<NsTextTab> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSParagraphStyle.defaultTabInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultTabInterval"))]
-    pub fn default_tab_interval(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSParagraphStyle.textLists`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLists"))]
-    pub fn text_lists(&self) -> Vec<NsTextList> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSParagraphStyle.allowsDefaultTighteningForTruncation`.
+    /// `AppKit.NSLayoutManager.invalidateDisplay(forCharacterRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsDefaultTighteningForTruncation")
+        rydshift_tool::apple(method = "invalidateDisplay(forCharacterRange:)")
     )]
-    pub fn allows_default_tightening_for_truncation(&self) -> bool {
+    pub fn invalidate_display_for_character_range(&self, char_range: NsRange) {
+        let _ = char_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSParagraphStyle.lineBreakStrategy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakStrategy"))]
-    pub fn line_break_strategy(&self) -> NsParagraphStyleLineBreakStrategy {
-        match self.absent {}
-    }
-}
-
-impl NsParagraphStyle {
-    /// `AppKit.NSParagraphStyle.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsParagraphStyle> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSParagraphStyle.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
-    pub fn alignment(&self) -> NsTextAlignment {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSParagraphStyle.tighteningFactorForTruncation`.
+    /// `AppKit.NSLayoutManager.invalidateDisplay(forGlyphRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "tighteningFactorForTruncation")
+        rydshift_tool::apple(method = "invalidateDisplay(forGlyphRange:)")
     )]
-    pub fn tightening_factor_for_truncation(&self) -> f32 {
+    pub fn invalidate_display_for_glyph_range(&self, glyph_range: NsRange) {
+        let _ = glyph_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSParagraphStyle.textBlocks`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textBlocks"))]
-    pub fn text_blocks(&self) -> Vec<NsTextBlock> {
+    /// `AppKit.NSLayoutManager.processEditing(for:edited:range:changeInLength:invalidatedRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "processEditing(for:edited:range:changeInLength:invalidatedRange:)"
+        )
+    )]
+    pub fn process_editing(
+        &self,
+        text_storage: &NsTextStorage,
+        edit_mask: &NsTextStorageEditActions,
+        new_char_range: NsRange,
+        delta: isize,
+        invalidated_char_range: NsRange,
+    ) {
+        let _ = (
+            text_storage,
+            edit_mask,
+            new_char_range,
+            delta,
+            invalidated_char_range,
+        );
         match self.absent {}
     }
 
-    /// `AppKit.NSParagraphStyle.headerLevel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerLevel"))]
-    pub fn header_level(&self) -> isize {
+    /// `AppKit.NSLayoutManager.ensureGlyphs(forCharacterRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "ensureGlyphs(forCharacterRange:)")
+    )]
+    pub fn ensure_glyphs_for_character_range(&self, char_range: NsRange) {
+        let _ = char_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSParagraphStyle.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsParagraphStyle {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSParagraphStyle.LineBreakStrategy`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSParagraphStyle.LineBreakStrategy")
-)]
-pub struct NsParagraphStyleLineBreakStrategy {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsParagraphStyleLineBreakStrategy {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSLayoutManager.ensureGlyphs(forGlyphRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "ensureGlyphs(forGlyphRange:)")
+    )]
+    pub fn ensure_glyphs_for_glyph_range(&self, glyph_range: NsRange) {
+        let _ = glyph_range;
         match self.absent {}
     }
-}
 
-impl NsParagraphStyleLineBreakStrategy {
-    /// `AppKit.NSParagraphStyle.LineBreakStrategy.pushOut`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pushOut"))]
-    pub fn push_out(platform: Platform) -> NsParagraphStyleLineBreakStrategy {
-        platform.never()
+    /// `AppKit.NSLayoutManager.ensureLayout(forCharacterRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "ensureLayout(forCharacterRange:)")
+    )]
+    pub fn ensure_layout_for_character_range(&self, char_range: NsRange) {
+        let _ = char_range;
+        match self.absent {}
     }
 
-    /// `AppKit.NSParagraphStyle.LineBreakStrategy.hangulWordPriority`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hangulWordPriority"))]
-    pub fn hangul_word_priority(platform: Platform) -> NsParagraphStyleLineBreakStrategy {
-        platform.never()
+    /// `AppKit.NSLayoutManager.ensureLayout(forGlyphRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "ensureLayout(forGlyphRange:)")
+    )]
+    pub fn ensure_layout_for_glyph_range(&self, glyph_range: NsRange) {
+        let _ = glyph_range;
+        match self.absent {}
     }
 
-    /// `AppKit.NSParagraphStyle.LineBreakStrategy.standard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "standard"))]
-    pub fn standard(platform: Platform) -> NsParagraphStyleLineBreakStrategy {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSParagraphStyle.TextTabType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSParagraphStyle.TextTabType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsParagraphStyleTextTabType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leftTabStopType"))]
-    LeftTabStopType,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "rightTabStopType"))]
-    RightTabStopType,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "centerTabStopType"))]
-    CenterTabStopType,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "decimalTabStopType"))]
-    DecimalTabStopType,
-}
-
-/// `AppKit.NSPasteboard`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSPasteboard"))]
-pub struct NsPasteboard {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsPasteboard {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSLayoutManager.ensureLayout(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ensureLayout(for:)"))]
+    pub fn ensure_layout_for(&self, container: &NsTextContainer) {
+        let _ = container;
         match self.absent {}
     }
 }
 
-impl NsPasteboard {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsLayoutManager {
+    /// `AppKit.NSLayoutManager.ensureLayout(forBoundingRect:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "ensureLayout(forBoundingRect:in:)")
+    )]
+    pub fn ensure_layout_for_bounding_rect_in(&self, bounds: CgRect, container: &NsTextContainer) {
+        let _ = (bounds, container);
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPasteboard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsPasteboard> {
-        let _ = object;
-        None
+    /// `AppKit.NSLayoutManager.numberOfGlyphs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfGlyphs"))]
+    pub fn number_of_glyphs(&self) -> isize {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsPasteboard) -> bool {
-        let _ = other;
+    /// `AppKit.NSLayoutManager.cgGlyph(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cgGlyph(at:)"))]
+    pub fn cg_glyph(&self, glyph_index: isize) -> u16 {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.isValidGlyphIndex(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isValidGlyphIndex(_:)"))]
+    pub fn is_valid_glyph_index(&self, glyph_index: isize) -> bool {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.propertyForGlyph(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "propertyForGlyph(at:)"))]
+    pub fn property_for_glyph(&self, glyph_index: isize) -> NsLayoutManagerGlyphProperty {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.characterIndexForGlyph(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterIndexForGlyph(at:)"))]
+    pub fn character_index_for_glyph(&self, glyph_index: isize) -> isize {
+        let _ = glyph_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.glyphIndexForCharacter(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "glyphIndexForCharacter(at:)"))]
+    pub fn glyph_index_for_character(&self, char_index: isize) -> isize {
+        let _ = char_index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.setTextContainer(_:forGlyphRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setTextContainer(_:forGlyphRange:)")
+    )]
+    pub fn set_text_container(&self, container: &NsTextContainer, glyph_range: NsRange) {
+        let _ = (container, glyph_range);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.setLineFragmentRect(_:forGlyphRange:usedRect:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setLineFragmentRect(_:forGlyphRange:usedRect:)")
+    )]
+    pub fn set_line_fragment_rect(
+        &self,
+        fragment_rect: CgRect,
+        glyph_range: NsRange,
+        used_rect: CgRect,
+    ) {
+        let _ = (fragment_rect, glyph_range, used_rect);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.setExtraLineFragmentRect(_:usedRect:textContainer:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setExtraLineFragmentRect(_:usedRect:textContainer:)")
+    )]
+    pub fn set_extra_line_fragment_rect(
+        &self,
+        fragment_rect: CgRect,
+        used_rect: CgRect,
+        container: &NsTextContainer,
+    ) {
+        let _ = (fragment_rect, used_rect, container);
         match self.absent {}
     }
 }

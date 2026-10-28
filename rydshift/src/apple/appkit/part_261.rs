@@ -3,204 +3,199 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsScrubberLayout {
-    /// `AppKit.NSScrubberLayout.scrubber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrubber"))]
-    pub fn scrubber(&self) -> Option<NsScrubber> {
+impl NsPanel {
+    /// `AppKit.NSPanel.isFloatingPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFloatingPanel"))]
+    pub fn is_floating_panel(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubberLayout.visibleRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibleRect"))]
-    pub fn visible_rect(&self) -> CgRect {
+    /// Sets `AppKit.NSPanel.isFloatingPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFloatingPanel", set))]
+    pub fn set_is_floating_panel(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubberLayout.init()`.
+    /// `AppKit.NSPanel.becomesKeyOnlyIfNeeded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "becomesKeyOnlyIfNeeded"))]
+    pub fn becomes_key_only_if_needed(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPanel.becomesKeyOnlyIfNeeded`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "becomesKeyOnlyIfNeeded", set)
+    )]
+    pub fn set_becomes_key_only_if_needed(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPanel.worksWhenModal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "worksWhenModal"))]
+    pub fn works_when_modal(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPanel.worksWhenModal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "worksWhenModal", set))]
+    pub fn set_works_when_modal(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPanel.init(contentRect:styleMask:backing:defer:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:)")
+    )]
+    pub fn with_content_rect_style_mask_backing_defer(
+        main: MainThread,
+        content_rect: CgRect,
+        style: &NsWindowStyleMask,
+        backing_store_type: NsWindowBackingStoreType,
+        flag: bool,
+    ) -> NsPanel {
+        let _ = (content_rect, style, backing_store_type, flag);
+        main.never()
+    }
+
+    /// `AppKit.NSPanel.init(contentRect:styleMask:backing:defer:screen:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:screen:)")
+    )]
+    pub fn with_content_rect_style_mask_backing_defer_screen(
+        main: MainThread,
+        content_rect: CgRect,
+        style: &NsWindowStyleMask,
+        backing_store_type: NsWindowBackingStoreType,
+        flag: bool,
+        screen: Option<&NsScreen>,
+    ) -> NsPanel {
+        let _ = (content_rect, style, backing_store_type, flag, screen);
+        main.never()
+    }
+
+    /// `AppKit.NSPanel.init(contentViewController:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentViewController:)"))]
+    pub fn with_content_view_controller(
+        main: MainThread,
+        content_view_controller: &NsViewController,
+    ) -> NsPanel {
+        let _ = content_view_controller;
+        main.never()
+    }
+
+    /// `AppKit.NSPanel.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsScrubberLayout {
+    pub fn new(main: MainThread) -> NsPanel {
         main.never()
-    }
-
-    /// `AppKit.NSScrubberLayout.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsScrubberLayout {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSScrubberLayout.invalidateLayout()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateLayout()"))]
-    pub fn invalidate_layout(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubberLayout.prepare()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare()"))]
-    pub fn prepare(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubberLayout.scrubberContentSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrubberContentSize"))]
-    pub fn scrubber_content_size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubberLayout.layoutAttributesForItem(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "layoutAttributesForItem(at:)")
-    )]
-    pub fn layout_attributes_for_item(&self, index: isize) -> Option<NsScrubberLayoutAttributes> {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubberLayout.shouldInvalidateLayoutForSelectionChange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "shouldInvalidateLayoutForSelectionChange")
-    )]
-    pub fn should_invalidate_layout_for_selection_change(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubberLayout.shouldInvalidateLayoutForHighlightChange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "shouldInvalidateLayoutForHighlightChange")
-    )]
-    pub fn should_invalidate_layout_for_highlight_change(&self) -> bool {
-        match self.absent {}
     }
 }
 
-impl NsScrubberLayout {
-    /// `AppKit.NSScrubberLayout.shouldInvalidateLayoutForChange(fromVisibleRect:toVisibleRect:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "shouldInvalidateLayoutForChange(fromVisibleRect:toVisibleRect:)"
-        )
-    )]
-    pub fn should_invalidate_layout_for_change(
-        &self,
-        from_visible_rect: CgRect,
-        to_visible_rect: CgRect,
-    ) -> bool {
-        let _ = (from_visible_rect, to_visible_rect);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubberLayout.automaticallyMirrorsInRightToLeftLayout`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyMirrorsInRightToLeftLayout")
-    )]
-    pub fn automatically_mirrors_in_right_to_left_layout(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSScrubberLayoutAttributes`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSScrubberLayoutAttributes")
-)]
-pub struct NsScrubberLayoutAttributes {
+/// `AppKit.NSParagraphStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSParagraphStyle"))]
+pub struct NsParagraphStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsScrubberLayoutAttributes {
+impl Clone for NsParagraphStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsScrubberLayoutAttributes {
+impl NsParagraphStyle {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSScrubberLayoutAttributes`.
+    /// The value, where `object` is a `AppKit.NSParagraphStyle`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsScrubberLayoutAttributes> {
+    pub fn downcast(object: &NsObject) -> Option<NsParagraphStyle> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsScrubberLayoutAttributes) -> bool {
+    pub fn identical(&self, other: &NsParagraphStyle) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsScrubberLayoutAttributes {
-    /// `AppKit.NSScrubberLayoutAttributes.itemIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemIndex"))]
-    pub fn item_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrubberLayoutAttributes.itemIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemIndex", set))]
-    pub fn set_item_index(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubberLayoutAttributes.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
-    pub fn frame(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrubberLayoutAttributes.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame", set))]
-    pub fn set_frame(&self, value: CgRect) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubberLayoutAttributes.alpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha"))]
-    pub fn alpha(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrubberLayoutAttributes.alpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha", set))]
-    pub fn set_alpha(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubberLayoutAttributes.init(forItemAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forItemAt:)"))]
-    pub fn with_for_item_at(platform: Platform, index: isize) -> NsScrubberLayoutAttributes {
-        let _ = index;
+impl NsParagraphStyle {
+    /// `AppKit.NSParagraphStyle.default`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
+    pub fn default(platform: Platform) -> NsParagraphStyle {
         platform.never()
     }
 
-    /// `AppKit.NSScrubberLayoutAttributes.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsScrubberLayoutAttributes {
+    /// `AppKit.NSParagraphStyle.defaultWritingDirection(forLanguage:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "defaultWritingDirection(forLanguage:)")
+    )]
+    pub fn default_writing_direction(
+        platform: Platform,
+        language_name: Option<&str>,
+    ) -> NsWritingDirection {
+        let _ = language_name;
         platform.never()
     }
-}
 
-/// `AppKit.NSScrubber.Mode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSScrubber.Mode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsScrubberMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fixed"))]
-    Fixed,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "free"))]
-    Free,
+    /// `AppKit.NSParagraphStyle.lineSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineSpacing"))]
+    pub fn line_spacing(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSParagraphStyle.paragraphSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphSpacing"))]
+    pub fn paragraph_spacing(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSParagraphStyle.headIndent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headIndent"))]
+    pub fn head_indent(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSParagraphStyle.tailIndent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tailIndent"))]
+    pub fn tail_indent(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSParagraphStyle.firstLineHeadIndent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstLineHeadIndent"))]
+    pub fn first_line_head_indent(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSParagraphStyle.minimumLineHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumLineHeight"))]
+    pub fn minimum_line_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSParagraphStyle.maximumLineHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumLineHeight"))]
+    pub fn maximum_line_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSParagraphStyle.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode"))]
+    pub fn line_break_mode(&self) -> NsLineBreakMode {
+        match self.absent {}
+    }
 }

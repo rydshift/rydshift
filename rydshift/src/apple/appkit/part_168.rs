@@ -3,186 +3,203 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsImage {
-    /// `AppKit.NSImage.touchBarEnterFullScreenTemplateName`.
+impl NsFont {
+    /// `AppKit.NSFont.monospacedSystemFont(ofSize:weight:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarEnterFullScreenTemplateName")
+        rydshift_tool::apple(static_method = "monospacedSystemFont(ofSize:weight:)")
     )]
-    pub fn touch_bar_enter_full_screen_template_name(platform: Platform) -> String {
+    pub fn monospaced_system_font(
+        platform: Platform,
+        font_size: f64,
+        weight: &NsFontWeight,
+    ) -> NsFont {
+        let _ = (font_size, weight);
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarExitFullScreenTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarExitFullScreenTemplateName")
-    )]
-    pub fn touch_bar_exit_full_screen_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFont.withSize(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withSize(_:)"))]
+    pub fn with_size(&self, font_size: f64) -> NsFont {
+        let _ = font_size;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.systemFontSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemFontSize"))]
+    pub fn system_font_size(platform: Platform) -> f64 {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarFastForwardTemplateName`.
+    /// `AppKit.NSFont.smallSystemFontSize`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarFastForwardTemplateName")
+        rydshift_tool::apple(static_property = "smallSystemFontSize")
     )]
-    pub fn touch_bar_fast_forward_template_name(platform: Platform) -> String {
+    pub fn small_system_font_size(platform: Platform) -> f64 {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarFolderCopyToTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarFolderCopyToTemplateName")
-    )]
-    pub fn touch_bar_folder_copy_to_template_name(platform: Platform) -> String {
+    /// `AppKit.NSFont.labelFontSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "labelFontSize"))]
+    pub fn label_font_size(platform: Platform) -> f64 {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarFolderMoveToTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarFolderMoveToTemplateName")
-    )]
-    pub fn touch_bar_folder_move_to_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSFont.fontName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fontName"))]
+    pub fn font_name(&self) -> String {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarFolderTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarFolderTemplateName")
-    )]
-    pub fn touch_bar_folder_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSFont.pointSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pointSize"))]
+    pub fn point_size(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarGetInfoTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarGetInfoTemplateName")
-    )]
-    pub fn touch_bar_get_info_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSFont.familyName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "familyName"))]
+    pub fn family_name(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarGoBackTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarGoBackTemplateName")
-    )]
-    pub fn touch_bar_go_back_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSFont.displayName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayName"))]
+    pub fn display_name(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarGoDownTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarGoDownTemplateName")
-    )]
-    pub fn touch_bar_go_down_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.touchBarGoForwardTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarGoForwardTemplateName")
-    )]
-    pub fn touch_bar_go_forward_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSFont.fontDescriptor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fontDescriptor"))]
+    pub fn font_descriptor(&self) -> NsFontDescriptor {
+        match self.absent {}
     }
 }
 
-impl NsImage {
-    /// `AppKit.NSImage.touchBarGoUpTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarGoUpTemplateName")
-    )]
-    pub fn touch_bar_go_up_template_name(platform: Platform) -> String {
-        platform.never()
+impl NsFont {
+    /// `AppKit.NSFont.textTransform`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textTransform"))]
+    pub fn text_transform(&self) -> AffineTransform {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarHistoryTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarHistoryTemplateName")
-    )]
-    pub fn touch_bar_history_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSFont.numberOfGlyphs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfGlyphs"))]
+    pub fn number_of_glyphs(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarIconViewTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarIconViewTemplateName")
-    )]
-    pub fn touch_bar_icon_view_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSFont.coveredCharacterSet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "coveredCharacterSet"))]
+    pub fn covered_character_set(&self) -> CharacterSet {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarListViewTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarListViewTemplateName")
-    )]
-    pub fn touch_bar_list_view_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSFont.boundingRectForFont`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boundingRectForFont"))]
+    pub fn bounding_rect_for_font(&self) -> CgRect {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarMailTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarMailTemplateName")
-    )]
-    pub fn touch_bar_mail_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSFont.maximumAdvancement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumAdvancement"))]
+    pub fn maximum_advancement(&self) -> CgSize {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarNewFolderTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarNewFolderTemplateName")
-    )]
-    pub fn touch_bar_new_folder_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSFont.ascender`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ascender"))]
+    pub fn ascender(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarNewMessageTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarNewMessageTemplateName")
-    )]
-    pub fn touch_bar_new_message_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSFont.descender`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "descender"))]
+    pub fn descender(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarOpenInBrowserTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarOpenInBrowserTemplateName")
-    )]
-    pub fn touch_bar_open_in_browser_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSFont.leading`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leading"))]
+    pub fn leading(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarPauseTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarPauseTemplateName")
-    )]
-    pub fn touch_bar_pause_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSFont.underlinePosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "underlinePosition"))]
+    pub fn underline_position(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.touchBarPlayPauseTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarPlayPauseTemplateName")
-    )]
-    pub fn touch_bar_play_pause_template_name(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSFont.underlineThickness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "underlineThickness"))]
+    pub fn underline_thickness(&self) -> f64 {
+        match self.absent {}
+    }
+}
+
+impl NsFont {
+    /// `AppKit.NSFont.italicAngle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "italicAngle"))]
+    pub fn italic_angle(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.capHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capHeight"))]
+    pub fn cap_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.xHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "xHeight"))]
+    pub fn x_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.isFixedPitch`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFixedPitch"))]
+    pub fn is_fixed_pitch(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.boundingRect(forCGGlyph:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "boundingRect(forCGGlyph:)"))]
+    pub fn bounding_rect(&self, glyph: u16) -> CgRect {
+        let _ = glyph;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.advancement(forCGGlyph:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "advancement(forCGGlyph:)"))]
+    pub fn advancement(&self, glyph: u16) -> CgSize {
+        let _ = glyph;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.set()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set()"))]
+    pub fn set(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.set(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(in:)"))]
+    pub fn set_in(&self, graphics_context: &NsGraphicsContext) {
+        let _ = graphics_context;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.vertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "vertical"))]
+    pub fn vertical(&self) -> NsFont {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFont.isVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVertical"))]
+    pub fn is_vertical(&self) -> bool {
+        match self.absent {}
     }
 }

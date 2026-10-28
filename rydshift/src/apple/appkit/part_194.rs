@@ -3,165 +3,255 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMenu {
-    /// `AppKit.NSMenu.init(title:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(title:)"))]
-    pub fn with_title(platform: Platform, title: &str) -> NsMenu {
-        let _ = title;
+impl NsImage {
+    /// `AppKit.NSImage.init(byReferencingFile:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(byReferencingFile:)"))]
+    pub fn with_by_referencing_file(platform: Platform, file_name: &str) -> Option<NsImage> {
+        let _ = file_name;
         platform.never()
     }
 
-    /// `AppKit.NSMenu.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> NsMenu {
-        let _ = coder;
+    /// `AppKit.NSImage.init(byReferencing:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(byReferencing:)"))]
+    pub fn with_by_referencing(platform: Platform, url: &Url) -> NsImage {
+        let _ = url;
         platform.never()
     }
 
-    /// `AppKit.NSMenu.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
+    /// `AppKit.NSImage.init(pasteboard:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pasteboard:)"))]
+    pub fn with_pasteboard(platform: Platform, pasteboard: &NsPasteboard) -> Option<NsImage> {
+        let _ = pasteboard;
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.init(dataIgnoringOrientation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(dataIgnoringOrientation:)")
+    )]
+    pub fn with_data_ignoring_orientation(platform: Platform, data: &[u8]) -> Option<NsImage> {
+        let _ = data;
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.size`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size"))]
+    pub fn size(&self) -> CgSize {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMenu.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: &str) {
+    /// Sets `AppKit.NSImage.size`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size", set))]
+    pub fn set_size(&self, value: CgSize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.popUpContextMenu(_:with:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "popUpContextMenu(_:with:for:)")
-    )]
-    pub fn pop_up_context_menu_with_for(
-        platform: Platform,
-        menu: &NsMenu,
-        event: &NsEvent,
-        view: &NsView,
-    ) {
-        let _ = (menu, event, view);
-        platform.never()
-    }
-
-    /// `AppKit.NSMenu.popUpContextMenu(_:with:for:with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "popUpContextMenu(_:with:for:with:)")
-    )]
-    pub fn pop_up_context_menu_with_for_with(
-        platform: Platform,
-        menu: &NsMenu,
-        event: &NsEvent,
-        view: &NsView,
-        font: Option<&NsFont>,
-    ) {
-        let _ = (menu, event, view, font);
-        platform.never()
-    }
-
-    /// `AppKit.NSMenu.popUp(positioning:at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "popUp(positioning:at:in:)"))]
-    pub fn pop_up(
-        &self,
-        item: Option<&NsMenuItem>,
-        location: CgPoint,
-        view: Option<&NsView>,
-    ) -> bool {
-        let _ = (item, location, view);
+    /// `AppKit.NSImage.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> NsColor {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.setMenuBarVisible(_:)`.
+    /// Sets `AppKit.NSImage.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: &NsColor) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.usesEPSOnResolutionMismatch`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "setMenuBarVisible(_:)")
+        rydshift_tool::apple(property = "usesEPSOnResolutionMismatch")
     )]
-    pub fn set_menu_bar_visible(platform: Platform, visible: bool) {
-        let _ = visible;
-        platform.never()
+    pub fn uses_eps_on_resolution_mismatch(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSMenu.menuBarVisible()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "menuBarVisible()"))]
-    pub fn menu_bar_visible(platform: Platform) -> bool {
-        platform.never()
-    }
-
-    /// `AppKit.NSMenu.supermenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supermenu"))]
-    pub fn supermenu(&self) -> Option<NsMenu> {
+    /// Sets `AppKit.NSImage.usesEPSOnResolutionMismatch`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "usesEPSOnResolutionMismatch", set)
+    )]
+    pub fn set_uses_eps_on_resolution_mismatch(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsMenu {
-    /// Sets `AppKit.NSMenu.supermenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supermenu", set))]
-    pub fn set_supermenu(&self, value: Option<&NsMenu>) {
+impl NsImage {
+    /// `AppKit.NSImage.prefersColorMatch`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersColorMatch"))]
+    pub fn prefers_color_match(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSImage.prefersColorMatch`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersColorMatch", set))]
+    pub fn set_prefers_color_match(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.insertItem(_:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertItem(_:at:)"))]
-    pub fn insert_item(&self, new_item: &NsMenuItem, index: isize) {
-        let _ = (new_item, index);
+    /// `AppKit.NSImage.matchesOnMultipleResolution`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "matchesOnMultipleResolution")
+    )]
+    pub fn matches_on_multiple_resolution(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.addItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addItem(_:)"))]
-    pub fn add_item(&self, new_item: &NsMenuItem) {
-        let _ = new_item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.removeItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItem(at:)"))]
-    pub fn remove_item_at(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.removeItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItem(_:)"))]
-    pub fn remove_item(&self, item: &NsMenuItem) {
-        let _ = item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.setSubmenu(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSubmenu(_:for:)"))]
-    pub fn set_submenu(&self, menu: Option<&NsMenu>, item: &NsMenuItem) {
-        let _ = (menu, item);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.removeAllItems()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllItems()"))]
-    pub fn remove_all_items(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.items`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items"))]
-    pub fn items(&self) -> Vec<NsMenuItem> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenu.items`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items", set))]
-    pub fn set_items(&self, value: &[&NsMenuItem]) {
+    /// Sets `AppKit.NSImage.matchesOnMultipleResolution`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "matchesOnMultipleResolution", set)
+    )]
+    pub fn set_matches_on_multiple_resolution(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.numberOfItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
-    pub fn number_of_items(&self) -> isize {
+    /// `AppKit.NSImage.matchesOnlyOnBestFittingAxis`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "matchesOnlyOnBestFittingAxis")
+    )]
+    pub fn matches_only_on_best_fitting_axis(&self) -> bool {
         match self.absent {}
+    }
+
+    /// Sets `AppKit.NSImage.matchesOnlyOnBestFittingAxis`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "matchesOnlyOnBestFittingAxis", set)
+    )]
+    pub fn set_matches_only_on_best_fitting_axis(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.draw(at:from:operation:fraction:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "draw(at:from:operation:fraction:)")
+    )]
+    pub fn draw_at_from_operation_fraction(
+        &self,
+        point: CgPoint,
+        from_rect: CgRect,
+        op: NsCompositingOperation,
+        delta: f64,
+    ) {
+        let _ = (point, from_rect, op, delta);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.draw(in:from:operation:fraction:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "draw(in:from:operation:fraction:)")
+    )]
+    pub fn draw_in_from_operation_fraction(
+        &self,
+        rect: CgRect,
+        from_rect: CgRect,
+        op: NsCompositingOperation,
+        delta: f64,
+    ) {
+        let _ = (rect, from_rect, op, delta);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.drawRepresentation(_:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawRepresentation(_:in:)"))]
+    pub fn draw_representation(&self, image_rep: &NsImageRep, rect: CgRect) -> bool {
+        let _ = (image_rep, rect);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.draw(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(in:)"))]
+    pub fn draw_in(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+}
+
+impl NsImage {
+    /// `AppKit.NSImage.recache()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "recache()"))]
+    pub fn recache(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.tiffRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tiffRepresentation"))]
+    pub fn tiff_representation(&self) -> Option<Vec<u8>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.tiffRepresentation(using:factor:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tiffRepresentation(using:factor:)")
+    )]
+    pub fn tiff_representation_using_factor(
+        &self,
+        comp: NsBitmapImageRepTiffCompression,
+        factor: f32,
+    ) -> Option<Vec<u8>> {
+        let _ = (comp, factor);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.representations`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representations"))]
+    pub fn representations(&self) -> Vec<NsImageRep> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.addRepresentations(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRepresentations(_:)"))]
+    pub fn add_representations(&self, image_reps: &[&NsImageRep]) {
+        let _ = image_reps;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.addRepresentation(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRepresentation(_:)"))]
+    pub fn add_representation(&self, image_rep: &NsImageRep) {
+        let _ = image_rep;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.removeRepresentation(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeRepresentation(_:)"))]
+    pub fn remove_representation(&self, image_rep: &NsImageRep) {
+        let _ = image_rep;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.isValid`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isValid"))]
+    pub fn is_valid(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.imageTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imageTypes"))]
+    pub fn image_types(platform: Platform) -> Vec<String> {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.imageUnfilteredTypes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "imageUnfilteredTypes")
+    )]
+    pub fn image_unfiltered_types(platform: Platform) -> Vec<String> {
+        platform.never()
     }
 }

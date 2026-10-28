@@ -3,215 +3,161 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsFontDescriptorAttributeName {
-    /// `AppKit.NSFontDescriptor.AttributeName.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsFontDescriptorAttributeName {
-        let _ = raw_value;
-        platform.never()
+impl NsDatePicker {
+    /// `AppKit.NSDatePicker.presentsCalendarOverlay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentsCalendarOverlay"))]
+    pub fn presents_calendar_overlay(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.AttributeName.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontDescriptorAttributeName {
-        let _ = raw_value;
-        platform.never()
+    /// Sets `AppKit.NSDatePicker.presentsCalendarOverlay`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "presentsCalendarOverlay", set)
+    )]
+    pub fn set_presents_calendar_overlay(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.AttributeName.family`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "family"))]
-    pub fn family(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
+    /// `AppKit.NSDatePicker.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsDatePicker {
+        let _ = frame_rect;
+        main.never()
     }
 
-    /// `AppKit.NSFontDescriptor.AttributeName.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
+    /// `AppKit.NSDatePicker.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsDatePicker> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `AppKit.NSFontDescriptor.AttributeName.face`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "face"))]
-    pub fn face(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.AttributeName.size`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "size"))]
-    pub fn size(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.AttributeName.visibleName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "visibleName"))]
-    pub fn visible_name(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.AttributeName.matrix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "matrix"))]
-    pub fn matrix(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.AttributeName.variation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "variation"))]
-    pub fn variation(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.AttributeName.characterSet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "characterSet"))]
-    pub fn character_set(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
+    /// `AppKit.NSDatePicker.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsDatePicker {
+        main.never()
     }
 }
 
-impl NsFontDescriptorAttributeName {
-    /// `AppKit.NSFontDescriptor.AttributeName.cascadeList`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cascadeList"))]
-    pub fn cascade_list(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.AttributeName.traits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "traits"))]
-    pub fn traits(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.AttributeName.fixedAdvance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fixedAdvance"))]
-    pub fn fixed_advance(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.AttributeName.featureSettings`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "featureSettings"))]
-    pub fn feature_settings(platform: Platform) -> NsFontDescriptorAttributeName {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSFontDescriptor.FeatureKey`.
+/// `AppKit.NSDatePickerCell`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSFontDescriptor.FeatureKey")
+    rydshift_tool::apple(class = "AppKit.NSDatePickerCell", main_actor)
 )]
-pub struct NsFontDescriptorFeatureKey {
+pub struct NsDatePickerCell {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsFontDescriptorFeatureKey {
+impl Clone for NsDatePickerCell {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsFontDescriptorFeatureKey {
-    /// `AppKit.NSFontDescriptor.FeatureKey.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsFontDescriptorFeatureKey {
-        let _ = raw_value;
-        platform.never()
+impl NsDatePickerCell {
+    /// The value as a `AppKit.NSActionCell`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_action_cell(&self) -> NsActionCell {
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.FeatureKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontDescriptorFeatureKey {
-        let _ = raw_value;
-        platform.never()
+    /// The value as a `AppKit.NSCell`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_cell(&self) -> NsCell {
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.FeatureKey.typeIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeIdentifier"))]
-    pub fn type_identifier(platform: Platform) -> NsFontDescriptorFeatureKey {
-        platform.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.FeatureKey.selectorIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectorIdentifier"))]
-    pub fn selector_identifier(platform: Platform) -> NsFontDescriptorFeatureKey {
-        platform.never()
+    /// The value, where `object` is a `AppKit.NSDatePickerCell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsDatePickerCell> {
+        let _ = object;
+        None
     }
-}
 
-/// `AppKit.NSFontDescriptor.SymbolicTraits`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSFontDescriptor.SymbolicTraits")
-)]
-pub struct NsFontDescriptorSymbolicTraits {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsFontDescriptorSymbolicTraits {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsDatePickerCell) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl NsFontDescriptorSymbolicTraits {
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: u32) -> NsFontDescriptorSymbolicTraits {
-        let _ = raw_value;
-        platform.never()
+impl NsDatePickerCell {
+    /// `AppKit.NSDatePickerCell.init(textCell:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
+    pub fn with_text_cell(main: MainThread, string: &str) -> NsDatePickerCell {
+        let _ = string;
+        main.never()
     }
 
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.italic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "italic"))]
-    pub fn italic(platform: Platform) -> NsFontDescriptorSymbolicTraits {
-        platform.never()
+    /// `AppKit.NSDatePickerCell.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsDatePickerCell {
+        let _ = coder;
+        main.never()
     }
 
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.bold`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bold"))]
-    pub fn bold(platform: Platform) -> NsFontDescriptorSymbolicTraits {
-        platform.never()
+    /// `AppKit.NSDatePickerCell.datePickerStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerStyle"))]
+    pub fn date_picker_style(&self) -> NsDatePickerStyle {
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.expanded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "expanded"))]
-    pub fn expanded(platform: Platform) -> NsFontDescriptorSymbolicTraits {
-        platform.never()
+    /// Sets `AppKit.NSDatePickerCell.datePickerStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "datePickerStyle", set))]
+    pub fn set_date_picker_style(&self, value: NsDatePickerStyle) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.condensed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "condensed"))]
-    pub fn condensed(platform: Platform) -> NsFontDescriptorSymbolicTraits {
-        platform.never()
+    /// `AppKit.NSDatePickerCell.drawsBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
+    pub fn draws_background(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.monoSpace`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "monoSpace"))]
-    pub fn mono_space(platform: Platform) -> NsFontDescriptorSymbolicTraits {
-        platform.never()
+    /// Sets `AppKit.NSDatePickerCell.drawsBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
+    pub fn set_draws_background(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.vertical`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "vertical"))]
-    pub fn vertical(platform: Platform) -> NsFontDescriptorSymbolicTraits {
-        platform.never()
+    /// `AppKit.NSDatePickerCell.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> NsColor {
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.UIOptimized`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "UIOptimized"))]
-    pub fn ui_optimized(platform: Platform) -> NsFontDescriptorSymbolicTraits {
-        platform.never()
+    /// Sets `AppKit.NSDatePickerCell.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: &NsColor) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.tightLeading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tightLeading"))]
-    pub fn tight_leading(platform: Platform) -> NsFontDescriptorSymbolicTraits {
-        platform.never()
+    /// `AppKit.NSDatePickerCell.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
+    pub fn text_color(&self) -> NsColor {
+        match self.absent {}
     }
 
-    /// `AppKit.NSFontDescriptor.SymbolicTraits.looseLeading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "looseLeading"))]
-    pub fn loose_leading(platform: Platform) -> NsFontDescriptorSymbolicTraits {
-        platform.never()
+    /// Sets `AppKit.NSDatePickerCell.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
+    pub fn set_text_color(&self, value: &NsColor) {
+        let _ = value;
+        match self.absent {}
     }
 }

@@ -3,214 +3,176 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewControllerTransition {
-    /// `UIKit.UIViewController.Transition.zoom(options:sourceViewProvider:)`.
+impl UiTextView {
+    /// `UIKit.UITextView.insertTextPlaceholder(with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_method = "zoom(options:sourceViewProvider:)",
-            callback = "main"
-        )
+        rydshift_tool::apple(method = "insertTextPlaceholder(with:)")
     )]
-    pub fn zoom_options_source_view_provider(
-        main: MainThread,
-        options: Option<&UiViewControllerTransitionZoomOptions>,
-        source_view_provider: Box<
-            dyn FnMut(UiViewControllerTransitionZoomSourceViewProviderContext) -> Option<UiView>,
-        >,
-    ) -> UiViewControllerTransition {
-        let _ = (options, source_view_provider);
-        main.never()
+    pub fn insert_text_placeholder(&self, size: CgSize) -> UiTextPlaceholder {
+        let _ = size;
+        match self.absent {}
     }
 
-    /// `UIKit.UIViewController.Transition.zoom(options:sourceBarButtonItemProvider:)`.
+    /// `UIKit.UITextView.remove(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
+    pub fn remove(&self, text_placeholder: &UiTextPlaceholder) {
+        let _ = text_placeholder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.beginFloatingCursor(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginFloatingCursor(at:)"))]
+    pub fn begin_floating_cursor(&self, point: CgPoint) {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.updateFloatingCursor(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFloatingCursor(at:)"))]
+    pub fn update_floating_cursor(&self, point: CgPoint) {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.endFloatingCursor()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endFloatingCursor()"))]
+    pub fn end_floating_cursor(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.caretTransform(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretTransform(for:)"))]
+    pub fn caret_transform(&self, position: &UiTextPosition) -> CgAffineTransform {
+        let _ = position;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.editMenu(for:suggestedActions:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_method = "zoom(options:sourceBarButtonItemProvider:)",
-            available = "iOS 26.0, macCatalyst 26.0",
-            callback = "main"
-        )
+        rydshift_tool::apple(method = "editMenu(for:suggestedActions:)")
     )]
-    pub fn zoom_options_source_bar_button_item_provider(
-        main: MainThread,
-        since: SinceIos26_0Catalyst26_0,
-        options: Option<&UiViewControllerTransitionZoomOptions>,
-        source_bar_button_item_provider: Box<
-            dyn FnMut(
-                UiViewControllerTransitionZoomSourceViewProviderContext,
-            ) -> Option<UiBarButtonItem>,
-        >,
-    ) -> UiViewControllerTransition {
-        let _ = (since, options, source_bar_button_item_provider);
-        main.never()
-    }
-
-    /// `UIKit.UIViewController.Transition.coverVertical`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "coverVertical"))]
-    pub fn cover_vertical(main: MainThread) -> UiViewControllerTransition {
-        main.never()
-    }
-
-    /// `UIKit.UIViewController.Transition.flipHorizontal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "flipHorizontal"))]
-    pub fn flip_horizontal(main: MainThread) -> UiViewControllerTransition {
-        main.never()
-    }
-
-    /// `UIKit.UIViewController.Transition.crossDissolve`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "crossDissolve"))]
-    pub fn cross_dissolve(main: MainThread) -> UiViewControllerTransition {
-        main.never()
-    }
-
-    /// `UIKit.UIViewController.Transition.partialCurl`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "partialCurl"))]
-    pub fn partial_curl(main: MainThread) -> UiViewControllerTransition {
-        main.never()
-    }
-}
-
-/// `UIKit.UIViewController.Transition.ZoomOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIViewController.Transition.ZoomOptions", main_actor)
-)]
-pub struct UiViewControllerTransitionZoomOptions {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiViewControllerTransitionZoomOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiViewControllerTransitionZoomOptions {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIViewController.Transition.ZoomOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiViewControllerTransitionZoomOptions> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiViewControllerTransitionZoomOptions) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiViewControllerTransitionZoomOptions {
-    /// `UIKit.UIViewController.Transition.ZoomOptions.dimmingColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingColor"))]
-    pub fn dimming_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.Transition.ZoomOptions.dimmingColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingColor", set))]
-    pub fn set_dimming_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.Transition.ZoomOptions.dimmingVisualEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingVisualEffect"))]
-    pub fn dimming_visual_effect(&self) -> Option<UiBlurEffect> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.Transition.ZoomOptions.dimmingVisualEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingVisualEffect", set))]
-    pub fn set_dimming_visual_effect(&self, value: Option<&UiBlurEffect>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.Transition.ZoomOptions.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiViewControllerTransitionZoomOptions {
-        main.never()
-    }
-}
-
-/// `UIKit.UIViewController.Transition.ZoomOptions.AlignmentRectContext`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        class = "UIKit.UIViewController.Transition.ZoomOptions.AlignmentRectContext",
-        main_actor
-    )
-)]
-pub struct UiViewControllerTransitionZoomOptionsAlignmentRectContext {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiViewControllerTransitionZoomOptionsAlignmentRectContext {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiViewControllerTransitionZoomOptionsAlignmentRectContext {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIViewController.Transition.ZoomOptions.AlignmentRectContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(
-        object: &NsObject,
-    ) -> Option<UiViewControllerTransitionZoomOptionsAlignmentRectContext> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(
+    pub fn edit_menu(
         &self,
-        other: &UiViewControllerTransitionZoomOptionsAlignmentRectContext,
-    ) -> bool {
-        let _ = other;
+        text_range: &UiTextRange,
+        suggested_actions: &[&UiMenuElement],
+    ) -> Option<UiMenu> {
+        let _ = (text_range, suggested_actions);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.supportsAdaptiveImageGlyph`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph")
+    )]
+    pub fn supports_adaptive_image_glyph(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.supportsAdaptiveImageGlyph`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph", set)
+    )]
+    pub fn set_supports_adaptive_image_glyph(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.insert(_:replacementRange:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insert(_:replacementRange:)"))]
+    pub fn insert(
+        &self,
+        adaptive_image_glyph: &NsAdaptiveImageGlyph,
+        replacement_range: &UiTextRange,
+    ) {
+        let _ = (adaptive_image_glyph, replacement_range);
         match self.absent {}
     }
 }
 
-impl UiViewControllerTransitionZoomOptionsAlignmentRectContext {
-    /// `UIKit.UIViewController.Transition.ZoomOptions.AlignmentRectContext.sourceView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceView"))]
-    pub fn source_view(&self) -> UiView {
+impl UiTextView {
+    /// `UIKit.UITextView.insertAttributedText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertAttributedText(_:)"))]
+    pub fn insert_attributed_text(&self, string: &NsAttributedString) {
+        let _ = string;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.Transition.ZoomOptions.AlignmentRectContext.zoomedViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zoomedViewController"))]
-    pub fn zoomed_view_controller(&self) -> UiViewController {
+    /// `UIKit.UITextView.attributedText(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedText(in:)"))]
+    pub fn attributed_text_in(&self, range: &UiTextRange) -> NsAttributedString {
+        let _ = range;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.Transition.ZoomOptions.AlignmentRectContext.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiViewControllerTransitionZoomOptionsAlignmentRectContext {
-        main.never()
+    /// `UIKit.UITextView.replace(_:withAttributedText:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "replace(_:withAttributedText:)")
+    )]
+    pub fn replace_with_attributed_text(
+        &self,
+        range: &UiTextRange,
+        attributed_text: &NsAttributedString,
+    ) {
+        let _ = (range, attributed_text);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.willPresentWritingTools()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willPresentWritingTools()"))]
+    pub fn will_present_writing_tools(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.didDismissWritingTools()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didDismissWritingTools()"))]
+    pub fn did_dismiss_writing_tools(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.unobscuredContentRect`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "unobscuredContentRect",
+            available = "iOS 26.4, macCatalyst 26.4"
+        )
+    )]
+    pub fn unobscured_content_rect(&self, since: SinceIos26_4Catalyst26_4) -> CgRect {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.autocapitalizationType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocapitalizationType"))]
+    pub fn autocapitalization_type(&self) -> UiTextAutocapitalizationType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.autocapitalizationType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "autocapitalizationType", set)
+    )]
+    pub fn set_autocapitalization_type(&self, value: UiTextAutocapitalizationType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.autocorrectionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType"))]
+    pub fn autocorrection_type(&self) -> UiTextAutocorrectionType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.autocorrectionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType", set))]
+    pub fn set_autocorrection_type(&self, value: UiTextAutocorrectionType) {
+        let _ = value;
+        match self.absent {}
     }
 }

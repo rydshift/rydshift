@@ -3,196 +3,234 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPasteboardName {
-    /// `AppKit.NSPasteboard.Name.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsPasteboardName {
-        let _ = raw_value;
-        platform.never()
+impl NsLayoutManager {
+    /// `AppKit.NSLayoutManager.setBoundsRect(_:for:glyphRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setBoundsRect(_:for:glyphRange:)")
+    )]
+    pub fn set_bounds_rect(&self, rect: CgRect, block: &NsTextBlock, glyph_range: NsRange) {
+        let _ = (rect, block, glyph_range);
+        match self.absent {}
     }
 
-    /// `AppKit.NSPasteboard.Name.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsPasteboardName {
-        let _ = raw_value;
-        platform.never()
+    /// `AppKit.NSLayoutManager.layoutRect(for:glyphRange:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutRect(for:glyphRange:)"))]
+    pub fn layout_rect(&self, block: &NsTextBlock, glyph_range: NsRange) -> CgRect {
+        let _ = (block, glyph_range);
+        match self.absent {}
     }
 
-    /// `AppKit.NSPasteboard.Name.general`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "general"))]
-    pub fn general(platform: Platform) -> NsPasteboardName {
-        platform.never()
+    /// `AppKit.NSLayoutManager.boundsRect(for:glyphRange:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "boundsRect(for:glyphRange:)"))]
+    pub fn bounds_rect(&self, block: &NsTextBlock, glyph_range: NsRange) -> CgRect {
+        let _ = (block, glyph_range);
+        match self.absent {}
     }
 
-    /// `AppKit.NSPasteboard.Name.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "font"))]
-    pub fn font(platform: Platform) -> NsPasteboardName {
-        platform.never()
+    /// `AppKit.NSLayoutManager.removeTemporaryAttribute(_:forCharacterRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeTemporaryAttribute(_:forCharacterRange:)")
+    )]
+    pub fn remove_temporary_attribute(
+        &self,
+        attr_name: &NsAttributedStringKey,
+        char_range: NsRange,
+    ) {
+        let _ = (attr_name, char_range);
+        match self.absent {}
     }
 
-    /// `AppKit.NSPasteboard.Name.ruler`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ruler"))]
-    pub fn ruler(platform: Platform) -> NsPasteboardName {
-        platform.never()
+    /// `AppKit.NSLayoutManager.addTemporaryAttribute(_:value:forCharacterRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addTemporaryAttribute(_:value:forCharacterRange:)")
+    )]
+    pub fn add_temporary_attribute(
+        &self,
+        attr_name: &NsAttributedStringKey,
+        value: &NsObject,
+        char_range: NsRange,
+    ) {
+        let _ = (attr_name, value, char_range);
+        match self.absent {}
     }
 
-    /// `AppKit.NSPasteboard.Name.find`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "find"))]
-    pub fn find(platform: Platform) -> NsPasteboardName {
-        platform.never()
+    /// `AppKit.NSLayoutManager.defaultLineHeight(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "defaultLineHeight(for:)"))]
+    pub fn default_line_height(&self, the_font: &NsFont) -> f64 {
+        let _ = the_font;
+        match self.absent {}
     }
 
-    /// `AppKit.NSPasteboard.Name.drag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "drag"))]
-    pub fn drag(platform: Platform) -> NsPasteboardName {
+    /// `AppKit.NSLayoutManager.defaultBaselineOffset(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "defaultBaselineOffset(for:)"))]
+    pub fn default_baseline_offset(&self, the_font: &NsFont) -> f64 {
+        let _ = the_font;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.rulerMarkers(for:paragraphStyle:ruler:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "rulerMarkers(for:paragraphStyle:ruler:)")
+    )]
+    pub fn ruler_markers(
+        &self,
+        view: &NsTextView,
+        style: &NsParagraphStyle,
+        ruler: &NsRulerView,
+    ) -> Vec<NsRulerMarker> {
+        let _ = (view, style, ruler);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.rulerAccessoryView(for:paragraphStyle:ruler:enabled:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "rulerAccessoryView(for:paragraphStyle:ruler:enabled:)")
+    )]
+    pub fn ruler_accessory_view(
+        &self,
+        view: &NsTextView,
+        style: &NsParagraphStyle,
+        ruler: &NsRulerView,
+        is_enabled: bool,
+    ) -> Option<NsView> {
+        let _ = (view, style, ruler, is_enabled);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.layoutManagerOwnsFirstResponder(in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "layoutManagerOwnsFirstResponder(in:)")
+    )]
+    pub fn layout_manager_owns_first_responder(&self, window: &NsWindow) -> bool {
+        let _ = window;
+        match self.absent {}
+    }
+}
+
+impl NsLayoutManager {
+    /// `AppKit.NSLayoutManager.firstTextView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstTextView"))]
+    pub fn first_text_view(&self) -> Option<NsTextView> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.textViewForBeginningOfSelection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "textViewForBeginningOfSelection")
+    )]
+    pub fn text_view_for_beginning_of_selection(&self) -> Option<NsTextView> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.glyphGenerator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "glyphGenerator"))]
+    pub fn glyph_generator(&self) -> NsGlyphGenerator {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLayoutManager.glyphGenerator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "glyphGenerator", set))]
+    pub fn set_glyph_generator(&self, value: &NsGlyphGenerator) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.attributedString()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedString()"))]
+    pub fn attributed_string(&self) -> NsAttributedString {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.layoutOptions()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutOptions()"))]
+    pub fn layout_options(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
 }
 
-/// `AppKit.NSPasteboard.PasteboardType`.
+/// `AppKit.NSLayoutManager.ControlCharacterAction`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSPasteboard.PasteboardType")
+    rydshift_tool::apple(structure = "AppKit.NSLayoutManager.ControlCharacterAction")
 )]
-pub struct NsPasteboardPasteboardType {
+pub struct NsLayoutManagerControlCharacterAction {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsPasteboardPasteboardType {
+impl Clone for NsLayoutManagerControlCharacterAction {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsPasteboardPasteboardType {
-    /// `AppKit.NSPasteboard.PasteboardType.findPanelSearchOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "findPanelSearchOptions")
-    )]
-    pub fn find_panel_search_options(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsPasteboardPasteboardType {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.init(rawValue:)`.
+impl NsLayoutManagerControlCharacterAction {
+    /// `AppKit.NSLayoutManager.ControlCharacterAction.init(rawValue:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsPasteboardPasteboardType {
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: isize,
+    ) -> NsLayoutManagerControlCharacterAction {
         let _ = raw_value;
         platform.never()
     }
 
-    /// `AppKit.NSPasteboard.PasteboardType.string`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "string"))]
-    pub fn string(platform: Platform) -> NsPasteboardPasteboardType {
+    /// `AppKit.NSLayoutManager.ControlCharacterAction.zeroAdvancement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zeroAdvancement"))]
+    pub fn zero_advancement(platform: Platform) -> NsLayoutManagerControlCharacterAction {
         platform.never()
     }
 
-    /// `AppKit.NSPasteboard.PasteboardType.pdf`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pdf"))]
-    pub fn pdf(platform: Platform) -> NsPasteboardPasteboardType {
+    /// `AppKit.NSLayoutManager.ControlCharacterAction.whitespace`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "whitespace"))]
+    pub fn whitespace(platform: Platform) -> NsLayoutManagerControlCharacterAction {
         platform.never()
     }
 
-    /// `AppKit.NSPasteboard.PasteboardType.tiff`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tiff"))]
-    pub fn tiff(platform: Platform) -> NsPasteboardPasteboardType {
+    /// `AppKit.NSLayoutManager.ControlCharacterAction.horizontalTab`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "horizontalTab"))]
+    pub fn horizontal_tab(platform: Platform) -> NsLayoutManagerControlCharacterAction {
         platform.never()
     }
 
-    /// `AppKit.NSPasteboard.PasteboardType.png`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "png"))]
-    pub fn png(platform: Platform) -> NsPasteboardPasteboardType {
+    /// `AppKit.NSLayoutManager.ControlCharacterAction.lineBreak`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lineBreak"))]
+    pub fn line_break(platform: Platform) -> NsLayoutManagerControlCharacterAction {
         platform.never()
     }
 
-    /// `AppKit.NSPasteboard.PasteboardType.rtf`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rtf"))]
-    pub fn rtf(platform: Platform) -> NsPasteboardPasteboardType {
+    /// `AppKit.NSLayoutManager.ControlCharacterAction.paragraphBreak`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "paragraphBreak"))]
+    pub fn paragraph_break(platform: Platform) -> NsLayoutManagerControlCharacterAction {
         platform.never()
     }
 
-    /// `AppKit.NSPasteboard.PasteboardType.rtfd`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rtfd"))]
-    pub fn rtfd(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.html`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "html"))]
-    pub fn html(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-}
-
-impl NsPasteboardPasteboardType {
-    /// `AppKit.NSPasteboard.PasteboardType.tabularText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tabularText"))]
-    pub fn tabular_text(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "font"))]
-    pub fn font(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.ruler`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ruler"))]
-    pub fn ruler(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "color"))]
-    pub fn color(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.sound`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sound"))]
-    pub fn sound(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.multipleTextSelection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "multipleTextSelection")
-    )]
-    pub fn multiple_text_selection(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.textFinderOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textFinderOptions"))]
-    pub fn text_finder_options(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.URL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "URL"))]
-    pub fn url(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.fileURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileURL"))]
-    pub fn file_url(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.PasteboardType.fileContents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileContents"))]
-    pub fn file_contents(platform: Platform) -> NsPasteboardPasteboardType {
+    /// `AppKit.NSLayoutManager.ControlCharacterAction.containerBreak`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "containerBreak"))]
+    pub fn container_break(platform: Platform) -> NsLayoutManagerControlCharacterAction {
         platform.never()
     }
 }

@@ -3,183 +3,157 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsImageView {
-    /// Sets `AppKit.NSImageView.imageFrameStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageFrameStyle", set))]
-    pub fn set_image_frame_style(&self, value: NsImageViewFrameStyle) {
-        let _ = value;
-        match self.absent {}
+impl NsFontDescriptorVariationKey {
+    /// `AppKit.NSFontDescriptor.VariationKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontDescriptorVariationKey {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSImageView.symbolConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolConfiguration"))]
-    pub fn symbol_configuration(&self) -> Option<NsImageSymbolConfiguration> {
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.VariationKey.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
+    pub fn identifier(platform: Platform) -> NsFontDescriptorVariationKey {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSImageView.symbolConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolConfiguration", set))]
-    pub fn set_symbol_configuration(&self, value: Option<&NsImageSymbolConfiguration>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.VariationKey.minimumValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "minimumValue"))]
+    pub fn minimum_value(platform: Platform) -> NsFontDescriptorVariationKey {
+        platform.never()
     }
 
-    /// `AppKit.NSImageView.contentTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentTintColor"))]
-    pub fn content_tint_color(&self) -> Option<NsColor> {
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.VariationKey.maximumValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "maximumValue"))]
+    pub fn maximum_value(platform: Platform) -> NsFontDescriptorVariationKey {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSImageView.contentTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentTintColor", set))]
-    pub fn set_content_tint_color(&self, value: Option<&NsColor>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.VariationKey.defaultValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
+    pub fn default_value(platform: Platform) -> NsFontDescriptorVariationKey {
+        platform.never()
     }
 
-    /// `AppKit.NSImageView.animates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animates"))]
-    pub fn animates(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSImageView.animates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animates", set))]
-    pub fn set_animates(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImageView.allowsCutCopyPaste`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCutCopyPaste"))]
-    pub fn allows_cut_copy_paste(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSImageView.allowsCutCopyPaste`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCutCopyPaste", set))]
-    pub fn set_allows_cut_copy_paste(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImageView.defaultPreferredImageDynamicRange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultPreferredImageDynamicRange")
-    )]
-    pub fn default_preferred_image_dynamic_range(main: MainThread) -> NsImageDynamicRange {
-        main.never()
+    /// `AppKit.NSFontDescriptor.VariationKey.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> NsFontDescriptorVariationKey {
+        platform.never()
     }
 }
 
-impl NsImageView {
-    /// Sets `AppKit.NSImageView.defaultPreferredImageDynamicRange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultPreferredImageDynamicRange", set)
-    )]
-    pub fn set_default_preferred_image_dynamic_range(main: MainThread, value: NsImageDynamicRange) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `AppKit.NSImageView.preferredImageDynamicRange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredImageDynamicRange")
-    )]
-    pub fn preferred_image_dynamic_range(&self) -> NsImageDynamicRange {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSImageView.preferredImageDynamicRange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredImageDynamicRange", set)
-    )]
-    pub fn set_preferred_image_dynamic_range(&self, value: NsImageDynamicRange) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImageView.imageDynamicRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageDynamicRange"))]
-    pub fn image_dynamic_range(&self) -> NsImageDynamicRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSImageView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsImageView {
-        let _ = frame_rect;
-        main.never()
-    }
-
-    /// `AppKit.NSImageView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsImageView> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSImageView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsImageView {
-        main.never()
-    }
-}
-
-/// `AppKit.NSImageView.FrameStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSImageView.FrameStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsImageViewFrameStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "photo"))]
-    Photo,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "grayBezel"))]
-    GrayBezel,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "groove"))]
-    Groove,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "button"))]
-    Button,
-}
-
-/// `AppKit.NSLayoutConstraint`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSLayoutConstraint"))]
-pub struct NsLayoutConstraint {
+/// `AppKit.NSFontManager`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSFontManager"))]
+pub struct NsFontManager {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsLayoutConstraint {
+impl Clone for NsFontManager {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsLayoutConstraint {
+impl NsFontManager {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSLayoutConstraint`.
+    /// The value, where `object` is a `AppKit.NSFontManager`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsLayoutConstraint> {
+    pub fn downcast(object: &NsObject) -> Option<NsFontManager> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsLayoutConstraint) -> bool {
+    pub fn identical(&self, other: &NsFontManager) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsFontManager {
+    /// `AppKit.NSFontManager.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(platform: Platform) -> NsFontManager {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontManager.isMultiple`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMultiple"))]
+    pub fn is_multiple(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFontManager.selectedFont`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedFont"))]
+    pub fn selected_font(&self) -> Option<NsFont> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFontManager.setSelectedFont(_:isMultiple:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setSelectedFont(_:isMultiple:)")
+    )]
+    pub fn set_selected_font(&self, font_obj: &NsFont, flag: bool) {
+        let _ = (font_obj, flag);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFontManager.setFontMenu(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFontMenu(_:)"))]
+    pub fn set_font_menu(&self, new_menu: &NsMenu) {
+        let _ = new_menu;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFontManager.fontMenu(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fontMenu(_:)"))]
+    pub fn font_menu(&self, create: bool) -> Option<NsMenu> {
+        let _ = create;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFontManager.fontPanel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fontPanel(_:)"))]
+    pub fn font_panel(&self, create: bool) -> Option<NsFontPanel> {
+        let _ = create;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFontManager.font(withFamily:traits:weight:size:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "font(withFamily:traits:weight:size:)")
+    )]
+    pub fn font(
+        &self,
+        family: &str,
+        traits: &NsFontTraitMask,
+        weight: isize,
+        size: f64,
+    ) -> Option<NsFont> {
+        let _ = (family, traits, weight, size);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFontManager.traits(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "traits(of:)"))]
+    pub fn traits(&self, font_obj: &NsFont) -> NsFontTraitMask {
+        let _ = font_obj;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFontManager.weight(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "weight(of:)"))]
+    pub fn weight(&self, font_obj: &NsFont) -> isize {
+        let _ = font_obj;
         match self.absent {}
     }
 }

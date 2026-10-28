@@ -3,223 +3,218 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextInteraction {
-    /// `UIKit.UITextInteraction.textInteractionMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInteractionMode"))]
-    pub fn text_interaction_mode(&self) -> UiTextInteractionMode {
+impl UiTableViewController {
+    /// `UIKit.UITableViewController.scrollViewDidScroll(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollViewDidScroll(_:)"))]
+    pub fn scroll_view_did_scroll(&self, scroll_view: &UiScrollView) {
+        let _ = scroll_view;
         match self.absent {}
     }
 
-    /// `UIKit.UITextInteraction.gesturesForFailureRequirements`.
+    /// `UIKit.UITableViewController.scrollViewDidZoom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollViewDidZoom(_:)"))]
+    pub fn scroll_view_did_zoom(&self, scroll_view: &UiScrollView) {
+        let _ = scroll_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.scrollViewWillBeginDragging(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "gesturesForFailureRequirements")
+        rydshift_tool::apple(method = "scrollViewWillBeginDragging(_:)")
     )]
-    pub fn gestures_for_failure_requirements(&self) -> Vec<UiGestureRecognizer> {
+    pub fn scroll_view_will_begin_dragging(&self, scroll_view: &UiScrollView) {
+        let _ = scroll_view;
         match self.absent {}
     }
 
-    /// `UIKit.UITextInteraction.init(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:)"))]
-    pub fn with_for(main: MainThread, mode: UiTextInteractionMode) -> UiTextInteraction {
-        let _ = mode;
-        main.never()
-    }
-
-    /// `UIKit.UITextInteraction.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextInteraction {
-        main.never()
-    }
-}
-
-/// `UIKit.UITextInteractionMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UITextInteractionMode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiTextInteractionMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "editable"))]
-    Editable,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "nonEditable"))]
-    NonEditable,
-}
-
-/// `UIKit.UITextItem`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UITextItem", main_actor))]
-pub struct UiTextItem {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextItem {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UITextItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextItem> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextItem) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTextItem {
-    /// `UIKit.UITextItem.range`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "range"))]
-    pub fn range(&self) -> NsRange {
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UITextItem.MenuConfiguration`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextItem.MenuConfiguration", main_actor)
-)]
-pub struct UiTextItemMenuConfiguration {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextItemMenuConfiguration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextItemMenuConfiguration {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UITextItem.MenuConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextItemMenuConfiguration> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextItemMenuConfiguration) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UITextLayoutDirection`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UITextLayoutDirection"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiTextLayoutDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "right"))]
-    Right,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "left"))]
-    Left,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "up"))]
-    Up,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "down"))]
-    Down,
-}
-
-/// `UIKit.UITextLoupeSession`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextLoupeSession", main_actor)
-)]
-pub struct UiTextLoupeSession {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextLoupeSession {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextLoupeSession {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UITextLoupeSession`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextLoupeSession> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextLoupeSession) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTextLoupeSession {
-    /// `UIKit.UITextLoupeSession.begin(at:fromSelectionWidgetView:in:)`.
+    /// `UIKit.UITableViewController.scrollViewDidEndDragging(_:willDecelerate:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "begin(at:fromSelectionWidgetView:in:)")
+        rydshift_tool::apple(method = "scrollViewDidEndDragging(_:willDecelerate:)")
     )]
-    pub fn begin(
-        main: MainThread,
-        point: CgPoint,
-        selection_widget: Option<&UiView>,
-        interaction_view: &UiView,
-    ) -> Option<UiTextLoupeSession> {
-        let _ = (point, selection_widget, interaction_view);
-        main.never()
+    pub fn scroll_view_did_end_dragging(&self, scroll_view: &UiScrollView, decelerate: bool) {
+        let _ = (scroll_view, decelerate);
+        match self.absent {}
     }
 
-    /// `UIKit.UITextLoupeSession.move(to:withCaretRect:trackingCaret:)`.
+    /// `UIKit.UITableViewController.scrollViewWillBeginDecelerating(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "move(to:withCaretRect:trackingCaret:)")
+        rydshift_tool::apple(method = "scrollViewWillBeginDecelerating(_:)")
     )]
-    pub fn move_(&self, point: CgPoint, caret_rect: CgRect, tracks_caret: bool) {
-        let _ = (point, caret_rect, tracks_caret);
+    pub fn scroll_view_will_begin_decelerating(&self, scroll_view: &UiScrollView) {
+        let _ = scroll_view;
         match self.absent {}
     }
 
-    /// `UIKit.UITextLoupeSession.invalidate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidate()"))]
-    pub fn invalidate(&self) {
+    /// `UIKit.UITableViewController.scrollViewDidEndDecelerating(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollViewDidEndDecelerating(_:)")
+    )]
+    pub fn scroll_view_did_end_decelerating(&self, scroll_view: &UiScrollView) {
+        let _ = scroll_view;
         match self.absent {}
     }
 
-    /// `UIKit.UITextLoupeSession.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextLoupeSession {
-        main.never()
+    /// `UIKit.UITableViewController.scrollViewDidEndScrollingAnimation(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollViewDidEndScrollingAnimation(_:)")
+    )]
+    pub fn scroll_view_did_end_scrolling_animation(&self, scroll_view: &UiScrollView) {
+        let _ = scroll_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.viewForZooming(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewForZooming(in:)"))]
+    pub fn view_for_zooming(&self, scroll_view: &UiScrollView) -> Option<UiView> {
+        let _ = scroll_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.scrollViewWillBeginZooming(_:with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollViewWillBeginZooming(_:with:)")
+    )]
+    pub fn scroll_view_will_begin_zooming(
+        &self,
+        scroll_view: &UiScrollView,
+        view: Option<&UiView>,
+    ) {
+        let _ = (scroll_view, view);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.scrollViewDidEndZooming(_:with:atScale:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollViewDidEndZooming(_:with:atScale:)")
+    )]
+    pub fn scroll_view_did_end_zooming(
+        &self,
+        scroll_view: &UiScrollView,
+        view: Option<&UiView>,
+        scale: f64,
+    ) {
+        let _ = (scroll_view, view, scale);
+        match self.absent {}
+    }
+}
+
+impl UiTableViewController {
+    /// `UIKit.UITableViewController.scrollViewShouldScrollToTop(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollViewShouldScrollToTop(_:)")
+    )]
+    pub fn scroll_view_should_scroll_to_top(&self, scroll_view: &UiScrollView) -> bool {
+        let _ = scroll_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.scrollViewDidScrollToTop(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollViewDidScrollToTop(_:)")
+    )]
+    pub fn scroll_view_did_scroll_to_top(&self, scroll_view: &UiScrollView) {
+        let _ = scroll_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.scrollViewDidChangeAdjustedContentInset(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollViewDidChangeAdjustedContentInset(_:)")
+    )]
+    pub fn scroll_view_did_change_adjusted_content_inset(&self, scroll_view: &UiScrollView) {
+        let _ = scroll_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:numberOfRowsInSection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:numberOfRowsInSection:)")
+    )]
+    pub fn table_view_number_of_rows_in_section(
+        &self,
+        table_view: &UiTableView,
+        section: isize,
+    ) -> isize {
+        let _ = (table_view, section);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:cellForRowAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:cellForRowAt:)"))]
+    pub fn table_view_cell_for_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> UiTableViewCell {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.numberOfSections(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "numberOfSections(in:)"))]
+    pub fn number_of_sections(&self, table_view: &UiTableView) -> isize {
+        let _ = table_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:titleForHeaderInSection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:titleForHeaderInSection:)")
+    )]
+    pub fn table_view_title_for_header_in_section(
+        &self,
+        table_view: &UiTableView,
+        section: isize,
+    ) -> Option<String> {
+        let _ = (table_view, section);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:titleForFooterInSection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:titleForFooterInSection:)")
+    )]
+    pub fn table_view_title_for_footer_in_section(
+        &self,
+        table_view: &UiTableView,
+        section: isize,
+    ) -> Option<String> {
+        let _ = (table_view, section);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:canEditRowAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:canEditRowAt:)"))]
+    pub fn table_view_can_edit_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:canMoveRowAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tableView(_:canMoveRowAt:)"))]
+    pub fn table_view_can_move_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (table_view, index_path);
+        match self.absent {}
     }
 }

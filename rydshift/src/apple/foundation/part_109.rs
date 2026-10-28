@@ -167,45 +167,26 @@ impl NsAppleEventDescriptor {
     pub fn new(platform: Platform) -> NsAppleEventDescriptor {
         platform.never()
     }
-}
 
-/// `Foundation.NSAppleEventManager`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        class = "Foundation.NSAppleEventManager",
-        available = "macOS 15.0, macCatalyst 18.0"
-    )
-)]
-pub struct NsAppleEventManager {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsAppleEventManager {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsAppleEventManager {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `Foundation.NSAppleEventDescriptor.encode(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "encode(with:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSAppleEventManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsAppleEventManager> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsAppleEventManager) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `Foundation.NSAppleEventDescriptor.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "supportsSecureCoding",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
 }

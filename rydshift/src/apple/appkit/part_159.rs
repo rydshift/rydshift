@@ -3,198 +3,203 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsGridRow {
-    /// Sets `AppKit.NSGridRow.topPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topPadding", set))]
-    pub fn set_top_padding(&self, value: f64) {
+impl NsEvent {
+    /// Sets `AppKit.NSEvent.isMouseCoalescingEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isMouseCoalescingEnabled", set)
+    )]
+    pub fn set_is_mouse_coalescing_enabled(platform: Platform, value: bool) {
         let _ = value;
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.magnification`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnification"))]
+    pub fn magnification(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSGridRow.bottomPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomPadding"))]
-    pub fn bottom_padding(&self) -> f64 {
+    /// `AppKit.NSEvent.deviceID`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "deviceID"))]
+    pub fn device_id(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSGridRow.bottomPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomPadding", set))]
-    pub fn set_bottom_padding(&self, value: f64) {
-        let _ = value;
+    /// `AppKit.NSEvent.rotation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rotation"))]
+    pub fn rotation(&self) -> f32 {
         match self.absent {}
     }
 
-    /// `AppKit.NSGridRow.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
-    pub fn is_hidden(&self) -> bool {
+    /// `AppKit.NSEvent.absoluteX`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteX"))]
+    pub fn absolute_x(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSGridRow.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
-    pub fn set_is_hidden(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSEvent.absoluteY`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteY"))]
+    pub fn absolute_y(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSGridRow.mergeCells(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mergeCells(in:)"))]
-    pub fn merge_cells(&self, range: NsRange) {
-        let _ = range;
+    /// `AppKit.NSEvent.absoluteZ`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteZ"))]
+    pub fn absolute_z(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSGridRow.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsGridRow> {
-        let _ = coder;
-        main.never()
+    /// `AppKit.NSEvent.buttonMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonMask"))]
+    pub fn button_mask(&self) -> NsEventButtonMask {
+        match self.absent {}
     }
 
-    /// `AppKit.NSGridRow.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsGridRow {
-        main.never()
+    /// `AppKit.NSEvent.tilt`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tilt"))]
+    pub fn tilt(&self) -> CgPoint {
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSGridRow.Alignment`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSGridRow.Alignment"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsGridRowAlignment {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "inherited"))]
-    Inherited,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "firstBaseline"))]
-    FirstBaseline,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "lastBaseline"))]
-    LastBaseline,
-}
-
-/// `AppKit.NSGridView`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSGridView", main_actor)
-)]
-pub struct NsGridView {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsGridView {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `AppKit.NSEvent.tangentialPressure`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tangentialPressure"))]
+    pub fn tangential_pressure(&self) -> f32 {
         match self.absent {}
     }
 }
 
-impl NsGridView {
-    /// The value as a `AppKit.NSView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
+impl NsEvent {
+    /// `AppKit.NSEvent.vendorID`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "vendorID"))]
+    pub fn vendor_id(&self) -> isize {
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+    /// `AppKit.NSEvent.tabletID`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabletID"))]
+    pub fn tablet_id(&self) -> isize {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSEvent.pointingDeviceID`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pointingDeviceID"))]
+    pub fn pointing_device_id(&self) -> isize {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSGridView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsGridView> {
-        let _ = object;
-        None
+    /// `AppKit.NSEvent.systemTabletID`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "systemTabletID"))]
+    pub fn system_tablet_id(&self) -> isize {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsGridView) -> bool {
-        let _ = other;
+    /// `AppKit.NSEvent.vendorPointingDeviceType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "vendorPointingDeviceType"))]
+    pub fn vendor_pointing_device_type(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSEvent.pointingDeviceSerialNumber`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "pointingDeviceSerialNumber")
+    )]
+    pub fn pointing_device_serial_number(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSEvent.uniqueID`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uniqueID"))]
+    pub fn unique_id(&self) -> u64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSEvent.capabilityMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capabilityMask"))]
+    pub fn capability_mask(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSEvent.pointingDeviceType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pointingDeviceType"))]
+    pub fn pointing_device_type(&self) -> NsEventPointingDeviceType {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSEvent.isEnteringProximity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnteringProximity"))]
+    pub fn is_entering_proximity(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsGridView {
-    /// `AppKit.NSGridView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsGridView {
-        let _ = frame_rect;
-        main.never()
-    }
-
-    /// `AppKit.NSGridView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsGridView> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSGridView.init(numberOfColumns:rows:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(numberOfColumns:rows:)"))]
-    pub fn with_number_of_columns_rows(
-        main: MainThread,
-        column_count: isize,
-        row_count: isize,
-    ) -> NsGridView {
-        let _ = (column_count, row_count);
-        main.never()
-    }
-
-    /// `AppKit.NSGridView.init(views:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(views:)"))]
-    pub fn with_views(main: MainThread, rows: &[&[&NsView]]) -> NsGridView {
-        let _ = rows;
-        main.never()
-    }
-
-    /// `AppKit.NSGridView.numberOfRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfRows"))]
-    pub fn number_of_rows(&self) -> isize {
+impl NsEvent {
+    /// `AppKit.NSEvent.coalescedTouches(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "coalescedTouches(for:)"))]
+    pub fn coalesced_touches(&self, touch: &NsTouch) -> Vec<NsTouch> {
+        let _ = touch;
         match self.absent {}
     }
 
-    /// `AppKit.NSGridView.numberOfColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfColumns"))]
-    pub fn number_of_columns(&self) -> isize {
+    /// `AppKit.NSEvent.phase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "phase"))]
+    pub fn phase(&self) -> NsEventPhase {
         match self.absent {}
     }
 
-    /// `AppKit.NSGridView.row(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "row(at:)"))]
-    pub fn row(&self, index: isize) -> NsGridRow {
-        let _ = index;
+    /// `AppKit.NSEvent.stage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stage"))]
+    pub fn stage(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSGridView.index(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
-    pub fn index_of_ns_grid_row(&self, row: &NsGridRow) -> isize {
-        let _ = row;
+    /// `AppKit.NSEvent.stageTransition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stageTransition"))]
+    pub fn stage_transition(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSGridView.column(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "column(at:)"))]
-    pub fn column(&self, index: isize) -> NsGridColumn {
-        let _ = index;
+    /// `AppKit.NSEvent.associatedEventsMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "associatedEventsMask"))]
+    pub fn associated_events_mask(&self) -> NsEventEventTypeMask {
         match self.absent {}
     }
 
-    /// `AppKit.NSGridView.index(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
-    pub fn index_of_ns_grid_column(&self, column: &NsGridColumn) -> isize {
-        let _ = column;
+    /// `AppKit.NSEvent.pressureBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pressureBehavior"))]
+    pub fn pressure_behavior(&self) -> NsEventPressureBehavior {
         match self.absent {}
+    }
+
+    /// `AppKit.NSEvent.isSwipeTrackingFromScrollEventsEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isSwipeTrackingFromScrollEventsEnabled")
+    )]
+    pub fn is_swipe_tracking_from_scroll_events_enabled(platform: Platform) -> bool {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.startPeriodicEvents(afterDelay:withPeriod:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "startPeriodicEvents(afterDelay:withPeriod:)")
+    )]
+    pub fn start_periodic_events(platform: Platform, delay: f64, period: f64) {
+        let _ = (delay, period);
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.stopPeriodicEvents()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "stopPeriodicEvents()"))]
+    pub fn stop_periodic_events(platform: Platform) {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.mouseLocation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mouseLocation"))]
+    pub fn mouse_location(platform: Platform) -> CgPoint {
+        platform.never()
     }
 }

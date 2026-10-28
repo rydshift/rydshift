@@ -3,234 +3,253 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPopover {
-    /// Sets `AppKit.NSPopover.contentViewController`.
+impl NsMenu {
+    /// Sets `AppKit.NSMenu.userInterfaceLayoutDirection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "contentViewController", set)
+        rydshift_tool::apple(property = "userInterfaceLayoutDirection", set)
     )]
-    pub fn set_content_view_controller(&self, value: Option<&NsViewController>) {
+    pub fn set_user_interface_layout_direction(&self, value: NsUserInterfaceLayoutDirection) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.contentSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentSize"))]
-    pub fn content_size(&self) -> CgSize {
+    /// `AppKit.NSMenu.presentationStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentationStyle"))]
+    pub fn presentation_style(&self) -> NsMenuPresentationStyle {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPopover.contentSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentSize", set))]
-    pub fn set_content_size(&self, value: CgSize) {
+    /// Sets `AppKit.NSMenu.presentationStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentationStyle", set))]
+    pub fn set_presentation_style(&self, value: NsMenuPresentationStyle) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.isShown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isShown"))]
-    pub fn is_shown(&self) -> bool {
+    /// `AppKit.NSMenu.selectionMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode"))]
+    pub fn selection_mode(&self) -> NsMenuSelectionMode {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.isDetached`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDetached"))]
-    pub fn is_detached(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopover.positioningRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positioningRect"))]
-    pub fn positioning_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPopover.positioningRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positioningRect", set))]
-    pub fn set_positioning_rect(&self, value: CgRect) {
+    /// Sets `AppKit.NSMenu.selectionMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode", set))]
+    pub fn set_selection_mode(&self, value: NsMenuSelectionMode) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.hasFullSizeContent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasFullSizeContent"))]
-    pub fn has_full_size_content(&self) -> bool {
+    /// `AppKit.NSMenu.selectedItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItems"))]
+    pub fn selected_items(&self) -> Vec<NsMenuItem> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPopover.hasFullSizeContent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasFullSizeContent", set))]
-    pub fn set_has_full_size_content(&self, value: bool) {
+    /// Sets `AppKit.NSMenu.selectedItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItems", set))]
+    pub fn set_selected_items(&self, value: &[&NsMenuItem]) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.show(relativeTo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "show(relativeTo:)"))]
-    pub fn show(&self, toolbar_item: &NsToolbarItem) {
-        let _ = toolbar_item;
-        match self.absent {}
-    }
-}
-
-impl NsPopover {
-    /// `AppKit.NSPopover.performClose(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClose(_:)"))]
-    pub fn perform_close(&self, sender: Option<&NsObject>) {
+    /// `AppKit.NSMenu.submenuAction(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "submenuAction(_:)"))]
+    pub fn submenu_action(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.close()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
-    pub fn close(&self) {
+    /// `AppKit.NSMenu.propertiesToUpdate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "propertiesToUpdate"))]
+    pub fn properties_to_update(&self) -> NsMenuProperties {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopover.closeReasonUserInfoKey`.
+    /// `AppKit.NSMenu.willSendActionNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "closeReasonUserInfoKey")
+        rydshift_tool::apple(static_property = "willSendActionNotification")
     )]
-    pub fn close_reason_user_info_key(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `AppKit.NSPopover.willShowNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willShowNotification")
-    )]
-    pub fn will_show_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSPopover.didShowNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didShowNotification")
-    )]
-    pub fn did_show_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSPopover.willCloseNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willCloseNotification")
-    )]
-    pub fn will_close_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSPopover.didCloseNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didCloseNotification")
-    )]
-    pub fn did_close_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn will_send_action_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 }
 
-/// `AppKit.NSPopover.Behavior`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSPopover.Behavior"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsPopoverBehavior {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "applicationDefined"))]
-    ApplicationDefined,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "transient"))]
-    Transient,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "semitransient"))]
-    Semitransient,
-}
+impl NsMenu {
+    /// `AppKit.NSMenu.didSendActionNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didSendActionNotification")
+    )]
+    pub fn did_send_action_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
 
-/// `AppKit.NSPopover.CloseReason`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSPopover.CloseReason")
-)]
-pub struct NsPopoverCloseReason {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSMenu.didAddItemNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didAddItemNotification")
+    )]
+    pub fn did_add_item_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
 
-impl Clone for NsPopoverCloseReason {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSMenu.didRemoveItemNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didRemoveItemNotification")
+    )]
+    pub fn did_remove_item_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSMenu.didChangeItemNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeItemNotification")
+    )]
+    pub fn did_change_item_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSMenu.didBeginTrackingNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didBeginTrackingNotification")
+    )]
+    pub fn did_begin_tracking_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSMenu.didEndTrackingNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didEndTrackingNotification")
+    )]
+    pub fn did_end_tracking_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSMenu.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsMenu {
+        platform.never()
+    }
+
+    /// `AppKit.NSMenu.accessibilityLayoutPoint(forScreenPoint:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityLayoutPoint(forScreenPoint:)")
+    )]
+    pub fn accessibility_layout_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
         match self.absent {}
     }
-}
 
-impl NsPopoverCloseReason {
-    /// `AppKit.NSPopover.CloseReason.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsPopoverCloseReason {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `AppKit.NSPopover.CloseReason.standard`.
+    /// `AppKit.NSMenu.accessibilityLayoutSize(forScreenSize:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "standard", main_actor)
+        rydshift_tool::apple(method = "accessibilityLayoutSize(forScreenSize:)")
     )]
-    pub fn standard(main: MainThread) -> NsPopoverCloseReason {
-        main.never()
+    pub fn accessibility_layout_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
+        match self.absent {}
     }
 
-    /// `AppKit.NSPopover.CloseReason.detachToWindow`.
+    /// `AppKit.NSMenu.accessibilityScreenPoint(forLayoutPoint:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "detachToWindow", main_actor)
+        rydshift_tool::apple(method = "accessibilityScreenPoint(forLayoutPoint:)")
     )]
-    pub fn detach_to_window(main: MainThread) -> NsPopoverCloseReason {
-        main.never()
-    }
-}
-
-/// `AppKit.NSPopoverTouchBarItem`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSPopoverTouchBarItem", main_actor)
-)]
-pub struct NsPopoverTouchBarItem {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsPopoverTouchBarItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    pub fn accessibility_screen_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
         match self.absent {}
     }
 }
 
-impl NsPopoverTouchBarItem {
-    /// The value as a `AppKit.NSTouchBarItem`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_touch_bar_item(&self) -> NsTouchBarItem {
+impl NsMenu {
+    /// `AppKit.NSMenu.accessibilityScreenSize(forLayoutSize:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityScreenSize(forLayoutSize:)")
+    )]
+    pub fn accessibility_screen_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSMenu.accessibilityAttributedString(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
+    )]
+    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
+        let _ = range;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPopoverTouchBarItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsPopoverTouchBarItem> {
-        let _ = object;
-        None
+    /// `AppKit.NSMenu.accessibilityRange(forLine:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
+    )]
+    pub fn accessibility_range_for_line(&self, line: isize) -> NsRange {
+        let _ = line;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsPopoverTouchBarItem) -> bool {
-        let _ = other;
+    /// `AppKit.NSMenu.accessibilityString(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
+    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.accessibilityRange(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRange(for:)"))]
+    pub fn accessibility_range_for(&self, point: CgPoint) -> NsRange {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.accessibilityFrame(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
+    pub fn accessibility_frame_for(&self, range: NsRange) -> CgRect {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.accessibilityRTF(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRTF(for:)"))]
+    pub fn accessibility_rtf(&self, range: NsRange) -> Option<Vec<u8>> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.accessibilityStyleRange(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityStyleRange(for:)")
+    )]
+    pub fn accessibility_style_range(&self, index: isize) -> NsRange {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.accessibilityLine(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLine(for:)"))]
+    pub fn accessibility_line(&self, index: isize) -> isize {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenu.accessibilityPerformCancel()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityPerformCancel()")
+    )]
+    pub fn accessibility_perform_cancel(&self) -> bool {
         match self.absent {}
     }
 }

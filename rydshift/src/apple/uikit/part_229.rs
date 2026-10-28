@@ -3,219 +3,226 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPresentationController {
-    /// `UIKit.UIPresentationController.traitOverrides`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitOverrides"))]
-    pub fn trait_overrides(&self) -> UiTraitOverrides {
+impl UiPageControlTimerProgress {
+    /// `UIKit.UIPageControlTimerProgress.init(preferredDuration:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(preferredDuration:)"))]
+    pub fn with_preferred_duration(
+        platform: Platform,
+        preferred_duration: f64,
+    ) -> UiPageControlTimerProgress {
+        let _ = preferred_duration;
+        platform.never()
+    }
+
+    /// `UIKit.UIPageControlTimerProgress.resetsToInitialPageAfterEnd`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "resetsToInitialPageAfterEnd")
+    )]
+    pub fn resets_to_initial_page_after_end(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPresentationController.traitOverrides`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitOverrides", set))]
-    pub fn set_trait_overrides(&self, value: &UiTraitOverrides) {
+    /// Sets `UIKit.UIPageControlTimerProgress.resetsToInitialPageAfterEnd`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "resetsToInitialPageAfterEnd", set)
+    )]
+    pub fn set_resets_to_initial_page_after_end(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPresentationController.presentingViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentingViewController"))]
-    pub fn presenting_view_controller(&self) -> UiViewController {
+    /// `UIKit.UIPageControlTimerProgress.isRunning`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRunning"))]
+    pub fn is_running(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIPresentationController.presentedViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentedViewController"))]
-    pub fn presented_view_controller(&self) -> UiViewController {
+    /// `UIKit.UIPageControlTimerProgress.resumeTimer()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resumeTimer()"))]
+    pub fn resume_timer(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UIPresentationController.presentationStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentationStyle"))]
-    pub fn presentation_style(&self) -> UiModalPresentationStyle {
+    /// `UIKit.UIPageControlTimerProgress.pauseTimer()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pauseTimer()"))]
+    pub fn pause_timer(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UIPresentationController.containerView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "containerView"))]
-    pub fn container_view(&self) -> Option<UiView> {
+    /// `UIKit.UIPageControlTimerProgress.preferredDuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredDuration"))]
+    pub fn preferred_duration(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UIPresentationController.init(presentedViewController:presenting:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(presentedViewController:presenting:)")
-    )]
-    pub fn with_presented_view_controller_presenting(
-        main: MainThread,
-        presented_view_controller: &UiViewController,
-        presenting_view_controller: Option<&UiViewController>,
-    ) -> UiPresentationController {
-        let _ = (presented_view_controller, presenting_view_controller);
-        main.never()
-    }
-
-    /// `UIKit.UIPresentationController.adaptivePresentationStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "adaptivePresentationStyle"))]
-    pub fn adaptive_presentation_style(&self) -> UiModalPresentationStyle {
+    /// Sets `UIKit.UIPageControlTimerProgress.preferredDuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredDuration", set))]
+    pub fn set_preferred_duration(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPresentationController.adaptivePresentationStyle(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "adaptivePresentationStyle(for:)")
-    )]
-    pub fn adaptive_presentation_style_for(
-        &self,
-        trait_collection: &UiTraitCollection,
-    ) -> UiModalPresentationStyle {
-        let _ = trait_collection;
+    /// `UIKit.UIPageControlTimerProgress.setDuration(_:forPage:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDuration(_:forPage:)"))]
+    pub fn set_duration(&self, duration: f64, page: isize) {
+        let _ = (duration, page);
         match self.absent {}
     }
 
-    /// `UIKit.UIPresentationController.containerViewWillLayoutSubviews()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "containerViewWillLayoutSubviews()")
-    )]
-    pub fn container_view_will_layout_subviews(&self) {
+    /// `UIKit.UIPageControlTimerProgress.duration(forPage:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "duration(forPage:)"))]
+    pub fn duration(&self, page: isize) -> f64 {
+        let _ = page;
         match self.absent {}
     }
 }
 
-impl UiPresentationController {
-    /// `UIKit.UIPresentationController.containerViewDidLayoutSubviews()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "containerViewDidLayoutSubviews()")
-    )]
-    pub fn container_view_did_layout_subviews(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPresentationController.presentedView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentedView"))]
-    pub fn presented_view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPresentationController.frameOfPresentedViewInContainerView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "frameOfPresentedViewInContainerView")
-    )]
-    pub fn frame_of_presented_view_in_container_view(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPresentationController.shouldPresentInFullscreen`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldPresentInFullscreen"))]
-    pub fn should_present_in_fullscreen(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPresentationController.shouldRemovePresentersView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "shouldRemovePresentersView")
-    )]
-    pub fn should_remove_presenters_view(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPresentationController.presentationTransitionWillBegin()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentationTransitionWillBegin()")
-    )]
-    pub fn presentation_transition_will_begin(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPresentationController.presentationTransitionDidEnd(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentationTransitionDidEnd(_:)")
-    )]
-    pub fn presentation_transition_did_end(&self, completed: bool) {
-        let _ = completed;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPresentationController.dismissalTransitionWillBegin()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "dismissalTransitionWillBegin()")
-    )]
-    pub fn dismissal_transition_will_begin(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPresentationController.dismissalTransitionDidEnd(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "dismissalTransitionDidEnd(_:)")
-    )]
-    pub fn dismissal_transition_did_end(&self, completed: bool) {
-        let _ = completed;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPresentationController.backgroundEffect`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "backgroundEffect", available = "iOS 26.1")
-    )]
-    pub fn background_effect(&self, since: SinceIos26_1) -> Option<UiVisualEffect> {
-        let _ = since;
-        match self.absent {}
-    }
-}
-
-impl UiPresentationController {
-    /// Sets `UIKit.UIPresentationController.backgroundEffect`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "backgroundEffect", set, available = "iOS 26.1")
-    )]
-    pub fn set_background_effect(&self, since: SinceIos26_1, value: Option<&UiVisualEffect>) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIPress`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIPress"))]
-pub struct UiPress {
+/// `UIKit.UIPageViewController`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIPageViewController", main_actor)
+)]
+pub struct UiPageViewController {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiPress {
+impl Clone for UiPageViewController {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiPress {
+impl UiPageViewController {
+    /// The value as a `UIKit.UIViewController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view_controller(&self) -> UiViewController {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIPress`.
+    /// The value, where `object` is a `UIKit.UIPageViewController`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPress> {
+    pub fn downcast(object: &NsObject) -> Option<UiPageViewController> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPress) -> bool {
+    pub fn identical(&self, other: &UiPageViewController) -> bool {
         let _ = other;
         match self.absent {}
     }
+}
+
+impl UiPageViewController {
+    /// `UIKit.UIPageViewController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPageViewController> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UIPageViewController.transitionStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transitionStyle"))]
+    pub fn transition_style(&self) -> UiPageViewControllerTransitionStyle {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPageViewController.navigationOrientation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "navigationOrientation"))]
+    pub fn navigation_orientation(&self) -> UiPageViewControllerNavigationOrientation {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPageViewController.spineLocation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spineLocation"))]
+    pub fn spine_location(&self) -> UiPageViewControllerSpineLocation {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPageViewController.isDoubleSided`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDoubleSided"))]
+    pub fn is_double_sided(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPageViewController.isDoubleSided`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDoubleSided", set))]
+    pub fn set_is_double_sided(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPageViewController.gestureRecognizers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers"))]
+    pub fn gesture_recognizers(&self) -> Vec<UiGestureRecognizer> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPageViewController.viewControllers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewControllers"))]
+    pub fn view_controllers(&self) -> Option<Vec<UiViewController>> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPageViewController.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
+        main: MainThread,
+        nib_name_or_nil: Option<&str>,
+        nib_bundle_or_nil: Option<&Bundle>,
+    ) -> UiPageViewController {
+        let _ = (nib_name_or_nil, nib_bundle_or_nil);
+        main.never()
+    }
+
+    /// `UIKit.UIPageViewController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiPageViewController {
+        main.never()
+    }
+}
+
+/// `UIKit.UIPageViewController.NavigationDirection`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UIPageViewController.NavigationDirection")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiPageViewControllerNavigationDirection {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "forward"))]
+    Forward,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "reverse"))]
+    Reverse,
+}
+
+/// `UIKit.UIPageViewController.NavigationOrientation`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UIPageViewController.NavigationOrientation")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiPageViewControllerNavigationOrientation {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "horizontal"))]
+    Horizontal,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "vertical"))]
+    Vertical,
 }

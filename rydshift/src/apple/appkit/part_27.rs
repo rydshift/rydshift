@@ -3,175 +3,204 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAppKitVersion {
-    /// `AppKit.NSAppKitVersion.macOS13_0`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_0"))]
-    pub fn mac_os13_0(platform: Platform) -> NsAppKitVersion {
+impl NsAccessibilitySearchKey {
+    /// `AppKit.NSAccessibilitySearchKey.plainTextSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "plainTextSearchKey", available = "macOS 26.0")
+    )]
+    pub fn plain_text_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 
-    /// `AppKit.NSAppKitVersion.macOS13_1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_1"))]
-    pub fn mac_os13_1(platform: Platform) -> NsAppKitVersion {
+    /// `AppKit.NSAccessibilitySearchKey.radioGroupSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "radioGroupSearchKey", available = "macOS 26.0")
+    )]
+    pub fn radio_group_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 
-    /// `AppKit.NSAppKitVersion.macOS13_2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_2"))]
-    pub fn mac_os13_2(platform: Platform) -> NsAppKitVersion {
+    /// `AppKit.NSAccessibilitySearchKey.sameTypeSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "sameTypeSearchKey", available = "macOS 26.0")
+    )]
+    pub fn same_type_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 
-    /// `AppKit.NSAppKitVersion.macOS13_3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_3"))]
-    pub fn mac_os13_3(platform: Platform) -> NsAppKitVersion {
+    /// `AppKit.NSAccessibilitySearchKey.staticTextSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "staticTextSearchKey", available = "macOS 26.0")
+    )]
+    pub fn static_text_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 
-    /// `AppKit.NSAppKitVersion.macOS13_4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_4"))]
-    pub fn mac_os13_4(platform: Platform) -> NsAppKitVersion {
+    /// `AppKit.NSAccessibilitySearchKey.styleChangeSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "styleChangeSearchKey", available = "macOS 26.0")
+    )]
+    pub fn style_change_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 
-    /// `AppKit.NSAppKitVersion.macOS13_5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_5"))]
-    pub fn mac_os13_5(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS13_6`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_6"))]
-    pub fn mac_os13_6(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS14_0`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS14_0"))]
-    pub fn mac_os14_0(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS14_1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS14_1"))]
-    pub fn mac_os14_1(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSAppearance`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSAppearance"))]
-pub struct NsAppearance {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsAppearance {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsAppearance {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsAppearance> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsAppearance) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsAppearance {
-    /// `AppKit.NSAppearance.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> NsAppearanceName {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAppearance.performAsCurrentDrawingAppearance(_:)`.
+    /// `AppKit.NSAccessibilitySearchKey.tableSameLevelSearchKey`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "performAsCurrentDrawingAppearance(_:)",
-            callback = "during"
+            static_property = "tableSameLevelSearchKey",
+            available = "macOS 26.0"
         )
     )]
-    pub fn perform_as_current_drawing_appearance(&self, block: Box<dyn FnMut()>) {
-        let _ = block;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAppearance.init(named:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(named:)"))]
-    pub fn with_named(platform: Platform, name: &NsAppearanceName) -> Option<NsAppearance> {
-        let _ = name;
-        platform.never()
-    }
-
-    /// `AppKit.NSAppearance.init(appearanceNamed:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(appearanceNamed:bundle:)"))]
-    pub fn with_appearance_named_bundle(
+    pub fn table_same_level_search_key(
         platform: Platform,
-        name: &NsAppearanceName,
-        bundle: Option<&Bundle>,
-    ) -> Option<NsAppearance> {
-        let _ = (name, bundle);
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 
-    /// `AppKit.NSAppearance.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsAppearance> {
-        let _ = coder;
+    /// `AppKit.NSAccessibilitySearchKey.tableSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "tableSearchKey", available = "macOS 26.0")
+    )]
+    pub fn table_search_key(platform: Platform, since: SinceMacos26_0) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 
-    /// `AppKit.NSAppearance.allowsVibrancy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsVibrancy"))]
-    pub fn allows_vibrancy(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAppearance.bestMatch(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "bestMatch(from:)"))]
-    pub fn best_match(&self, appearances: &[&NsAppearanceName]) -> Option<NsAppearanceName> {
-        let _ = appearances;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAppearance.currentDrawing()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "currentDrawing()"))]
-    pub fn current_drawing(platform: Platform) -> NsAppearance {
+    /// `AppKit.NSAccessibilitySearchKey.textFieldSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textFieldSearchKey", available = "macOS 26.0")
+    )]
+    pub fn text_field_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 
-    /// `AppKit.NSAppearance.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsAppearance {
+    /// `AppKit.NSAccessibilitySearchKey.textStateChangeTypeKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textStateChangeTypeKey", available = "macOS 26.0")
+    )]
+    pub fn text_state_change_type_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibilitySearchKey.textStateSyncKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textStateSyncKey", available = "macOS 26.0")
+    )]
+    pub fn text_state_sync_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 }
 
-/// `AppKit.NSAppearance.Name`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSAppearance.Name"))]
-pub struct NsAppearanceName {
+impl NsAccessibilitySearchKey {
+    /// `AppKit.NSAccessibilitySearchKey.underlineSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "underlineSearchKey", available = "macOS 26.0")
+    )]
+    pub fn underline_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibilitySearchKey.unvisitedLinkSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "unvisitedLinkSearchKey", available = "macOS 26.0")
+    )]
+    pub fn unvisited_link_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibilitySearchKey.visitedLinkSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "visitedLinkSearchKey", available = "macOS 26.0")
+    )]
+    pub fn visited_link_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
+        platform.never()
+    }
+}
+
+/// `AppKit.NSAccessibilitySortDirection`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "AppKit.NSAccessibilitySortDirection")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsAccessibilitySortDirection {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unknown"))]
+    Unknown,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "ascending"))]
+    Ascending,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "descending"))]
+    Descending,
+}
+
+/// `AppKit.NSAccessibility.SortDirectionValue`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSAccessibility.SortDirectionValue")
+)]
+pub struct NsAccessibilitySortDirectionValue {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsAppearanceName {
+impl Clone for NsAccessibilitySortDirectionValue {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}

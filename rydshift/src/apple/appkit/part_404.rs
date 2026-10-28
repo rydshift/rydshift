@@ -3,214 +3,214 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindowLevel {
-    /// `AppKit.NSWindow.Level.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
-    pub fn new(main: MainThread, raw_value: isize) -> NsWindowLevel {
+impl NsTextContentStorage {
+    /// `AppKit.NSTextContentStorage.includesTextListMarkers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "includesTextListMarkers", available = "macOS 26.0")
+    )]
+    pub fn includes_text_list_markers(&self, since: SinceMacos26_0) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextContentStorage.includesTextListMarkers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "includesTextListMarkers", set, available = "macOS 26.0")
+    )]
+    pub fn set_includes_text_list_markers(&self, since: SinceMacos26_0, value: bool) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentStorage.attributedString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString"))]
+    pub fn attributed_string(&self) -> Option<NsAttributedString> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextContentStorage.attributedString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString", set))]
+    pub fn set_attributed_string(&self, value: Option<&NsAttributedString>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentStorage.attributedString(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedString(for:)"))]
+    pub fn attributed_string_for(
+        &self,
+        text_element: &NsTextElement,
+    ) -> Option<NsAttributedString> {
+        let _ = text_element;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentStorage.textElement(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textElement(for:)"))]
+    pub fn text_element(&self, attributed_string: &NsAttributedString) -> Option<NsTextElement> {
+        let _ = attributed_string;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentStorage.adjustedRange(from:forEditingTextSelection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "adjustedRange(from:forEditingTextSelection:)")
+    )]
+    pub fn adjusted_range(
+        &self,
+        text_range: &NsTextRange,
+        for_editing_text_selection: bool,
+    ) -> Option<NsTextRange> {
+        let _ = (text_range, for_editing_text_selection);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentStorage.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextContentStorage {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentStorage.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextContentStorage> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentStorage.textStorage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorage"))]
+    pub fn text_storage(&self) -> Option<NsTextStorage> {
+        match self.absent {}
+    }
+}
+
+impl NsTextContentStorage {
+    /// Sets `AppKit.NSTextContentStorage.textStorage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorage", set))]
+    pub fn set_text_storage(&self, value: Option<&NsTextStorage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentStorage.processEditing(for:edited:range:changeInLength:invalidatedRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "processEditing(for:edited:range:changeInLength:invalidatedRange:)"
+        )
+    )]
+    pub fn process_editing(
+        &self,
+        text_storage: &NsTextStorage,
+        edit_mask: &NsTextStorageEditActions,
+        new_char_range: NsRange,
+        delta: isize,
+        invalidated_char_range: NsRange,
+    ) {
+        let _ = (
+            text_storage,
+            edit_mask,
+            new_char_range,
+            delta,
+            invalidated_char_range,
+        );
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextContentStorage.performEditingTransaction(for:using:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "performEditingTransaction(for:using:)",
+            callback = "during"
+        )
+    )]
+    pub fn perform_editing_transaction(
+        &self,
+        text_storage: &NsTextStorage,
+        transaction: Box<dyn FnMut()>,
+    ) {
+        let _ = (text_storage, transaction);
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSTextContentType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSTextContentType"))]
+pub struct NsTextContentType {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsTextContentType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsTextContentType {
+    /// `AppKit.NSTextContentType.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsTextContentType {
         let _ = raw_value;
-        main.never()
+        platform.never()
     }
 
-    /// `AppKit.NSWindow.Level.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: isize) -> NsWindowLevel {
-        let _ = raw_value;
-        main.never()
+    /// `AppKit.NSTextContentType.username`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "username"))]
+    pub fn username(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// `AppKit.NSWindow.Level.normal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "normal", main_actor))]
-    pub fn normal(main: MainThread) -> NsWindowLevel {
-        main.never()
+    /// `AppKit.NSTextContentType.password`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "password"))]
+    pub fn password(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// `AppKit.NSWindow.Level.floating`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "floating", main_actor)
-    )]
-    pub fn floating(main: MainThread) -> NsWindowLevel {
-        main.never()
+    /// `AppKit.NSTextContentType.oneTimeCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "oneTimeCode"))]
+    pub fn one_time_code(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// `AppKit.NSWindow.Level.submenu`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "submenu", main_actor)
-    )]
-    pub fn submenu(main: MainThread) -> NsWindowLevel {
-        main.never()
+    /// `AppKit.NSTextContentType.newPassword`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "newPassword"))]
+    pub fn new_password(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// `AppKit.NSWindow.Level.tornOffMenu`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "tornOffMenu", main_actor)
-    )]
-    pub fn torn_off_menu(main: MainThread) -> NsWindowLevel {
-        main.never()
+    /// `AppKit.NSTextContentType.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// `AppKit.NSWindow.Level.mainMenu`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "mainMenu", main_actor)
-    )]
-    pub fn main_menu(main: MainThread) -> NsWindowLevel {
-        main.never()
+    /// `AppKit.NSTextContentType.namePrefix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "namePrefix"))]
+    pub fn name_prefix(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// `AppKit.NSWindow.Level.statusBar`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "statusBar", main_actor)
-    )]
-    pub fn status_bar(main: MainThread) -> NsWindowLevel {
-        main.never()
+    /// `AppKit.NSTextContentType.givenName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "givenName"))]
+    pub fn given_name(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// `AppKit.NSWindow.Level.modalPanel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "modalPanel", main_actor)
-    )]
-    pub fn modal_panel(main: MainThread) -> NsWindowLevel {
-        main.never()
+    /// `AppKit.NSTextContentType.middleName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "middleName"))]
+    pub fn middle_name(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// `AppKit.NSWindow.Level.popUpMenu`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "popUpMenu", main_actor)
-    )]
-    pub fn pop_up_menu(main: MainThread) -> NsWindowLevel {
-        main.never()
-    }
-}
-
-impl NsWindowLevel {
-    /// `AppKit.NSWindow.Level.screenSaver`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "screenSaver", main_actor)
-    )]
-    pub fn screen_saver(main: MainThread) -> NsWindowLevel {
-        main.never()
-    }
-}
-
-/// `AppKit.NSWindow.NumberListOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSWindow.NumberListOptions")
-)]
-pub struct NsWindowNumberListOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsWindowNumberListOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsWindowNumberListOptions {
-    /// `AppKit.NSWindow.NumberListOptions.allApplications`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "allApplications", main_actor)
-    )]
-    pub fn all_applications(main: MainThread) -> NsWindowNumberListOptions {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.NumberListOptions.allSpaces`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "allSpaces", main_actor)
-    )]
-    pub fn all_spaces(main: MainThread) -> NsWindowNumberListOptions {
-        main.never()
-    }
-}
-
-/// `AppKit.NSWindow.OcclusionState`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSWindow.OcclusionState")
-)]
-pub struct NsWindowOcclusionState {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsWindowOcclusionState {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsWindowOcclusionState {
-    /// `AppKit.NSWindow.OcclusionState.visible`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "visible", main_actor)
-    )]
-    pub fn visible(main: MainThread) -> NsWindowOcclusionState {
-        main.never()
-    }
-}
-
-/// `AppKit.NSWindow.OrderingMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSWindow.OrderingMode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsWindowOrderingMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "above"))]
-    Above,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "below"))]
-    Below,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "out"))]
-    Out,
-}
-
-/// `AppKit.NSWindow.SelectionDirection`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSWindow.SelectionDirection")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsWindowSelectionDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "directSelection"))]
-    DirectSelection,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "selectingNext"))]
-    SelectingNext,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "selectingPrevious"))]
-    SelectingPrevious,
-}
-
-/// `AppKit.NSWindow.SharingType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSWindow.SharingType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsWindowSharingType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "readOnly"))]
-    ReadOnly,
-}
-
-/// `AppKit.NSWindow.StyleMask`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSWindow.StyleMask")
-)]
-pub struct NsWindowStyleMask {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsWindowStyleMask {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+    /// `AppKit.NSTextContentType.familyName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "familyName"))]
+    pub fn family_name(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 }

@@ -3,214 +3,214 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Nsurl {
-    /// `Foundation.NSURL.bookmarkData(withContentsOf:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "bookmarkData(withContentsOf:)", throws)
-    )]
-    pub fn bookmark_data_with_contents_of(
-        platform: Platform,
-        bookmark_file_url: &Url,
-    ) -> Result<Vec<u8>, Error> {
-        let _ = bookmark_file_url;
+impl NsValue {
+    /// `Foundation.NSValue.init(range:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(range:)"))]
+    pub fn with_range(platform: Platform, range: NsRange) -> NsValue {
+        let _ = range;
         platform.never()
     }
 
-    /// `Foundation.NSURL.init(resolvingAliasFileAt:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(resolvingAliasFileAt:options:)", throws)
-    )]
-    pub fn with_resolving_alias_file_at_options(
-        platform: Platform,
-        url: &Url,
-        options: NsurlBookmarkResolutionOptions,
-    ) -> Result<Nsurl, Error> {
-        let _ = (url, options);
-        platform.never()
-    }
-
-    /// `Foundation.NSURL.startAccessingSecurityScopedResource()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "startAccessingSecurityScopedResource()")
-    )]
-    pub fn start_accessing_security_scoped_resource(&self) -> bool {
+    /// `Foundation.NSValue.rangeValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeValue"))]
+    pub fn range_value(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// `Foundation.NSURL.stopAccessingSecurityScopedResource()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "stopAccessingSecurityScopedResource()")
-    )]
-    pub fn stop_accessing_security_scoped_resource(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.init(coder:)`.
+    /// `Foundation.NSValue.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<Nsurl> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsValue> {
         let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.NSURL.fileURL(withPathComponents:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "fileURL(withPathComponents:)")
-    )]
-    pub fn file_url_with_path_components(platform: Platform, components: &[&str]) -> Option<Url> {
-        let _ = components;
+    /// `Foundation.NSValue.init(nonretainedObject:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nonretainedObject:)"))]
+    pub fn with_nonretained_object(platform: Platform, an_object: Option<&NsObject>) -> NsValue {
+        let _ = an_object;
         platform.never()
     }
 
-    /// `Foundation.NSURL.pathComponents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pathComponents"))]
-    pub fn path_components(&self) -> Option<Vec<String>> {
+    /// `Foundation.NSValue.isEqual(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
+    pub fn is_equal(&self, value: &NsValue) -> bool {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSURL.lastPathComponent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastPathComponent"))]
-    pub fn last_path_component(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.NSValue.init(point:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(point:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn with_point(platform: Platform, point: CgPoint) -> NsValue {
+        let _ = point;
+        platform.never()
     }
 
-    /// `Foundation.NSURL.pathExtension`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pathExtension"))]
-    pub fn path_extension(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.NSValue.init(size:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(size:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn with_size(platform: Platform, size: CgSize) -> NsValue {
+        let _ = size;
+        platform.never()
     }
 
-    /// `Foundation.NSURL.appendingPathComponent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "appendingPathComponent(_:)"))]
-    pub fn appending_path_component(&self, path_component: &str) -> Option<Url> {
-        let _ = path_component;
+    /// `Foundation.NSValue.init(rect:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(rect:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn with_rect(platform: Platform, rect: CgRect) -> NsValue {
+        let _ = rect;
+        platform.never()
+    }
+
+    /// `Foundation.NSValue.init(edgeInsets:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(edgeInsets:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn with_edge_insets(platform: Platform, insets: NsEdgeInsets) -> NsValue {
+        let _ = insets;
+        platform.never()
+    }
+
+    /// `Foundation.NSValue.pointValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "pointValue", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn point_value(&self) -> CgPoint {
         match self.absent {}
     }
 }
 
-impl Nsurl {
-    /// `Foundation.NSURL.appendingPathComponent(_:isDirectory:)`.
+impl NsValue {
+    /// `Foundation.NSValue.sizeValue`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "appendingPathComponent(_:isDirectory:)")
+        rydshift_tool::apple(property = "sizeValue", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn appending_path_component_is_directory(
-        &self,
-        path_component: &str,
-        is_directory: bool,
-    ) -> Option<Url> {
-        let _ = (path_component, is_directory);
+    pub fn size_value(&self) -> CgSize {
         match self.absent {}
     }
 
-    /// `Foundation.NSURL.deletingLastPathComponent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "deletingLastPathComponent"))]
-    pub fn deleting_last_path_component(&self) -> Option<Url> {
+    /// `Foundation.NSValue.rectValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "rectValue", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn rect_value(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `Foundation.NSURL.appendingPathExtension(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "appendingPathExtension(_:)"))]
-    pub fn appending_path_extension(&self, path_extension: &str) -> Option<Url> {
-        let _ = path_extension;
+    /// `Foundation.NSValue.edgeInsetsValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "edgeInsetsValue",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn edge_insets_value(&self) -> NsEdgeInsets {
         match self.absent {}
     }
 
-    /// `Foundation.NSURL.deletingPathExtension`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "deletingPathExtension"))]
-    pub fn deleting_path_extension(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.standardizingPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardizingPath"))]
-    pub fn standardizing_path(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.resolvingSymlinksInPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resolvingSymlinksInPath"))]
-    pub fn resolving_symlinks_in_path(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.init()`.
+    /// `Foundation.NSValue.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> Nsurl {
+    pub fn new(platform: Platform) -> NsValue {
+        platform.never()
+    }
+
+    /// `Foundation.NSValue.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSValue.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
 }
 
-/// `Foundation.NSURL.BookmarkCreationOptions`.
+/// `Foundation.NSValueTransformerName`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSURL.BookmarkCreationOptions", options)
+    rydshift_tool::apple(structure = "Foundation.NSValueTransformerName")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsurlBookmarkCreationOptions(pub usize);
-
-impl NsurlBookmarkCreationOptions {
-    /// `Foundation.NSURL.BookmarkCreationOptions.minimalBookmark`.
-    pub const MINIMAL_BOOKMARK: NsurlBookmarkCreationOptions = NsurlBookmarkCreationOptions(512);
-
-    /// `Foundation.NSURL.BookmarkCreationOptions.suitableForBookmarkFile`.
-    pub const SUITABLE_FOR_BOOKMARK_FILE: NsurlBookmarkCreationOptions =
-        NsurlBookmarkCreationOptions(1024);
-
-    /// `Foundation.NSURL.BookmarkCreationOptions.withSecurityScope`.
-    pub const WITH_SECURITY_SCOPE: NsurlBookmarkCreationOptions =
-        NsurlBookmarkCreationOptions(2048);
-
-    /// `Foundation.NSURL.BookmarkCreationOptions.securityScopeAllowOnlyReadAccess`.
-    pub const SECURITY_SCOPE_ALLOW_ONLY_READ_ACCESS: NsurlBookmarkCreationOptions =
-        NsurlBookmarkCreationOptions(4096);
-
-    /// `Foundation.NSURL.BookmarkCreationOptions.withoutImplicitSecurityScope`.
-    pub const WITHOUT_IMPLICIT_SECURITY_SCOPE: NsurlBookmarkCreationOptions =
-        NsurlBookmarkCreationOptions(536870912);
+pub struct NsValueTransformerName {
+    pub(crate) absent: Absent,
 }
 
-impl std::ops::BitOr for NsurlBookmarkCreationOptions {
-    type Output = NsurlBookmarkCreationOptions;
-
-    fn bitor(self, other: NsurlBookmarkCreationOptions) -> NsurlBookmarkCreationOptions {
-        NsurlBookmarkCreationOptions(self.0 | other.0)
+impl Clone for NsValueTransformerName {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }
 
-/// `Foundation.NSURL.BookmarkResolutionOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSURL.BookmarkResolutionOptions", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsurlBookmarkResolutionOptions(pub usize);
+impl NsValueTransformerName {
+    /// `Foundation.NSValueTransformerName.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsValueTransformerName {
+        let _ = raw_value;
+        platform.never()
+    }
 
-impl NsurlBookmarkResolutionOptions {
-    /// `Foundation.NSURL.BookmarkResolutionOptions.withoutUI`.
-    pub const WITHOUT_UI: NsurlBookmarkResolutionOptions = NsurlBookmarkResolutionOptions(256);
+    /// `Foundation.NSValueTransformerName.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsValueTransformerName {
+        let _ = raw_value;
+        platform.never()
+    }
 
-    /// `Foundation.NSURL.BookmarkResolutionOptions.withoutMounting`.
-    pub const WITHOUT_MOUNTING: NsurlBookmarkResolutionOptions =
-        NsurlBookmarkResolutionOptions(512);
+    /// `Foundation.NSValueTransformerName.negateBooleanTransformerName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "negateBooleanTransformerName")
+    )]
+    pub fn negate_boolean_transformer_name(platform: Platform) -> NsValueTransformerName {
+        platform.never()
+    }
 
-    /// `Foundation.NSURL.BookmarkResolutionOptions.withSecurityScope`.
-    pub const WITH_SECURITY_SCOPE: NsurlBookmarkResolutionOptions =
-        NsurlBookmarkResolutionOptions(1024);
+    /// `Foundation.NSValueTransformerName.isNilTransformerName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isNilTransformerName")
+    )]
+    pub fn is_nil_transformer_name(platform: Platform) -> NsValueTransformerName {
+        platform.never()
+    }
 
-    /// `Foundation.NSURL.BookmarkResolutionOptions.withoutImplicitStartAccessing`.
-    pub const WITHOUT_IMPLICIT_START_ACCESSING: NsurlBookmarkResolutionOptions =
-        NsurlBookmarkResolutionOptions(32768);
-}
+    /// `Foundation.NSValueTransformerName.isNotNilTransformerName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isNotNilTransformerName")
+    )]
+    pub fn is_not_nil_transformer_name(platform: Platform) -> NsValueTransformerName {
+        platform.never()
+    }
 
-impl std::ops::BitOr for NsurlBookmarkResolutionOptions {
-    type Output = NsurlBookmarkResolutionOptions;
-
-    fn bitor(self, other: NsurlBookmarkResolutionOptions) -> NsurlBookmarkResolutionOptions {
-        NsurlBookmarkResolutionOptions(self.0 | other.0)
+    /// `Foundation.NSValueTransformerName.secureUnarchiveFromDataTransformerName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "secureUnarchiveFromDataTransformerName")
+    )]
+    pub fn secure_unarchive_from_data_transformer_name(
+        platform: Platform,
+    ) -> NsValueTransformerName {
+        platform.never()
     }
 }

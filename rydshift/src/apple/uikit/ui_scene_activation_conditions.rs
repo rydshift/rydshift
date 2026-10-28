@@ -104,6 +104,22 @@ impl UiSceneActivationConditions {
         let _ = value;
         match self.absent {}
     }
+
+    /// `UIKit.UISceneActivationConditions.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISceneActivationConditions.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(main: MainThread) -> bool {
+        main.never()
+    }
 }
 
 /// `UIKit.UIScene.ActivationRequestOptions`.

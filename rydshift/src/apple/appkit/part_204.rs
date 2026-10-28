@@ -3,170 +3,134 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMutableParagraphStyle {
-    /// Sets `AppKit.NSMutableParagraphStyle.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
-    pub fn set_alignment(&self, value: NsTextAlignment) {
-        let _ = value;
-        match self.absent {}
+impl NsImageRep {
+    /// `AppKit.NSImageRep.init(pasteboard:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pasteboard:)"))]
+    pub fn with_pasteboard(platform: Platform, pasteboard: &NsPasteboard) -> Option<NsImageRep> {
+        let _ = pasteboard;
+        platform.never()
     }
 
-    /// `AppKit.NSMutableParagraphStyle.tighteningFactorForTruncation`.
+    /// `AppKit.NSImageRep.registryDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "tighteningFactorForTruncation")
+        rydshift_tool::apple(static_property = "registryDidChangeNotification")
     )]
-    pub fn tightening_factor_for_truncation(&self) -> f32 {
-        match self.absent {}
+    pub fn registry_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSMutableParagraphStyle.tighteningFactorForTruncation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "tighteningFactorForTruncation", set)
-    )]
-    pub fn set_tightening_factor_for_truncation(&self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMutableParagraphStyle.textBlocks`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textBlocks"))]
-    pub fn text_blocks(&self) -> Vec<NsTextBlock> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMutableParagraphStyle.textBlocks`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textBlocks", set))]
-    pub fn set_text_blocks(&self, value: &[&NsTextBlock]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMutableParagraphStyle.headerLevel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerLevel"))]
-    pub fn header_level(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMutableParagraphStyle.headerLevel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerLevel", set))]
-    pub fn set_header_level(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMutableParagraphStyle.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsMutableParagraphStyle> {
+    /// `AppKit.NSImageRep.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSMutableParagraphStyle.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsMutableParagraphStyle {
-        platform.never()
+        match self.absent {}
     }
 }
 
-/// `AppKit.NSNib`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSNib"))]
-pub struct NsNib {
+/// `AppKit.NSImageRep.HintKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSImageRep.HintKey")
+)]
+pub struct NsImageRepHintKey {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsNib {
+impl Clone for NsImageRepHintKey {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsNib {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSNib`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsNib> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsNib) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsNib {
-    /// `AppKit.NSNib.init(nibData:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibData:bundle:)"))]
-    pub fn with_nib_data_bundle(
-        platform: Platform,
-        nib_data: &[u8],
-        bundle: Option<&Bundle>,
-    ) -> NsNib {
-        let _ = (nib_data, bundle);
+impl NsImageRepHintKey {
+    /// `AppKit.NSImageRep.HintKey.ctm`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ctm"))]
+    pub fn ctm(platform: Platform) -> NsImageRepHintKey {
         platform.never()
     }
 
-    /// `AppKit.NSNib.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsNib> {
-        let _ = coder;
+    /// `AppKit.NSImageRep.HintKey.interpolation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "interpolation"))]
+    pub fn interpolation(platform: Platform) -> NsImageRepHintKey {
         platform.never()
     }
 
-    /// `AppKit.NSNib.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsNib {
+    /// `AppKit.NSImageRep.HintKey.userInterfaceLayoutDirection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "userInterfaceLayoutDirection")
+    )]
+    pub fn user_interface_layout_direction(platform: Platform) -> NsImageRepHintKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSImageRep.HintKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsImageRepHintKey {
+        let _ = raw_value;
         platform.never()
     }
 }
 
-/// `AppKit.NSObjectController`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSObjectController"))]
-pub struct NsObjectController {
+/// `AppKit.NSImage.ResizingMode`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSImage.ResizingMode"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsImageResizingMode {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "tile"))]
+    Tile,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "stretch"))]
+    Stretch,
+}
+
+/// `AppKit.NSImageScaling`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSImageScaling"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsImageScaling {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "scaleProportionallyDown"))]
+    ScaleProportionallyDown,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "scaleAxesIndependently"))]
+    ScaleAxesIndependently,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "scaleNone"))]
+    ScaleNone,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "scaleProportionallyUpOrDown"))]
+    ScaleProportionallyUpOrDown,
+}
+
+/// `AppKit.NSImage.SymbolConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSImage.SymbolConfiguration")
+)]
+pub struct NsImageSymbolConfiguration {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsObjectController {
+impl Clone for NsImageSymbolConfiguration {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsObjectController {
-    /// The value as a `AppKit.NSController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_controller(&self) -> NsController {
-        match self.absent {}
-    }
-
+impl NsImageSymbolConfiguration {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSObjectController`.
+    /// The value, where `object` is a `AppKit.NSImage.SymbolConfiguration`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsObjectController> {
+    pub fn downcast(object: &NsObject) -> Option<NsImageSymbolConfiguration> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsObjectController) -> bool {
+    pub fn identical(&self, other: &NsImageSymbolConfiguration) -> bool {
         let _ = other;
         match self.absent {}
     }

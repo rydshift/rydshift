@@ -3,129 +3,235 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsObject {
-    /// `ObjectiveC.NSObject.accessibilityCustomRotors`.
+impl UiUpdateInfo {
+    /// `UIKit.UIUpdateInfo.current(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "accessibilityCustomRotors", main_actor, module = "UIKit")
+        rydshift_tool::apple(static_method = "current(for:)", available = "iOS 18.0")
     )]
-    pub fn accessibility_custom_rotors(
-        &self,
+    pub fn current_for_ui_window_scene(
         main: MainThread,
-    ) -> Option<Vec<UiAccessibilityCustomRotor>> {
+        window_scene: &UiWindowScene,
+    ) -> Option<UiUpdateInfo> {
+        let _ = window_scene;
         main.never()
     }
 
-    /// Sets `ObjectiveC.NSObject.accessibilityCustomRotors`.
+    /// `UIKit.UIUpdateInfo.current(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "current(for:)", available = "iOS 18.0")
+    )]
+    pub fn current_for_ui_view(main: MainThread, view: &UiView) -> Option<UiUpdateInfo> {
+        let _ = view;
+        main.never()
+    }
+
+    /// `UIKit.UIUpdateInfo.modelTime`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "modelTime", available = "iOS 18.0")
+    )]
+    pub fn model_time(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIUpdateInfo.completionDeadlineTime`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "completionDeadlineTime", available = "iOS 18.0")
+    )]
+    pub fn completion_deadline_time(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIUpdateInfo.estimatedPresentationTime`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "estimatedPresentationTime", available = "iOS 18.0")
+    )]
+    pub fn estimated_presentation_time(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIUpdateInfo.isImmediatePresentationExpected`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isImmediatePresentationExpected", available = "iOS 18.0")
+    )]
+    pub fn is_immediate_presentation_expected(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIUpdateInfo.isLowLatencyEventDispatchConfirmed`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "accessibilityCustomRotors",
-            set,
-            main_actor,
-            module = "UIKit"
+            property = "isLowLatencyEventDispatchConfirmed",
+            available = "iOS 18.0"
         )
     )]
-    pub fn set_accessibility_custom_rotors(
+    pub fn is_low_latency_event_dispatch_confirmed(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIUpdateInfo.isPerformingLowLatencyPhases`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isPerformingLowLatencyPhases", available = "iOS 18.0")
+    )]
+    pub fn is_performing_low_latency_phases(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIUpdateLink`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIUpdateLink", main_actor, available = "iOS 18.0")
+)]
+pub struct UiUpdateLink {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiUpdateLink {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiUpdateLink {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIUpdateLink`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiUpdateLink> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiUpdateLink) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiUpdateLink {
+    /// `UIKit.UIUpdateLink.init(windowScene:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(windowScene:)", available = "iOS 18.0")
+    )]
+    pub fn with_window_scene(main: MainThread, window_scene: &UiWindowScene) -> UiUpdateLink {
+        let _ = window_scene;
+        main.never()
+    }
+
+    /// `UIKit.UIUpdateLink.init(view:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(view:)", available = "iOS 18.0")
+    )]
+    pub fn with_view(main: MainThread, view: &UiView) -> UiUpdateLink {
+        let _ = view;
+        main.never()
+    }
+
+    /// `UIKit.UIUpdateLink.addAction(to:handler:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "addAction(to:handler:)",
+            available = "iOS 18.0",
+            callback = "main"
+        )
+    )]
+    pub fn add_action_to_handler(
         &self,
-        main: MainThread,
-        value: Option<&[&UiAccessibilityCustomRotor]>,
+        phase: &UiUpdateActionPhase,
+        handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>,
     ) {
-        let _ = value;
-        main.never()
+        let _ = (phase, handler);
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.isAccessibilityElement`.
+    /// `UIKit.UIUpdateLink.isEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isAccessibilityElement", main_actor, module = "UIKit")
+        rydshift_tool::apple(property = "isEnabled", available = "iOS 18.0")
     )]
-    pub fn is_accessibility_element(&self, main: MainThread) -> bool {
-        main.never()
+    pub fn is_enabled(&self) -> bool {
+        match self.absent {}
     }
 
-    /// Sets `ObjectiveC.NSObject.isAccessibilityElement`.
+    /// Sets `UIKit.UIUpdateLink.isEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isEnabled", set, available = "iOS 18.0")
+    )]
+    pub fn set_is_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIUpdateLink.requiresContinuousUpdates`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "requiresContinuousUpdates", available = "iOS 18.0")
+    )]
+    pub fn requires_continuous_updates(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIUpdateLink.requiresContinuousUpdates`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "requiresContinuousUpdates", set, available = "iOS 18.0")
+    )]
+    pub fn set_requires_continuous_updates(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIUpdateLink.wantsLowLatencyEventDispatch`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "wantsLowLatencyEventDispatch", available = "iOS 18.0")
+    )]
+    pub fn wants_low_latency_event_dispatch(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIUpdateLink.wantsLowLatencyEventDispatch`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "isAccessibilityElement",
+            property = "wantsLowLatencyEventDispatch",
             set,
-            main_actor,
-            module = "UIKit"
+            available = "iOS 18.0"
         )
     )]
-    pub fn set_is_accessibility_element(&self, main: MainThread, value: bool) {
+    pub fn set_wants_low_latency_event_dispatch(&self, value: bool) {
         let _ = value;
-        main.never()
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityLabel`.
+    /// `UIKit.UIUpdateLink.wantsImmediatePresentation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "accessibilityLabel", main_actor, module = "UIKit")
+        rydshift_tool::apple(property = "wantsImmediatePresentation", available = "iOS 18.0")
     )]
-    pub fn accessibility_label(&self, main: MainThread) -> Option<String> {
-        main.never()
-    }
-
-    /// Sets `ObjectiveC.NSObject.accessibilityLabel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "accessibilityLabel", set, main_actor, module = "UIKit")
-    )]
-    pub fn set_accessibility_label(&self, main: MainThread, value: Option<&str>) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `ObjectiveC.NSObject.accessibilityAttributedLabel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityAttributedLabel",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_attributed_label(&self, main: MainThread) -> Option<NsAttributedString> {
-        main.never()
-    }
-
-    /// Sets `ObjectiveC.NSObject.accessibilityAttributedLabel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityAttributedLabel",
-            set,
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn set_accessibility_attributed_label(
-        &self,
-        main: MainThread,
-        value: Option<&NsAttributedString>,
-    ) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `ObjectiveC.NSObject.accessibilityHint`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "accessibilityHint", main_actor, module = "UIKit")
-    )]
-    pub fn accessibility_hint(&self, main: MainThread) -> Option<String> {
-        main.never()
-    }
-
-    /// Sets `ObjectiveC.NSObject.accessibilityHint`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "accessibilityHint", set, main_actor, module = "UIKit")
-    )]
-    pub fn set_accessibility_hint(&self, main: MainThread, value: Option<&str>) {
-        let _ = value;
-        main.never()
+    pub fn wants_immediate_presentation(&self) -> bool {
+        match self.absent {}
     }
 }

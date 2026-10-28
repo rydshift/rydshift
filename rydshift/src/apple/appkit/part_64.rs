@@ -3,206 +3,197 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCell {
-    /// Sets `AppKit.NSCell.isScrollable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollable", set))]
-    pub fn set_is_scrollable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+impl NsBindingName {
+    /// `AppKit.NSBindingName.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "font"))]
+    pub fn font(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
-    pub fn is_highlighted(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSBindingName.fontBold`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fontBold"))]
+    pub fn font_bold(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
-    pub fn set_is_highlighted(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.fontFamilyName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fontFamilyName"))]
+    pub fn font_family_name(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
-    pub fn alignment(&self) -> NsTextAlignment {
-        match self.absent {}
+    /// `AppKit.NSBindingName.fontItalic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fontItalic"))]
+    pub fn font_italic(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
-    pub fn set_alignment(&self, value: NsTextAlignment) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.fontName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fontName"))]
+    pub fn font_name(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.wraps`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wraps"))]
-    pub fn wraps(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSBindingName.fontSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fontSize"))]
+    pub fn font_size(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.wraps`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wraps", set))]
-    pub fn set_wraps(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.headerTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "headerTitle"))]
+    pub fn header_title(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
-    pub fn font(&self) -> Option<NsFont> {
-        match self.absent {}
+    /// `AppKit.NSBindingName.hidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hidden"))]
+    pub fn hidden(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
-    pub fn set_font(&self, value: Option<&NsFont>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "image"))]
+    pub fn image(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.keyEquivalent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalent"))]
-    pub fn key_equivalent(&self) -> String {
-        match self.absent {}
+    /// `AppKit.NSBindingName.includedKeys`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "includedKeys"))]
+    pub fn included_keys(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 }
 
-impl NsCell {
-    /// `AppKit.NSCell.formatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatter"))]
-    pub fn formatter(&self) -> Option<Formatter> {
-        match self.absent {}
+impl NsBindingName {
+    /// `AppKit.NSBindingName.initialKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "initialKey"))]
+    pub fn initial_key(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.formatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatter", set))]
-    pub fn set_formatter(&self, value: Option<&Formatter>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.initialValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "initialValue"))]
+    pub fn initial_value(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.hasValidObjectValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasValidObjectValue"))]
-    pub fn has_valid_object_value(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSBindingName.isIndeterminate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isIndeterminate"))]
+    pub fn is_indeterminate(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.stringValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stringValue"))]
-    pub fn string_value(&self) -> String {
-        match self.absent {}
+    /// `AppKit.NSBindingName.label`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "label"))]
+    pub fn label(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.stringValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stringValue", set))]
-    pub fn set_string_value(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.localizedKeyDictionary`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "localizedKeyDictionary")
+    )]
+    pub fn localized_key_dictionary(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.compare(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:)"))]
-    pub fn compare(&self, other_cell: &NsObject) -> ComparisonResult {
-        let _ = other_cell;
-        match self.absent {}
+    /// `AppKit.NSBindingName.managedObjectContext`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "managedObjectContext")
+    )]
+    pub fn managed_object_context(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.intValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue"))]
-    pub fn int_value(&self) -> i32 {
-        match self.absent {}
+    /// `AppKit.NSBindingName.maximumRecents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "maximumRecents"))]
+    pub fn maximum_recents(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.intValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue", set))]
-    pub fn set_int_value(&self, value: i32) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.maxValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "maxValue"))]
+    pub fn max_value(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.floatValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue"))]
-    pub fn float_value(&self) -> f32 {
-        match self.absent {}
+    /// `AppKit.NSBindingName.maxWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "maxWidth"))]
+    pub fn max_width(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.floatValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue", set))]
-    pub fn set_float_value(&self, value: f32) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.minValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "minValue"))]
+    pub fn min_value(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 }
 
-impl NsCell {
-    /// `AppKit.NSCell.doubleValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue"))]
-    pub fn double_value(&self) -> f64 {
-        match self.absent {}
+impl NsBindingName {
+    /// `AppKit.NSBindingName.minWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "minWidth"))]
+    pub fn min_width(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.doubleValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue", set))]
-    pub fn set_double_value(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.mixedStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mixedStateImage"))]
+    pub fn mixed_state_image(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.integerValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "integerValue"))]
-    pub fn integer_value(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSBindingName.offStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "offStateImage"))]
+    pub fn off_state_image(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.integerValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "integerValue", set))]
-    pub fn set_integer_value(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.onStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "onStateImage"))]
+    pub fn on_state_image(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.takeIntValueFrom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeIntValueFrom(_:)"))]
-    pub fn take_int_value_from(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSBindingName.positioningRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "positioningRect"))]
+    pub fn positioning_rect(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.takeFloatValueFrom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeFloatValueFrom(_:)"))]
-    pub fn take_float_value_from(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSBindingName.predicate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "predicate"))]
+    pub fn predicate(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.takeDoubleValueFrom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeDoubleValueFrom(_:)"))]
-    pub fn take_double_value_from(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSBindingName.recentSearches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "recentSearches"))]
+    pub fn recent_searches(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.takeStringValueFrom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeStringValueFrom(_:)"))]
-    pub fn take_string_value_from(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSBindingName.representedFilename`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "representedFilename")
+    )]
+    pub fn represented_filename(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.takeObjectValueFrom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeObjectValueFrom(_:)"))]
-    pub fn take_object_value_from(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSBindingName.rowHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rowHeight"))]
+    pub fn row_height(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.takeIntegerValueFrom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeIntegerValueFrom(_:)"))]
-    pub fn take_integer_value_from(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSBindingName.selectedIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedIdentifier"))]
+    pub fn selected_identifier(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 }

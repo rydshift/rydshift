@@ -3,221 +3,233 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl XmlElement {
-    /// `Foundation.XMLElement.attribute(forName:)`.
+impl UrlSessionTaskTransactionMetrics {
+    /// `Foundation.URLSessionTaskTransactionMetrics.countOfRequestBodyBytesSent`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "attribute(forName:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(property = "countOfRequestBodyBytesSent")
     )]
-    pub fn attribute_for_name(&self, name: &str) -> Option<XmlNode> {
-        let _ = name;
+    pub fn count_of_request_body_bytes_sent(&self) -> i64 {
         match self.absent {}
     }
 
-    /// `Foundation.XMLElement.attribute(forLocalName:uri:)`.
+    /// `Foundation.URLSessionTaskTransactionMetrics.countOfRequestBodyBytesBeforeEncoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "attribute(forLocalName:uri:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(property = "countOfRequestBodyBytesBeforeEncoding")
     )]
-    pub fn attribute_for_local_name_uri(
-        &self,
-        local_name: &str,
-        uri: Option<&str>,
-    ) -> Option<XmlNode> {
-        let _ = (local_name, uri);
+    pub fn count_of_request_body_bytes_before_encoding(&self) -> i64 {
         match self.absent {}
     }
 
-    /// `Foundation.XMLElement.addNamespace(_:)`.
+    /// `Foundation.URLSessionTaskTransactionMetrics.countOfResponseHeaderBytesReceived`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "addNamespace(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(property = "countOfResponseHeaderBytesReceived")
     )]
-    pub fn add_namespace(&self, a_namespace: &XmlNode) {
-        let _ = a_namespace;
+    pub fn count_of_response_header_bytes_received(&self) -> i64 {
         match self.absent {}
     }
 
-    /// `Foundation.XMLElement.removeNamespace(forPrefix:)`.
+    /// `Foundation.URLSessionTaskTransactionMetrics.countOfResponseBodyBytesReceived`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "removeNamespace(forPrefix:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(property = "countOfResponseBodyBytesReceived")
     )]
-    pub fn remove_namespace(&self, name: &str) {
-        let _ = name;
+    pub fn count_of_response_body_bytes_received(&self) -> i64 {
         match self.absent {}
     }
 
-    /// `Foundation.XMLElement.namespaces`.
+    /// `Foundation.URLSessionTaskTransactionMetrics.countOfResponseBodyBytesAfterDecoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "namespaces", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(property = "countOfResponseBodyBytesAfterDecoding")
     )]
-    pub fn namespaces(&self) -> Option<Vec<XmlNode>> {
+    pub fn count_of_response_body_bytes_after_decoding(&self) -> i64 {
         match self.absent {}
     }
 
-    /// Sets `Foundation.XMLElement.namespaces`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "namespaces",
-            set,
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn set_namespaces(&self, value: Option<&[&XmlNode]>) {
-        let _ = value;
+    /// `Foundation.URLSessionTaskTransactionMetrics.localAddress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localAddress"))]
+    pub fn local_address(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.XMLElement.namespace(forPrefix:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "namespace(forPrefix:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn namespace(&self, name: &str) -> Option<XmlNode> {
-        let _ = name;
+    /// `Foundation.URLSessionTaskTransactionMetrics.remoteAddress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "remoteAddress"))]
+    pub fn remote_address(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.XMLElement.resolveNamespace(forName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "resolveNamespace(forName:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn resolve_namespace(&self, name: &str) -> Option<XmlNode> {
-        let _ = name;
+    /// `Foundation.URLSessionTaskTransactionMetrics.isCellular`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCellular"))]
+    pub fn is_cellular(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.XMLElement.resolvePrefix(forNamespaceURI:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "resolvePrefix(forNamespaceURI:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn resolve_prefix(&self, namespace_uri: &str) -> Option<String> {
-        let _ = namespace_uri;
+    /// `Foundation.URLSessionTaskTransactionMetrics.isExpensive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExpensive"))]
+    pub fn is_expensive(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.XMLElement.insertChild(_:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "insertChild(_:at:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn insert_child(&self, child: &XmlNode, index: isize) {
-        let _ = (child, index);
+    /// `Foundation.URLSessionTaskTransactionMetrics.isConstrained`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isConstrained"))]
+    pub fn is_constrained(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl XmlElement {
-    /// `Foundation.XMLElement.insertChildren(_:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "insertChildren(_:at:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn insert_children(&self, children: &[&XmlNode], index: isize) {
-        let _ = (children, index);
+impl UrlSessionTaskTransactionMetrics {
+    /// `Foundation.URLSessionTaskTransactionMetrics.isMultipath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMultipath"))]
+    pub fn is_multipath(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.XMLElement.removeChild(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "removeChild(at:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn remove_child(&self, index: isize) {
-        let _ = index;
+    /// `Foundation.URLSessionTaskTransactionMetrics.domainResolutionProtocol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "domainResolutionProtocol"))]
+    pub fn domain_resolution_protocol(&self) -> UrlSessionTaskMetricsDomainResolutionProtocol {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.URLSessionUploadTask`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.URLSessionUploadTask")
+)]
+pub struct UrlSessionUploadTask {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlSessionUploadTask {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UrlSessionUploadTask {
+    /// The value as a `Foundation.URLSessionDataTask`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_url_session_data_task(&self) -> UrlSessionDataTask {
         match self.absent {}
     }
 
-    /// `Foundation.XMLElement.setChildren(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "setChildren(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn set_children(&self, children: Option<&[&XmlNode]>) {
-        let _ = children;
+    /// The value as a `Foundation.URLSessionTask`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_url_session_task(&self) -> UrlSessionTask {
         match self.absent {}
     }
 
-    /// `Foundation.XMLElement.addChild(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addChild(_:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn add_child(&self, child: &XmlNode) {
-        let _ = child;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.XMLElement.replaceChild(at:with:)`.
+    /// The value, where `object` is a `Foundation.URLSessionUploadTask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UrlSessionUploadTask> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UrlSessionUploadTask) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UrlSessionUploadTask {
+    /// `Foundation.URLSessionUploadTask.cancel(byProducingResumeData:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "replaceChild(at:with:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(method = "cancel(byProducingResumeData:)", callback = "hopped")
     )]
-    pub fn replace_child(&self, index: isize, node: &XmlNode) {
-        let _ = (index, node);
+    pub fn cancel(&self, completion_handler: Box<dyn FnMut(Option<Vec<u8>>)>) {
+        let _ = completion_handler;
+        match self.absent {}
+    }
+}
+
+/// `Foundation.URLSessionWebSocketTask`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.URLSessionWebSocketTask")
+)]
+pub struct UrlSessionWebSocketTask {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlSessionWebSocketTask {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UrlSessionWebSocketTask {
+    /// The value as a `Foundation.URLSessionTask`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_url_session_task(&self) -> UrlSessionTask {
         match self.absent {}
     }
 
-    /// `Foundation.XMLElement.normalizeAdjacentTextNodesPreservingCDATA(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "normalizeAdjacentTextNodesPreservingCDATA(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn normalize_adjacent_text_nodes_preserving_cdata(&self, preserve: bool) {
-        let _ = preserve;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.XMLElement.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> XmlElement {
-        platform.never()
+    /// The value, where `object` is a `Foundation.URLSessionWebSocketTask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UrlSessionWebSocketTask> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UrlSessionWebSocketTask) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UrlSessionWebSocketTask {
+    /// `Foundation.URLSessionWebSocketTask.cancel(with:reason:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancel(with:reason:)"))]
+    pub fn cancel(&self, close_code: UrlSessionWebSocketTaskCloseCode, reason: Option<&[u8]>) {
+        let _ = (close_code, reason);
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionWebSocketTask.maximumMessageSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumMessageSize"))]
+    pub fn maximum_message_size(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionWebSocketTask.maximumMessageSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumMessageSize", set))]
+    pub fn set_maximum_message_size(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionWebSocketTask.closeCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "closeCode"))]
+    pub fn close_code(&self) -> UrlSessionWebSocketTaskCloseCode {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionWebSocketTask.closeReason`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "closeReason"))]
+    pub fn close_reason(&self) -> Option<Vec<u8>> {
+        match self.absent {}
     }
 }

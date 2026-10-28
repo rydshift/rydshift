@@ -110,6 +110,15 @@ impl UiRegion {
     }
 }
 
+impl UiRegion {
+    /// `UIKit.UIRegion.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+}
+
 /// `UIKit.UIResponder`.
 #[cfg_attr(
     rydshift,

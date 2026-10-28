@@ -3,190 +3,205 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiFindSession {
-    /// `UIKit.UIFindSession.resultCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resultCount"))]
-    pub fn result_count(&self) -> isize {
+impl UiDocumentViewController {
+    /// `UIKit.UIDocumentViewController.init(document:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(document:)"))]
+    pub fn with_document(
+        main: MainThread,
+        document: Option<&UiDocument>,
+    ) -> UiDocumentViewController {
+        let _ = document;
+        main.never()
+    }
+
+    /// `UIKit.UIDocumentViewController.document`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "document"))]
+    pub fn document(&self) -> Option<UiDocument> {
         match self.absent {}
     }
 
-    /// `UIKit.UIFindSession.highlightedResultIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightedResultIndex"))]
-    pub fn highlighted_result_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindSession.searchResultDisplayStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchResultDisplayStyle"))]
-    pub fn search_result_display_style(&self) -> UiFindSessionSearchResultDisplayStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIFindSession.searchResultDisplayStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "searchResultDisplayStyle", set)
-    )]
-    pub fn set_search_result_display_style(&self, value: UiFindSessionSearchResultDisplayStyle) {
+    /// Sets `UIKit.UIDocumentViewController.document`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "document", set))]
+    pub fn set_document(&self, value: Option<&UiDocument>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIFindSession.supportsReplacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportsReplacement"))]
-    pub fn supports_replacement(&self) -> bool {
+    /// `UIKit.UIDocumentViewController.launchOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "launchOptions"))]
+    pub fn launch_options(&self) -> UiDocumentViewControllerLaunchOptions {
         match self.absent {}
     }
 
-    /// `UIKit.UIFindSession.allowsReplacementForCurrentlyHighlightedResult`.
+    /// Sets `UIKit.UIDocumentViewController.launchOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "launchOptions", set))]
+    pub fn set_launch_options(&self, value: &UiDocumentViewControllerLaunchOptions) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentViewController.navigationItemDidUpdate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "navigationItemDidUpdate()"))]
+    pub fn navigation_item_did_update(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentViewController.openDocument(completionHandler:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsReplacementForCurrentlyHighlightedResult")
+        rydshift_tool::apple(method = "openDocument(completionHandler:)", callback = "main")
     )]
-    pub fn allows_replacement_for_currently_highlighted_result(&self) -> bool {
+    pub fn open_document(&self, completion_handler: Box<dyn FnMut(bool)>) {
+        let _ = completion_handler;
         match self.absent {}
     }
 
-    /// `UIKit.UIFindSession.performSearch(query:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "performSearch(query:options:)")
-    )]
-    pub fn perform_search(&self, query: &str, options: Option<&UiTextSearchOptions>) {
-        let _ = (query, options);
+    /// `UIKit.UIDocumentViewController.documentDidOpen()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "documentDidOpen()"))]
+    pub fn document_did_open(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UIFindSession.performSingleReplacement(query:replacementString:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "performSingleReplacement(query:replacementString:options:)"
-        )
-    )]
-    pub fn perform_single_replacement(
-        &self,
-        search_query: &str,
-        replacement_string: &str,
-        options: Option<&UiTextSearchOptions>,
-    ) {
-        let _ = (search_query, replacement_string, options);
+    /// `UIKit.UIDocumentViewController.undoRedoItemGroup`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoRedoItemGroup"))]
+    pub fn undo_redo_item_group(&self) -> UiBarButtonItemGroup {
         match self.absent {}
     }
 
-    /// `UIKit.UIFindSession.replaceAll(searchQuery:replacementString:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "replaceAll(searchQuery:replacementString:options:)")
-    )]
-    pub fn replace_all(
-        &self,
-        search_query: &str,
-        replacement_string: &str,
-        options: Option<&UiTextSearchOptions>,
-    ) {
-        let _ = (search_query, replacement_string, options);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindSession.highlightNextResult(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "highlightNextResult(in:)"))]
-    pub fn highlight_next_result(&self, direction: UiTextStorageDirection) {
-        let _ = direction;
-        match self.absent {}
-    }
-}
-
-impl UiFindSession {
-    /// `UIKit.UIFindSession.invalidateFoundResults()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateFoundResults()"))]
-    pub fn invalidate_found_results(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindSession.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiFindSession {
+    /// `UIKit.UIDocumentViewController.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
+        main: MainThread,
+        nib_name_or_nil: Option<&str>,
+        nib_bundle_or_nil: Option<&Bundle>,
+    ) -> UiDocumentViewController {
+        let _ = (nib_name_or_nil, nib_bundle_or_nil);
         main.never()
     }
 }
 
-/// `UIKit.UIFindSession.SearchResultDisplayStyle`.
+impl UiDocumentViewController {
+    /// `UIKit.UIDocumentViewController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiDocumentViewController> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UIDocumentViewController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiDocumentViewController {
+        main.never()
+    }
+}
+
+/// `UIKit.UIDocumentViewController.LaunchOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIFindSession.SearchResultDisplayStyle")
+    rydshift_tool::apple(class = "UIKit.UIDocumentViewController.LaunchOptions", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiFindSessionSearchResultDisplayStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "currentAndTotal"))]
-    CurrentAndTotal,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "total"))]
-    Total,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-}
-
-/// `UIKit.UIFloatRange`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UIFloatRange"))]
-pub struct UiFloatRange {
+pub struct UiDocumentViewControllerLaunchOptions {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiFloatRange {
+impl Clone for UiDocumentViewControllerLaunchOptions {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiFloatRange {
-    /// `UIKit.UIFloatRange.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiFloatRange {
-        platform.never()
-    }
-
-    /// `UIKit.UIFloatRange.minimum`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimum"))]
-    pub fn minimum(&self) -> f64 {
+impl UiDocumentViewControllerLaunchOptions {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIFloatRange.minimum`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimum", set))]
-    pub fn set_minimum(&mut self, value: f64) {
+    /// The value, where `object` is a `UIKit.UIDocumentViewController.LaunchOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiDocumentViewControllerLaunchOptions> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiDocumentViewControllerLaunchOptions) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiDocumentViewControllerLaunchOptions {
+    /// `UIKit.UIDocumentViewController.LaunchOptions.background`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background"))]
+    pub fn background(&self) -> UiBackgroundConfiguration {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.background`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background", set))]
+    pub fn set_background(&self, value: &UiBackgroundConfiguration) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIFloatRange.maximum`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximum"))]
-    pub fn maximum(&self) -> f64 {
+    /// `UIKit.UIDocumentViewController.LaunchOptions.browserViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "browserViewController"))]
+    pub fn browser_view_controller(&self) -> UiDocumentBrowserViewController {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIFloatRange.maximum`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximum", set))]
-    pub fn set_maximum(&mut self, value: f64) {
+    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.browserViewController`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "browserViewController", set)
+    )]
+    pub fn set_browser_view_controller(&self, value: &UiDocumentBrowserViewController) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIFloatRange.zero`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zero"))]
-    pub fn zero(platform: Platform) -> UiFloatRange {
-        platform.never()
+    /// `UIKit.UIDocumentViewController.LaunchOptions.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> String {
+        match self.absent {}
     }
 
-    /// `UIKit.UIFloatRange.infinite`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "infinite"))]
-    pub fn infinite(platform: Platform) -> UiFloatRange {
-        platform.never()
+    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIFloatRange.isInfinite`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isInfinite"))]
-    pub fn is_infinite(&self) -> bool {
+    /// `UIKit.UIDocumentViewController.LaunchOptions.primaryAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryAction"))]
+    pub fn primary_action(&self) -> Option<UiAction> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.primaryAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryAction", set))]
+    pub fn set_primary_action(&self, value: Option<&UiAction>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentViewController.LaunchOptions.secondaryAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryAction"))]
+    pub fn secondary_action(&self) -> Option<UiAction> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentViewController.LaunchOptions.secondaryAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryAction", set))]
+    pub fn set_secondary_action(&self, value: Option<&UiAction>) {
+        let _ = value;
         match self.absent {}
     }
 }

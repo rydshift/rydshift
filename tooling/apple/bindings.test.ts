@@ -1,0 +1,66 @@
+import { describe, expect, it } from "vitest";
+import { chooseBindings } from "./bindings.ts";
+import type { Fragment, Graph, Symbol } from "./graph.ts";
+import { buildModel } from "./model.ts";
+import { chooseTypes } from "./plan.ts";
+
+const text = (spelling: string): Fragment => ({ kind: "text", spelling, precise: null });
+const keyword = (spelling: string): Fragment => ({ kind: "keyword", spelling, precise: null });
+const string: Fragment = { kind: "typeIdentifier", spelling: "String", precise: "s:SS" };
+
+function symbol(kind: string, precise: string, path: string[], fragments: Fragment[] = [], parameters: Symbol["parameters"] = null): Symbol {
+	return { kind, precise, path, fragments, parameters, returns: parameters === null ? null : [text("()")], availability: [], access: "public", extended: null, generic: false };
+}
+
+const identify = "c:objc(pl)NSIdentifiable(im)setIdentifier:";
+const encode = "c:objc(pl)NSCodingish(im)encodeName:";
+
+const graph: Graph = {
+	module: "AppKit",
+	symbols: [
+		symbol("swift.class", "c:objc(cs)NSViewish", ["NSViewish"], [{ kind: "attribute", spelling: "@", precise: null }, { kind: "attribute", spelling: "MainActor", precise: "s:ScM" }]),
+		symbol("swift.class", "c:objc(cs)NSButtonish", ["NSButtonish"]),
+		symbol("swift.protocol", "c:objc(pl)NSIdentifiable", ["NSIdentifiable"]),
+		symbol("swift.method", identify, ["NSIdentifiable", "setIdentifier(_:)"], [keyword("func"), text(" setIdentifier(_ identifier: "), string, text(")")], [{ name: "identifier", fragments: [{ kind: "internalParam", spelling: "identifier", precise: null }, text(": "), string] }]),
+	],
+	relationships: [
+		{ kind: "inheritsFrom", source: "c:objc(cs)NSButtonish", target: "c:objc(cs)NSViewish" },
+		{ kind: "conformsTo", source: "c:objc(cs)NSViewish", target: "c:objc(pl)NSIdentifiable" },
+		{ kind: "conformsTo", source: "c:objc(cs)NSButtonish", target: "c:objc(pl)NSIdentifiable" },
+		{ kind: "requirementOf", source: identify, target: "c:objc(pl)NSIdentifiable" },
+		{ kind: "conformsTo", source: "c:objc(cs)NSViewish", target: "c:objc(pl)NSCodingish" },
+	],
+};
+
+/** Foundation's protocol, which AppKit's class conforms to. */
+const foundation: Graph = {
+	module: "Foundation",
+	symbols: [
+		symbol("swift.protocol", "c:objc(pl)NSCodingish", ["NSCodingish"]),
+		symbol("swift.method", encode, ["NSCodingish", "encodeName(_:)"], [keyword("func"), text(" encodeName(_ name: "), string, text(")")], [{ name: "name", fragments: [{ kind: "internalParam", spelling: "name", precise: null }, text(": "), string] }]),
+	],
+	relationships: [{ kind: "requirementOf", source: encode, target: "c:objc(pl)NSCodingish" }],
+};
+
+const model = buildModel(new Map([["macos", [foundation, graph]], ["ios", []], ["catalyst", []]]));
+
+describe("bindings", () => {
+	it("binds a protocol's requirement on the class nearest the root that conforms to it", () => {
+		const { types } = chooseTypes(model, { values: new Map(), rawTypes: new Map() });
+		const { bindings } = chooseBindings(model, types);
+		// What AppKit declares is identified within it.
+		const required = bindings.filter((binding) => binding.precise.startsWith(`AppKit:${identify}`));
+		expect(required.map((binding) => [binding.what, binding.owner, binding.precise])).toEqual([
+			["AppKit.NSViewish.setIdentifier(_:)", "AppKit:c:objc(cs)NSViewish", `AppKit:${identify}@AppKit:c:objc(cs)NSViewish`],
+		]);
+		// The class's witness runs where the class does: on the main actor, as its receiver proves.
+		expect(required.map((binding) => [binding.mainActor, binding.isolation, binding.proof])).toEqual([[true, null, null]]);
+	});
+
+	it("writes a requirement of an earlier module's protocol in its class's module, which names the class", () => {
+		const { types } = chooseTypes(model, { values: new Map(), rawTypes: new Map() });
+		const { bindings } = chooseBindings(model, types);
+		const required = bindings.filter((binding) => binding.precise.startsWith(encode));
+		expect(required.map((binding) => [binding.what, binding.module])).toEqual([["AppKit.NSViewish.encodeName(_:)", "appkit"]]);
+	});
+});

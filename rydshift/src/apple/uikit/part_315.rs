@@ -3,208 +3,228 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextField {
-    /// Sets `UIKit.UITextField.inputAccessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAccessoryView", set))]
-    pub fn set_input_accessory_view(&self, value: Option<&UiView>) {
+impl UiTableView {
+    /// Sets `UIKit.UITableView.sectionFooterHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionFooterHeight", set))]
+    pub fn set_section_footer_height(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.clearsOnInsertion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnInsertion"))]
-    pub fn clears_on_insertion(&self) -> bool {
+    /// `UIKit.UITableView.estimatedRowHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "estimatedRowHeight"))]
+    pub fn estimated_row_height(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.clearsOnInsertion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnInsertion", set))]
-    pub fn set_clears_on_insertion(&self, value: bool) {
+    /// Sets `UIKit.UITableView.estimatedRowHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "estimatedRowHeight", set))]
+    pub fn set_estimated_row_height(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.textDidBeginEditingNotification`.
+    /// `UIKit.UITableView.estimatedSectionHeaderHeight`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "textDidBeginEditingNotification")
+        rydshift_tool::apple(property = "estimatedSectionHeaderHeight")
     )]
-    pub fn text_did_begin_editing_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn estimated_section_header_height(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextField.textDidEndEditingNotification`.
+    /// Sets `UIKit.UITableView.estimatedSectionHeaderHeight`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "textDidEndEditingNotification")
+        rydshift_tool::apple(property = "estimatedSectionHeaderHeight", set)
     )]
-    pub fn text_did_end_editing_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn set_estimated_section_header_height(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextField.textDidChangeNotification`.
+    /// `UIKit.UITableView.estimatedSectionFooterHeight`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "textDidChangeNotification")
+        rydshift_tool::apple(property = "estimatedSectionFooterHeight")
     )]
-    pub fn text_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn estimated_section_footer_height(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextField.didEndEditingReasonUserInfoKey`.
+    /// Sets `UIKit.UITableView.estimatedSectionFooterHeight`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didEndEditingReasonUserInfoKey")
+        rydshift_tool::apple(property = "estimatedSectionFooterHeight", set)
     )]
-    pub fn did_end_editing_reason_user_info_key(main: MainThread) -> String {
-        main.never()
+    pub fn set_estimated_section_footer_height(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextField.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiTextField {
-        let _ = frame;
-        main.never()
+    /// `UIKit.UITableView.fillerRowHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fillerRowHeight"))]
+    pub fn filler_row_height(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextField.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTextField> {
-        let _ = coder;
-        main.never()
+    /// Sets `UIKit.UITableView.fillerRowHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fillerRowHeight", set))]
+    pub fn set_filler_row_height(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextField.init(frame:primaryAction:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
-    pub fn with_frame_primary_action(
-        main: MainThread,
-        frame: CgRect,
-        primary_action: Option<&UiAction>,
-    ) -> UiTextField {
-        let _ = (frame, primary_action);
-        main.never()
-    }
-}
-
-impl UiTextField {
-    /// `UIKit.UITextField.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextField {
-        main.never()
-    }
-}
-
-/// `UIKit.UITextField.BorderStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UITextField.BorderStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiTextFieldBorderStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "line"))]
-    Line,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bezel"))]
-    Bezel,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "roundedRect"))]
-    RoundedRect,
-}
-
-/// `UIKit.UITextField.DidEndEditingReason`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UITextField.DidEndEditingReason")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiTextFieldDidEndEditingReason {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "committed"))]
-    Committed,
-}
-
-/// `UIKit.UITextField.ViewMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UITextField.ViewMode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiTextFieldViewMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "never"))]
-    Never,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "whileEditing"))]
-    WhileEditing,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unlessEditing"))]
-    UnlessEditing,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "always"))]
-    Always,
-}
-
-/// `UIKit.UITextFormattingCoordinator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextFormattingCoordinator", main_actor)
-)]
-pub struct UiTextFormattingCoordinator {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextFormattingCoordinator {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `UIKit.UITableView.sectionHeaderTopPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionHeaderTopPadding"))]
+    pub fn section_header_top_padding(&self) -> f64 {
         match self.absent {}
     }
 }
 
-impl UiTextFormattingCoordinator {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl UiTableView {
+    /// Sets `UIKit.UITableView.sectionHeaderTopPadding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "sectionHeaderTopPadding", set)
+    )]
+    pub fn set_section_header_top_padding(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITextFormattingCoordinator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextFormattingCoordinator> {
-        let _ = object;
-        None
+    /// `UIKit.UITableView.separatorInset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorInset"))]
+    pub fn separator_inset(&self) -> UiEdgeInsets {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextFormattingCoordinator) -> bool {
-        let _ = other;
+    /// Sets `UIKit.UITableView.separatorInset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorInset", set))]
+    pub fn set_separator_inset(&self, value: &UiEdgeInsets) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.separatorInsetReference`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "separatorInsetReference"))]
+    pub fn separator_inset_reference(&self) -> UiTableViewSeparatorInsetReference {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.separatorInsetReference`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "separatorInsetReference", set)
+    )]
+    pub fn set_separator_inset_reference(&self, value: UiTableViewSeparatorInsetReference) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.selfSizingInvalidation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selfSizingInvalidation"))]
+    pub fn self_sizing_invalidation(&self) -> UiTableViewSelfSizingInvalidation {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.selfSizingInvalidation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "selfSizingInvalidation", set)
+    )]
+    pub fn set_self_sizing_invalidation(&self, value: UiTableViewSelfSizingInvalidation) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.backgroundView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundView"))]
+    pub fn background_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.backgroundView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundView", set))]
+    pub fn set_background_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.contextMenuInteraction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contextMenuInteraction"))]
+    pub fn context_menu_interaction(&self) -> Option<UiContextMenuInteraction> {
         match self.absent {}
     }
 }
 
-impl UiTextFormattingCoordinator {
-    /// `UIKit.UITextFormattingCoordinator.isFontPanelVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isFontPanelVisible"))]
-    pub fn is_font_panel_visible(main: MainThread) -> bool {
-        main.never()
+impl UiTableView {
+    /// `UIKit.UITableView.numberOfSections`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfSections"))]
+    pub fn number_of_sections(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingCoordinator.init(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:)"))]
-    pub fn with_for(main: MainThread, window_scene: &UiWindowScene) -> UiTextFormattingCoordinator {
-        let _ = window_scene;
-        main.never()
+    /// `UIKit.UITableView.numberOfRows(inSection:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "numberOfRows(inSection:)"))]
+    pub fn number_of_rows(&self, section: isize) -> isize {
+        let _ = section;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingCoordinator.init(windowScene:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(windowScene:)"))]
-    pub fn with_window_scene(
-        main: MainThread,
-        window_scene: &UiWindowScene,
-    ) -> UiTextFormattingCoordinator {
-        let _ = window_scene;
-        main.never()
+    /// `UIKit.UITableView.rect(forSection:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rect(forSection:)"))]
+    pub fn rect(&self, section: isize) -> CgRect {
+        let _ = section;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingCoordinator.toggleFontPanel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "toggleFontPanel(_:)"))]
-    pub fn toggle_font_panel(main: MainThread, sender: &NsObject) {
-        let _ = sender;
-        main.never()
+    /// `UIKit.UITableView.rectForHeader(inSection:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rectForHeader(inSection:)"))]
+    pub fn rect_for_header(&self, section: isize) -> CgRect {
+        let _ = section;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.rectForFooter(inSection:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rectForFooter(inSection:)"))]
+    pub fn rect_for_footer(&self, section: isize) -> CgRect {
+        let _ = section;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.rectForRow(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rectForRow(at:)"))]
+    pub fn rect_for_row(&self, index_path: &IndexPath) -> CgRect {
+        let _ = index_path;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.indexPathForRow(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexPathForRow(at:)"))]
+    pub fn index_path_for_row(&self, point: CgPoint) -> Option<IndexPath> {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.indexPath(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexPath(for:)"))]
+    pub fn index_path(&self, cell: &UiTableViewCell) -> Option<IndexPath> {
+        let _ = cell;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.indexPathsForRows(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexPathsForRows(in:)"))]
+    pub fn index_paths_for_rows(&self, rect: CgRect) -> Option<Vec<IndexPath>> {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.cellForRow(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellForRow(at:)"))]
+    pub fn cell_for_row(&self, index_path: &IndexPath) -> Option<UiTableViewCell> {
+        let _ = index_path;
+        match self.absent {}
     }
 }

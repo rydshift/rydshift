@@ -3,241 +3,142 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSplitViewController {
-    /// `UIKit.UISplitViewController.preferredSecondaryColumnWidth`.
+impl UiSearchBar {
+    /// `UIKit.UISearchBar.setShowsCancelButton(_:animated:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "preferredSecondaryColumnWidth",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(method = "setShowsCancelButton(_:animated:)")
     )]
-    pub fn preferred_secondary_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
-        let _ = since;
+    pub fn set_shows_cancel_button_animated(&self, shows_cancel_button: bool, animated: bool) {
+        let _ = (shows_cancel_button, animated);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.preferredSecondaryColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "preferredSecondaryColumnWidth",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_preferred_secondary_column_width(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-        value: f64,
-    ) {
-        let _ = (since, value);
+    /// `UIKit.UISearchBar.inputAssistantItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAssistantItem"))]
+    pub fn input_assistant_item(&self) -> UiTextInputAssistantItem {
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.minimumSecondaryColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "minimumSecondaryColumnWidth",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn minimum_secondary_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
-        let _ = since;
+    /// `UIKit.UISearchBar.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.minimumSecondaryColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "minimumSecondaryColumnWidth",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_minimum_secondary_column_width(&self, since: SinceIos26_0Catalyst26_0, value: f64) {
-        let _ = (since, value);
+    /// Sets `UIKit.UISearchBar.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&self, value: Option<&UiColor>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.preferredInspectorColumnWidthFraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "preferredInspectorColumnWidthFraction",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn preferred_inspector_column_width_fraction(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> f64 {
-        let _ = since;
+    /// `UIKit.UISearchBar.barTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barTintColor"))]
+    pub fn bar_tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.preferredInspectorColumnWidthFraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "preferredInspectorColumnWidthFraction",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_preferred_inspector_column_width_fraction(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-        value: f64,
-    ) {
-        let _ = (since, value);
+    /// Sets `UIKit.UISearchBar.barTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barTintColor", set))]
+    pub fn set_bar_tint_color(&self, value: Option<&UiColor>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.preferredInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "preferredInspectorColumnWidth",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn preferred_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
-        let _ = since;
+    /// `UIKit.UISearchBar.searchBarStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchBarStyle"))]
+    pub fn search_bar_style(&self) -> UiSearchBarStyle {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.preferredInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "preferredInspectorColumnWidth",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_preferred_inspector_column_width(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-        value: f64,
-    ) {
-        let _ = (since, value);
+    /// Sets `UIKit.UISearchBar.searchBarStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchBarStyle", set))]
+    pub fn set_search_bar_style(&self, value: UiSearchBarStyle) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.minimumInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "minimumInspectorColumnWidth",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn minimum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
-        let _ = since;
+    /// `UIKit.UISearchBar.isTranslucent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTranslucent"))]
+    pub fn is_translucent(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.minimumInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "minimumInspectorColumnWidth",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_minimum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0, value: f64) {
-        let _ = (since, value);
+    /// Sets `UIKit.UISearchBar.isTranslucent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTranslucent", set))]
+    pub fn set_is_translucent(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiSplitViewController {
-    /// `UIKit.UISplitViewController.maximumInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "maximumInspectorColumnWidth",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn maximum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
-        let _ = since;
+impl UiSearchBar {
+    /// `UIKit.UISearchBar.scopeButtonTitles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scopeButtonTitles"))]
+    pub fn scope_button_titles(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.maximumInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "maximumInspectorColumnWidth",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_maximum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0, value: f64) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISplitViewController.primaryEdge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryEdge"))]
-    pub fn primary_edge(&self) -> UiSplitViewControllerPrimaryEdge {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISplitViewController.primaryEdge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryEdge", set))]
-    pub fn set_primary_edge(&self, value: UiSplitViewControllerPrimaryEdge) {
+    /// Sets `UIKit.UISearchBar.scopeButtonTitles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scopeButtonTitles", set))]
+    pub fn set_scope_button_titles(&self, value: Option<&[&str]>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.show(_:sender:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "show(_:sender:)"))]
-    pub fn show(&self, vc: &UiViewController, sender: Option<&NsObject>) {
-        let _ = (vc, sender);
+    /// `UIKit.UISearchBar.selectedScopeButtonIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedScopeButtonIndex"))]
+    pub fn selected_scope_button_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.showDetailViewController(_:sender:)`.
+    /// Sets `UIKit.UISearchBar.selectedScopeButtonIndex`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "showDetailViewController(_:sender:)")
+        rydshift_tool::apple(property = "selectedScopeButtonIndex", set)
     )]
-    pub fn show_detail_view_controller(&self, vc: &UiViewController, sender: Option<&NsObject>) {
-        let _ = (vc, sender);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISplitViewController.primaryBackgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryBackgroundStyle"))]
-    pub fn primary_background_style(&self) -> UiSplitViewControllerBackgroundStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISplitViewController.primaryBackgroundStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "primaryBackgroundStyle", set)
-    )]
-    pub fn set_primary_background_style(&self, value: UiSplitViewControllerBackgroundStyle) {
+    pub fn set_selected_scope_button_index(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.automaticDimension`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automaticDimension"))]
-    pub fn automatic_dimension(main: MainThread) -> f64 {
-        main.never()
+    /// `UIKit.UISearchBar.showsScopeBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsScopeBar"))]
+    pub fn shows_scope_bar(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSplitViewController {
-        main.never()
+    /// Sets `UIKit.UISearchBar.showsScopeBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsScopeBar", set))]
+    pub fn set_shows_scope_bar(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.setShowsScope(_:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setShowsScope(_:animated:)"))]
+    pub fn set_shows_scope(&self, show: bool, animate: bool) {
+        let _ = (show, animate);
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.inputAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAccessoryView"))]
+    pub fn input_accessory_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.inputAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAccessoryView", set))]
+    pub fn set_input_accessory_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
+    pub fn is_enabled(&self) -> bool {
+        match self.absent {}
     }
 }

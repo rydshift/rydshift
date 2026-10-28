@@ -3,209 +3,219 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl PersonNameComponentsAttributedStyle {
-    /// `Foundation.PersonNameComponents.AttributedStyle.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
-    pub fn style(&self) -> PersonNameComponentsFormatStyleStyle {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.PersonNameComponents.AttributedStyle.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
-    pub fn set_style(&mut self, value: PersonNameComponentsFormatStyleStyle) {
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.thousandSeparator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "thousandSeparator", set, available = "macOS 15.0")
+    )]
+    pub fn set_thousand_separator(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.AttributedStyle.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Locale {
+    /// `Foundation.NumberFormatter.localizesFormat`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "localizesFormat", available = "macOS 15.0")
+    )]
+    pub fn localizes_format(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `Foundation.PersonNameComponents.AttributedStyle.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&mut self, value: &Locale) {
+    /// Sets `Foundation.NumberFormatter.localizesFormat`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "localizesFormat", set, available = "macOS 15.0")
+    )]
+    pub fn set_localizes_format(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.AttributedStyle.init(style:locale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:locale:)"))]
-    pub fn with_style_locale(
-        platform: Platform,
-        style: PersonNameComponentsFormatStyleStyle,
-        locale: &Locale,
-    ) -> PersonNameComponentsAttributedStyle {
-        let _ = (style, locale);
+    /// `Foundation.NumberFormatter.format`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "format", available = "macOS 15.0")
+    )]
+    pub fn format(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.format`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "format", set, available = "macOS 15.0")
+    )]
+    pub fn set_format(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.attributedStringForZero`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedStringForZero", available = "macOS 15.0")
+    )]
+    pub fn attributed_string_for_zero(&self) -> NsAttributedString {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.attributedStringForZero`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedStringForZero", set, available = "macOS 15.0")
+    )]
+    pub fn set_attributed_string_for_zero(&self, value: &NsAttributedString) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.attributedStringForNil`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedStringForNil", available = "macOS 15.0")
+    )]
+    pub fn attributed_string_for_nil(&self) -> NsAttributedString {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.attributedStringForNil`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedStringForNil", set, available = "macOS 15.0")
+    )]
+    pub fn set_attributed_string_for_nil(&self, value: &NsAttributedString) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.attributedStringForNotANumber`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedStringForNotANumber", available = "macOS 15.0")
+    )]
+    pub fn attributed_string_for_not_a_number(&self) -> NsAttributedString {
+        match self.absent {}
+    }
+}
+
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.attributedStringForNotANumber`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "attributedStringForNotANumber",
+            set,
+            available = "macOS 15.0"
+        )
+    )]
+    pub fn set_attributed_string_for_not_a_number(&self, value: &NsAttributedString) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.roundingBehavior`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "roundingBehavior", available = "macOS 15.0")
+    )]
+    pub fn rounding_behavior(&self) -> NsDecimalNumberHandler {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.roundingBehavior`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "roundingBehavior", set, available = "macOS 15.0")
+    )]
+    pub fn set_rounding_behavior(&self, value: &NsDecimalNumberHandler) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NumberFormatter> {
+        let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.PersonNameComponents.AttributedStyle.format(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
-    pub fn format(&self, value: &PersonNameComponents) -> AttributedString {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.AttributedStyle.locale(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locale(_:)"))]
-    pub fn locale_locale(&self, locale: &Locale) -> PersonNameComponentsAttributedStyle {
-        let _ = locale;
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.AttributedStyle.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.PersonNameComponents.FormatStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.PersonNameComponents.FormatStyle")
-)]
-pub struct PersonNameComponentsFormatStyle {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for PersonNameComponentsFormatStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PersonNameComponentsFormatStyle {
-    /// `Foundation.PersonNameComponents.FormatStyle.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
-    pub fn style(&self) -> PersonNameComponentsFormatStyleStyle {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.PersonNameComponents.FormatStyle.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
-    pub fn set_style(&mut self, value: PersonNameComponentsFormatStyleStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Locale {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.PersonNameComponents.FormatStyle.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&mut self, value: &Locale) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.attributed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributed"))]
-    pub fn attributed(&self) -> PersonNameComponentsAttributedStyle {
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.init(style:locale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:locale:)"))]
-    pub fn with_style_locale(
-        platform: Platform,
-        style: PersonNameComponentsFormatStyleStyle,
-        locale: &Locale,
-    ) -> PersonNameComponentsFormatStyle {
-        let _ = (style, locale);
+    /// `Foundation.NumberFormatter.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NumberFormatter {
         platform.never()
     }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.locale(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locale(_:)"))]
-    pub fn locale_locale(&self, locale: &Locale) -> PersonNameComponentsFormatStyle {
-        let _ = locale;
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.format(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
-    pub fn format(&self, value: &PersonNameComponents) -> String {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.parseStrategy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parseStrategy"))]
-    pub fn parse_strategy(&self) -> PersonNameComponentsParseStrategy {
-        match self.absent {}
-    }
 }
 
-/// `Foundation.PersonNameComponents.FormatStyle.Style`.
+/// `Foundation.NumberFormatter.Behavior`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "Foundation.PersonNameComponents.FormatStyle.Style")
+    rydshift_tool::apple(raw = "Foundation.NumberFormatter.Behavior")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum PersonNameComponentsFormatStyleStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "short"))]
-    Short,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
-    Medium,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "long"))]
-    Long,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "abbreviated"))]
-    Abbreviated,
+pub struct NumberFormatterBehavior(pub usize);
+
+impl NumberFormatterBehavior {
+    /// `Foundation.NumberFormatter.Behavior.default`.
+    pub const DEFAULT: NumberFormatterBehavior = NumberFormatterBehavior(0);
+
+    /// `Foundation.NumberFormatter.Behavior.behavior10_0`.
+    pub const BEHAVIOR_10_0: NumberFormatterBehavior = NumberFormatterBehavior(1000);
+
+    /// `Foundation.NumberFormatter.Behavior.behavior10_4`.
+    pub const BEHAVIOR_10_4: NumberFormatterBehavior = NumberFormatterBehavior(1040);
 }
 
-/// `Foundation.PersonNameComponentsFormatter`.
+/// `Foundation.NumberFormatter.PadPosition`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "Foundation.PersonNameComponentsFormatter")
+    rydshift_tool::apple(raw = "Foundation.NumberFormatter.PadPosition")
 )]
-pub struct PersonNameComponentsFormatter {
-    pub(crate) absent: Absent,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NumberFormatterPadPosition(pub usize);
+
+impl NumberFormatterPadPosition {
+    /// `Foundation.NumberFormatter.PadPosition.beforePrefix`.
+    pub const BEFORE_PREFIX: NumberFormatterPadPosition = NumberFormatterPadPosition(0);
+
+    /// `Foundation.NumberFormatter.PadPosition.afterPrefix`.
+    pub const AFTER_PREFIX: NumberFormatterPadPosition = NumberFormatterPadPosition(1);
+
+    /// `Foundation.NumberFormatter.PadPosition.beforeSuffix`.
+    pub const BEFORE_SUFFIX: NumberFormatterPadPosition = NumberFormatterPadPosition(2);
+
+    /// `Foundation.NumberFormatter.PadPosition.afterSuffix`.
+    pub const AFTER_SUFFIX: NumberFormatterPadPosition = NumberFormatterPadPosition(3);
 }
 
-impl Clone for PersonNameComponentsFormatter {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
+/// `Foundation.NumberFormatter.RoundingMode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NumberFormatter.RoundingMode")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NumberFormatterRoundingMode(pub usize);
 
-impl PersonNameComponentsFormatter {
-    /// The value as a `Foundation.Formatter`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_formatter(&self) -> Formatter {
-        match self.absent {}
-    }
+impl NumberFormatterRoundingMode {
+    /// `Foundation.NumberFormatter.RoundingMode.ceiling`.
+    pub const CEILING: NumberFormatterRoundingMode = NumberFormatterRoundingMode(0);
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
+    /// `Foundation.NumberFormatter.RoundingMode.floor`.
+    pub const FLOOR: NumberFormatterRoundingMode = NumberFormatterRoundingMode(1);
 
-    /// The value, where `object` is a `Foundation.PersonNameComponentsFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<PersonNameComponentsFormatter> {
-        let _ = object;
-        None
-    }
+    /// `Foundation.NumberFormatter.RoundingMode.down`.
+    pub const DOWN: NumberFormatterRoundingMode = NumberFormatterRoundingMode(2);
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &PersonNameComponentsFormatter) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
+    /// `Foundation.NumberFormatter.RoundingMode.up`.
+    pub const UP: NumberFormatterRoundingMode = NumberFormatterRoundingMode(3);
+
+    /// `Foundation.NumberFormatter.RoundingMode.halfEven`.
+    pub const HALF_EVEN: NumberFormatterRoundingMode = NumberFormatterRoundingMode(4);
+
+    /// `Foundation.NumberFormatter.RoundingMode.halfDown`.
+    pub const HALF_DOWN: NumberFormatterRoundingMode = NumberFormatterRoundingMode(5);
+
+    /// `Foundation.NumberFormatter.RoundingMode.halfUp`.
+    pub const HALF_UP: NumberFormatterRoundingMode = NumberFormatterRoundingMode(6);
 }

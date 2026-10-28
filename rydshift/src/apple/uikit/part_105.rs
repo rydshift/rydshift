@@ -3,185 +3,155 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCollectionViewLayoutInvalidationContext {
-    /// `UIKit.UICollectionViewLayoutInvalidationContext.invalidateEverything`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "invalidateEverything"))]
-    pub fn invalidate_everything(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayoutInvalidationContext.invalidateDataSourceCounts`.
+impl UiCollectionViewController {
+    /// `UIKit.UICollectionViewController.collectionView(_:willDisplay:forItemAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "invalidateDataSourceCounts")
+        rydshift_tool::apple(method = "collectionView(_:willDisplay:forItemAt:)")
     )]
-    pub fn invalidate_data_source_counts(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayoutInvalidationContext.invalidateItems(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateItems(at:)"))]
-    pub fn invalidate_items(&self, index_paths: &[&IndexPath]) {
-        let _ = index_paths;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayoutInvalidationContext.invalidateSupplementaryElements(ofKind:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "invalidateSupplementaryElements(ofKind:at:)")
-    )]
-    pub fn invalidate_supplementary_elements(
+    pub fn collection_view_will_display_for_item_at(
         &self,
-        element_kind: &str,
-        index_paths: &[&IndexPath],
+        collection_view: &UiCollectionView,
+        cell: &UiCollectionViewCell,
+        index_path: &IndexPath,
     ) {
-        let _ = (element_kind, index_paths);
+        let _ = (collection_view, cell, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayoutInvalidationContext.invalidateDecorationElements(ofKind:at:)`.
+    /// `UIKit.UICollectionViewController.collectionView(_:willDisplaySupplementaryView:forElementKind:at:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "invalidateDecorationElements(ofKind:at:)")
+        rydshift_tool::apple(
+            method = "collectionView(_:willDisplaySupplementaryView:forElementKind:at:)"
+        )
     )]
-    pub fn invalidate_decoration_elements(&self, element_kind: &str, index_paths: &[&IndexPath]) {
-        let _ = (element_kind, index_paths);
+    pub fn collection_view_will_display_supplementary_view_for_element_kind_at(
+        &self,
+        collection_view: &UiCollectionView,
+        view: &UiCollectionReusableView,
+        element_kind: &str,
+        index_path: &IndexPath,
+    ) {
+        let _ = (collection_view, view, element_kind, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayoutInvalidationContext.invalidatedItemIndexPaths`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "invalidatedItemIndexPaths"))]
-    pub fn invalidated_item_index_paths(&self) -> Option<Vec<IndexPath>> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayoutInvalidationContext.contentOffsetAdjustment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentOffsetAdjustment"))]
-    pub fn content_offset_adjustment(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionViewLayoutInvalidationContext.contentOffsetAdjustment`.
+    /// `UIKit.UICollectionViewController.collectionView(_:didEndDisplaying:forItemAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "contentOffsetAdjustment", set)
+        rydshift_tool::apple(method = "collectionView(_:didEndDisplaying:forItemAt:)")
     )]
-    pub fn set_content_offset_adjustment(&self, value: CgPoint) {
-        let _ = value;
+    pub fn collection_view_did_end_displaying_for_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        cell: &UiCollectionViewCell,
+        index_path: &IndexPath,
+    ) {
+        let _ = (collection_view, cell, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayoutInvalidationContext.contentSizeAdjustment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentSizeAdjustment"))]
-    pub fn content_size_adjustment(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionViewLayoutInvalidationContext.contentSizeAdjustment`.
+    /// `UIKit.UICollectionViewController.collectionView(_:didEndDisplayingSupplementaryView:forElementOfKind:at:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "contentSizeAdjustment", set)
+        rydshift_tool::apple(
+            method = "collectionView(_:didEndDisplayingSupplementaryView:forElementOfKind:at:)"
+        )
     )]
-    pub fn set_content_size_adjustment(&self, value: CgSize) {
-        let _ = value;
+    pub fn collection_view_did_end_displaying_supplementary_view_for_element_of_kind_at(
+        &self,
+        collection_view: &UiCollectionView,
+        view: &UiCollectionReusableView,
+        element_kind: &str,
+        index_path: &IndexPath,
+    ) {
+        let _ = (collection_view, view, element_kind, index_path);
         match self.absent {}
     }
-}
 
-impl UiCollectionViewLayoutInvalidationContext {
-    /// `UIKit.UICollectionViewLayoutInvalidationContext.previousIndexPathsForInteractivelyMovingItems`.
+    /// `UIKit.UICollectionViewController.collectionView(_:transitionLayoutForOldLayout:newLayout:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "previousIndexPathsForInteractivelyMovingItems")
+        rydshift_tool::apple(method = "collectionView(_:transitionLayoutForOldLayout:newLayout:)")
     )]
-    pub fn previous_index_paths_for_interactively_moving_items(&self) -> Option<Vec<IndexPath>> {
+    pub fn collection_view_transition_layout_for_old_layout_new_layout(
+        &self,
+        collection_view: &UiCollectionView,
+        from_layout: &UiCollectionViewLayout,
+        to_layout: &UiCollectionViewLayout,
+    ) -> UiCollectionViewTransitionLayout {
+        let _ = (collection_view, from_layout, to_layout);
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayoutInvalidationContext.targetIndexPathsForInteractivelyMovingItems`.
+    /// `UIKit.UICollectionViewController.collectionView(_:canFocusItemAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "targetIndexPathsForInteractivelyMovingItems")
+        rydshift_tool::apple(method = "collectionView(_:canFocusItemAt:)")
     )]
-    pub fn target_index_paths_for_interactively_moving_items(&self) -> Option<Vec<IndexPath>> {
+    pub fn collection_view_can_focus_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (collection_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayoutInvalidationContext.interactiveMovementTarget`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interactiveMovementTarget"))]
-    pub fn interactive_movement_target(&self) -> CgPoint {
+    /// `UIKit.UICollectionViewController.collectionView(_:shouldUpdateFocusIn:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:shouldUpdateFocusIn:)")
+    )]
+    pub fn collection_view_should_update_focus_in(
+        &self,
+        collection_view: &UiCollectionView,
+        context: &UiCollectionViewFocusUpdateContext,
+    ) -> bool {
+        let _ = (collection_view, context);
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayoutInvalidationContext.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCollectionViewLayoutInvalidationContext {
-        main.never()
-    }
-}
-
-/// `UIKit.UICollectionViewListCell`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UICollectionViewListCell", main_actor)
-)]
-pub struct UiCollectionViewListCell {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiCollectionViewListCell {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiCollectionViewListCell {
-    /// The value as a `UIKit.UICollectionViewCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_collection_view_cell(&self) -> UiCollectionViewCell {
+    /// `UIKit.UICollectionViewController.collectionView(_:didUpdateFocusIn:with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:didUpdateFocusIn:with:)")
+    )]
+    pub fn collection_view_did_update_focus_in_with(
+        &self,
+        collection_view: &UiCollectionView,
+        context: &UiCollectionViewFocusUpdateContext,
+        coordinator: &UiFocusAnimationCoordinator,
+    ) {
+        let _ = (collection_view, context, coordinator);
         match self.absent {}
     }
 
-    /// The value as a `UIKit.UICollectionReusableView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_collection_reusable_view(&self) -> UiCollectionReusableView {
+    /// `UIKit.UICollectionViewController.indexPathForPreferredFocusedView(in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "indexPathForPreferredFocusedView(in:)")
+    )]
+    pub fn index_path_for_preferred_focused_view(
+        &self,
+        collection_view: &UiCollectionView,
+    ) -> Option<IndexPath> {
+        let _ = collection_view;
         match self.absent {}
     }
 
-    /// The value as a `UIKit.UIView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view(&self) -> UiView {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UICollectionViewListCell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiCollectionViewListCell> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiCollectionViewListCell) -> bool {
-        let _ = other;
+    /// `UIKit.UICollectionViewController.collectionView(_:selectionFollowsFocusForItemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:selectionFollowsFocusForItemAt:)")
+    )]
+    pub fn collection_view_selection_follows_focus_for_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (collection_view, index_path);
         match self.absent {}
     }
 }

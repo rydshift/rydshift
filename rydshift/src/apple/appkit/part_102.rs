@@ -3,115 +3,50 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsComboBox {
-    /// `AppKit.NSComboBox.willPopUpNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willPopUpNotification")
-    )]
-    pub fn will_pop_up_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSComboBox.willDismissNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willDismissNotification")
-    )]
-    pub fn will_dismiss_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSComboBox.selectionDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "selectionDidChangeNotification")
-    )]
-    pub fn selection_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSComboBox.selectionIsChangingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "selectionIsChangingNotification")
-    )]
-    pub fn selection_is_changing_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSComboBox.init(labelWithString:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(labelWithString:)"))]
-    pub fn with_label_with_string(main: MainThread, string_value: &str) -> NsComboBox {
-        let _ = string_value;
-        main.never()
-    }
-
-    /// `AppKit.NSComboBox.init(wrappingLabelWithString:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(wrappingLabelWithString:)")
-    )]
-    pub fn with_wrapping_label_with_string(main: MainThread, string_value: &str) -> NsComboBox {
-        let _ = string_value;
-        main.never()
-    }
-
-    /// `AppKit.NSComboBox.init(labelWithAttributedString:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(labelWithAttributedString:)")
-    )]
-    pub fn with_label_with_attributed_string(
-        main: MainThread,
-        attributed_string_value: &NsAttributedString,
-    ) -> NsComboBox {
-        let _ = attributed_string_value;
-        main.never()
-    }
-
-    /// `AppKit.NSComboBox.init(string:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
-    pub fn with_string(main: MainThread, string_value: &str) -> NsComboBox {
-        let _ = string_value;
-        main.never()
-    }
-
-    /// `AppKit.NSComboBox.init(frame:)`.
+impl NsCollectionLayoutGroupCustomItem {
+    /// `AppKit.NSCollectionLayoutGroupCustomItem.init(frame:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsComboBox {
-        let _ = frame_rect;
+    pub fn with_frame(main: MainThread, frame: CgRect) -> NsCollectionLayoutGroupCustomItem {
+        let _ = frame;
         main.never()
     }
 
-    /// `AppKit.NSComboBox.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsComboBox> {
-        let _ = coder;
+    /// `AppKit.NSCollectionLayoutGroupCustomItem.init(frame:zIndex:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:zIndex:)"))]
+    pub fn with_frame_z_index(
+        main: MainThread,
+        frame: CgRect,
+        z_index: isize,
+    ) -> NsCollectionLayoutGroupCustomItem {
+        let _ = (frame, z_index);
         main.never()
+    }
+
+    /// `AppKit.NSCollectionLayoutGroupCustomItem.frame`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
+    pub fn frame(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionLayoutGroupCustomItem.zIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zIndex"))]
+    pub fn z_index(&self) -> isize {
+        match self.absent {}
     }
 }
 
-impl NsComboBox {
-    /// `AppKit.NSComboBox.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsComboBox {
-        main.never()
-    }
-}
-
-/// `AppKit.NSComboBoxCell`.
+/// `AppKit.NSCollectionLayoutItem`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSComboBoxCell", main_actor)
+    rydshift_tool::apple(class = "AppKit.NSCollectionLayoutItem", main_actor)
 )]
-pub struct NsComboBoxCell {
+pub struct NsCollectionLayoutItem {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for NsComboBoxCell {
+impl Clone for NsCollectionLayoutItem {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -119,109 +54,129 @@ impl Clone for NsComboBoxCell {
     }
 }
 
-impl NsComboBoxCell {
-    /// The value as a `AppKit.NSTextFieldCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_text_field_cell(&self) -> NsTextFieldCell {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSActionCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_action_cell(&self) -> NsActionCell {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSCell`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_cell(&self) -> NsCell {
-        match self.absent {}
-    }
-
+impl NsCollectionLayoutItem {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSComboBoxCell`.
+    /// The value, where `object` is a `AppKit.NSCollectionLayoutItem`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsComboBoxCell> {
+    pub fn downcast(object: &NsObject) -> Option<NsCollectionLayoutItem> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsComboBoxCell) -> bool {
+    pub fn identical(&self, other: &NsCollectionLayoutItem) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsComboBoxCell {
-    /// `AppKit.NSComboBoxCell.hasVerticalScroller`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasVerticalScroller"))]
-    pub fn has_vertical_scroller(&self) -> bool {
+impl NsCollectionLayoutItem {
+    /// `AppKit.NSCollectionLayoutItem.init(layoutSize:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(layoutSize:)"))]
+    pub fn with_layout_size(
+        main: MainThread,
+        layout_size: &NsCollectionLayoutSize,
+    ) -> NsCollectionLayoutItem {
+        let _ = layout_size;
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionLayoutItem.init(layoutSize:supplementaryItems:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(layoutSize:supplementaryItems:)")
+    )]
+    pub fn with_layout_size_supplementary_items(
+        main: MainThread,
+        layout_size: &NsCollectionLayoutSize,
+        supplementary_items: &[&NsCollectionLayoutSupplementaryItem],
+    ) -> NsCollectionLayoutItem {
+        let _ = (layout_size, supplementary_items);
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionLayoutItem.contentInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInsets"))]
+    pub fn content_insets(&self) -> NsDirectionalEdgeInsets {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSComboBoxCell.hasVerticalScroller`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasVerticalScroller", set))]
-    pub fn set_has_vertical_scroller(&self, value: bool) {
+    /// Sets `AppKit.NSCollectionLayoutItem.contentInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInsets", set))]
+    pub fn set_content_insets(&self, value: &NsDirectionalEdgeInsets) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSComboBoxCell.intercellSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intercellSpacing"))]
-    pub fn intercell_spacing(&self) -> CgSize {
+    /// `AppKit.NSCollectionLayoutItem.edgeSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "edgeSpacing"))]
+    pub fn edge_spacing(&self) -> Option<NsCollectionLayoutEdgeSpacing> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSComboBoxCell.intercellSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intercellSpacing", set))]
-    pub fn set_intercell_spacing(&self, value: CgSize) {
+    /// Sets `AppKit.NSCollectionLayoutItem.edgeSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "edgeSpacing", set))]
+    pub fn set_edge_spacing(&self, value: Option<&NsCollectionLayoutEdgeSpacing>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSComboBoxCell.itemHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemHeight"))]
-    pub fn item_height(&self) -> f64 {
+    /// `AppKit.NSCollectionLayoutItem.layoutSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutSize"))]
+    pub fn layout_size(&self) -> NsCollectionLayoutSize {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSComboBoxCell.itemHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemHeight", set))]
-    pub fn set_item_height(&self, value: f64) {
-        let _ = value;
+    /// `AppKit.NSCollectionLayoutItem.supplementaryItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supplementaryItems"))]
+    pub fn supplementary_items(&self) -> Vec<NsCollectionLayoutSupplementaryItem> {
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSCollectionLayoutSection`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSCollectionLayoutSection", main_actor)
+)]
+pub struct NsCollectionLayoutSection {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsCollectionLayoutSection {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsCollectionLayoutSection {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSComboBoxCell.numberOfVisibleItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfVisibleItems"))]
-    pub fn number_of_visible_items(&self) -> isize {
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSCollectionLayoutSection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsCollectionLayoutSection> {
+        let _ = object;
+        None
     }
 
-    /// Sets `AppKit.NSComboBoxCell.numberOfVisibleItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfVisibleItems", set))]
-    pub fn set_number_of_visible_items(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSComboBoxCell.isButtonBordered`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isButtonBordered"))]
-    pub fn is_button_bordered(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSComboBoxCell.isButtonBordered`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isButtonBordered", set))]
-    pub fn set_is_button_bordered(&self, value: bool) {
-        let _ = value;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsCollectionLayoutSection) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

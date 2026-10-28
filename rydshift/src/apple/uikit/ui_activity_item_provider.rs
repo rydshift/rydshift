@@ -60,6 +60,53 @@ impl UiActivityItemProvider {
     pub fn activity_type(&self) -> Option<UiActivityActivityType> {
         match self.absent {}
     }
+
+    /// `UIKit.UIActivityItemProvider.activityViewController(_:subjectForActivityType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "activityViewController(_:subjectForActivityType:)")
+    )]
+    pub fn activity_view_controller_subject_for_activity_type(
+        &self,
+        activity_view_controller: &UiActivityViewController,
+        activity_type: Option<&UiActivityActivityType>,
+    ) -> String {
+        let _ = (activity_view_controller, activity_type);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIActivityItemProvider.activityViewController(_:dataTypeIdentifierForActivityType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "activityViewController(_:dataTypeIdentifierForActivityType:)"
+        )
+    )]
+    pub fn activity_view_controller_data_type_identifier_for_activity_type(
+        &self,
+        activity_view_controller: &UiActivityViewController,
+        activity_type: Option<&UiActivityActivityType>,
+    ) -> String {
+        let _ = (activity_view_controller, activity_type);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIActivityItemProvider.activityViewController(_:thumbnailImageForActivityType:suggestedSize:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "activityViewController(_:thumbnailImageForActivityType:suggestedSize:)"
+        )
+    )]
+    pub fn activity_view_controller_thumbnail_image_for_activity_type_suggested_size(
+        &self,
+        activity_view_controller: &UiActivityViewController,
+        activity_type: Option<&UiActivityActivityType>,
+        size: CgSize,
+    ) -> Option<UiImage> {
+        let _ = (activity_view_controller, activity_type, size);
+        match self.absent {}
+    }
 }
 
 /// `UIKit.UIActivityItemsConfiguration`.
@@ -129,67 +176,54 @@ impl UiActivityItemsConfiguration {
         let _ = item_providers;
         main.never()
     }
-}
 
-/// `UIKit.UIActivityItemsConfigurationInteraction`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIActivityItemsConfigurationInteraction")
-)]
-pub struct UiActivityItemsConfigurationInteraction {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiActivityItemsConfigurationInteraction {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UIActivityItemsConfiguration.itemProvidersForActivityItemsConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "itemProvidersForActivityItemsConfiguration")
+    )]
+    pub fn item_providers_for_activity_items_configuration(&self) -> Vec<NsItemProvider> {
         match self.absent {}
     }
-}
 
-impl UiActivityItemsConfigurationInteraction {
-    /// `UIKit.UIActivityItemsConfigurationInteraction.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> UiActivityItemsConfigurationInteraction {
-        let _ = raw_value;
-        platform.never()
+    /// `UIKit.UIActivityItemsConfiguration.activityItemsConfigurationSupports(interaction:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "activityItemsConfigurationSupports(interaction:)")
+    )]
+    pub fn activity_items_configuration_supports(
+        &self,
+        interaction: &UiActivityItemsConfigurationInteraction,
+    ) -> bool {
+        let _ = interaction;
+        match self.absent {}
     }
 
-    /// `UIKit.UIActivityItemsConfigurationInteraction.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(
-        platform: Platform,
-        raw_value: &str,
-    ) -> UiActivityItemsConfigurationInteraction {
-        let _ = raw_value;
-        platform.never()
+    /// `UIKit.UIActivityItemsConfiguration.activityItemsConfigurationPreviewForItem(at:intent:suggestedSize:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "activityItemsConfigurationPreviewForItem(at:intent:suggestedSize:)"
+        )
+    )]
+    pub fn activity_items_configuration_preview_for_item(
+        &self,
+        index: isize,
+        intent: &UiActivityItemsConfigurationPreviewIntent,
+        suggested_size: CgSize,
+    ) -> Option<NsItemProvider> {
+        let _ = (index, intent, suggested_size);
+        match self.absent {}
     }
 
-    /// `UIKit.UIActivityItemsConfigurationInteraction.share`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "share"))]
-    pub fn share(platform: Platform) -> UiActivityItemsConfigurationInteraction {
-        platform.never()
-    }
-
-    /// `UIKit.UIActivityItemsConfigurationInteraction.copy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "copy"))]
-    pub fn copy(platform: Platform) -> UiActivityItemsConfigurationInteraction {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIActivityItemsConfigurationMetadataKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIActivityItemsConfigurationMetadataKey")
-)]
-pub struct UiActivityItemsConfigurationMetadataKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiActivityItemsConfigurationMetadataKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UIActivityItemsConfiguration.applicationActivitiesForActivityItemsConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "applicationActivitiesForActivityItemsConfiguration")
+    )]
+    pub fn application_activities_for_activity_items_configuration(
+        &self,
+    ) -> Option<Vec<UiActivity>> {
         match self.absent {}
     }
 }

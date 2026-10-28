@@ -3,216 +3,225 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiColor {
-    /// `UIKit.UIColor.orange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "orange"))]
-    pub fn orange(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.purple`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "purple"))]
-    pub fn purple(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.brown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "brown"))]
-    pub fn brown(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.clear`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "clear"))]
-    pub fn clear(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.set()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set()"))]
-    pub fn set(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIColor.setFill()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFill()"))]
-    pub fn set_fill(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIColor.setStroke()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setStroke()"))]
-    pub fn set_stroke(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIColor.withAlphaComponent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withAlphaComponent(_:)"))]
-    pub fn with_alpha_component(&self, alpha: f64) -> UiColor {
-        let _ = alpha;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIColor.cgColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgColor"))]
-    pub fn cg_color(&self) -> CgColor {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIColor.linearExposure`.
+impl UiCollectionViewFlowLayout {
+    /// `UIKit.UICollectionViewFlowLayout.sectionFootersPinToVisibleBounds`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "linearExposure",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(property = "sectionFootersPinToVisibleBounds")
     )]
-    pub fn linear_exposure(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
-        let _ = since;
+    pub fn section_footers_pin_to_visible_bounds(&self) -> bool {
         match self.absent {}
     }
-}
 
-impl UiColor {
-    /// `UIKit.UIColor.standardDynamicRange`.
+    /// Sets `UIKit.UICollectionViewFlowLayout.sectionFootersPinToVisibleBounds`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "standardDynamicRange",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(property = "sectionFootersPinToVisibleBounds", set)
     )]
-    pub fn standard_dynamic_range(&self, since: SinceIos26_0Catalyst26_0) -> UiColor {
-        let _ = since;
+    pub fn set_section_footers_pin_to_visible_bounds(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIColor.init(coder:)`.
+    /// `UIKit.UICollectionViewFlowLayout.automaticSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automaticSize"))]
+    pub fn automatic_size(main: MainThread) -> CgSize {
+        main.never()
+    }
+
+    /// `UIKit.UICollectionViewFlowLayout.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiCollectionViewFlowLayout {
+        main.never()
+    }
+
+    /// `UIKit.UICollectionViewFlowLayout.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UiColor> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCollectionViewFlowLayout> {
         let _ = coder;
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.init(named:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(named:)"))]
-    pub fn with_named(platform: Platform, name: &str) -> Option<UiColor> {
-        let _ = name;
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.init(named:in:compatibleWith:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(named:in:compatibleWith:)")
-    )]
-    pub fn with_named_in_compatible_with(
-        platform: Platform,
-        name: &str,
-        bundle: Option<&Bundle>,
-        trait_collection: Option<&UiTraitCollection>,
-    ) -> Option<UiColor> {
-        let _ = (name, bundle, trait_collection);
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.resolvedColor(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resolvedColor(with:)"))]
-    pub fn resolved_color(&self, trait_collection: &UiTraitCollection) -> UiColor {
-        let _ = trait_collection;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIColor.withProminence(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withProminence(_:)"))]
-    pub fn with_prominence(&self, prominence: UiColorProminence) -> UiColor {
-        let _ = prominence;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIColor.prominence`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prominence"))]
-    pub fn prominence(&self) -> UiColorProminence {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIColor.systemRed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemRed"))]
-    pub fn system_red(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.systemGreen`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGreen"))]
-    pub fn system_green(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.systemBlue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemBlue"))]
-    pub fn system_blue(platform: Platform) -> UiColor {
-        platform.never()
+        main.never()
     }
 }
 
-impl UiColor {
-    /// `UIKit.UIColor.systemOrange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemOrange"))]
-    pub fn system_orange(platform: Platform) -> UiColor {
-        platform.never()
+/// `UIKit.UICollectionViewFlowLayoutInvalidationContext`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "UIKit.UICollectionViewFlowLayoutInvalidationContext",
+        main_actor
+    )
+)]
+pub struct UiCollectionViewFlowLayoutInvalidationContext {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiCollectionViewFlowLayoutInvalidationContext {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiCollectionViewFlowLayoutInvalidationContext {
+    /// The value as a `UIKit.UICollectionViewLayoutInvalidationContext`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_collection_view_layout_invalidation_context(
+        &self,
+    ) -> UiCollectionViewLayoutInvalidationContext {
+        match self.absent {}
     }
 
-    /// `UIKit.UIColor.systemYellow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemYellow"))]
-    pub fn system_yellow(platform: Platform) -> UiColor {
-        platform.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `UIKit.UIColor.systemPink`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemPink"))]
-    pub fn system_pink(platform: Platform) -> UiColor {
-        platform.never()
+    /// The value, where `object` is a `UIKit.UICollectionViewFlowLayoutInvalidationContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiCollectionViewFlowLayoutInvalidationContext> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIColor.systemPurple`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemPurple"))]
-    pub fn system_purple(platform: Platform) -> UiColor {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiCollectionViewFlowLayoutInvalidationContext) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiCollectionViewFlowLayoutInvalidationContext {
+    /// `UIKit.UICollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutDelegateMetrics`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "invalidateFlowLayoutDelegateMetrics")
+    )]
+    pub fn invalidate_flow_layout_delegate_metrics(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UIColor.systemTeal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemTeal"))]
-    pub fn system_teal(platform: Platform) -> UiColor {
-        platform.never()
+    /// Sets `UIKit.UICollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutDelegateMetrics`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "invalidateFlowLayoutDelegateMetrics", set)
+    )]
+    pub fn set_invalidate_flow_layout_delegate_metrics(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIColor.systemIndigo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemIndigo"))]
-    pub fn system_indigo(platform: Platform) -> UiColor {
-        platform.never()
+    /// `UIKit.UICollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutAttributes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "invalidateFlowLayoutAttributes")
+    )]
+    pub fn invalidate_flow_layout_attributes(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UIColor.systemBrown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemBrown"))]
-    pub fn system_brown(platform: Platform) -> UiColor {
-        platform.never()
+    /// Sets `UIKit.UICollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutAttributes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "invalidateFlowLayoutAttributes", set)
+    )]
+    pub fn set_invalidate_flow_layout_attributes(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIColor.systemMint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemMint"))]
-    pub fn system_mint(platform: Platform) -> UiColor {
-        platform.never()
+    /// `UIKit.UICollectionViewFlowLayoutInvalidationContext.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiCollectionViewFlowLayoutInvalidationContext {
+        main.never()
+    }
+}
+
+/// `UIKit.UICollectionViewFlowLayout.SectionInsetReference`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UICollectionViewFlowLayout.SectionInsetReference")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiCollectionViewFlowLayoutSectionInsetReference {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fromContentInset"))]
+    FromContentInset,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fromSafeArea"))]
+    FromSafeArea,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fromLayoutMargins"))]
+    FromLayoutMargins,
+}
+
+/// `UIKit.UICollectionViewFocusUpdateContext`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UICollectionViewFocusUpdateContext", main_actor)
+)]
+pub struct UiCollectionViewFocusUpdateContext {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiCollectionViewFocusUpdateContext {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiCollectionViewFocusUpdateContext {
+    /// The value as a `UIKit.UIFocusUpdateContext`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_focus_update_context(&self) -> UiFocusUpdateContext {
+        match self.absent {}
     }
 
-    /// `UIKit.UIColor.systemCyan`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemCyan"))]
-    pub fn system_cyan(platform: Platform) -> UiColor {
-        platform.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `UIKit.UIColor.systemGray`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGray"))]
-    pub fn system_gray(platform: Platform) -> UiColor {
-        platform.never()
+    /// The value, where `object` is a `UIKit.UICollectionViewFocusUpdateContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiCollectionViewFocusUpdateContext> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiCollectionViewFocusUpdateContext) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiCollectionViewFocusUpdateContext {
+    /// `UIKit.UICollectionViewFocusUpdateContext.previouslyFocusedIndexPath`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "previouslyFocusedIndexPath")
+    )]
+    pub fn previously_focused_index_path(&self) -> Option<IndexPath> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewFocusUpdateContext.nextFocusedIndexPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextFocusedIndexPath"))]
+    pub fn next_focused_index_path(&self) -> Option<IndexPath> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewFocusUpdateContext.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiCollectionViewFocusUpdateContext {
+        main.never()
     }
 }

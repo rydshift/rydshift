@@ -3,143 +3,187 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiView {
-    /// `UIKit.UIView.motionEffects`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "motionEffects"))]
-    pub fn motion_effects(&self) -> Vec<UiMotionEffect> {
-        match self.absent {}
+impl UiTextFormattingViewControllerTextAlignment {
+    /// `UIKit.UITextFormattingViewController.TextAlignment.init(nsTextAlignment:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(nsTextAlignment:)", main_actor, available = "iOS 18.0")
+    )]
+    pub fn with_ns_text_alignment(
+        main: MainThread,
+        ns_text_alignment: NsTextAlignment,
+    ) -> UiTextFormattingViewControllerTextAlignment {
+        let _ = ns_text_alignment;
+        main.never()
     }
 
-    /// Sets `UIKit.UIView.motionEffects`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "motionEffects", set))]
-    pub fn set_motion_effects(&self, value: &[&UiMotionEffect]) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UITextFormattingViewController.TextAlignment.nsTextAlignment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "nsTextAlignment", main_actor, available = "iOS 18.0")
+    )]
+    pub fn ns_text_alignment(&self, main: MainThread) -> NsTextAlignment {
+        main.never()
     }
 
-    /// `UIKit.UIView.constraints`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "constraints"))]
-    pub fn constraints(&self) -> Vec<NsLayoutConstraint> {
-        match self.absent {}
+    /// `UIKit.UITextFormattingViewController.TextAlignment.init(rawValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(rawValue:)", main_actor, available = "iOS 18.0")
+    )]
+    pub fn with_raw_value(
+        main: MainThread,
+        raw_value: &str,
+    ) -> UiTextFormattingViewControllerTextAlignment {
+        let _ = raw_value;
+        main.never()
     }
 
-    /// `UIKit.UIView.addConstraint(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addConstraint(_:)"))]
-    pub fn add_constraint(&self, constraint: &NsLayoutConstraint) {
-        let _ = constraint;
-        match self.absent {}
+    /// `UIKit.UITextFormattingViewController.TextAlignment.left`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "left", main_actor, available = "iOS 18.0")
+    )]
+    pub fn left(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
+        main.never()
     }
 
-    /// `UIKit.UIView.addConstraints(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addConstraints(_:)"))]
-    pub fn add_constraints(&self, constraints: &[&NsLayoutConstraint]) {
-        let _ = constraints;
-        match self.absent {}
+    /// `UIKit.UITextFormattingViewController.TextAlignment.center`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "center", main_actor, available = "iOS 18.0")
+    )]
+    pub fn center(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
+        main.never()
     }
 
-    /// `UIKit.UIView.removeConstraint(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeConstraint(_:)"))]
-    pub fn remove_constraint(&self, constraint: &NsLayoutConstraint) {
-        let _ = constraint;
-        match self.absent {}
+    /// `UIKit.UITextFormattingViewController.TextAlignment.right`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "right", main_actor, available = "iOS 18.0")
+    )]
+    pub fn right(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
+        main.never()
     }
 
-    /// `UIKit.UIView.removeConstraints(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeConstraints(_:)"))]
-    pub fn remove_constraints(&self, constraints: &[&NsLayoutConstraint]) {
-        let _ = constraints;
-        match self.absent {}
+    /// `UIKit.UITextFormattingViewController.TextAlignment.justified`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "justified", main_actor, available = "iOS 18.0")
+    )]
+    pub fn justified(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
+        main.never()
     }
 
-    /// `UIKit.UIView.updateConstraintsIfNeeded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateConstraintsIfNeeded()"))]
-    pub fn update_constraints_if_needed(&self) {
-        match self.absent {}
+    /// `UIKit.UITextFormattingViewController.TextAlignment.natural`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "natural", main_actor, available = "iOS 18.0")
+    )]
+    pub fn natural(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
+        main.never()
     }
+}
 
-    /// `UIKit.UIView.updateConstraints()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateConstraints()"))]
-    pub fn update_constraints(&self) {
-        match self.absent {}
-    }
+/// `UIKit.UITextFormattingViewController.TextList`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        structure = "UIKit.UITextFormattingViewController.TextList",
+        available = "iOS 18.0"
+    )
+)]
+pub struct UiTextFormattingViewControllerTextList {
+    pub(crate) absent: Absent,
+}
 
-    /// `UIKit.UIView.needsUpdateConstraints()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "needsUpdateConstraints()"))]
-    pub fn needs_update_constraints(&self) -> bool {
+impl Clone for UiTextFormattingViewControllerTextList {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiView {
-    /// `UIKit.UIView.setNeedsUpdateConstraints()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsUpdateConstraints()"))]
-    pub fn set_needs_update_constraints(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.translatesAutoresizingMaskIntoConstraints`.
+impl UiTextFormattingViewControllerTextList {
+    /// `UIKit.UITextFormattingViewController.TextList.init(rawValue:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "translatesAutoresizingMaskIntoConstraints")
+        rydshift_tool::apple(init = "init(rawValue:)", main_actor, available = "iOS 18.0")
     )]
-    pub fn translates_autoresizing_mask_into_constraints(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.translatesAutoresizingMaskIntoConstraints`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "translatesAutoresizingMaskIntoConstraints", set)
-    )]
-    pub fn set_translates_autoresizing_mask_into_constraints(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.requiresConstraintBasedLayout`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "requiresConstraintBasedLayout")
-    )]
-    pub fn requires_constraint_based_layout(main: MainThread) -> bool {
+    pub fn with_raw_value(
+        main: MainThread,
+        raw_value: &str,
+    ) -> UiTextFormattingViewControllerTextList {
+        let _ = raw_value;
         main.never()
     }
 
-    /// `UIKit.UIView.alignmentRect(forFrame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "alignmentRect(forFrame:)"))]
-    pub fn alignment_rect(&self, frame: CgRect) -> CgRect {
-        let _ = frame;
-        match self.absent {}
+    /// `UIKit.UITextFormattingViewController.TextList.disc`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "disc", main_actor, available = "iOS 18.0")
+    )]
+    pub fn disc(main: MainThread) -> UiTextFormattingViewControllerTextList {
+        main.never()
     }
 
-    /// `UIKit.UIView.frame(forAlignmentRect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(forAlignmentRect:)"))]
-    pub fn frame_for_alignment_rect(&self, alignment_rect: CgRect) -> CgRect {
-        let _ = alignment_rect;
-        match self.absent {}
+    /// `UIKit.UITextFormattingViewController.TextList.hyphen`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "hyphen", main_actor, available = "iOS 18.0")
+    )]
+    pub fn hyphen(main: MainThread) -> UiTextFormattingViewControllerTextList {
+        main.never()
     }
 
-    /// `UIKit.UIView.alignmentRectInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignmentRectInsets"))]
-    pub fn alignment_rect_insets(&self) -> UiEdgeInsets {
-        match self.absent {}
+    /// `UIKit.UITextFormattingViewController.TextList.decimal`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "decimal", main_actor, available = "iOS 18.0")
+    )]
+    pub fn decimal(main: MainThread) -> UiTextFormattingViewControllerTextList {
+        main.never()
     }
 
-    /// `UIKit.UIView.forFirstBaselineLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "forFirstBaselineLayout"))]
-    pub fn for_first_baseline_layout(&self) -> UiView {
-        match self.absent {}
+    /// `UIKit.UITextFormattingViewController.TextList.other`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "other", main_actor, available = "iOS 18.0")
+    )]
+    pub fn other(main: MainThread) -> UiTextFormattingViewControllerTextList {
+        main.never()
     }
+}
 
-    /// `UIKit.UIView.forLastBaselineLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "forLastBaselineLayout"))]
-    pub fn for_last_baseline_layout(&self) -> UiView {
-        match self.absent {}
-    }
+/// `UIKit.UITextGranularity`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UITextGranularity"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiTextGranularity {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "character"))]
+    Character,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "word"))]
+    Word,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sentence"))]
+    Sentence,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "paragraph"))]
+    Paragraph,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "line"))]
+    Line,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "document"))]
+    Document,
+}
 
-    /// `UIKit.UIView.intrinsicContentSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intrinsicContentSize"))]
-    pub fn intrinsic_content_size(&self) -> CgSize {
-        match self.absent {}
-    }
+/// `UIKit.UITextInlinePredictionType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UITextInlinePredictionType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiTextInlinePredictionType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
+    Default,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "no"))]
+    No,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "yes"))]
+    Yes,
 }

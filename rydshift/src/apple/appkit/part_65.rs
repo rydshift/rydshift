@@ -3,175 +3,237 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCell {
-    /// `AppKit.NSCell.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<NsImage> {
-        match self.absent {}
+impl NsBindingName {
+    /// `AppKit.NSBindingName.selectedIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedIndex"))]
+    pub fn selected_index(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&NsImage>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.selectedLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedLabel"))]
+    pub fn selected_label(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.cellAttribute(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellAttribute(_:)"))]
-    pub fn cell_attribute(&self, parameter: NsCellAttribute) -> isize {
-        let _ = parameter;
-        match self.absent {}
+    /// `AppKit.NSBindingName.selectedObject`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedObject"))]
+    pub fn selected_object(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.setCellAttribute(_:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setCellAttribute(_:to:)"))]
-    pub fn set_cell_attribute(&self, parameter: NsCellAttribute, value: isize) {
-        let _ = (parameter, value);
-        match self.absent {}
+    /// `AppKit.NSBindingName.selectedObjects`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedObjects"))]
+    pub fn selected_objects(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.imageRect(forBounds:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "imageRect(forBounds:)"))]
-    pub fn image_rect(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
-        match self.absent {}
+    /// `AppKit.NSBindingName.selectedTag`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedTag"))]
+    pub fn selected_tag(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.titleRect(forBounds:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "titleRect(forBounds:)"))]
-    pub fn title_rect(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
-        match self.absent {}
+    /// `AppKit.NSBindingName.selectedValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedValue"))]
+    pub fn selected_value(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.drawingRect(forBounds:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawingRect(forBounds:)"))]
-    pub fn drawing_rect(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
-        match self.absent {}
+    /// `AppKit.NSBindingName.selectedValues`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedValues"))]
+    pub fn selected_values(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.cellSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellSize"))]
-    pub fn cell_size(&self) -> CgSize {
-        match self.absent {}
+    /// `AppKit.NSBindingName.selectionIndexes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectionIndexes"))]
+    pub fn selection_indexes(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.cellSize(forBounds:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellSize(forBounds:)"))]
-    pub fn cell_size_for_bounds(&self, rect: CgRect) -> CgSize {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.highlightColor(withFrame:in:)`.
+    /// `AppKit.NSBindingName.selectionIndexPaths`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "highlightColor(withFrame:in:)")
+        rydshift_tool::apple(static_property = "selectionIndexPaths")
     )]
-    pub fn highlight_color(&self, cell_frame: CgRect, control_view: &NsView) -> Option<NsColor> {
-        let _ = (cell_frame, control_view);
+    pub fn selection_index_paths(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.sortDescriptors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sortDescriptors"))]
+    pub fn sort_descriptors(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+}
+
+impl NsBindingName {
+    /// `AppKit.NSBindingName.target`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "target"))]
+    pub fn target(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textColor"))]
+    pub fn text_color(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "title"))]
+    pub fn title(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.toolTip`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toolTip"))]
+    pub fn tool_tip(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.transparent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "transparent"))]
+    pub fn transparent(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "value"))]
+    pub fn value(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.valuePath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "valuePath"))]
+    pub fn value_path(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.valueURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "valueURL"))]
+    pub fn value_url(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.visible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "visible"))]
+    pub fn visible(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.warningValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "warningValue"))]
+    pub fn warning_value(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+}
+
+impl NsBindingName {
+    /// `AppKit.NSBindingName.width`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "width"))]
+    pub fn width(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSBindingOption`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSBindingOption"))]
+pub struct NsBindingOption {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsBindingOption {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsCell {
-    /// `AppKit.NSCell.calcDrawInfo(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "calcDrawInfo(_:)"))]
-    pub fn calc_draw_info(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
+impl NsBindingOption {
+    /// `AppKit.NSBindingOption.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsBindingOption {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSCell.setUpFieldEditorAttributes(_:)`.
+    /// `AppKit.NSBindingOption.allowsEditingMultipleValuesSelection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setUpFieldEditorAttributes(_:)")
+        rydshift_tool::apple(static_property = "allowsEditingMultipleValuesSelection")
     )]
-    pub fn set_up_field_editor_attributes(&self, text_obj: &NsText) -> NsText {
-        let _ = text_obj;
-        match self.absent {}
+    pub fn allows_editing_multiple_values_selection(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.drawInterior(withFrame:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawInterior(withFrame:in:)"))]
-    pub fn draw_interior(&self, cell_frame: CgRect, control_view: &NsView) {
-        let _ = (cell_frame, control_view);
-        match self.absent {}
+    /// `AppKit.NSBindingOption.allowsNullArgument`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allowsNullArgument"))]
+    pub fn allows_null_argument(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.draw(withFrame:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(withFrame:in:)"))]
-    pub fn draw_with_frame_in(&self, cell_frame: CgRect, control_view: &NsView) {
-        let _ = (cell_frame, control_view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.highlight(_:withFrame:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "highlight(_:withFrame:in:)"))]
-    pub fn highlight(&self, flag: bool, cell_frame: CgRect, control_view: &NsView) {
-        let _ = (flag, cell_frame, control_view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.mouseDownFlags`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mouseDownFlags"))]
-    pub fn mouse_down_flags(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.startTracking(at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startTracking(at:in:)"))]
-    pub fn start_tracking(&self, start_point: CgPoint, control_view: &NsView) -> bool {
-        let _ = (start_point, control_view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.continueTracking(last:current:in:)`.
+    /// `AppKit.NSBindingOption.alwaysPresentsApplicationModalAlerts`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "continueTracking(last:current:in:)")
+        rydshift_tool::apple(static_property = "alwaysPresentsApplicationModalAlerts")
     )]
-    pub fn continue_tracking(
-        &self,
-        last_point: CgPoint,
-        current_point: CgPoint,
-        control_view: &NsView,
-    ) -> bool {
-        let _ = (last_point, current_point, control_view);
-        match self.absent {}
+    pub fn always_presents_application_modal_alerts(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.stopTracking(last:current:in:mouseIsUp:)`.
+    /// `AppKit.NSBindingOption.conditionallySetsEditable`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "stopTracking(last:current:in:mouseIsUp:)")
+        rydshift_tool::apple(static_property = "conditionallySetsEditable")
     )]
-    pub fn stop_tracking(
-        &self,
-        last_point: CgPoint,
-        stop_point: CgPoint,
-        control_view: &NsView,
-        flag: bool,
-    ) {
-        let _ = (last_point, stop_point, control_view, flag);
-        match self.absent {}
+    pub fn conditionally_sets_editable(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.trackMouse(with:in:of:untilMouseUp:)`.
+    /// `AppKit.NSBindingOption.conditionallySetsEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "trackMouse(with:in:of:untilMouseUp:)")
+        rydshift_tool::apple(static_property = "conditionallySetsEnabled")
     )]
-    pub fn track_mouse(
-        &self,
-        event: &NsEvent,
-        cell_frame: CgRect,
-        control_view: &NsView,
-        flag: bool,
-    ) -> bool {
-        let _ = (event, cell_frame, control_view, flag);
-        match self.absent {}
+    pub fn conditionally_sets_enabled(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.conditionallySetsHidden`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "conditionallySetsHidden")
+    )]
+    pub fn conditionally_sets_hidden(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.continuouslyUpdatesValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "continuouslyUpdatesValue")
+    )]
+    pub fn continuously_updates_value(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.createsSortDescriptor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "createsSortDescriptor")
+    )]
+    pub fn creates_sort_descriptor(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.deletesObjectsOnRemove`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "deletesObjectsOnRemove")
+    )]
+    pub fn deletes_objects_on_remove(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 }

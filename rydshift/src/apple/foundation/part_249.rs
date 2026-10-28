@@ -3,211 +3,185 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Process {
-    /// `Foundation.Process.didTerminateNotification`.
+impl PersonNameComponentsFormatter {
+    /// `Foundation.PersonNameComponentsFormatter.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
+    pub fn style(&self) -> PersonNameComponentsFormatterStyle {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.PersonNameComponentsFormatter.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
+    pub fn set_style(&self, value: PersonNameComponentsFormatterStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponentsFormatter.isPhonetic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPhonetic"))]
+    pub fn is_phonetic(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.PersonNameComponentsFormatter.isPhonetic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPhonetic", set))]
+    pub fn set_is_phonetic(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponentsFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Option<Locale> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.PersonNameComponentsFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
+    pub fn set_locale(&self, value: Option<&Locale>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponentsFormatter.localizedString(from:style:options:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "didTerminateNotification",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(static_method = "localizedString(from:style:options:)")
     )]
-    pub fn did_terminate_notification(platform: Platform) -> NsNotificationName {
+    pub fn localized_string(
+        platform: Platform,
+        components: &PersonNameComponents,
+        name_format_style: PersonNameComponentsFormatterStyle,
+        name_options: PersonNameComponentsFormatterOptions,
+    ) -> String {
+        let _ = (components, name_format_style, name_options);
+        platform.never()
+    }
+
+    /// `Foundation.PersonNameComponentsFormatter.string(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:)"))]
+    pub fn string(&self, components: &PersonNameComponents) -> String {
+        let _ = components;
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponentsFormatter.annotatedString(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "annotatedString(from:)"))]
+    pub fn annotated_string(&self, components: &PersonNameComponents) -> NsAttributedString {
+        let _ = components;
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponentsFormatter.personNameComponents(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "personNameComponents(from:)"))]
+    pub fn person_name_components(&self, string: &str) -> Option<PersonNameComponents> {
+        let _ = string;
+        match self.absent {}
+    }
+}
+
+impl PersonNameComponentsFormatter {
+    /// `Foundation.PersonNameComponentsFormatter.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(
+        platform: Platform,
+        coder: &NsCoder,
+    ) -> Option<PersonNameComponentsFormatter> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.PersonNameComponentsFormatter.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> PersonNameComponentsFormatter {
         platform.never()
     }
 }
 
-/// `Foundation.ProcessInfo`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.ProcessInfo"))]
-pub struct ProcessInfo {
+/// `Foundation.PersonNameComponentsFormatter.Options`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.PersonNameComponentsFormatter.Options", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct PersonNameComponentsFormatterOptions(pub usize);
+
+impl PersonNameComponentsFormatterOptions {
+    /// `Foundation.PersonNameComponentsFormatter.Options.phonetic`.
+    pub const PHONETIC: PersonNameComponentsFormatterOptions =
+        PersonNameComponentsFormatterOptions(2);
+}
+
+impl std::ops::BitOr for PersonNameComponentsFormatterOptions {
+    type Output = PersonNameComponentsFormatterOptions;
+
+    fn bitor(
+        self,
+        other: PersonNameComponentsFormatterOptions,
+    ) -> PersonNameComponentsFormatterOptions {
+        PersonNameComponentsFormatterOptions(self.0 | other.0)
+    }
+}
+
+/// `Foundation.PersonNameComponentsFormatter.Style`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.PersonNameComponentsFormatter.Style")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct PersonNameComponentsFormatterStyle(pub isize);
+
+impl PersonNameComponentsFormatterStyle {
+    /// `Foundation.PersonNameComponentsFormatter.Style.default`.
+    pub const DEFAULT: PersonNameComponentsFormatterStyle = PersonNameComponentsFormatterStyle(0);
+
+    /// `Foundation.PersonNameComponentsFormatter.Style.short`.
+    pub const SHORT: PersonNameComponentsFormatterStyle = PersonNameComponentsFormatterStyle(1);
+
+    /// `Foundation.PersonNameComponentsFormatter.Style.medium`.
+    pub const MEDIUM: PersonNameComponentsFormatterStyle = PersonNameComponentsFormatterStyle(2);
+
+    /// `Foundation.PersonNameComponentsFormatter.Style.long`.
+    pub const LONG: PersonNameComponentsFormatterStyle = PersonNameComponentsFormatterStyle(3);
+
+    /// `Foundation.PersonNameComponentsFormatter.Style.abbreviated`.
+    pub const ABBREVIATED: PersonNameComponentsFormatterStyle =
+        PersonNameComponentsFormatterStyle(4);
+}
+
+/// `Foundation.PersonNameComponents.ParseStrategy`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.PersonNameComponents.ParseStrategy")
+)]
+pub struct PersonNameComponentsParseStrategy {
     pub(crate) absent: Absent,
 }
 
-impl Clone for ProcessInfo {
+impl Clone for PersonNameComponentsParseStrategy {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl ProcessInfo {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.ProcessInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<ProcessInfo> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &ProcessInfo) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl ProcessInfo {
-    /// `Foundation.ProcessInfo.processInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "processInfo"))]
-    pub fn the_process_info(platform: Platform) -> ProcessInfo {
+impl PersonNameComponentsParseStrategy {
+    /// `Foundation.PersonNameComponents.ParseStrategy.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> PersonNameComponentsParseStrategy {
         platform.never()
     }
 
-    /// `Foundation.ProcessInfo.arguments`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arguments"))]
-    pub fn arguments(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.ProcessInfo.hostName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hostName"))]
-    pub fn host_name(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.ProcessInfo.processName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "processName"))]
-    pub fn process_name(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.ProcessInfo.processName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "processName", set))]
-    pub fn set_process_name(&self, value: &str) {
+    /// `Foundation.PersonNameComponents.ParseStrategy.parse(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "parse(_:)", throws))]
+    pub fn parse(&self, value: &str) -> Result<PersonNameComponents, Error> {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.ProcessInfo.processIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "processIdentifier"))]
-    pub fn process_identifier(&self) -> i32 {
-        match self.absent {}
-    }
-
-    /// `Foundation.ProcessInfo.globallyUniqueString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "globallyUniqueString"))]
-    pub fn globally_unique_string(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.ProcessInfo.operatingSystemVersionString`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "operatingSystemVersionString")
-    )]
-    pub fn operating_system_version_string(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.ProcessInfo.operatingSystemVersion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "operatingSystemVersion"))]
-    pub fn operating_system_version(&self) -> OperatingSystemVersion {
-        match self.absent {}
-    }
-
-    /// `Foundation.ProcessInfo.processorCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "processorCount"))]
-    pub fn processor_count(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-impl ProcessInfo {
-    /// `Foundation.ProcessInfo.activeProcessorCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activeProcessorCount"))]
-    pub fn active_processor_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.ProcessInfo.physicalMemory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "physicalMemory"))]
-    pub fn physical_memory(&self) -> u64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.ProcessInfo.isOperatingSystemAtLeast(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "isOperatingSystemAtLeast(_:)")
-    )]
-    pub fn is_operating_system_at_least(&self, version: OperatingSystemVersion) -> bool {
-        let _ = version;
-        match self.absent {}
-    }
-
-    /// `Foundation.ProcessInfo.systemUptime`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "systemUptime"))]
-    pub fn system_uptime(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.ProcessInfo.disableSuddenTermination()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "disableSuddenTermination()", available = "macOS 15.0")
-    )]
-    pub fn disable_sudden_termination(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.ProcessInfo.enableSuddenTermination()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "enableSuddenTermination()", available = "macOS 15.0")
-    )]
-    pub fn enable_sudden_termination(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.ProcessInfo.disableAutomaticTermination(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "disableAutomaticTermination(_:)", available = "macOS 15.0")
-    )]
-    pub fn disable_automatic_termination(&self, reason: &str) {
-        let _ = reason;
-        match self.absent {}
-    }
-
-    /// `Foundation.ProcessInfo.enableAutomaticTermination(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "enableAutomaticTermination(_:)", available = "macOS 15.0")
-    )]
-    pub fn enable_automatic_termination(&self, reason: &str) {
-        let _ = reason;
-        match self.absent {}
-    }
-
-    /// `Foundation.ProcessInfo.automaticTerminationSupportEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "automaticTerminationSupportEnabled",
-            available = "macOS 15.0"
-        )
-    )]
-    pub fn automatic_termination_support_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.ProcessInfo.automaticTerminationSupportEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "automaticTerminationSupportEnabled",
-            set,
-            available = "macOS 15.0"
-        )
-    )]
-    pub fn set_automatic_termination_support_enabled(&self, value: bool) {
-        let _ = value;
+    /// `Foundation.PersonNameComponents.ParseStrategy.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 }

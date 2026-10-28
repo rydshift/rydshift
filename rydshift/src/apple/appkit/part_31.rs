@@ -3,273 +3,191 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsApplication {
-    /// `AppKit.NSApplication.updateWindowsItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateWindowsItem(_:)"))]
-    pub fn update_windows_item(&self, win: &NsWindow) {
-        let _ = win;
+impl NsAlert {
+    /// `AppKit.NSAlert.showsHelp`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsHelp"))]
+    pub fn shows_help(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.miniaturizeAll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "miniaturizeAll(_:)"))]
-    pub fn miniaturize_all(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.isFullKeyboardAccessEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isFullKeyboardAccessEnabled")
-    )]
-    pub fn is_full_keyboard_access_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.servicesMenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "servicesMenu"))]
-    pub fn services_menu(&self) -> Option<NsMenu> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSApplication.servicesMenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "servicesMenu", set))]
-    pub fn set_services_menu(&self, value: Option<&NsMenu>) {
+    /// Sets `AppKit.NSAlert.showsHelp`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsHelp", set))]
+    pub fn set_shows_help(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.registerServicesMenuSendTypes(_:returnTypes:)`.
+    /// `AppKit.NSAlert.accessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
+    pub fn accessory_view(&self) -> Option<NsView> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSAlert.accessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
+    pub fn set_accessory_view(&self, value: Option<&NsView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAlert.layout()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layout()"))]
+    pub fn layout(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAlert.runModal()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runModal()"))]
+    pub fn run_modal(&self) -> NsApplicationModalResponse {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAlert.showsSuppressionButton`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsSuppressionButton"))]
+    pub fn shows_suppression_button(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSAlert.showsSuppressionButton`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "registerServicesMenuSendTypes(_:returnTypes:)")
+        rydshift_tool::apple(property = "showsSuppressionButton", set)
     )]
-    pub fn register_services_menu_send_types(
-        &self,
-        send_types: &[&NsPasteboardPasteboardType],
-        return_types: &[&NsPasteboardPasteboardType],
-    ) {
-        let _ = (send_types, return_types);
+    pub fn set_shows_suppression_button(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.orderFrontStandardAboutPanel(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "orderFrontStandardAboutPanel(_:)")
-    )]
-    pub fn order_front_standard_about_panel(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSAlert.suppressionButton`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "suppressionButton"))]
+    pub fn suppression_button(&self) -> Option<NsButton> {
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.userInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
-    )]
-    pub fn user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.disableRelaunchOnLogin()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "disableRelaunchOnLogin()"))]
-    pub fn disable_relaunch_on_login(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.enableRelaunchOnLogin()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableRelaunchOnLogin()"))]
-    pub fn enable_relaunch_on_login(&self) {
+    /// `AppKit.NSAlert.window`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "window"))]
+    pub fn window(&self) -> NsWindow {
         match self.absent {}
     }
 }
 
-impl NsApplication {
-    /// `AppKit.NSApplication.registerForRemoteNotifications()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "registerForRemoteNotifications()")
-    )]
-    pub fn register_for_remote_notifications(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.unregisterForRemoteNotifications()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "unregisterForRemoteNotifications()")
-    )]
-    pub fn unregister_for_remote_notifications(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.isRegisteredForRemoteNotifications`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isRegisteredForRemoteNotifications")
-    )]
-    pub fn is_registered_for_remote_notifications(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.registerForRemoteNotifications(matching:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "registerForRemoteNotifications(matching:)")
-    )]
-    pub fn register_for_remote_notifications_matching(
-        &self,
-        types: &NsApplicationRemoteNotificationType,
-    ) {
-        let _ = types;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.enabledRemoteNotificationTypes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "enabledRemoteNotificationTypes")
-    )]
-    pub fn enabled_remote_notification_types(&self) -> NsApplicationRemoteNotificationType {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.didBecomeActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didBecomeActiveNotification")
-    )]
-    pub fn did_become_active_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.didHideNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didHideNotification")
-    )]
-    pub fn did_hide_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.didFinishLaunchingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didFinishLaunchingNotification")
-    )]
-    pub fn did_finish_launching_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.didResignActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didResignActiveNotification")
-    )]
-    pub fn did_resign_active_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.didUnhideNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didUnhideNotification")
-    )]
-    pub fn did_unhide_notification(main: MainThread) -> NsNotificationName {
+impl NsAlert {
+    /// `AppKit.NSAlert.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsAlert {
         main.never()
     }
 }
 
-impl NsApplication {
-    /// `AppKit.NSApplication.didUpdateNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didUpdateNotification")
-    )]
-    pub fn did_update_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+/// `AppKit.NSAlert.Style`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSAlert.Style"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsAlertStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "warning"))]
+    Warning,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "informational"))]
+    Informational,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "critical"))]
+    Critical,
+}
+
+/// `AppKit.NSAlignmentFeedbackFilter`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSAlignmentFeedbackFilter")
+)]
+pub struct NsAlignmentFeedbackFilter {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsAlignmentFeedbackFilter {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsAlignmentFeedbackFilter {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.willBecomeActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willBecomeActiveNotification")
-    )]
-    pub fn will_become_active_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// The value, where `object` is a `AppKit.NSAlignmentFeedbackFilter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsAlignmentFeedbackFilter> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSApplication.willHideNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willHideNotification")
-    )]
-    pub fn will_hide_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsAlignmentFeedbackFilter) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsAlignmentFeedbackFilter {
+    /// `AppKit.NSAlignmentFeedbackFilter.inputEventMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inputEventMask"))]
+    pub fn input_event_mask(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.willFinishLaunchingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willFinishLaunchingNotification")
-    )]
-    pub fn will_finish_launching_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAlignmentFeedbackFilter.update(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update(with:)"))]
+    pub fn update_with(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.willResignActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willResignActiveNotification")
-    )]
-    pub fn will_resign_active_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAlignmentFeedbackFilter.update(withPanRecognizer:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update(withPanRecognizer:)"))]
+    pub fn update_with_pan_recognizer(&self, pan_recognizer: &NsPanGestureRecognizer) {
+        let _ = pan_recognizer;
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.willUnhideNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willUnhideNotification")
-    )]
-    pub fn will_unhide_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSAlignmentFeedbackFilter.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsAlignmentFeedbackFilter {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSAnimation`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSAnimation"))]
+pub struct NsAnimation {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsAnimation {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsAnimation {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `AppKit.NSApplication.willUpdateNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willUpdateNotification")
-    )]
-    pub fn will_update_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// The value, where `object` is a `AppKit.NSAnimation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsAnimation> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSApplication.willTerminateNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willTerminateNotification")
-    )]
-    pub fn will_terminate_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.didChangeScreenParametersNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeScreenParametersNotification")
-    )]
-    pub fn did_change_screen_parameters_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.launchIsDefaultUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "launchIsDefaultUserInfoKey")
-    )]
-    pub fn launch_is_default_user_info_key(main: MainThread) -> String {
-        main.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsAnimation) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

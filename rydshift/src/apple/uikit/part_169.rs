@@ -3,237 +3,209 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiImage {
-    /// `UIKit.UIImage.resizableImage(withCapInsets:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "resizableImage(withCapInsets:)")
-    )]
-    pub fn resizable_image_with_cap_insets(&self, cap_insets: &UiEdgeInsets) -> UiImage {
-        let _ = cap_insets;
-        match self.absent {}
+impl UiFontDescriptorTraitKey {
+    /// `UIKit.UIFontDescriptor.TraitKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiFontDescriptorTraitKey {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `UIKit.UIImage.resizableImage(withCapInsets:resizingMode:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "resizableImage(withCapInsets:resizingMode:)")
-    )]
-    pub fn resizable_image_with_cap_insets_resizing_mode(
-        &self,
-        cap_insets: &UiEdgeInsets,
-        resizing_mode: UiImageResizingMode,
-    ) -> UiImage {
-        let _ = (cap_insets, resizing_mode);
-        match self.absent {}
+    /// `UIKit.UIFontDescriptor.TraitKey.symbolic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "symbolic"))]
+    pub fn symbolic(platform: Platform) -> UiFontDescriptorTraitKey {
+        platform.never()
     }
 
-    /// `UIKit.UIImage.capInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capInsets"))]
-    pub fn cap_insets(&self) -> UiEdgeInsets {
-        match self.absent {}
+    /// `UIKit.UIFontDescriptor.TraitKey.weight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "weight"))]
+    pub fn weight(platform: Platform) -> UiFontDescriptorTraitKey {
+        platform.never()
     }
 
-    /// `UIKit.UIImage.resizingMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizingMode"))]
-    pub fn resizing_mode(&self) -> UiImageResizingMode {
-        match self.absent {}
+    /// `UIKit.UIFontDescriptor.TraitKey.width`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "width"))]
+    pub fn width(platform: Platform) -> UiFontDescriptorTraitKey {
+        platform.never()
     }
 
-    /// `UIKit.UIImage.withAlignmentRectInsets(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withAlignmentRectInsets(_:)"))]
-    pub fn with_alignment_rect_insets(&self, alignment_insets: &UiEdgeInsets) -> UiImage {
-        let _ = alignment_insets;
-        match self.absent {}
+    /// `UIKit.UIFontDescriptor.TraitKey.slant`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "slant"))]
+    pub fn slant(platform: Platform) -> UiFontDescriptorTraitKey {
+        platform.never()
     }
+}
 
-    /// `UIKit.UIImage.alignmentRectInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignmentRectInsets"))]
-    pub fn alignment_rect_insets(&self) -> UiEdgeInsets {
-        match self.absent {}
-    }
+/// `UIKit.UIFontMetrics`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIFontMetrics"))]
+pub struct UiFontMetrics {
+    pub(crate) absent: Absent,
+}
 
-    /// `UIKit.UIImage.withRenderingMode(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withRenderingMode(_:)"))]
-    pub fn with_rendering_mode(&self, rendering_mode: UiImageRenderingMode) -> UiImage {
-        let _ = rendering_mode;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.renderingMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "renderingMode"))]
-    pub fn rendering_mode(&self) -> UiImageRenderingMode {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.imageRendererFormat`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageRendererFormat"))]
-    pub fn image_renderer_format(&self) -> UiGraphicsImageRendererFormat {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.traitCollection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection"))]
-    pub fn trait_collection(&self) -> UiTraitCollection {
+impl Clone for UiFontMetrics {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiImage {
-    /// `UIKit.UIImage.imageAsset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageAsset"))]
-    pub fn image_asset(&self) -> Option<UiImageAsset> {
+impl UiFontMetrics {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIImage.imageFlippedForRightToLeftLayoutDirection()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "imageFlippedForRightToLeftLayoutDirection()")
-    )]
-    pub fn image_flipped_for_right_to_left_layout_direction(&self) -> UiImage {
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UIFontMetrics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiFontMetrics> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIImage.flipsForRightToLeftLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "flipsForRightToLeftLayoutDirection")
-    )]
-    pub fn flips_for_right_to_left_layout_direction(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.withHorizontallyFlippedOrientation()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "withHorizontallyFlippedOrientation()")
-    )]
-    pub fn with_horizontally_flipped_orientation(&self) -> UiImage {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.withBaselineOffset(fromBottom:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "withBaselineOffset(fromBottom:)")
-    )]
-    pub fn with_baseline_offset(&self, baseline_offset: f64) -> UiImage {
-        let _ = baseline_offset;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.imageWithoutBaseline()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "imageWithoutBaseline()"))]
-    pub fn image_without_baseline(&self) -> UiImage {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.configuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configuration"))]
-    pub fn configuration(&self) -> Option<UiImageConfiguration> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.withConfiguration(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withConfiguration(_:)"))]
-    pub fn with_configuration(&self, configuration: &UiImageConfiguration) -> UiImage {
-        let _ = configuration;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.symbolConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolConfiguration"))]
-    pub fn symbol_configuration(&self) -> Option<UiImageSymbolConfiguration> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.applyingSymbolConfiguration(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "applyingSymbolConfiguration(_:)")
-    )]
-    pub fn applying_symbol_configuration(
-        &self,
-        configuration: &UiImageSymbolConfiguration,
-    ) -> Option<UiImage> {
-        let _ = configuration;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiFontMetrics) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl UiImage {
-    /// `UIKit.UIImage.withTintColor(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withTintColor(_:)"))]
-    pub fn with_tint_color(&self, color: &UiColor) -> UiImage {
-        let _ = color;
+impl UiFontMetrics {
+    /// `UIKit.UIFontMetrics.default`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
+    pub fn default(platform: Platform) -> UiFontMetrics {
+        platform.never()
+    }
+
+    /// `UIKit.UIFontMetrics.init(forTextStyle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forTextStyle:)"))]
+    pub fn with_for_text_style(platform: Platform, text_style: &UiFontTextStyle) -> UiFontMetrics {
+        let _ = text_style;
+        platform.never()
+    }
+
+    /// `UIKit.UIFontMetrics.scaledFont(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scaledFont(for:)"))]
+    pub fn scaled_font_for(&self, font: &UiFont) -> UiFont {
+        let _ = font;
         match self.absent {}
     }
 
-    /// `UIKit.UIImage.withTintColor(_:renderingMode:)`.
+    /// `UIKit.UIFontMetrics.scaledFont(for:maximumPointSize:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "withTintColor(_:renderingMode:)")
+        rydshift_tool::apple(method = "scaledFont(for:maximumPointSize:)")
     )]
-    pub fn with_tint_color_rendering_mode(
+    pub fn scaled_font_for_maximum_point_size(
         &self,
-        color: &UiColor,
-        rendering_mode: UiImageRenderingMode,
-    ) -> UiImage {
-        let _ = (color, rendering_mode);
+        font: &UiFont,
+        maximum_point_size: f64,
+    ) -> UiFont {
+        let _ = (font, maximum_point_size);
         match self.absent {}
     }
 
-    /// `UIKit.UIImage.preparingForDisplay()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "preparingForDisplay()"))]
-    pub fn preparing_for_display(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.preparingThumbnail(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "preparingThumbnail(of:)"))]
-    pub fn preparing_thumbnail(&self, size: CgSize) -> Option<UiImage> {
-        let _ = size;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.isHighDynamicRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighDynamicRange"))]
-    pub fn is_high_dynamic_range(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIImage.imageRestrictedToStandardDynamicRange()`.
+    /// `UIKit.UIFontMetrics.scaledFont(for:compatibleWith:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "imageRestrictedToStandardDynamicRange()")
+        rydshift_tool::apple(method = "scaledFont(for:compatibleWith:)")
     )]
-    pub fn image_restricted_to_standard_dynamic_range(&self) -> UiImage {
+    pub fn scaled_font_for_compatible_with(
+        &self,
+        font: &UiFont,
+        trait_collection: Option<&UiTraitCollection>,
+    ) -> UiFont {
+        let _ = (font, trait_collection);
         match self.absent {}
     }
 
-    /// `UIKit.UIImage.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UiImage> {
-        let _ = coder;
-        platform.never()
+    /// `UIKit.UIFontMetrics.scaledFont(for:maximumPointSize:compatibleWith:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scaledFont(for:maximumPointSize:compatibleWith:)")
+    )]
+    pub fn scaled_font_for_maximum_point_size_compatible_with(
+        &self,
+        font: &UiFont,
+        maximum_point_size: f64,
+        trait_collection: Option<&UiTraitCollection>,
+    ) -> UiFont {
+        let _ = (font, maximum_point_size, trait_collection);
+        match self.absent {}
     }
 
-    /// `UIKit.UIImage.actions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "actions"))]
-    pub fn actions(platform: Platform) -> UiImage {
-        platform.never()
+    /// `UIKit.UIFontMetrics.scaledValue(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scaledValue(for:)"))]
+    pub fn scaled_value_for(&self, value: f64) -> f64 {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIImage.add`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "add"))]
-    pub fn add(platform: Platform) -> UiImage {
-        platform.never()
+    /// `UIKit.UIFontMetrics.scaledValue(for:compatibleWith:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scaledValue(for:compatibleWith:)")
+    )]
+    pub fn scaled_value_for_compatible_with(
+        &self,
+        value: f64,
+        trait_collection: Option<&UiTraitCollection>,
+    ) -> f64 {
+        let _ = (value, trait_collection);
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIFontPickerViewController`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIFontPickerViewController", main_actor)
+)]
+pub struct UiFontPickerViewController {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiFontPickerViewController {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiFontPickerViewController {
+    /// The value as a `UIKit.UIViewController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view_controller(&self) -> UiViewController {
+        match self.absent {}
     }
 
-    /// `UIKit.UIImage.remove`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "remove"))]
-    pub fn remove(platform: Platform) -> UiImage {
-        platform.never()
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIFontPickerViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiFontPickerViewController> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiFontPickerViewController) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

@@ -3,188 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAccessibilityRole {
-    /// `AppKit.NSAccessibility.Role.scrollArea`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "scrollArea"))]
-    pub fn scroll_area(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+impl NsAccessibilityElement {
+    /// `AppKit.NSAccessibilityElement.isAccessibilityAlternateUIVisible()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isAccessibilityAlternateUIVisible()")
+    )]
+    pub fn is_accessibility_alternate_ui_visible(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.popUpButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "popUpButton"))]
-    pub fn pop_up_button(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilityAlternateUIVisible(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityAlternateUIVisible(_:)")
+    )]
+    pub fn set_accessibility_alternate_ui_visible(&self, accessibility_alternate_ui_visible: bool) {
+        let _ = accessibility_alternate_ui_visible;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.menuButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "menuButton"))]
-    pub fn menu_button(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilitySharedFocusElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySharedFocusElements(_:)")
+    )]
+    pub fn set_accessibility_shared_focus_elements(
+        &self,
+        accessibility_shared_focus_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_shared_focus_elements;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.table`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "table"))]
-    pub fn table(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.isAccessibilityRequired()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityRequired()"))]
+    pub fn is_accessibility_required(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.application`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "application"))]
-    pub fn application(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilityRequired(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRequired(_:)")
+    )]
+    pub fn set_accessibility_required(&self, accessibility_required: bool) {
+        let _ = accessibility_required;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.group`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "group"))]
-    pub fn group(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.accessibilityCustomRotors()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityCustomRotors()"))]
+    pub fn accessibility_custom_rotors(&self) -> Vec<NsAccessibilityCustomRotor> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.radioGroup`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "radioGroup"))]
-    pub fn radio_group(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilityCustomRotors(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCustomRotors(_:)")
+    )]
+    pub fn set_accessibility_custom_rotors(
+        &self,
+        accessibility_custom_rotors: &[&NsAccessibilityCustomRotor],
+    ) {
+        let _ = accessibility_custom_rotors;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.list`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "list"))]
-    pub fn list(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.accessibilityUserInputLabels()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityUserInputLabels()")
+    )]
+    pub fn accessibility_user_input_labels(&self) -> Option<Vec<String>> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.scrollBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "scrollBar"))]
-    pub fn scroll_bar(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilityUserInputLabels(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityUserInputLabels(_:)")
+    )]
+    pub fn set_accessibility_user_input_labels(
+        &self,
+        accessibility_user_input_labels: Option<&[&str]>,
+    ) {
+        let _ = accessibility_user_input_labels;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.valueIndicator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "valueIndicator"))]
-    pub fn value_indicator(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-}
-
-impl NsAccessibilityRole {
-    /// `AppKit.NSAccessibility.Role.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "image"))]
-    pub fn image(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.menuBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "menuBar"))]
-    pub fn menu_bar(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.menuBarItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "menuBarItem"))]
-    pub fn menu_bar_item(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "menu"))]
-    pub fn menu(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.menuItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "menuItem"))]
-    pub fn menu_item(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.column`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "column"))]
-    pub fn column(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.row`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "row"))]
-    pub fn row(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.toolbar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toolbar"))]
-    pub fn toolbar(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.busyIndicator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "busyIndicator"))]
-    pub fn busy_indicator(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.Role.progressIndicator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "progressIndicator"))]
-    pub fn progress_indicator(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.accessibilityAttributedUserInputLabels()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityAttributedUserInputLabels()")
+    )]
+    pub fn accessibility_attributed_user_input_labels(&self) -> Option<Vec<NsAttributedString>> {
+        match self.absent {}
     }
 }
 
-impl NsAccessibilityRole {
-    /// `AppKit.NSAccessibility.Role.window`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "window"))]
-    pub fn window(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+impl NsAccessibilityElement {
+    /// `AppKit.NSAccessibilityElement.setAccessibilityAttributedUserInputLabels(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityAttributedUserInputLabels(_:)")
+    )]
+    pub fn set_accessibility_attributed_user_input_labels(
+        &self,
+        accessibility_attributed_user_input_labels: Option<&[&NsAttributedString]>,
+    ) {
+        let _ = accessibility_attributed_user_input_labels;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.drawer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "drawer"))]
-    pub fn drawer(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilityApplicationFocusedUIElement(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityApplicationFocusedUIElement(_:)")
+    )]
+    pub fn set_accessibility_application_focused_ui_element(
+        &self,
+        accessibility_application_focused_ui_element: Option<&NsObject>,
+    ) {
+        let _ = accessibility_application_focused_ui_element;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.systemWide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemWide"))]
-    pub fn system_wide(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilityMainWindow(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMainWindow(_:)")
+    )]
+    pub fn set_accessibility_main_window(&self, accessibility_main_window: Option<&NsObject>) {
+        let _ = accessibility_main_window;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.outline`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "outline"))]
-    pub fn outline(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.isAccessibilityHidden()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityHidden()"))]
+    pub fn is_accessibility_hidden(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.incrementor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "incrementor"))]
-    pub fn incrementor(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilityHidden(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHidden(_:)"))]
+    pub fn set_accessibility_hidden(&self, accessibility_hidden: bool) {
+        let _ = accessibility_hidden;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.browser`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "browser"))]
-    pub fn browser(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.isAccessibilityFrontmost()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityFrontmost()"))]
+    pub fn is_accessibility_frontmost(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.comboBox`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "comboBox"))]
-    pub fn combo_box(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilityFrontmost(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityFrontmost(_:)")
+    )]
+    pub fn set_accessibility_frontmost(&self, accessibility_frontmost: bool) {
+        let _ = accessibility_frontmost;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.splitGroup`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "splitGroup"))]
-    pub fn split_group(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilityFocusedWindow(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityFocusedWindow(_:)")
+    )]
+    pub fn set_accessibility_focused_window(
+        &self,
+        accessibility_focused_window: Option<&NsObject>,
+    ) {
+        let _ = accessibility_focused_window;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.splitter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "splitter"))]
-    pub fn splitter(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilityWindows(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindows(_:)"))]
+    pub fn set_accessibility_windows(&self, accessibility_windows: Option<&[&NsObject]>) {
+        let _ = accessibility_windows;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.colorWell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "colorWell"))]
-    pub fn color_well(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilityExtrasMenuBar(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityExtrasMenuBar(_:)")
+    )]
+    pub fn set_accessibility_extras_menu_bar(
+        &self,
+        accessibility_extras_menu_bar: Option<&NsObject>,
+    ) {
+        let _ = accessibility_extras_menu_bar;
+        match self.absent {}
     }
 }

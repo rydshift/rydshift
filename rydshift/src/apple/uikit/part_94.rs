@@ -3,222 +3,205 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCollectionView {
-    /// `UIKit.UICollectionView.reloadSections(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadSections(_:)"))]
-    pub fn reload_sections(&self, sections: &IndexSet) {
-        let _ = sections;
+impl UiCollectionLayoutListConfiguration {
+    /// `UIKit.UICollectionLayoutListConfiguration.footerMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "footerMode"))]
+    pub fn footer_mode(&self) -> UiCollectionLayoutListConfigurationFooterMode {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.insertItems(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertItems(at:)"))]
-    pub fn insert_items(&self, index_paths: &[&IndexPath]) {
-        let _ = index_paths;
+    /// Sets `UIKit.UICollectionLayoutListConfiguration.footerMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "footerMode", set))]
+    pub fn set_footer_mode(&mut self, value: UiCollectionLayoutListConfigurationFooterMode) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.deleteItems(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteItems(at:)"))]
-    pub fn delete_items(&self, index_paths: &[&IndexPath]) {
-        let _ = index_paths;
+    /// `UIKit.UICollectionLayoutListConfiguration.contentHuggingElements`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentHuggingElements"))]
+    pub fn content_hugging_elements(
+        &self,
+    ) -> UiCollectionLayoutListConfigurationContentHuggingElements {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.moveItem(at:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveItem(at:to:)"))]
-    pub fn move_item(&self, index_path: &IndexPath, new_index_path: &IndexPath) {
-        let _ = (index_path, new_index_path);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.reloadItems(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadItems(at:)"))]
-    pub fn reload_items(&self, index_paths: &[&IndexPath]) {
-        let _ = index_paths;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.reconfigureItems(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reconfigureItems(at:)"))]
-    pub fn reconfigure_items(&self, index_paths: &[&IndexPath]) {
-        let _ = index_paths;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.beginInteractiveMovementForItem(at:)`.
+    /// Sets `UIKit.UICollectionLayoutListConfiguration.contentHuggingElements`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "beginInteractiveMovementForItem(at:)")
+        rydshift_tool::apple(property = "contentHuggingElements", set)
     )]
-    pub fn begin_interactive_movement_for_item(&self, index_path: &IndexPath) -> bool {
-        let _ = index_path;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.updateInteractiveMovementTargetPosition(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "updateInteractiveMovementTargetPosition(_:)")
-    )]
-    pub fn update_interactive_movement_target_position(&self, target_position: CgPoint) {
-        let _ = target_position;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.endInteractiveMovement()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endInteractiveMovement()"))]
-    pub fn end_interactive_movement(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.cancelInteractiveMovement()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancelInteractiveMovement()"))]
-    pub fn cancel_interactive_movement(&self) {
+    pub fn set_content_hugging_elements(
+        &mut self,
+        value: &UiCollectionLayoutListConfigurationContentHuggingElements,
+    ) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiCollectionView {
-    /// `UIKit.UICollectionView.remembersLastFocusedIndexPath`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "remembersLastFocusedIndexPath")
-    )]
-    pub fn remembers_last_focused_index_path(&self) -> bool {
-        match self.absent {}
-    }
+/// `UIKit.UICollectionLayoutListConfiguration.Appearance`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UICollectionLayoutListConfiguration.Appearance")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiCollectionLayoutListConfigurationAppearance {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "plain"))]
+    Plain,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "grouped"))]
+    Grouped,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "insetGrouped"))]
+    InsetGrouped,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sidebar"))]
+    Sidebar,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sidebarPlain"))]
+    SidebarPlain,
+}
 
-    /// Sets `UIKit.UICollectionView.remembersLastFocusedIndexPath`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "remembersLastFocusedIndexPath", set)
-    )]
-    pub fn set_remembers_last_focused_index_path(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `UIKit.UICollectionLayoutListConfiguration.ContentHuggingElements`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        structure = "UIKit.UICollectionLayoutListConfiguration.ContentHuggingElements"
+    )
+)]
+pub struct UiCollectionLayoutListConfigurationContentHuggingElements {
+    pub(crate) absent: Absent,
+}
 
-    /// `UIKit.UICollectionView.selectionFollowsFocus`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionFollowsFocus"))]
-    pub fn selection_follows_focus(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionView.selectionFollowsFocus`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "selectionFollowsFocus", set)
-    )]
-    pub fn set_selection_follows_focus(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.allowsFocus`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFocus"))]
-    pub fn allows_focus(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionView.allowsFocus`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFocus", set))]
-    pub fn set_allows_focus(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.allowsFocusDuringEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFocusDuringEditing"))]
-    pub fn allows_focus_during_editing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionView.allowsFocusDuringEditing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsFocusDuringEditing", set)
-    )]
-    pub fn set_allows_focus_during_editing(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.hasActiveDrag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasActiveDrag"))]
-    pub fn has_active_drag(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.hasActiveDrop`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasActiveDrop"))]
-    pub fn has_active_drop(&self) -> bool {
+impl Clone for UiCollectionLayoutListConfigurationContentHuggingElements {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiCollectionView {
-    /// `UIKit.UICollectionView.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
-    pub fn is_editing(&self) -> bool {
+impl UiCollectionLayoutListConfigurationContentHuggingElements {
+    /// `UIKit.UICollectionLayoutListConfiguration.ContentHuggingElements.rawValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue"))]
+    pub fn raw_value(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionView.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing", set))]
-    pub fn set_is_editing(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UICollectionLayoutListConfiguration.ContentHuggingElements.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: isize,
+    ) -> UiCollectionLayoutListConfigurationContentHuggingElements {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `UIKit.UICollectionView.allowsSelectionDuringEditing`.
+    /// `UIKit.UICollectionLayoutListConfiguration.ContentHuggingElements.supplementaryHeader`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsSelectionDuringEditing")
+        rydshift_tool::apple(static_property = "supplementaryHeader")
     )]
-    pub fn allows_selection_during_editing(&self) -> bool {
-        match self.absent {}
+    pub fn supplementary_header(
+        platform: Platform,
+    ) -> UiCollectionLayoutListConfigurationContentHuggingElements {
+        platform.never()
     }
+}
 
-    /// Sets `UIKit.UICollectionView.allowsSelectionDuringEditing`.
+/// `UIKit.UICollectionLayoutListConfiguration.FooterMode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UICollectionLayoutListConfiguration.FooterMode")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiCollectionLayoutListConfigurationFooterMode {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "supplementary"))]
+    Supplementary,
+}
+
+/// `UIKit.UICollectionLayoutListConfiguration.HeaderMode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UICollectionLayoutListConfiguration.HeaderMode")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiCollectionLayoutListConfigurationHeaderMode {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "supplementary"))]
+    Supplementary,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "firstItemInSection"))]
+    FirstItemInSection,
+}
+
+/// `UIKit.UICollectionLayoutSectionOrthogonalScrollingBehavior`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UICollectionLayoutSectionOrthogonalScrollingBehavior")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiCollectionLayoutSectionOrthogonalScrollingBehavior {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "continuous"))]
+    Continuous,
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsSelectionDuringEditing", set)
+        rydshift_tool::apple(case = "continuousGroupLeadingBoundary")
     )]
-    pub fn set_allows_selection_during_editing(&self, value: bool) {
-        let _ = value;
+    ContinuousGroupLeadingBoundary,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "paging"))]
+    Paging,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "groupPaging"))]
+    GroupPaging,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "groupPagingCentered"))]
+    GroupPagingCentered,
+}
+
+/// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties",
+        main_actor
+    )
+)]
+pub struct UiCollectionLayoutSectionOrthogonalScrollingProperties {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiCollectionLayoutSectionOrthogonalScrollingProperties {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiCollectionLayoutSectionOrthogonalScrollingProperties {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionView.allowsMultipleSelectionDuringEditing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsMultipleSelectionDuringEditing")
-    )]
-    pub fn allows_multiple_selection_during_editing(&self) -> bool {
+    /// The value, where `object` is a `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(
+        object: &NsObject,
+    ) -> Option<UiCollectionLayoutSectionOrthogonalScrollingProperties> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(
+        &self,
+        other: &UiCollectionLayoutSectionOrthogonalScrollingProperties,
+    ) -> bool {
+        let _ = other;
         match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionView.allowsMultipleSelectionDuringEditing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsMultipleSelectionDuringEditing", set)
-    )]
-    pub fn set_allows_multiple_selection_during_editing(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiCollectionView {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UICollectionView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCollectionView {
-        main.never()
     }
 }

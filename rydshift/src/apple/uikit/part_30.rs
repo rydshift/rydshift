@@ -3,160 +3,179 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextLayoutFragment {
-    /// `UIKit.NSTextLayoutFragment.invalidateLayout()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateLayout()"))]
-    pub fn invalidate_layout(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextLayoutFragment.layoutFragmentFrame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutFragmentFrame"))]
-    pub fn layout_fragment_frame(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextLayoutFragment.renderingSurfaceBounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "renderingSurfaceBounds"))]
-    pub fn rendering_surface_bounds(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextLayoutFragment.leadingPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leadingPadding"))]
-    pub fn leading_padding(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextLayoutFragment.trailingPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailingPadding"))]
-    pub fn trailing_padding(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextLayoutFragment.topMargin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topMargin"))]
-    pub fn top_margin(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextLayoutFragment.bottomMargin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomMargin"))]
-    pub fn bottom_margin(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextLayoutFragment.draw(at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(at:in:)"))]
-    pub fn draw(&self, point: CgPoint, context: &CgContext) {
-        let _ = (point, context);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextLayoutFragment.textAttachmentViewProviders`.
+impl NsTextContentStorage {
+    /// `UIKit.NSTextContentStorage.includesTextListMarkers`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "textAttachmentViewProviders")
+        rydshift_tool::apple(
+            property = "includesTextListMarkers",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn text_attachment_view_providers(&self) -> Vec<NsTextAttachmentViewProvider> {
+    pub fn includes_text_list_markers(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSTextContentStorage.includesTextListMarkers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "includesTextListMarkers",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_includes_text_list_markers(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextContentStorage.attributedString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString"))]
+    pub fn attributed_string(&self) -> Option<NsAttributedString> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSTextContentStorage.attributedString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString", set))]
+    pub fn set_attributed_string(&self, value: Option<&NsAttributedString>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextContentStorage.attributedString(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedString(for:)"))]
+    pub fn attributed_string_for(
+        &self,
+        text_element: &NsTextElement,
+    ) -> Option<NsAttributedString> {
+        let _ = text_element;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextContentStorage.textElement(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textElement(for:)"))]
+    pub fn text_element(&self, attributed_string: &NsAttributedString) -> Option<NsTextElement> {
+        let _ = attributed_string;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextContentStorage.adjustedRange(from:forEditingTextSelection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "adjustedRange(from:forEditingTextSelection:)")
+    )]
+    pub fn adjusted_range(
+        &self,
+        text_range: &NsTextRange,
+        for_editing_text_selection: bool,
+    ) -> Option<NsTextRange> {
+        let _ = (text_range, for_editing_text_selection);
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextContentStorage.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextContentStorage {
+        platform.never()
+    }
+
+    /// `UIKit.NSTextContentStorage.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextContentStorage> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `UIKit.NSTextContentStorage.textStorage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorage"))]
+    pub fn text_storage(&self) -> Option<NsTextStorage> {
         match self.absent {}
     }
 }
 
-/// `UIKit.NSTextLayoutFragment.EnumerationOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.NSTextLayoutFragment.EnumerationOptions")
-)]
-pub struct NsTextLayoutFragmentEnumerationOptions {
+impl NsTextContentStorage {
+    /// Sets `UIKit.NSTextContentStorage.textStorage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorage", set))]
+    pub fn set_text_storage(&self, value: Option<&NsTextStorage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextContentStorage.processEditing(for:edited:range:changeInLength:invalidatedRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "processEditing(for:edited:range:changeInLength:invalidatedRange:)"
+        )
+    )]
+    pub fn process_editing(
+        &self,
+        text_storage: &NsTextStorage,
+        edit_mask: &NsTextStorageEditActions,
+        new_char_range: NsRange,
+        delta: isize,
+        invalidated_char_range: NsRange,
+    ) {
+        let _ = (
+            text_storage,
+            edit_mask,
+            new_char_range,
+            delta,
+            invalidated_char_range,
+        );
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextContentStorage.performEditingTransaction(for:using:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "performEditingTransaction(for:using:)",
+            callback = "during"
+        )
+    )]
+    pub fn perform_editing_transaction(
+        &self,
+        text_storage: &NsTextStorage,
+        transaction: Box<dyn FnMut()>,
+    ) {
+        let _ = (text_storage, transaction);
+        match self.absent {}
+    }
+}
+
+/// `UIKit.NSTextElement`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.NSTextElement"))]
+pub struct NsTextElement {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsTextLayoutFragmentEnumerationOptions {
+impl Clone for NsTextElement {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsTextLayoutFragmentEnumerationOptions {
-    /// `UIKit.NSTextLayoutFragment.EnumerationOptions.reverse`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "reverse"))]
-    pub fn reverse(platform: Platform) -> NsTextLayoutFragmentEnumerationOptions {
-        platform.never()
-    }
-
-    /// `UIKit.NSTextLayoutFragment.EnumerationOptions.estimatesSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "estimatesSize"))]
-    pub fn estimates_size(platform: Platform) -> NsTextLayoutFragmentEnumerationOptions {
-        platform.never()
-    }
-
-    /// `UIKit.NSTextLayoutFragment.EnumerationOptions.ensuresLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ensuresLayout"))]
-    pub fn ensures_layout(platform: Platform) -> NsTextLayoutFragmentEnumerationOptions {
-        platform.never()
-    }
-
-    /// `UIKit.NSTextLayoutFragment.EnumerationOptions.ensuresExtraLineFragment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "ensuresExtraLineFragment")
-    )]
-    pub fn ensures_extra_line_fragment(
-        platform: Platform,
-    ) -> NsTextLayoutFragmentEnumerationOptions {
-        platform.never()
-    }
-}
-
-/// `UIKit.NSTextLayoutFragment.State`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.NSTextLayoutFragment.State")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsTextLayoutFragmentState {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "estimatedUsageBounds"))]
-    EstimatedUsageBounds,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "calculatedUsageBounds"))]
-    CalculatedUsageBounds,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "layoutAvailable"))]
-    LayoutAvailable,
-}
-
-/// `UIKit.NSTextLayoutManager`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.NSTextLayoutManager"))]
-pub struct NsTextLayoutManager {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTextLayoutManager {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsTextLayoutManager {
+impl NsTextElement {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.NSTextLayoutManager`.
+    /// The value, where `object` is a `UIKit.NSTextElement`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTextLayoutManager> {
+    pub fn downcast(object: &NsObject) -> Option<NsTextElement> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTextLayoutManager) -> bool {
+    pub fn identical(&self, other: &NsTextElement) -> bool {
         let _ = other;
         match self.absent {}
     }

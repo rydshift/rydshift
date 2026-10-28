@@ -96,6 +96,26 @@ impl UiPencilInteraction {
     pub fn new(main: MainThread) -> UiPencilInteraction {
         main.never()
     }
+
+    /// `UIKit.UIPencilInteraction.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPencilInteraction.willMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(to:)"))]
+    pub fn will_move(&self, view: Option<&UiView>) {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPencilInteraction.didMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(to:)"))]
+    pub fn did_move(&self, view: Option<&UiView>) {
+        let _ = view;
+        match self.absent {}
+    }
 }
 
 /// `UIKit.UIPencilInteraction.Phase`.
@@ -170,61 +190,6 @@ impl UiPencilInteractionSqueeze {
     }
 
     /// `UIKit.UIPencilInteraction.Squeeze.hoverPose`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hoverPose"))]
-    pub fn hover_pose(&self) -> Option<UiPencilHoverPose> {
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIPencilInteraction.Tap`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIPencilInteraction.Tap", main_actor)
-)]
-pub struct UiPencilInteractionTap {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiPencilInteractionTap {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiPencilInteractionTap {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIPencilInteraction.Tap`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPencilInteractionTap> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPencilInteractionTap) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiPencilInteractionTap {
-    /// `UIKit.UIPencilInteraction.Tap.timestamp`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timestamp"))]
-    pub fn timestamp(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPencilInteraction.Tap.hoverPose`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hoverPose"))]
     pub fn hover_pose(&self) -> Option<UiPencilHoverPose> {
         match self.absent {}

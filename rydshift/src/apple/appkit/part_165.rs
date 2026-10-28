@@ -3,237 +3,217 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsImage {
-    /// `AppKit.NSImage.recommendedLayerContentsScale(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "recommendedLayerContentsScale(_:)")
-    )]
-    pub fn recommended_layer_contents_scale(&self, preferred_contents_scale: f64) -> f64 {
-        let _ = preferred_contents_scale;
-        match self.absent {}
+impl NsEventSpecialKey {
+    /// `AppKit.NSEvent.SpecialKey.clearDisplay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "clearDisplay"))]
+    pub fn clear_display(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// `AppKit.NSImage.capInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capInsets"))]
-    pub fn cap_insets(&self) -> NsEdgeInsets {
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.insertLine`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "insertLine"))]
+    pub fn insert_line(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSImage.capInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capInsets", set))]
-    pub fn set_cap_insets(&self, value: NsEdgeInsets) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.deleteLine`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "deleteLine"))]
+    pub fn delete_line(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// `AppKit.NSImage.resizingMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizingMode"))]
-    pub fn resizing_mode(&self) -> NsImageResizingMode {
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.insertCharacter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "insertCharacter"))]
+    pub fn insert_character(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSImage.resizingMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizingMode", set))]
-    pub fn set_resizing_mode(&self, value: NsImageResizingMode) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.deleteCharacter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "deleteCharacter"))]
+    pub fn delete_character(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// `AppKit.NSImage.withSymbolConfiguration(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withSymbolConfiguration(_:)"))]
-    pub fn with_symbol_configuration(
-        &self,
-        configuration: &NsImageSymbolConfiguration,
-    ) -> Option<NsImage> {
-        let _ = configuration;
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.prev`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "prev"))]
+    pub fn prev(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// `AppKit.NSImage.symbolConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolConfiguration"))]
-    pub fn symbol_configuration(&self) -> NsImageSymbolConfiguration {
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.next`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "next"))]
+    pub fn next(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// `AppKit.NSImage.withLocale(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withLocale(_:)"))]
-    pub fn with_locale(&self, locale: Option<&Locale>) -> NsImage {
-        let _ = locale;
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.select`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "select"))]
+    pub fn select(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// `AppKit.NSImage.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Option<Locale> {
-        match self.absent {}
+    /// `AppKit.NSEvent.SpecialKey.execute`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "execute"))]
+    pub fn execute(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
     }
 
-    /// `AppKit.NSImage.init(pasteboardPropertyList:ofType:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)")
-    )]
-    pub fn with_pasteboard_property_list_of_type(
-        platform: Platform,
-        property_list: &NsObject,
-        type_: &NsPasteboardPasteboardType,
-    ) -> Option<NsImage> {
-        let _ = (property_list, type_);
+    /// `AppKit.NSEvent.SpecialKey.undo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "undo"))]
+    pub fn undo(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 }
 
-impl NsImage {
-    /// `AppKit.NSImage.addTemplateName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "addTemplateName"))]
-    pub fn add_template_name(platform: Platform) -> String {
+impl NsEventSpecialKey {
+    /// `AppKit.NSEvent.SpecialKey.redo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "redo"))]
+    pub fn redo(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSImage.bluetoothTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "bluetoothTemplateName")
-    )]
-    pub fn bluetooth_template_name(platform: Platform) -> String {
+    /// `AppKit.NSEvent.SpecialKey.find`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "find"))]
+    pub fn find(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSImage.bonjourName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bonjourName"))]
-    pub fn bonjour_name(platform: Platform) -> String {
+    /// `AppKit.NSEvent.SpecialKey.help`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "help"))]
+    pub fn help(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSImage.bookmarksTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "bookmarksTemplateName")
-    )]
-    pub fn bookmarks_template_name(platform: Platform) -> String {
+    /// `AppKit.NSEvent.SpecialKey.modeSwitch`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "modeSwitch"))]
+    pub fn mode_switch(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSImage.cautionName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cautionName"))]
-    pub fn caution_name(platform: Platform) -> String {
+    /// `AppKit.NSEvent.SpecialKey.enter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "enter"))]
+    pub fn enter(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSImage.computerName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "computerName"))]
-    pub fn computer_name(platform: Platform) -> String {
+    /// `AppKit.NSEvent.SpecialKey.backspace`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "backspace"))]
+    pub fn backspace(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSImage.enterFullScreenTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "enterFullScreenTemplateName")
-    )]
-    pub fn enter_full_screen_template_name(platform: Platform) -> String {
+    /// `AppKit.NSEvent.SpecialKey.tab`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tab"))]
+    pub fn tab(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSImage.exitFullScreenTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "exitFullScreenTemplateName")
-    )]
-    pub fn exit_full_screen_template_name(platform: Platform) -> String {
+    /// `AppKit.NSEvent.SpecialKey.newline`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "newline"))]
+    pub fn newline(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSImage.folderName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "folderName"))]
-    pub fn folder_name(platform: Platform) -> String {
+    /// `AppKit.NSEvent.SpecialKey.formFeed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "formFeed"))]
+    pub fn form_feed(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSImage.folderBurnableName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "folderBurnableName"))]
-    pub fn folder_burnable_name(platform: Platform) -> String {
+    /// `AppKit.NSEvent.SpecialKey.carriageReturn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "carriageReturn"))]
+    pub fn carriage_return(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 }
 
-impl NsImage {
-    /// `AppKit.NSImage.folderSmartName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "folderSmartName"))]
-    pub fn folder_smart_name(platform: Platform) -> String {
+impl NsEventSpecialKey {
+    /// `AppKit.NSEvent.SpecialKey.backTab`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "backTab"))]
+    pub fn back_tab(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSImage.followLinkFreestandingTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "followLinkFreestandingTemplateName")
-    )]
-    pub fn follow_link_freestanding_template_name(platform: Platform) -> String {
+    /// `AppKit.NSEvent.SpecialKey.delete`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "delete"))]
+    pub fn delete(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSImage.homeTemplateName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "homeTemplateName"))]
-    pub fn home_template_name(platform: Platform) -> String {
+    /// `AppKit.NSEvent.SpecialKey.lineSeparator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lineSeparator"))]
+    pub fn line_separator(platform: Platform) -> NsEventSpecialKey {
         platform.never()
     }
 
-    /// `AppKit.NSImage.iChatTheaterTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "iChatTheaterTemplateName")
-    )]
-    pub fn i_chat_theater_template_name(platform: Platform) -> String {
+    /// `AppKit.NSEvent.SpecialKey.paragraphSeparator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "paragraphSeparator"))]
+    pub fn paragraph_separator(platform: Platform) -> NsEventSpecialKey {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSEvent.SwipeTrackingOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSEvent.SwipeTrackingOptions")
+)]
+pub struct NsEventSwipeTrackingOptions {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsEventSwipeTrackingOptions {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsEventSwipeTrackingOptions {
+    /// `AppKit.NSEvent.SwipeTrackingOptions.lockDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lockDirection"))]
+    pub fn lock_direction(platform: Platform) -> NsEventSwipeTrackingOptions {
         platform.never()
     }
 
-    /// `AppKit.NSImage.lockLockedTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "lockLockedTemplateName")
-    )]
-    pub fn lock_locked_template_name(platform: Platform) -> String {
+    /// `AppKit.NSEvent.SwipeTrackingOptions.clampGestureAmount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "clampGestureAmount"))]
+    pub fn clamp_gesture_amount(platform: Platform) -> NsEventSwipeTrackingOptions {
         platform.never()
     }
+}
 
-    /// `AppKit.NSImage.lockUnlockedTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "lockUnlockedTemplateName")
-    )]
-    pub fn lock_unlocked_template_name(platform: Platform) -> String {
-        platform.never()
+/// `AppKit.NSFilePromiseProvider`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSFilePromiseProvider"))]
+pub struct NsFilePromiseProvider {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsFilePromiseProvider {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsFilePromiseProvider {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.networkName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "networkName"))]
-    pub fn network_name(platform: Platform) -> String {
-        platform.never()
+    /// The value, where `object` is a `AppKit.NSFilePromiseProvider`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsFilePromiseProvider> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSImage.pathTemplateName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pathTemplateName"))]
-    pub fn path_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.quickLookTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "quickLookTemplateName")
-    )]
-    pub fn quick_look_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.refreshFreestandingTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "refreshFreestandingTemplateName")
-    )]
-    pub fn refresh_freestanding_template_name(platform: Platform) -> String {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsFilePromiseProvider) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

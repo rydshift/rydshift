@@ -65,6 +65,13 @@ impl Formatter {
     pub fn new(platform: Platform) -> Formatter {
         platform.never()
     }
+
+    /// `Foundation.Formatter.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
 }
 
 /// `Foundation.Formatter.Context`.

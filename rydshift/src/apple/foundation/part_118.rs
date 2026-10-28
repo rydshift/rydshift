@@ -3,145 +3,248 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCalendarIdentifier {
-    /// `Foundation.NSCalendar.Identifier.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsCalendarIdentifier {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `Foundation.NSCalendar.Identifier.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsCalendarIdentifier {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `Foundation.NSCalendar.Identifier.gregorian`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gregorian"))]
-    pub fn gregorian(platform: Platform) -> NsCalendarIdentifier {
-        platform.never()
-    }
-
-    /// `Foundation.NSCalendar.Identifier.buddhist`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "buddhist"))]
-    pub fn buddhist(platform: Platform) -> NsCalendarIdentifier {
-        platform.never()
-    }
-
-    /// `Foundation.NSCalendar.Identifier.chinese`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "chinese"))]
-    pub fn chinese(platform: Platform) -> NsCalendarIdentifier {
-        platform.never()
-    }
-
-    /// `Foundation.NSCalendar.Identifier.coptic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "coptic"))]
-    pub fn coptic(platform: Platform) -> NsCalendarIdentifier {
-        platform.never()
-    }
-
-    /// `Foundation.NSCalendar.Identifier.ethiopicAmeteMihret`.
+impl NsCalendar {
+    /// `Foundation.NSCalendar.components(_:from:to:options:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "ethiopicAmeteMihret")
+        rydshift_tool::apple(method = "components(_:from:to:options:)")
     )]
-    pub fn ethiopic_amete_mihret(platform: Platform) -> NsCalendarIdentifier {
-        platform.never()
+    pub fn components_from_to_options_date_date(
+        &self,
+        unit_flags: NsCalendarUnit,
+        starting_date: &Date,
+        result_date: &Date,
+        opts: NsCalendarOptions,
+    ) -> DateComponents {
+        let _ = (unit_flags, starting_date, result_date, opts);
+        match self.absent {}
     }
 
-    /// `Foundation.NSCalendar.Identifier.ethiopicAmeteAlem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ethiopicAmeteAlem"))]
-    pub fn ethiopic_amete_alem(platform: Platform) -> NsCalendarIdentifier {
-        platform.never()
+    /// `Foundation.NSCalendar.component(_:from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "component(_:from:)"))]
+    pub fn component(&self, unit: NsCalendarUnit, date: &Date) -> isize {
+        let _ = (unit, date);
+        match self.absent {}
     }
 
-    /// `Foundation.NSCalendar.Identifier.hebrew`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hebrew"))]
-    pub fn hebrew(platform: Platform) -> NsCalendarIdentifier {
-        platform.never()
+    /// `Foundation.NSCalendar.startOfDay(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startOfDay(for:)"))]
+    pub fn start_of_day(&self, date: &Date) -> Date {
+        let _ = date;
+        match self.absent {}
     }
 
-    /// `Foundation.NSCalendar.Identifier.ISO8601`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ISO8601"))]
-    pub fn iso8601(platform: Platform) -> NsCalendarIdentifier {
+    /// `Foundation.NSCalendar.components(in:from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "components(in:from:)"))]
+    pub fn components_in_from(&self, timezone: &TimeZone, date: &Date) -> DateComponents {
+        let _ = (timezone, date);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.compare(_:to:toUnitGranularity:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "compare(_:to:toUnitGranularity:)")
+    )]
+    pub fn compare(&self, date_1: &Date, date_2: &Date, unit: NsCalendarUnit) -> ComparisonResult {
+        let _ = (date_1, date_2, unit);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.isDate(_:equalTo:toUnitGranularity:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isDate(_:equalTo:toUnitGranularity:)")
+    )]
+    pub fn is_date_equal_to_to_unit_granularity(
+        &self,
+        date_1: &Date,
+        date_2: &Date,
+        unit: NsCalendarUnit,
+    ) -> bool {
+        let _ = (date_1, date_2, unit);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.isDate(_:inSameDayAs:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDate(_:inSameDayAs:)"))]
+    pub fn is_date_in_same_day_as(&self, date_1: &Date, date_2: &Date) -> bool {
+        let _ = (date_1, date_2);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.isDateInToday(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDateInToday(_:)"))]
+    pub fn is_date_in_today(&self, date: &Date) -> bool {
+        let _ = date;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.isDateInYesterday(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDateInYesterday(_:)"))]
+    pub fn is_date_in_yesterday(&self, date: &Date) -> bool {
+        let _ = date;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.isDateInTomorrow(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDateInTomorrow(_:)"))]
+    pub fn is_date_in_tomorrow(&self, date: &Date) -> bool {
+        let _ = date;
+        match self.absent {}
+    }
+}
+
+impl NsCalendar {
+    /// `Foundation.NSCalendar.isDateInWeekend(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDateInWeekend(_:)"))]
+    pub fn is_date_in_weekend(&self, date: &Date) -> bool {
+        let _ = date;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.components(_:from:to:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "components(_:from:to:options:)")
+    )]
+    pub fn components_from_to_options_date_components_date_components(
+        &self,
+        unit_flags: NsCalendarUnit,
+        starting_date_comp: &DateComponents,
+        result_date_comp: &DateComponents,
+        options: NsCalendarOptions,
+    ) -> DateComponents {
+        let _ = (unit_flags, starting_date_comp, result_date_comp, options);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.date(byAdding:value:to:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "date(byAdding:value:to:options:)")
+    )]
+    pub fn date_by_adding_value_to_options(
+        &self,
+        unit: NsCalendarUnit,
+        value: isize,
+        date: &Date,
+        options: NsCalendarOptions,
+    ) -> Option<Date> {
+        let _ = (unit, value, date, options);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.nextDate(after:matching:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "nextDate(after:matching:options:)")
+    )]
+    pub fn next_date_after_matching_options(
+        &self,
+        date: &Date,
+        comps: &DateComponents,
+        options: NsCalendarOptions,
+    ) -> Option<Date> {
+        let _ = (date, comps, options);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.nextDate(after:matching:value:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "nextDate(after:matching:value:options:)")
+    )]
+    pub fn next_date_after_matching_value_options(
+        &self,
+        date: &Date,
+        unit: NsCalendarUnit,
+        value: isize,
+        options: NsCalendarOptions,
+    ) -> Option<Date> {
+        let _ = (date, unit, value, options);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.nextDate(after:matchingHour:minute:second:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "nextDate(after:matchingHour:minute:second:options:)")
+    )]
+    pub fn next_date_after_matching_hour_minute_second_options(
+        &self,
+        date: &Date,
+        hour_value: isize,
+        minute_value: isize,
+        second_value: isize,
+        options: NsCalendarOptions,
+    ) -> Option<Date> {
+        let _ = (date, hour_value, minute_value, second_value, options);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.date(bySettingUnit:value:of:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "date(bySettingUnit:value:of:options:)")
+    )]
+    pub fn date_by_setting_unit_value_of_options(
+        &self,
+        unit: NsCalendarUnit,
+        v: isize,
+        date: &Date,
+        opts: NsCalendarOptions,
+    ) -> Option<Date> {
+        let _ = (unit, v, date, opts);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.date(bySettingHour:minute:second:of:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "date(bySettingHour:minute:second:of:options:)")
+    )]
+    pub fn date_by_setting_hour_minute_second_of_options(
+        &self,
+        h: isize,
+        m: isize,
+        s: isize,
+        date: &Date,
+        opts: NsCalendarOptions,
+    ) -> Option<Date> {
+        let _ = (h, m, s, date, opts);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.date(_:matchesComponents:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "date(_:matchesComponents:)"))]
+    pub fn date_matches_components(&self, date: &Date, components: &DateComponents) -> bool {
+        let _ = (date, components);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsCalendar> {
+        let _ = coder;
         platform.never()
     }
 }
 
-impl NsCalendarIdentifier {
-    /// `Foundation.NSCalendar.Identifier.indian`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "indian"))]
-    pub fn indian(platform: Platform) -> NsCalendarIdentifier {
-        platform.never()
+impl NsCalendar {
+    /// `Foundation.NSCalendar.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
     }
 
-    /// `Foundation.NSCalendar.Identifier.islamic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "islamic"))]
-    pub fn islamic(platform: Platform) -> NsCalendarIdentifier {
-        platform.never()
-    }
-
-    /// `Foundation.NSCalendar.Identifier.islamicCivil`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "islamicCivil"))]
-    pub fn islamic_civil(platform: Platform) -> NsCalendarIdentifier {
-        platform.never()
-    }
-
-    /// `Foundation.NSCalendar.Identifier.japanese`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "japanese"))]
-    pub fn japanese(platform: Platform) -> NsCalendarIdentifier {
-        platform.never()
-    }
-
-    /// `Foundation.NSCalendar.Identifier.persian`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "persian"))]
-    pub fn persian(platform: Platform) -> NsCalendarIdentifier {
-        platform.never()
-    }
-
-    /// `Foundation.NSCalendar.Identifier.republicOfChina`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "republicOfChina"))]
-    pub fn republic_of_china(platform: Platform) -> NsCalendarIdentifier {
-        platform.never()
-    }
-
-    /// `Foundation.NSCalendar.Identifier.islamicTabular`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "islamicTabular"))]
-    pub fn islamic_tabular(platform: Platform) -> NsCalendarIdentifier {
-        platform.never()
-    }
-
-    /// `Foundation.NSCalendar.Identifier.islamicUmmAlQura`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "islamicUmmAlQura"))]
-    pub fn islamic_umm_al_qura(platform: Platform) -> NsCalendarIdentifier {
-        platform.never()
-    }
-
-    /// `Foundation.NSCalendar.Identifier.bangla`.
+    /// `Foundation.NSCalendar.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "bangla",
-            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn bangla(platform: Platform, since: Since26_0) -> NsCalendarIdentifier {
-        let _ = since;
-        platform.never()
-    }
-
-    /// `Foundation.NSCalendar.Identifier.gujarati`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "gujarati",
-            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn gujarati(platform: Platform, since: Since26_0) -> NsCalendarIdentifier {
-        let _ = since;
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
 }

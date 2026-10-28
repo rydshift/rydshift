@@ -3,230 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCalendarViewDecoration {
-    /// `UIKit.UICalendarView.Decoration.default(color:size:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "default(color:size:)"))]
-    pub fn default(
+impl UiButtonConfiguration {
+    /// Sets `UIKit.UIButton.Configuration.attributedSubtitle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedSubtitle", set, main_actor)
+    )]
+    pub fn set_attributed_subtitle(&mut self, main: MainThread, value: Option<&AttributedString>) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.subtitleTextAttributesTransformer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "subtitleTextAttributesTransformer", main_actor)
+    )]
+    pub fn subtitle_text_attributes_transformer(
+        &self,
         main: MainThread,
-        color: Option<&UiColor>,
-        size: UiCalendarViewDecorationSize,
-    ) -> UiCalendarViewDecoration {
-        let _ = (color, size);
+    ) -> Option<UiConfigurationTextAttributesTransformer> {
         main.never()
     }
 
-    /// `UIKit.UICalendarView.Decoration.image(_:color:size:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "image(_:color:size:)"))]
-    pub fn image(
+    /// Sets `UIKit.UIButton.Configuration.subtitleTextAttributesTransformer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "subtitleTextAttributesTransformer", set, main_actor)
+    )]
+    pub fn set_subtitle_text_attributes_transformer(
+        &mut self,
         main: MainThread,
-        image: Option<&UiImage>,
-        color: Option<&UiColor>,
-        size: UiCalendarViewDecorationSize,
-    ) -> UiCalendarViewDecoration {
-        let _ = (image, color, size);
+        value: Option<&UiConfigurationTextAttributesTransformer>,
+    ) {
+        let _ = value;
         main.never()
     }
 
-    /// `UIKit.UICalendarView.Decoration.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCalendarViewDecoration {
+    /// `UIKit.UIButton.Configuration.indicator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indicator", main_actor))]
+    pub fn indicator(&self, main: MainThread) -> UiButtonConfigurationIndicator {
         main.never()
     }
 
-    /// `UIKit.UICalendarView.Decoration.customView(_:)`.
+    /// Sets `UIKit.UIButton.Configuration.indicator`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "customView(_:)", callback = "main")
+        rydshift_tool::apple(property = "indicator", set, main_actor)
     )]
-    pub fn custom_view(
+    pub fn set_indicator(&mut self, main: MainThread, value: UiButtonConfigurationIndicator) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.indicatorColorTransformer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "indicatorColorTransformer", main_actor)
+    )]
+    pub fn indicator_color_transformer(
+        &self,
         main: MainThread,
-        custom_view_provider: Box<dyn FnMut() -> UiView>,
-    ) -> UiCalendarViewDecoration {
-        let _ = custom_view_provider;
+    ) -> Option<UiConfigurationColorTransformer> {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.indicatorColorTransformer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "indicatorColorTransformer", set, main_actor)
+    )]
+    pub fn set_indicator_color_transformer(
+        &mut self,
+        main: MainThread,
+        value: Option<&UiConfigurationColorTransformer>,
+    ) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.contentInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentInsets", main_actor))]
+    pub fn content_insets(&self, main: MainThread) -> NsDirectionalEdgeInsets {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.contentInsets`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "contentInsets", set, main_actor)
+    )]
+    pub fn set_content_insets(&mut self, main: MainThread, value: &NsDirectionalEdgeInsets) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.setDefaultContentInsets()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setDefaultContentInsets()", main_actor)
+    )]
+    pub fn set_default_content_insets(&mut self, main: MainThread) {
         main.never()
     }
 }
 
-/// `UIKit.UICalendarView.DecorationSize`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UICalendarView.DecorationSize")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiCalendarViewDecorationSize {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "small"))]
-    Small,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
-    Medium,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "large"))]
-    Large,
-}
-
-/// `UIKit.UICanvasFeedbackGenerator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UICanvasFeedbackGenerator", main_actor)
-)]
-pub struct UiCanvasFeedbackGenerator {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiCanvasFeedbackGenerator {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiCanvasFeedbackGenerator {
-    /// The value as a `UIKit.UIFeedbackGenerator`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_feedback_generator(&self) -> UiFeedbackGenerator {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UICanvasFeedbackGenerator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiCanvasFeedbackGenerator> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiCanvasFeedbackGenerator) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiCanvasFeedbackGenerator {
-    /// `UIKit.UICanvasFeedbackGenerator.alignmentOccurred(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "alignmentOccurred(at:)"))]
-    pub fn alignment_occurred(&self, location: CgPoint) {
-        let _ = location;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICanvasFeedbackGenerator.pathCompleted(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pathCompleted(at:)"))]
-    pub fn path_completed(&self, location: CgPoint) {
-        let _ = location;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICanvasFeedbackGenerator.init(view:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
-    pub fn with_view(main: MainThread, view: &UiView) -> UiCanvasFeedbackGenerator {
-        let _ = view;
+impl UiButtonConfiguration {
+    /// `UIKit.UIButton.Configuration.imagePlacement`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "imagePlacement", main_actor)
+    )]
+    pub fn image_placement(&self, main: MainThread) -> NsDirectionalRectEdge {
         main.never()
     }
-}
 
-/// `UIKit.UICellAccessory`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UICellAccessory"))]
-pub struct UiCellAccessory {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiCellAccessory {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiCellAccessory {
-    /// `UIKit.UICellAccessory.disclosureIndicator(displayed:options:)`.
+    /// Sets `UIKit.UIButton.Configuration.imagePlacement`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "disclosureIndicator(displayed:options:)")
+        rydshift_tool::apple(property = "imagePlacement", set, main_actor)
     )]
-    pub fn disclosure_indicator(
-        platform: Platform,
-        displayed: UiCellAccessoryDisplayedState,
-        options: &UiCellAccessoryDisclosureIndicatorOptions,
-    ) -> UiCellAccessory {
-        let _ = (displayed, options);
-        platform.never()
+    pub fn set_image_placement(&mut self, main: MainThread, value: &NsDirectionalRectEdge) {
+        let _ = value;
+        main.never()
     }
 
-    /// `UIKit.UICellAccessory.checkmark(displayed:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "checkmark(displayed:options:)")
-    )]
-    pub fn checkmark(
-        platform: Platform,
-        displayed: UiCellAccessoryDisplayedState,
-        options: &UiCellAccessoryCheckmarkOptions,
-    ) -> UiCellAccessory {
-        let _ = (displayed, options);
-        platform.never()
+    /// `UIKit.UIButton.Configuration.imagePadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imagePadding", main_actor))]
+    pub fn image_padding(&self, main: MainThread) -> f64 {
+        main.never()
     }
 
-    /// `UIKit.UICellAccessory.reorder(displayed:options:)`.
+    /// Sets `UIKit.UIButton.Configuration.imagePadding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "reorder(displayed:options:)")
+        rydshift_tool::apple(property = "imagePadding", set, main_actor)
     )]
-    pub fn reorder(
-        platform: Platform,
-        displayed: UiCellAccessoryDisplayedState,
-        options: &UiCellAccessoryReorderOptions,
-    ) -> UiCellAccessory {
-        let _ = (displayed, options);
-        platform.never()
+    pub fn set_image_padding(&mut self, main: MainThread, value: f64) {
+        let _ = value;
+        main.never()
     }
 
-    /// `UIKit.UICellAccessory.multiselect(displayed:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "multiselect(displayed:options:)")
-    )]
-    pub fn multiselect(
-        platform: Platform,
-        displayed: UiCellAccessoryDisplayedState,
-        options: &UiCellAccessoryMultiselectOptions,
-    ) -> UiCellAccessory {
-        let _ = (displayed, options);
-        platform.never()
+    /// `UIKit.UIButton.Configuration.titlePadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titlePadding", main_actor))]
+    pub fn title_padding(&self, main: MainThread) -> f64 {
+        main.never()
     }
 
-    /// `UIKit.UICellAccessory.label(text:displayed:options:)`.
+    /// Sets `UIKit.UIButton.Configuration.titlePadding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "label(text:displayed:options:)")
+        rydshift_tool::apple(property = "titlePadding", set, main_actor)
     )]
-    pub fn label(
-        platform: Platform,
-        text: &str,
-        displayed: UiCellAccessoryDisplayedState,
-        options: &UiCellAccessoryLabelOptions,
-    ) -> UiCellAccessory {
-        let _ = (text, displayed, options);
-        platform.never()
+    pub fn set_title_padding(&mut self, main: MainThread, value: f64) {
+        let _ = value;
+        main.never()
     }
 
-    /// `UIKit.UICellAccessory.customView(configuration:)`.
+    /// `UIKit.UIButton.Configuration.titleAlignment`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "customView(configuration:)")
+        rydshift_tool::apple(property = "titleAlignment", main_actor)
     )]
-    pub fn custom_view(
-        platform: Platform,
-        configuration: &UiCellAccessoryCustomViewConfiguration,
-    ) -> UiCellAccessory {
-        let _ = configuration;
-        platform.never()
+    pub fn title_alignment(&self, main: MainThread) -> UiButtonConfigurationTitleAlignment {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.titleAlignment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "titleAlignment", set, main_actor)
+    )]
+    pub fn set_title_alignment(
+        &mut self,
+        main: MainThread,
+        value: UiButtonConfigurationTitleAlignment,
+    ) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.automaticallyUpdateForSelection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallyUpdateForSelection", main_actor)
+    )]
+    pub fn automatically_update_for_selection(&self, main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.automaticallyUpdateForSelection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallyUpdateForSelection", set, main_actor)
+    )]
+    pub fn set_automatically_update_for_selection(&mut self, main: MainThread, value: bool) {
+        let _ = value;
+        main.never()
     }
 }

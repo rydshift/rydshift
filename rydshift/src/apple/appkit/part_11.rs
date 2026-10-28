@@ -3,210 +3,165 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAccessibilityParameterizedAttribute {
-    /// `AppKit.NSAccessibility.ParameterizedAttribute.indexForChildUIElementAttribute`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "indexForChildUIElementAttribute",
-            available = "macOS 26.0"
-        )
-    )]
-    pub fn index_for_child_ui_element_attribute(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAccessibilityParameterizedAttribute {
-        let _ = since;
-        platform.never()
+impl NsAccessibilityElement {
+    /// `AppKit.NSAccessibilityElement.accessibilityIdentifier()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityIdentifier()"))]
+    pub fn accessibility_identifier(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.ParameterizedAttribute.indexForChildUIElementInNavigationOrderAttribute`.
+    /// `AppKit.NSAccessibilityElement.setAccessibilityIdentifier(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "indexForChildUIElementInNavigationOrderAttribute",
-            available = "macOS 26.0"
-        )
+        rydshift_tool::apple(method = "setAccessibilityIdentifier(_:)")
     )]
-    pub fn index_for_child_ui_element_in_navigation_order_attribute(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAccessibilityParameterizedAttribute {
-        let _ = since;
-        platform.never()
+    pub fn set_accessibility_identifier(&self, accessibility_identifier: Option<&str>) {
+        let _ = accessibility_identifier;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.ParameterizedAttribute.cellForColumnAndRow`.
+    /// `AppKit.NSAccessibilityElement.accessibilityHelp()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityHelp()"))]
+    pub fn accessibility_help(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAccessibilityElement.setAccessibilityHelp(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHelp(_:)"))]
+    pub fn set_accessibility_help(&self, accessibility_help: Option<&str>) {
+        let _ = accessibility_help;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAccessibilityElement.accessibilityFilename()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFilename()"))]
+    pub fn accessibility_filename(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAccessibilityElement.setAccessibilityFilename(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "cellForColumnAndRow")
+        rydshift_tool::apple(method = "setAccessibilityFilename(_:)")
     )]
-    pub fn cell_for_column_and_row(platform: Platform) -> NsAccessibilityParameterizedAttribute {
-        platform.never()
+    pub fn set_accessibility_filename(&self, accessibility_filename: Option<&str>) {
+        let _ = accessibility_filename;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.ParameterizedAttribute.layoutPointForScreenPoint`.
+    /// `AppKit.NSAccessibilityElement.isAccessibilityExpanded()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityExpanded()"))]
+    pub fn is_accessibility_expanded(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAccessibilityElement.setAccessibilityExpanded(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "layoutPointForScreenPoint")
+        rydshift_tool::apple(method = "setAccessibilityExpanded(_:)")
     )]
-    pub fn layout_point_for_screen_point(
-        platform: Platform,
-    ) -> NsAccessibilityParameterizedAttribute {
-        platform.never()
+    pub fn set_accessibility_expanded(&self, accessibility_expanded: bool) {
+        let _ = accessibility_expanded;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.ParameterizedAttribute.layoutSizeForScreenSize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "layoutSizeForScreenSize")
-    )]
-    pub fn layout_size_for_screen_size(
-        platform: Platform,
-    ) -> NsAccessibilityParameterizedAttribute {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.isAccessibilityEdited()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityEdited()"))]
+    pub fn is_accessibility_edited(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.ParameterizedAttribute.screenPointForLayoutPoint`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "screenPointForLayoutPoint")
-    )]
-    pub fn screen_point_for_layout_point(
-        platform: Platform,
-    ) -> NsAccessibilityParameterizedAttribute {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.ParameterizedAttribute.screenSizeForLayoutSize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "screenSizeForLayoutSize")
-    )]
-    pub fn screen_size_for_layout_size(
-        platform: Platform,
-    ) -> NsAccessibilityParameterizedAttribute {
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.ParameterizedAttribute.uiElementsForSearchPredicateParameterizedAttribute`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "uiElementsForSearchPredicateParameterizedAttribute",
-            available = "macOS 26.0"
-        )
-    )]
-    pub fn ui_elements_for_search_predicate_parameterized_attribute(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAccessibilityParameterizedAttribute {
-        let _ = since;
-        platform.never()
-    }
-
-    /// `AppKit.NSAccessibility.ParameterizedAttribute.resultsForSearchPredicateParameterizedAttribute`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "resultsForSearchPredicateParameterizedAttribute")
-    )]
-    pub fn results_for_search_predicate_parameterized_attribute(
-        platform: Platform,
-    ) -> NsAccessibilityParameterizedAttribute {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSAccessibilityPriorityLevel`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSAccessibilityPriorityLevel")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsAccessibilityPriorityLevel {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "low"))]
-    Low,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
-    Medium,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "high"))]
-    High,
-}
-
-/// `AppKit.NSAccessibility.Role`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSAccessibility.Role")
-)]
-pub struct NsAccessibilityRole {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsAccessibilityRole {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSAccessibilityElement.setAccessibilityEdited(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityEdited(_:)"))]
+    pub fn set_accessibility_edited(&self, accessibility_edited: bool) {
+        let _ = accessibility_edited;
         match self.absent {}
     }
 }
 
-impl NsAccessibilityRole {
-    /// `AppKit.NSAccessibility.Role.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsAccessibilityRole {
-        let _ = raw_value;
-        platform.never()
+impl NsAccessibilityElement {
+    /// `AppKit.NSAccessibilityElement.isAccessibilityEnabled()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityEnabled()"))]
+    pub fn is_accessibility_enabled(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.unknown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unknown"))]
-    pub fn unknown(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilityEnabled(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityEnabled(_:)"))]
+    pub fn set_accessibility_enabled(&self, accessibility_enabled: bool) {
+        let _ = accessibility_enabled;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.button`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "button"))]
-    pub fn button(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilityChildren(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityChildren(_:)")
+    )]
+    pub fn set_accessibility_children(&self, accessibility_children: Option<&[&NsObject]>) {
+        let _ = accessibility_children;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.radioButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "radioButton"))]
-    pub fn radio_button(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilityClearButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityClearButton(_:)")
+    )]
+    pub fn set_accessibility_clear_button(&self, accessibility_clear_button: Option<&NsObject>) {
+        let _ = accessibility_clear_button;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.checkBox`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "checkBox"))]
-    pub fn check_box(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilityCancelButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCancelButton(_:)")
+    )]
+    pub fn set_accessibility_cancel_button(&self, accessibility_cancel_button: Option<&NsObject>) {
+        let _ = accessibility_cancel_button;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.slider`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "slider"))]
-    pub fn slider(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.isAccessibilityProtectedContent()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isAccessibilityProtectedContent()")
+    )]
+    pub fn is_accessibility_protected_content(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.tabGroup`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tabGroup"))]
-    pub fn tab_group(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilityProtectedContent(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityProtectedContent(_:)")
+    )]
+    pub fn set_accessibility_protected_content(&self, accessibility_protected_content: bool) {
+        let _ = accessibility_protected_content;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.textField`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textField"))]
-    pub fn text_field(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilityContents(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityContents(_:)")
+    )]
+    pub fn set_accessibility_contents(&self, accessibility_contents: Option<&[&NsObject]>) {
+        let _ = accessibility_contents;
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.staticText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "staticText"))]
-    pub fn static_text(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.accessibilityLabel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
+    pub fn accessibility_label(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSAccessibility.Role.textArea`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textArea"))]
-    pub fn text_area(platform: Platform) -> NsAccessibilityRole {
-        platform.never()
+    /// `AppKit.NSAccessibilityElement.setAccessibilityLabel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityLabel(_:)"))]
+    pub fn set_accessibility_label(&self, accessibility_label: Option<&str>) {
+        let _ = accessibility_label;
+        match self.absent {}
     }
 }

@@ -3,169 +3,176 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextLayoutManager {
-    /// `UIKit.NSTextLayoutManager.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTextLayoutManager {
+impl NsTextElement {
+    /// `UIKit.NSTextElement.init(textContentManager:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textContentManager:)"))]
+    pub fn with_text_content_manager(
+        platform: Platform,
+        text_content_manager: Option<&NsTextContentManager>,
+    ) -> NsTextElement {
+        let _ = text_content_manager;
         platform.never()
     }
 
-    /// `UIKit.NSTextLayoutManager.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextLayoutManager> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `UIKit.NSTextLayoutManager.usesFontLeading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontLeading"))]
-    pub fn uses_font_leading(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.NSTextLayoutManager.usesFontLeading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontLeading", set))]
-    pub fn set_uses_font_leading(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextLayoutManager.limitsLayoutForSuspiciousContents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "limitsLayoutForSuspiciousContents")
-    )]
-    pub fn limits_layout_for_suspicious_contents(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.NSTextLayoutManager.limitsLayoutForSuspiciousContents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "limitsLayoutForSuspiciousContents", set)
-    )]
-    pub fn set_limits_layout_for_suspicious_contents(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextLayoutManager.usesHyphenation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesHyphenation"))]
-    pub fn uses_hyphenation(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.NSTextLayoutManager.usesHyphenation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesHyphenation", set))]
-    pub fn set_uses_hyphenation(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextLayoutManager.resolvesNaturalAlignmentWithBaseWritingDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "resolvesNaturalAlignmentWithBaseWritingDirection",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn resolves_natural_alignment_with_base_writing_direction(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> bool {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.NSTextLayoutManager.resolvesNaturalAlignmentWithBaseWritingDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "resolvesNaturalAlignmentWithBaseWritingDirection",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_resolves_natural_alignment_with_base_writing_direction(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-        value: bool,
-    ) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-}
-
-impl NsTextLayoutManager {
-    /// `UIKit.NSTextLayoutManager.textContentManager`.
+    /// `UIKit.NSTextElement.textContentManager`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentManager"))]
     pub fn text_content_manager(&self) -> Option<NsTextContentManager> {
         match self.absent {}
     }
 
-    /// `UIKit.NSTextLayoutManager.replace(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replace(_:)"))]
-    pub fn replace(&self, text_content_manager: &NsTextContentManager) {
-        let _ = text_content_manager;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextLayoutManager.textContainer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainer"))]
-    pub fn text_container(&self) -> Option<NsTextContainer> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.NSTextLayoutManager.textContainer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainer", set))]
-    pub fn set_text_container(&self, value: Option<&NsTextContainer>) {
+    /// Sets `UIKit.NSTextElement.textContentManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentManager", set))]
+    pub fn set_text_content_manager(&self, value: Option<&NsTextContentManager>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.NSTextLayoutManager.usageBoundsForTextContainer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "usageBoundsForTextContainer")
-    )]
-    pub fn usage_bounds_for_text_container(&self) -> CgRect {
+    /// `UIKit.NSTextElement.elementRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "elementRange"))]
+    pub fn element_range(&self) -> Option<NsTextRange> {
         match self.absent {}
     }
 
-    /// `UIKit.NSTextLayoutManager.textViewportLayoutController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "textViewportLayoutController")
-    )]
-    pub fn text_viewport_layout_controller(&self) -> NsTextViewportLayoutController {
+    /// Sets `UIKit.NSTextElement.elementRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "elementRange", set))]
+    pub fn set_element_range(&self, value: Option<&NsTextRange>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.NSTextLayoutManager.layoutQueue`.
+    /// `UIKit.NSTextElement.childElements`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "childElements"))]
+    pub fn child_elements(&self) -> Vec<NsTextElement> {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextElement.parent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parent"))]
+    pub fn parent(&self) -> Option<NsTextElement> {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextElement.isRepresentedElement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRepresentedElement"))]
+    pub fn is_represented_element(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextElement.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextElement {
+        platform.never()
+    }
+}
+
+/// `UIKit.NSTextLayoutFragment`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.NSTextLayoutFragment"))]
+pub struct NsTextLayoutFragment {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsTextLayoutFragment {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsTextLayoutFragment {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.NSTextLayoutFragment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTextLayoutFragment> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsTextLayoutFragment) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsTextLayoutFragment {
+    /// `UIKit.NSTextLayoutFragment.init(textElement:range:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textElement:range:)"))]
+    pub fn with_text_element_range(
+        platform: Platform,
+        text_element: &NsTextElement,
+        range_in_element: Option<&NsTextRange>,
+    ) -> NsTextLayoutFragment {
+        let _ = (text_element, range_in_element);
+        platform.never()
+    }
+
+    /// `UIKit.NSTextLayoutFragment.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextLayoutFragment> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `UIKit.NSTextLayoutFragment.textLayoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLayoutManager"))]
+    pub fn text_layout_manager(&self) -> Option<NsTextLayoutManager> {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextLayoutFragment.textElement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textElement"))]
+    pub fn text_element(&self) -> Option<NsTextElement> {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextLayoutFragment.rangeInElement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeInElement"))]
+    pub fn range_in_element(&self) -> NsTextRange {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextLayoutFragment.textLineFragments`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLineFragments"))]
+    pub fn text_line_fragments(&self) -> Vec<NsTextLineFragment> {
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextLayoutFragment.textLineFragment(forVerticalOffset:requiresExactMatch:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "textLineFragment(forVerticalOffset:requiresExactMatch:)")
+    )]
+    pub fn text_line_fragment(
+        &self,
+        vertical_offset: f64,
+        requires_exact_match: bool,
+    ) -> Option<NsTextLineFragment> {
+        let _ = (vertical_offset, requires_exact_match);
+        match self.absent {}
+    }
+
+    /// `UIKit.NSTextLayoutFragment.layoutQueue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutQueue"))]
     pub fn layout_queue(&self) -> Option<OperationQueue> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.NSTextLayoutManager.layoutQueue`.
+    /// Sets `UIKit.NSTextLayoutFragment.layoutQueue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutQueue", set))]
     pub fn set_layout_queue(&self, value: Option<&OperationQueue>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.NSTextLayoutManager.ensureLayout(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ensureLayout(for:)"))]
-    pub fn ensure_layout_for_ns_text_range(&self, range: &NsTextRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextLayoutManager.ensureLayout(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ensureLayout(for:)"))]
-    pub fn ensure_layout_for_cg_rect(&self, bounds: CgRect) {
-        let _ = bounds;
+    /// `UIKit.NSTextLayoutFragment.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
+    pub fn state(&self) -> NsTextLayoutFragmentState {
         match self.absent {}
     }
 }

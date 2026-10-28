@@ -3,215 +3,214 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsText {
-    /// `AppKit.NSText.scrollRangeToVisible(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollRangeToVisible(_:)"))]
-    pub fn scroll_range_to_visible(&self, range: NsRange) {
-        let _ = range;
+impl NsSavePanel {
+    /// `AppKit.NSSavePanel.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSText.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
-    pub fn font(&self) -> Option<NsFont> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
-    pub fn set_font(&self, value: Option<&NsFont>) {
+    /// Sets `AppKit.NSSavePanel.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSText.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
-    pub fn text_color(&self) -> Option<NsColor> {
+    /// `AppKit.NSSavePanel.nameFieldLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nameFieldLabel"))]
+    pub fn name_field_label(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSText.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
-    pub fn set_text_color(&self, value: Option<&NsColor>) {
+    /// Sets `AppKit.NSSavePanel.nameFieldLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nameFieldLabel", set))]
+    pub fn set_name_field_label(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSText.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
-    pub fn alignment(&self) -> NsTextAlignment {
+    /// `AppKit.NSSavePanel.nameFieldStringValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nameFieldStringValue"))]
+    pub fn name_field_string_value(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSText.alignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
-    pub fn set_alignment(&self, value: NsTextAlignment) {
+    /// Sets `AppKit.NSSavePanel.nameFieldStringValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nameFieldStringValue", set))]
+    pub fn set_name_field_string_value(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSText.baseWritingDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection"))]
-    pub fn base_writing_direction(&self) -> NsWritingDirection {
+    /// `AppKit.NSSavePanel.message`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "message"))]
+    pub fn message(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSText.baseWritingDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection", set))]
-    pub fn set_base_writing_direction(&self, value: NsWritingDirection) {
+    /// Sets `AppKit.NSSavePanel.message`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "message", set))]
+    pub fn set_message(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSText.setTextColor(_:range:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTextColor(_:range:)"))]
-    pub fn set_text_color_range(&self, color: Option<&NsColor>, range: NsRange) {
-        let _ = (color, range);
+    /// `AppKit.NSSavePanel.showsHiddenFiles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsHiddenFiles"))]
+    pub fn shows_hidden_files(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSavePanel.showsHiddenFiles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsHiddenFiles", set))]
+    pub fn set_shows_hidden_files(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsText {
-    /// `AppKit.NSText.setFont(_:range:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFont(_:range:)"))]
-    pub fn set_font_range(&self, font: &NsFont, range: NsRange) {
-        let _ = (font, range);
+impl NsSavePanel {
+    /// `AppKit.NSSavePanel.showsTagField`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsTagField"))]
+    pub fn shows_tag_field(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSText.maxSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxSize"))]
-    pub fn max_size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.maxSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxSize", set))]
-    pub fn set_max_size(&self, value: CgSize) {
+    /// Sets `AppKit.NSSavePanel.showsTagField`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsTagField", set))]
+    pub fn set_shows_tag_field(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSText.minSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minSize"))]
-    pub fn min_size(&self) -> CgSize {
+    /// `AppKit.NSSavePanel.tagNames`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tagNames"))]
+    pub fn tag_names(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSText.minSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minSize", set))]
-    pub fn set_min_size(&self, value: CgSize) {
+    /// Sets `AppKit.NSSavePanel.tagNames`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tagNames", set))]
+    pub fn set_tag_names(&self, value: Option<&[&str]>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSText.isHorizontallyResizable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHorizontallyResizable"))]
-    pub fn is_horizontally_resizable(&self) -> bool {
+    /// `AppKit.NSSavePanel.showsContentTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsContentTypes"))]
+    pub fn shows_content_types(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSText.isHorizontallyResizable`.
+    /// Sets `AppKit.NSSavePanel.showsContentTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsContentTypes", set))]
+    pub fn set_shows_content_types(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSavePanel.validateVisibleColumns()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateVisibleColumns()"))]
+    pub fn validate_visible_columns(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSavePanel.ok(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ok(_:)"))]
+    pub fn ok(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSavePanel.cancel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancel(_:)"))]
+    pub fn cancel(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSavePanel.beginSheetModal(for:completionHandler:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isHorizontallyResizable", set)
+        rydshift_tool::apple(
+            method = "beginSheetModal(for:completionHandler:)",
+            callback = "main"
+        )
     )]
-    pub fn set_is_horizontally_resizable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.isVerticallyResizable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVerticallyResizable"))]
-    pub fn is_vertically_resizable(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSText.isVerticallyResizable`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isVerticallyResizable", set)
-    )]
-    pub fn set_is_vertically_resizable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.sizeToFit()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
-    pub fn size_to_fit(&self) {
+    pub fn begin_sheet_modal(
+        &self,
+        window: &NsWindow,
+        handler: Box<dyn FnMut(NsApplicationModalResponse)>,
+    ) {
+        let _ = (window, handler);
         match self.absent {}
     }
 }
 
-impl NsText {
-    /// `AppKit.NSText.copy(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "copy(_:)"))]
-    pub fn copy(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+impl NsSavePanel {
+    /// `AppKit.NSSavePanel.begin(completionHandler:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "begin(completionHandler:)", callback = "main")
+    )]
+    pub fn begin(&self, handler: Box<dyn FnMut(NsApplicationModalResponse)>) {
+        let _ = handler;
         match self.absent {}
     }
 
-    /// `AppKit.NSText.copyFont(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "copyFont(_:)"))]
-    pub fn copy_font(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSSavePanel.runModal()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runModal()"))]
+    pub fn run_modal(&self) -> NsApplicationModalResponse {
         match self.absent {}
     }
 
-    /// `AppKit.NSText.copyRuler(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "copyRuler(_:)"))]
-    pub fn copy_ruler(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSSavePanel.init(contentRect:styleMask:backing:defer:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:)")
+    )]
+    pub fn with_content_rect_style_mask_backing_defer(
+        main: MainThread,
+        content_rect: CgRect,
+        style: &NsWindowStyleMask,
+        backing_store_type: NsWindowBackingStoreType,
+        flag: bool,
+    ) -> NsSavePanel {
+        let _ = (content_rect, style, backing_store_type, flag);
+        main.never()
     }
 
-    /// `AppKit.NSText.cut(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cut(_:)"))]
-    pub fn cut(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSSavePanel.init(contentRect:styleMask:backing:defer:screen:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:screen:)")
+    )]
+    pub fn with_content_rect_style_mask_backing_defer_screen(
+        main: MainThread,
+        content_rect: CgRect,
+        style: &NsWindowStyleMask,
+        backing_store_type: NsWindowBackingStoreType,
+        flag: bool,
+        screen: Option<&NsScreen>,
+    ) -> NsSavePanel {
+        let _ = (content_rect, style, backing_store_type, flag, screen);
+        main.never()
     }
 
-    /// `AppKit.NSText.delete(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "delete(_:)"))]
-    pub fn delete(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSSavePanel.init(contentViewController:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentViewController:)"))]
+    pub fn with_content_view_controller(
+        main: MainThread,
+        content_view_controller: &NsViewController,
+    ) -> NsSavePanel {
+        let _ = content_view_controller;
+        main.never()
     }
 
-    /// `AppKit.NSText.paste(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "paste(_:)"))]
-    pub fn paste(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.pasteFont(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteFont(_:)"))]
-    pub fn paste_font(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.pasteRuler(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteRuler(_:)"))]
-    pub fn paste_ruler(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.selectAll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
-    pub fn select_all(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSText.changeFont(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "changeFont(_:)"))]
-    pub fn change_font(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSSavePanel.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsSavePanel {
+        main.never()
     }
 }

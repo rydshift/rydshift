@@ -3,175 +3,224 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextView {
-    /// `AppKit.NSTextView.toggleContinuousSpellChecking(_:)`.
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.setAccessibilityDisclosedByRow(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "toggleContinuousSpellChecking(_:)")
+        rydshift_tool::apple(method = "setAccessibilityDisclosedByRow(_:)")
     )]
-    pub fn toggle_continuous_spell_checking(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.spellCheckerDocumentTag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckerDocumentTag"))]
-    pub fn spell_checker_document_tag(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.isGrammarCheckingEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isGrammarCheckingEnabled"))]
-    pub fn is_grammar_checking_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.isGrammarCheckingEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isGrammarCheckingEnabled", set)
-    )]
-    pub fn set_is_grammar_checking_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.toggleGrammarChecking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleGrammarChecking(_:)"))]
-    pub fn toggle_grammar_checking(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.setSpellingState(_:range:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSpellingState(_:range:)"))]
-    pub fn set_spelling_state(&self, value: isize, char_range: NsRange) {
-        let _ = (value, char_range);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.shouldChangeText(inRanges:replacementStrings:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "shouldChangeText(inRanges:replacementStrings:)")
-    )]
-    pub fn should_change_text_in_ranges_replacement_strings(
+    pub fn set_accessibility_disclosed_by_row(
         &self,
-        affected_ranges: &[&NsValue],
-        replacement_strings: Option<&[&str]>,
-    ) -> bool {
-        let _ = (affected_ranges, replacement_strings);
+        accessibility_disclosed_by_row: Option<&NsObject>,
+    ) {
+        let _ = accessibility_disclosed_by_row;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.rangesForUserTextChange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangesForUserTextChange"))]
-    pub fn ranges_for_user_text_change(&self) -> Option<Vec<NsValue>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.rangesForUserCharacterAttributeChange`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityDisclosedRows(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "rangesForUserCharacterAttributeChange")
+        rydshift_tool::apple(method = "setAccessibilityDisclosedRows(_:)")
     )]
-    pub fn ranges_for_user_character_attribute_change(&self) -> Option<Vec<NsValue>> {
+    pub fn set_accessibility_disclosed_rows(
+        &self,
+        accessibility_disclosed_rows: Option<&NsObject>,
+    ) {
+        let _ = accessibility_disclosed_rows;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.rangesForUserParagraphAttributeChange`.
+    /// `AppKit.NSSliderAccessory.accessibilityDisclosureLevel()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "rangesForUserParagraphAttributeChange")
+        rydshift_tool::apple(method = "accessibilityDisclosureLevel()")
     )]
-    pub fn ranges_for_user_paragraph_attribute_change(&self) -> Option<Vec<NsValue>> {
+    pub fn accessibility_disclosure_level(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityDisclosureLevel(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDisclosureLevel(_:)")
+    )]
+    pub fn set_accessibility_disclosure_level(&self, accessibility_disclosure_level: isize) {
+        let _ = accessibility_disclosure_level;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityMarkerUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMarkerUIElements(_:)")
+    )]
+    pub fn set_accessibility_marker_ui_elements(
+        &self,
+        accessibility_marker_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_marker_ui_elements;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityMarkerValues(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMarkerValues(_:)")
+    )]
+    pub fn set_accessibility_marker_values(&self, accessibility_marker_values: Option<&NsObject>) {
+        let _ = accessibility_marker_values;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityMarkerGroupUIElement(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMarkerGroupUIElement(_:)")
+    )]
+    pub fn set_accessibility_marker_group_ui_element(
+        &self,
+        accessibility_marker_group_ui_element: Option<&NsObject>,
+    ) {
+        let _ = accessibility_marker_group_ui_element;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.accessibilityUnits()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityUnits()"))]
+    pub fn accessibility_units(&self) -> NsAccessibilityUnits {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityUnits(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityUnits(_:)"))]
+    pub fn set_accessibility_units(&self, accessibility_units: NsAccessibilityUnits) {
+        let _ = accessibility_units;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.accessibilityUnitDescription()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityUnitDescription()")
+    )]
+    pub fn accessibility_unit_description(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
-impl NsTextView {
-    /// `AppKit.NSTextView.shouldChangeText(in:replacementString:)`.
+impl NsSliderAccessory {
+    /// `AppKit.NSSliderAccessory.setAccessibilityUnitDescription(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "shouldChangeText(in:replacementString:)")
+        rydshift_tool::apple(method = "setAccessibilityUnitDescription(_:)")
     )]
-    pub fn should_change_text_in_replacement_string(
+    pub fn set_accessibility_unit_description(&self, accessibility_unit_description: Option<&str>) {
+        let _ = accessibility_unit_description;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.accessibilityRulerMarkerType()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityRulerMarkerType()")
+    )]
+    pub fn accessibility_ruler_marker_type(&self) -> NsAccessibilityRulerMarkerType {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityRulerMarkerType(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRulerMarkerType(_:)")
+    )]
+    pub fn set_accessibility_ruler_marker_type(
         &self,
-        affected_char_range: NsRange,
-        replacement_string: Option<&str>,
-    ) -> bool {
-        let _ = (affected_char_range, replacement_string);
+        accessibility_ruler_marker_type: NsAccessibilityRulerMarkerType,
+    ) {
+        let _ = accessibility_ruler_marker_type;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.didChangeText()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didChangeText()"))]
-    pub fn did_change_text(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.rangeForUserTextChange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeForUserTextChange"))]
-    pub fn range_for_user_text_change(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.rangeForUserCharacterAttributeChange`.
+    /// `AppKit.NSSliderAccessory.accessibilityMarkerTypeDescription()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "rangeForUserCharacterAttributeChange")
+        rydshift_tool::apple(method = "accessibilityMarkerTypeDescription()")
     )]
-    pub fn range_for_user_character_attribute_change(&self) -> NsRange {
+    pub fn accessibility_marker_type_description(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.rangeForUserParagraphAttributeChange`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityMarkerTypeDescription(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "rangeForUserParagraphAttributeChange")
+        rydshift_tool::apple(method = "setAccessibilityMarkerTypeDescription(_:)")
     )]
-    pub fn range_for_user_paragraph_attribute_change(&self) -> NsRange {
+    pub fn set_accessibility_marker_type_description(
+        &self,
+        accessibility_marker_type_description: Option<&str>,
+    ) {
+        let _ = accessibility_marker_type_description;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.allowsDocumentBackgroundColorChange`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityHorizontalScrollBar(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsDocumentBackgroundColorChange")
+        rydshift_tool::apple(method = "setAccessibilityHorizontalScrollBar(_:)")
     )]
-    pub fn allows_document_background_color_change(&self) -> bool {
+    pub fn set_accessibility_horizontal_scroll_bar(
+        &self,
+        accessibility_horizontal_scroll_bar: Option<&NsObject>,
+    ) {
+        let _ = accessibility_horizontal_scroll_bar;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.allowsDocumentBackgroundColorChange`.
+    /// `AppKit.NSSliderAccessory.setAccessibilityVerticalScrollBar(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsDocumentBackgroundColorChange", set)
+        rydshift_tool::apple(method = "setAccessibilityVerticalScrollBar(_:)")
     )]
-    pub fn set_allows_document_background_color_change(&self, value: bool) {
-        let _ = value;
+    pub fn set_accessibility_vertical_scroll_bar(
+        &self,
+        accessibility_vertical_scroll_bar: Option<&NsObject>,
+    ) {
+        let _ = accessibility_vertical_scroll_bar;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.defaultParagraphStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultParagraphStyle"))]
-    pub fn default_paragraph_style(&self) -> Option<NsParagraphStyle> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.defaultParagraphStyle`.
+    /// `AppKit.NSSliderAccessory.accessibilityAllowedValues()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "defaultParagraphStyle", set)
+        rydshift_tool::apple(method = "accessibilityAllowedValues()")
     )]
-    pub fn set_default_paragraph_style(&self, value: Option<&NsParagraphStyle>) {
-        let _ = value;
+    pub fn accessibility_allowed_values(&self) -> Option<Vec<NsNumber>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.allowsUndo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsUndo"))]
-    pub fn allows_undo(&self) -> bool {
+    /// `AppKit.NSSliderAccessory.setAccessibilityAllowedValues(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityAllowedValues(_:)")
+    )]
+    pub fn set_accessibility_allowed_values(
+        &self,
+        accessibility_allowed_values: Option<&[&NsNumber]>,
+    ) {
+        let _ = accessibility_allowed_values;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderAccessory.setAccessibilityLabelUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityLabelUIElements(_:)")
+    )]
+    pub fn set_accessibility_label_ui_elements(
+        &self,
+        accessibility_label_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_label_ui_elements;
         match self.absent {}
     }
 }

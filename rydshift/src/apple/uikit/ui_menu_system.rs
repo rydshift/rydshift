@@ -167,6 +167,13 @@ impl UiMotionEffect {
         let _ = coder;
         main.never()
     }
+
+    /// `UIKit.UIMotionEffect.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
 }
 
 /// `UIKit.UIMotionEffectGroup`.

@@ -3,203 +3,162 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsFilePromiseProvider {
-    /// `AppKit.NSFilePromiseProvider.fileType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileType"))]
-    pub fn file_type(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSFilePromiseProvider.fileType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileType", set))]
-    pub fn set_file_type(&self, value: &str) {
+impl NsControl {
+    /// Sets `AppKit.NSControl.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
+    pub fn set_font(&self, value: Option<&NsFont>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSFilePromiseProvider.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsFilePromiseProvider {
-        platform.never()
+    /// `AppKit.NSControl.usesSingleLineMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesSingleLineMode"))]
+    pub fn uses_single_line_mode(&self) -> bool {
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSFilePromiseReceiver`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSFilePromiseReceiver"))]
-pub struct NsFilePromiseReceiver {
-    pub(crate) absent: Absent,
-}
+    /// Sets `AppKit.NSControl.usesSingleLineMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesSingleLineMode", set))]
+    pub fn set_uses_single_line_mode(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl Clone for NsFilePromiseReceiver {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSControl.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode"))]
+    pub fn line_break_mode(&self) -> NsLineBreakMode {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSControl.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode", set))]
+    pub fn set_line_break_mode(&self, value: NsLineBreakMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
+    pub fn alignment(&self) -> NsTextAlignment {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSControl.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
+    pub fn set_alignment(&self, value: NsTextAlignment) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.baseWritingDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection"))]
+    pub fn base_writing_direction(&self) -> NsWritingDirection {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSControl.baseWritingDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection", set))]
+    pub fn set_base_writing_direction(&self, value: NsWritingDirection) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.allowsExpansionToolTips`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsExpansionToolTips"))]
+    pub fn allows_expansion_tool_tips(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsFilePromiseReceiver {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSFilePromiseReceiver`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsFilePromiseReceiver> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsFilePromiseReceiver) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsFilePromiseReceiver {
-    /// `AppKit.NSFilePromiseReceiver.readableDraggedTypes`.
+impl NsControl {
+    /// Sets `AppKit.NSControl.allowsExpansionToolTips`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "readableDraggedTypes")
+        rydshift_tool::apple(property = "allowsExpansionToolTips", set)
     )]
-    pub fn readable_dragged_types(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `AppKit.NSFilePromiseReceiver.fileTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileTypes"))]
-    pub fn file_types(&self) -> Vec<String> {
+    pub fn set_allows_expansion_tool_tips(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSFilePromiseReceiver.fileNames`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileNames"))]
-    pub fn file_names(&self) -> Vec<String> {
+    /// `AppKit.NSControl.expansionFrame(withFrame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "expansionFrame(withFrame:)"))]
+    pub fn expansion_frame(&self, content_frame: CgRect) -> CgRect {
+        let _ = content_frame;
         match self.absent {}
     }
 
-    /// `AppKit.NSFilePromiseReceiver.init(pasteboardPropertyList:ofType:)`.
+    /// `AppKit.NSControl.draw(withExpansionFrame:in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)")
+        rydshift_tool::apple(method = "draw(withExpansionFrame:in:)")
     )]
-    pub fn with_pasteboard_property_list_of_type(
-        platform: Platform,
-        property_list: &NsObject,
-        type_: &NsPasteboardPasteboardType,
-    ) -> Option<NsFilePromiseReceiver> {
-        let _ = (property_list, type_);
-        platform.never()
-    }
-
-    /// `AppKit.NSFilePromiseReceiver.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsFilePromiseReceiver {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSFindPanelAction`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSFindPanelAction"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsFindPanelAction {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "showFindPanel"))]
-    ShowFindPanel,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "next"))]
-    Next,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "previous"))]
-    Previous,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "replaceAll"))]
-    ReplaceAll,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "replace"))]
-    Replace,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "replaceAndFind"))]
-    ReplaceAndFind,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "setFindString"))]
-    SetFindString,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "replaceAllInSelection"))]
-    ReplaceAllInSelection,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "selectAll"))]
-    SelectAll,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "selectAllInSelection"))]
-    SelectAllInSelection,
-}
-
-/// `AppKit.NSFindPanelSubstringMatchType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSFindPanelSubstringMatchType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsFindPanelSubstringMatchType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "contains"))]
-    Contains,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "startsWith"))]
-    StartsWith,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fullWord"))]
-    FullWord,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "endsWith"))]
-    EndsWith,
-}
-
-/// `AppKit.NSFocusRingPlacement`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSFocusRingPlacement"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsFocusRingPlacement {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "only"))]
-    Only,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "below"))]
-    Below,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "above"))]
-    Above,
-}
-
-/// `AppKit.NSFocusRingType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSFocusRingType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsFocusRingType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "exterior"))]
-    Exterior,
-}
-
-/// `AppKit.NSFont`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSFont"))]
-pub struct NsFont {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsFont {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsFont {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    pub fn draw(&self, content_frame: CgRect, view: &NsView) {
+        let _ = (content_frame, view);
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSFont`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsFont> {
-        let _ = object;
-        None
+    /// `AppKit.NSControl.currentEditor()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "currentEditor()"))]
+    pub fn current_editor(&self) -> Option<NsText> {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsFont) -> bool {
-        let _ = other;
+    /// `AppKit.NSControl.abortEditing()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "abortEditing()"))]
+    pub fn abort_editing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.validateEditing()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateEditing()"))]
+    pub fn validate_editing(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.edit(withFrame:editor:delegate:event:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "edit(withFrame:editor:delegate:event:)")
+    )]
+    pub fn edit(
+        &self,
+        rect: CgRect,
+        text_obj: &NsText,
+        delegate: Option<&NsObject>,
+        event: &NsEvent,
+    ) {
+        let _ = (rect, text_obj, delegate, event);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.select(withFrame:editor:delegate:start:length:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "select(withFrame:editor:delegate:start:length:)")
+    )]
+    pub fn select(
+        &self,
+        rect: CgRect,
+        text_obj: &NsText,
+        delegate: Option<&NsObject>,
+        sel_start: isize,
+        sel_length: isize,
+    ) {
+        let _ = (rect, text_obj, delegate, sel_start, sel_length);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.endEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endEditing(_:)"))]
+    pub fn end_editing(&self, text_obj: &NsText) {
+        let _ = text_obj;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSControl.cell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cell"))]
+    pub fn cell(&self) -> Option<NsCell> {
         match self.absent {}
     }
 }

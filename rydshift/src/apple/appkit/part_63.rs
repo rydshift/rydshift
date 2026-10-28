@@ -3,206 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCell {
-    /// `AppKit.NSCell.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsCell {
-        main.never()
+impl NsBindingName {
+    /// `AppKit.NSBindingName.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsBindingName {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSCell.init(textCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
-    pub fn with_text_cell(main: MainThread, string: &str) -> NsCell {
-        let _ = string;
-        main.never()
+    /// `AppKit.NSBindingName.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsBindingName {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSCell.init(imageCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(imageCell:)"))]
-    pub fn with_image_cell(main: MainThread, image: Option<&NsImage>) -> NsCell {
-        let _ = image;
-        main.never()
+    /// `AppKit.NSBindingName.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "alignment"))]
+    pub fn alignment(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsCell {
-        let _ = coder;
-        main.never()
+    /// `AppKit.NSBindingName.alternateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "alternateImage"))]
+    pub fn alternate_image(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.prefersTrackingUntilMouseUp`.
+    /// `AppKit.NSBindingName.alternateTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "alternateTitle"))]
+    pub fn alternate_title(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.animate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "animate"))]
+    pub fn animate(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.animationDelay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "animationDelay"))]
+    pub fn animation_delay(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.argument`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "argument"))]
+    pub fn argument(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.attributedString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "attributedString"))]
+    pub fn attributed_string(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingName.contentArray`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentArray"))]
+    pub fn content_array(platform: Platform) -> NsBindingName {
+        platform.never()
+    }
+}
+
+impl NsBindingName {
+    /// `AppKit.NSBindingName.contentArrayForMultipleSelection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "prefersTrackingUntilMouseUp")
+        rydshift_tool::apple(static_property = "contentArrayForMultipleSelection")
     )]
-    pub fn prefers_tracking_until_mouse_up(main: MainThread) -> bool {
-        main.never()
+    pub fn content_array_for_multiple_selection(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.controlView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlView"))]
-    pub fn control_view(&self) -> Option<NsView> {
-        match self.absent {}
+    /// `AppKit.NSBindingName.content`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "content"))]
+    pub fn content(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.controlView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlView", set))]
-    pub fn set_control_view(&self, value: Option<&NsView>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.contentDictionary`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentDictionary"))]
+    pub fn content_dictionary(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.type`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "type"))]
-    pub fn type_(&self) -> NsCellCellType {
-        match self.absent {}
+    /// `AppKit.NSBindingName.contentHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentHeight"))]
+    pub fn content_height(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.type`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "type", set))]
-    pub fn set_type(&self, value: NsCellCellType) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.contentObject`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentObject"))]
+    pub fn content_object(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
-    pub fn state(&self) -> NsControlStateValue {
-        match self.absent {}
-    }
-}
-
-impl NsCell {
-    /// Sets `AppKit.NSCell.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state", set))]
-    pub fn set_state(&self, value: &NsControlStateValue) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.contentObjects`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentObjects"))]
+    pub fn content_objects(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.tag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag"))]
-    pub fn tag(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSBindingName.contentSet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentSet"))]
+    pub fn content_set(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.tag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag", set))]
-    pub fn set_tag(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.contentValues`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentValues"))]
+    pub fn content_values(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
-        match self.absent {}
+    /// `AppKit.NSBindingName.contentWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentWidth"))]
+    pub fn content_width(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.isOpaque`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque"))]
-    pub fn is_opaque(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.sendAction(on:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendAction(on:)"))]
-    pub fn send_action(&self, mask: &NsEventEventTypeMask) -> isize {
-        let _ = mask;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.isContinuous`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous"))]
-    pub fn is_continuous(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSBindingName.criticalValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "criticalValue"))]
+    pub fn critical_value(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 }
 
-impl NsCell {
-    /// Sets `AppKit.NSCell.isContinuous`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous", set))]
-    pub fn set_is_continuous(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+impl NsBindingName {
+    /// `AppKit.NSBindingName.data`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "data"))]
+    pub fn data(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
-    pub fn is_editable(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSBindingName.displayPatternTitle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "displayPatternTitle")
+    )]
+    pub fn display_pattern_title(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
-    pub fn set_is_editable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.displayPatternValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "displayPatternValue")
+    )]
+    pub fn display_pattern_value(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.isSelectable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable"))]
-    pub fn is_selectable(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSBindingName.documentEdited`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "documentEdited"))]
+    pub fn document_edited(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.isSelectable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable", set))]
-    pub fn set_is_selectable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.doubleClickArgument`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "doubleClickArgument")
+    )]
+    pub fn double_click_argument(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.isBordered`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered"))]
-    pub fn is_bordered(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSBindingName.doubleClickTarget`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "doubleClickTarget"))]
+    pub fn double_click_target(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.isBordered`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBordered", set))]
-    pub fn set_is_bordered(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.editable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "editable"))]
+    pub fn editable(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.isBezeled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBezeled"))]
-    pub fn is_bezeled(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSBindingName.enabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "enabled"))]
+    pub fn enabled(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSCell.isBezeled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBezeled", set))]
-    pub fn set_is_bezeled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSBindingName.excludedKeys`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "excludedKeys"))]
+    pub fn excluded_keys(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.isScrollable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollable"))]
-    pub fn is_scrollable(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSBindingName.filterPredicate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "filterPredicate"))]
+    pub fn filter_predicate(platform: Platform) -> NsBindingName {
+        platform.never()
     }
 }

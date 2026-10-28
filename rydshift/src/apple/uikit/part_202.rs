@@ -3,138 +3,167 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiNavigationBar {
-    /// `UIKit.UINavigationBar.barStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barStyle"))]
-    pub fn bar_style(&self) -> UiBarStyle {
+impl UiLexicon {
+    /// `UIKit.UILexicon.entries`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "entries"))]
+    pub fn entries(&self) -> Vec<UiLexiconEntry> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UINavigationBar.barStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barStyle", set))]
-    pub fn set_bar_style(&self, value: UiBarStyle) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UILexicon.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiLexicon {
+        main.never()
     }
+}
 
-    /// `UIKit.UINavigationBar.isTranslucent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTranslucent"))]
-    pub fn is_translucent(&self) -> bool {
-        match self.absent {}
-    }
+/// `UIKit.UILexiconEntry`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UILexiconEntry", main_actor)
+)]
+pub struct UiLexiconEntry {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// Sets `UIKit.UINavigationBar.isTranslucent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTranslucent", set))]
-    pub fn set_is_translucent(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationBar.pushItem(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pushItem(_:animated:)"))]
-    pub fn push_item(&self, item: &UiNavigationItem, animated: bool) {
-        let _ = (item, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationBar.popItem(animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "popItem(animated:)"))]
-    pub fn pop_item(&self, animated: bool) -> Option<UiNavigationItem> {
-        let _ = animated;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationBar.topItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topItem"))]
-    pub fn top_item(&self) -> Option<UiNavigationItem> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationBar.backItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backItem"))]
-    pub fn back_item(&self) -> Option<UiNavigationItem> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationBar.items`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items"))]
-    pub fn items(&self) -> Option<Vec<UiNavigationItem>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationBar.items`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items", set))]
-    pub fn set_items(&self, value: Option<&[&UiNavigationItem]>) {
-        let _ = value;
+impl Clone for UiLexiconEntry {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiNavigationBar {
-    /// `UIKit.UINavigationBar.setItems(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setItems(_:animated:)"))]
-    pub fn set_items_animated(&self, items: Option<&[&UiNavigationItem]>, animated: bool) {
-        let _ = (items, animated);
+impl UiLexiconEntry {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationBar.prefersLargeTitles`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersLargeTitles"))]
-    pub fn prefers_large_titles(&self) -> bool {
+    /// The value, where `object` is a `UIKit.UILexiconEntry`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiLexiconEntry> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiLexiconEntry) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiLexiconEntry {
+    /// `UIKit.UILexiconEntry.documentText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentText"))]
+    pub fn document_text(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UINavigationBar.prefersLargeTitles`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersLargeTitles", set))]
-    pub fn set_prefers_large_titles(&self, value: bool) {
-        let _ = value;
+    /// `UIKit.UILexiconEntry.userInput`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userInput"))]
+    pub fn user_input(&self) -> String {
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationBar.currentNSToolbarSection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentNSToolbarSection"))]
-    pub fn current_ns_toolbar_section(&self) -> UiNavigationBarNsToolbarSection {
+    /// `UIKit.UILexiconEntry.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiLexiconEntry {
+        main.never()
+    }
+}
+
+/// `UIKit.UIListContentConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIListContentConfiguration")
+)]
+pub struct UiListContentConfiguration {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiListContentConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `UIKit.UINavigationBar.behavioralStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "behavioralStyle"))]
-    pub fn behavioral_style(&self) -> UiBehavioralStyle {
-        match self.absent {}
+impl UiListContentConfiguration {
+    /// `UIKit.UIListContentConfiguration.cell()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "cell()"))]
+    pub fn cell(platform: Platform) -> UiListContentConfiguration {
+        platform.never()
     }
 
-    /// `UIKit.UINavigationBar.preferredBehavioralStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredBehavioralStyle"))]
-    pub fn preferred_behavioral_style(&self) -> UiBehavioralStyle {
-        match self.absent {}
+    /// `UIKit.UIListContentConfiguration.subtitleCell()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "subtitleCell()"))]
+    pub fn subtitle_cell(platform: Platform) -> UiListContentConfiguration {
+        platform.never()
     }
 
-    /// Sets `UIKit.UINavigationBar.preferredBehavioralStyle`.
+    /// `UIKit.UIListContentConfiguration.valueCell()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "valueCell()"))]
+    pub fn value_cell(platform: Platform) -> UiListContentConfiguration {
+        platform.never()
+    }
+
+    /// `UIKit.UIListContentConfiguration.header()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "header()"))]
+    pub fn header(platform: Platform) -> UiListContentConfiguration {
+        platform.never()
+    }
+
+    /// `UIKit.UIListContentConfiguration.footer()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "footer()"))]
+    pub fn footer(platform: Platform) -> UiListContentConfiguration {
+        platform.never()
+    }
+
+    /// `UIKit.UIListContentConfiguration.prominentInsetGroupedHeader()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preferredBehavioralStyle", set)
+        rydshift_tool::apple(static_method = "prominentInsetGroupedHeader()")
     )]
-    pub fn set_preferred_behavioral_style(&self, value: UiBehavioralStyle) {
-        let _ = value;
-        match self.absent {}
+    pub fn prominent_inset_grouped_header(platform: Platform) -> UiListContentConfiguration {
+        platform.never()
     }
 
-    /// `UIKit.UINavigationBar.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
-    pub fn tint_color(&self) -> Option<UiColor> {
-        match self.absent {}
+    /// `UIKit.UIListContentConfiguration.extraProminentInsetGroupedHeader()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "extraProminentInsetGroupedHeader()")
+    )]
+    pub fn extra_prominent_inset_grouped_header(platform: Platform) -> UiListContentConfiguration {
+        platform.never()
     }
 
-    /// Sets `UIKit.UINavigationBar.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
-    pub fn set_tint_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIListContentConfiguration.accompaniedSidebarCell()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "accompaniedSidebarCell()")
+    )]
+    pub fn accompanied_sidebar_cell(platform: Platform) -> UiListContentConfiguration {
+        platform.never()
     }
 
-    /// `UIKit.UINavigationBar.barTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barTintColor"))]
-    pub fn bar_tint_color(&self) -> Option<UiColor> {
+    /// `UIKit.UIListContentConfiguration.accompaniedSidebarSubtitleCell()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "accompaniedSidebarSubtitleCell()")
+    )]
+    pub fn accompanied_sidebar_subtitle_cell(platform: Platform) -> UiListContentConfiguration {
+        platform.never()
+    }
+
+    /// `UIKit.UIListContentConfiguration.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<UiImage> {
         match self.absent {}
     }
 }

@@ -3,258 +3,149 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSearchBar {
-    /// Sets `UIKit.UISearchBar.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
+impl UiResponder {
+    /// `UIKit.UIResponder.textInputMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInputMode"))]
+    pub fn text_input_mode(&self) -> Option<UiTextInputMode> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.textInputContextIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "textInputContextIdentifier")
+    )]
+    pub fn text_input_context_identifier(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.clearTextInputContextIdentifier(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "clearTextInputContextIdentifier(_:)")
+    )]
+    pub fn clear_text_input_context_identifier(main: MainThread, identifier: &str) {
+        let _ = identifier;
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.reloadInputViews()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadInputViews()"))]
+    pub fn reload_input_views(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.userActivity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity"))]
+    pub fn user_activity(&self) -> Option<NsUserActivity> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIResponder.userActivity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity", set))]
+    pub fn set_user_activity(&self, value: Option<&NsUserActivity>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.backgroundImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundImage"))]
-    pub fn background_image(&self) -> Option<UiImage> {
+    /// `UIKit.UIResponder.updateUserActivityState(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateUserActivityState(_:)"))]
+    pub fn update_user_activity_state(&self, activity: &NsUserActivity) {
+        let _ = activity;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.backgroundImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundImage", set))]
-    pub fn set_background_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.scopeBarBackgroundImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scopeBarBackgroundImage"))]
-    pub fn scope_bar_background_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.scopeBarBackgroundImage`.
+    /// `UIKit.UIResponder.restoreUserActivityState(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "scopeBarBackgroundImage", set)
+        rydshift_tool::apple(method = "restoreUserActivityState(_:)")
     )]
-    pub fn set_scope_bar_background_image(&self, value: Option<&UiImage>) {
-        let _ = value;
+    pub fn restore_user_activity_state(&self, activity: &NsUserActivity) {
+        let _ = activity;
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.setBackgroundImage(_:for:barMetrics:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setBackgroundImage(_:for:barMetrics:)")
-    )]
-    pub fn set_background_image_for_bar_metrics(
-        &self,
-        background_image: Option<&UiImage>,
-        bar_position: UiBarPosition,
-        bar_metrics: UiBarMetrics,
-    ) {
-        let _ = (background_image, bar_position, bar_metrics);
+    /// `UIKit.UIResponder.captureTextFromCamera(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "captureTextFromCamera(_:)"))]
+    pub fn capture_text_from_camera(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.backgroundImage(for:barMetrics:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "backgroundImage(for:barMetrics:)")
-    )]
-    pub fn background_image_for_bar_metrics(
-        &self,
-        bar_position: UiBarPosition,
-        bar_metrics: UiBarMetrics,
-    ) -> Option<UiImage> {
-        let _ = (bar_position, bar_metrics);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.setSearchFieldBackgroundImage(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setSearchFieldBackgroundImage(_:for:)")
-    )]
-    pub fn set_search_field_background_image(
-        &self,
-        background_image: Option<&UiImage>,
-        state: &UiControlState,
-    ) {
-        let _ = (background_image, state);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.searchFieldBackgroundImage(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "searchFieldBackgroundImage(for:)")
-    )]
-    pub fn search_field_background_image(&self, state: &UiControlState) -> Option<UiImage> {
-        let _ = state;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.setImage(_:for:state:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setImage(_:for:state:)"))]
-    pub fn set_image(
-        &self,
-        icon_image: Option<&UiImage>,
-        icon: UiSearchBarIcon,
-        state: &UiControlState,
-    ) {
-        let _ = (icon_image, icon, state);
-        match self.absent {}
+    /// `UIKit.UIResponder.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiResponder {
+        main.never()
     }
 }
 
-impl UiSearchBar {
-    /// `UIKit.UISearchBar.image(for:state:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "image(for:state:)"))]
-    pub fn image(&self, icon: UiSearchBarIcon, state: &UiControlState) -> Option<UiImage> {
-        let _ = (icon, state);
+impl UiResponder {
+    /// `UIKit.UIResponder.pasteConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pasteConfiguration"))]
+    pub fn paste_configuration(&self) -> Option<UiPasteConfiguration> {
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.setScopeBarButtonBackgroundImage(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setScopeBarButtonBackgroundImage(_:for:)")
-    )]
-    pub fn set_scope_bar_button_background_image(
-        &self,
-        background_image: Option<&UiImage>,
-        state: &UiControlState,
-    ) {
-        let _ = (background_image, state);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.scopeBarButtonBackgroundImage(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "scopeBarButtonBackgroundImage(for:)")
-    )]
-    pub fn scope_bar_button_background_image(&self, state: &UiControlState) -> Option<UiImage> {
-        let _ = state;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.setScopeBarButtonDividerImage(_:forLeftSegmentState:rightSegmentState:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "setScopeBarButtonDividerImage(_:forLeftSegmentState:rightSegmentState:)"
-        )
-    )]
-    pub fn set_scope_bar_button_divider_image(
-        &self,
-        divider_image: Option<&UiImage>,
-        left_state: &UiControlState,
-        right_state: &UiControlState,
-    ) {
-        let _ = (divider_image, left_state, right_state);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.scopeBarButtonDividerImage(forLeftSegmentState:rightSegmentState:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "scopeBarButtonDividerImage(forLeftSegmentState:rightSegmentState:)"
-        )
-    )]
-    pub fn scope_bar_button_divider_image(
-        &self,
-        left_state: &UiControlState,
-        right_state: &UiControlState,
-    ) -> Option<UiImage> {
-        let _ = (left_state, right_state);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchBar.searchFieldBackgroundPositionAdjustment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "searchFieldBackgroundPositionAdjustment")
-    )]
-    pub fn search_field_background_position_adjustment(&self) -> UiOffset {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchBar.searchFieldBackgroundPositionAdjustment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "searchFieldBackgroundPositionAdjustment", set)
-    )]
-    pub fn set_search_field_background_position_adjustment(&self, value: &UiOffset) {
+    /// Sets `UIKit.UIResponder.pasteConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pasteConfiguration", set))]
+    pub fn set_paste_configuration(&self, value: Option<&UiPasteConfiguration>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.searchTextPositionAdjustment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "searchTextPositionAdjustment")
-    )]
-    pub fn search_text_position_adjustment(&self) -> UiOffset {
+    /// `UIKit.UIResponder.paste(itemProviders:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "paste(itemProviders:)"))]
+    pub fn paste_item_providers(&self, item_providers: &[&NsItemProvider]) {
+        let _ = item_providers;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.searchTextPositionAdjustment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "searchTextPositionAdjustment", set)
-    )]
-    pub fn set_search_text_position_adjustment(&self, value: &UiOffset) {
-        let _ = value;
+    /// `UIKit.UIResponder.canPaste(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canPaste(_:)"))]
+    pub fn can_paste(&self, item_providers: &[&NsItemProvider]) -> bool {
+        let _ = item_providers;
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.setPositionAdjustment(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setPositionAdjustment(_:for:)")
-    )]
-    pub fn set_position_adjustment(&self, adjustment: &UiOffset, icon: UiSearchBarIcon) {
-        let _ = (adjustment, icon);
-        match self.absent {}
-    }
-}
-
-impl UiSearchBar {
-    /// `UIKit.UISearchBar.positionAdjustment(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "positionAdjustment(for:)"))]
-    pub fn position_adjustment(&self, icon: UiSearchBarIcon) -> UiOffset {
-        let _ = icon;
+    /// `UIKit.UIResponder.cut(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cut(_:)"))]
+    pub fn cut(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `UIKit.UISearchBar.isLookToDictateEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLookToDictateEnabled"))]
-    pub fn is_look_to_dictate_enabled(&self) -> bool {
+    /// `UIKit.UIResponder.copy(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "copy(_:)"))]
+    pub fn copy(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchBar.isLookToDictateEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isLookToDictateEnabled", set)
-    )]
-    pub fn set_is_look_to_dictate_enabled(&self, value: bool) {
-        let _ = value;
+    /// `UIKit.UIResponder.paste(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "paste(_:)"))]
+    pub fn paste(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
-}
 
-/// `UIKit.UISearchBar.Icon`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UISearchBar.Icon"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiSearchBarIcon {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "search"))]
-    Search,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "clear"))]
-    Clear,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bookmark"))]
-    Bookmark,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "resultsList"))]
-    ResultsList,
+    /// `UIKit.UIResponder.pasteAndMatchStyle(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAndMatchStyle(_:)"))]
+    pub fn paste_and_match_style(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.pasteAndGo(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAndGo(_:)"))]
+    pub fn paste_and_go(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.pasteAndSearch(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAndSearch(_:)"))]
+    pub fn paste_and_search(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
 }

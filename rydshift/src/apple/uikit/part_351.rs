@@ -3,189 +3,157 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiView {
-    /// Sets `UIKit.UIView.mask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mask", set))]
-    pub fn set_mask(&self, value: Option<&UiView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
-    pub fn tint_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
-    pub fn set_tint_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.tintAdjustmentMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintAdjustmentMode"))]
-    pub fn tint_adjustment_mode(&self) -> UiViewTintAdjustmentMode {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.tintAdjustmentMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintAdjustmentMode", set))]
-    pub fn set_tint_adjustment_mode(&self, value: UiViewTintAdjustmentMode) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.tintColorDidChange()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tintColorDidChange()"))]
-    pub fn tint_color_did_change(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.setAnimationsEnabled(_:)`.
+impl UiTextFormattingViewControllerFormattingStyle {
+    /// `UIKit.UITextFormattingViewController.FormattingStyle.styleKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "setAnimationsEnabled(_:)")
+        rydshift_tool::apple(property = "styleKey", main_actor, available = "iOS 18.0")
     )]
-    pub fn set_animations_enabled(main: MainThread, enabled: bool) {
-        let _ = enabled;
+    pub fn style_key(&self, main: MainThread) -> String {
         main.never()
     }
 
-    /// `UIKit.UIView.areAnimationsEnabled`.
+    /// `UIKit.UITextFormattingViewController.FormattingStyle.title`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "areAnimationsEnabled")
+        rydshift_tool::apple(property = "title", main_actor, available = "iOS 18.0")
     )]
-    pub fn are_animations_enabled(main: MainThread) -> bool {
+    pub fn title(&self, main: MainThread) -> LocalizedStringResource {
         main.never()
     }
 
-    /// `UIKit.UIView.performWithoutAnimation(_:)`.
+    /// `UIKit.UITextFormattingViewController.FormattingStyle.attributes`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "performWithoutAnimation(_:)", callback = "during")
+        rydshift_tool::apple(property = "attributes", main_actor, available = "iOS 18.0")
     )]
-    pub fn perform_without_animation(
+    pub fn attributes(&self, main: MainThread) -> AttributeContainer {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.FormattingStyle.init(styleKey:title:attributes:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(styleKey:title:attributes:)",
+            main_actor,
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn with_style_key_title_attributes(
         main: MainThread,
-        actions_without_animation: Box<dyn FnMut()>,
-    ) {
-        let _ = actions_without_animation;
-        main.never()
-    }
-
-    /// `UIKit.UIView.inheritedAnimationDuration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "inheritedAnimationDuration")
-    )]
-    pub fn inherited_animation_duration(main: MainThread) -> f64 {
+        style_key: &str,
+        title: &LocalizedStringResource,
+        attributes: &AttributeContainer,
+    ) -> UiTextFormattingViewControllerFormattingStyle {
+        let _ = (style_key, title, attributes);
         main.never()
     }
 }
 
-impl UiView {
-    /// `UIKit.UIView.animate(withDuration:animations:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "animate(withDuration:animations:)",
-            callback = "main"
-        )
-    )]
-    pub fn animate(main: MainThread, duration: f64, animations: Box<dyn FnMut()>) {
-        let _ = (duration, animations);
-        main.never()
-    }
+/// `UIKit.UITextFormattingViewController.Highlight`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        structure = "UIKit.UITextFormattingViewController.Highlight",
+        available = "iOS 18.0"
+    )
+)]
+pub struct UiTextFormattingViewControllerHighlight {
+    pub(crate) absent: Absent,
+}
 
-    /// `UIKit.UIView.modifyAnimations(withRepeatCount:autoreverses:animations:)`.
+impl Clone for UiTextFormattingViewControllerHighlight {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiTextFormattingViewControllerHighlight {
+    /// `UIKit.UITextFormattingViewController.Highlight.init(rawValue:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_method = "modifyAnimations(withRepeatCount:autoreverses:animations:)",
-            callback = "during"
-        )
+        rydshift_tool::apple(init = "init(rawValue:)", main_actor, available = "iOS 18.0")
     )]
-    pub fn modify_animations(
+    pub fn with_raw_value(
         main: MainThread,
-        count: f64,
-        autoreverses: bool,
-        animations: Box<dyn FnMut()>,
-    ) {
-        let _ = (count, autoreverses, animations);
+        raw_value: &str,
+    ) -> UiTextFormattingViewControllerHighlight {
+        let _ = raw_value;
         main.never()
     }
 
-    /// `UIKit.UIView.addKeyframe(withRelativeStartTime:relativeDuration:animations:)`.
+    /// `UIKit.UITextFormattingViewController.Highlight.default`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_method = "addKeyframe(withRelativeStartTime:relativeDuration:animations:)",
-            callback = "main"
-        )
+        rydshift_tool::apple(static_property = "default", main_actor, available = "iOS 18.0")
     )]
-    pub fn add_keyframe(
-        main: MainThread,
-        frame_start_time: f64,
-        frame_duration: f64,
-        animations: Box<dyn FnMut()>,
-    ) {
-        let _ = (frame_start_time, frame_duration, animations);
+    pub fn default(main: MainThread) -> UiTextFormattingViewControllerHighlight {
         main.never()
     }
 
-    /// `UIKit.UIView.gestureRecognizers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers"))]
-    pub fn gesture_recognizers(&self) -> Option<Vec<UiGestureRecognizer>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.gestureRecognizers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers", set))]
-    pub fn set_gesture_recognizers(&self, value: Option<&[&UiGestureRecognizer]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.addGestureRecognizer(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addGestureRecognizer(_:)"))]
-    pub fn add_gesture_recognizer(&self, gesture_recognizer: &UiGestureRecognizer) {
-        let _ = gesture_recognizer;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.removeGestureRecognizer(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeGestureRecognizer(_:)"))]
-    pub fn remove_gesture_recognizer(&self, gesture_recognizer: &UiGestureRecognizer) {
-        let _ = gesture_recognizer;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.gestureRecognizerShouldBegin(_:)`.
+    /// `UIKit.UITextFormattingViewController.Highlight.purple`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "gestureRecognizerShouldBegin(_:)")
+        rydshift_tool::apple(static_property = "purple", main_actor, available = "iOS 18.0")
     )]
-    pub fn gesture_recognizer_should_begin(
-        &self,
-        gesture_recognizer: &UiGestureRecognizer,
-    ) -> bool {
-        let _ = gesture_recognizer;
-        match self.absent {}
+    pub fn purple(main: MainThread) -> UiTextFormattingViewControllerHighlight {
+        main.never()
     }
 
-    /// `UIKit.UIView.addMotionEffect(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addMotionEffect(_:)"))]
-    pub fn add_motion_effect(&self, effect: &UiMotionEffect) {
-        let _ = effect;
-        match self.absent {}
+    /// `UIKit.UITextFormattingViewController.Highlight.pink`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "pink", main_actor, available = "iOS 18.0")
+    )]
+    pub fn pink(main: MainThread) -> UiTextFormattingViewControllerHighlight {
+        main.never()
     }
 
-    /// `UIKit.UIView.removeMotionEffect(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeMotionEffect(_:)"))]
-    pub fn remove_motion_effect(&self, effect: &UiMotionEffect) {
-        let _ = effect;
+    /// `UIKit.UITextFormattingViewController.Highlight.orange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "orange", main_actor, available = "iOS 18.0")
+    )]
+    pub fn orange(main: MainThread) -> UiTextFormattingViewControllerHighlight {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.Highlight.mint`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "mint", main_actor, available = "iOS 18.0")
+    )]
+    pub fn mint(main: MainThread) -> UiTextFormattingViewControllerHighlight {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.Highlight.blue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "blue", main_actor, available = "iOS 18.0")
+    )]
+    pub fn blue(main: MainThread) -> UiTextFormattingViewControllerHighlight {
+        main.never()
+    }
+}
+
+/// `UIKit.UITextFormattingViewController.TextAlignment`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        structure = "UIKit.UITextFormattingViewController.TextAlignment",
+        available = "iOS 18.0"
+    )
+)]
+pub struct UiTextFormattingViewControllerTextAlignment {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiTextFormattingViewControllerTextAlignment {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

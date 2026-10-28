@@ -3,230 +3,220 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsStackView {
-    /// `AppKit.NSStackView.setVisibilityPriority(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setVisibilityPriority(_:for:)")
-    )]
-    pub fn set_visibility_priority(&self, priority: &NsStackViewVisibilityPriority, view: &NsView) {
-        let _ = (priority, view);
+impl NsPressureConfiguration {
+    /// `AppKit.NSPressureConfiguration.pressureBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pressureBehavior"))]
+    pub fn pressure_behavior(&self) -> NsEventPressureBehavior {
         match self.absent {}
     }
 
-    /// `AppKit.NSStackView.visibilityPriority(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "visibilityPriority(for:)"))]
-    pub fn visibility_priority(&self, view: &NsView) -> NsStackViewVisibilityPriority {
-        let _ = view;
+    /// `AppKit.NSPressureConfiguration.init(pressureBehavior:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pressureBehavior:)"))]
+    pub fn with_pressure_behavior(
+        platform: Platform,
+        pressure_behavior: NsEventPressureBehavior,
+    ) -> NsPressureConfiguration {
+        let _ = pressure_behavior;
+        platform.never()
+    }
+
+    /// `AppKit.NSPressureConfiguration.set()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set()"))]
+    pub fn set(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSStackView.clippingResistancePriority(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "clippingResistancePriority(for:)")
-    )]
-    pub fn clipping_resistance_priority(
-        &self,
-        orientation: NsLayoutConstraintOrientation,
-    ) -> NsLayoutConstraintPriority {
-        let _ = orientation;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSStackView.setClippingResistancePriority(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setClippingResistancePriority(_:for:)")
-    )]
-    pub fn set_clipping_resistance_priority(
-        &self,
-        clipping_resistance_priority: &NsLayoutConstraintPriority,
-        orientation: NsLayoutConstraintOrientation,
-    ) {
-        let _ = (clipping_resistance_priority, orientation);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSStackView.huggingPriority(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "huggingPriority(for:)"))]
-    pub fn hugging_priority(
-        &self,
-        orientation: NsLayoutConstraintOrientation,
-    ) -> NsLayoutConstraintPriority {
-        let _ = orientation;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSStackView.setHuggingPriority(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setHuggingPriority(_:for:)"))]
-    pub fn set_hugging_priority(
-        &self,
-        hugging_priority: &NsLayoutConstraintPriority,
-        orientation: NsLayoutConstraintOrientation,
-    ) {
-        let _ = (hugging_priority, orientation);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSStackView.addView(_:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addView(_:in:)"))]
-    pub fn add_view(&self, view: &NsView, gravity: NsStackViewGravity) {
-        let _ = (view, gravity);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSStackView.insertView(_:at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertView(_:at:in:)"))]
-    pub fn insert_view(&self, view: &NsView, index: isize, gravity: NsStackViewGravity) {
-        let _ = (view, index, gravity);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSStackView.removeView(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeView(_:)"))]
-    pub fn remove_view(&self, view: &NsView) {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSStackView.views(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "views(in:)"))]
-    pub fn views_in(&self, gravity: NsStackViewGravity) -> Vec<NsView> {
-        let _ = gravity;
-        match self.absent {}
-    }
-}
-
-impl NsStackView {
-    /// `AppKit.NSStackView.setViews(_:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setViews(_:in:)"))]
-    pub fn set_views(&self, views: &[&NsView], gravity: NsStackViewGravity) {
-        let _ = (views, gravity);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSStackView.views`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "views"))]
-    pub fn views(&self) -> Vec<NsView> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSStackView.useDefaultSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "useDefaultSpacing"))]
-    pub fn use_default_spacing(main: MainThread) -> f64 {
-        main.never()
-    }
-
-    /// `AppKit.NSStackView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsStackView {
-        let _ = frame_rect;
-        main.never()
-    }
-
-    /// `AppKit.NSStackView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsStackView> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSStackView.init()`.
+    /// `AppKit.NSPressureConfiguration.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsStackView {
-        main.never()
+    pub fn new(platform: Platform) -> NsPressureConfiguration {
+        platform.never()
     }
 }
 
-/// `AppKit.NSStackView.Distribution`.
+/// `AppKit.NSPreviewRepresentingActivityItem`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSStackView.Distribution")
+    rydshift_tool::apple(class = "AppKit.NSPreviewRepresentingActivityItem")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsStackViewDistribution {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "gravityAreas"))]
-    GravityAreas,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fill"))]
-    Fill,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fillEqually"))]
-    FillEqually,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fillProportionally"))]
-    FillProportionally,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "equalSpacing"))]
-    EqualSpacing,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "equalCentering"))]
-    EqualCentering,
-}
-
-/// `AppKit.NSStackView.Gravity`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSStackView.Gravity"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsStackViewGravity {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "top"))]
-    Top,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "center"))]
-    Center,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottom"))]
-    Bottom,
-}
-
-/// `AppKit.NSStackView.VisibilityPriority`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSStackView.VisibilityPriority")
-)]
-pub struct NsStackViewVisibilityPriority {
+pub struct NsPreviewRepresentingActivityItem {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsStackViewVisibilityPriority {
+impl Clone for NsPreviewRepresentingActivityItem {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsStackViewVisibilityPriority {
-    /// `AppKit.NSStackView.VisibilityPriority.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
-    pub fn new(main: MainThread, raw_value: f32) -> NsStackViewVisibilityPriority {
-        let _ = raw_value;
-        main.never()
+impl NsPreviewRepresentingActivityItem {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `AppKit.NSStackView.VisibilityPriority.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: f32) -> NsStackViewVisibilityPriority {
-        let _ = raw_value;
-        main.never()
+    /// The value, where `object` is a `AppKit.NSPreviewRepresentingActivityItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsPreviewRepresentingActivityItem> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSStackView.VisibilityPriority.mustHold`.
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsPreviewRepresentingActivityItem) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsPreviewRepresentingActivityItem {
+    /// `AppKit.NSPreviewRepresentingActivityItem.init(item:title:image:icon:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(item:title:image:icon:)"))]
+    pub fn with_item_title_image_icon(
+        platform: Platform,
+        item: &NsObject,
+        title: Option<&str>,
+        image: Option<&NsImage>,
+        icon: Option<&NsImage>,
+    ) -> NsPreviewRepresentingActivityItem {
+        let _ = (item, title, image, icon);
+        platform.never()
+    }
+
+    /// `AppKit.NSPreviewRepresentingActivityItem.init(item:title:imageProvider:iconProvider:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "mustHold", main_actor)
+        rydshift_tool::apple(init = "init(item:title:imageProvider:iconProvider:)")
     )]
-    pub fn must_hold(main: MainThread) -> NsStackViewVisibilityPriority {
-        main.never()
+    pub fn with_item_title_image_provider_icon_provider(
+        platform: Platform,
+        item: &NsObject,
+        title: Option<&str>,
+        image_provider: Option<&NsItemProvider>,
+        icon_provider: Option<&NsItemProvider>,
+    ) -> NsPreviewRepresentingActivityItem {
+        let _ = (item, title, image_provider, icon_provider);
+        platform.never()
     }
 
-    /// `AppKit.NSStackView.VisibilityPriority.detachOnlyIfNecessary`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "detachOnlyIfNecessary", main_actor)
-    )]
-    pub fn detach_only_if_necessary(main: MainThread) -> NsStackViewVisibilityPriority {
-        main.never()
+    /// `AppKit.NSPreviewRepresentingActivityItem.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSStackView.VisibilityPriority.notVisible`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "notVisible", main_actor)
-    )]
-    pub fn not_visible(main: MainThread) -> NsStackViewVisibilityPriority {
-        main.never()
+    /// `AppKit.NSPreviewRepresentingActivityItem.imageProvider`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageProvider"))]
+    pub fn image_provider(&self) -> Option<NsItemProvider> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPreviewRepresentingActivityItem.iconProvider`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "iconProvider"))]
+    pub fn icon_provider(&self) -> Option<NsItemProvider> {
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSPrintInfo`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSPrintInfo"))]
+pub struct NsPrintInfo {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsPrintInfo {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsPrintInfo {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSPrintInfo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsPrintInfo> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsPrintInfo) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsPrintInfo {
+    /// `AppKit.NSPrintInfo.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(platform: Platform) -> NsPrintInfo {
+        platform.never()
+    }
+
+    /// Sets `AppKit.NSPrintInfo.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared", set))]
+    pub fn set_shared(platform: Platform, value: &NsPrintInfo) {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> NsPrintInfo {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsPrintInfo {
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.dictionary()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dictionary()"))]
+    pub fn dictionary(&self) -> NsMutableDictionary {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintInfo.paperName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paperName"))]
+    pub fn paper_name(&self) -> Option<NsPrinterPaperName> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPrintInfo.paperName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paperName", set))]
+    pub fn set_paper_name(&self, value: Option<&NsPrinterPaperName>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintInfo.paperSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paperSize"))]
+    pub fn paper_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPrintInfo.paperSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paperSize", set))]
+    pub fn set_paper_size(&self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintInfo.orientation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation"))]
+    pub fn orientation(&self) -> NsPrintInfoPaperOrientation {
+        match self.absent {}
     }
 }

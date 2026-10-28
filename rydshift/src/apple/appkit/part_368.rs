@@ -3,193 +3,230 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTreeController {
-    /// `AppKit.NSTreeController.removeSelectionIndexPaths(_:)`.
+impl NsStackView {
+    /// `AppKit.NSStackView.setVisibilityPriority(_:for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "removeSelectionIndexPaths(_:)")
+        rydshift_tool::apple(method = "setVisibilityPriority(_:for:)")
     )]
-    pub fn remove_selection_index_paths(&self, index_paths: &[&IndexPath]) -> bool {
-        let _ = index_paths;
+    pub fn set_visibility_priority(&self, priority: &NsStackViewVisibilityPriority, view: &NsView) {
+        let _ = (priority, view);
         match self.absent {}
     }
 
-    /// `AppKit.NSTreeController.selectedNodes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedNodes"))]
-    pub fn selected_nodes(&self) -> Vec<NsTreeNode> {
+    /// `AppKit.NSStackView.visibilityPriority(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "visibilityPriority(for:)"))]
+    pub fn visibility_priority(&self, view: &NsView) -> NsStackViewVisibilityPriority {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `AppKit.NSTreeController.childrenKeyPath(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "childrenKeyPath(for:)"))]
-    pub fn children_key_path_for(&self, node: &NsTreeNode) -> Option<String> {
-        let _ = node;
+    /// `AppKit.NSStackView.clippingResistancePriority(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "clippingResistancePriority(for:)")
+    )]
+    pub fn clipping_resistance_priority(
+        &self,
+        orientation: NsLayoutConstraintOrientation,
+    ) -> NsLayoutConstraintPriority {
+        let _ = orientation;
         match self.absent {}
     }
 
-    /// `AppKit.NSTreeController.countKeyPath(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "countKeyPath(for:)"))]
-    pub fn count_key_path_for(&self, node: &NsTreeNode) -> Option<String> {
-        let _ = node;
+    /// `AppKit.NSStackView.setClippingResistancePriority(_:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setClippingResistancePriority(_:for:)")
+    )]
+    pub fn set_clipping_resistance_priority(
+        &self,
+        clipping_resistance_priority: &NsLayoutConstraintPriority,
+        orientation: NsLayoutConstraintOrientation,
+    ) {
+        let _ = (clipping_resistance_priority, orientation);
         match self.absent {}
     }
 
-    /// `AppKit.NSTreeController.leafKeyPath(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "leafKeyPath(for:)"))]
-    pub fn leaf_key_path_for(&self, node: &NsTreeNode) -> Option<String> {
-        let _ = node;
+    /// `AppKit.NSStackView.huggingPriority(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "huggingPriority(for:)"))]
+    pub fn hugging_priority(
+        &self,
+        orientation: NsLayoutConstraintOrientation,
+    ) -> NsLayoutConstraintPriority {
+        let _ = orientation;
         match self.absent {}
     }
 
-    /// `AppKit.NSTreeController.init(content:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(content:)"))]
-    pub fn with_content(platform: Platform, content: Option<&NsObject>) -> NsTreeController {
-        let _ = content;
-        platform.never()
+    /// `AppKit.NSStackView.setHuggingPriority(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setHuggingPriority(_:for:)"))]
+    pub fn set_hugging_priority(
+        &self,
+        hugging_priority: &NsLayoutConstraintPriority,
+        orientation: NsLayoutConstraintOrientation,
+    ) {
+        let _ = (hugging_priority, orientation);
+        match self.absent {}
     }
 
-    /// `AppKit.NSTreeController.init(coder:)`.
+    /// `AppKit.NSStackView.addView(_:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addView(_:in:)"))]
+    pub fn add_view(&self, view: &NsView, gravity: NsStackViewGravity) {
+        let _ = (view, gravity);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.insertView(_:at:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertView(_:at:in:)"))]
+    pub fn insert_view(&self, view: &NsView, index: isize, gravity: NsStackViewGravity) {
+        let _ = (view, index, gravity);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.removeView(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeView(_:)"))]
+    pub fn remove_view(&self, view: &NsView) {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.views(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "views(in:)"))]
+    pub fn views_in(&self, gravity: NsStackViewGravity) -> Vec<NsView> {
+        let _ = gravity;
+        match self.absent {}
+    }
+}
+
+impl NsStackView {
+    /// `AppKit.NSStackView.setViews(_:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setViews(_:in:)"))]
+    pub fn set_views(&self, views: &[&NsView], gravity: NsStackViewGravity) {
+        let _ = (views, gravity);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.views`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "views"))]
+    pub fn views(&self) -> Vec<NsView> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.useDefaultSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "useDefaultSpacing"))]
+    pub fn use_default_spacing(main: MainThread) -> f64 {
+        main.never()
+    }
+
+    /// `AppKit.NSStackView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsStackView {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSStackView.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTreeController> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsStackView> {
         let _ = coder;
-        platform.never()
+        main.never()
     }
 
-    /// `AppKit.NSTreeController.init()`.
+    /// `AppKit.NSStackView.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTreeController {
-        platform.never()
+    pub fn new(main: MainThread) -> NsStackView {
+        main.never()
     }
 }
 
-/// `AppKit.NSTreeNode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTreeNode"))]
-pub struct NsTreeNode {
+/// `AppKit.NSStackView.Distribution`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "AppKit.NSStackView.Distribution")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsStackViewDistribution {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "gravityAreas"))]
+    GravityAreas,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fill"))]
+    Fill,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fillEqually"))]
+    FillEqually,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "fillProportionally"))]
+    FillProportionally,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "equalSpacing"))]
+    EqualSpacing,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "equalCentering"))]
+    EqualCentering,
+}
+
+/// `AppKit.NSStackView.Gravity`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSStackView.Gravity"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsStackViewGravity {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "top"))]
+    Top,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "center"))]
+    Center,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottom"))]
+    Bottom,
+}
+
+/// `AppKit.NSStackView.VisibilityPriority`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSStackView.VisibilityPriority")
+)]
+pub struct NsStackViewVisibilityPriority {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsTreeNode {
+impl Clone for NsStackViewVisibilityPriority {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsTreeNode {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+impl NsStackViewVisibilityPriority {
+    /// `AppKit.NSStackView.VisibilityPriority.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
+    pub fn new(main: MainThread, raw_value: f32) -> NsStackViewVisibilityPriority {
+        let _ = raw_value;
+        main.never()
     }
 
-    /// The value, where `object` is a `AppKit.NSTreeNode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTreeNode> {
-        let _ = object;
-        None
+    /// `AppKit.NSStackView.VisibilityPriority.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(main: MainThread, raw_value: f32) -> NsStackViewVisibilityPriority {
+        let _ = raw_value;
+        main.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTreeNode) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsTreeNode {
-    /// `AppKit.NSTreeNode.init(representedObject:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(representedObject:)"))]
-    pub fn with_represented_object(
-        platform: Platform,
-        model_object: Option<&NsObject>,
-    ) -> NsTreeNode {
-        let _ = model_object;
-        platform.never()
+    /// `AppKit.NSStackView.VisibilityPriority.mustHold`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "mustHold", main_actor)
+    )]
+    pub fn must_hold(main: MainThread) -> NsStackViewVisibilityPriority {
+        main.never()
     }
 
-    /// `AppKit.NSTreeNode.indexPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexPath"))]
-    pub fn index_path(&self) -> IndexPath {
-        match self.absent {}
+    /// `AppKit.NSStackView.VisibilityPriority.detachOnlyIfNecessary`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "detachOnlyIfNecessary", main_actor)
+    )]
+    pub fn detach_only_if_necessary(main: MainThread) -> NsStackViewVisibilityPriority {
+        main.never()
     }
 
-    /// `AppKit.NSTreeNode.isLeaf`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLeaf"))]
-    pub fn is_leaf(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTreeNode.children`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "children"))]
-    pub fn children(&self) -> Option<Vec<NsTreeNode>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTreeNode.mutableChildren`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mutableChildren"))]
-    pub fn mutable_children(&self) -> NsMutableArray {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTreeNode.descendant(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "descendant(at:)"))]
-    pub fn descendant(&self, index_path: &IndexPath) -> Option<NsTreeNode> {
-        let _ = index_path;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTreeNode.parent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parent"))]
-    pub fn parent(&self) -> Option<NsTreeNode> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTreeNode.sort(with:recursively:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sort(with:recursively:)"))]
-    pub fn sort(&self, sort_descriptors: &[&NsSortDescriptor], recursively: bool) {
-        let _ = (sort_descriptors, recursively);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTreeNode.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTreeNode {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSTypesetter`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTypesetter"))]
-pub struct NsTypesetter {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTypesetter {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsTypesetter {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSTypesetter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTypesetter> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTypesetter) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `AppKit.NSStackView.VisibilityPriority.notVisible`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "notVisible", main_actor)
+    )]
+    pub fn not_visible(main: MainThread) -> NsStackViewVisibilityPriority {
+        main.never()
     }
 }

@@ -3,245 +3,206 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsObject {
-    /// `ObjectiveC.NSObject.mutableOrderedSetValue(forKeyPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "mutableOrderedSetValue(forKeyPath:)")
-    )]
-    pub fn mutable_ordered_set_value_for_key_path(&self, key_path: &str) -> NsMutableOrderedSet {
-        let _ = key_path;
+impl NsNumber {
+    /// `Foundation.NSNumber.init(integerLiteral:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(integerLiteral:)"))]
+    pub fn with_integer_literal(platform: Platform, value: isize) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(floatLiteral:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(floatLiteral:)"))]
+    pub fn with_float_literal(platform: Platform, value: f64) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(booleanLiteral:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(booleanLiteral:)"))]
+    pub fn with_boolean_literal(platform: Platform, value: bool) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsNumber> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_u8(platform: Platform, value: u8) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_i16(platform: Platform, value: i16) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_u16(platform: Platform, value: u16) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_i32(platform: Platform, value: i32) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_u32(platform: Platform, value: u32) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_i64(platform: Platform, value: i64) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+}
+
+impl NsNumber {
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_u64(platform: Platform, value: u64) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_f32(platform: Platform, value: f32) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_f64(platform: Platform, value: f64) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_bool(platform: Platform, value: bool) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_isize(platform: Platform, value: isize) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.uint8Value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uint8Value"))]
+    pub fn uint8_value(&self) -> u8 {
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.mutableSetValue(forKeyPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "mutableSetValue(forKeyPath:)")
-    )]
-    pub fn mutable_set_value_for_key_path(&self, key_path: &str) -> NsMutableSet {
-        let _ = key_path;
+    /// `Foundation.NSNumber.int16Value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "int16Value"))]
+    pub fn int16_value(&self) -> i16 {
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.setValue(_:forUndefinedKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setValue(_:forUndefinedKey:)")
-    )]
-    pub fn set_value_for_undefined_key(&self, value: Option<&NsObject>, key: &str) {
-        let _ = (value, key);
+    /// `Foundation.NSNumber.uint16Value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uint16Value"))]
+    pub fn uint16_value(&self) -> u16 {
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.setNilValueForKey(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNilValueForKey(_:)"))]
-    pub fn set_nil_value_for_key(&self, key: &str) {
-        let _ = key;
+    /// `Foundation.NSNumber.int32Value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "int32Value"))]
+    pub fn int32_value(&self) -> i32 {
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.isEqual(to:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "isEqual(to:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn is_equal(&self, object: Option<&NsObject>) -> bool {
-        let _ = object;
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.isLessThanOrEqual(to:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "isLessThanOrEqual(to:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn is_less_than_or_equal(&self, object: Option<&NsObject>) -> bool {
-        let _ = object;
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.isLessThan(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "isLessThan(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn is_less_than(&self, object: Option<&NsObject>) -> bool {
-        let _ = object;
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.isGreaterThanOrEqual(to:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "isGreaterThanOrEqual(to:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn is_greater_than_or_equal(&self, object: Option<&NsObject>) -> bool {
-        let _ = object;
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.isGreaterThan(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "isGreaterThan(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn is_greater_than(&self, object: Option<&NsObject>) -> bool {
-        let _ = object;
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.isNotEqual(to:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "isNotEqual(to:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn is_not_equal(&self, object: Option<&NsObject>) -> bool {
-        let _ = object;
+    /// `Foundation.NSNumber.uint32Value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uint32Value"))]
+    pub fn uint32_value(&self) -> u32 {
         match self.absent {}
     }
 }
 
-impl NsObject {
-    /// `ObjectiveC.NSObject.doesContain(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "doesContain(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn does_contain(&self, object: &NsObject) -> bool {
-        let _ = object;
+impl NsNumber {
+    /// `Foundation.NSNumber.int64Value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "int64Value"))]
+    pub fn int64_value(&self) -> i64 {
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.isLike(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "isLike(_:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn is_like(&self, object: &str) -> bool {
-        let _ = object;
+    /// `Foundation.NSNumber.uint64Value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uint64Value"))]
+    pub fn uint64_value(&self) -> u64 {
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.isCaseInsensitiveLike(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "isCaseInsensitiveLike(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn is_case_insensitive_like(&self, object: &str) -> bool {
-        let _ = object;
+    /// `Foundation.NSNumber.floatValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue"))]
+    pub fn float_value(&self) -> f32 {
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.scriptingIsEqual(to:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "scriptingIsEqual(to:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn scripting_is_equal(&self, object: &NsObject) -> bool {
-        let _ = object;
+    /// `Foundation.NSNumber.doubleValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue"))]
+    pub fn double_value(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.scriptingIsLessThanOrEqual(to:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "scriptingIsLessThanOrEqual(to:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn scripting_is_less_than_or_equal(&self, object: &NsObject) -> bool {
-        let _ = object;
+    /// `Foundation.NSNumber.boolValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boolValue"))]
+    pub fn bool_value(&self) -> bool {
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.scriptingIsLessThan(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "scriptingIsLessThan(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn scripting_is_less_than(&self, object: &NsObject) -> bool {
-        let _ = object;
+    /// `Foundation.NSNumber.intValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue"))]
+    pub fn int_value(&self) -> isize {
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.scriptingIsGreaterThanOrEqual(to:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "scriptingIsGreaterThanOrEqual(to:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn scripting_is_greater_than_or_equal(&self, object: &NsObject) -> bool {
-        let _ = object;
+    /// `Foundation.NSNumber.stringValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stringValue"))]
+    pub fn string_value(&self) -> String {
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.scriptingIsGreaterThan(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "scriptingIsGreaterThan(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn scripting_is_greater_than(&self, object: &NsObject) -> bool {
-        let _ = object;
+    /// `Foundation.NSNumber.compare(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:)"))]
+    pub fn compare(&self, other_number: &NsNumber) -> ComparisonResult {
+        let _ = other_number;
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.scriptingBegins(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "scriptingBegins(with:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn scripting_begins(&self, object: &NsObject) -> bool {
-        let _ = object;
+    /// `Foundation.NSNumber.isEqual(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
+    pub fn is_equal(&self, number: &NsNumber) -> bool {
+        let _ = number;
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.scriptingEnds(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "scriptingEnds(with:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn scripting_ends(&self, object: &NsObject) -> bool {
-        let _ = object;
+    /// `Foundation.NSNumber.description(withLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "description(withLocale:)"))]
+    pub fn description(&self, locale: Option<&NsObject>) -> String {
+        let _ = locale;
         match self.absent {}
     }
 }

@@ -3,206 +3,216 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAccessibilitySearchKey {
-    /// `AppKit.NSAccessibilitySearchKey.plainTextSearchKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "plainTextSearchKey", available = "macOS 26.0")
-    )]
-    pub fn plain_text_search_key(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAccessibilitySearchKey {
-        let _ = since;
+impl NsAccessibilityNotification {
+    /// `AppKit.NSAccessibility.Notification.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsAccessibilityNotification {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `AppKit.NSAccessibilitySearchKey.radioGroupSearchKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "radioGroupSearchKey", available = "macOS 26.0")
-    )]
-    pub fn radio_group_search_key(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAccessibilitySearchKey {
-        let _ = since;
+    /// `AppKit.NSAccessibility.Notification.mainWindowChanged`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mainWindowChanged"))]
+    pub fn main_window_changed(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibilitySearchKey.sameTypeSearchKey`.
+    /// `AppKit.NSAccessibility.Notification.focusedWindowChanged`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "sameTypeSearchKey", available = "macOS 26.0")
+        rydshift_tool::apple(static_property = "focusedWindowChanged")
     )]
-    pub fn same_type_search_key(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAccessibilitySearchKey {
-        let _ = since;
+    pub fn focused_window_changed(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibilitySearchKey.staticTextSearchKey`.
+    /// `AppKit.NSAccessibility.Notification.focusedUIElementChanged`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "staticTextSearchKey", available = "macOS 26.0")
+        rydshift_tool::apple(static_property = "focusedUIElementChanged")
     )]
-    pub fn static_text_search_key(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAccessibilitySearchKey {
-        let _ = since;
+    pub fn focused_ui_element_changed(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibilitySearchKey.styleChangeSearchKey`.
+    /// `AppKit.NSAccessibility.Notification.applicationActivated`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "styleChangeSearchKey", available = "macOS 26.0")
+        rydshift_tool::apple(static_property = "applicationActivated")
     )]
-    pub fn style_change_search_key(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAccessibilitySearchKey {
-        let _ = since;
+    pub fn application_activated(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibilitySearchKey.tableSameLevelSearchKey`.
+    /// `AppKit.NSAccessibility.Notification.applicationDeactivated`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "tableSameLevelSearchKey",
-            available = "macOS 26.0"
-        )
+        rydshift_tool::apple(static_property = "applicationDeactivated")
     )]
-    pub fn table_same_level_search_key(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAccessibilitySearchKey {
-        let _ = since;
+    pub fn application_deactivated(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibilitySearchKey.tableSearchKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "tableSearchKey", available = "macOS 26.0")
-    )]
-    pub fn table_search_key(platform: Platform, since: SinceMacos26_0) -> NsAccessibilitySearchKey {
-        let _ = since;
+    /// `AppKit.NSAccessibility.Notification.applicationHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "applicationHidden"))]
+    pub fn application_hidden(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibilitySearchKey.textFieldSearchKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textFieldSearchKey", available = "macOS 26.0")
-    )]
-    pub fn text_field_search_key(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAccessibilitySearchKey {
-        let _ = since;
+    /// `AppKit.NSAccessibility.Notification.applicationShown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "applicationShown"))]
+    pub fn application_shown(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibilitySearchKey.textStateChangeTypeKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textStateChangeTypeKey", available = "macOS 26.0")
-    )]
-    pub fn text_state_change_type_key(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAccessibilitySearchKey {
-        let _ = since;
+    /// `AppKit.NSAccessibility.Notification.windowCreated`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "windowCreated"))]
+    pub fn window_created(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibilitySearchKey.textStateSyncKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textStateSyncKey", available = "macOS 26.0")
-    )]
-    pub fn text_state_sync_key(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAccessibilitySearchKey {
-        let _ = since;
+    /// `AppKit.NSAccessibility.Notification.windowMoved`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "windowMoved"))]
+    pub fn window_moved(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 }
 
-impl NsAccessibilitySearchKey {
-    /// `AppKit.NSAccessibilitySearchKey.underlineSearchKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "underlineSearchKey", available = "macOS 26.0")
-    )]
-    pub fn underline_search_key(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAccessibilitySearchKey {
-        let _ = since;
+impl NsAccessibilityNotification {
+    /// `AppKit.NSAccessibility.Notification.windowResized`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "windowResized"))]
+    pub fn window_resized(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibilitySearchKey.unvisitedLinkSearchKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "unvisitedLinkSearchKey", available = "macOS 26.0")
-    )]
-    pub fn unvisited_link_search_key(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAccessibilitySearchKey {
-        let _ = since;
+    /// `AppKit.NSAccessibility.Notification.windowMiniaturized`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "windowMiniaturized"))]
+    pub fn window_miniaturized(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 
-    /// `AppKit.NSAccessibilitySearchKey.visitedLinkSearchKey`.
+    /// `AppKit.NSAccessibility.Notification.windowDeminiaturized`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "visitedLinkSearchKey", available = "macOS 26.0")
+        rydshift_tool::apple(static_property = "windowDeminiaturized")
     )]
-    pub fn visited_link_search_key(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsAccessibilitySearchKey {
-        let _ = since;
+    pub fn window_deminiaturized(platform: Platform) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.drawerCreated`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "drawerCreated"))]
+    pub fn drawer_created(platform: Platform) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.sheetCreated`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sheetCreated"))]
+    pub fn sheet_created(platform: Platform) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.uiElementDestroyed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uiElementDestroyed"))]
+    pub fn ui_element_destroyed(platform: Platform) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.valueChanged`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "valueChanged"))]
+    pub fn value_changed(platform: Platform) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.titleChanged`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "titleChanged"))]
+    pub fn title_changed(platform: Platform) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.resized`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "resized"))]
+    pub fn resized(platform: Platform) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.moved`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "moved"))]
+    pub fn moved(platform: Platform) -> NsAccessibilityNotification {
         platform.never()
     }
 }
 
-/// `AppKit.NSAccessibilitySortDirection`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSAccessibilitySortDirection")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsAccessibilitySortDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unknown"))]
-    Unknown,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "ascending"))]
-    Ascending,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "descending"))]
-    Descending,
-}
+impl NsAccessibilityNotification {
+    /// `AppKit.NSAccessibility.Notification.created`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "created"))]
+    pub fn created(platform: Platform) -> NsAccessibilityNotification {
+        platform.never()
+    }
 
-/// `AppKit.NSAccessibility.SortDirectionValue`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSAccessibility.SortDirectionValue")
-)]
-pub struct NsAccessibilitySortDirectionValue {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSAccessibility.Notification.layoutChanged`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "layoutChanged"))]
+    pub fn layout_changed(platform: Platform) -> NsAccessibilityNotification {
+        platform.never()
+    }
 
-impl Clone for NsAccessibilitySortDirectionValue {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+    /// `AppKit.NSAccessibility.Notification.helpTagCreated`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "helpTagCreated"))]
+    pub fn help_tag_created(platform: Platform) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.selectedTextChanged`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectedTextChanged")
+    )]
+    pub fn selected_text_changed(platform: Platform) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.rowCountChanged`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rowCountChanged"))]
+    pub fn row_count_changed(platform: Platform) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.selectedChildrenChanged`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectedChildrenChanged")
+    )]
+    pub fn selected_children_changed(platform: Platform) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.selectedRowsChanged`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectedRowsChanged")
+    )]
+    pub fn selected_rows_changed(platform: Platform) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.selectedColumnsChanged`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectedColumnsChanged")
+    )]
+    pub fn selected_columns_changed(platform: Platform) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.rowExpanded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rowExpanded"))]
+    pub fn row_expanded(platform: Platform) -> NsAccessibilityNotification {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Notification.rowCollapsed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rowCollapsed"))]
+    pub fn row_collapsed(platform: Platform) -> NsAccessibilityNotification {
+        platform.never()
     }
 }

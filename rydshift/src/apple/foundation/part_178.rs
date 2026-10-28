@@ -3,200 +3,194 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsNotificationName {
-    /// `Foundation.NSNotification.Name.NSSystemClockDidChange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "NSSystemClockDidChange")
-    )]
-    pub fn ns_system_clock_did_change(platform: Platform) -> NsNotificationName {
-        platform.never()
+impl NsMutableUrlRequest {
+    /// `Foundation.NSMutableURLRequest.attribution`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attribution"))]
+    pub fn attribution(&self) -> NsurlRequestAttribution {
+        match self.absent {}
     }
 
-    /// `Foundation.NSNotification.Name.NSFileHandleReadToEndOfFileCompletion`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "NSFileHandleReadToEndOfFileCompletion")
-    )]
-    pub fn ns_file_handle_read_to_end_of_file_completion(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// Sets `Foundation.NSMutableURLRequest.attribution`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attribution", set))]
+    pub fn set_attribution(&self, value: NsurlRequestAttribution) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.NSNotification.Name.NSFileHandleConnectionAccepted`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "NSFileHandleConnectionAccepted")
-    )]
-    pub fn ns_file_handle_connection_accepted(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// `Foundation.NSMutableURLRequest.requiresDNSSECValidation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresDNSSECValidation"))]
+    pub fn requires_dnssec_validation(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSNotification.Name.NSFileHandleDataAvailable`.
+    /// Sets `Foundation.NSMutableURLRequest.requiresDNSSECValidation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "NSFileHandleDataAvailable")
+        rydshift_tool::apple(property = "requiresDNSSECValidation", set)
     )]
-    pub fn ns_file_handle_data_available(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn set_requires_dnssec_validation(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.NSNotification.Name.NSProcessInfoPowerStateDidChange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "NSProcessInfoPowerStateDidChange")
-    )]
-    pub fn ns_process_info_power_state_did_change(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// `Foundation.NSMutableURLRequest.allowsPersistentDNS`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsPersistentDNS"))]
+    pub fn allows_persistent_dns(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSNotification.Name.NSBundleResourceRequestLowDiskSpace`.
+    /// Sets `Foundation.NSMutableURLRequest.allowsPersistentDNS`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsPersistentDNS", set))]
+    pub fn set_allows_persistent_dns(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.cookiePartitionIdentifier`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "NSBundleResourceRequestLowDiskSpace",
-            available = "iOS 18.0, macCatalyst 18.0"
+            property = "cookiePartitionIdentifier",
+            available = "macOS 15.2, iOS 18.2, macCatalyst 18.2"
         )
     )]
-    pub fn ns_bundle_resource_request_low_disk_space(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn cookie_partition_identifier(
+        &self,
+        since: SinceMacos15_2Ios18_2Catalyst18_2,
+    ) -> Option<String> {
+        let _ = since;
+        match self.absent {}
     }
 
-    /// `Foundation.NSNotification.Name.NSExtensionHostWillEnterForeground`.
+    /// Sets `Foundation.NSMutableURLRequest.cookiePartitionIdentifier`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "NSExtensionHostWillEnterForeground",
-            available = "iOS 18.0, macCatalyst 18.0"
+            property = "cookiePartitionIdentifier",
+            set,
+            available = "macOS 15.2, iOS 18.2, macCatalyst 18.2"
         )
     )]
-    pub fn ns_extension_host_will_enter_foreground(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn set_cookie_partition_identifier(
+        &self,
+        since: SinceMacos15_2Ios18_2Catalyst18_2,
+        value: Option<&str>,
+    ) {
+        let _ = (since, value);
+        match self.absent {}
     }
 
-    /// `Foundation.NSNotification.Name.NSExtensionHostDidEnterBackground`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "NSExtensionHostDidEnterBackground",
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn ns_extension_host_did_enter_background(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// `Foundation.NSMutableURLRequest.httpMethod`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpMethod"))]
+    pub fn http_method(&self) -> String {
+        match self.absent {}
     }
 
-    /// `Foundation.NSNotification.Name.NSExtensionHostWillResignActive`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "NSExtensionHostWillResignActive",
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn ns_extension_host_will_resign_active(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `Foundation.NSNotification.Name.NSExtensionHostDidBecomeActive`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "NSExtensionHostDidBecomeActive",
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn ns_extension_host_did_become_active(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-}
-
-/// `Foundation.NSNull`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSNull"))]
-pub struct NsNull {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsNull {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Sets `Foundation.NSMutableURLRequest.httpMethod`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpMethod", set))]
+    pub fn set_http_method(&self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsNull {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsMutableUrlRequest {
+    /// `Foundation.NSMutableURLRequest.setValue(_:forHTTPHeaderField:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setValue(_:forHTTPHeaderField:)")
+    )]
+    pub fn set_value(&self, value: Option<&str>, field: &str) {
+        let _ = (value, field);
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSNull`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsNull> {
-        let _ = object;
-        None
+    /// `Foundation.NSMutableURLRequest.addValue(_:forHTTPHeaderField:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addValue(_:forHTTPHeaderField:)")
+    )]
+    pub fn add_value(&self, value: &str, field: &str) {
+        let _ = (value, field);
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsNull) -> bool {
-        let _ = other;
+    /// `Foundation.NSMutableURLRequest.httpBody`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBody"))]
+    pub fn http_body(&self) -> Option<Vec<u8>> {
         match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.httpBody`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBody", set))]
+    pub fn set_http_body(&self, value: Option<&[u8]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.httpBodyStream`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBodyStream"))]
+    pub fn http_body_stream(&self) -> Option<InputStream> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.httpBodyStream`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBodyStream", set))]
+    pub fn set_http_body_stream(&self, value: Option<&InputStream>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.httpShouldHandleCookies`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpShouldHandleCookies"))]
+    pub fn http_should_handle_cookies(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.httpShouldHandleCookies`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "httpShouldHandleCookies", set)
+    )]
+    pub fn set_http_should_handle_cookies(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.init(url:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(url:)"))]
+    pub fn with_url(platform: Platform, url: &Url) -> NsMutableUrlRequest {
+        let _ = url;
+        platform.never()
+    }
+
+    /// `Foundation.NSMutableURLRequest.init(url:cachePolicy:timeoutInterval:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(url:cachePolicy:timeoutInterval:)")
+    )]
+    pub fn with_url_cache_policy_timeout_interval(
+        platform: Platform,
+        url: &Url,
+        cache_policy: NsurlRequestCachePolicy,
+        timeout_interval: f64,
+    ) -> NsMutableUrlRequest {
+        let _ = (url, cache_policy, timeout_interval);
+        platform.never()
     }
 }
 
-impl NsNull {
-    /// `Foundation.NSNull.init(coder:)`.
+impl NsMutableUrlRequest {
+    /// `Foundation.NSMutableURLRequest.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsNull> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsMutableUrlRequest> {
         let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.NSNull.init()`.
+    /// `Foundation.NSMutableURLRequest.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsNull {
+    pub fn new(platform: Platform) -> NsMutableUrlRequest {
         platform.never()
-    }
-}
-
-/// `Foundation.NSNumber`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSNumber"))]
-pub struct NsNumber {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsNumber {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsNumber {
-    /// The value as a `Foundation.NSValue`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_value(&self) -> NsValue {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.NSNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsNumber> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsNumber) -> bool {
-        let _ = other;
-        match self.absent {}
     }
 }

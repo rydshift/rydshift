@@ -3,191 +3,229 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiDynamicItemBehavior {
-    /// `UIKit.UIDynamicItemBehavior.elasticity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "elasticity"))]
-    pub fn elasticity(&self) -> f64 {
+impl UiDocument {
+    /// `UIKit.UIDocument.presentedItemOperationQueue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "presentedItemOperationQueue")
+    )]
+    pub fn presented_item_operation_queue(&self) -> OperationQueue {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDynamicItemBehavior.elasticity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "elasticity", set))]
-    pub fn set_elasticity(&self, value: f64) {
-        let _ = value;
+    /// `UIKit.UIDocument.presentedItemDidMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidMove(to:)"))]
+    pub fn presented_item_did_move(&self, new_url: &Url) {
+        let _ = new_url;
         match self.absent {}
     }
 
-    /// `UIKit.UIDynamicItemBehavior.friction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "friction"))]
-    pub fn friction(&self) -> f64 {
+    /// `UIKit.UIDocument.presentedItemDidChange()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidChange()"))]
+    pub fn presented_item_did_change(&self) {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDynamicItemBehavior.friction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "friction", set))]
-    pub fn set_friction(&self, value: f64) {
-        let _ = value;
+    /// `UIKit.UIDocument.presentedItemDidGain(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidGain(_:)"))]
+    pub fn presented_item_did_gain(&self, version: &NsFileVersion) {
+        let _ = version;
         match self.absent {}
     }
 
-    /// `UIKit.UIDynamicItemBehavior.density`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "density"))]
-    pub fn density(&self) -> f64 {
+    /// `UIKit.UIDocument.presentedItemDidLose(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidLose(_:)"))]
+    pub fn presented_item_did_lose(&self, version: &NsFileVersion) {
+        let _ = version;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDynamicItemBehavior.density`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "density", set))]
-    pub fn set_density(&self, value: f64) {
-        let _ = value;
+    /// `UIKit.UIDocument.presentedItemDidResolveConflict(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentedItemDidResolveConflict(_:)")
+    )]
+    pub fn presented_item_did_resolve_conflict(&self, version: &NsFileVersion) {
+        let _ = version;
         match self.absent {}
     }
 
-    /// `UIKit.UIDynamicItemBehavior.resistance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resistance"))]
-    pub fn resistance(&self) -> f64 {
+    /// `UIKit.UIDocument.presentedSubitemDidAppear(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentedSubitemDidAppear(at:)")
+    )]
+    pub fn presented_subitem_did_appear(&self, url: &Url) {
+        let _ = url;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDynamicItemBehavior.resistance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resistance", set))]
-    pub fn set_resistance(&self, value: f64) {
-        let _ = value;
+    /// `UIKit.UIDocument.presentedSubitem(at:didMoveTo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentedSubitem(at:didMoveTo:)")
+    )]
+    pub fn presented_subitem_at_did_move_to(&self, old_url: &Url, new_url: &Url) {
+        let _ = (old_url, new_url);
         match self.absent {}
     }
 
-    /// `UIKit.UIDynamicItemBehavior.angularResistance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "angularResistance"))]
-    pub fn angular_resistance(&self) -> f64 {
+    /// `UIKit.UIDocument.presentedSubitemDidChange(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentedSubitemDidChange(at:)")
+    )]
+    pub fn presented_subitem_did_change(&self, url: &Url) {
+        let _ = url;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDynamicItemBehavior.angularResistance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "angularResistance", set))]
-    pub fn set_angular_resistance(&self, value: f64) {
-        let _ = value;
+    /// `UIKit.UIDocument.presentedSubitem(at:didGain:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentedSubitem(at:didGain:)")
+    )]
+    pub fn presented_subitem_at_did_gain(&self, url: &Url, version: &NsFileVersion) {
+        let _ = (url, version);
         match self.absent {}
     }
 }
 
-impl UiDynamicItemBehavior {
-    /// `UIKit.UIDynamicItemBehavior.charge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "charge"))]
-    pub fn charge(&self) -> f64 {
+impl UiDocument {
+    /// `UIKit.UIDocument.presentedSubitem(at:didLose:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentedSubitem(at:didLose:)")
+    )]
+    pub fn presented_subitem_at_did_lose(&self, url: &Url, version: &NsFileVersion) {
+        let _ = (url, version);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIDynamicItemBehavior.charge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "charge", set))]
-    pub fn set_charge(&self, value: f64) {
-        let _ = value;
+    /// `UIKit.UIDocument.presentedSubitem(at:didResolve:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "presentedSubitem(at:didResolve:)")
+    )]
+    pub fn presented_subitem_at_did_resolve(&self, url: &Url, version: &NsFileVersion) {
+        let _ = (url, version);
         match self.absent {}
-    }
-
-    /// `UIKit.UIDynamicItemBehavior.isAnchored`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAnchored"))]
-    pub fn is_anchored(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDynamicItemBehavior.isAnchored`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAnchored", set))]
-    pub fn set_is_anchored(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDynamicItemBehavior.allowsRotation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsRotation"))]
-    pub fn allows_rotation(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDynamicItemBehavior.allowsRotation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsRotation", set))]
-    pub fn set_allows_rotation(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDynamicItemBehavior.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiDynamicItemBehavior {
-        main.never()
     }
 }
 
-/// `UIKit.UIDynamicItemCollisionBoundsType`.
+/// `UIKit.UIDocumentBrowserAction`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIDynamicItemCollisionBoundsType")
+    rydshift_tool::apple(class = "UIKit.UIDocumentBrowserAction")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiDynamicItemCollisionBoundsType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "rectangle"))]
-    Rectangle,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "ellipse"))]
-    Ellipse,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "path"))]
-    Path,
-}
-
-/// `UIKit.UIDynamicItemGroup`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIDynamicItemGroup", main_actor)
-)]
-pub struct UiDynamicItemGroup {
+pub struct UiDocumentBrowserAction {
     pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiDynamicItemGroup {
+impl Clone for UiDocumentBrowserAction {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiDynamicItemGroup {
+impl UiDocumentBrowserAction {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIDynamicItemGroup`.
+    /// The value, where `object` is a `UIKit.UIDocumentBrowserAction`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiDynamicItemGroup> {
+    pub fn downcast(object: &NsObject) -> Option<UiDocumentBrowserAction> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiDynamicItemGroup) -> bool {
+    pub fn identical(&self, other: &UiDocumentBrowserAction) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiDynamicItemGroup {
-    /// `UIKit.UIDynamicItemGroup.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiDynamicItemGroup {
-        main.never()
+impl UiDocumentBrowserAction {
+    /// `UIKit.UIDocumentBrowserAction.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentBrowserAction.localizedTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedTitle"))]
+    pub fn localized_title(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentBrowserAction.availability`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availability"))]
+    pub fn availability(&self) -> UiDocumentBrowserActionAvailability {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentBrowserAction.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentBrowserAction.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentBrowserAction.supportedContentTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportedContentTypes"))]
+    pub fn supported_content_types(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentBrowserAction.supportedContentTypes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "supportedContentTypes", set)
+    )]
+    pub fn set_supported_content_types(&self, value: &[&str]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentBrowserAction.supportsMultipleItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportsMultipleItems"))]
+    pub fn supports_multiple_items(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentBrowserAction.supportsMultipleItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "supportsMultipleItems", set)
+    )]
+    pub fn set_supports_multiple_items(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 }
 
-/// `UIKit.UIEdgeInsets`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UIEdgeInsets"))]
-pub struct UiEdgeInsets {
+/// `UIKit.UIDocumentBrowserAction.Availability`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIDocumentBrowserAction.Availability")
+)]
+pub struct UiDocumentBrowserActionAvailability {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiEdgeInsets {
+impl Clone for UiDocumentBrowserActionAvailability {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}

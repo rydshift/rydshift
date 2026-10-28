@@ -3,176 +3,181 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiUpdateLink {
-    /// Sets `UIKit.UIUpdateLink.wantsImmediatePresentation`.
+impl UiTextField {
+    /// `UIKit.UITextField.enablesReturnKeyAutomatically`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "wantsImmediatePresentation", set, available = "iOS 18.0")
+        rydshift_tool::apple(property = "enablesReturnKeyAutomatically")
     )]
-    pub fn set_wants_immediate_presentation(&self, value: bool) {
+    pub fn enables_return_key_automatically(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.enablesReturnKeyAutomatically`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "enablesReturnKeyAutomatically", set)
+    )]
+    pub fn set_enables_return_key_automatically(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.currentUpdateInfo()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "currentUpdateInfo()", available = "iOS 18.0")
-    )]
-    pub fn current_update_info(&self) -> Option<UiUpdateInfo> {
+    /// `UIKit.UITextField.isSecureTextEntry`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecureTextEntry"))]
+    pub fn is_secure_text_entry(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.addAction(handler:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "addAction(handler:)",
-            available = "iOS 18.0",
-            callback = "main"
-        )
-    )]
-    pub fn add_action_handler(&self, handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>) {
-        let _ = handler;
+    /// Sets `UIKit.UITextField.isSecureTextEntry`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecureTextEntry", set))]
+    pub fn set_is_secure_text_entry(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.init(windowScene:actionHandler:)`.
+    /// `UIKit.UITextField.textContentType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType"))]
+    pub fn text_content_type(&self) -> Option<UiTextContentType> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.textContentType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType", set))]
+    pub fn set_text_content_type(&self, value: Option<&UiTextContentType>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.passwordRules`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules"))]
+    pub fn password_rules(&self) -> Option<UiTextInputPasswordRules> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.passwordRules`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules", set))]
+    pub fn set_password_rules(&self, value: Option<&UiTextInputPasswordRules>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.writingToolsBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior"))]
+    pub fn writing_tools_behavior(&self) -> UiWritingToolsBehavior {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.writingToolsBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior", set))]
+    pub fn set_writing_tools_behavior(&self, value: UiWritingToolsBehavior) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiTextField {
+    /// `UIKit.UITextField.allowedWritingToolsResultOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowedWritingToolsResultOptions")
+    )]
+    pub fn allowed_writing_tools_result_options(&self) -> UiWritingToolsResultOptions {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.allowedWritingToolsResultOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowedWritingToolsResultOptions", set)
+    )]
+    pub fn set_allowed_writing_tools_result_options(&self, value: &UiWritingToolsResultOptions) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.allowsNumberPadPopover`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            init = "init(windowScene:actionHandler:)",
-            available = "iOS 18.0",
-            callback = "main"
+            property = "allowsNumberPadPopover",
+            available = "iOS 26.0, macCatalyst 26.0"
         )
     )]
-    pub fn with_window_scene_action_handler(
-        main: MainThread,
-        window_scene: &UiWindowScene,
-        handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>,
-    ) -> UiUpdateLink {
-        let _ = (window_scene, handler);
-        main.never()
+    pub fn allows_number_pad_popover(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
+        match self.absent {}
     }
 
-    /// `UIKit.UIUpdateLink.init(view:actionHandler:)`.
+    /// Sets `UIKit.UITextField.allowsNumberPadPopover`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            init = "init(view:actionHandler:)",
-            available = "iOS 18.0",
-            callback = "main"
+            property = "allowsNumberPadPopover",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
         )
     )]
-    pub fn with_view_action_handler(
-        main: MainThread,
-        view: &UiView,
-        handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>,
-    ) -> UiUpdateLink {
-        let _ = (view, handler);
-        main.never()
+    pub fn set_allows_number_pad_popover(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
+        let _ = (since, value);
+        match self.absent {}
     }
 }
 
-/// `UIKit.UIUserInterfaceActiveAppearance`.
+/// `UIKit.UITextField.BorderStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIUserInterfaceActiveAppearance")
+    rydshift_tool::apple(cases = "UIKit.UITextField.BorderStyle")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiUserInterfaceActiveAppearance {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unspecified"))]
-    Unspecified,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "inactive"))]
-    Inactive,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "active"))]
-    Active,
+pub enum UiTextFieldBorderStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "line"))]
+    Line,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bezel"))]
+    Bezel,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "roundedRect"))]
+    RoundedRect,
 }
 
-/// `UIKit.UIUserInterfaceIdiom`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIUserInterfaceIdiom"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiUserInterfaceIdiom {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unspecified"))]
-    Unspecified,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "phone"))]
-    Phone,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pad"))]
-    Pad,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "tv"))]
-    Tv,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "carPlay"))]
-    CarPlay,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "mac"))]
-    Mac,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "vision"))]
-    Vision,
-}
-
-/// `UIKit.UIUserInterfaceLayoutDirection`.
+/// `UIKit.UITextField.DidEndEditingReason`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIUserInterfaceLayoutDirection")
+    rydshift_tool::apple(cases = "UIKit.UITextField.DidEndEditingReason")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiUserInterfaceLayoutDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leftToRight"))]
-    LeftToRight,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "rightToLeft"))]
-    RightToLeft,
+pub enum UiTextFieldDidEndEditingReason {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "committed"))]
+    Committed,
 }
 
-/// `UIKit.UIUserInterfaceLevel`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIUserInterfaceLevel"))]
+/// `UIKit.UITextField.ViewMode`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UITextField.ViewMode"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiUserInterfaceLevel {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unspecified"))]
-    Unspecified,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "base"))]
-    Base,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "elevated"))]
-    Elevated,
+pub enum UiTextFieldViewMode {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "never"))]
+    Never,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "whileEditing"))]
+    WhileEditing,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unlessEditing"))]
+    UnlessEditing,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "always"))]
+    Always,
 }
 
-/// `UIKit.UIUserInterfaceSizeClass`.
+/// `UIKit.UITextFormattingCoordinator`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIUserInterfaceSizeClass")
+    rydshift_tool::apple(class = "UIKit.UITextFormattingCoordinator", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiUserInterfaceSizeClass {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unspecified"))]
-    Unspecified,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "compact"))]
-    Compact,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "regular"))]
-    Regular,
-}
-
-/// `UIKit.UIUserInterfaceStyle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIUserInterfaceStyle"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiUserInterfaceStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unspecified"))]
-    Unspecified,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "light"))]
-    Light,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "dark"))]
-    Dark,
-}
-
-/// `UIKit.UIVibrancyEffect`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIVibrancyEffect", main_actor)
-)]
-pub struct UiVibrancyEffect {
+pub struct UiTextFormattingCoordinator {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiVibrancyEffect {
+impl Clone for UiTextFormattingCoordinator {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -180,29 +185,23 @@ impl Clone for UiVibrancyEffect {
     }
 }
 
-impl UiVibrancyEffect {
-    /// The value as a `UIKit.UIVisualEffect`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_visual_effect(&self) -> UiVisualEffect {
-        match self.absent {}
-    }
-
+impl UiTextFormattingCoordinator {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIVibrancyEffect`.
+    /// The value, where `object` is a `UIKit.UITextFormattingCoordinator`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiVibrancyEffect> {
+    pub fn downcast(object: &NsObject) -> Option<UiTextFormattingCoordinator> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiVibrancyEffect) -> bool {
+    pub fn identical(&self, other: &UiTextFormattingCoordinator) -> bool {
         let _ = other;
         match self.absent {}
     }

@@ -155,6 +155,24 @@ impl NsLayoutManager {
         let _ = glyph_index;
         match self.absent {}
     }
+
+    /// `UIKit.NSLayoutManager.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+}
+
+impl NsLayoutManager {
+    /// `UIKit.NSLayoutManager.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
 }
 
 /// `UIKit.NSLayoutManager.ControlCharacterAction`.

@@ -141,6 +141,28 @@ impl NsAffineTransform {
         let _ = coder;
         platform.never()
     }
+
+    /// `Foundation.NSAffineTransform.encode(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "encode(with:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSAffineTransform.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "supportsSecureCoding",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
 }
 
 /// `Foundation.NSAffineTransformStruct`.

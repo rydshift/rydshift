@@ -3,103 +3,100 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiEdgeInsets {
-    /// `UIKit.UIEdgeInsets.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiEdgeInsets {
+impl UiDocumentBrowserActionAvailability {
+    /// `UIKit.UIDocumentBrowserAction.Availability.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: isize,
+    ) -> UiDocumentBrowserActionAvailability {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `UIKit.UIEdgeInsets.top`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "top"))]
-    pub fn top(&self) -> f64 {
-        match self.absent {}
+    /// `UIKit.UIDocumentBrowserAction.Availability.menu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "menu"))]
+    pub fn menu(platform: Platform) -> UiDocumentBrowserActionAvailability {
+        platform.never()
     }
 
-    /// Sets `UIKit.UIEdgeInsets.top`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "top", set))]
-    pub fn set_top(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIEdgeInsets.left`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "left"))]
-    pub fn left(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIEdgeInsets.left`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "left", set))]
-    pub fn set_left(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIEdgeInsets.bottom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottom"))]
-    pub fn bottom(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIEdgeInsets.bottom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottom", set))]
-    pub fn set_bottom(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIEdgeInsets.right`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "right"))]
-    pub fn right(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIEdgeInsets.right`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "right", set))]
-    pub fn set_right(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIEdgeInsets.zero`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zero"))]
-    pub fn zero(platform: Platform) -> UiEdgeInsets {
+    /// `UIKit.UIDocumentBrowserAction.Availability.navigationBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "navigationBar"))]
+    pub fn navigation_bar(platform: Platform) -> UiDocumentBrowserActionAvailability {
         platform.never()
     }
 }
 
-/// `UIKit.UIEditMenuArrowDirection`.
+/// `UIKit.UIDocumentBrowserError`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIEditMenuArrowDirection")
+    rydshift_tool::apple(structure = "UIKit.UIDocumentBrowserError")
+)]
+pub struct UiDocumentBrowserError {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiDocumentBrowserError {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiDocumentBrowserError {
+    /// `Foundation.UIDocumentBrowserError.errorCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "errorCode"))]
+    pub fn error_code(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentBrowserError.errorDomain`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "errorDomain"))]
+    pub fn error_domain(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UIDocumentBrowserError.generic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "generic"))]
+    pub fn generic(platform: Platform) -> UiDocumentBrowserErrorCode {
+        platform.never()
+    }
+
+    /// `UIKit.UIDocumentBrowserError.noLocationAvailable`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "noLocationAvailable")
+    )]
+    pub fn no_location_available(platform: Platform) -> UiDocumentBrowserErrorCode {
+        platform.never()
+    }
+}
+
+/// `UIKit.UIDocumentBrowserError.Code`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UIDocumentBrowserError.Code")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiEditMenuArrowDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "up"))]
-    Up,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "down"))]
-    Down,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "left"))]
-    Left,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "right"))]
-    Right,
+pub enum UiDocumentBrowserErrorCode {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "generic"))]
+    Generic,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "noLocationAvailable"))]
+    NoLocationAvailable,
 }
 
-/// `UIKit.UIEditMenuConfiguration`.
+/// `UIKit.UIDocumentBrowserTransitionController`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIEditMenuConfiguration", main_actor)
+    rydshift_tool::apple(class = "UIKit.UIDocumentBrowserTransitionController", main_actor)
 )]
-pub struct UiEditMenuConfiguration {
+pub struct UiDocumentBrowserTransitionController {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiEditMenuConfiguration {
+impl Clone for UiDocumentBrowserTransitionController {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -107,64 +104,75 @@ impl Clone for UiEditMenuConfiguration {
     }
 }
 
-impl UiEditMenuConfiguration {
+impl UiDocumentBrowserTransitionController {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIEditMenuConfiguration`.
+    /// The value, where `object` is a `UIKit.UIDocumentBrowserTransitionController`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiEditMenuConfiguration> {
+    pub fn downcast(object: &NsObject) -> Option<UiDocumentBrowserTransitionController> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiEditMenuConfiguration) -> bool {
+    pub fn identical(&self, other: &UiDocumentBrowserTransitionController) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiEditMenuConfiguration {
-    /// `UIKit.UIEditMenuConfiguration.sourcePoint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourcePoint"))]
-    pub fn source_point(&self) -> CgPoint {
+impl UiDocumentBrowserTransitionController {
+    /// `UIKit.UIDocumentBrowserTransitionController.loadingProgress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "loadingProgress"))]
+    pub fn loading_progress(&self) -> Option<Progress> {
         match self.absent {}
     }
 
-    /// `UIKit.UIEditMenuConfiguration.preferredArrowDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredArrowDirection"))]
-    pub fn preferred_arrow_direction(&self) -> UiEditMenuArrowDirection {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIEditMenuConfiguration.preferredArrowDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredArrowDirection", set)
-    )]
-    pub fn set_preferred_arrow_direction(&self, value: UiEditMenuArrowDirection) {
+    /// Sets `UIKit.UIDocumentBrowserTransitionController.loadingProgress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "loadingProgress", set))]
+    pub fn set_loading_progress(&self, value: Option<&Progress>) {
         let _ = value;
         match self.absent {}
     }
+
+    /// `UIKit.UIDocumentBrowserTransitionController.targetView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "targetView"))]
+    pub fn target_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIDocumentBrowserTransitionController.targetView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "targetView", set))]
+    pub fn set_target_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentBrowserTransitionController.animationEnded(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animationEnded(_:)"))]
+    pub fn animation_ended(&self, transition_completed: bool) {
+        let _ = transition_completed;
+        match self.absent {}
+    }
 }
 
-/// `UIKit.UIEditMenuInteraction`.
+/// `UIKit.UIDocumentBrowserViewController`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIEditMenuInteraction", main_actor)
+    rydshift_tool::apple(class = "UIKit.UIDocumentBrowserViewController", main_actor)
 )]
-pub struct UiEditMenuInteraction {
+pub struct UiDocumentBrowserViewController {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiEditMenuInteraction {
+impl Clone for UiDocumentBrowserViewController {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -172,62 +180,36 @@ impl Clone for UiEditMenuInteraction {
     }
 }
 
-impl UiEditMenuInteraction {
+impl UiDocumentBrowserViewController {
+    /// The value as a `UIKit.UIViewController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view_controller(&self) -> UiViewController {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIEditMenuInteraction`.
+    /// The value, where `object` is a `UIKit.UIDocumentBrowserViewController`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiEditMenuInteraction> {
+    pub fn downcast(object: &NsObject) -> Option<UiDocumentBrowserViewController> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiEditMenuInteraction) -> bool {
+    pub fn identical(&self, other: &UiDocumentBrowserViewController) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiEditMenuInteraction {
-    /// `UIKit.UIEditMenuInteraction.presentEditMenu(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentEditMenu(with:)"))]
-    pub fn present_edit_menu(&self, configuration: &UiEditMenuConfiguration) {
-        let _ = configuration;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIEditMenuInteraction.dismissMenu()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismissMenu()"))]
-    pub fn dismiss_menu(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIEditMenuInteraction.reloadVisibleMenu()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadVisibleMenu()"))]
-    pub fn reload_visible_menu(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIEditMenuInteraction.updateVisibleMenuPosition(animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "updateVisibleMenuPosition(animated:)")
-    )]
-    pub fn update_visible_menu_position(&self, animated: bool) {
-        let _ = animated;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIEditMenuInteraction.location(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(in:)"))]
-    pub fn location(&self, view: Option<&UiView>) -> CgPoint {
-        let _ = view;
         match self.absent {}
     }
 }

@@ -3,221 +3,194 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiView {
-    /// Sets `UIKit.UIView.directionalLayoutMargins`.
+impl UiTextFormattingViewControllerFormattingDescriptor {
+    /// `UIKit.UITextFormattingViewController.FormattingDescriptor.fonts`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "directionalLayoutMargins", set)
+        rydshift_tool::apple(property = "fonts", main_actor, available = "iOS 18.0")
     )]
-    pub fn set_directional_layout_margins(&self, value: &NsDirectionalEdgeInsets) {
+    pub fn fonts(&self, main: MainThread) -> Vec<UiFont> {
+        main.never()
+    }
+
+    /// Sets `UIKit.UITextFormattingViewController.FormattingDescriptor.fonts`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "fonts", set, main_actor, available = "iOS 18.0")
+    )]
+    pub fn set_fonts(&mut self, main: MainThread, value: &[&UiFont]) {
         let _ = value;
-        match self.absent {}
+        main.never()
     }
 
-    /// `UIKit.UIView.preservesSuperviewLayoutMargins`.
+    /// `UIKit.UITextFormattingViewController.FormattingDescriptor.textColors`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preservesSuperviewLayoutMargins")
+        rydshift_tool::apple(property = "textColors", main_actor, available = "iOS 18.0")
     )]
-    pub fn preserves_superview_layout_margins(&self) -> bool {
-        match self.absent {}
+    pub fn text_colors(&self, main: MainThread) -> Vec<UiColor> {
+        main.never()
     }
 
-    /// Sets `UIKit.UIView.preservesSuperviewLayoutMargins`.
+    /// Sets `UIKit.UITextFormattingViewController.FormattingDescriptor.textColors`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preservesSuperviewLayoutMargins", set)
+        rydshift_tool::apple(property = "textColors", set, main_actor, available = "iOS 18.0")
     )]
-    pub fn set_preserves_superview_layout_margins(&self, value: bool) {
+    pub fn set_text_colors(&mut self, main: MainThread, value: &[&UiColor]) {
         let _ = value;
-        match self.absent {}
+        main.never()
     }
 
-    /// `UIKit.UIView.insetsLayoutMarginsFromSafeArea`.
+    /// `UIKit.UITextFormattingViewController.FormattingDescriptor.lineHeight`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "insetsLayoutMarginsFromSafeArea")
+        rydshift_tool::apple(property = "lineHeight", main_actor, available = "iOS 18.0")
     )]
-    pub fn insets_layout_margins_from_safe_area(&self) -> bool {
-        match self.absent {}
+    pub fn line_height(&self, main: MainThread) -> Option<f64> {
+        main.never()
     }
 
-    /// Sets `UIKit.UIView.insetsLayoutMarginsFromSafeArea`.
+    /// Sets `UIKit.UITextFormattingViewController.FormattingDescriptor.lineHeight`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "insetsLayoutMarginsFromSafeArea", set)
+        rydshift_tool::apple(property = "lineHeight", set, main_actor, available = "iOS 18.0")
     )]
-    pub fn set_insets_layout_margins_from_safe_area(&self, value: bool) {
+    pub fn set_line_height(&mut self, main: MainThread, value: Option<f64>) {
         let _ = value;
-        match self.absent {}
+        main.never()
     }
 
-    /// `UIKit.UIView.layoutMarginsDidChange()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "layoutMarginsDidChange()"))]
-    pub fn layout_margins_did_change(&self) {
-        match self.absent {}
+    /// `UIKit.UITextFormattingViewController.FormattingDescriptor.underlinePresent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "underlinePresent", main_actor, available = "iOS 18.0")
+    )]
+    pub fn underline_present(&self, main: MainThread) -> bool {
+        main.never()
     }
 
-    /// `UIKit.UIView.safeAreaInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaInsets"))]
-    pub fn safe_area_insets(&self) -> UiEdgeInsets {
-        match self.absent {}
+    /// Sets `UIKit.UITextFormattingViewController.FormattingDescriptor.underlinePresent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "underlinePresent",
+            set,
+            main_actor,
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn set_underline_present(&mut self, main: MainThread, value: bool) {
+        let _ = value;
+        main.never()
     }
 
-    /// `UIKit.UIView.safeAreaInsetsDidChange()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "safeAreaInsetsDidChange()"))]
-    pub fn safe_area_insets_did_change(&self) {
-        match self.absent {}
+    /// `UIKit.UITextFormattingViewController.FormattingDescriptor.strikethroughPresent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "strikethroughPresent",
+            main_actor,
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn strikethrough_present(&self, main: MainThread) -> bool {
+        main.never()
     }
 
-    /// `UIKit.UIView.layoutMarginsGuide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutMarginsGuide"))]
-    pub fn layout_margins_guide(&self) -> UiLayoutGuide {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.readableContentGuide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "readableContentGuide"))]
-    pub fn readable_content_guide(&self) -> UiLayoutGuide {
-        match self.absent {}
+    /// Sets `UIKit.UITextFormattingViewController.FormattingDescriptor.strikethroughPresent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "strikethroughPresent",
+            set,
+            main_actor,
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn set_strikethrough_present(&mut self, main: MainThread, value: bool) {
+        let _ = value;
+        main.never()
     }
 }
 
-impl UiView {
-    /// `UIKit.UIView.safeAreaLayoutGuide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaLayoutGuide"))]
-    pub fn safe_area_layout_guide(&self) -> UiLayoutGuide {
-        match self.absent {}
+impl UiTextFormattingViewControllerFormattingDescriptor {
+    /// `UIKit.UITextFormattingViewController.FormattingDescriptor.formattingStyleKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "formattingStyleKey", main_actor, available = "iOS 18.0")
+    )]
+    pub fn formatting_style_key(&self, main: MainThread) -> Option<String> {
+        main.never()
     }
 
-    /// `UIKit.UIView.keyboardLayoutGuide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardLayoutGuide"))]
-    pub fn keyboard_layout_guide(&self) -> UiKeyboardLayoutGuide {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.draw(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(_:)"))]
-    pub fn draw(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.setNeedsDisplay()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsDisplay()"))]
-    pub fn set_needs_display(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.setNeedsDisplay(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsDisplay(_:)"))]
-    pub fn set_needs_display_cg_rect(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.clipsToBounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clipsToBounds"))]
-    pub fn clips_to_bounds(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.clipsToBounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clipsToBounds", set))]
-    pub fn set_clips_to_bounds(&self, value: bool) {
+    /// Sets `UIKit.UITextFormattingViewController.FormattingDescriptor.formattingStyleKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "formattingStyleKey",
+            set,
+            main_actor,
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn set_formatting_style_key(&mut self, main: MainThread, value: Option<&str>) {
         let _ = value;
-        match self.absent {}
+        main.never()
     }
 
-    /// `UIKit.UIView.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> Option<UiColor> {
-        match self.absent {}
+    /// `UIKit.UITextFormattingViewController.FormattingDescriptor.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", main_actor, available = "iOS 18.0")
+    )]
+    pub fn new(main: MainThread) -> UiTextFormattingViewControllerFormattingDescriptor {
+        main.never()
     }
 
-    /// Sets `UIKit.UIView.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UITextFormattingViewController.FormattingDescriptor.init(string:range:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(string:range:)", main_actor, available = "iOS 18.0")
+    )]
+    pub fn with_string_range(
+        main: MainThread,
+        string: &NsAttributedString,
+        range: NsRange,
+    ) -> UiTextFormattingViewControllerFormattingDescriptor {
+        let _ = (string, range);
+        main.never()
     }
 
-    /// `UIKit.UIView.alpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha"))]
-    pub fn alpha(&self) -> f64 {
-        match self.absent {}
+    /// `UIKit.UITextFormattingViewController.FormattingDescriptor.init(attributes:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(attributes:)", main_actor, available = "iOS 18.0")
+    )]
+    pub fn with_attributes(
+        main: MainThread,
+        attributes: &AttributeContainer,
+    ) -> UiTextFormattingViewControllerFormattingDescriptor {
+        let _ = attributes;
+        main.never()
     }
 }
 
-impl UiView {
-    /// Sets `UIKit.UIView.alpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha", set))]
-    pub fn set_alpha(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `UIKit.UITextFormattingViewController.FormattingStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        structure = "UIKit.UITextFormattingViewController.FormattingStyle",
+        available = "iOS 18.0"
+    )
+)]
+pub struct UiTextFormattingViewControllerFormattingStyle {
+    pub(crate) absent: Absent,
+}
 
-    /// `UIKit.UIView.isOpaque`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque"))]
-    pub fn is_opaque(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.isOpaque`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque", set))]
-    pub fn set_is_opaque(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.clearsContextBeforeDrawing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "clearsContextBeforeDrawing")
-    )]
-    pub fn clears_context_before_drawing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.clearsContextBeforeDrawing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "clearsContextBeforeDrawing", set)
-    )]
-    pub fn set_clears_context_before_drawing(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
-    pub fn is_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
-    pub fn set_is_hidden(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.contentMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentMode"))]
-    pub fn content_mode(&self) -> UiViewContentMode {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.contentMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentMode", set))]
-    pub fn set_content_mode(&self, value: UiViewContentMode) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.mask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mask"))]
-    pub fn mask(&self) -> Option<UiView> {
+impl Clone for UiTextFormattingViewControllerFormattingStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

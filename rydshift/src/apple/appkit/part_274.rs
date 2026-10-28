@@ -3,194 +3,190 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSharingServicePicker {
-    /// `AppKit.NSSharingServicePicker.init(items:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(items:)"))]
-    pub fn with_items(platform: Platform, items: &[&NsObject]) -> NsSharingServicePicker {
-        let _ = items;
-        platform.never()
-    }
-
-    /// `AppKit.NSSharingServicePicker.close()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
-    pub fn close(&self) {
+impl NsPopUpButton {
+    /// `AppKit.NSPopUpButton.numberOfItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
+    pub fn number_of_items(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSSharingServicePicker.standardShareMenuItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardShareMenuItem"))]
-    pub fn standard_share_menu_item(&self) -> NsMenuItem {
+    /// `AppKit.NSPopUpButton.index(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
+    pub fn index_(&self, item: &NsMenuItem) -> isize {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.indexOfItem(withTitle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withTitle:)"))]
+    pub fn index_of_item_with_title(&self, title: &str) -> isize {
+        let _ = title;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.indexOfItem(withTag:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withTag:)"))]
+    pub fn index_of_item_with_tag(&self, tag: isize) -> isize {
+        let _ = tag;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.indexOfItem(withRepresentedObject:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "indexOfItem(withRepresentedObject:)")
+    )]
+    pub fn index_of_item_with_represented_object(&self, obj: Option<&NsObject>) -> isize {
+        let _ = obj;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.item(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(at:)"))]
+    pub fn item_at(&self, index: isize) -> Option<NsMenuItem> {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.item(withTitle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(withTitle:)"))]
+    pub fn item_with_title(&self, title: &str) -> Option<NsMenuItem> {
+        let _ = title;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.lastItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastItem"))]
+    pub fn last_item(&self) -> Option<NsMenuItem> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.select(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "select(_:)"))]
+    pub fn select(&self, item: Option<&NsMenuItem>) {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.selectItem(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectItem(at:)"))]
+    pub fn select_item_at(&self, index: isize) {
+        let _ = index;
         match self.absent {}
     }
 }
 
-/// `AppKit.NSSharingServicePicker.CollaborationModeRestriction`.
+impl NsPopUpButton {
+    /// `AppKit.NSPopUpButton.selectItem(withTitle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectItem(withTitle:)"))]
+    pub fn select_item_with_title(&self, title: &str) {
+        let _ = title;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.selectItem(withTag:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectItem(withTag:)"))]
+    pub fn select_item_with_tag(&self, tag: isize) -> bool {
+        let _ = tag;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.setTitle(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTitle(_:)"))]
+    pub fn set_title(&self, string: &str) {
+        let _ = string;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.selectedItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItem"))]
+    pub fn selected_item(&self) -> Option<NsMenuItem> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.indexOfSelectedItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexOfSelectedItem"))]
+    pub fn index_of_selected_item(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.synchronizeTitleAndSelectedItem()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "synchronizeTitleAndSelectedItem()")
+    )]
+    pub fn synchronize_title_and_selected_item(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.itemTitle(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "itemTitle(at:)"))]
+    pub fn item_title(&self, index: isize) -> String {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.itemTitles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemTitles"))]
+    pub fn item_titles(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.titleOfSelectedItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleOfSelectedItem"))]
+    pub fn title_of_selected_item(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopUpButton.selectedTag()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectedTag()"))]
+    pub fn selected_tag(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+impl NsPopUpButton {
+    /// `AppKit.NSPopUpButton.willPopUpNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willPopUpNotification")
+    )]
+    pub fn will_pop_up_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSPopUpButton.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsPopUpButton {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSPopUpButton.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsPopUpButton> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSPopUpButton.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsPopUpButton {
+        main.never()
+    }
+}
+
+/// `AppKit.NSPopUpButton.ArrowPosition`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSSharingServicePicker.CollaborationModeRestriction")
+    rydshift_tool::apple(cases = "AppKit.NSPopUpButton.ArrowPosition")
 )]
-pub struct NsSharingServicePickerCollaborationModeRestriction {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsSharingServicePickerCollaborationModeRestriction {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsSharingServicePickerCollaborationModeRestriction {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSSharingServicePicker.CollaborationModeRestriction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(
-        object: &NsObject,
-    ) -> Option<NsSharingServicePickerCollaborationModeRestriction> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsSharingServicePickerCollaborationModeRestriction) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsSharingServicePickerCollaborationModeRestriction {
-    /// `AppKit.NSSharingServicePicker.CollaborationModeRestriction.disabledMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "disabledMode"))]
-    pub fn disabled_mode(&self) -> NsSharingCollaborationMode {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSharingServicePicker.CollaborationModeRestriction.alertTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alertTitle"))]
-    pub fn alert_title(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSharingServicePicker.CollaborationModeRestriction.alertMessage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alertMessage"))]
-    pub fn alert_message(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSharingServicePicker.CollaborationModeRestriction.alertDismissButtonTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alertDismissButtonTitle"))]
-    pub fn alert_dismiss_button_title(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSharingServicePicker.CollaborationModeRestriction.alertRecoverySuggestionButtonTitle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "alertRecoverySuggestionButtonTitle")
-    )]
-    pub fn alert_recovery_suggestion_button_title(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSharingServicePicker.CollaborationModeRestriction.alertRecoverySuggestionButtonLaunchURL`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "alertRecoverySuggestionButtonLaunchURL")
-    )]
-    pub fn alert_recovery_suggestion_button_launch_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSharingServicePicker.CollaborationModeRestriction.init(disabledMode:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(disabledMode:)"))]
-    pub fn with_disabled_mode(
-        platform: Platform,
-        disabled_mode: NsSharingCollaborationMode,
-    ) -> NsSharingServicePickerCollaborationModeRestriction {
-        let _ = disabled_mode;
-        platform.never()
-    }
-
-    /// `AppKit.NSSharingServicePicker.CollaborationModeRestriction.init(disabledMode:alertTitle:alertMessage:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(disabledMode:alertTitle:alertMessage:)")
-    )]
-    pub fn with_disabled_mode_alert_title_alert_message(
-        platform: Platform,
-        disabled_mode: NsSharingCollaborationMode,
-        alert_title: &str,
-        alert_message: &str,
-    ) -> NsSharingServicePickerCollaborationModeRestriction {
-        let _ = (disabled_mode, alert_title, alert_message);
-        platform.never()
-    }
-
-    /// `AppKit.NSSharingServicePicker.CollaborationModeRestriction.init(disabledMode:alertTitle:alertMessage:alertDismissButtonTitle:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(disabledMode:alertTitle:alertMessage:alertDismissButtonTitle:)"
-        )
-    )]
-    pub fn with_disabled_mode_alert_title_alert_message_alert_dismiss_button_title(
-        platform: Platform,
-        disabled_mode: NsSharingCollaborationMode,
-        alert_title: &str,
-        alert_message: &str,
-        alert_dismiss_button_title: &str,
-    ) -> NsSharingServicePickerCollaborationModeRestriction {
-        let _ = (
-            disabled_mode,
-            alert_title,
-            alert_message,
-            alert_dismiss_button_title,
-        );
-        platform.never()
-    }
-
-    /// `AppKit.NSSharingServicePicker.CollaborationModeRestriction.init(disabledMode:alertTitle:alertMessage:alertDismissButtonTitle:alertRecoverySuggestionButtonTitle:alertRecoverySuggestionButtonLaunch:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(disabledMode:alertTitle:alertMessage:alertDismissButtonTitle:alertRecoverySuggestionButtonTitle:alertRecoverySuggestionButtonLaunch:)"
-        )
-    )]
-    pub fn with_disabled_mode_alert_title_alert_message_alert_dismiss_button_title_alert_recovery_suggestion_button_title_alert_recovery_suggestion_button_launch(
-        platform: Platform,
-        disabled_mode: NsSharingCollaborationMode,
-        alert_title: &str,
-        alert_message: &str,
-        alert_dismiss_button_title: &str,
-        alert_recovery_suggestion_button_title: &str,
-        alert_recovery_suggestion_button_launch_url: &Url,
-    ) -> NsSharingServicePickerCollaborationModeRestriction {
-        let _ = (
-            disabled_mode,
-            alert_title,
-            alert_message,
-            alert_dismiss_button_title,
-            alert_recovery_suggestion_button_title,
-            alert_recovery_suggestion_button_launch_url,
-        );
-        platform.never()
-    }
-}
-
-impl NsSharingServicePickerCollaborationModeRestriction {
-    /// `AppKit.NSSharingServicePicker.CollaborationModeRestriction.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(
-        platform: Platform,
-        coder: &NsCoder,
-    ) -> Option<NsSharingServicePickerCollaborationModeRestriction> {
-        let _ = coder;
-        platform.never()
-    }
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsPopUpButtonArrowPosition {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "noArrow"))]
+    NoArrow,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "arrowAtCenter"))]
+    ArrowAtCenter,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "arrowAtBottom"))]
+    ArrowAtBottom,
 }

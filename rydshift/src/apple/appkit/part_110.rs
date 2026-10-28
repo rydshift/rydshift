@@ -3,199 +3,73 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCursor {
-    /// `AppKit.NSCursor.pointingHand`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pointingHand"))]
-    pub fn pointing_hand(platform: Platform) -> NsCursor {
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.closedHand`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "closedHand"))]
-    pub fn closed_hand(platform: Platform) -> NsCursor {
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.openHand`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "openHand"))]
-    pub fn open_hand(platform: Platform) -> NsCursor {
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.iBeam`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "iBeam"))]
-    pub fn i_beam(platform: Platform) -> NsCursor {
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.iBeamCursorForVerticalLayout`.
+impl NsCollectionViewFlowLayout {
+    /// `AppKit.NSCollectionViewFlowLayout.section(atIndexIsCollapsed:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "iBeamCursorForVerticalLayout")
+        rydshift_tool::apple(method = "section(atIndexIsCollapsed:)")
     )]
-    pub fn i_beam_cursor_for_vertical_layout(platform: Platform) -> NsCursor {
-        platform.never()
+    pub fn section(&self, section_index: isize) -> bool {
+        let _ = section_index;
+        match self.absent {}
     }
 
-    /// `AppKit.NSCursor.zoomIn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zoomIn"))]
-    pub fn zoom_in(platform: Platform) -> NsCursor {
-        platform.never()
+    /// `AppKit.NSCollectionViewFlowLayout.collapseSection(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "collapseSection(at:)"))]
+    pub fn collapse_section(&self, section_index: isize) {
+        let _ = section_index;
+        match self.absent {}
     }
 
-    /// `AppKit.NSCursor.zoomOut`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zoomOut"))]
-    pub fn zoom_out(platform: Platform) -> NsCursor {
-        platform.never()
+    /// `AppKit.NSCollectionViewFlowLayout.expandSection(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "expandSection(at:)"))]
+    pub fn expand_section(&self, section_index: isize) {
+        let _ = section_index;
+        match self.absent {}
     }
 
-    /// `AppKit.NSCursor.columnResize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "columnResize"))]
-    pub fn column_resize(platform: Platform) -> NsCursor {
-        platform.never()
+    /// `AppKit.NSCollectionViewFlowLayout.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsCollectionViewFlowLayout> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `AppKit.NSCursor.rowResize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rowResize"))]
-    pub fn row_resize(platform: Platform) -> NsCursor {
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.init()`.
+    /// `AppKit.NSCollectionViewFlowLayout.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsCursor {
-        platform.never()
+    pub fn new(main: MainThread) -> NsCollectionViewFlowLayout {
+        main.never()
     }
 }
 
-/// `AppKit.NSCursor.FrameResizeDirection`.
+/// `AppKit.NSCollectionViewFlowLayoutInvalidationContext`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSCursor.FrameResizeDirection")
+    rydshift_tool::apple(
+        class = "AppKit.NSCollectionViewFlowLayoutInvalidationContext",
+        main_actor
+    )
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsCursorFrameResizeDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "inward"))]
-    Inward,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "outward"))]
-    Outward,
-}
-
-/// `AppKit.NSCursor.FrameResizeDirection.Set`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSCursor.FrameResizeDirection.Set")
-)]
-pub struct NsCursorFrameResizeDirectionSet {
+pub struct NsCollectionViewFlowLayoutInvalidationContext {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsCursorFrameResizeDirectionSet {
+impl Clone for NsCollectionViewFlowLayoutInvalidationContext {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsCursorFrameResizeDirectionSet {
-    /// `AppKit.NSCursor.FrameResizeDirection.Set.inward`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inward"))]
-    pub fn inward(platform: Platform) -> NsCursorFrameResizeDirectionSet {
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.FrameResizeDirection.Set.outward`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "outward"))]
-    pub fn outward(platform: Platform) -> NsCursorFrameResizeDirectionSet {
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.FrameResizeDirection.Set.all`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "all"))]
-    pub fn all(platform: Platform) -> NsCursorFrameResizeDirectionSet {
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.FrameResizeDirection.Set.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(
-        platform: Platform,
-        direction: NsCursorFrameResizeDirection,
-    ) -> NsCursorFrameResizeDirectionSet {
-        let _ = direction;
-        platform.never()
-    }
-
-    /// `AppKit.NSCursor.FrameResizeDirection.Set.contains(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
-    pub fn contains(&self, member: NsCursorFrameResizeDirection) -> bool {
-        let _ = member;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCursor.FrameResizeDirection.Set.remove(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
-    pub fn remove(
-        &mut self,
-        member: NsCursorFrameResizeDirection,
-    ) -> Option<NsCursorFrameResizeDirection> {
-        let _ = member;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCursor.FrameResizeDirection.Set.update(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update(with:)"))]
-    pub fn update(
-        &mut self,
-        new_member: NsCursorFrameResizeDirection,
-    ) -> Option<NsCursorFrameResizeDirection> {
-        let _ = new_member;
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSCursor.FrameResizePosition`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSCursor.FrameResizePosition")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsCursorFrameResizePosition {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "top"))]
-    Top,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "left"))]
-    Left,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottom"))]
-    Bottom,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "right"))]
-    Right,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "topLeft"))]
-    TopLeft,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "topRight"))]
-    TopRight,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottomLeft"))]
-    BottomLeft,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottomRight"))]
-    BottomRight,
-}
-
-/// `AppKit.NSCustomImageRep`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSCustomImageRep"))]
-pub struct NsCustomImageRep {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsCustomImageRep {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsCustomImageRep {
-    /// The value as a `AppKit.NSImageRep`, a class it descends from.
+impl NsCollectionViewFlowLayoutInvalidationContext {
+    /// The value as a `AppKit.NSCollectionViewLayoutInvalidationContext`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_image_rep(&self) -> NsImageRep {
+    pub fn as_ns_collection_view_layout_invalidation_context(
+        &self,
+    ) -> NsCollectionViewLayoutInvalidationContext {
         match self.absent {}
     }
 
@@ -205,16 +79,109 @@ impl NsCustomImageRep {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSCustomImageRep`.
+    /// The value, where `object` is a `AppKit.NSCollectionViewFlowLayoutInvalidationContext`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCustomImageRep> {
+    pub fn downcast(object: &NsObject) -> Option<NsCollectionViewFlowLayoutInvalidationContext> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCustomImageRep) -> bool {
+    pub fn identical(&self, other: &NsCollectionViewFlowLayoutInvalidationContext) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsCollectionViewFlowLayoutInvalidationContext {
+    /// `AppKit.NSCollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutDelegateMetrics`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "invalidateFlowLayoutDelegateMetrics")
+    )]
+    pub fn invalidate_flow_layout_delegate_metrics(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutDelegateMetrics`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "invalidateFlowLayoutDelegateMetrics", set)
+    )]
+    pub fn set_invalidate_flow_layout_delegate_metrics(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutAttributes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "invalidateFlowLayoutAttributes")
+    )]
+    pub fn invalidate_flow_layout_attributes(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutAttributes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "invalidateFlowLayoutAttributes", set)
+    )]
+    pub fn set_invalidate_flow_layout_attributes(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCollectionViewFlowLayoutInvalidationContext.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsCollectionViewFlowLayoutInvalidationContext {
+        main.never()
+    }
+}
+
+/// `AppKit.NSCollectionViewGridLayout`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSCollectionViewGridLayout", main_actor)
+)]
+pub struct NsCollectionViewGridLayout {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsCollectionViewGridLayout {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsCollectionViewGridLayout {
+    /// The value as a `AppKit.NSCollectionViewLayout`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_collection_view_layout(&self) -> NsCollectionViewLayout {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSCollectionViewGridLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsCollectionViewGridLayout> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsCollectionViewGridLayout) -> bool {
         let _ = other;
         match self.absent {}
     }

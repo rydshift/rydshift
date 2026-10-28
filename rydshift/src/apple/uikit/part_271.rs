@@ -3,227 +3,245 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSlider {
-    /// Sets `UIKit.UISlider.minimumValueImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumValueImage", set))]
-    pub fn set_minimum_value_image(&self, value: Option<&UiImage>) {
+impl UiScrollView {
+    /// `UIKit.UIScrollView.bouncesHorizontally`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesHorizontally"))]
+    pub fn bounces_horizontally(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.bouncesHorizontally`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesHorizontally", set))]
+    pub fn set_bounces_horizontally(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.maximumValueImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValueImage"))]
-    pub fn maximum_value_image(&self) -> Option<UiImage> {
+    /// `UIKit.UIScrollView.bouncesVertically`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesVertically"))]
+    pub fn bounces_vertically(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISlider.maximumValueImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValueImage", set))]
-    pub fn set_maximum_value_image(&self, value: Option<&UiImage>) {
+    /// Sets `UIKit.UIScrollView.bouncesVertically`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesVertically", set))]
+    pub fn set_bounces_vertically(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.isContinuous`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous"))]
-    pub fn is_continuous(&self) -> bool {
+    /// `UIKit.UIScrollView.alwaysBounceVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alwaysBounceVertical"))]
+    pub fn always_bounce_vertical(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISlider.isContinuous`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous", set))]
-    pub fn set_is_continuous(&self, value: bool) {
+    /// Sets `UIKit.UIScrollView.alwaysBounceVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alwaysBounceVertical", set))]
+    pub fn set_always_bounce_vertical(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.minimumTrackTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumTrackTintColor"))]
-    pub fn minimum_track_tint_color(&self) -> Option<UiColor> {
+    /// `UIKit.UIScrollView.alwaysBounceHorizontal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alwaysBounceHorizontal"))]
+    pub fn always_bounce_horizontal(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISlider.minimumTrackTintColor`.
+    /// Sets `UIKit.UIScrollView.alwaysBounceHorizontal`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "minimumTrackTintColor", set)
+        rydshift_tool::apple(property = "alwaysBounceHorizontal", set)
     )]
-    pub fn set_minimum_track_tint_color(&self, value: Option<&UiColor>) {
+    pub fn set_always_bounce_horizontal(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.maximumTrackTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumTrackTintColor"))]
-    pub fn maximum_track_tint_color(&self) -> Option<UiColor> {
+    /// `UIKit.UIScrollView.isPagingEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPagingEnabled"))]
+    pub fn is_paging_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISlider.maximumTrackTintColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "maximumTrackTintColor", set)
-    )]
-    pub fn set_maximum_track_tint_color(&self, value: Option<&UiColor>) {
+    /// Sets `UIKit.UIScrollView.isPagingEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPagingEnabled", set))]
+    pub fn set_is_paging_enabled(&self, value: bool) {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.thumbTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "thumbTintColor"))]
-    pub fn thumb_tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 }
 
-impl UiSlider {
-    /// Sets `UIKit.UISlider.thumbTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "thumbTintColor", set))]
-    pub fn set_thumb_tint_color(&self, value: Option<&UiColor>) {
+impl UiScrollView {
+    /// `UIKit.UIScrollView.isScrollEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollEnabled"))]
+    pub fn is_scroll_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.isScrollEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollEnabled", set))]
+    pub fn set_is_scroll_enabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.setValue(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setValue(_:animated:)"))]
-    pub fn set_value_animated(&self, value: f32, animated: bool) {
-        let _ = (value, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.setThumbImage(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setThumbImage(_:for:)"))]
-    pub fn set_thumb_image(&self, image: Option<&UiImage>, state: &UiControlState) {
-        let _ = (image, state);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.setMinimumTrackImage(_:for:)`.
+    /// `UIKit.UIScrollView.transfersHorizontalScrollingToParent`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setMinimumTrackImage(_:for:)")
+        rydshift_tool::apple(property = "transfersHorizontalScrollingToParent")
     )]
-    pub fn set_minimum_track_image(&self, image: Option<&UiImage>, state: &UiControlState) {
-        let _ = (image, state);
+    pub fn transfers_horizontal_scrolling_to_parent(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.setMaximumTrackImage(_:for:)`.
+    /// Sets `UIKit.UIScrollView.transfersHorizontalScrollingToParent`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setMaximumTrackImage(_:for:)")
+        rydshift_tool::apple(property = "transfersHorizontalScrollingToParent", set)
     )]
-    pub fn set_maximum_track_image(&self, image: Option<&UiImage>, state: &UiControlState) {
-        let _ = (image, state);
+    pub fn set_transfers_horizontal_scrolling_to_parent(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.thumbImage(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "thumbImage(for:)"))]
-    pub fn thumb_image(&self, state: &UiControlState) -> Option<UiImage> {
-        let _ = state;
+    /// `UIKit.UIScrollView.transfersVerticalScrollingToParent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "transfersVerticalScrollingToParent")
+    )]
+    pub fn transfers_vertical_scrolling_to_parent(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.minimumTrackImage(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "minimumTrackImage(for:)"))]
-    pub fn minimum_track_image(&self, state: &UiControlState) -> Option<UiImage> {
-        let _ = state;
+    /// Sets `UIKit.UIScrollView.transfersVerticalScrollingToParent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "transfersVerticalScrollingToParent", set)
+    )]
+    pub fn set_transfers_vertical_scrolling_to_parent(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.maximumTrackImage(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "maximumTrackImage(for:)"))]
-    pub fn maximum_track_image(&self, state: &UiControlState) -> Option<UiImage> {
-        let _ = state;
+    /// `UIKit.UIScrollView.showsVerticalScrollIndicator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "showsVerticalScrollIndicator")
+    )]
+    pub fn shows_vertical_scroll_indicator(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.currentThumbImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentThumbImage"))]
-    pub fn current_thumb_image(&self) -> Option<UiImage> {
+    /// Sets `UIKit.UIScrollView.showsVerticalScrollIndicator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "showsVerticalScrollIndicator", set)
+    )]
+    pub fn set_shows_vertical_scroll_indicator(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.currentMinimumTrackImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentMinimumTrackImage"))]
-    pub fn current_minimum_track_image(&self) -> Option<UiImage> {
+    /// `UIKit.UIScrollView.showsHorizontalScrollIndicator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "showsHorizontalScrollIndicator")
+    )]
+    pub fn shows_horizontal_scroll_indicator(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.showsHorizontalScrollIndicator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "showsHorizontalScrollIndicator", set)
+    )]
+    pub fn set_shows_horizontal_scroll_indicator(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiSlider {
-    /// `UIKit.UISlider.currentMaximumTrackImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentMaximumTrackImage"))]
-    pub fn current_maximum_track_image(&self) -> Option<UiImage> {
+impl UiScrollView {
+    /// `UIKit.UIScrollView.indicatorStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indicatorStyle"))]
+    pub fn indicator_style(&self) -> UiScrollViewIndicatorStyle {
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.minimumValueImageRect(forBounds:)`.
+    /// Sets `UIKit.UIScrollView.indicatorStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indicatorStyle", set))]
+    pub fn set_indicator_style(&self, value: UiScrollViewIndicatorStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.verticalScrollIndicatorInsets`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "minimumValueImageRect(forBounds:)")
+        rydshift_tool::apple(property = "verticalScrollIndicatorInsets")
     )]
-    pub fn minimum_value_image_rect(&self, bounds: CgRect) -> CgRect {
-        let _ = bounds;
+    pub fn vertical_scroll_indicator_insets(&self) -> UiEdgeInsets {
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.maximumValueImageRect(forBounds:)`.
+    /// Sets `UIKit.UIScrollView.verticalScrollIndicatorInsets`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "maximumValueImageRect(forBounds:)")
+        rydshift_tool::apple(property = "verticalScrollIndicatorInsets", set)
     )]
-    pub fn maximum_value_image_rect(&self, bounds: CgRect) -> CgRect {
-        let _ = bounds;
+    pub fn set_vertical_scroll_indicator_insets(&self, value: &UiEdgeInsets) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.trackRect(forBounds:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "trackRect(forBounds:)"))]
-    pub fn track_rect(&self, bounds: CgRect) -> CgRect {
-        let _ = bounds;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.thumbRect(forBounds:trackRect:value:)`.
+    /// `UIKit.UIScrollView.horizontalScrollIndicatorInsets`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "thumbRect(forBounds:trackRect:value:)")
+        rydshift_tool::apple(property = "horizontalScrollIndicatorInsets")
     )]
-    pub fn thumb_rect(&self, bounds: CgRect, rect: CgRect, value: f32) -> CgRect {
-        let _ = (bounds, rect, value);
+    pub fn horizontal_scroll_indicator_insets(&self) -> UiEdgeInsets {
         match self.absent {}
     }
 
-    /// `UIKit.UISlider.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiSlider {
-        let _ = frame;
-        main.never()
+    /// Sets `UIKit.UIScrollView.horizontalScrollIndicatorInsets`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "horizontalScrollIndicatorInsets", set)
+    )]
+    pub fn set_horizontal_scroll_indicator_insets(&self, value: &UiEdgeInsets) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UISlider.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiSlider> {
-        let _ = coder;
-        main.never()
+    /// Sets `UIKit.UIScrollView.scrollIndicatorInsets`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "scrollIndicatorInsets", set)
+    )]
+    pub fn set_scroll_indicator_insets(&self, value: &UiEdgeInsets) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UISlider.init(frame:primaryAction:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
-    pub fn with_frame_primary_action(
-        main: MainThread,
-        frame: CgRect,
-        primary_action: Option<&UiAction>,
-    ) -> UiSlider {
-        let _ = (frame, primary_action);
-        main.never()
+    /// `UIKit.UIScrollView.decelerationRate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decelerationRate"))]
+    pub fn deceleration_rate(&self) -> UiScrollViewDecelerationRate {
+        match self.absent {}
     }
 
-    /// `UIKit.UISlider.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSlider {
-        main.never()
+    /// Sets `UIKit.UIScrollView.decelerationRate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decelerationRate", set))]
+    pub fn set_deceleration_rate(&self, value: &UiScrollViewDecelerationRate) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.indexDisplayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexDisplayMode"))]
+    pub fn index_display_mode(&self) -> UiScrollViewIndexDisplayMode {
+        match self.absent {}
     }
 }

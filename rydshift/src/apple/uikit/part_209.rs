@@ -3,240 +3,190 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiNavigationItem {
-    /// `UIKit.UINavigationItem.setHidesBackButton(_:animated:)`.
+impl UiManagedDocument {
+    /// `UIKit.UIManagedDocument.persistentStoreName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setHidesBackButton(_:animated:)")
+        rydshift_tool::apple(static_property = "persistentStoreName")
     )]
-    pub fn set_hides_back_button_animated(&self, hides_back_button: bool, animated: bool) {
-        let _ = (hides_back_button, animated);
+    pub fn persistent_store_name(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UIManagedDocument.modelConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modelConfiguration"))]
+    pub fn model_configuration(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationItem.backButtonDisplayMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backButtonDisplayMode"))]
-    pub fn back_button_display_mode(&self) -> UiNavigationItemBackButtonDisplayMode {
+    /// Sets `UIKit.UIManagedDocument.modelConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modelConfiguration", set))]
+    pub fn set_model_configuration(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UINavigationItem.backButtonDisplayMode`.
+    /// `UIKit.UIManagedDocument.persistentStoreType(forFileType:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "backButtonDisplayMode", set)
+        rydshift_tool::apple(method = "persistentStoreType(forFileType:)")
     )]
-    pub fn set_back_button_display_mode(&self, value: UiNavigationItemBackButtonDisplayMode) {
-        let _ = value;
+    pub fn persistent_store_type(&self, file_type: &str) -> String {
+        let _ = file_type;
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationItem.backAction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backAction"))]
-    pub fn back_action(&self) -> Option<UiAction> {
+    /// `UIKit.UIManagedDocument.readAdditionalContent(from:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "readAdditionalContent(from:)", throws)
+    )]
+    pub fn read_additional_content(&self, absolute_url: &Url) -> Result<(), Error> {
+        let _ = absolute_url;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UINavigationItem.backAction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backAction", set))]
-    pub fn set_back_action(&self, value: Option<&UiAction>) {
-        let _ = value;
+    /// `UIKit.UIManagedDocument.writeAdditionalContent(_:to:originalContentsURL:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "writeAdditionalContent(_:to:originalContentsURL:)", throws)
+    )]
+    pub fn write_additional_content(
+        &self,
+        content: &NsObject,
+        absolute_url: &Url,
+        absolute_original_contents_url: Option<&Url>,
+    ) -> Result<(), Error> {
+        let _ = (content, absolute_url, absolute_original_contents_url);
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationItem.documentProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentProperties"))]
-    pub fn document_properties(&self) -> Option<UiDocumentProperties> {
-        match self.absent {}
+    /// `UIKit.UIManagedDocument.init(fileURL:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(fileURL:)"))]
+    pub fn with_file_url(main: MainThread, url: &Url) -> UiManagedDocument {
+        let _ = url;
+        main.never()
     }
 
-    /// Sets `UIKit.UINavigationItem.documentProperties`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentProperties", set))]
-    pub fn set_document_properties(&self, value: Option<&UiDocumentProperties>) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIManagedDocument.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiManagedDocument {
+        main.never()
     }
+}
 
-    /// `UIKit.UINavigationItem.leftBarButtonItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftBarButtonItems"))]
-    pub fn left_bar_button_items(&self) -> Option<Vec<UiBarButtonItem>> {
-        match self.absent {}
-    }
+/// `UIKit.UIMarkupTextPrintFormatter`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIMarkupTextPrintFormatter")
+)]
+pub struct UiMarkupTextPrintFormatter {
+    pub(crate) absent: Absent,
+}
 
-    /// Sets `UIKit.UINavigationItem.leftBarButtonItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftBarButtonItems", set))]
-    pub fn set_left_bar_button_items(&self, value: Option<&[&UiBarButtonItem]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationItem.rightBarButtonItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightBarButtonItems"))]
-    pub fn right_bar_button_items(&self) -> Option<Vec<UiBarButtonItem>> {
+impl Clone for UiMarkupTextPrintFormatter {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiNavigationItem {
-    /// Sets `UIKit.UINavigationItem.rightBarButtonItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightBarButtonItems", set))]
-    pub fn set_right_bar_button_items(&self, value: Option<&[&UiBarButtonItem]>) {
-        let _ = value;
+impl UiMarkupTextPrintFormatter {
+    /// The value as a `UIKit.UIPrintFormatter`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_print_formatter(&self) -> UiPrintFormatter {
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationItem.setLeftBarButtonItems(_:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setLeftBarButtonItems(_:animated:)")
-    )]
-    pub fn set_left_bar_button_items_animated(
-        &self,
-        items: Option<&[&UiBarButtonItem]>,
-        animated: bool,
-    ) {
-        let _ = (items, animated);
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationItem.setRightBarButtonItems(_:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setRightBarButtonItems(_:animated:)")
-    )]
-    pub fn set_right_bar_button_items_animated(
-        &self,
-        items: Option<&[&UiBarButtonItem]>,
-        animated: bool,
-    ) {
-        let _ = (items, animated);
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UIMarkupTextPrintFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiMarkupTextPrintFormatter> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UINavigationItem.leftItemsSupplementBackButton`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "leftItemsSupplementBackButton")
-    )]
-    pub fn left_items_supplement_back_button(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationItem.leftItemsSupplementBackButton`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "leftItemsSupplementBackButton", set)
-    )]
-    pub fn set_left_items_supplement_back_button(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationItem.leftBarButtonItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftBarButtonItem"))]
-    pub fn left_bar_button_item(&self) -> Option<UiBarButtonItem> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationItem.leftBarButtonItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftBarButtonItem", set))]
-    pub fn set_left_bar_button_item(&self, value: Option<&UiBarButtonItem>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationItem.rightBarButtonItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightBarButtonItem"))]
-    pub fn right_bar_button_item(&self) -> Option<UiBarButtonItem> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationItem.rightBarButtonItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightBarButtonItem", set))]
-    pub fn set_right_bar_button_item(&self, value: Option<&UiBarButtonItem>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationItem.setLeftBarButton(_:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setLeftBarButton(_:animated:)")
-    )]
-    pub fn set_left_bar_button(&self, item: Option<&UiBarButtonItem>, animated: bool) {
-        let _ = (item, animated);
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiMarkupTextPrintFormatter) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl UiNavigationItem {
-    /// `UIKit.UINavigationItem.setRightBarButton(_:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setRightBarButton(_:animated:)")
-    )]
-    pub fn set_right_bar_button(&self, item: Option<&UiBarButtonItem>, animated: bool) {
-        let _ = (item, animated);
+impl UiMarkupTextPrintFormatter {
+    /// `UIKit.UIMarkupTextPrintFormatter.init(markupText:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(markupText:)"))]
+    pub fn with_markup_text(platform: Platform, markup_text: &str) -> UiMarkupTextPrintFormatter {
+        let _ = markup_text;
+        platform.never()
+    }
+
+    /// `UIKit.UIMarkupTextPrintFormatter.markupText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markupText"))]
+    pub fn markup_text(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationItem.customizationIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationIdentifier"))]
-    pub fn customization_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationItem.customizationIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "customizationIdentifier", set)
-    )]
-    pub fn set_customization_identifier(&self, value: Option<&str>) {
+    /// Sets `UIKit.UIMarkupTextPrintFormatter.markupText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markupText", set))]
+    pub fn set_markup_text(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationItem.leadingItemGroups`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leadingItemGroups"))]
-    pub fn leading_item_groups(&self) -> Vec<UiBarButtonItemGroup> {
+    /// `UIKit.UIMarkupTextPrintFormatter.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiMarkupTextPrintFormatter {
+        platform.never()
+    }
+}
+
+/// `UIKit.UIMenu`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIMenu", main_actor))]
+pub struct UiMenu {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiMenu {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiMenu {
+    /// The value as a `UIKit.UIMenuElement`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_menu_element(&self) -> UiMenuElement {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UINavigationItem.leadingItemGroups`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leadingItemGroups", set))]
-    pub fn set_leading_item_groups(&self, value: &[&UiBarButtonItemGroup]) {
-        let _ = value;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationItem.centerItemGroups`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerItemGroups"))]
-    pub fn center_item_groups(&self) -> Vec<UiBarButtonItemGroup> {
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UIMenu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiMenu> {
+        let _ = object;
+        None
     }
 
-    /// Sets `UIKit.UINavigationItem.centerItemGroups`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerItemGroups", set))]
-    pub fn set_center_item_groups(&self, value: &[&UiBarButtonItemGroup]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationItem.trailingItemGroups`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailingItemGroups"))]
-    pub fn trailing_item_groups(&self) -> Vec<UiBarButtonItemGroup> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationItem.trailingItemGroups`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailingItemGroups", set))]
-    pub fn set_trailing_item_groups(&self, value: &[&UiBarButtonItemGroup]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationItem.pinnedTrailingGroup`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pinnedTrailingGroup"))]
-    pub fn pinned_trailing_group(&self) -> Option<UiBarButtonItemGroup> {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiMenu) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

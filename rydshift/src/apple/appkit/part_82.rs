@@ -3,186 +3,206 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCollectionViewFlowLayout {
-    /// `AppKit.NSCollectionViewFlowLayout.section(atIndexIsCollapsed:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "section(atIndexIsCollapsed:)")
-    )]
-    pub fn section(&self, section_index: isize) -> bool {
-        let _ = section_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewFlowLayout.collapseSection(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "collapseSection(at:)"))]
-    pub fn collapse_section(&self, section_index: isize) {
-        let _ = section_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewFlowLayout.expandSection(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "expandSection(at:)"))]
-    pub fn expand_section(&self, section_index: isize) {
-        let _ = section_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCollectionViewFlowLayout.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsCollectionViewFlowLayout> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionViewFlowLayout.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsCollectionViewFlowLayout {
-        main.never()
-    }
-}
-
-/// `AppKit.NSCollectionViewFlowLayoutInvalidationContext`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        class = "AppKit.NSCollectionViewFlowLayoutInvalidationContext",
-        main_actor
-    )
-)]
-pub struct NsCollectionViewFlowLayoutInvalidationContext {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsCollectionViewFlowLayoutInvalidationContext {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsCollectionViewFlowLayoutInvalidationContext {
-    /// The value as a `AppKit.NSCollectionViewLayoutInvalidationContext`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_collection_view_layout_invalidation_context(
-        &self,
-    ) -> NsCollectionViewLayoutInvalidationContext {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSCollectionViewFlowLayoutInvalidationContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCollectionViewFlowLayoutInvalidationContext> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCollectionViewFlowLayoutInvalidationContext) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsCollectionViewFlowLayoutInvalidationContext {
-    /// `AppKit.NSCollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutDelegateMetrics`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "invalidateFlowLayoutDelegateMetrics")
-    )]
-    pub fn invalidate_flow_layout_delegate_metrics(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutDelegateMetrics`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "invalidateFlowLayoutDelegateMetrics", set)
-    )]
-    pub fn set_invalidate_flow_layout_delegate_metrics(&self, value: bool) {
+impl NsCell {
+    /// Sets `AppKit.NSCell.isScrollable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollable", set))]
+    pub fn set_is_scrollable(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutAttributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "invalidateFlowLayoutAttributes")
-    )]
-    pub fn invalidate_flow_layout_attributes(&self) -> bool {
+    /// `AppKit.NSCell.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
+    pub fn is_highlighted(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCollectionViewFlowLayoutInvalidationContext.invalidateFlowLayoutAttributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "invalidateFlowLayoutAttributes", set)
-    )]
-    pub fn set_invalidate_flow_layout_attributes(&self, value: bool) {
+    /// Sets `AppKit.NSCell.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
+    pub fn set_is_highlighted(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionViewFlowLayoutInvalidationContext.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsCollectionViewFlowLayoutInvalidationContext {
-        main.never()
+    /// `AppKit.NSCell.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
+    pub fn alignment(&self) -> NsTextAlignment {
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSCollectionViewGridLayout`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSCollectionViewGridLayout", main_actor)
-)]
-pub struct NsCollectionViewGridLayout {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
+    /// Sets `AppKit.NSCell.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
+    pub fn set_alignment(&self, value: NsTextAlignment) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl Clone for NsCollectionViewGridLayout {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `AppKit.NSCell.wraps`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wraps"))]
+    pub fn wraps(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.wraps`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wraps", set))]
+    pub fn set_wraps(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
+    pub fn font(&self) -> Option<NsFont> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
+    pub fn set_font(&self, value: Option<&NsFont>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.keyEquivalent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalent"))]
+    pub fn key_equivalent(&self) -> String {
         match self.absent {}
     }
 }
 
-impl NsCollectionViewGridLayout {
-    /// The value as a `AppKit.NSCollectionViewLayout`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_collection_view_layout(&self) -> NsCollectionViewLayout {
+impl NsCell {
+    /// `AppKit.NSCell.formatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatter"))]
+    pub fn formatter(&self) -> Option<Formatter> {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// Sets `AppKit.NSCell.formatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatter", set))]
+    pub fn set_formatter(&self, value: Option<&Formatter>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSCollectionViewGridLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCollectionViewGridLayout> {
-        let _ = object;
-        None
+    /// `AppKit.NSCell.hasValidObjectValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasValidObjectValue"))]
+    pub fn has_valid_object_value(&self) -> bool {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCollectionViewGridLayout) -> bool {
-        let _ = other;
+    /// `AppKit.NSCell.stringValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stringValue"))]
+    pub fn string_value(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.stringValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stringValue", set))]
+    pub fn set_string_value(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.compare(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:)"))]
+    pub fn compare(&self, other_cell: &NsObject) -> ComparisonResult {
+        let _ = other_cell;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.intValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue"))]
+    pub fn int_value(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.intValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue", set))]
+    pub fn set_int_value(&self, value: i32) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.floatValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue"))]
+    pub fn float_value(&self) -> f32 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.floatValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue", set))]
+    pub fn set_float_value(&self, value: f32) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsCell {
+    /// `AppKit.NSCell.doubleValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue"))]
+    pub fn double_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.doubleValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue", set))]
+    pub fn set_double_value(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.integerValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "integerValue"))]
+    pub fn integer_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCell.integerValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "integerValue", set))]
+    pub fn set_integer_value(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.takeIntValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeIntValueFrom(_:)"))]
+    pub fn take_int_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.takeFloatValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeFloatValueFrom(_:)"))]
+    pub fn take_float_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.takeDoubleValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeDoubleValueFrom(_:)"))]
+    pub fn take_double_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.takeStringValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeStringValueFrom(_:)"))]
+    pub fn take_string_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.takeObjectValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeObjectValueFrom(_:)"))]
+    pub fn take_object_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.takeIntegerValueFrom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeIntegerValueFrom(_:)"))]
+    pub fn take_integer_value_from(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }

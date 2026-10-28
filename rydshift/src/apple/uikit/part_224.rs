@@ -3,205 +3,247 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPickerView {
-    /// `UIKit.UIPickerView.numberOfComponents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfComponents"))]
-    pub fn number_of_components(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPickerView.numberOfRows(inComponent:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "numberOfRows(inComponent:)"))]
-    pub fn number_of_rows(&self, component: isize) -> isize {
-        let _ = component;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPickerView.rowSize(forComponent:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rowSize(forComponent:)"))]
-    pub fn row_size(&self, component: isize) -> CgSize {
-        let _ = component;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPickerView.view(forRow:forComponent:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "view(forRow:forComponent:)"))]
-    pub fn view(&self, row: isize, component: isize) -> Option<UiView> {
-        let _ = (row, component);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPickerView.reloadAllComponents()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadAllComponents()"))]
-    pub fn reload_all_components(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPickerView.reloadComponent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadComponent(_:)"))]
-    pub fn reload_component(&self, component: isize) {
-        let _ = component;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPickerView.selectRow(_:inComponent:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "selectRow(_:inComponent:animated:)")
-    )]
-    pub fn select_row(&self, row: isize, component: isize, animated: bool) {
-        let _ = (row, component, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPickerView.selectedRow(inComponent:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectedRow(inComponent:)"))]
-    pub fn selected_row(&self, component: isize) -> isize {
-        let _ = component;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPickerView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiPickerView {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UIPickerView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPickerView> {
-        let _ = coder;
-        main.never()
-    }
-}
-
-impl UiPickerView {
-    /// `UIKit.UIPickerView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiPickerView {
-        main.never()
-    }
-}
-
-/// `UIKit.UIPinchGestureRecognizer`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIPinchGestureRecognizer", main_actor)
-)]
-pub struct UiPinchGestureRecognizer {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiPinchGestureRecognizer {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiPinchGestureRecognizer {
-    /// The value as a `UIKit.UIGestureRecognizer`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_gesture_recognizer(&self) -> UiGestureRecognizer {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIPinchGestureRecognizer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPinchGestureRecognizer> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPinchGestureRecognizer) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiPinchGestureRecognizer {
-    /// `UIKit.UIPinchGestureRecognizer.scale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scale"))]
-    pub fn scale(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPinchGestureRecognizer.scale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scale", set))]
-    pub fn set_scale(&self, value: f64) {
+impl UiNavigationItem {
+    /// Sets `UIKit.UINavigationItem.pinnedTrailingGroup`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pinnedTrailingGroup", set))]
+    pub fn set_pinned_trailing_group(&self, value: Option<&UiBarButtonItemGroup>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPinchGestureRecognizer.velocity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "velocity"))]
-    pub fn velocity(&self) -> f64 {
+    /// `UIKit.UINavigationItem.additionalOverflowItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "additionalOverflowItems"))]
+    pub fn additional_overflow_items(&self) -> Option<UiDeferredMenuElement> {
         match self.absent {}
     }
 
-    /// `UIKit.UIPinchGestureRecognizer.init()`.
+    /// Sets `UIKit.UINavigationItem.additionalOverflowItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "additionalOverflowItems", set)
+    )]
+    pub fn set_additional_overflow_items(&self, value: Option<&UiDeferredMenuElement>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.largeTitleDisplayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "largeTitleDisplayMode"))]
+    pub fn large_title_display_mode(&self) -> UiNavigationItemLargeTitleDisplayMode {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.largeTitleDisplayMode`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "largeTitleDisplayMode", set)
+    )]
+    pub fn set_large_title_display_mode(&self, value: UiNavigationItemLargeTitleDisplayMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
+    pub fn style(&self) -> UiNavigationItemItemStyle {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
+    pub fn set_style(&self, value: UiNavigationItemItemStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.searchController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchController"))]
+    pub fn search_controller(&self) -> Option<UiSearchController> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.searchController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchController", set))]
+    pub fn set_search_controller(&self, value: Option<&UiSearchController>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.hidesSearchBarWhenScrolling`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "hidesSearchBarWhenScrolling")
+    )]
+    pub fn hides_search_bar_when_scrolling(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl UiNavigationItem {
+    /// Sets `UIKit.UINavigationItem.hidesSearchBarWhenScrolling`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "hidesSearchBarWhenScrolling", set)
+    )]
+    pub fn set_hides_search_bar_when_scrolling(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.searchBarPlacementBarButtonItem`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "searchBarPlacementBarButtonItem",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn search_bar_placement_bar_button_item(
+        &self,
+        since: SinceIos26_0Catalyst26_0,
+    ) -> UiBarButtonItem {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.searchBarPlacementAllowsToolbarIntegration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "searchBarPlacementAllowsToolbarIntegration",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn search_bar_placement_allows_toolbar_integration(
+        &self,
+        since: SinceIos26_0Catalyst26_0,
+    ) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.searchBarPlacementAllowsToolbarIntegration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "searchBarPlacementAllowsToolbarIntegration",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_search_bar_placement_allows_toolbar_integration(
+        &self,
+        since: SinceIos26_0Catalyst26_0,
+        value: bool,
+    ) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.searchBarPlacementAllowsExternalIntegration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "searchBarPlacementAllowsExternalIntegration",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn search_bar_placement_allows_external_integration(
+        &self,
+        since: SinceIos26_0Catalyst26_0,
+    ) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.searchBarPlacementAllowsExternalIntegration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "searchBarPlacementAllowsExternalIntegration",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_search_bar_placement_allows_external_integration(
+        &self,
+        since: SinceIos26_0Catalyst26_0,
+        value: bool,
+    ) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.standardAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardAppearance"))]
+    pub fn standard_appearance(&self) -> Option<UiNavigationBarAppearance> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.standardAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardAppearance", set))]
+    pub fn set_standard_appearance(&self, value: Option<&UiNavigationBarAppearance>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.compactAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compactAppearance"))]
+    pub fn compact_appearance(&self) -> Option<UiNavigationBarAppearance> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.compactAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compactAppearance", set))]
+    pub fn set_compact_appearance(&self, value: Option<&UiNavigationBarAppearance>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiNavigationItem {
+    /// `UIKit.UINavigationItem.scrollEdgeAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollEdgeAppearance"))]
+    pub fn scroll_edge_appearance(&self) -> Option<UiNavigationBarAppearance> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.scrollEdgeAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollEdgeAppearance", set))]
+    pub fn set_scroll_edge_appearance(&self, value: Option<&UiNavigationBarAppearance>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.compactScrollEdgeAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "compactScrollEdgeAppearance")
+    )]
+    pub fn compact_scroll_edge_appearance(&self) -> Option<UiNavigationBarAppearance> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationItem.compactScrollEdgeAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "compactScrollEdgeAppearance", set)
+    )]
+    pub fn set_compact_scroll_edge_appearance(&self, value: Option<&UiNavigationBarAppearance>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationItem.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiPinchGestureRecognizer {
+    pub fn new(main: MainThread) -> UiNavigationItem {
         main.never()
     }
 
-    /// `UIKit.UIPinchGestureRecognizer.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPinchGestureRecognizer> {
+    /// `UIKit.UINavigationItem.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
-        main.never()
-    }
-}
-
-/// `UIKit.UIPointerAccessory`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIPointerAccessory", main_actor)
-)]
-pub struct UiPointerAccessory {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiPointerAccessory {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiPointerAccessory {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIPointerAccessory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPointerAccessory> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPointerAccessory) -> bool {
-        let _ = other;
         match self.absent {}
     }
 }

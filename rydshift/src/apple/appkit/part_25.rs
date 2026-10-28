@@ -3,188 +3,134 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAppKitVersion {
-    /// `AppKit.NSAppKitVersion.macOS10_3_5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_3_5"))]
-    pub fn mac_os10_3_5(platform: Platform) -> NsAppKitVersion {
+impl NsAccessibilitySearchKey {
+    /// `AppKit.NSAccessibilitySearchKey.fontChangeSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fontChangeSearchKey", available = "macOS 26.0")
+    )]
+    pub fn font_change_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 
-    /// `AppKit.NSAppKitVersion.macOS10_3_7`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_3_7"))]
-    pub fn mac_os10_3_7(platform: Platform) -> NsAppKitVersion {
+    /// `AppKit.NSAccessibilitySearchKey.fontColorChangeSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "fontColorChangeSearchKey",
+            available = "macOS 26.0"
+        )
+    )]
+    pub fn font_color_change_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 
-    /// `AppKit.NSAppKitVersion.macOS10_3_9`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_3_9"))]
-    pub fn mac_os10_3_9(platform: Platform) -> NsAppKitVersion {
+    /// `AppKit.NSAccessibilitySearchKey.frameSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "frameSearchKey", available = "macOS 26.0")
+    )]
+    pub fn frame_search_key(platform: Platform, since: SinceMacos26_0) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 
-    /// `AppKit.NSAppKitVersion.macOS10_4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_4"))]
-    pub fn mac_os10_4(platform: Platform) -> NsAppKitVersion {
+    /// `AppKit.NSAccessibilitySearchKey.graphicSearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "graphicSearchKey", available = "macOS 26.0")
+    )]
+    pub fn graphic_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 
-    /// `AppKit.NSAppKitVersion.macOS10_4_1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_4_1"))]
-    pub fn mac_os10_4_1(platform: Platform) -> NsAppKitVersion {
+    /// `AppKit.NSAccessibilitySearchKey.headingLevel1SearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "headingLevel1SearchKey", available = "macOS 26.0")
+    )]
+    pub fn heading_level1_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 
-    /// `AppKit.NSAppKitVersion.macOS10_4_3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_4_3"))]
-    pub fn mac_os10_4_3(platform: Platform) -> NsAppKitVersion {
+    /// `AppKit.NSAccessibilitySearchKey.headingLevel2SearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "headingLevel2SearchKey", available = "macOS 26.0")
+    )]
+    pub fn heading_level2_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 
-    /// `AppKit.NSAppKitVersion.macOS10_4_4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_4_4"))]
-    pub fn mac_os10_4_4(platform: Platform) -> NsAppKitVersion {
+    /// `AppKit.NSAccessibilitySearchKey.headingLevel3SearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "headingLevel3SearchKey", available = "macOS 26.0")
+    )]
+    pub fn heading_level3_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 
-    /// `AppKit.NSAppKitVersion.macOS10_4_7`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_4_7"))]
-    pub fn mac_os10_4_7(platform: Platform) -> NsAppKitVersion {
+    /// `AppKit.NSAccessibilitySearchKey.headingLevel4SearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "headingLevel4SearchKey", available = "macOS 26.0")
+    )]
+    pub fn heading_level4_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 
-    /// `AppKit.NSAppKitVersion.macOS10_5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_5"))]
-    pub fn mac_os10_5(platform: Platform) -> NsAppKitVersion {
+    /// `AppKit.NSAccessibilitySearchKey.headingLevel5SearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "headingLevel5SearchKey", available = "macOS 26.0")
+    )]
+    pub fn heading_level5_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 
-    /// `AppKit.NSAppKitVersion.macOS10_5_2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_5_2"))]
-    pub fn mac_os10_5_2(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-}
-
-impl NsAppKitVersion {
-    /// `AppKit.NSAppKitVersion.macOS10_5_3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_5_3"))]
-    pub fn mac_os10_5_3(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_6`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_6"))]
-    pub fn mac_os10_6(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_7`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_7"))]
-    pub fn mac_os10_7(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_7_2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_7_2"))]
-    pub fn mac_os10_7_2(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_7_3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_7_3"))]
-    pub fn mac_os10_7_3(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_7_4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_7_4"))]
-    pub fn mac_os10_7_4(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_8`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_8"))]
-    pub fn mac_os10_8(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_9`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_9"))]
-    pub fn mac_os10_9(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_10`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_10"))]
-    pub fn mac_os10_10(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_10_2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_10_2"))]
-    pub fn mac_os10_10_2(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-}
-
-impl NsAppKitVersion {
-    /// `AppKit.NSAppKitVersion.macOS10_10_3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_10_3"))]
-    pub fn mac_os10_10_3(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_10_4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_10_4"))]
-    pub fn mac_os10_10_4(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_10_5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_10_5"))]
-    pub fn mac_os10_10_5(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_10_Max`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_10_Max"))]
-    pub fn mac_os10_10_max(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_11`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_11"))]
-    pub fn mac_os10_11(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_11_1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_11_1"))]
-    pub fn mac_os10_11_1(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_11_2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_11_2"))]
-    pub fn mac_os10_11_2(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_11_3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_11_3"))]
-    pub fn mac_os10_11_3(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_12`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_12"))]
-    pub fn mac_os10_12(platform: Platform) -> NsAppKitVersion {
-        platform.never()
-    }
-
-    /// `AppKit.NSAppKitVersion.macOS10_12_1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS10_12_1"))]
-    pub fn mac_os10_12_1(platform: Platform) -> NsAppKitVersion {
+    /// `AppKit.NSAccessibilitySearchKey.headingLevel6SearchKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "headingLevel6SearchKey", available = "macOS 26.0")
+    )]
+    pub fn heading_level6_search_key(
+        platform: Platform,
+        since: SinceMacos26_0,
+    ) -> NsAccessibilitySearchKey {
+        let _ = since;
         platform.never()
     }
 }

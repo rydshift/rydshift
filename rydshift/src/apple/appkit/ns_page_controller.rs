@@ -137,6 +137,12 @@ impl NsPageController {
     pub fn new(main: MainThread) -> NsPageController {
         main.never()
     }
+
+    /// `AppKit.NSPageController.animator()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animator()"))]
+    pub fn animator(&self) -> NsPageController {
+        match self.absent {}
+    }
 }
 
 /// `AppKit.NSPageController.TransitionStyle`.

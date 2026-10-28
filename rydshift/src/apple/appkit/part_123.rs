@@ -3,202 +3,207 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsDocument {
-    /// `AppKit.NSDocument.writableTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "writableTypes"))]
-    pub fn writable_types(main: MainThread) -> Vec<String> {
-        main.never()
-    }
-
-    /// `AppKit.NSDocument.isNativeType(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "isNativeType(_:)"))]
-    pub fn is_native_type(main: MainThread, type_: &str) -> bool {
-        let _ = type_;
-        main.never()
-    }
-
-    /// `AppKit.NSDocument.writableTypes(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writableTypes(for:)"))]
-    pub fn writable_types_for(&self, save_operation: NsDocumentSaveOperationType) -> Vec<String> {
-        let _ = save_operation;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.fileNameExtension(forType:saveOperation:)`.
+impl NsColorList {
+    /// `AppKit.NSColorList.availableColorLists`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "fileNameExtension(forType:saveOperation:)")
+        rydshift_tool::apple(static_property = "availableColorLists")
     )]
-    pub fn file_name_extension(
-        &self,
-        type_name: &str,
-        save_operation: NsDocumentSaveOperationType,
-    ) -> Option<String> {
-        let _ = (type_name, save_operation);
+    pub fn available_color_lists(platform: Platform) -> Vec<NsColorList> {
+        platform.never()
+    }
+
+    /// `AppKit.NSColorList.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
+    pub fn is_editable(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.usesUbiquitousStorage`.
+    /// `AppKit.NSColorList.write(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(to:)", throws))]
+    pub fn write(&self, url: Option<&Url>) -> Result<(), Error> {
+        let _ = url;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColorList.removeFile()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeFile()"))]
+    pub fn remove_file(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColorList.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsColorList> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSColorList.didChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "usesUbiquitousStorage")
+        rydshift_tool::apple(static_property = "didChangeNotification")
     )]
-    pub fn uses_ubiquitous_storage(main: MainThread) -> bool {
-        main.never()
+    pub fn did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `AppKit.NSDocument.presentedItemURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentedItemURL"))]
-    pub fn presented_item_url(&self) -> Option<Url> {
-        match self.absent {}
+    /// `AppKit.NSColorList.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsColorList {
+        platform.never()
     }
 
-    /// `AppKit.NSDocument.presentedItemDidMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidMove(to:)"))]
-    pub fn presented_item_did_move(&self, new_url: &Url) {
-        let _ = new_url;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.presentedItemDidChange()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidChange()"))]
-    pub fn presented_item_did_change(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.presentedItemDidGain(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidGain(_:)"))]
-    pub fn presented_item_did_gain(&self, version: &NsFileVersion) {
-        let _ = version;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.presentedItemDidLose(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidLose(_:)"))]
-    pub fn presented_item_did_lose(&self, version: &NsFileVersion) {
-        let _ = version;
-        match self.absent {}
-    }
-}
-
-impl NsDocument {
-    /// `AppKit.NSDocument.presentedItemDidResolveConflict(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentedItemDidResolveConflict(_:)")
-    )]
-    pub fn presented_item_did_resolve_conflict(&self, version: &NsFileVersion) {
-        let _ = version;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.encodeRestorableState(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encodeRestorableState(with:)")
-    )]
-    pub fn encode_restorable_state_with(&self, coder: &NsCoder) {
+    /// `AppKit.NSColorList.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.encodeRestorableState(with:backgroundQueue:)`.
+    /// `AppKit.NSColorList.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "encodeRestorableState(with:backgroundQueue:)")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn encode_restorable_state_with_background_queue(
-        &self,
-        coder: &NsCoder,
-        queue: &OperationQueue,
-    ) {
-        let _ = (coder, queue);
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSColorPanel`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSColorPanel", main_actor)
+)]
+pub struct NsColorPanel {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsColorPanel {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsColorPanel {
+    /// The value as a `AppKit.NSPanel`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_panel(&self) -> NsPanel {
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.restoreState(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "restoreState(with:)"))]
-    pub fn restore_state(&self, coder: &NsCoder) {
-        let _ = coder;
+    /// The value as a `AppKit.NSWindow`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_window(&self) -> NsWindow {
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.invalidateRestorableState()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateRestorableState()"))]
-    pub fn invalidate_restorable_state(&self) {
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.restorableStateKeyPaths`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "restorableStateKeyPaths")
-    )]
-    pub fn restorable_state_key_paths(main: MainThread) -> Vec<String> {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSColorPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsColorPanel> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsColorPanel) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsColorPanel {
+    /// `AppKit.NSColorPanel.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(main: MainThread) -> NsColorPanel {
         main.never()
     }
 
-    /// `AppKit.NSDocument.lastComponentOfFileName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastComponentOfFileName"))]
-    pub fn last_component_of_file_name(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDocument.lastComponentOfFileName`.
+    /// `AppKit.NSColorPanel.sharedColorPanelExists`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "lastComponentOfFileName", set)
+        rydshift_tool::apple(static_property = "sharedColorPanelExists")
     )]
-    pub fn set_last_component_of_file_name(&self, value: &str) {
+    pub fn shared_color_panel_exists(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `AppKit.NSColorPanel.dragColor(_:with:from:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "dragColor(_:with:from:)")
+    )]
+    pub fn drag_color(
+        main: MainThread,
+        color: &NsColor,
+        event: &NsEvent,
+        source_view: &NsView,
+    ) -> bool {
+        let _ = (color, event, source_view);
+        main.never()
+    }
+
+    /// `AppKit.NSColorPanel.setPickerMask(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "setPickerMask(_:)"))]
+    pub fn set_picker_mask(main: MainThread, mask: &NsColorPanelOptions) {
+        let _ = mask;
+        main.never()
+    }
+
+    /// `AppKit.NSColorPanel.setPickerMode(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "setPickerMode(_:)"))]
+    pub fn set_picker_mode(main: MainThread, mode: NsColorPanelMode) {
+        let _ = mode;
+        main.never()
+    }
+
+    /// `AppKit.NSColorPanel.accessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
+    pub fn accessory_view(&self) -> Option<NsView> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSColorPanel.accessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
+    pub fn set_accessory_view(&self, value: Option<&NsView>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.objectSpecifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "objectSpecifier"))]
-    pub fn object_specifier(&self) -> NsScriptObjectSpecifier {
+    /// `AppKit.NSColorPanel.isContinuous`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous"))]
+    pub fn is_continuous(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.userActivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity"))]
-    pub fn user_activity(&self) -> Option<NsUserActivity> {
-        match self.absent {}
-    }
-}
-
-impl NsDocument {
-    /// Sets `AppKit.NSDocument.userActivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity", set))]
-    pub fn set_user_activity(&self, value: Option<&NsUserActivity>) {
+    /// Sets `AppKit.NSColorPanel.isContinuous`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isContinuous", set))]
+    pub fn set_is_continuous(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.updateUserActivityState(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateUserActivityState(_:)"))]
-    pub fn update_user_activity_state(&self, activity: &NsUserActivity) {
-        let _ = activity;
+    /// `AppKit.NSColorPanel.showsAlpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsAlpha"))]
+    pub fn shows_alpha(&self) -> bool {
         match self.absent {}
     }
-}
-
-/// `AppKit.NSDocument.ChangeType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSDocument.ChangeType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsDocumentChangeType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "changeDone"))]
-    ChangeDone,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "changeUndone"))]
-    ChangeUndone,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "changeRedone"))]
-    ChangeRedone,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "changeCleared"))]
-    ChangeCleared,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "changeReadOtherContents"))]
-    ChangeReadOtherContents,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "changeAutosaved"))]
-    ChangeAutosaved,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "changeDiscardable"))]
-    ChangeDiscardable,
 }

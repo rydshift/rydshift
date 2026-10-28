@@ -3,225 +3,145 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCollectionViewLayoutAttributes {
-    /// `UIKit.UICollectionViewLayoutAttributes.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
-    pub fn frame(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionViewLayoutAttributes.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame", set))]
-    pub fn set_frame(&self, value: CgRect) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayoutAttributes.center`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "center"))]
-    pub fn center(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionViewLayoutAttributes.center`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "center", set))]
-    pub fn set_center(&self, value: CgPoint) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayoutAttributes.size`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size"))]
-    pub fn size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionViewLayoutAttributes.size`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size", set))]
-    pub fn set_size(&self, value: CgSize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayoutAttributes.bounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
-    pub fn bounds(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionViewLayoutAttributes.bounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds", set))]
-    pub fn set_bounds(&self, value: CgRect) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayoutAttributes.transform`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transform"))]
-    pub fn transform(&self) -> CgAffineTransform {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionViewLayoutAttributes.transform`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transform", set))]
-    pub fn set_transform(&self, value: CgAffineTransform) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiCollectionViewLayoutAttributes {
-    /// `UIKit.UICollectionViewLayoutAttributes.alpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha"))]
-    pub fn alpha(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionViewLayoutAttributes.alpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha", set))]
-    pub fn set_alpha(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayoutAttributes.zIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zIndex"))]
-    pub fn z_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionViewLayoutAttributes.zIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zIndex", set))]
-    pub fn set_z_index(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayoutAttributes.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
-    pub fn is_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionViewLayoutAttributes.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
-    pub fn set_is_hidden(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayoutAttributes.indexPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexPath"))]
-    pub fn index_path(&self) -> IndexPath {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionViewLayoutAttributes.indexPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexPath", set))]
-    pub fn set_index_path(&self, value: &IndexPath) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionViewLayoutAttributes.representedElementCategory`.
+impl UiCollectionViewController {
+    /// `UIKit.UICollectionViewController.collectionView(_:indexPathForIndexTitle:at:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "representedElementCategory")
+        rydshift_tool::apple(method = "collectionView(_:indexPathForIndexTitle:at:)")
     )]
-    pub fn represented_element_category(&self) -> UiCollectionViewElementCategory {
+    pub fn collection_view_index_path_for_index_title_at(
+        &self,
+        collection_view: &UiCollectionView,
+        title: &str,
+        index: isize,
+    ) -> IndexPath {
+        let _ = (collection_view, title, index);
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayoutAttributes.representedElementKind`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "representedElementKind"))]
-    pub fn represented_element_kind(&self) -> Option<String> {
-        match self.absent {}
-    }
-}
-
-impl UiCollectionViewLayoutAttributes {
-    /// `UIKit.UICollectionViewLayoutAttributes.init(forCellWith:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forCellWith:)"))]
-    pub fn with_for_cell_with(
-        main: MainThread,
-        index_path: &IndexPath,
-    ) -> UiCollectionViewLayoutAttributes {
-        let _ = index_path;
-        main.never()
-    }
-
-    /// `UIKit.UICollectionViewLayoutAttributes.init(forSupplementaryViewOfKind:with:)`.
+    /// `UIKit.UICollectionViewController.collectionView(_:shouldHighlightItemAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(forSupplementaryViewOfKind:with:)")
+        rydshift_tool::apple(method = "collectionView(_:shouldHighlightItemAt:)")
     )]
-    pub fn with_for_supplementary_view_of_kind_with(
-        main: MainThread,
-        element_kind: &str,
+    pub fn collection_view_should_highlight_item_at(
+        &self,
+        collection_view: &UiCollectionView,
         index_path: &IndexPath,
-    ) -> UiCollectionViewLayoutAttributes {
-        let _ = (element_kind, index_path);
-        main.never()
+    ) -> bool {
+        let _ = (collection_view, index_path);
+        match self.absent {}
     }
 
-    /// `UIKit.UICollectionViewLayoutAttributes.init(forDecorationViewOfKind:with:)`.
+    /// `UIKit.UICollectionViewController.collectionView(_:didHighlightItemAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(forDecorationViewOfKind:with:)")
+        rydshift_tool::apple(method = "collectionView(_:didHighlightItemAt:)")
     )]
-    pub fn with_for_decoration_view_of_kind_with(
-        main: MainThread,
-        decoration_view_kind: &str,
+    pub fn collection_view_did_highlight_item_at(
+        &self,
+        collection_view: &UiCollectionView,
         index_path: &IndexPath,
-    ) -> UiCollectionViewLayoutAttributes {
-        let _ = (decoration_view_kind, index_path);
-        main.never()
-    }
-
-    /// `UIKit.UICollectionViewLayoutAttributes.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCollectionViewLayoutAttributes {
-        main.never()
-    }
-}
-
-/// `UIKit.UICollectionViewLayoutInvalidationContext`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UICollectionViewLayoutInvalidationContext", main_actor)
-)]
-pub struct UiCollectionViewLayoutInvalidationContext {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiCollectionViewLayoutInvalidationContext {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiCollectionViewLayoutInvalidationContext {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    ) {
+        let _ = (collection_view, index_path);
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UICollectionViewLayoutInvalidationContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiCollectionViewLayoutInvalidationContext> {
-        let _ = object;
-        None
+    /// `UIKit.UICollectionViewController.collectionView(_:didUnhighlightItemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:didUnhighlightItemAt:)")
+    )]
+    pub fn collection_view_did_unhighlight_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        index_path: &IndexPath,
+    ) {
+        let _ = (collection_view, index_path);
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiCollectionViewLayoutInvalidationContext) -> bool {
-        let _ = other;
+    /// `UIKit.UICollectionViewController.collectionView(_:shouldSelectItemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:shouldSelectItemAt:)")
+    )]
+    pub fn collection_view_should_select_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (collection_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewController.collectionView(_:shouldDeselectItemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:shouldDeselectItemAt:)")
+    )]
+    pub fn collection_view_should_deselect_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (collection_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewController.collectionView(_:didSelectItemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:didSelectItemAt:)")
+    )]
+    pub fn collection_view_did_select_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        index_path: &IndexPath,
+    ) {
+        let _ = (collection_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewController.collectionView(_:didDeselectItemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:didDeselectItemAt:)")
+    )]
+    pub fn collection_view_did_deselect_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        index_path: &IndexPath,
+    ) {
+        let _ = (collection_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewController.collectionView(_:canPerformPrimaryActionForItemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:canPerformPrimaryActionForItemAt:)")
+    )]
+    pub fn collection_view_can_perform_primary_action_for_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        index_path: &IndexPath,
+    ) -> bool {
+        let _ = (collection_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionViewController.collectionView(_:performPrimaryActionForItemAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:performPrimaryActionForItemAt:)")
+    )]
+    pub fn collection_view_perform_primary_action_for_item_at(
+        &self,
+        collection_view: &UiCollectionView,
+        index_path: &IndexPath,
+    ) {
+        let _ = (collection_view, index_path);
         match self.absent {}
     }
 }

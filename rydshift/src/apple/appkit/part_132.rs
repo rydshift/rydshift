@@ -3,168 +3,183 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsEventModifierFlags {
-    /// `AppKit.NSEvent.ModifierFlags.capsLock`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "capsLock"))]
-    pub fn caps_lock(platform: Platform) -> NsEventModifierFlags {
-        platform.never()
+impl NsComboBoxCell {
+    /// `AppKit.NSComboBoxCell.reloadData()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadData()"))]
+    pub fn reload_data(&self) {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.ModifierFlags.shift`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shift"))]
-    pub fn shift(platform: Platform) -> NsEventModifierFlags {
-        platform.never()
+    /// `AppKit.NSComboBoxCell.noteNumberOfItemsChanged()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteNumberOfItemsChanged()"))]
+    pub fn note_number_of_items_changed(&self) {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.ModifierFlags.control`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "control"))]
-    pub fn control(platform: Platform) -> NsEventModifierFlags {
-        platform.never()
+    /// `AppKit.NSComboBoxCell.usesDataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesDataSource"))]
+    pub fn uses_data_source(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.ModifierFlags.option`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "option"))]
-    pub fn option(platform: Platform) -> NsEventModifierFlags {
-        platform.never()
+    /// Sets `AppKit.NSComboBoxCell.usesDataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesDataSource", set))]
+    pub fn set_uses_data_source(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.ModifierFlags.command`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "command"))]
-    pub fn command(platform: Platform) -> NsEventModifierFlags {
-        platform.never()
+    /// `AppKit.NSComboBoxCell.scrollItemAtIndexToTop(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollItemAtIndexToTop(_:)"))]
+    pub fn scroll_item_at_index_to_top(&self, index: isize) {
+        let _ = index;
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.ModifierFlags.numericPad`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "numericPad"))]
-    pub fn numeric_pad(platform: Platform) -> NsEventModifierFlags {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.ModifierFlags.help`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "help"))]
-    pub fn help(platform: Platform) -> NsEventModifierFlags {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.ModifierFlags.function`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "function"))]
-    pub fn function(platform: Platform) -> NsEventModifierFlags {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.ModifierFlags.deviceIndependentFlagsMask`.
+    /// `AppKit.NSComboBoxCell.scrollItemAtIndexToVisible(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "deviceIndependentFlagsMask")
+        rydshift_tool::apple(method = "scrollItemAtIndexToVisible(_:)")
     )]
-    pub fn device_independent_flags_mask(platform: Platform) -> NsEventModifierFlags {
-        platform.never()
+    pub fn scroll_item_at_index_to_visible(&self, index: isize) {
+        let _ = index;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSEvent.Phase`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSEvent.Phase"))]
-pub struct NsEventPhase {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSComboBoxCell.selectItem(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectItem(at:)"))]
+    pub fn select_item_at(&self, index: isize) {
+        let _ = index;
+        match self.absent {}
+    }
 
-impl Clone for NsEventPhase {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSComboBoxCell.deselectItem(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectItem(at:)"))]
+    pub fn deselect_item(&self, index: isize) {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.indexOfSelectedItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexOfSelectedItem"))]
+    pub fn index_of_selected_item(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.numberOfItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
+    pub fn number_of_items(&self) -> isize {
         match self.absent {}
     }
 }
 
-impl NsEventPhase {
-    /// `AppKit.NSEvent.Phase.began`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "began"))]
-    pub fn began(platform: Platform) -> NsEventPhase {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.Phase.stationary`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "stationary"))]
-    pub fn stationary(platform: Platform) -> NsEventPhase {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.Phase.changed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "changed"))]
-    pub fn changed(platform: Platform) -> NsEventPhase {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.Phase.ended`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ended"))]
-    pub fn ended(platform: Platform) -> NsEventPhase {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.Phase.cancelled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cancelled"))]
-    pub fn cancelled(platform: Platform) -> NsEventPhase {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.Phase.mayBegin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mayBegin"))]
-    pub fn may_begin(platform: Platform) -> NsEventPhase {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSEvent.PointingDeviceType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSEvent.PointingDeviceType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsEventPointingDeviceType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unknown"))]
-    Unknown,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pen"))]
-    Pen,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cursor"))]
-    Cursor,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "eraser"))]
-    Eraser,
-}
-
-/// `AppKit.NSEvent.PressureBehavior`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSEvent.PressureBehavior")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsEventPressureBehavior {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unknown"))]
-    Unknown,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "primaryDefault"))]
-    PrimaryDefault,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "primaryClick"))]
-    PrimaryClick,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "primaryGeneric"))]
-    PrimaryGeneric,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "primaryAccelerator"))]
-    PrimaryAccelerator,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "primaryDeepClick"))]
-    PrimaryDeepClick,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "primaryDeepDrag"))]
-    PrimaryDeepDrag,
-}
-
-/// `AppKit.NSEvent.SpecialKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSEvent.SpecialKey")
-)]
-pub struct NsEventSpecialKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsEventSpecialKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl NsComboBoxCell {
+    /// `AppKit.NSComboBoxCell.completes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completes"))]
+    pub fn completes(&self) -> bool {
         match self.absent {}
+    }
+
+    /// Sets `AppKit.NSComboBoxCell.completes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completes", set))]
+    pub fn set_completes(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.completedString(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "completedString(_:)"))]
+    pub fn completed_string(&self, string: &str) -> Option<String> {
+        let _ = string;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.addItem(withObjectValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addItem(withObjectValue:)"))]
+    pub fn add_item(&self, object: &NsObject) {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.addItems(withObjectValues:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addItems(withObjectValues:)"))]
+    pub fn add_items(&self, objects: &[&NsObject]) {
+        let _ = objects;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.insertItem(withObjectValue:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertItem(withObjectValue:at:)")
+    )]
+    pub fn insert_item(&self, object: &NsObject, index: isize) {
+        let _ = (object, index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.removeItem(withObjectValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeItem(withObjectValue:)")
+    )]
+    pub fn remove_item_with_object_value(&self, object: &NsObject) {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.removeItem(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItem(at:)"))]
+    pub fn remove_item_at(&self, index: isize) {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.removeAllItems()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllItems()"))]
+    pub fn remove_all_items(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.selectItem(withObjectValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "selectItem(withObjectValue:)")
+    )]
+    pub fn select_item_with_object_value(&self, object: Option<&NsObject>) {
+        let _ = object;
+        match self.absent {}
+    }
+}
+
+impl NsComboBoxCell {
+    /// `AppKit.NSComboBoxCell.indexOfItem(withObjectValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "indexOfItem(withObjectValue:)")
+    )]
+    pub fn index_of_item(&self, object: &NsObject) -> isize {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSComboBoxCell.init(textCell:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
+    pub fn with_text_cell(main: MainThread, string: &str) -> NsComboBoxCell {
+        let _ = string;
+        main.never()
+    }
+
+    /// `AppKit.NSComboBoxCell.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsComboBoxCell {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSComboBoxCell.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsComboBoxCell {
+        main.never()
     }
 }

@@ -3,231 +3,223 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPrintPanelOptions {
-    /// `AppKit.NSPrintPanel.Options.showsCopies`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "showsCopies", main_actor)
-    )]
-    pub fn shows_copies(main: MainThread) -> NsPrintPanelOptions {
-        main.never()
+impl NsMenuItem {
+    /// `AppKit.NSMenuItem.keyEquivalent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalent"))]
+    pub fn key_equivalent(&self) -> String {
+        match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.Options.showsPageRange`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "showsPageRange", main_actor)
-    )]
-    pub fn shows_page_range(main: MainThread) -> NsPrintPanelOptions {
-        main.never()
+    /// Sets `AppKit.NSMenuItem.keyEquivalent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalent", set))]
+    pub fn set_key_equivalent(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.Options.showsPaperSize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "showsPaperSize", main_actor)
-    )]
-    pub fn shows_paper_size(main: MainThread) -> NsPrintPanelOptions {
-        main.never()
+    /// `AppKit.NSMenuItem.keyEquivalentModifierMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalentModifierMask"))]
+    pub fn key_equivalent_modifier_mask(&self) -> NsEventModifierFlags {
+        match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.Options.showsOrientation`.
+    /// Sets `AppKit.NSMenuItem.keyEquivalentModifierMask`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "showsOrientation", main_actor)
+        rydshift_tool::apple(property = "keyEquivalentModifierMask", set)
     )]
-    pub fn shows_orientation(main: MainThread) -> NsPrintPanelOptions {
-        main.never()
+    pub fn set_key_equivalent_modifier_mask(&self, value: &NsEventModifierFlags) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.Options.showsScaling`.
+    /// `AppKit.NSMenuItem.userKeyEquivalent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userKeyEquivalent"))]
+    pub fn user_key_equivalent(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.allowsKeyEquivalentWhenHidden`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "showsScaling", main_actor)
+        rydshift_tool::apple(property = "allowsKeyEquivalentWhenHidden")
     )]
-    pub fn shows_scaling(main: MainThread) -> NsPrintPanelOptions {
-        main.never()
+    pub fn allows_key_equivalent_when_hidden(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.Options.showsPrintSelection`.
+    /// Sets `AppKit.NSMenuItem.allowsKeyEquivalentWhenHidden`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "showsPrintSelection", main_actor)
+        rydshift_tool::apple(property = "allowsKeyEquivalentWhenHidden", set)
     )]
-    pub fn shows_print_selection(main: MainThread) -> NsPrintPanelOptions {
-        main.never()
+    pub fn set_allows_key_equivalent_when_hidden(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.Options.showsPageSetupAccessory`.
+    /// `AppKit.NSMenuItem.allowsAutomaticKeyEquivalentLocalization`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "showsPageSetupAccessory", main_actor)
+        rydshift_tool::apple(property = "allowsAutomaticKeyEquivalentLocalization")
     )]
-    pub fn shows_page_setup_accessory(main: MainThread) -> NsPrintPanelOptions {
-        main.never()
+    pub fn allows_automatic_key_equivalent_localization(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.Options.showsPreview`.
+    /// Sets `AppKit.NSMenuItem.allowsAutomaticKeyEquivalentLocalization`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "showsPreview", main_actor)
+        rydshift_tool::apple(property = "allowsAutomaticKeyEquivalentLocalization", set)
     )]
-    pub fn shows_preview(main: MainThread) -> NsPrintPanelOptions {
-        main.never()
+    pub fn set_allows_automatic_key_equivalent_localization(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSPrintPanel.Result`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSPrintPanel.Result"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsPrintPanelResult {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cancelled"))]
-    Cancelled,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "printed"))]
-    Printed,
-}
-
-/// `AppKit.NSPrinter`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSPrinter"))]
-pub struct NsPrinter {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsPrinter {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSMenuItem.allowsAutomaticKeyEquivalentMirroring`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsAutomaticKeyEquivalentMirroring")
+    )]
+    pub fn allows_automatic_key_equivalent_mirroring(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsPrinter {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsMenuItem {
+    /// Sets `AppKit.NSMenuItem.allowsAutomaticKeyEquivalentMirroring`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsAutomaticKeyEquivalentMirroring", set)
+    )]
+    pub fn set_allows_automatic_key_equivalent_mirroring(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPrinter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsPrinter> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsPrinter) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsPrinter {
-    /// `AppKit.NSPrinter.printerNames`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "printerNames"))]
-    pub fn printer_names(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrinter.printerTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "printerTypes"))]
-    pub fn printer_types(platform: Platform) -> Vec<NsPrinterTypeName> {
-        platform.never()
-    }
-
-    /// `AppKit.NSPrinter.init(name:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:)"))]
-    pub fn with_name(platform: Platform, name: &str) -> Option<NsPrinter> {
-        let _ = name;
-        platform.never()
-    }
-
-    /// `AppKit.NSPrinter.init(type:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(type:)"))]
-    pub fn with_type(platform: Platform, type_: &NsPrinterTypeName) -> Option<NsPrinter> {
-        let _ = type_;
-        platform.never()
-    }
-
-    /// `AppKit.NSPrinter.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> String {
+    /// `AppKit.NSMenuItem.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<NsImage> {
         match self.absent {}
     }
 
-    /// `AppKit.NSPrinter.type`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "type"))]
-    pub fn type_(&self) -> NsPrinterTypeName {
+    /// Sets `AppKit.NSMenuItem.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&self, value: Option<&NsImage>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPrinter.languageLevel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "languageLevel"))]
-    pub fn language_level(&self) -> isize {
+    /// `AppKit.NSMenuItem.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
+    pub fn state(&self) -> NsControlStateValue {
         match self.absent {}
     }
 
-    /// `AppKit.NSPrinter.pageSize(forPaper:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pageSize(forPaper:)"))]
-    pub fn page_size(&self, paper_name: &NsPrinterPaperName) -> CgSize {
-        let _ = paper_name;
+    /// Sets `AppKit.NSMenuItem.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state", set))]
+    pub fn set_state(&self, value: &NsControlStateValue) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPrinter.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsPrinter> {
-        let _ = coder;
-        platform.never()
+    /// `AppKit.NSMenuItem.onStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "onStateImage"))]
+    pub fn on_state_image(&self) -> Option<NsImage> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSPrinter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsPrinter {
-        platform.never()
+    /// Sets `AppKit.NSMenuItem.onStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "onStateImage", set))]
+    pub fn set_on_state_image(&self, value: Option<&NsImage>) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSPrinter.PaperName`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSPrinter.PaperName")
-)]
-pub struct NsPrinterPaperName {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSMenuItem.offStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "offStateImage"))]
+    pub fn off_state_image(&self) -> Option<NsImage> {
+        match self.absent {}
+    }
 
-impl Clone for NsPrinterPaperName {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Sets `AppKit.NSMenuItem.offStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "offStateImage", set))]
+    pub fn set_off_state_image(&self, value: Option<&NsImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.mixedStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mixedStateImage"))]
+    pub fn mixed_state_image(&self) -> Option<NsImage> {
         match self.absent {}
     }
 }
 
-impl NsPrinterPaperName {
-    /// `AppKit.NSPrinter.PaperName.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsPrinterPaperName {
-        let _ = raw_value;
-        platform.never()
+impl NsMenuItem {
+    /// Sets `AppKit.NSMenuItem.mixedStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mixedStateImage", set))]
+    pub fn set_mixed_state_image(&self, value: Option<&NsImage>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSPrinter.PaperName.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsPrinterPaperName {
-        let _ = raw_value;
-        platform.never()
+    /// `AppKit.NSMenuItem.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
+    pub fn is_enabled(&self) -> bool {
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSPrinter.TableStatus`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSPrinter.TableStatus"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsPrinterTableStatus {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "ok"))]
-    Ok,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "notFound"))]
-    NotFound,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "error"))]
-    Error,
+    /// Sets `AppKit.NSMenuItem.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
+    pub fn set_is_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.isAlternate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAlternate"))]
+    pub fn is_alternate(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMenuItem.isAlternate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAlternate", set))]
+    pub fn set_is_alternate(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.indentationLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationLevel"))]
+    pub fn indentation_level(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMenuItem.indentationLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationLevel", set))]
+    pub fn set_indentation_level(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.tag`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag"))]
+    pub fn tag(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMenuItem.tag`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag", set))]
+    pub fn set_tag(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<NsView> {
+        match self.absent {}
+    }
 }

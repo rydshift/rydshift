@@ -3,163 +3,219 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Url {
-    /// `Foundation.URL.init(string:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
-    pub fn with_string(platform: Platform, string: &str) -> Option<Url> {
-        let _ = string;
+impl UnitLength {
+    /// `Foundation.UnitLength.megameters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "megameters"))]
+    pub fn megameters(platform: Platform) -> UnitLength {
         platform.never()
     }
 
-    /// `Foundation.URL.init(string:relativeTo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:relativeTo:)"))]
-    pub fn with_string_relative_to(
+    /// `Foundation.UnitLength.kilometers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kilometers"))]
+    pub fn kilometers(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.hectometers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hectometers"))]
+    pub fn hectometers(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.decameters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "decameters"))]
+    pub fn decameters(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.meters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "meters"))]
+    pub fn meters(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.decimeters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "decimeters"))]
+    pub fn decimeters(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.centimeters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "centimeters"))]
+    pub fn centimeters(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.millimeters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "millimeters"))]
+    pub fn millimeters(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.micrometers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "micrometers"))]
+    pub fn micrometers(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.nanometers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nanometers"))]
+    pub fn nanometers(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+}
+
+impl UnitLength {
+    /// `Foundation.UnitLength.picometers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "picometers"))]
+    pub fn picometers(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.inches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inches"))]
+    pub fn inches(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.feet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "feet"))]
+    pub fn feet(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.yards`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "yards"))]
+    pub fn yards(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.miles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "miles"))]
+    pub fn miles(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.scandinavianMiles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "scandinavianMiles"))]
+    pub fn scandinavian_miles(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.lightyears`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lightyears"))]
+    pub fn lightyears(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.nauticalMiles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nauticalMiles"))]
+    pub fn nautical_miles(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.fathoms`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fathoms"))]
+    pub fn fathoms(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.furlongs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "furlongs"))]
+    pub fn furlongs(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+}
+
+impl UnitLength {
+    /// `Foundation.UnitLength.astronomicalUnits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "astronomicalUnits"))]
+    pub fn astronomical_units(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.parsecs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "parsecs"))]
+    pub fn parsecs(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.init(forLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
+    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitLength {
+        let _ = for_locale;
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.init(symbol:converter:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
+    pub fn with_symbol_converter(
         platform: Platform,
-        string: &str,
-        url: Option<&Url>,
-    ) -> Option<Url> {
-        let _ = (string, url);
+        symbol: &str,
+        converter: &UnitConverter,
+    ) -> UnitLength {
+        let _ = (symbol, converter);
         platform.never()
     }
 
-    /// `Foundation.URL.init(string:encodingInvalidCharacters:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(string:encodingInvalidCharacters:)")
-    )]
-    pub fn with_string_encoding_invalid_characters(
-        platform: Platform,
-        string: &str,
-        encoding_invalid_characters: bool,
-    ) -> Option<Url> {
-        let _ = (string, encoding_invalid_characters);
+    /// `Foundation.UnitLength.init(symbol:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitLength {
+        let _ = symbol;
         platform.never()
     }
 
-    /// `Foundation.URL.init(dataRepresentation:relativeTo:isAbsolute:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(dataRepresentation:relativeTo:isAbsolute:)")
-    )]
-    pub fn with_data_representation_relative_to_is_absolute(
-        platform: Platform,
-        data_representation: &[u8],
-        base: Option<&Url>,
-        is_absolute: bool,
-    ) -> Option<Url> {
-        let _ = (data_representation, base, is_absolute);
+    /// `Foundation.UnitLength.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitLength> {
+        let _ = coder;
         platform.never()
     }
+}
 
-    /// `Foundation.URL.init(resolvingAliasFileAt:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(resolvingAliasFileAt:options:)", throws)
-    )]
-    pub fn with_resolving_alias_file_at_options(
-        platform: Platform,
-        url: &Url,
-        options: NsurlBookmarkResolutionOptions,
-    ) -> Result<Url, Error> {
-        let _ = (url, options);
-        platform.never()
-    }
+/// `Foundation.UnitMass`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitMass"))]
+pub struct UnitMass {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.URL.dataRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataRepresentation"))]
-    pub fn data_representation(&self) -> Vec<u8> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.absoluteString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteString"))]
-    pub fn absolute_string(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.relativeString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "relativeString"))]
-    pub fn relative_string(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.baseURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseURL"))]
-    pub fn base_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.absoluteURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteURL"))]
-    pub fn absolute_url(&self) -> Url {
+impl Clone for UnitMass {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl Url {
-    /// `Foundation.URL.scheme`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scheme"))]
-    pub fn scheme(&self) -> Option<String> {
+impl UnitMass {
+    /// The value as a `Foundation.Dimension`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_dimension(&self) -> Dimension {
         match self.absent {}
     }
 
-    /// `Foundation.URL.isFileURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFileURL"))]
-    pub fn is_file_url(&self) -> bool {
+    /// The value as a `Foundation.Unit`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_unit(&self) -> Unit {
         match self.absent {}
     }
 
-    /// `Foundation.URL.host(percentEncoded:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "host(percentEncoded:)"))]
-    pub fn host(&self, percent_encoded: bool) -> Option<String> {
-        let _ = percent_encoded;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.URL.port`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port"))]
-    pub fn port(&self) -> Option<isize> {
-        match self.absent {}
+    /// The value, where `object` is a `Foundation.UnitMass`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UnitMass> {
+        let _ = object;
+        None
     }
 
-    /// `Foundation.URL.user(percentEncoded:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "user(percentEncoded:)"))]
-    pub fn user(&self, percent_encoded: bool) -> Option<String> {
-        let _ = percent_encoded;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.password(percentEncoded:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "password(percentEncoded:)"))]
-    pub fn password(&self, percent_encoded: bool) -> Option<String> {
-        let _ = percent_encoded;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.path(percentEncoded:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "path(percentEncoded:)"))]
-    pub fn path(&self, percent_encoded: bool) -> String {
-        let _ = percent_encoded;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.relativePath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "relativePath"))]
-    pub fn relative_path(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.query(percentEncoded:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "query(percentEncoded:)"))]
-    pub fn query(&self, percent_encoded: bool) -> Option<String> {
-        let _ = percent_encoded;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.fragment(percentEncoded:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fragment(percentEncoded:)"))]
-    pub fn fragment(&self, percent_encoded: bool) -> Option<String> {
-        let _ = percent_encoded;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UnitMass) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

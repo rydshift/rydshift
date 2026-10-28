@@ -3,190 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiNavigationItem {
-    /// `UIKit.UINavigationItem.titleView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleView"))]
-    pub fn title_view(&self) -> Option<UiView> {
+impl UiLocalizedIndexedCollation {
+    /// `UIKit.UILocalizedIndexedCollation.current()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "current()"))]
+    pub fn current(main: MainThread) -> UiLocalizedIndexedCollation {
+        main.never()
+    }
+
+    /// `UIKit.UILocalizedIndexedCollation.sectionTitles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionTitles"))]
+    pub fn section_titles(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UINavigationItem.titleView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleView", set))]
-    pub fn set_title_view(&self, value: Option<&UiView>) {
-        let _ = value;
+    /// `UIKit.UILocalizedIndexedCollation.sectionIndexTitles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionIndexTitles"))]
+    pub fn section_index_titles(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationItem.subtitle`.
+    /// `UIKit.UILocalizedIndexedCollation.section(forSectionIndexTitle:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "subtitle", available = "iOS 26.0, macCatalyst 26.0")
+        rydshift_tool::apple(method = "section(forSectionIndexTitle:)")
     )]
-    pub fn subtitle(&self, since: SinceIos26_0Catalyst26_0) -> Option<String> {
-        let _ = since;
+    pub fn section(&self, index_title_index: isize) -> isize {
+        let _ = index_title_index;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UINavigationItem.subtitle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "subtitle", set, available = "iOS 26.0, macCatalyst 26.0")
-    )]
-    pub fn set_subtitle(&self, since: SinceIos26_0Catalyst26_0, value: Option<&str>) {
-        let _ = (since, value);
-        match self.absent {}
+    /// `UIKit.UILocalizedIndexedCollation.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiLocalizedIndexedCollation {
+        main.never()
     }
+}
 
-    /// `UIKit.UINavigationItem.subtitleView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "subtitleView", available = "iOS 26.0, macCatalyst 26.0")
-    )]
-    pub fn subtitle_view(&self, since: SinceIos26_0Catalyst26_0) -> Option<UiView> {
-        let _ = since;
-        match self.absent {}
-    }
+/// `UIKit.UILongPressGestureRecognizer`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UILongPressGestureRecognizer", main_actor)
+)]
+pub struct UiLongPressGestureRecognizer {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// Sets `UIKit.UINavigationItem.subtitleView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "subtitleView",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_subtitle_view(&self, since: SinceIos26_0Catalyst26_0, value: Option<&UiView>) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationItem.largeTitle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "largeTitle", available = "iOS 26.0, macCatalyst 26.0")
-    )]
-    pub fn large_title(&self, since: SinceIos26_0Catalyst26_0) -> Option<String> {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationItem.largeTitle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "largeTitle",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_large_title(&self, since: SinceIos26_0Catalyst26_0, value: Option<&str>) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationItem.largeSubtitle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "largeSubtitle", available = "iOS 26.0, macCatalyst 26.0")
-    )]
-    pub fn large_subtitle(&self, since: SinceIos26_0Catalyst26_0) -> Option<String> {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationItem.largeSubtitle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "largeSubtitle",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_large_subtitle(&self, since: SinceIos26_0Catalyst26_0, value: Option<&str>) {
-        let _ = (since, value);
+impl Clone for UiLongPressGestureRecognizer {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiNavigationItem {
-    /// `UIKit.UINavigationItem.largeSubtitleView`.
+impl UiLongPressGestureRecognizer {
+    /// The value as a `UIKit.UIGestureRecognizer`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_gesture_recognizer(&self) -> UiGestureRecognizer {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UILongPressGestureRecognizer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiLongPressGestureRecognizer> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiLongPressGestureRecognizer) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiLongPressGestureRecognizer {
+    /// `UIKit.UILongPressGestureRecognizer.numberOfTapsRequired`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTapsRequired"))]
+    pub fn number_of_taps_required(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UILongPressGestureRecognizer.numberOfTapsRequired`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTapsRequired", set))]
+    pub fn set_number_of_taps_required(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UILongPressGestureRecognizer.numberOfTouchesRequired`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTouchesRequired"))]
+    pub fn number_of_touches_required(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UILongPressGestureRecognizer.numberOfTouchesRequired`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "largeSubtitleView",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(property = "numberOfTouchesRequired", set)
     )]
-    pub fn large_subtitle_view(&self, since: SinceIos26_0Catalyst26_0) -> Option<UiView> {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationItem.largeSubtitleView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "largeSubtitleView",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_large_subtitle_view(&self, since: SinceIos26_0Catalyst26_0, value: Option<&UiView>) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationItem.prompt`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prompt"))]
-    pub fn prompt(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationItem.prompt`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prompt", set))]
-    pub fn set_prompt(&self, value: Option<&str>) {
+    pub fn set_number_of_touches_required(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationItem.backBarButtonItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backBarButtonItem"))]
-    pub fn back_bar_button_item(&self) -> Option<UiBarButtonItem> {
+    /// `UIKit.UILongPressGestureRecognizer.minimumPressDuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumPressDuration"))]
+    pub fn minimum_press_duration(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UINavigationItem.backBarButtonItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backBarButtonItem", set))]
-    pub fn set_back_bar_button_item(&self, value: Option<&UiBarButtonItem>) {
+    /// Sets `UIKit.UILongPressGestureRecognizer.minimumPressDuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumPressDuration", set))]
+    pub fn set_minimum_press_duration(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationItem.backButtonTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backButtonTitle"))]
-    pub fn back_button_title(&self) -> Option<String> {
+    /// `UIKit.UILongPressGestureRecognizer.allowableMovement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowableMovement"))]
+    pub fn allowable_movement(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UINavigationItem.backButtonTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backButtonTitle", set))]
-    pub fn set_back_button_title(&self, value: Option<&str>) {
+    /// Sets `UIKit.UILongPressGestureRecognizer.allowableMovement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowableMovement", set))]
+    pub fn set_allowable_movement(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationItem.hidesBackButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBackButton"))]
-    pub fn hides_back_button(&self) -> bool {
+    /// `UIKit.UILongPressGestureRecognizer.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiLongPressGestureRecognizer {
+        main.never()
+    }
+
+    /// `UIKit.UILongPressGestureRecognizer.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiLongPressGestureRecognizer> {
+        let _ = coder;
+        main.never()
+    }
+}
+
+/// `UIKit.UIManagedDocument`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIManagedDocument", main_actor)
+)]
+pub struct UiManagedDocument {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiManagedDocument {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiManagedDocument {
+    /// The value as a `UIKit.UIDocument`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_document(&self) -> UiDocument {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UINavigationItem.hidesBackButton`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBackButton", set))]
-    pub fn set_hides_back_button(&self, value: bool) {
-        let _ = value;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIManagedDocument`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiManagedDocument> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiManagedDocument) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

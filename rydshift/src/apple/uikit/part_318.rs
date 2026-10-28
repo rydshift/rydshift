@@ -3,198 +3,189 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextFormattingViewControllerComponentKey {
-    /// `UIKit.UITextFormattingViewController.ComponentKey.listStyles`.
+impl UiTableView {
+    /// Sets `UIKit.UITableView.cellLayoutMarginsFollowReadableWidth`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "listStyles", main_actor, available = "iOS 18.0")
+        rydshift_tool::apple(property = "cellLayoutMarginsFollowReadableWidth", set)
     )]
-    pub fn list_styles(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.ComponentKey.textColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textColor", main_actor, available = "iOS 18.0")
-    )]
-    pub fn text_color(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.ComponentKey.highlight`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "highlight", main_actor, available = "iOS 18.0")
-    )]
-    pub fn highlight(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.ComponentKey.highlightPicker`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "highlightPicker",
-            main_actor,
-            available = "iOS 18.0"
-        )
-    )]
-    pub fn highlight_picker(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
-        main.never()
-    }
-}
-
-/// `UIKit.UITextFormattingViewController.Configuration`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        class = "UIKit.UITextFormattingViewController.Configuration",
-        main_actor,
-        available = "iOS 18.0"
-    )
-)]
-pub struct UiTextFormattingViewControllerConfiguration {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextFormattingViewControllerConfiguration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextFormattingViewControllerConfiguration {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UITextFormattingViewController.Configuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextFormattingViewControllerConfiguration> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextFormattingViewControllerConfiguration) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTextFormattingViewControllerConfiguration {
-    /// `UIKit.UITextFormattingViewController.Configuration.formattingStyles`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "formattingStyles", available = "iOS 18.0")
-    )]
-    pub fn formatting_styles(&self) -> Option<Vec<UiTextFormattingViewControllerFormattingStyle>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextFormattingViewController.Configuration.formattingStyles`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "formattingStyles", set, available = "iOS 18.0")
-    )]
-    pub fn set_formatting_styles(
-        &self,
-        value: Option<&[&UiTextFormattingViewControllerFormattingStyle]>,
-    ) {
+    pub fn set_cell_layout_margins_follow_readable_width(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.Configuration.groups`.
+    /// `UIKit.UITableView.insetsContentViewsToSafeArea`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "groups", available = "iOS 18.0")
+        rydshift_tool::apple(property = "insetsContentViewsToSafeArea")
     )]
-    pub fn groups(&self) -> Vec<UiTextFormattingViewControllerComponentGroup> {
+    pub fn insets_content_views_to_safe_area(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.Configuration.fontPickerConfiguration`.
+    /// Sets `UIKit.UITableView.insetsContentViewsToSafeArea`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "fontPickerConfiguration", available = "iOS 18.0")
+        rydshift_tool::apple(property = "insetsContentViewsToSafeArea", set)
     )]
-    pub fn font_picker_configuration(&self) -> Option<UiFontPickerViewControllerConfiguration> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextFormattingViewController.Configuration.fontPickerConfiguration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "fontPickerConfiguration", set, available = "iOS 18.0")
-    )]
-    pub fn set_font_picker_configuration(
-        &self,
-        value: Option<&UiFontPickerViewControllerConfiguration>,
-    ) {
+    pub fn set_insets_content_views_to_safe_area(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.Configuration.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "iOS 18.0")
-    )]
-    pub fn new(main: MainThread) -> UiTextFormattingViewControllerConfiguration {
-        main.never()
+    /// `UIKit.UITableView.tableHeaderView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableHeaderView"))]
+    pub fn table_header_view(&self) -> Option<UiView> {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.Configuration.init(groups:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(groups:)", available = "iOS 18.0")
-    )]
-    pub fn with_groups(
-        main: MainThread,
-        groups: &[&UiTextFormattingViewControllerComponentGroup],
-    ) -> UiTextFormattingViewControllerConfiguration {
-        let _ = groups;
-        main.never()
+    /// Sets `UIKit.UITableView.tableHeaderView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableHeaderView", set))]
+    pub fn set_table_header_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.Configuration.init(coder:)`.
+    /// `UIKit.UITableView.tableFooterView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableFooterView"))]
+    pub fn table_footer_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.tableFooterView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableFooterView", set))]
+    pub fn set_table_footer_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.dequeueReusableCell(withIdentifier:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(coder:)", available = "iOS 18.0")
+        rydshift_tool::apple(method = "dequeueReusableCell(withIdentifier:)")
     )]
-    pub fn with_coder(
-        main: MainThread,
-        coder: &NsCoder,
-    ) -> Option<UiTextFormattingViewControllerConfiguration> {
-        let _ = coder;
-        main.never()
+    pub fn dequeue_reusable_cell_with_identifier(
+        &self,
+        identifier: &str,
+    ) -> Option<UiTableViewCell> {
+        let _ = identifier;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.dequeueReusableCell(withIdentifier:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "dequeueReusableCell(withIdentifier:for:)")
+    )]
+    pub fn dequeue_reusable_cell_with_identifier_for(
+        &self,
+        identifier: &str,
+        index_path: &IndexPath,
+    ) -> UiTableViewCell {
+        let _ = (identifier, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.dequeueReusableHeaderFooterView(withIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "dequeueReusableHeaderFooterView(withIdentifier:)")
+    )]
+    pub fn dequeue_reusable_header_footer_view(
+        &self,
+        identifier: &str,
+    ) -> Option<UiTableViewHeaderFooterView> {
+        let _ = identifier;
+        match self.absent {}
     }
 }
 
-/// `UIKit.UITextFormattingViewController.FormattingDescriptor`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "UIKit.UITextFormattingViewController.FormattingDescriptor",
-        available = "iOS 18.0"
-    )
-)]
-pub struct UiTextFormattingViewControllerFormattingDescriptor {
-    pub(crate) absent: Absent,
-}
+impl UiTableView {
+    /// `UIKit.UITableView.register(_:forCellReuseIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "register(_:forCellReuseIdentifier:)")
+    )]
+    pub fn register_for_cell_reuse_identifier(&self, nib: Option<&UiNib>, identifier: &str) {
+        let _ = (nib, identifier);
+        match self.absent {}
+    }
 
-impl Clone for UiTextFormattingViewControllerFormattingDescriptor {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UITableView.register(_:forHeaderFooterViewReuseIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "register(_:forHeaderFooterViewReuseIdentifier:)")
+    )]
+    pub fn register_for_header_footer_view_reuse_identifier(
+        &self,
+        nib: Option<&UiNib>,
+        identifier: &str,
+    ) {
+        let _ = (nib, identifier);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.remembersLastFocusedIndexPath`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "remembersLastFocusedIndexPath")
+    )]
+    pub fn remembers_last_focused_index_path(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.remembersLastFocusedIndexPath`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "remembersLastFocusedIndexPath", set)
+    )]
+    pub fn set_remembers_last_focused_index_path(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.selectionFollowsFocus`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionFollowsFocus"))]
+    pub fn selection_follows_focus(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.selectionFollowsFocus`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "selectionFollowsFocus", set)
+    )]
+    pub fn set_selection_follows_focus(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.allowsFocus`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFocus"))]
+    pub fn allows_focus(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.allowsFocus`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFocus", set))]
+    pub fn set_allows_focus(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.allowsFocusDuringEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFocusDuringEditing"))]
+    pub fn allows_focus_during_editing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.allowsFocusDuringEditing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsFocusDuringEditing", set)
+    )]
+    pub fn set_allows_focus_during_editing(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }

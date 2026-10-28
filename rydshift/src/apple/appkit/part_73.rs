@@ -3,198 +3,218 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCollectionLayoutDimension {
-    /// `AppKit.NSCollectionLayoutDimension.fractionalWidth(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "fractionalWidth(_:)"))]
-    pub fn fractional_width(
-        main: MainThread,
-        fractional_width: f64,
-    ) -> NsCollectionLayoutDimension {
-        let _ = fractional_width;
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionLayoutDimension.fractionalHeight(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "fractionalHeight(_:)"))]
-    pub fn fractional_height(
-        main: MainThread,
-        fractional_height: f64,
-    ) -> NsCollectionLayoutDimension {
-        let _ = fractional_height;
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionLayoutDimension.absolute(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "absolute(_:)"))]
-    pub fn absolute(main: MainThread, absolute_dimension: f64) -> NsCollectionLayoutDimension {
-        let _ = absolute_dimension;
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionLayoutDimension.estimated(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "estimated(_:)"))]
-    pub fn estimated(main: MainThread, estimated_dimension: f64) -> NsCollectionLayoutDimension {
-        let _ = estimated_dimension;
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionLayoutDimension.isFractionalWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFractionalWidth"))]
-    pub fn is_fractional_width(&self) -> bool {
+impl NsBrowser {
+    /// `AppKit.NSBrowser.validateVisibleColumns()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateVisibleColumns()"))]
+    pub fn validate_visible_columns(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionLayoutDimension.isFractionalHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFractionalHeight"))]
-    pub fn is_fractional_height(&self) -> bool {
+    /// `AppKit.NSBrowser.scrollColumnsRight(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollColumnsRight(by:)"))]
+    pub fn scroll_columns_right(&self, shift_amount: isize) {
+        let _ = shift_amount;
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionLayoutDimension.isAbsolute`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAbsolute"))]
-    pub fn is_absolute(&self) -> bool {
+    /// `AppKit.NSBrowser.scrollColumnsLeft(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollColumnsLeft(by:)"))]
+    pub fn scroll_columns_left(&self, shift_amount: isize) {
+        let _ = shift_amount;
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionLayoutDimension.isEstimated`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEstimated"))]
-    pub fn is_estimated(&self) -> bool {
+    /// `AppKit.NSBrowser.scrollColumnToVisible(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollColumnToVisible(_:)"))]
+    pub fn scroll_column_to_visible(&self, column: isize) {
+        let _ = column;
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionLayoutDimension.dimension`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimension"))]
-    pub fn dimension(&self) -> f64 {
+    /// `AppKit.NSBrowser.lastColumn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastColumn"))]
+    pub fn last_column(&self) -> isize {
         match self.absent {}
     }
-}
 
-/// `AppKit.NSCollectionLayoutEdgeSpacing`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSCollectionLayoutEdgeSpacing", main_actor)
-)]
-pub struct NsCollectionLayoutEdgeSpacing {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
+    /// Sets `AppKit.NSBrowser.lastColumn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastColumn", set))]
+    pub fn set_last_column(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl Clone for NsCollectionLayoutEdgeSpacing {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `AppKit.NSBrowser.addColumn()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addColumn()"))]
+    pub fn add_column(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.numberOfVisibleColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfVisibleColumns"))]
+    pub fn number_of_visible_columns(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.firstVisibleColumn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstVisibleColumn"))]
+    pub fn first_visible_column(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.lastVisibleColumn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastVisibleColumn"))]
+    pub fn last_visible_column(&self) -> isize {
         match self.absent {}
     }
 }
 
-impl NsCollectionLayoutEdgeSpacing {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsBrowser {
+    /// `AppKit.NSBrowser.selectAll(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
+    pub fn select_all(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSCollectionLayoutEdgeSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCollectionLayoutEdgeSpacing> {
-        let _ = object;
-        None
+    /// `AppKit.NSBrowser.tile()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tile()"))]
+    pub fn tile(&self) {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCollectionLayoutEdgeSpacing) -> bool {
-        let _ = other;
+    /// `AppKit.NSBrowser.doClick(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "doClick(_:)"))]
+    pub fn do_click(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.doDoubleClick(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "doDoubleClick(_:)"))]
+    pub fn do_double_click(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.sendAction()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendAction()"))]
+    pub fn send_action(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.titleFrame(ofColumn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "titleFrame(ofColumn:)"))]
+    pub fn title_frame(&self, column: isize) -> CgRect {
+        let _ = column;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.drawTitle(ofColumn:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawTitle(ofColumn:in:)"))]
+    pub fn draw_title(&self, column: isize, rect: CgRect) {
+        let _ = (column, rect);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.titleHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleHeight"))]
+    pub fn title_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.frame(ofColumn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(ofColumn:)"))]
+    pub fn frame_of_column(&self, column: isize) -> CgRect {
+        let _ = column;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.frame(ofInsideOfColumn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(ofInsideOfColumn:)"))]
+    pub fn frame_of_inside_of_column(&self, column: isize) -> CgRect {
+        let _ = column;
         match self.absent {}
     }
 }
 
-impl NsCollectionLayoutEdgeSpacing {
-    /// `AppKit.NSCollectionLayoutEdgeSpacing.init(leading:top:trailing:bottom:)`.
+impl NsBrowser {
+    /// `AppKit.NSBrowser.frame(ofRow:inColumn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(ofRow:inColumn:)"))]
+    pub fn frame_of_row_in_column(&self, row: isize, column: isize) -> CgRect {
+        let _ = (row, column);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.columnWidth(forColumnContentWidth:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(leading:top:trailing:bottom:)")
+        rydshift_tool::apple(method = "columnWidth(forColumnContentWidth:)")
     )]
-    pub fn with_leading_top_trailing_bottom(
-        main: MainThread,
-        leading: Option<&NsCollectionLayoutSpacing>,
-        top: Option<&NsCollectionLayoutSpacing>,
-        trailing: Option<&NsCollectionLayoutSpacing>,
-        bottom: Option<&NsCollectionLayoutSpacing>,
-    ) -> NsCollectionLayoutEdgeSpacing {
-        let _ = (leading, top, trailing, bottom);
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionLayoutEdgeSpacing.leading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leading"))]
-    pub fn leading(&self) -> Option<NsCollectionLayoutSpacing> {
+    pub fn column_width(&self, column_content_width: f64) -> f64 {
+        let _ = column_content_width;
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionLayoutEdgeSpacing.top`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "top"))]
-    pub fn top(&self) -> Option<NsCollectionLayoutSpacing> {
+    /// `AppKit.NSBrowser.columnContentWidth(forColumnWidth:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "columnContentWidth(forColumnWidth:)")
+    )]
+    pub fn column_content_width(&self, column_width: f64) -> f64 {
+        let _ = column_width;
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionLayoutEdgeSpacing.trailing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailing"))]
-    pub fn trailing(&self) -> Option<NsCollectionLayoutSpacing> {
+    /// `AppKit.NSBrowser.columnResizingType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "columnResizingType"))]
+    pub fn column_resizing_type(&self) -> NsBrowserColumnResizingType {
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionLayoutEdgeSpacing.bottom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottom"))]
-    pub fn bottom(&self) -> Option<NsCollectionLayoutSpacing> {
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSCollectionLayoutGroup`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSCollectionLayoutGroup", main_actor)
-)]
-pub struct NsCollectionLayoutGroup {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsCollectionLayoutGroup {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsCollectionLayoutGroup {
-    /// The value as a `AppKit.NSCollectionLayoutItem`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_collection_layout_item(&self) -> NsCollectionLayoutItem {
+    /// Sets `AppKit.NSBrowser.columnResizingType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "columnResizingType", set))]
+    pub fn set_column_resizing_type(&self, value: NsBrowserColumnResizingType) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSBrowser.prefersAllColumnUserResizing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "prefersAllColumnUserResizing")
+    )]
+    pub fn prefers_all_column_user_resizing(&self) -> bool {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSCollectionLayoutGroup`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCollectionLayoutGroup> {
-        let _ = object;
-        None
+    /// Sets `AppKit.NSBrowser.prefersAllColumnUserResizing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "prefersAllColumnUserResizing", set)
+    )]
+    pub fn set_prefers_all_column_user_resizing(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCollectionLayoutGroup) -> bool {
-        let _ = other;
+    /// `AppKit.NSBrowser.setWidth(_:ofColumn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setWidth(_:ofColumn:)"))]
+    pub fn set_width(&self, column_width: f64, column_index: isize) {
+        let _ = (column_width, column_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.width(ofColumn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "width(ofColumn:)"))]
+    pub fn width(&self, column: isize) -> f64 {
+        let _ = column;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSBrowser.rowHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowHeight"))]
+    pub fn row_height(&self) -> f64 {
         match self.absent {}
     }
 }

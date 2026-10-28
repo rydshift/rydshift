@@ -3,223 +3,180 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlResourceKey {
-    /// `Foundation.URLResourceKey.ubiquitousItemDownloadingStatusKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "ubiquitousItemDownloadingStatusKey")
-    )]
-    pub fn ubiquitous_item_downloading_status_key(platform: Platform) -> UrlResourceKey {
+impl UrlProtocol {
+    /// `Foundation.URLProtocol.request`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "request"))]
+    pub fn request(&self) -> UrlRequest {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtocol.cachedResponse`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cachedResponse"))]
+    pub fn cached_response(&self) -> Option<CachedUrlResponse> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtocol.canInit(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canInit(with:)"))]
+    pub fn can_init_with_url_request(platform: Platform, request: &UrlRequest) -> bool {
+        let _ = request;
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.ubiquitousItemDownloadingErrorKey`.
+    /// `Foundation.URLProtocol.canonicalRequest(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "ubiquitousItemDownloadingErrorKey")
+        rydshift_tool::apple(static_method = "canonicalRequest(for:)")
     )]
-    pub fn ubiquitous_item_downloading_error_key(platform: Platform) -> UrlResourceKey {
+    pub fn canonical_request(platform: Platform, request: &UrlRequest) -> UrlRequest {
+        let _ = request;
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.ubiquitousItemUploadingErrorKey`.
+    /// `Foundation.URLProtocol.requestIsCacheEquivalent(_:to:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "ubiquitousItemUploadingErrorKey")
+        rydshift_tool::apple(static_method = "requestIsCacheEquivalent(_:to:)")
     )]
-    pub fn ubiquitous_item_uploading_error_key(platform: Platform) -> UrlResourceKey {
+    pub fn request_is_cache_equivalent(platform: Platform, a: &UrlRequest, b: &UrlRequest) -> bool {
+        let _ = (a, b);
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.ubiquitousItemDownloadRequestedKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "ubiquitousItemDownloadRequestedKey")
-    )]
-    pub fn ubiquitous_item_download_requested_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
+    /// `Foundation.URLProtocol.startLoading()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startLoading()"))]
+    pub fn start_loading(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.URLResourceKey.ubiquitousItemContainerDisplayNameKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "ubiquitousItemContainerDisplayNameKey")
-    )]
-    pub fn ubiquitous_item_container_display_name_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
+    /// `Foundation.URLProtocol.stopLoading()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopLoading()"))]
+    pub fn stop_loading(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.URLResourceKey.ubiquitousItemIsExcludedFromSyncKey`.
+    /// `Foundation.URLProtocol.setProperty(_:forKey:in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "ubiquitousItemIsExcludedFromSyncKey")
+        rydshift_tool::apple(static_method = "setProperty(_:forKey:in:)")
     )]
-    pub fn ubiquitous_item_is_excluded_from_sync_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.ubiquitousItemIsSharedKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "ubiquitousItemIsSharedKey")
-    )]
-    pub fn ubiquitous_item_is_shared_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.ubiquitousSharedItemCurrentUserRoleKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "ubiquitousSharedItemCurrentUserRoleKey")
-    )]
-    pub fn ubiquitous_shared_item_current_user_role_key(platform: Platform) -> UrlResourceKey {
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.ubiquitousSharedItemCurrentUserPermissionsKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "ubiquitousSharedItemCurrentUserPermissionsKey")
-    )]
-    pub fn ubiquitous_shared_item_current_user_permissions_key(
+    pub fn set_property(
         platform: Platform,
-    ) -> UrlResourceKey {
+        value: &NsObject,
+        key: &str,
+        request: &NsMutableUrlRequest,
+    ) {
+        let _ = (value, key, request);
         platform.never()
     }
 
-    /// `Foundation.URLResourceKey.ubiquitousSharedItemOwnerNameComponentsKey`.
+    /// `Foundation.URLProtocol.removeProperty(forKey:in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "ubiquitousSharedItemOwnerNameComponentsKey")
+        rydshift_tool::apple(static_method = "removeProperty(forKey:in:)")
     )]
-    pub fn ubiquitous_shared_item_owner_name_components_key(platform: Platform) -> UrlResourceKey {
+    pub fn remove_property(platform: Platform, key: &str, request: &NsMutableUrlRequest) {
+        let _ = (key, request);
+        platform.never()
+    }
+
+    /// `Foundation.URLProtocol.canInit(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canInit(with:)"))]
+    pub fn can_init_with_url_session_task(platform: Platform, task: &UrlSessionTask) -> bool {
+        let _ = task;
         platform.never()
     }
 }
 
-impl UrlResourceKey {
-    /// `Foundation.URLResourceKey.ubiquitousSharedItemMostRecentEditorNameComponentsKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "ubiquitousSharedItemMostRecentEditorNameComponentsKey"
-        )
-    )]
-    pub fn ubiquitous_shared_item_most_recent_editor_name_components_key(
-        platform: Platform,
-    ) -> UrlResourceKey {
-        platform.never()
+impl UrlProtocol {
+    /// `Foundation.URLProtocol.task`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "task"))]
+    pub fn task(&self) -> Option<UrlSessionTask> {
+        match self.absent {}
     }
 
-    /// `Foundation.URLResourceKey.ubiquitousItemSupportedSyncControlsKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "ubiquitousItemSupportedSyncControlsKey",
-            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn ubiquitous_item_supported_sync_controls_key(
-        platform: Platform,
-        since: Since26_0,
-    ) -> UrlResourceKey {
-        let _ = since;
-        platform.never()
-    }
-
-    /// `Foundation.URLResourceKey.ubiquitousItemIsSyncPausedKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "ubiquitousItemIsSyncPausedKey",
-            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn ubiquitous_item_is_sync_paused_key(
-        platform: Platform,
-        since: Since26_0,
-    ) -> UrlResourceKey {
-        let _ = since;
+    /// `Foundation.URLProtocol.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UrlProtocol {
         platform.never()
     }
 }
 
-/// `Foundation.URLResourceValues`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.URLResourceValues")
-)]
-pub struct UrlResourceValues {
+/// `Foundation.URLQueryItem`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.URLQueryItem"))]
+pub struct UrlQueryItem {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UrlResourceValues {
+impl Clone for UrlQueryItem {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UrlResourceValues {
+impl UrlQueryItem {
+    /// `Foundation.URLQueryItem.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLQueryItem.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
+    pub fn set_name(&mut self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLQueryItem.value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value"))]
+    pub fn value(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLQueryItem.value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value", set))]
+    pub fn set_value(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLQueryItem.init(name:value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:value:)"))]
+    pub fn with_name_value(platform: Platform, name: &str, value: Option<&str>) -> UrlQueryItem {
+        let _ = (name, value);
         platform.never()
     }
 
-    /// `Foundation.URLResourceValues.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> Option<String> {
+    /// `Foundation.URLQueryItem.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLResourceValues.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
-    pub fn set_name(&mut self, value: Option<&str>) {
-        let _ = value;
+    /// `Foundation.URLQueryItem.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.localizedName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedName"))]
-    pub fn localized_name(&self) -> Option<String> {
+    /// `Foundation.URLQueryItem.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
         match self.absent {}
     }
+}
 
-    /// `Foundation.URLResourceValues.isRegularFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRegularFile"))]
-    pub fn is_regular_file(&self) -> Option<bool> {
-        match self.absent {}
-    }
+/// `Foundation.URLRequest`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.URLRequest"))]
+pub struct UrlRequest {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.URLResourceValues.isDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDirectory"))]
-    pub fn is_directory(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.isSymbolicLink`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSymbolicLink"))]
-    pub fn is_symbolic_link(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.isVolume`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVolume"))]
-    pub fn is_volume(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.isPackage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPackage"))]
-    pub fn is_package(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLResourceValues.isPackage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPackage", set))]
-    pub fn set_is_package(&mut self, value: Option<bool>) {
-        let _ = value;
+impl Clone for UrlRequest {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

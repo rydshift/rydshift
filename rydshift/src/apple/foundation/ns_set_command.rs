@@ -196,28 +196,20 @@ impl NsSortDescriptor {
     pub fn new(platform: Platform) -> NsSortDescriptor {
         platform.never()
     }
-}
 
-/// `Foundation.NSSortOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSSortOptions", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsSortOptions(pub usize);
+    /// `Foundation.NSSortDescriptor.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
 
-impl NsSortOptions {
-    /// `Foundation.NSSortOptions.concurrent`.
-    pub const CONCURRENT: NsSortOptions = NsSortOptions(1);
-
-    /// `Foundation.NSSortOptions.stable`.
-    pub const STABLE: NsSortOptions = NsSortOptions(16);
-}
-
-impl std::ops::BitOr for NsSortOptions {
-    type Output = NsSortOptions;
-
-    fn bitor(self, other: NsSortOptions) -> NsSortOptions {
-        NsSortOptions(self.0 | other.0)
+    /// `Foundation.NSSortDescriptor.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
 }

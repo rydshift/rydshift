@@ -3,216 +3,209 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiDocument {
-    /// `UIKit.UIDocument.enableEditing()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableEditing()"))]
-    pub fn enable_editing(&self) {
+impl UiContentUnavailableConfigurationTextProperties {
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
+    pub fn font(&self) -> UiFont {
         match self.absent {}
     }
 
-    /// `UIKit.UIDocument.undoManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager"))]
-    pub fn undo_manager(&self) -> Option<UndoManager> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocument.undoManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager", set))]
-    pub fn set_undo_manager(&self, value: Option<&UndoManager>) {
+    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
+    pub fn set_font(&mut self, value: &UiFont) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIDocument.hasUnsavedChanges`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUnsavedChanges"))]
-    pub fn has_unsaved_changes(&self) -> bool {
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.color`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
+    pub fn color(&self) -> UiColor {
         match self.absent {}
     }
 
-    /// `UIKit.UIDocument.updateChangeCount(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateChangeCount(_:)"))]
-    pub fn update_change_count(&self, change: UiDocumentChangeKind) {
-        let _ = change;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.updateChangeCount(withToken:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "updateChangeCount(withToken:for:)")
-    )]
-    pub fn update_change_count_with_token_for(
-        &self,
-        change_count_token: &NsObject,
-        save_operation: UiDocumentSaveOperation,
-    ) {
-        let _ = (change_count_token, save_operation);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.savingFileType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "savingFileType"))]
-    pub fn saving_file_type(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.fileNameExtension(forType:saveOperation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fileNameExtension(forType:saveOperation:)")
-    )]
-    pub fn file_name_extension(
-        &self,
-        type_name: Option<&str>,
-        save_operation: UiDocumentSaveOperation,
-    ) -> String {
-        let _ = (type_name, save_operation);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.writeContents(_:to:for:originalContentsURL:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "writeContents(_:to:for:originalContentsURL:)", throws)
-    )]
-    pub fn write_contents(
-        &self,
-        contents: &NsObject,
-        url: &Url,
-        save_operation: UiDocumentSaveOperation,
-        original_contents_url: Option<&Url>,
-    ) -> Result<(), Error> {
-        let _ = (contents, url, save_operation, original_contents_url);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIDocument.read(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:)", throws))]
-    pub fn read(&self, url: &Url) -> Result<(), Error> {
-        let _ = url;
-        match self.absent {}
-    }
-}
-
-impl UiDocument {
-    /// `UIKit.UIDocument.userActivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity"))]
-    pub fn user_activity(&self) -> Option<NsUserActivity> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIDocument.userActivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity", set))]
-    pub fn set_user_activity(&self, value: Option<&NsUserActivity>) {
+    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.color`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
+    pub fn set_color(&mut self, value: &UiColor) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIDocument.updateUserActivityState(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateUserActivityState(_:)"))]
-    pub fn update_user_activity_state(&self, user_activity: &NsUserActivity) {
-        let _ = user_activity;
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode"))]
+    pub fn line_break_mode(&self) -> NsLineBreakMode {
         match self.absent {}
     }
 
-    /// `UIKit.UIDocument.restoreUserActivityState(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "restoreUserActivityState(_:)")
-    )]
-    pub fn restore_user_activity_state(&self, user_activity: &NsUserActivity) {
-        let _ = user_activity;
+    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode", set))]
+    pub fn set_line_break_mode(&mut self, value: NsLineBreakMode) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIDocument.userActivityURLKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userActivityURLKey"))]
-    pub fn user_activity_url_key(platform: Platform) -> String {
-        platform.never()
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.numberOfLines`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfLines"))]
+    pub fn number_of_lines(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `UIKit.UIDocument.stateChangedNotification`.
+    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.numberOfLines`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfLines", set))]
+    pub fn set_number_of_lines(&mut self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.adjustsFontSizeToFitWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "adjustsFontSizeToFitWidth"))]
+    pub fn adjusts_font_size_to_fit_width(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.adjustsFontSizeToFitWidth`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "stateChangedNotification")
+        rydshift_tool::apple(property = "adjustsFontSizeToFitWidth", set)
     )]
-    pub fn state_changed_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `UIKit.UIDocument.didMoveToWritableLocationNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "didMoveToWritableLocationNotification",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn did_move_to_writable_location_notification(
-        platform: Platform,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> NsNotificationName {
-        let _ = since;
-        platform.never()
-    }
-
-    /// `UIKit.UIDocument.didMoveToWritableLocationOldURLKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "didMoveToWritableLocationOldURLKey",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn did_move_to_writable_location_old_url_key(
-        platform: Platform,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> String {
-        let _ = since;
-        platform.never()
-    }
-
-    /// `UIKit.UIDocument.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiDocument {
-        platform.never()
+    pub fn set_adjusts_font_size_to_fit_width(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 }
 
-/// `UIKit.UIDocumentBrowserAction`.
+impl UiContentUnavailableConfigurationTextProperties {
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.minimumScaleFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumScaleFactor"))]
+    pub fn minimum_scale_factor(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.minimumScaleFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumScaleFactor", set))]
+    pub fn set_minimum_scale_factor(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.allowsDefaultTighteningForTruncation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsDefaultTighteningForTruncation")
+    )]
+    pub fn allows_default_tightening_for_truncation(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableConfiguration.TextProperties.allowsDefaultTighteningForTruncation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsDefaultTighteningForTruncation", set)
+    )]
+    pub fn set_allows_default_tightening_for_truncation(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIContentUnavailableConfiguration.TextProperties.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIContentUnavailableView`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIDocumentBrowserAction")
+    rydshift_tool::apple(class = "UIKit.UIContentUnavailableView", main_actor)
 )]
-pub struct UiDocumentBrowserAction {
+pub struct UiContentUnavailableView {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiDocumentBrowserAction {
+impl Clone for UiContentUnavailableView {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiDocumentBrowserAction {
+impl UiContentUnavailableView {
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIDocumentBrowserAction`.
+    /// The value, where `object` is a `UIKit.UIContentUnavailableView`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiDocumentBrowserAction> {
+    pub fn downcast(object: &NsObject) -> Option<UiContentUnavailableView> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiDocumentBrowserAction) -> bool {
+    pub fn identical(&self, other: &UiContentUnavailableView) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiContentUnavailableView {
+    /// `UIKit.UIContentUnavailableView.init(configuration:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(configuration:)"))]
+    pub fn with_configuration(
+        main: MainThread,
+        configuration: &UiContentUnavailableConfiguration,
+    ) -> UiContentUnavailableView {
+        let _ = configuration;
+        main.never()
+    }
+
+    /// `UIKit.UIContentUnavailableView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> UiContentUnavailableView {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UIContentUnavailableView.isScrollEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollEnabled"))]
+    pub fn is_scroll_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIContentUnavailableView.isScrollEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollEnabled", set))]
+    pub fn set_is_scroll_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }

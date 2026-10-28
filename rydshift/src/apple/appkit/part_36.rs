@@ -3,186 +3,193 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsArrayController {
-    /// `AppKit.NSArrayController.selectionIndexes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndexes"))]
-    pub fn selection_indexes(&self) -> IndexSet {
-        match self.absent {}
+impl NsAppKitVersion {
+    /// `AppKit.NSAppKitVersion.macOS13_0`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_0"))]
+    pub fn mac_os13_0(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSArrayController.setSelectionIndex(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelectionIndex(_:)"))]
-    pub fn set_selection_index(&self, index: isize) -> bool {
-        let _ = index;
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS13_1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_1"))]
+    pub fn mac_os13_1(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSArrayController.selectionIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndex"))]
-    pub fn selection_index(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS13_2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_2"))]
+    pub fn mac_os13_2(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSArrayController.addSelectionIndexes(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addSelectionIndexes(_:)"))]
-    pub fn add_selection_indexes(&self, indexes: &IndexSet) -> bool {
-        let _ = indexes;
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS13_3`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_3"))]
+    pub fn mac_os13_3(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSArrayController.removeSelectionIndexes(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeSelectionIndexes(_:)"))]
-    pub fn remove_selection_indexes(&self, indexes: &IndexSet) -> bool {
-        let _ = indexes;
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS13_4`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_4"))]
+    pub fn mac_os13_4(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSArrayController.setSelectedObjects(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelectedObjects(_:)"))]
-    pub fn set_selected_objects(&self, objects: &[&NsObject]) -> bool {
-        let _ = objects;
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS13_5`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_5"))]
+    pub fn mac_os13_5(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSArrayController.addSelectedObjects(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addSelectedObjects(_:)"))]
-    pub fn add_selected_objects(&self, objects: &[&NsObject]) -> bool {
-        let _ = objects;
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS13_6`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS13_6"))]
+    pub fn mac_os13_6(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSArrayController.removeSelectedObjects(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeSelectedObjects(_:)"))]
-    pub fn remove_selected_objects(&self, objects: &[&NsObject]) -> bool {
-        let _ = objects;
-        match self.absent {}
+    /// `AppKit.NSAppKitVersion.macOS14_0`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS14_0"))]
+    pub fn mac_os14_0(platform: Platform) -> NsAppKitVersion {
+        platform.never()
     }
 
-    /// `AppKit.NSArrayController.canInsert`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canInsert"))]
-    pub fn can_insert(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.canSelectNext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canSelectNext"))]
-    pub fn can_select_next(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl NsArrayController {
-    /// `AppKit.NSArrayController.canSelectPrevious`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canSelectPrevious"))]
-    pub fn can_select_previous(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.addObject(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addObject(_:)"))]
-    pub fn add_object(&self, object: &NsObject) {
-        let _ = object;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.add(contentsOf:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "add(contentsOf:)"))]
-    pub fn add_(&self, objects: &[&NsObject]) {
-        let _ = objects;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.insert(_:atArrangedObjectIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "insert(_:atArrangedObjectIndex:)")
-    )]
-    pub fn insert_at_arranged_object_index(&self, object: &NsObject, index: isize) {
-        let _ = (object, index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.insert(contentsOf:atArrangedObjectIndexes:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "insert(contentsOf:atArrangedObjectIndexes:)")
-    )]
-    pub fn insert_contents_of_at_arranged_object_indexes(
-        &self,
-        objects: &[&NsObject],
-        indexes: &IndexSet,
-    ) {
-        let _ = (objects, indexes);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.remove(atArrangedObjectIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "remove(atArrangedObjectIndex:)")
-    )]
-    pub fn remove_at_arranged_object_index(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.remove(atArrangedObjectIndexes:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "remove(atArrangedObjectIndexes:)")
-    )]
-    pub fn remove_at_arranged_object_indexes(&self, indexes: &IndexSet) {
-        let _ = indexes;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.removeObject(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeObject(_:)"))]
-    pub fn remove_object(&self, object: &NsObject) {
-        let _ = object;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.remove(contentsOf:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(contentsOf:)"))]
-    pub fn remove_contents_of(&self, objects: &[&NsObject]) {
-        let _ = objects;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.init(content:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(content:)"))]
-    pub fn with_content(platform: Platform, content: Option<&NsObject>) -> NsArrayController {
-        let _ = content;
+    /// `AppKit.NSAppKitVersion.macOS14_1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "macOS14_1"))]
+    pub fn mac_os14_1(platform: Platform) -> NsAppKitVersion {
         platform.never()
     }
 }
 
-impl NsArrayController {
-    /// `AppKit.NSArrayController.init(coder:)`.
+/// `AppKit.NSAppearance`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSAppearance"))]
+pub struct NsAppearance {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsAppearance {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsAppearance {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsAppearance> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsAppearance) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsAppearance {
+    /// `AppKit.NSAppearance.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> NsAppearanceName {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAppearance.performAsCurrentDrawingAppearance(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "performAsCurrentDrawingAppearance(_:)",
+            callback = "during"
+        )
+    )]
+    pub fn perform_as_current_drawing_appearance(&self, block: Box<dyn FnMut()>) {
+        let _ = block;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAppearance.init(named:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(named:)"))]
+    pub fn with_named(platform: Platform, name: &NsAppearanceName) -> Option<NsAppearance> {
+        let _ = name;
+        platform.never()
+    }
+
+    /// `AppKit.NSAppearance.init(appearanceNamed:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(appearanceNamed:bundle:)"))]
+    pub fn with_appearance_named_bundle(
+        platform: Platform,
+        name: &NsAppearanceName,
+        bundle: Option<&Bundle>,
+    ) -> Option<NsAppearance> {
+        let _ = (name, bundle);
+        platform.never()
+    }
+
+    /// `AppKit.NSAppearance.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsArrayController> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsAppearance> {
         let _ = coder;
         platform.never()
     }
 
-    /// `AppKit.NSArrayController.init()`.
+    /// `AppKit.NSAppearance.allowsVibrancy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsVibrancy"))]
+    pub fn allows_vibrancy(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAppearance.bestMatch(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "bestMatch(from:)"))]
+    pub fn best_match(&self, appearances: &[&NsAppearanceName]) -> Option<NsAppearanceName> {
+        let _ = appearances;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSAppearance.currentDrawing()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "currentDrawing()"))]
+    pub fn current_drawing(platform: Platform) -> NsAppearance {
+        platform.never()
+    }
+
+    /// `AppKit.NSAppearance.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsArrayController {
+    pub fn new(platform: Platform) -> NsAppearance {
+        platform.never()
+    }
+
+    /// `AppKit.NSAppearance.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+}
+
+impl NsAppearance {
+    /// `AppKit.NSAppearance.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
 }
 
-/// `Foundation.NSAttributedString.DocumentAttributeKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.NSAttributedString.DocumentAttributeKey")
-)]
-pub struct NsAttributedStringDocumentAttributeKey {
+/// `AppKit.NSAppearance.Name`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSAppearance.Name"))]
+pub struct NsAppearanceName {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsAttributedStringDocumentAttributeKey {
+impl Clone for NsAppearanceName {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}

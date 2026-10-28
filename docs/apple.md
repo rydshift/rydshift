@@ -71,7 +71,10 @@ graph says, and Catalyst has what iOS has where it says nothing of its own.
   deprecated anywhere, generic, async, or takes or gives what does not cross is left out too.
   `CGFloat` crosses as `f64` where Swift converts one to the other, which is where a value of
   one is written and not inside an optional or an array. A parameter of `Any` takes an
-  `&NsObject`, which every class bound is.
+  `&NsObject`, which every class bound is. A requirement of an Objective-C protocol a class
+  conforms to (`NSView`'s `identifier`, `UIView`'s `accessibilityIdentifier`) is a member of the
+  class nearest the root that conforms, running where the class does; a graph lists it only on
+  the protocol.
 - **Raw values** are in no graph: a program the generator compiles and runs on the Mac reads
   each.
 - **Swift is asked.** Each binding becomes a probe, a function that makes its call as a

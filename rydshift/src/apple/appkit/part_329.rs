@@ -3,226 +3,180 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextFieldCell {
-    /// Sets `AppKit.NSTextFieldCell.bezelStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bezelStyle", set))]
-    pub fn set_bezel_style(&self, value: NsTextFieldBezelStyle) {
+impl NsScrubberTextItemView {
+    /// `AppKit.NSScrubberTextItemView.textField`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textField"))]
+    pub fn text_field(&self) -> NsTextField {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSScrubberTextItemView.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSScrubberTextItemView.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextFieldCell.placeholderString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholderString"))]
-    pub fn placeholder_string(&self) -> Option<String> {
-        match self.absent {}
+    /// `AppKit.NSScrubberTextItemView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsScrubberTextItemView {
+        let _ = frame_rect;
+        main.never()
     }
 
-    /// Sets `AppKit.NSTextFieldCell.placeholderString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "placeholderString", set))]
-    pub fn set_placeholder_string(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSScrubberTextItemView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsScrubberTextItemView> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `AppKit.NSTextFieldCell.placeholderAttributedString`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "placeholderAttributedString")
-    )]
-    pub fn placeholder_attributed_string(&self) -> Option<NsAttributedString> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextFieldCell.placeholderAttributedString`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "placeholderAttributedString", set)
-    )]
-    pub fn set_placeholder_attributed_string(&self, value: Option<&NsAttributedString>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextFieldCell.setWantsNotificationForMarkedText(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setWantsNotificationForMarkedText(_:)")
-    )]
-    pub fn set_wants_notification_for_marked_text(&self, flag: bool) {
-        let _ = flag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextFieldCell.allowedInputSourceLocales`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedInputSourceLocales"))]
-    pub fn allowed_input_source_locales(&self) -> Option<Vec<String>> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextFieldCell.allowedInputSourceLocales`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowedInputSourceLocales", set)
-    )]
-    pub fn set_allowed_input_source_locales(&self, value: Option<&[&str]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextFieldCell.init()`.
+    /// `AppKit.NSScrubberTextItemView.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTextFieldCell {
+    pub fn new(main: MainThread) -> NsScrubberTextItemView {
         main.never()
     }
 }
 
-/// `AppKit.NSTextFinder`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextFinder"))]
-pub struct NsTextFinder {
+/// `AppKit.NSSearchField`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSSearchField", main_actor)
+)]
+pub struct NsSearchField {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsTextFinder {
+impl Clone for NsSearchField {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsTextFinder {
+impl NsSearchField {
+    /// The value as a `AppKit.NSTextField`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_text_field(&self) -> NsTextField {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSControl`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_control(&self) -> NsControl {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view(&self) -> NsView {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSTextFinder`.
+    /// The value, where `object` is a `AppKit.NSSearchField`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTextFinder> {
+    pub fn downcast(object: &NsObject) -> Option<NsSearchField> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTextFinder) -> bool {
+    pub fn identical(&self, other: &NsSearchField) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsTextFinder {
-    /// `AppKit.NSTextFinder.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTextFinder {
-        platform.never()
-    }
-
-    /// `AppKit.NSTextFinder.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> NsTextFinder {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSTextFinder.performAction(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performAction(_:)"))]
-    pub fn perform_action(&self, op: NsTextFinderAction) {
-        let _ = op;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextFinder.validateAction(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateAction(_:)"))]
-    pub fn validate_action(&self, op: NsTextFinderAction) -> bool {
-        let _ = op;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextFinder.cancelFindIndicator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancelFindIndicator()"))]
-    pub fn cancel_find_indicator(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextFinder.findIndicatorNeedsUpdate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "findIndicatorNeedsUpdate"))]
-    pub fn find_indicator_needs_update(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextFinder.findIndicatorNeedsUpdate`.
+impl NsSearchField {
+    /// `AppKit.NSSearchField.recentsTitleMenuItemTag`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "findIndicatorNeedsUpdate", set)
+        rydshift_tool::apple(static_property = "recentsTitleMenuItemTag")
     )]
-    pub fn set_find_indicator_needs_update(&self, value: bool) {
+    pub fn recents_title_menu_item_tag(main: MainThread) -> isize {
+        main.never()
+    }
+
+    /// `AppKit.NSSearchField.recentsMenuItemTag`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "recentsMenuItemTag"))]
+    pub fn recents_menu_item_tag(main: MainThread) -> isize {
+        main.never()
+    }
+
+    /// `AppKit.NSSearchField.clearRecentsMenuItemTag`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "clearRecentsMenuItemTag")
+    )]
+    pub fn clear_recents_menu_item_tag(main: MainThread) -> isize {
+        main.never()
+    }
+
+    /// `AppKit.NSSearchField.noRecentsMenuItemTag`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "noRecentsMenuItemTag")
+    )]
+    pub fn no_recents_menu_item_tag(main: MainThread) -> isize {
+        main.never()
+    }
+
+    /// `AppKit.NSSearchField.searchTextBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchTextBounds"))]
+    pub fn search_text_bounds(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSearchField.searchButtonBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchButtonBounds"))]
+    pub fn search_button_bounds(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSearchField.cancelButtonBounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cancelButtonBounds"))]
+    pub fn cancel_button_bounds(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSearchField.recentSearches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "recentSearches"))]
+    pub fn recent_searches(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSearchField.recentSearches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "recentSearches", set))]
+    pub fn set_recent_searches(&self, value: &[&str]) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextFinder.isIncrementalSearchingEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isIncrementalSearchingEnabled")
-    )]
-    pub fn is_incremental_searching_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextFinder.isIncrementalSearchingEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isIncrementalSearchingEnabled", set)
-    )]
-    pub fn set_is_incremental_searching_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextFinder.incrementalSearchingShouldDimContentView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "incrementalSearchingShouldDimContentView")
-    )]
-    pub fn incremental_searching_should_dim_content_view(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl NsTextFinder {
-    /// Sets `AppKit.NSTextFinder.incrementalSearchingShouldDimContentView`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "incrementalSearchingShouldDimContentView", set)
-    )]
-    pub fn set_incremental_searching_should_dim_content_view(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextFinder.incrementalMatchRanges`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "incrementalMatchRanges"))]
-    pub fn incremental_match_ranges(&self) -> Vec<NsValue> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextFinder.drawIncrementalMatchHighlight(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "drawIncrementalMatchHighlight(in:)")
-    )]
-    pub fn draw_incremental_match_highlight(platform: Platform, rect: CgRect) {
-        let _ = rect;
-        platform.never()
-    }
-
-    /// `AppKit.NSTextFinder.noteClientStringWillChange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "noteClientStringWillChange()")
-    )]
-    pub fn note_client_string_will_change(&self) {
+    /// `AppKit.NSSearchField.searchMenuTemplate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchMenuTemplate"))]
+    pub fn search_menu_template(&self) -> Option<NsMenu> {
         match self.absent {}
     }
 }

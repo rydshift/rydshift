@@ -3,200 +3,163 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlComponents {
-    /// Sets `Foundation.URLComponents.percentEncodedPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedPath", set))]
-    pub fn set_percent_encoded_path(&mut self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLComponents.percentEncodedQuery`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQuery"))]
-    pub fn percent_encoded_query(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLComponents.percentEncodedQuery`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQuery", set))]
-    pub fn set_percent_encoded_query(&mut self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLComponents.percentEncodedFragment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedFragment"))]
-    pub fn percent_encoded_fragment(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLComponents.percentEncodedFragment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "percentEncodedFragment", set)
-    )]
-    pub fn set_percent_encoded_fragment(&mut self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLComponents.queryItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "queryItems"))]
-    pub fn query_items(&self) -> Option<Vec<UrlQueryItem>> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLComponents.queryItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "queryItems", set))]
-    pub fn set_query_items(&mut self, value: Option<&[&UrlQueryItem]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLComponents.percentEncodedQueryItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQueryItems"))]
-    pub fn percent_encoded_query_items(&self) -> Option<Vec<UrlQueryItem>> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLComponents.percentEncodedQueryItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "percentEncodedQueryItems", set)
-    )]
-    pub fn set_percent_encoded_query_items(&mut self, value: Option<&[&UrlQueryItem]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLComponents.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-impl UrlComponents {
-    /// `Foundation.URLComponents.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLComponents.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.URLCredential`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.URLCredential"))]
-pub struct UrlCredential {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UrlCredential {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UrlCredential {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.URLCredential`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UrlCredential> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UrlCredential) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UrlCredential {
-    /// `Foundation.URLCredential.persistence`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "persistence"))]
-    pub fn persistence(&self) -> UrlCredentialPersistence {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLCredential.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UrlCredential> {
-        let _ = coder;
+impl Url {
+    /// `Foundation.URL.init(string:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
+    pub fn with_string(platform: Platform, string: &str) -> Option<Url> {
+        let _ = string;
         platform.never()
     }
 
-    /// `Foundation.URLCredential.init(user:password:persistence:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(user:password:persistence:)")
-    )]
-    pub fn with_user_password_persistence(
+    /// `Foundation.URL.init(string:relativeTo:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:relativeTo:)"))]
+    pub fn with_string_relative_to(
         platform: Platform,
-        user: &str,
-        password: &str,
-        persistence: UrlCredentialPersistence,
-    ) -> UrlCredential {
-        let _ = (user, password, persistence);
+        string: &str,
+        url: Option<&Url>,
+    ) -> Option<Url> {
+        let _ = (string, url);
         platform.never()
     }
 
-    /// `Foundation.URLCredential.user`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "user"))]
-    pub fn user(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLCredential.password`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "password"))]
-    pub fn password(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLCredential.hasPassword`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasPassword"))]
-    pub fn has_password(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLCredential.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UrlCredential {
+    /// `Foundation.URL.init(string:encodingInvalidCharacters:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(string:encodingInvalidCharacters:)")
+    )]
+    pub fn with_string_encoding_invalid_characters(
+        platform: Platform,
+        string: &str,
+        encoding_invalid_characters: bool,
+    ) -> Option<Url> {
+        let _ = (string, encoding_invalid_characters);
         platform.never()
+    }
+
+    /// `Foundation.URL.init(dataRepresentation:relativeTo:isAbsolute:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(dataRepresentation:relativeTo:isAbsolute:)")
+    )]
+    pub fn with_data_representation_relative_to_is_absolute(
+        platform: Platform,
+        data_representation: &[u8],
+        base: Option<&Url>,
+        is_absolute: bool,
+    ) -> Option<Url> {
+        let _ = (data_representation, base, is_absolute);
+        platform.never()
+    }
+
+    /// `Foundation.URL.init(resolvingAliasFileAt:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(resolvingAliasFileAt:options:)", throws)
+    )]
+    pub fn with_resolving_alias_file_at_options(
+        platform: Platform,
+        url: &Url,
+        options: NsurlBookmarkResolutionOptions,
+    ) -> Result<Url, Error> {
+        let _ = (url, options);
+        platform.never()
+    }
+
+    /// `Foundation.URL.dataRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataRepresentation"))]
+    pub fn data_representation(&self) -> Vec<u8> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.absoluteString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteString"))]
+    pub fn absolute_string(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.relativeString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "relativeString"))]
+    pub fn relative_string(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.baseURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseURL"))]
+    pub fn base_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.absoluteURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteURL"))]
+    pub fn absolute_url(&self) -> Url {
+        match self.absent {}
     }
 }
 
-/// `Foundation.URLCredential.Persistence`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.URLCredential.Persistence")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UrlCredentialPersistence(pub usize);
+impl Url {
+    /// `Foundation.URL.scheme`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scheme"))]
+    pub fn scheme(&self) -> Option<String> {
+        match self.absent {}
+    }
 
-impl UrlCredentialPersistence {
-    /// `Foundation.URLCredential.Persistence.none`.
-    pub const NONE: UrlCredentialPersistence = UrlCredentialPersistence(0);
+    /// `Foundation.URL.isFileURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFileURL"))]
+    pub fn is_file_url(&self) -> bool {
+        match self.absent {}
+    }
 
-    /// `Foundation.URLCredential.Persistence.forSession`.
-    pub const FOR_SESSION: UrlCredentialPersistence = UrlCredentialPersistence(1);
+    /// `Foundation.URL.host(percentEncoded:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "host(percentEncoded:)"))]
+    pub fn host(&self, percent_encoded: bool) -> Option<String> {
+        let _ = percent_encoded;
+        match self.absent {}
+    }
 
-    /// `Foundation.URLCredential.Persistence.permanent`.
-    pub const PERMANENT: UrlCredentialPersistence = UrlCredentialPersistence(2);
+    /// `Foundation.URL.port`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port"))]
+    pub fn port(&self) -> Option<isize> {
+        match self.absent {}
+    }
 
-    /// `Foundation.URLCredential.Persistence.synchronizable`.
-    pub const SYNCHRONIZABLE: UrlCredentialPersistence = UrlCredentialPersistence(3);
+    /// `Foundation.URL.user(percentEncoded:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "user(percentEncoded:)"))]
+    pub fn user(&self, percent_encoded: bool) -> Option<String> {
+        let _ = percent_encoded;
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.password(percentEncoded:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "password(percentEncoded:)"))]
+    pub fn password(&self, percent_encoded: bool) -> Option<String> {
+        let _ = percent_encoded;
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.path(percentEncoded:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "path(percentEncoded:)"))]
+    pub fn path(&self, percent_encoded: bool) -> String {
+        let _ = percent_encoded;
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.relativePath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "relativePath"))]
+    pub fn relative_path(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.query(percentEncoded:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "query(percentEncoded:)"))]
+    pub fn query(&self, percent_encoded: bool) -> Option<String> {
+        let _ = percent_encoded;
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.fragment(percentEncoded:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fragment(percentEncoded:)"))]
+    pub fn fragment(&self, percent_encoded: bool) -> Option<String> {
+        let _ = percent_encoded;
+        match self.absent {}
+    }
 }

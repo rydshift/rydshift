@@ -3,250 +3,226 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsExceptionName {
-    /// `Foundation.NSExceptionName.invalidArchiveOperationException`.
+impl NsDictionary {
+    /// `Foundation.NSDictionary.makeIterator()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeIterator()"))]
+    pub fn make_iterator(&self) -> NsDictionaryIterator {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.underestimatedCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "underestimatedCount"))]
+    pub fn underestimated_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.init(dictionary:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(dictionary:)"))]
+    pub fn with_dictionary(platform: Platform, other_dictionary: &NsDictionary) -> NsDictionary {
+        let _ = other_dictionary;
+        platform.never()
+    }
+
+    /// `Foundation.NSDictionary.count`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count"))]
+    pub fn count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.keyEnumerator()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyEnumerator()"))]
+    pub fn key_enumerator(&self) -> NsEnumerator {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsDictionary {
+        platform.never()
+    }
+
+    /// `Foundation.NSDictionary.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsDictionary> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSDictionary.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.descriptionInStringsFileFormat`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "invalidArchiveOperationException")
+        rydshift_tool::apple(property = "descriptionInStringsFileFormat")
     )]
-    pub fn invalid_archive_operation_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    pub fn description_in_strings_file_format(&self) -> String {
+        match self.absent {}
     }
 
-    /// `Foundation.NSExceptionName.invalidUnarchiveOperationException`.
+    /// `Foundation.NSDictionary.description(withLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "description(withLocale:)"))]
+    pub fn description_with_locale(&self, locale: Option<&NsObject>) -> String {
+        let _ = locale;
+        match self.absent {}
+    }
+}
+
+impl NsDictionary {
+    /// `Foundation.NSDictionary.description(withLocale:indent:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "invalidUnarchiveOperationException")
+        rydshift_tool::apple(method = "description(withLocale:indent:)")
     )]
-    pub fn invalid_unarchive_operation_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    pub fn description_with_locale_indent(
+        &self,
+        locale: Option<&NsObject>,
+        level: isize,
+    ) -> String {
+        let _ = (locale, level);
+        match self.absent {}
     }
 
-    /// `Foundation.NSExceptionName.characterConversionException`.
+    /// `Foundation.NSDictionary.objectEnumerator()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "objectEnumerator()"))]
+    pub fn object_enumerator(&self) -> NsEnumerator {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.write(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(to:)", throws))]
+    pub fn write(&self, url: &Url) -> Result<(), Error> {
+        let _ = url;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileSize()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileSize()"))]
+    pub fn file_size(&self) -> u64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileModificationDate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileModificationDate()"))]
+    pub fn file_modification_date(&self) -> Option<Date> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileType()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileType()"))]
+    pub fn file_type(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.filePosixPermissions()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "filePosixPermissions()"))]
+    pub fn file_posix_permissions(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileOwnerAccountName()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileOwnerAccountName()"))]
+    pub fn file_owner_account_name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileGroupOwnerAccountName()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileGroupOwnerAccountName()"))]
+    pub fn file_group_owner_account_name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileSystemNumber()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileSystemNumber()"))]
+    pub fn file_system_number(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+impl NsDictionary {
+    /// `Foundation.NSDictionary.fileSystemFileNumber()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileSystemFileNumber()"))]
+    pub fn file_system_file_number(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileExtensionHidden()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileExtensionHidden()"))]
+    pub fn file_extension_hidden(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileIsImmutable()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileIsImmutable()"))]
+    pub fn file_is_immutable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileIsAppendOnly()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileIsAppendOnly()"))]
+    pub fn file_is_append_only(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileCreationDate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileCreationDate()"))]
+    pub fn file_creation_date(&self) -> Option<Date> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileOwnerAccountID()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileOwnerAccountID()"))]
+    pub fn file_owner_account_id(&self) -> Option<NsNumber> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileGroupOwnerAccountID()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileGroupOwnerAccountID()"))]
+    pub fn file_group_owner_account_id(&self) -> Option<NsNumber> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "characterConversionException")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn character_conversion_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.parseErrorException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "parseErrorException")
-    )]
-    pub fn parse_error_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsExceptionName {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsExceptionName {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.decimalNumberExactnessException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "decimalNumberExactnessException")
-    )]
-    pub fn decimal_number_exactness_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.decimalNumberOverflowException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "decimalNumberOverflowException")
-    )]
-    pub fn decimal_number_overflow_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.decimalNumberUnderflowException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "decimalNumberUnderflowException")
-    )]
-    pub fn decimal_number_underflow_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.decimalNumberDivideByZeroException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "decimalNumberDivideByZeroException")
-    )]
-    pub fn decimal_number_divide_by_zero_exception(platform: Platform) -> NsExceptionName {
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
 }
 
-impl NsExceptionName {
-    /// `Foundation.NSExceptionName.genericException`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "genericException"))]
-    pub fn generic_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
+/// `Foundation.NSDictionary.Iterator`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.NSDictionary.Iterator")
+)]
+pub struct NsDictionaryIterator {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.NSExceptionName.rangeException`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rangeException"))]
-    pub fn range_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.invalidArgumentException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "invalidArgumentException")
-    )]
-    pub fn invalid_argument_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.internalInconsistencyException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "internalInconsistencyException")
-    )]
-    pub fn internal_inconsistency_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.mallocException`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mallocException"))]
-    pub fn malloc_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.objectInaccessibleException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "objectInaccessibleException")
-    )]
-    pub fn object_inaccessible_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.objectNotAvailableException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "objectNotAvailableException")
-    )]
-    pub fn object_not_available_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.destinationInvalidException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "destinationInvalidException")
-    )]
-    pub fn destination_invalid_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.portTimeoutException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "portTimeoutException")
-    )]
-    pub fn port_timeout_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.invalidSendPortException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "invalidSendPortException")
-    )]
-    pub fn invalid_send_port_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+impl Clone for NsDictionaryIterator {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }
 
-impl NsExceptionName {
-    /// `Foundation.NSExceptionName.invalidReceivePortException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "invalidReceivePortException")
-    )]
-    pub fn invalid_receive_port_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.portSendException`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "portSendException"))]
-    pub fn port_send_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.portReceiveException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "portReceiveException")
-    )]
-    pub fn port_receive_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.oldStyleException`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "oldStyleException"))]
-    pub fn old_style_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.inconsistentArchiveException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "inconsistentArchiveException")
-    )]
-    pub fn inconsistent_archive_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.invocationOperationVoidResultException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "invocationOperationVoidResultException")
-    )]
-    pub fn invocation_operation_void_result_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.invocationOperationCancelledException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "invocationOperationCancelledException")
-    )]
-    pub fn invocation_operation_cancelled_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.undefinedKeyException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "undefinedKeyException")
-    )]
-    pub fn undefined_key_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.fileHandleOperationException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileHandleOperationException")
-    )]
-    pub fn file_handle_operation_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+impl NsDictionaryIterator {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsDictionaryIterator) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

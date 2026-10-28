@@ -3,172 +3,229 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiListContentConfiguration {
-    /// Sets `UIKit.UIListContentConfiguration.imageToTextPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageToTextPadding", set))]
-    pub fn set_image_to_text_padding(&mut self, value: f64) {
-        let _ = value;
+impl UiImpactFeedbackGenerator {
+    /// `UIKit.UIImpactFeedbackGenerator.init(style:view:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:view:)"))]
+    pub fn with_style_view(
+        main: MainThread,
+        style: UiImpactFeedbackGeneratorFeedbackStyle,
+        view: &UiView,
+    ) -> UiImpactFeedbackGenerator {
+        let _ = (style, view);
+        main.never()
+    }
+
+    /// `UIKit.UIImpactFeedbackGenerator.impactOccurred()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "impactOccurred()"))]
+    pub fn impact_occurred(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UIListContentConfiguration.textToSecondaryTextHorizontalPadding`.
+    /// `UIKit.UIImpactFeedbackGenerator.impactOccurred(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "impactOccurred(at:)"))]
+    pub fn impact_occurred_at(&self, location: CgPoint) {
+        let _ = location;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImpactFeedbackGenerator.impactOccurred(intensity:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "impactOccurred(intensity:)"))]
+    pub fn impact_occurred_intensity(&self, intensity: f64) {
+        let _ = intensity;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImpactFeedbackGenerator.impactOccurred(intensity:at:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "textToSecondaryTextHorizontalPadding")
+        rydshift_tool::apple(method = "impactOccurred(intensity:at:)")
     )]
-    pub fn text_to_secondary_text_horizontal_padding(&self) -> f64 {
+    pub fn impact_occurred_intensity_at(&self, intensity: f64, location: CgPoint) {
+        let _ = (intensity, location);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIListContentConfiguration.textToSecondaryTextHorizontalPadding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "textToSecondaryTextHorizontalPadding", set)
-    )]
-    pub fn set_text_to_secondary_text_horizontal_padding(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListContentConfiguration.textToSecondaryTextVerticalPadding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "textToSecondaryTextVerticalPadding")
-    )]
-    pub fn text_to_secondary_text_vertical_padding(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIListContentConfiguration.textToSecondaryTextVerticalPadding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "textToSecondaryTextVerticalPadding", set)
-    )]
-    pub fn set_text_to_secondary_text_vertical_padding(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListContentConfiguration.alpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha"))]
-    pub fn alpha(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIListContentConfiguration.alpha`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha", set))]
-    pub fn set_alpha(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListContentConfiguration.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListContentConfiguration.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListContentConfiguration.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
+    /// `UIKit.UIImpactFeedbackGenerator.init(view:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
+    pub fn with_view(main: MainThread, view: &UiView) -> UiImpactFeedbackGenerator {
+        let _ = view;
+        main.never()
     }
 }
 
-/// `UIKit.UIListContentConfiguration.ImageProperties`.
+/// `UIKit.UIImpactFeedbackGenerator.FeedbackStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIListContentConfiguration.ImageProperties")
+    rydshift_tool::apple(cases = "UIKit.UIImpactFeedbackGenerator.FeedbackStyle")
 )]
-pub struct UiListContentConfigurationImageProperties {
-    pub(crate) absent: Absent,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiImpactFeedbackGeneratorFeedbackStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "light"))]
+    Light,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
+    Medium,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "heavy"))]
+    Heavy,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "soft"))]
+    Soft,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "rigid"))]
+    Rigid,
 }
 
-impl Clone for UiListContentConfigurationImageProperties {
+/// `UIKit.UIInputView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIInputView", main_actor)
+)]
+pub struct UiInputView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiInputView {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiListContentConfigurationImageProperties {
-    /// `UIKit.UIListContentConfiguration.ImageProperties.preferredSymbolConfiguration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredSymbolConfiguration")
-    )]
-    pub fn preferred_symbol_configuration(&self) -> Option<UiImageSymbolConfiguration> {
+impl UiInputView {
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIListContentConfiguration.ImageProperties.preferredSymbolConfiguration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredSymbolConfiguration", set)
-    )]
-    pub fn set_preferred_symbol_configuration(
-        &mut self,
-        value: Option<&UiImageSymbolConfiguration>,
-    ) {
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIInputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiInputView> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiInputView) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiInputView {
+    /// `UIKit.UIInputView.inputViewStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputViewStyle"))]
+    pub fn input_view_style(&self) -> UiInputViewStyle {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIInputView.allowsSelfSizing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelfSizing"))]
+    pub fn allows_self_sizing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIInputView.allowsSelfSizing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelfSizing", set))]
+    pub fn set_allows_self_sizing(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIListContentConfiguration.ImageProperties.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
-    pub fn tint_color(&self) -> Option<UiColor> {
+    /// `UIKit.UIInputView.init(frame:inputViewStyle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:inputViewStyle:)"))]
+    pub fn with_frame_input_view_style(
+        main: MainThread,
+        frame: CgRect,
+        input_view_style: UiInputViewStyle,
+    ) -> UiInputView {
+        let _ = (frame, input_view_style);
+        main.never()
+    }
+
+    /// `UIKit.UIInputView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiInputView> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UIInputView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiInputView {
+        let _ = frame;
+        main.never()
+    }
+
+    /// `UIKit.UIInputView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiInputView {
+        main.never()
+    }
+}
+
+/// `UIKit.UIInputViewController`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIInputViewController", main_actor)
+)]
+pub struct UiInputViewController {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiInputViewController {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiInputViewController {
+    /// The value as a `UIKit.UIViewController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view_controller(&self) -> UiViewController {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIListContentConfiguration.ImageProperties.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
-    pub fn set_tint_color(&mut self, value: Option<&UiColor>) {
-        let _ = value;
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
-    /// `UIKit.UIListContentConfiguration.ImageProperties.tintColorTransformer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColorTransformer"))]
-    pub fn tint_color_transformer(&self) -> Option<UiConfigurationColorTransformer> {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIListContentConfiguration.ImageProperties.tintColorTransformer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColorTransformer", set))]
-    pub fn set_tint_color_transformer(&mut self, value: Option<&UiConfigurationColorTransformer>) {
-        let _ = value;
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UIInputViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiInputViewController> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIListContentConfiguration.ImageProperties.resolvedTintColor(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resolvedTintColor(for:)"))]
-    pub fn resolved_tint_color(&self, tint_color: &UiColor) -> UiColor {
-        let _ = tint_color;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListContentConfiguration.ImageProperties.cornerRadius`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerRadius"))]
-    pub fn corner_radius(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIListContentConfiguration.ImageProperties.cornerRadius`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerRadius", set))]
-    pub fn set_corner_radius(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListContentConfiguration.ImageProperties.maximumSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumSize"))]
-    pub fn maximum_size(&self) -> CgSize {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiInputViewController) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

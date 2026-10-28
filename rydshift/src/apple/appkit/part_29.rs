@@ -3,220 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsApplication {
-    /// `AppKit.NSApplication.window(withWindowNumber:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "window(withWindowNumber:)"))]
-    pub fn window(&self, window_num: isize) -> Option<NsWindow> {
-        let _ = window_num;
-        match self.absent {}
+impl NsAccessibilitySubrole {
+    /// `AppKit.NSAccessibility.Subrole.textLink`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textLink"))]
+    pub fn text_link(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.mainWindow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mainWindow"))]
-    pub fn main_window(&self) -> Option<NsWindow> {
-        match self.absent {}
+    /// `AppKit.NSAccessibility.Subrole.timeline`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "timeline"))]
+    pub fn timeline(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.keyWindow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyWindow"))]
-    pub fn key_window(&self) -> Option<NsWindow> {
-        match self.absent {}
+    /// `AppKit.NSAccessibility.Subrole.sortButton`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sortButton"))]
+    pub fn sort_button(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.isActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive"))]
-    pub fn is_active(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSAccessibility.Subrole.ratingIndicator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ratingIndicator"))]
+    pub fn rating_indicator(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
-    pub fn is_hidden(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSAccessibility.Subrole.contentList`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "contentList"))]
+    pub fn content_list(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.isRunning`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRunning"))]
-    pub fn is_running(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSAccessibility.Subrole.definitionList`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "definitionList"))]
+    pub fn definition_list(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
     }
 
-    /// `AppKit.NSApplication.applicationShouldSuppressHighDynamicRangeContent`.
+    /// `AppKit.NSAccessibility.Subrole.fullScreenButton`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fullScreenButton"))]
+    pub fn full_screen_button(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Subrole.toggle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toggle"))]
+    pub fn toggle(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Subrole.switch`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "switch"))]
+    pub fn switch(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Subrole.descriptionList`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "descriptionList"))]
+    pub fn description_list(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
+    }
+}
+
+impl NsAccessibilitySubrole {
+    /// `AppKit.NSAccessibility.Subrole.tabButtonSubrole`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tabButtonSubrole"))]
+    pub fn tab_button_subrole(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Subrole.collectionListSubrole`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "applicationShouldSuppressHighDynamicRangeContent",
-            available = "macOS 26.0"
-        )
+        rydshift_tool::apple(static_property = "collectionListSubrole")
     )]
-    pub fn application_should_suppress_high_dynamic_range_content(
-        &self,
-        since: SinceMacos26_0,
-    ) -> bool {
+    pub fn collection_list_subrole(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Subrole.sectionListSubrole`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sectionListSubrole"))]
+    pub fn section_list_subrole(platform: Platform) -> NsAccessibilitySubrole {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.Subrole.suggestionSubrole`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "suggestionSubrole", available = "macOS 26.0")
+    )]
+    pub fn suggestion_subrole(platform: Platform, since: SinceMacos26_0) -> NsAccessibilitySubrole {
         let _ = since;
-        match self.absent {}
+        platform.never()
     }
+}
 
-    /// `AppKit.NSApplication.deactivate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deactivate()"))]
-    pub fn deactivate(&self) {
-        match self.absent {}
-    }
+/// `AppKit.NSAccessibilityUnits`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSAccessibilityUnits"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsAccessibilityUnits {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unknown"))]
+    Unknown,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "inches"))]
+    Inches,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "centimeters"))]
+    Centimeters,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "points"))]
+    Points,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "picas"))]
+    Picas,
+}
 
-    /// `AppKit.NSApplication.activate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activate()"))]
-    pub fn activate(&self) {
-        match self.absent {}
-    }
+/// `AppKit.NSActionCell`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSActionCell", main_actor)
+)]
+pub struct NsActionCell {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `AppKit.NSApplication.yieldActivation(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "yieldActivation(to:)"))]
-    pub fn yield_activation_to(&self, application: &NsRunningApplication) {
-        let _ = application;
+impl Clone for NsActionCell {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsApplication {
-    /// `AppKit.NSApplication.yieldActivation(toApplicationWithBundleIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "yieldActivation(toApplicationWithBundleIdentifier:)")
-    )]
-    pub fn yield_activation_to_application_with_bundle_identifier(&self, bundle_identifier: &str) {
-        let _ = bundle_identifier;
+impl NsActionCell {
+    /// The value as a `AppKit.NSCell`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_cell(&self) -> NsCell {
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.hideOtherApplications(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hideOtherApplications(_:)"))]
-    pub fn hide_other_applications(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.unhideAllApplications(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unhideAllApplications(_:)"))]
-    pub fn unhide_all_applications(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSActionCell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsActionCell> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSApplication.finishLaunching()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "finishLaunching()"))]
-    pub fn finish_launching(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.run()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "run()"))]
-    pub fn run(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.runModal(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runModal(for:)"))]
-    pub fn run_modal(&self, window: &NsWindow) -> NsApplicationModalResponse {
-        let _ = window;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.stop(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stop(_:)"))]
-    pub fn stop(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.stopModal()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopModal()"))]
-    pub fn stop_modal(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.stopModal(withCode:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopModal(withCode:)"))]
-    pub fn stop_modal_with_code(&self, return_code: &NsApplicationModalResponse) {
-        let _ = return_code;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.abortModal()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "abortModal()"))]
-    pub fn abort_modal(&self) {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsActionCell) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl NsApplication {
-    /// `AppKit.NSApplication.modalWindow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modalWindow"))]
-    pub fn modal_window(&self) -> Option<NsWindow> {
+impl NsActionCell {
+    /// `AppKit.NSActionCell.tag`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag"))]
+    pub fn tag(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.terminate(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "terminate(_:)"))]
-    pub fn terminate(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.requestUserAttention(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "requestUserAttention(_:)"))]
-    pub fn request_user_attention(
-        &self,
-        request_type: NsApplicationRequestUserAttentionType,
-    ) -> isize {
-        let _ = request_type;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.cancelUserAttentionRequest(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "cancelUserAttentionRequest(_:)")
-    )]
-    pub fn cancel_user_attention_request(&self, request: isize) {
-        let _ = request;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.preventWindowOrdering()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "preventWindowOrdering()"))]
-    pub fn prevent_window_ordering(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.windows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windows"))]
-    pub fn windows(&self) -> Vec<NsWindow> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.setWindowsNeedUpdate(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setWindowsNeedUpdate(_:)"))]
-    pub fn set_windows_need_update(&self, need_update: bool) {
-        let _ = need_update;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.updateWindows()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateWindows()"))]
-    pub fn update_windows(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.mainMenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mainMenu"))]
-    pub fn main_menu(&self) -> Option<NsMenu> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSApplication.mainMenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mainMenu", set))]
-    pub fn set_main_menu(&self, value: Option<&NsMenu>) {
+    /// Sets `AppKit.NSActionCell.tag`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag", set))]
+    pub fn set_tag(&self, value: isize) {
         let _ = value;
         match self.absent {}
+    }
+
+    /// `AppKit.NSActionCell.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsActionCell {
+        main.never()
+    }
+
+    /// `AppKit.NSActionCell.init(textCell:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
+    pub fn with_text_cell(main: MainThread, string: &str) -> NsActionCell {
+        let _ = string;
+        main.never()
+    }
+
+    /// `AppKit.NSActionCell.init(imageCell:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(imageCell:)"))]
+    pub fn with_image_cell(main: MainThread, image: Option<&NsImage>) -> NsActionCell {
+        let _ = image;
+        main.never()
+    }
+
+    /// `AppKit.NSActionCell.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsActionCell {
+        let _ = coder;
+        main.never()
     }
 }

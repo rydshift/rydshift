@@ -3,172 +3,248 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMenu {
-    /// Sets `AppKit.NSMenu.userInterfaceLayoutDirection`.
+impl NsImage {
+    /// `AppKit.NSImage.folderSmartName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "folderSmartName"))]
+    pub fn folder_smart_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.followLinkFreestandingTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection", set)
+        rydshift_tool::apple(static_property = "followLinkFreestandingTemplateName")
     )]
-    pub fn set_user_interface_layout_direction(&self, value: NsUserInterfaceLayoutDirection) {
-        let _ = value;
-        match self.absent {}
+    pub fn follow_link_freestanding_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenu.presentationStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentationStyle"))]
-    pub fn presentation_style(&self) -> NsMenuPresentationStyle {
-        match self.absent {}
+    /// `AppKit.NSImage.homeTemplateName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "homeTemplateName"))]
+    pub fn home_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSMenu.presentationStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentationStyle", set))]
-    pub fn set_presentation_style(&self, value: NsMenuPresentationStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.selectionMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode"))]
-    pub fn selection_mode(&self) -> NsMenuSelectionMode {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenu.selectionMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode", set))]
-    pub fn set_selection_mode(&self, value: NsMenuSelectionMode) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.selectedItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItems"))]
-    pub fn selected_items(&self) -> Vec<NsMenuItem> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenu.selectedItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItems", set))]
-    pub fn set_selected_items(&self, value: &[&NsMenuItem]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.submenuAction(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "submenuAction(_:)"))]
-    pub fn submenu_action(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.propertiesToUpdate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "propertiesToUpdate"))]
-    pub fn properties_to_update(&self) -> NsMenuProperties {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.willSendActionNotification`.
+    /// `AppKit.NSImage.iChatTheaterTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "willSendActionNotification")
+        rydshift_tool::apple(static_property = "iChatTheaterTemplateName")
     )]
-    pub fn will_send_action_notification(platform: Platform) -> NsNotificationName {
+    pub fn i_chat_theater_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.lockLockedTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "lockLockedTemplateName")
+    )]
+    pub fn lock_locked_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.lockUnlockedTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "lockUnlockedTemplateName")
+    )]
+    pub fn lock_unlocked_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.networkName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "networkName"))]
+    pub fn network_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.pathTemplateName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pathTemplateName"))]
+    pub fn path_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.quickLookTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "quickLookTemplateName")
+    )]
+    pub fn quick_look_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.refreshFreestandingTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "refreshFreestandingTemplateName")
+    )]
+    pub fn refresh_freestanding_template_name(platform: Platform) -> String {
         platform.never()
     }
 }
 
-impl NsMenu {
-    /// `AppKit.NSMenu.didSendActionNotification`.
+impl NsImage {
+    /// `AppKit.NSImage.refreshTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didSendActionNotification")
+        rydshift_tool::apple(static_property = "refreshTemplateName")
     )]
-    pub fn did_send_action_notification(platform: Platform) -> NsNotificationName {
+    pub fn refresh_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSMenu.didAddItemNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didAddItemNotification")
-    )]
-    pub fn did_add_item_notification(platform: Platform) -> NsNotificationName {
+    /// `AppKit.NSImage.removeTemplateName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "removeTemplateName"))]
+    pub fn remove_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSMenu.didRemoveItemNotification`.
+    /// `AppKit.NSImage.revealFreestandingTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didRemoveItemNotification")
+        rydshift_tool::apple(static_property = "revealFreestandingTemplateName")
     )]
-    pub fn did_remove_item_notification(platform: Platform) -> NsNotificationName {
+    pub fn reveal_freestanding_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSMenu.didChangeItemNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeItemNotification")
-    )]
-    pub fn did_change_item_notification(platform: Platform) -> NsNotificationName {
+    /// `AppKit.NSImage.shareTemplateName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shareTemplateName"))]
+    pub fn share_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSMenu.didBeginTrackingNotification`.
+    /// `AppKit.NSImage.slideshowTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didBeginTrackingNotification")
+        rydshift_tool::apple(static_property = "slideshowTemplateName")
     )]
-    pub fn did_begin_tracking_notification(platform: Platform) -> NsNotificationName {
+    pub fn slideshow_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSMenu.didEndTrackingNotification`.
+    /// `AppKit.NSImage.statusAvailableName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didEndTrackingNotification")
+        rydshift_tool::apple(static_property = "statusAvailableName")
     )]
-    pub fn did_end_tracking_notification(platform: Platform) -> NsNotificationName {
+    pub fn status_available_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSMenu.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsMenu {
+    /// `AppKit.NSImage.statusNoneName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "statusNoneName"))]
+    pub fn status_none_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.statusPartiallyAvailableName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "statusPartiallyAvailableName")
+    )]
+    pub fn status_partially_available_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.statusUnavailableName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "statusUnavailableName")
+    )]
+    pub fn status_unavailable_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.stopProgressFreestandingTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "stopProgressFreestandingTemplateName")
+    )]
+    pub fn stop_progress_freestanding_template_name(platform: Platform) -> String {
         platform.never()
     }
 }
 
-/// `AppKit.NSMenuItem`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSMenuItem"))]
-pub struct NsMenuItem {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsMenuItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsMenuItem {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+impl NsImage {
+    /// `AppKit.NSImage.stopProgressTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "stopProgressTemplateName")
+    )]
+    pub fn stop_progress_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// The value, where `object` is a `AppKit.NSMenuItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsMenuItem> {
-        let _ = object;
-        None
+    /// `AppKit.NSImage.trashEmptyName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "trashEmptyName"))]
+    pub fn trash_empty_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsMenuItem) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `AppKit.NSImage.trashFullName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "trashFullName"))]
+    pub fn trash_full_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.actionTemplateName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "actionTemplateName"))]
+    pub fn action_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.smartBadgeTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "smartBadgeTemplateName")
+    )]
+    pub fn smart_badge_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.iconViewTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "iconViewTemplateName")
+    )]
+    pub fn icon_view_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.listViewTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "listViewTemplateName")
+    )]
+    pub fn list_view_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.columnViewTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "columnViewTemplateName")
+    )]
+    pub fn column_view_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.flowViewTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "flowViewTemplateName")
+    )]
+    pub fn flow_view_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.invalidDataFreestandingTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "invalidDataFreestandingTemplateName")
+    )]
+    pub fn invalid_data_freestanding_template_name(platform: Platform) -> String {
+        platform.never()
     }
 }

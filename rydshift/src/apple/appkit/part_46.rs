@@ -3,200 +3,209 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsBindingName {
-    /// `AppKit.NSBindingName.initialKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "initialKey"))]
-    pub fn initial_key(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.initialValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "initialValue"))]
-    pub fn initial_value(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.isIndeterminate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isIndeterminate"))]
-    pub fn is_indeterminate(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "label"))]
-    pub fn label(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.localizedKeyDictionary`.
+impl NsApplication {
+    /// `AppKit.NSApplication.setAccessibilityAttributedUserInputLabels(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "localizedKeyDictionary")
+        rydshift_tool::apple(method = "setAccessibilityAttributedUserInputLabels(_:)")
     )]
-    pub fn localized_key_dictionary(platform: Platform) -> NsBindingName {
-        platform.never()
+    pub fn set_accessibility_attributed_user_input_labels(
+        &self,
+        accessibility_attributed_user_input_labels: Option<&[&NsAttributedString]>,
+    ) {
+        let _ = accessibility_attributed_user_input_labels;
+        match self.absent {}
     }
 
-    /// `AppKit.NSBindingName.managedObjectContext`.
+    /// `AppKit.NSApplication.setAccessibilityApplicationFocusedUIElement(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "managedObjectContext")
+        rydshift_tool::apple(method = "setAccessibilityApplicationFocusedUIElement(_:)")
     )]
-    pub fn managed_object_context(platform: Platform) -> NsBindingName {
-        platform.never()
+    pub fn set_accessibility_application_focused_ui_element(
+        &self,
+        accessibility_application_focused_ui_element: Option<&NsObject>,
+    ) {
+        let _ = accessibility_application_focused_ui_element;
+        match self.absent {}
     }
 
-    /// `AppKit.NSBindingName.maximumRecents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "maximumRecents"))]
-    pub fn maximum_recents(platform: Platform) -> NsBindingName {
-        platform.never()
+    /// `AppKit.NSApplication.setAccessibilityMainWindow(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMainWindow(_:)")
+    )]
+    pub fn set_accessibility_main_window(&self, accessibility_main_window: Option<&NsObject>) {
+        let _ = accessibility_main_window;
+        match self.absent {}
     }
 
-    /// `AppKit.NSBindingName.maxValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "maxValue"))]
-    pub fn max_value(platform: Platform) -> NsBindingName {
-        platform.never()
+    /// `AppKit.NSApplication.isAccessibilityHidden()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityHidden()"))]
+    pub fn is_accessibility_hidden(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSBindingName.maxWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "maxWidth"))]
-    pub fn max_width(platform: Platform) -> NsBindingName {
-        platform.never()
+    /// `AppKit.NSApplication.setAccessibilityHidden(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHidden(_:)"))]
+    pub fn set_accessibility_hidden(&self, accessibility_hidden: bool) {
+        let _ = accessibility_hidden;
+        match self.absent {}
     }
 
-    /// `AppKit.NSBindingName.minValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "minValue"))]
-    pub fn min_value(platform: Platform) -> NsBindingName {
-        platform.never()
+    /// `AppKit.NSApplication.isAccessibilityFrontmost()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityFrontmost()"))]
+    pub fn is_accessibility_frontmost(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityFrontmost(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityFrontmost(_:)")
+    )]
+    pub fn set_accessibility_frontmost(&self, accessibility_frontmost: bool) {
+        let _ = accessibility_frontmost;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityFocusedWindow(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityFocusedWindow(_:)")
+    )]
+    pub fn set_accessibility_focused_window(
+        &self,
+        accessibility_focused_window: Option<&NsObject>,
+    ) {
+        let _ = accessibility_focused_window;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityWindows(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindows(_:)"))]
+    pub fn set_accessibility_windows(&self, accessibility_windows: Option<&[&NsObject]>) {
+        let _ = accessibility_windows;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityExtrasMenuBar(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityExtrasMenuBar(_:)")
+    )]
+    pub fn set_accessibility_extras_menu_bar(
+        &self,
+        accessibility_extras_menu_bar: Option<&NsObject>,
+    ) {
+        let _ = accessibility_extras_menu_bar;
+        match self.absent {}
     }
 }
 
-impl NsBindingName {
-    /// `AppKit.NSBindingName.minWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "minWidth"))]
-    pub fn min_width(platform: Platform) -> NsBindingName {
-        platform.never()
+impl NsApplication {
+    /// `AppKit.NSApplication.setAccessibilityMenuBar(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMenuBar(_:)"))]
+    pub fn set_accessibility_menu_bar(&self, accessibility_menu_bar: Option<&NsObject>) {
+        let _ = accessibility_menu_bar;
+        match self.absent {}
     }
 
-    /// `AppKit.NSBindingName.mixedStateImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mixedStateImage"))]
-    pub fn mixed_state_image(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.offStateImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "offStateImage"))]
-    pub fn off_state_image(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.onStateImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "onStateImage"))]
-    pub fn on_state_image(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.positioningRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "positioningRect"))]
-    pub fn positioning_rect(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.predicate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "predicate"))]
-    pub fn predicate(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.recentSearches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "recentSearches"))]
-    pub fn recent_searches(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.representedFilename`.
+    /// `AppKit.NSApplication.setAccessibilityColumnTitles(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "representedFilename")
+        rydshift_tool::apple(method = "setAccessibilityColumnTitles(_:)")
     )]
-    pub fn represented_filename(platform: Platform) -> NsBindingName {
-        platform.never()
+    pub fn set_accessibility_column_titles(
+        &self,
+        accessibility_column_titles: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_column_titles;
+        match self.absent {}
     }
 
-    /// `AppKit.NSBindingName.rowHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rowHeight"))]
-    pub fn row_height(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.selectedIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedIdentifier"))]
-    pub fn selected_identifier(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-}
-
-impl NsBindingName {
-    /// `AppKit.NSBindingName.selectedIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedIndex"))]
-    pub fn selected_index(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.selectedLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedLabel"))]
-    pub fn selected_label(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.selectedObject`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedObject"))]
-    pub fn selected_object(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.selectedObjects`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedObjects"))]
-    pub fn selected_objects(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.selectedTag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedTag"))]
-    pub fn selected_tag(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.selectedValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedValue"))]
-    pub fn selected_value(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.selectedValues`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedValues"))]
-    pub fn selected_values(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.selectionIndexes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectionIndexes"))]
-    pub fn selection_indexes(platform: Platform) -> NsBindingName {
-        platform.never()
-    }
-
-    /// `AppKit.NSBindingName.selectionIndexPaths`.
+    /// `AppKit.NSApplication.isAccessibilityOrderedByRow()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "selectionIndexPaths")
+        rydshift_tool::apple(method = "isAccessibilityOrderedByRow()")
     )]
-    pub fn selection_index_paths(platform: Platform) -> NsBindingName {
-        platform.never()
+    pub fn is_accessibility_ordered_by_row(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSBindingName.sortDescriptors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sortDescriptors"))]
-    pub fn sort_descriptors(platform: Platform) -> NsBindingName {
-        platform.never()
+    /// `AppKit.NSApplication.setAccessibilityOrderedByRow(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityOrderedByRow(_:)")
+    )]
+    pub fn set_accessibility_ordered_by_row(&self, accessibility_ordered_by_row: bool) {
+        let _ = accessibility_ordered_by_row;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.accessibilityHorizontalUnits()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityHorizontalUnits()")
+    )]
+    pub fn accessibility_horizontal_units(&self) -> NsAccessibilityUnits {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityHorizontalUnits(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityHorizontalUnits(_:)")
+    )]
+    pub fn set_accessibility_horizontal_units(
+        &self,
+        accessibility_horizontal_units: NsAccessibilityUnits,
+    ) {
+        let _ = accessibility_horizontal_units;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.accessibilityVerticalUnits()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityVerticalUnits()")
+    )]
+    pub fn accessibility_vertical_units(&self) -> NsAccessibilityUnits {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityVerticalUnits(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVerticalUnits(_:)")
+    )]
+    pub fn set_accessibility_vertical_units(
+        &self,
+        accessibility_vertical_units: NsAccessibilityUnits,
+    ) {
+        let _ = accessibility_vertical_units;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.accessibilityHorizontalUnitDescription()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityHorizontalUnitDescription()")
+    )]
+    pub fn accessibility_horizontal_unit_description(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.setAccessibilityHorizontalUnitDescription(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityHorizontalUnitDescription(_:)")
+    )]
+    pub fn set_accessibility_horizontal_unit_description(
+        &self,
+        accessibility_horizontal_unit_description: Option<&str>,
+    ) {
+        let _ = accessibility_horizontal_unit_description;
+        match self.absent {}
     }
 }

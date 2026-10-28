@@ -97,6 +97,22 @@ impl NsAdaptiveImageGlyph {
     pub fn content_description(&self) -> String {
         match self.absent {}
     }
+
+    /// `UIKit.NSAdaptiveImageGlyph.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSAdaptiveImageGlyph.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
 }
 
 /// `Foundation.NSAttributedString.DocumentAttributeKey`.

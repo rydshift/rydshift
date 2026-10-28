@@ -3,231 +3,242 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMenuItem {
-    /// `AppKit.NSMenuItem.sectionHeader(title:)`.
+impl NsImage {
+    /// `AppKit.NSImage.goForwardTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "sectionHeader(title:)")
+        rydshift_tool::apple(static_property = "goForwardTemplateName")
     )]
-    pub fn section_header(platform: Platform, title: &str) -> NsMenuItem {
-        let _ = title;
+    pub fn go_forward_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSMenuItem.usesUserKeyEquivalents`.
+    /// `AppKit.NSImage.goBackTemplateName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "goBackTemplateName"))]
+    pub fn go_back_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.goRightTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "usesUserKeyEquivalents")
+        rydshift_tool::apple(static_property = "goRightTemplateName")
     )]
-    pub fn uses_user_key_equivalents(platform: Platform) -> bool {
+    pub fn go_right_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// Sets `AppKit.NSMenuItem.usesUserKeyEquivalents`.
+    /// `AppKit.NSImage.goLeftTemplateName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "goLeftTemplateName"))]
+    pub fn go_left_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.rightFacingTriangleTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "usesUserKeyEquivalents", set)
+        rydshift_tool::apple(static_property = "rightFacingTriangleTemplateName")
     )]
-    pub fn set_uses_user_key_equivalents(platform: Platform, value: bool) {
-        let _ = value;
+    pub fn right_facing_triangle_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSMenuItem.separator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "separator()"))]
-    pub fn separator(platform: Platform) -> NsMenuItem {
-        platform.never()
-    }
-
-    /// `AppKit.NSMenuItem.writingToolsItems`.
+    /// `AppKit.NSImage.leftFacingTriangleTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "writingToolsItems", available = "macOS 15.2")
+        rydshift_tool::apple(static_property = "leftFacingTriangleTemplateName")
     )]
-    pub fn writing_tools_items(platform: Platform, since: SinceMacos15_2) -> Vec<NsMenuItem> {
-        let _ = since;
+    pub fn left_facing_triangle_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSMenuItem.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> NsMenuItem {
-        let _ = coder;
+    /// `AppKit.NSImage.mobileMeName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mobileMeName"))]
+    pub fn mobile_me_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSMenuItem.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu"))]
-    pub fn menu(&self) -> Option<NsMenu> {
-        match self.absent {}
+    /// `AppKit.NSImage.multipleDocumentsName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "multipleDocumentsName")
+    )]
+    pub fn multiple_documents_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSMenuItem.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu", set))]
-    pub fn set_menu(&self, value: Option<&NsMenu>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSImage.userAccountsName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userAccountsName"))]
+    pub fn user_accounts_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItem.hasSubmenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasSubmenu"))]
-    pub fn has_submenu(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.submenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "submenu"))]
-    pub fn submenu(&self) -> Option<NsMenu> {
-        match self.absent {}
+    /// `AppKit.NSImage.preferencesGeneralName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "preferencesGeneralName")
+    )]
+    pub fn preferences_general_name(platform: Platform) -> String {
+        platform.never()
     }
 }
 
-impl NsMenuItem {
-    /// Sets `AppKit.NSMenuItem.submenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "submenu", set))]
-    pub fn set_submenu(&self, value: Option<&NsMenu>) {
-        let _ = value;
-        match self.absent {}
+impl NsImage {
+    /// `AppKit.NSImage.advancedName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "advancedName"))]
+    pub fn advanced_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItem.parent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parent"))]
-    pub fn parent(&self) -> Option<NsMenuItem> {
-        match self.absent {}
+    /// `AppKit.NSImage.infoName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "infoName"))]
+    pub fn info_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItem.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
-        match self.absent {}
+    /// `AppKit.NSImage.fontPanelName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fontPanelName"))]
+    pub fn font_panel_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSMenuItem.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSImage.colorPanelName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "colorPanelName"))]
+    pub fn color_panel_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItem.attributedTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedTitle"))]
-    pub fn attributed_title(&self) -> Option<NsAttributedString> {
-        match self.absent {}
+    /// `AppKit.NSImage.userName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userName"))]
+    pub fn user_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSMenuItem.attributedTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedTitle", set))]
-    pub fn set_attributed_title(&self, value: Option<&NsAttributedString>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSImage.userGroupName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userGroupName"))]
+    pub fn user_group_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItem.subtitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle"))]
-    pub fn subtitle(&self) -> Option<String> {
-        match self.absent {}
+    /// `AppKit.NSImage.everyoneName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "everyoneName"))]
+    pub fn everyone_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSMenuItem.subtitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle", set))]
-    pub fn set_subtitle(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSImage.userGuestName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userGuestName"))]
+    pub fn user_guest_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItem.isSeparatorItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSeparatorItem"))]
-    pub fn is_separator_item(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSImage.menuOnStateTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "menuOnStateTemplateName")
+    )]
+    pub fn menu_on_state_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItem.isSectionHeader`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSectionHeader"))]
-    pub fn is_section_header(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSImage.menuMixedStateTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "menuMixedStateTemplateName")
+    )]
+    pub fn menu_mixed_state_template_name(platform: Platform) -> String {
+        platform.never()
     }
 }
 
-impl NsMenuItem {
-    /// `AppKit.NSMenuItem.keyEquivalent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalent"))]
-    pub fn key_equivalent(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenuItem.keyEquivalent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalent", set))]
-    pub fn set_key_equivalent(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.keyEquivalentModifierMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalentModifierMask"))]
-    pub fn key_equivalent_modifier_mask(&self) -> NsEventModifierFlags {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenuItem.keyEquivalentModifierMask`.
+impl NsImage {
+    /// `AppKit.NSImage.applicationIconName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "keyEquivalentModifierMask", set)
+        rydshift_tool::apple(static_property = "applicationIconName")
     )]
-    pub fn set_key_equivalent_modifier_mask(&self, value: &NsEventModifierFlags) {
-        let _ = value;
-        match self.absent {}
+    pub fn application_icon_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItem.userKeyEquivalent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userKeyEquivalent"))]
-    pub fn user_key_equivalent(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.allowsKeyEquivalentWhenHidden`.
+    /// `AppKit.NSImage.touchBarAddDetailTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsKeyEquivalentWhenHidden")
+        rydshift_tool::apple(static_property = "touchBarAddDetailTemplateName")
     )]
-    pub fn allows_key_equivalent_when_hidden(&self) -> bool {
-        match self.absent {}
+    pub fn touch_bar_add_detail_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSMenuItem.allowsKeyEquivalentWhenHidden`.
+    /// `AppKit.NSImage.touchBarAddTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsKeyEquivalentWhenHidden", set)
+        rydshift_tool::apple(static_property = "touchBarAddTemplateName")
     )]
-    pub fn set_allows_key_equivalent_when_hidden(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    pub fn touch_bar_add_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItem.allowsAutomaticKeyEquivalentLocalization`.
+    /// `AppKit.NSImage.touchBarAlarmTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsAutomaticKeyEquivalentLocalization")
+        rydshift_tool::apple(static_property = "touchBarAlarmTemplateName")
     )]
-    pub fn allows_automatic_key_equivalent_localization(&self) -> bool {
-        match self.absent {}
+    pub fn touch_bar_alarm_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSMenuItem.allowsAutomaticKeyEquivalentLocalization`.
+    /// `AppKit.NSImage.touchBarAudioInputMuteTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsAutomaticKeyEquivalentLocalization", set)
+        rydshift_tool::apple(static_property = "touchBarAudioInputMuteTemplateName")
     )]
-    pub fn set_allows_automatic_key_equivalent_localization(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    pub fn touch_bar_audio_input_mute_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItem.allowsAutomaticKeyEquivalentMirroring`.
+    /// `AppKit.NSImage.touchBarAudioInputTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsAutomaticKeyEquivalentMirroring")
+        rydshift_tool::apple(static_property = "touchBarAudioInputTemplateName")
     )]
-    pub fn allows_automatic_key_equivalent_mirroring(&self) -> bool {
-        match self.absent {}
+    pub fn touch_bar_audio_input_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarAudioOutputMuteTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarAudioOutputMuteTemplateName")
+    )]
+    pub fn touch_bar_audio_output_mute_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarAudioOutputVolumeHighTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarAudioOutputVolumeHighTemplateName")
+    )]
+    pub fn touch_bar_audio_output_volume_high_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarAudioOutputVolumeLowTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarAudioOutputVolumeLowTemplateName")
+    )]
+    pub fn touch_bar_audio_output_volume_low_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarAudioOutputVolumeMediumTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarAudioOutputVolumeMediumTemplateName")
+    )]
+    pub fn touch_bar_audio_output_volume_medium_template_name(platform: Platform) -> String {
+        platform.never()
     }
 }

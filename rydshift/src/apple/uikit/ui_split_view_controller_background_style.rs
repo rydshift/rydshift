@@ -140,6 +140,28 @@ impl UiSpringLoadedInteraction {
     }
 }
 
+impl UiSpringLoadedInteraction {
+    /// `UIKit.UISpringLoadedInteraction.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UISpringLoadedInteraction.willMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(to:)"))]
+    pub fn will_move(&self, view: Option<&UiView>) {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISpringLoadedInteraction.didMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(to:)"))]
+    pub fn did_move(&self, view: Option<&UiView>) {
+        let _ = view;
+        match self.absent {}
+    }
+}
+
 /// `UIKit.UISpringLoadedInteractionEffectState`.
 #[cfg_attr(
     rydshift,

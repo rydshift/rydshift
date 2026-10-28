@@ -3,223 +3,203 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsColor {
-    /// `AppKit.NSColor.init(deviceRed:green:blue:alpha:)`.
+impl NsCell {
+    /// `AppKit.NSCell.setAccessibilitySharedFocusElements(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(deviceRed:green:blue:alpha:)")
+        rydshift_tool::apple(method = "setAccessibilitySharedFocusElements(_:)")
     )]
-    pub fn with_device_red_green_blue_alpha(
-        platform: Platform,
-        red: f64,
-        green: f64,
-        blue: f64,
-        alpha: f64,
-    ) -> NsColor {
-        let _ = (red, green, blue, alpha);
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.init(deviceHue:saturation:brightness:alpha:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(deviceHue:saturation:brightness:alpha:)")
-    )]
-    pub fn with_device_hue_saturation_brightness_alpha(
-        platform: Platform,
-        hue: f64,
-        saturation: f64,
-        brightness: f64,
-        alpha: f64,
-    ) -> NsColor {
-        let _ = (hue, saturation, brightness, alpha);
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.init(deviceCyan:magenta:yellow:black:alpha:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(deviceCyan:magenta:yellow:black:alpha:)")
-    )]
-    pub fn with_device_cyan_magenta_yellow_black_alpha(
-        platform: Platform,
-        cyan: f64,
-        magenta: f64,
-        yellow: f64,
-        black: f64,
-        alpha: f64,
-    ) -> NsColor {
-        let _ = (cyan, magenta, yellow, black, alpha);
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.init(calibratedWhite:alpha:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(calibratedWhite:alpha:)"))]
-    pub fn with_calibrated_white_alpha(platform: Platform, white: f64, alpha: f64) -> NsColor {
-        let _ = (white, alpha);
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.init(calibratedRed:green:blue:alpha:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(calibratedRed:green:blue:alpha:)")
-    )]
-    pub fn with_calibrated_red_green_blue_alpha(
-        platform: Platform,
-        red: f64,
-        green: f64,
-        blue: f64,
-        alpha: f64,
-    ) -> NsColor {
-        let _ = (red, green, blue, alpha);
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.init(calibratedHue:saturation:brightness:alpha:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(calibratedHue:saturation:brightness:alpha:)")
-    )]
-    pub fn with_calibrated_hue_saturation_brightness_alpha(
-        platform: Platform,
-        hue: f64,
-        saturation: f64,
-        brightness: f64,
-        alpha: f64,
-    ) -> NsColor {
-        let _ = (hue, saturation, brightness, alpha);
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.init(patternImage:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(patternImage:)"))]
-    pub fn with_pattern_image(platform: Platform, image: &NsImage) -> NsColor {
-        let _ = image;
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.type`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "type"))]
-    pub fn type_(&self) -> NsColorColorType {
+    pub fn set_accessibility_shared_focus_elements(
+        &self,
+        accessibility_shared_focus_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_shared_focus_elements;
         match self.absent {}
     }
 
-    /// `AppKit.NSColor.usingType(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "usingType(_:)"))]
-    pub fn using_type(&self, type_: NsColorColorType) -> Option<NsColor> {
-        let _ = type_;
+    /// `AppKit.NSCell.isAccessibilityRequired()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityRequired()"))]
+    pub fn is_accessibility_required(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSColor.usingColorSpace(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "usingColorSpace(_:)"))]
-    pub fn using_color_space(&self, space: &NsColorSpace) -> Option<NsColor> {
-        let _ = space;
+    /// `AppKit.NSCell.setAccessibilityRequired(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRequired(_:)")
+    )]
+    pub fn set_accessibility_required(&self, accessibility_required: bool) {
+        let _ = accessibility_required;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.accessibilityCustomRotors()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityCustomRotors()"))]
+    pub fn accessibility_custom_rotors(&self) -> Vec<NsAccessibilityCustomRotor> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityCustomRotors(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCustomRotors(_:)")
+    )]
+    pub fn set_accessibility_custom_rotors(
+        &self,
+        accessibility_custom_rotors: &[&NsAccessibilityCustomRotor],
+    ) {
+        let _ = accessibility_custom_rotors;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.accessibilityUserInputLabels()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityUserInputLabels()")
+    )]
+    pub fn accessibility_user_input_labels(&self) -> Option<Vec<String>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityUserInputLabels(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityUserInputLabels(_:)")
+    )]
+    pub fn set_accessibility_user_input_labels(
+        &self,
+        accessibility_user_input_labels: Option<&[&str]>,
+    ) {
+        let _ = accessibility_user_input_labels;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.accessibilityAttributedUserInputLabels()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityAttributedUserInputLabels()")
+    )]
+    pub fn accessibility_attributed_user_input_labels(&self) -> Option<Vec<NsAttributedString>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityAttributedUserInputLabels(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityAttributedUserInputLabels(_:)")
+    )]
+    pub fn set_accessibility_attributed_user_input_labels(
+        &self,
+        accessibility_attributed_user_input_labels: Option<&[&NsAttributedString]>,
+    ) {
+        let _ = accessibility_attributed_user_input_labels;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityApplicationFocusedUIElement(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityApplicationFocusedUIElement(_:)")
+    )]
+    pub fn set_accessibility_application_focused_ui_element(
+        &self,
+        accessibility_application_focused_ui_element: Option<&NsObject>,
+    ) {
+        let _ = accessibility_application_focused_ui_element;
         match self.absent {}
     }
 }
 
-impl NsColor {
-    /// `AppKit.NSColor.init(red:green:blue:alpha:exposure:)`.
+impl NsCell {
+    /// `AppKit.NSCell.setAccessibilityMainWindow(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            init = "init(red:green:blue:alpha:exposure:)",
-            available = "macOS 26.0"
-        )
+        rydshift_tool::apple(method = "setAccessibilityMainWindow(_:)")
     )]
-    pub fn with_red_green_blue_alpha_exposure(
-        platform: Platform,
-        since: SinceMacos26_0,
-        red: f64,
-        green: f64,
-        blue: f64,
-        alpha: f64,
-        exposure: f64,
-    ) -> NsColor {
-        let _ = (since, red, green, blue, alpha, exposure);
-        platform.never()
+    pub fn set_accessibility_main_window(&self, accessibility_main_window: Option<&NsObject>) {
+        let _ = accessibility_main_window;
+        match self.absent {}
     }
 
-    /// `AppKit.NSColor.init(red:green:blue:alpha:linearExposure:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(red:green:blue:alpha:linearExposure:)",
-            available = "macOS 26.0"
-        )
-    )]
-    pub fn with_red_green_blue_alpha_linear_exposure(
-        platform: Platform,
-        since: SinceMacos26_0,
-        red: f64,
-        green: f64,
-        blue: f64,
-        alpha: f64,
-        linear_exposure: f64,
-    ) -> NsColor {
-        let _ = (since, red, green, blue, alpha, linear_exposure);
-        platform.never()
+    /// `AppKit.NSCell.isAccessibilityHidden()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityHidden()"))]
+    pub fn is_accessibility_hidden(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSColor.applyingContentHeadroom(_:)`.
+    /// `AppKit.NSCell.setAccessibilityHidden(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHidden(_:)"))]
+    pub fn set_accessibility_hidden(&self, accessibility_hidden: bool) {
+        let _ = accessibility_hidden;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.isAccessibilityFrontmost()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityFrontmost()"))]
+    pub fn is_accessibility_frontmost(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityFrontmost(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "applyingContentHeadroom(_:)", available = "macOS 26.0")
+        rydshift_tool::apple(method = "setAccessibilityFrontmost(_:)")
     )]
-    pub fn applying_content_headroom(
+    pub fn set_accessibility_frontmost(&self, accessibility_frontmost: bool) {
+        let _ = accessibility_frontmost;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityFocusedWindow(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityFocusedWindow(_:)")
+    )]
+    pub fn set_accessibility_focused_window(
         &self,
-        since: SinceMacos26_0,
-        content_headroom: f64,
-    ) -> NsColor {
-        let _ = (since, content_headroom);
+        accessibility_focused_window: Option<&NsObject>,
+    ) {
+        let _ = accessibility_focused_window;
         match self.absent {}
     }
 
-    /// `AppKit.NSColor.standardDynamicRange`.
+    /// `AppKit.NSCell.setAccessibilityWindows(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindows(_:)"))]
+    pub fn set_accessibility_windows(&self, accessibility_windows: Option<&[&NsObject]>) {
+        let _ = accessibility_windows;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityExtrasMenuBar(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "standardDynamicRange", available = "macOS 26.0")
+        rydshift_tool::apple(method = "setAccessibilityExtrasMenuBar(_:)")
     )]
-    pub fn standard_dynamic_range(&self, since: SinceMacos26_0) -> NsColor {
-        let _ = since;
+    pub fn set_accessibility_extras_menu_bar(
+        &self,
+        accessibility_extras_menu_bar: Option<&NsObject>,
+    ) {
+        let _ = accessibility_extras_menu_bar;
         match self.absent {}
     }
 
-    /// `AppKit.NSColor.black`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "black"))]
-    pub fn black(platform: Platform) -> NsColor {
-        platform.never()
+    /// `AppKit.NSCell.setAccessibilityMenuBar(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMenuBar(_:)"))]
+    pub fn set_accessibility_menu_bar(&self, accessibility_menu_bar: Option<&NsObject>) {
+        let _ = accessibility_menu_bar;
+        match self.absent {}
     }
 
-    /// `AppKit.NSColor.darkGray`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "darkGray"))]
-    pub fn dark_gray(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.lightGray`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lightGray"))]
-    pub fn light_gray(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.white`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "white"))]
-    pub fn white(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.gray`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gray"))]
-    pub fn gray(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.red`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "red"))]
-    pub fn red(platform: Platform) -> NsColor {
-        platform.never()
+    /// `AppKit.NSCell.setAccessibilityColumnTitles(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityColumnTitles(_:)")
+    )]
+    pub fn set_accessibility_column_titles(
+        &self,
+        accessibility_column_titles: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_column_titles;
+        match self.absent {}
     }
 }

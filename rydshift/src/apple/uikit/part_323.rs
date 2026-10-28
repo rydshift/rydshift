@@ -3,194 +3,151 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextInputMode {
-    /// `UIKit.UITextInputMode.primaryLanguage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryLanguage"))]
-    pub fn primary_language(&self) -> Option<String> {
+impl UiTableViewContentHuggingElements {
+    /// `UIKit.UITableViewContentHuggingElements.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: isize,
+    ) -> UiTableViewContentHuggingElements {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `UIKit.UITableViewContentHuggingElements.sectionHeaders`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sectionHeaders"))]
+    pub fn section_headers(platform: Platform) -> UiTableViewContentHuggingElements {
+        platform.never()
+    }
+}
+
+/// `UIKit.UITableViewController`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITableViewController", main_actor)
+)]
+pub struct UiTableViewController {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTableViewController {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTableViewController {
+    /// The value as a `UIKit.UIViewController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view_controller(&self) -> UiViewController {
         match self.absent {}
     }
 
-    /// `UIKit.UITextInputMode.activeInputModes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "activeInputModes"))]
-    pub fn active_input_modes(main: MainThread) -> Vec<UiTextInputMode> {
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UITableViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTableViewController> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTableViewController) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTableViewController {
+    /// `UIKit.UITableViewController.init(style:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:)"))]
+    pub fn with_style(main: MainThread, style: UiTableViewStyle) -> UiTableViewController {
+        let _ = style;
         main.never()
     }
 
-    /// `UIKit.UITextInputMode.init(coder:)`.
+    /// `UIKit.UITableViewController.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
+        main: MainThread,
+        nib_name_or_nil: Option<&str>,
+        nib_bundle_or_nil: Option<&Bundle>,
+    ) -> UiTableViewController {
+        let _ = (nib_name_or_nil, nib_bundle_or_nil);
+        main.never()
+    }
+
+    /// `UIKit.UITableViewController.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTextInputMode> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTableViewController> {
         let _ = coder;
         main.never()
     }
 
-    /// `UIKit.UITextInputMode.currentInputModeDidChangeNotification`.
+    /// `UIKit.UITableViewController.tableView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableView"))]
+    pub fn table_view(&self) -> Option<UiTableView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableViewController.tableView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableView", set))]
+    pub fn set_table_view(&self, value: Option<&UiTableView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.clearsSelectionOnViewWillAppear`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "currentInputModeDidChangeNotification")
+        rydshift_tool::apple(property = "clearsSelectionOnViewWillAppear")
     )]
-    pub fn current_input_mode_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn clears_selection_on_view_will_appear(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextInputMode.init()`.
+    /// Sets `UIKit.UITableViewController.clearsSelectionOnViewWillAppear`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "clearsSelectionOnViewWillAppear", set)
+    )]
+    pub fn set_clears_selection_on_view_will_appear(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.refreshControl`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "refreshControl"))]
+    pub fn refresh_control(&self) -> Option<UiRefreshControl> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableViewController.refreshControl`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "refreshControl", set))]
+    pub fn set_refresh_control(&self, value: Option<&UiRefreshControl>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextInputMode {
+    pub fn new(main: MainThread) -> UiTableViewController {
         main.never()
-    }
-}
-
-/// `UIKit.UITextInputPasswordRules`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextInputPasswordRules", main_actor)
-)]
-pub struct UiTextInputPasswordRules {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextInputPasswordRules {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextInputPasswordRules {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UITextInputPasswordRules`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextInputPasswordRules> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextInputPasswordRules) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTextInputPasswordRules {
-    /// `UIKit.UITextInputPasswordRules.passwordRulesDescriptor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRulesDescriptor"))]
-    pub fn password_rules_descriptor(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextInputPasswordRules.init(descriptor:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(descriptor:)"))]
-    pub fn with_descriptor(
-        main: MainThread,
-        password_rules_descriptor: &str,
-    ) -> UiTextInputPasswordRules {
-        let _ = password_rules_descriptor;
-        main.never()
-    }
-
-    /// `UIKit.UITextInputPasswordRules.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTextInputPasswordRules> {
-        let _ = coder;
-        main.never()
-    }
-}
-
-/// `UIKit.UITextInputStringTokenizer`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextInputStringTokenizer", main_actor)
-)]
-pub struct UiTextInputStringTokenizer {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextInputStringTokenizer {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextInputStringTokenizer {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UITextInputStringTokenizer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextInputStringTokenizer> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextInputStringTokenizer) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiTextInputStringTokenizer {
-    /// `UIKit.UITextInputStringTokenizer.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTextInputStringTokenizer {
-        main.never()
-    }
-}
-
-/// `UIKit.UITextInteraction`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UITextInteraction", main_actor)
-)]
-pub struct UiTextInteraction {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiTextInteraction {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiTextInteraction {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UITextInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextInteraction> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextInteraction) -> bool {
-        let _ = other;
-        match self.absent {}
     }
 }

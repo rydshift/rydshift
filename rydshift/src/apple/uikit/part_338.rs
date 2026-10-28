@@ -3,228 +3,224 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTraitCollection {
-    /// `UIKit.UITraitCollection.init(activeAppearance:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(activeAppearance:)"))]
-    pub fn with_active_appearance(
-        platform: Platform,
-        user_interface_active_appearance: UiUserInterfaceActiveAppearance,
-    ) -> UiTraitCollection {
-        let _ = user_interface_active_appearance;
-        platform.never()
+impl UiTextDragPreviewRenderer {
+    /// `UIKit.UITextDragPreviewRenderer.init(layoutManager:range:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(layoutManager:range:)"))]
+    pub fn with_layout_manager_range(
+        main: MainThread,
+        layout_manager: &NsLayoutManager,
+        range: NsRange,
+    ) -> UiTextDragPreviewRenderer {
+        let _ = (layout_manager, range);
+        main.never()
     }
 
-    /// `UIKit.UITraitCollection.activeAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activeAppearance"))]
-    pub fn active_appearance(&self) -> UiUserInterfaceActiveAppearance {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITraitCollection.init(toolbarItemPresentationSize:)`.
+    /// `UIKit.UITextDragPreviewRenderer.init(layoutManager:range:unifyRects:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(toolbarItemPresentationSize:)")
+        rydshift_tool::apple(init = "init(layoutManager:range:unifyRects:)")
     )]
-    pub fn with_toolbar_item_presentation_size(
-        platform: Platform,
-        toolbar_item_presentation_size: UinsToolbarItemPresentationSize,
-    ) -> UiTraitCollection {
-        let _ = toolbar_item_presentation_size;
-        platform.never()
+    pub fn with_layout_manager_range_unify_rects(
+        main: MainThread,
+        layout_manager: &NsLayoutManager,
+        range: NsRange,
+        unify_rects: bool,
+    ) -> UiTextDragPreviewRenderer {
+        let _ = (layout_manager, range, unify_rects);
+        main.never()
     }
 
-    /// `UIKit.UITraitCollection.toolbarItemPresentationSize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "toolbarItemPresentationSize")
-    )]
-    pub fn toolbar_item_presentation_size(&self) -> UinsToolbarItemPresentationSize {
+    /// `UIKit.UITextDragPreviewRenderer.layoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager"))]
+    pub fn layout_manager(&self) -> NsLayoutManager {
         match self.absent {}
     }
 
-    /// `UIKit.UITraitCollection.init(imageDynamicRange:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(imageDynamicRange:)"))]
-    pub fn with_image_dynamic_range(
-        platform: Platform,
-        image_dynamic_range: UiImageDynamicRange,
-    ) -> UiTraitCollection {
-        let _ = image_dynamic_range;
-        platform.never()
-    }
-
-    /// `UIKit.UITraitCollection.imageDynamicRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageDynamicRange"))]
-    pub fn image_dynamic_range(&self) -> UiImageDynamicRange {
+    /// `UIKit.UITextDragPreviewRenderer.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> UiImage {
         match self.absent {}
     }
 
-    /// `UIKit.UITraitCollection.init(sceneCaptureState:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(sceneCaptureState:)"))]
-    pub fn with_scene_capture_state(
-        platform: Platform,
-        scene_capture_state: UiSceneCaptureState,
-    ) -> UiTraitCollection {
-        let _ = scene_capture_state;
-        platform.never()
-    }
-
-    /// `UIKit.UITraitCollection.sceneCaptureState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sceneCaptureState"))]
-    pub fn scene_capture_state(&self) -> UiSceneCaptureState {
+    /// `UIKit.UITextDragPreviewRenderer.firstLineRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstLineRect"))]
+    pub fn first_line_rect(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `UIKit.UITraitCollection.init(listEnvironment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(listEnvironment:)"))]
-    pub fn with_list_environment(
-        platform: Platform,
-        list_environment: UiListEnvironment,
-    ) -> UiTraitCollection {
-        let _ = list_environment;
-        platform.never()
+    /// `UIKit.UITextDragPreviewRenderer.bodyRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bodyRect"))]
+    pub fn body_rect(&self) -> CgRect {
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitCollection.listEnvironment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "listEnvironment"))]
-    pub fn list_environment(&self) -> UiListEnvironment {
+    /// `UIKit.UITextDragPreviewRenderer.lastLineRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastLineRect"))]
+    pub fn last_line_rect(&self) -> CgRect {
         match self.absent {}
     }
 }
 
-impl UiTraitCollection {
-    /// `UIKit.UITraitCollection.hdrHeadroomUsageLimit`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "hdrHeadroomUsageLimit",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn hdr_headroom_usage_limit(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> UihdrHeadroomUsageLimit {
-        let _ = since;
+/// `UIKit.UITextDropEditability`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UITextDropEditability"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiTextDropEditability {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "no"))]
+    No,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "temporary"))]
+    Temporary,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "yes"))]
+    Yes,
+}
+
+/// `UIKit.UITextDropProposal`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITextDropProposal", main_actor)
+)]
+pub struct UiTextDropProposal {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextDropProposal {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTextDropProposal {
+    /// The value as a `UIKit.UIDropProposal`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_drop_proposal(&self) -> UiDropProposal {
         match self.absent {}
     }
 
-    /// `UIKit.UITraitCollection.init(hdrHeadroomUsageLimit:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(hdrHeadroomUsageLimit:)",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn with_hdr_headroom_usage_limit(
-        platform: Platform,
-        since: SinceIos26_0Catalyst26_0,
-        hdr_headroom_usage_limit: UihdrHeadroomUsageLimit,
-    ) -> UiTraitCollection {
-        let _ = (since, hdr_headroom_usage_limit);
-        platform.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitCollection.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> UiTraitCollection {
-        platform.never()
+    /// The value, where `object` is a `UIKit.UITextDropProposal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextDropProposal> {
+        let _ = object;
+        None
     }
 
-    /// Sets `UIKit.UITraitCollection.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current", set))]
-    pub fn set_current(platform: Platform, value: &UiTraitCollection) {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextDropProposal) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTextDropProposal {
+    /// `UIKit.UITextDropProposal.dropAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropAction"))]
+    pub fn drop_action(&self) -> UiTextDropProposalAction {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextDropProposal.dropAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropAction", set))]
+    pub fn set_drop_action(&self, value: UiTextDropProposalAction) {
         let _ = value;
-        platform.never()
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitCollection.performAsCurrent(_:)`.
+    /// `UIKit.UITextDropProposal.dropProgressMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropProgressMode"))]
+    pub fn drop_progress_mode(&self) -> UiTextDropProposalProgressMode {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextDropProposal.dropProgressMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropProgressMode", set))]
+    pub fn set_drop_progress_mode(&self, value: UiTextDropProposalProgressMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextDropProposal.useFastSameViewOperations`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "useFastSameViewOperations"))]
+    pub fn use_fast_same_view_operations(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextDropProposal.useFastSameViewOperations`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "performAsCurrent(_:)", callback = "during")
+        rydshift_tool::apple(property = "useFastSameViewOperations", set)
     )]
-    pub fn perform_as_current(&self, actions: Box<dyn FnMut()>) {
-        let _ = actions;
+    pub fn set_use_fast_same_view_operations(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITraitCollection.hasDifferentColorAppearance(comparedTo:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "hasDifferentColorAppearance(comparedTo:)")
-    )]
-    pub fn has_different_color_appearance(
-        &self,
-        trait_collection: Option<&UiTraitCollection>,
-    ) -> bool {
-        let _ = trait_collection;
+    /// `UIKit.UITextDropProposal.dropPerformer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropPerformer"))]
+    pub fn drop_performer(&self) -> UiTextDropProposalPerformer {
         match self.absent {}
     }
 
-    /// `UIKit.UITraitCollection.imageConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageConfiguration"))]
-    pub fn image_configuration(&self) -> UiImageConfiguration {
+    /// Sets `UIKit.UITextDropProposal.dropPerformer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropPerformer", set))]
+    pub fn set_drop_performer(&self, value: UiTextDropProposalPerformer) {
+        let _ = value;
         match self.absent {}
+    }
+
+    /// `UIKit.UITextDropProposal.init(operation:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(operation:)"))]
+    pub fn with_operation(main: MainThread, operation: UiDropOperation) -> UiTextDropProposal {
+        let _ = operation;
+        main.never()
     }
 }
 
-/// `UIKit.UITraitDisplayGamut`.
+/// `UIKit.UITextDropProposal.Action`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitDisplayGamut")
+    rydshift_tool::apple(cases = "UIKit.UITextDropProposal.Action")
 )]
-pub struct UiTraitDisplayGamut {
-    pub(crate) absent: Absent,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiTextDropProposalAction {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "insert"))]
+    Insert,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "replaceSelection"))]
+    ReplaceSelection,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "replaceAll"))]
+    ReplaceAll,
 }
 
-impl Clone for UiTraitDisplayGamut {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiTraitDisplayGamut {
-    /// `UIKit.UITraitDisplayGamut.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiDisplayGamut {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitDisplayGamut.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitDisplayGamut.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitDisplayGamut.affectsColorAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
-    )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitDisplayScale`.
+/// `UIKit.UITextDropProposal.Performer`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitDisplayScale")
+    rydshift_tool::apple(cases = "UIKit.UITextDropProposal.Performer")
 )]
-pub struct UiTraitDisplayScale {
-    pub(crate) absent: Absent,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiTextDropProposalPerformer {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "view"))]
+    View,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "delegate"))]
+    Delegate,
 }
 
-impl Clone for UiTraitDisplayScale {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
+/// `UIKit.UITextDropProposal.ProgressMode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UITextDropProposal.ProgressMode")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiTextDropProposalProgressMode {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "system"))]
+    System,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "custom"))]
+    Custom,
 }

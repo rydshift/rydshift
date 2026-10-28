@@ -3,169 +3,217 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTraitCollection {
-    /// `UIKit.UITraitCollection.init(layoutDirection:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(layoutDirection:)"))]
-    pub fn with_layout_direction(
-        platform: Platform,
-        layout_direction: UiTraitEnvironmentLayoutDirection,
-    ) -> UiTraitCollection {
-        let _ = layout_direction;
+impl UiTextContentType {
+    /// `UIKit.UITextContentType.creditCardExpiration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardExpiration")
+    )]
+    pub fn credit_card_expiration(platform: Platform) -> UiTextContentType {
         platform.never()
     }
 
-    /// `UIKit.UITraitCollection.layoutDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutDirection"))]
-    pub fn layout_direction(&self) -> UiTraitEnvironmentLayoutDirection {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITraitCollection.init(displayScale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(displayScale:)"))]
-    pub fn with_display_scale(platform: Platform, scale: f64) -> UiTraitCollection {
-        let _ = scale;
+    /// `UIKit.UITextContentType.creditCardExpirationMonth`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardExpirationMonth")
+    )]
+    pub fn credit_card_expiration_month(platform: Platform) -> UiTextContentType {
         platform.never()
     }
 
-    /// `UIKit.UITraitCollection.displayScale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayScale"))]
-    pub fn display_scale(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITraitCollection.init(horizontalSizeClass:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(horizontalSizeClass:)"))]
-    pub fn with_horizontal_size_class(
-        platform: Platform,
-        horizontal_size_class: UiUserInterfaceSizeClass,
-    ) -> UiTraitCollection {
-        let _ = horizontal_size_class;
+    /// `UIKit.UITextContentType.creditCardExpirationYear`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardExpirationYear")
+    )]
+    pub fn credit_card_expiration_year(platform: Platform) -> UiTextContentType {
         platform.never()
     }
 
-    /// `UIKit.UITraitCollection.horizontalSizeClass`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "horizontalSizeClass"))]
-    pub fn horizontal_size_class(&self) -> UiUserInterfaceSizeClass {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITraitCollection.init(verticalSizeClass:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(verticalSizeClass:)"))]
-    pub fn with_vertical_size_class(
-        platform: Platform,
-        vertical_size_class: UiUserInterfaceSizeClass,
-    ) -> UiTraitCollection {
-        let _ = vertical_size_class;
+    /// `UIKit.UITextContentType.creditCardType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardType"))]
+    pub fn credit_card_type(platform: Platform) -> UiTextContentType {
         platform.never()
     }
 
-    /// `UIKit.UITraitCollection.verticalSizeClass`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "verticalSizeClass"))]
-    pub fn vertical_size_class(&self) -> UiUserInterfaceSizeClass {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITraitCollection.init(forceTouchCapability:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forceTouchCapability:)"))]
-    pub fn with_force_touch_capability(
-        platform: Platform,
-        capability: UiForceTouchCapability,
-    ) -> UiTraitCollection {
-        let _ = capability;
+    /// `UIKit.UITextContentType.cellularEID`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cellularEID"))]
+    pub fn cellular_eid(platform: Platform) -> UiTextContentType {
         platform.never()
     }
 
-    /// `UIKit.UITraitCollection.forceTouchCapability`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "forceTouchCapability"))]
-    pub fn force_touch_capability(&self) -> UiForceTouchCapability {
+    /// `UIKit.UITextContentType.cellularIMEI`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cellularIMEI"))]
+    pub fn cellular_imei(platform: Platform) -> UiTextContentType {
+        platform.never()
+    }
+}
+
+/// `UIKit.UITextCursorDropPositionAnimator`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITextCursorDropPositionAnimator", main_actor)
+)]
+pub struct UiTextCursorDropPositionAnimator {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextCursorDropPositionAnimator {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiTraitCollection {
-    /// `UIKit.UITraitCollection.init(preferredContentSizeCategory:)`.
+impl UiTextCursorDropPositionAnimator {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UITextCursorDropPositionAnimator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextCursorDropPositionAnimator> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextCursorDropPositionAnimator) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTextCursorDropPositionAnimator {
+    /// `UIKit.UITextCursorDropPositionAnimator.setCursorVisible(_:animated:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(preferredContentSizeCategory:)")
+        rydshift_tool::apple(method = "setCursorVisible(_:animated:)")
     )]
-    pub fn with_preferred_content_size_category(
-        platform: Platform,
-        preferred_content_size_category: &UiContentSizeCategory,
-    ) -> UiTraitCollection {
-        let _ = preferred_content_size_category;
+    pub fn set_cursor_visible(&self, visible: bool, animated: bool) {
+        let _ = (visible, animated);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextCursorDropPositionAnimator.placeCursor(at:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "placeCursor(at:animated:)"))]
+    pub fn place_cursor(&self, position: Option<&UiTextPosition>, animated: bool) {
+        let _ = (position, animated);
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UITextDirection`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UITextDirection"))]
+pub struct UiTextDirection {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiTextDirection {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiTextDirection {
+    /// `UIKit.UITextDirection.storage(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "storage(_:)"))]
+    pub fn storage(platform: Platform, direction: UiTextStorageDirection) -> UiTextDirection {
+        let _ = direction;
         platform.never()
     }
 
-    /// `UIKit.UITraitCollection.preferredContentSizeCategory`.
+    /// `UIKit.UITextDirection.layout(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "layout(_:)"))]
+    pub fn layout(platform: Platform, direction: UiTextLayoutDirection) -> UiTextDirection {
+        let _ = direction;
+        platform.never()
+    }
+
+    /// `UIKit.UITextDirection.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: isize) -> UiTextDirection {
+        let _ = raw_value;
+        platform.never()
+    }
+}
+
+/// `UIKit.UITextDragOptions`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UITextDragOptions"))]
+pub struct UiTextDragOptions {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiTextDragOptions {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiTextDragOptions {
+    /// `UIKit.UITextDragOptions.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: isize) -> UiTextDragOptions {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `UIKit.UITextDragOptions.stripTextColorFromPreviews`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "preferredContentSizeCategory")
+        rydshift_tool::apple(static_property = "stripTextColorFromPreviews")
     )]
-    pub fn preferred_content_size_category(&self) -> UiContentSizeCategory {
+    pub fn strip_text_color_from_previews(platform: Platform) -> UiTextDragOptions {
+        platform.never()
+    }
+}
+
+/// `UIKit.UITextDragPreviewRenderer`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITextDragPreviewRenderer", main_actor)
+)]
+pub struct UiTextDragPreviewRenderer {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextDragPreviewRenderer {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTextDragPreviewRenderer {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UITraitCollection.init(displayGamut:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(displayGamut:)"))]
-    pub fn with_display_gamut(
-        platform: Platform,
-        display_gamut: UiDisplayGamut,
-    ) -> UiTraitCollection {
-        let _ = display_gamut;
-        platform.never()
+    /// The value, where `object` is a `UIKit.UITextDragPreviewRenderer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextDragPreviewRenderer> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UITraitCollection.displayGamut`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayGamut"))]
-    pub fn display_gamut(&self) -> UiDisplayGamut {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITraitCollection.init(accessibilityContrast:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(accessibilityContrast:)"))]
-    pub fn with_accessibility_contrast(
-        platform: Platform,
-        accessibility_contrast: UiAccessibilityContrast,
-    ) -> UiTraitCollection {
-        let _ = accessibility_contrast;
-        platform.never()
-    }
-
-    /// `UIKit.UITraitCollection.accessibilityContrast`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessibilityContrast"))]
-    pub fn accessibility_contrast(&self) -> UiAccessibilityContrast {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITraitCollection.init(userInterfaceLevel:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(userInterfaceLevel:)"))]
-    pub fn with_user_interface_level(
-        platform: Platform,
-        user_interface_level: UiUserInterfaceLevel,
-    ) -> UiTraitCollection {
-        let _ = user_interface_level;
-        platform.never()
-    }
-
-    /// `UIKit.UITraitCollection.userInterfaceLevel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userInterfaceLevel"))]
-    pub fn user_interface_level(&self) -> UiUserInterfaceLevel {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITraitCollection.init(legibilityWeight:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(legibilityWeight:)"))]
-    pub fn with_legibility_weight(
-        platform: Platform,
-        legibility_weight: UiLegibilityWeight,
-    ) -> UiTraitCollection {
-        let _ = legibility_weight;
-        platform.never()
-    }
-
-    /// `UIKit.UITraitCollection.legibilityWeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "legibilityWeight"))]
-    pub fn legibility_weight(&self) -> UiLegibilityWeight {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextDragPreviewRenderer) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

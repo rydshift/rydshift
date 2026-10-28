@@ -3,213 +3,196 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAnimation {
-    /// `AppKit.NSAnimation.init(duration:animationCurve:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(duration:animationCurve:)")
-    )]
-    pub fn with_duration_animation_curve(
-        platform: Platform,
-        duration: f64,
-        animation_curve: NsAnimationCurve,
-    ) -> NsAnimation {
-        let _ = (duration, animation_curve);
+impl NsAccessibilityRole {
+    /// `AppKit.NSAccessibility.Role.handle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "handle"))]
+    pub fn handle(platform: Platform) -> NsAccessibilityRole {
         platform.never()
     }
 
-    /// `AppKit.NSAnimation.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsAnimation> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSAnimation.start()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "start()"))]
-    pub fn start(&self) {
+    /// `AppKit.NSAccessibility.Role.description(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "description(with:)"))]
+    pub fn description_with(&self, subrole: Option<&NsAccessibilitySubrole>) -> Option<String> {
+        let _ = subrole;
         match self.absent {}
     }
 
-    /// `AppKit.NSAnimation.stop()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stop()"))]
-    pub fn stop(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAnimation.isAnimating`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAnimating"))]
-    pub fn is_animating(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAnimation.duration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration"))]
-    pub fn duration(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSAnimation.duration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration", set))]
-    pub fn set_duration(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAnimation.animationBlockingMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationBlockingMode"))]
-    pub fn animation_blocking_mode(&self) -> NsAnimationBlockingMode {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSAnimation.animationBlockingMode`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "animationBlockingMode", set)
-    )]
-    pub fn set_animation_blocking_mode(&self, value: NsAnimationBlockingMode) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAnimation.frameRate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frameRate"))]
-    pub fn frame_rate(&self) -> f32 {
-        match self.absent {}
-    }
-}
-
-impl NsAnimation {
-    /// Sets `AppKit.NSAnimation.frameRate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frameRate", set))]
-    pub fn set_frame_rate(&self, value: f32) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAnimation.animationCurve`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationCurve"))]
-    pub fn animation_curve(&self) -> NsAnimationCurve {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSAnimation.animationCurve`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationCurve", set))]
-    pub fn set_animation_curve(&self, value: NsAnimationCurve) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAnimation.currentValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentValue"))]
-    pub fn current_value(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAnimation.progressMarks`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progressMarks"))]
-    pub fn progress_marks(&self) -> Vec<NsNumber> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSAnimation.progressMarks`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progressMarks", set))]
-    pub fn set_progress_marks(&self, value: &[&NsNumber]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAnimation.clearStart()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clearStart()"))]
-    pub fn clear_start(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAnimation.clearStop()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clearStop()"))]
-    pub fn clear_stop(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAnimation.runLoopModesForAnimating`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "runLoopModesForAnimating"))]
-    pub fn run_loop_modes_for_animating(&self) -> Option<Vec<RunLoopMode>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSAnimation.progressMarkNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "progressMarkNotification")
-    )]
-    pub fn progress_mark_notification(platform: Platform) -> NsNotificationName {
+    /// `AppKit.NSAccessibility.Role.description(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "description(for:)"))]
+    pub fn description_for(platform: Platform, element: &NsObject) -> Option<String> {
+        let _ = element;
         platform.never()
     }
 }
 
-impl NsAnimation {
-    /// `AppKit.NSAnimation.progressMarkUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "progressMarkUserInfoKey")
-    )]
-    pub fn progress_mark_user_info_key(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSAnimation.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsAnimation {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSAnimation.BlockingMode`.
+/// `AppKit.NSAccessibilityRulerMarkerType`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSAnimation.BlockingMode")
+    rydshift_tool::apple(cases = "AppKit.NSAccessibilityRulerMarkerType")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsAnimationBlockingMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "blocking"))]
-    Blocking,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "nonblocking"))]
-    Nonblocking,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "nonblockingThreaded"))]
-    NonblockingThreaded,
+pub enum NsAccessibilityRulerMarkerType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unknown"))]
+    Unknown,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "tabStopLeft"))]
+    TabStopLeft,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "tabStopRight"))]
+    TabStopRight,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "tabStopCenter"))]
+    TabStopCenter,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "tabStopDecimal"))]
+    TabStopDecimal,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "indentHead"))]
+    IndentHead,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "indentTail"))]
+    IndentTail,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "indentFirstLine"))]
+    IndentFirstLine,
 }
 
-/// `AppKit.NSAnimationContext`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSAnimationContext"))]
-pub struct NsAnimationContext {
+/// `AppKit.NSAccessibility.RulerMarkerTypeValue`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSAccessibility.RulerMarkerTypeValue")
+)]
+pub struct NsAccessibilityRulerMarkerTypeValue {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsAnimationContext {
+impl Clone for NsAccessibilityRulerMarkerTypeValue {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsAnimationContext {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsAccessibilityRulerMarkerTypeValue {
+    /// `AppKit.NSAccessibility.RulerMarkerTypeValue.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: &str,
+    ) -> NsAccessibilityRulerMarkerTypeValue {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.RulerMarkerTypeValue.leftTabStop`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "leftTabStop"))]
+    pub fn left_tab_stop(platform: Platform) -> NsAccessibilityRulerMarkerTypeValue {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.RulerMarkerTypeValue.rightTabStop`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rightTabStop"))]
+    pub fn right_tab_stop(platform: Platform) -> NsAccessibilityRulerMarkerTypeValue {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.RulerMarkerTypeValue.centerTabStop`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "centerTabStop"))]
+    pub fn center_tab_stop(platform: Platform) -> NsAccessibilityRulerMarkerTypeValue {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.RulerMarkerTypeValue.decimalTabStop`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "decimalTabStop"))]
+    pub fn decimal_tab_stop(platform: Platform) -> NsAccessibilityRulerMarkerTypeValue {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.RulerMarkerTypeValue.headIndent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "headIndent"))]
+    pub fn head_indent(platform: Platform) -> NsAccessibilityRulerMarkerTypeValue {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.RulerMarkerTypeValue.tailIndent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tailIndent"))]
+    pub fn tail_indent(platform: Platform) -> NsAccessibilityRulerMarkerTypeValue {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.RulerMarkerTypeValue.firstLineIndent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "firstLineIndent"))]
+    pub fn first_line_indent(platform: Platform) -> NsAccessibilityRulerMarkerTypeValue {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.RulerMarkerTypeValue.unknown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unknown"))]
+    pub fn unknown(platform: Platform) -> NsAccessibilityRulerMarkerTypeValue {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSAccessibility.RulerUnitValue`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSAccessibility.RulerUnitValue")
+)]
+pub struct NsAccessibilityRulerUnitValue {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsAccessibilityRulerUnitValue {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// The value, where `object` is a `AppKit.NSAnimationContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsAnimationContext> {
-        let _ = object;
-        None
+impl NsAccessibilityRulerUnitValue {
+    /// `AppKit.NSAccessibility.RulerUnitValue.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsAccessibilityRulerUnitValue {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsAnimationContext) -> bool {
-        let _ = other;
+    /// `AppKit.NSAccessibility.RulerUnitValue.inches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inches"))]
+    pub fn inches(platform: Platform) -> NsAccessibilityRulerUnitValue {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.RulerUnitValue.centimeters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "centimeters"))]
+    pub fn centimeters(platform: Platform) -> NsAccessibilityRulerUnitValue {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.RulerUnitValue.points`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "points"))]
+    pub fn points(platform: Platform) -> NsAccessibilityRulerUnitValue {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.RulerUnitValue.picas`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "picas"))]
+    pub fn picas(platform: Platform) -> NsAccessibilityRulerUnitValue {
+        platform.never()
+    }
+
+    /// `AppKit.NSAccessibility.RulerUnitValue.unknown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unknown"))]
+    pub fn unknown(platform: Platform) -> NsAccessibilityRulerUnitValue {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSAccessibilitySearchKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSAccessibilitySearchKey")
+)]
+pub struct NsAccessibilitySearchKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsAccessibilitySearchKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

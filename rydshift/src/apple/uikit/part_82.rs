@@ -3,200 +3,206 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCalendarView {
-    /// `UIKit.UICalendarView.selectionBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionBehavior"))]
-    pub fn selection_behavior(&self) -> Option<UiCalendarSelection> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICalendarView.selectionBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionBehavior", set))]
-    pub fn set_selection_behavior(&self, value: Option<&UiCalendarSelection>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICalendarView.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Locale {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICalendarView.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&self, value: &Locale) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICalendarView.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
-    pub fn calendar(&self) -> Calendar {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICalendarView.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
-    pub fn set_calendar(&self, value: &Calendar) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICalendarView.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
-    pub fn time_zone(&self) -> Option<TimeZone> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICalendarView.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone", set))]
-    pub fn set_time_zone(&self, value: Option<&TimeZone>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICalendarView.fontDesign`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fontDesign"))]
-    pub fn font_design(&self) -> UiFontDescriptorSystemDesign {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICalendarView.fontDesign`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fontDesign", set))]
-    pub fn set_font_design(&self, value: &UiFontDescriptorSystemDesign) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiCalendarView {
-    /// `UIKit.UICalendarView.availableDateRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availableDateRange"))]
-    pub fn available_date_range(&self) -> DateInterval {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICalendarView.availableDateRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availableDateRange", set))]
-    pub fn set_available_date_range(&self, value: &DateInterval) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICalendarView.visibleDateComponents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibleDateComponents"))]
-    pub fn visible_date_components(&self) -> DateComponents {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICalendarView.visibleDateComponents`.
+impl UiButtonConfiguration {
+    /// Sets `UIKit.UIButton.Configuration.baseBackgroundColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "visibleDateComponents", set)
+        rydshift_tool::apple(property = "baseBackgroundColor", set, main_actor)
     )]
-    pub fn set_visible_date_components(&self, value: &DateComponents) {
+    pub fn set_base_background_color(&mut self, main: MainThread, value: Option<&UiColor>) {
         let _ = value;
-        match self.absent {}
+        main.never()
     }
 
-    /// `UIKit.UICalendarView.setVisibleDateComponents(_:animated:)`.
+    /// `UIKit.UIButton.Configuration.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", main_actor))]
+    pub fn image(&self, main: MainThread) -> Option<UiImage> {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set, main_actor))]
+    pub fn set_image(&mut self, main: MainThread, value: Option<&UiImage>) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.imageColorTransformer`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setVisibleDateComponents(_:animated:)")
+        rydshift_tool::apple(property = "imageColorTransformer", main_actor)
     )]
-    pub fn set_visible_date_components_animated(
+    pub fn image_color_transformer(
         &self,
-        date_components: &DateComponents,
-        animated: bool,
-    ) {
-        let _ = (date_components, animated);
-        match self.absent {}
+        main: MainThread,
+    ) -> Option<UiConfigurationColorTransformer> {
+        main.never()
     }
 
-    /// `UIKit.UICalendarView.wantsDateDecorations`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsDateDecorations"))]
-    pub fn wants_date_decorations(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICalendarView.wantsDateDecorations`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsDateDecorations", set))]
-    pub fn set_wants_date_decorations(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICalendarView.reloadDecorations(forDateComponents:animated:)`.
+    /// Sets `UIKit.UIButton.Configuration.imageColorTransformer`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "reloadDecorations(forDateComponents:animated:)")
+        rydshift_tool::apple(property = "imageColorTransformer", set, main_actor)
     )]
-    pub fn reload_decorations(&self, dates: &[&DateComponents], animated: bool) {
-        let _ = (dates, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICalendarView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiCalendarView {
-        let _ = frame;
+    pub fn set_image_color_transformer(
+        &mut self,
+        main: MainThread,
+        value: Option<&UiConfigurationColorTransformer>,
+    ) {
+        let _ = value;
         main.never()
     }
 
-    /// `UIKit.UICalendarView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiCalendarView> {
-        let _ = coder;
+    /// `UIKit.UIButton.Configuration.preferredSymbolConfigurationForImage`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredSymbolConfigurationForImage", main_actor)
+    )]
+    pub fn preferred_symbol_configuration_for_image(
+        &self,
+        main: MainThread,
+    ) -> Option<UiImageSymbolConfiguration> {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.preferredSymbolConfigurationForImage`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredSymbolConfigurationForImage", set, main_actor)
+    )]
+    pub fn set_preferred_symbol_configuration_for_image(
+        &mut self,
+        main: MainThread,
+        value: Option<&UiImageSymbolConfiguration>,
+    ) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.showsActivityIndicator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "showsActivityIndicator", main_actor)
+    )]
+    pub fn shows_activity_indicator(&self, main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.showsActivityIndicator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "showsActivityIndicator", set, main_actor)
+    )]
+    pub fn set_shows_activity_indicator(&mut self, main: MainThread, value: bool) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.activityIndicatorColorTransformer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "activityIndicatorColorTransformer", main_actor)
+    )]
+    pub fn activity_indicator_color_transformer(
+        &self,
+        main: MainThread,
+    ) -> Option<UiConfigurationColorTransformer> {
         main.never()
     }
 }
 
-impl UiCalendarView {
-    /// `UIKit.UICalendarView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCalendarView {
+impl UiButtonConfiguration {
+    /// Sets `UIKit.UIButton.Configuration.activityIndicatorColorTransformer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "activityIndicatorColorTransformer", set, main_actor)
+    )]
+    pub fn set_activity_indicator_color_transformer(
+        &mut self,
+        main: MainThread,
+        value: Option<&UiConfigurationColorTransformer>,
+    ) {
+        let _ = value;
         main.never()
     }
-}
 
-/// `UIKit.UICalendarView.Decoration`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UICalendarView.Decoration", main_actor)
-)]
-pub struct UiCalendarViewDecoration {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiCalendarViewDecoration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiCalendarViewDecoration {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `UIKit.UIButton.Configuration.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", main_actor))]
+    pub fn title(&self, main: MainThread) -> Option<String> {
+        main.never()
     }
 
-    /// The value, where `object` is a `UIKit.UICalendarView.Decoration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiCalendarViewDecoration> {
-        let _ = object;
-        None
+    /// Sets `UIKit.UIButton.Configuration.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set, main_actor))]
+    pub fn set_title(&mut self, main: MainThread, value: Option<&str>) {
+        let _ = value;
+        main.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiCalendarViewDecoration) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `UIKit.UIButton.Configuration.attributedTitle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedTitle", main_actor)
+    )]
+    pub fn attributed_title(&self, main: MainThread) -> Option<AttributedString> {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.attributedTitle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedTitle", set, main_actor)
+    )]
+    pub fn set_attributed_title(&mut self, main: MainThread, value: Option<&AttributedString>) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.titleTextAttributesTransformer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "titleTextAttributesTransformer", main_actor)
+    )]
+    pub fn title_text_attributes_transformer(
+        &self,
+        main: MainThread,
+    ) -> Option<UiConfigurationTextAttributesTransformer> {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.titleTextAttributesTransformer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "titleTextAttributesTransformer", set, main_actor)
+    )]
+    pub fn set_title_text_attributes_transformer(
+        &mut self,
+        main: MainThread,
+        value: Option<&UiConfigurationTextAttributesTransformer>,
+    ) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.subtitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle", main_actor))]
+    pub fn subtitle(&self, main: MainThread) -> Option<String> {
+        main.never()
+    }
+
+    /// Sets `UIKit.UIButton.Configuration.subtitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle", set, main_actor))]
+    pub fn set_subtitle(&mut self, main: MainThread, value: Option<&str>) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `UIKit.UIButton.Configuration.attributedSubtitle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "attributedSubtitle", main_actor)
+    )]
+    pub fn attributed_subtitle(&self, main: MainThread) -> Option<AttributedString> {
+        main.never()
     }
 }

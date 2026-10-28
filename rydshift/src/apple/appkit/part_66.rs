@@ -3,183 +3,240 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCell {
-    /// `AppKit.NSCell.edit(withFrame:in:editor:delegate:event:)`.
+impl NsBindingOption {
+    /// `AppKit.NSBindingOption.displayName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "displayName"))]
+    pub fn display_name(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.displayPattern`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "displayPattern"))]
+    pub fn display_pattern(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.contentPlacementTag`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "edit(withFrame:in:editor:delegate:event:)")
+        rydshift_tool::apple(static_property = "contentPlacementTag")
     )]
-    pub fn edit(
-        &self,
-        rect: CgRect,
-        control_view: &NsView,
-        text_obj: &NsText,
-        delegate: Option<&NsObject>,
-        event: Option<&NsEvent>,
-    ) {
-        let _ = (rect, control_view, text_obj, delegate, event);
-        match self.absent {}
+    pub fn content_placement_tag(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.select(withFrame:in:editor:delegate:start:length:)`.
+    /// `AppKit.NSBindingOption.handlesContentAsCompoundValue`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "select(withFrame:in:editor:delegate:start:length:)")
+        rydshift_tool::apple(static_property = "handlesContentAsCompoundValue")
     )]
-    pub fn select(
-        &self,
-        rect: CgRect,
-        control_view: &NsView,
-        text_obj: &NsText,
-        delegate: Option<&NsObject>,
-        sel_start: isize,
-        sel_length: isize,
-    ) {
-        let _ = (
-            rect,
-            control_view,
-            text_obj,
-            delegate,
-            sel_start,
-            sel_length,
-        );
-        match self.absent {}
+    pub fn handles_content_as_compound_value(platform: Platform) -> NsBindingOption {
+        platform.never()
     }
 
-    /// `AppKit.NSCell.endEditing(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endEditing(_:)"))]
-    pub fn end_editing(&self, text_obj: &NsText) {
-        let _ = text_obj;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.resetCursorRect(_:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetCursorRect(_:in:)"))]
-    pub fn reset_cursor_rect(&self, cell_frame: CgRect, control_view: &NsView) {
-        let _ = (cell_frame, control_view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu"))]
-    pub fn menu(&self) -> Option<NsMenu> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu", set))]
-    pub fn set_menu(&self, value: Option<&NsMenu>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.menu(for:in:of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "menu(for:in:of:)"))]
-    pub fn menu_for_in_of(
-        &self,
-        event: &NsEvent,
-        cell_frame: CgRect,
-        view: &NsView,
-    ) -> Option<NsMenu> {
-        let _ = (event, cell_frame, view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.defaultMenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultMenu"))]
-    pub fn default_menu(main: MainThread) -> Option<NsMenu> {
-        main.never()
-    }
-
-    /// `AppKit.NSCell.sendsActionOnEndEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sendsActionOnEndEditing"))]
-    pub fn sends_action_on_end_editing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.sendsActionOnEndEditing`.
+    /// `AppKit.NSBindingOption.insertsNullPlaceholder`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "sendsActionOnEndEditing", set)
+        rydshift_tool::apple(static_property = "insertsNullPlaceholder")
     )]
-    pub fn set_sends_action_on_end_editing(&self, value: bool) {
-        let _ = value;
+    pub fn inserts_null_placeholder(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.invokesSeparatelyWithArrayObjects`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "invokesSeparatelyWithArrayObjects")
+    )]
+    pub fn invokes_separately_with_array_objects(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.multipleValuesPlaceholder`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "multipleValuesPlaceholder")
+    )]
+    pub fn multiple_values_placeholder(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.noSelectionPlaceholder`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "noSelectionPlaceholder")
+    )]
+    pub fn no_selection_placeholder(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.notApplicablePlaceholder`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "notApplicablePlaceholder")
+    )]
+    pub fn not_applicable_placeholder(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.nullPlaceholder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nullPlaceholder"))]
+    pub fn null_placeholder(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+}
+
+impl NsBindingOption {
+    /// `AppKit.NSBindingOption.raisesForNotApplicableKeys`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "raisesForNotApplicableKeys")
+    )]
+    pub fn raises_for_not_applicable_keys(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.predicateFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "predicateFormat"))]
+    pub fn predicate_format(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.selectorName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectorName"))]
+    pub fn selector_name(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.selectsAllWhenSettingContent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectsAllWhenSettingContent")
+    )]
+    pub fn selects_all_when_setting_content(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.validatesImmediately`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "validatesImmediately")
+    )]
+    pub fn validates_immediately(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.valueTransformerName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "valueTransformerName")
+    )]
+    pub fn value_transformer_name(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingOption.valueTransformer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "valueTransformer"))]
+    pub fn value_transformer(platform: Platform) -> NsBindingOption {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSBindingSelectionMarker`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSBindingSelectionMarker")
+)]
+pub struct NsBindingSelectionMarker {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsBindingSelectionMarker {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsCell {
-    /// `AppKit.NSCell.baseWritingDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection"))]
-    pub fn base_writing_direction(&self) -> NsWritingDirection {
+impl NsBindingSelectionMarker {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCell.baseWritingDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection", set))]
-    pub fn set_base_writing_direction(&self, value: NsWritingDirection) {
-        let _ = value;
+    /// The value, where `object` is a `AppKit.NSBindingSelectionMarker`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsBindingSelectionMarker> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsBindingSelectionMarker) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsBindingSelectionMarker {
+    /// `AppKit.NSBindingSelectionMarker.multipleValues`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "multipleValues"))]
+    pub fn multiple_values(platform: Platform) -> NsBindingSelectionMarker {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingSelectionMarker.noSelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "noSelection"))]
+    pub fn no_selection(platform: Platform) -> NsBindingSelectionMarker {
+        platform.never()
+    }
+
+    /// `AppKit.NSBindingSelectionMarker.notApplicable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "notApplicable"))]
+    pub fn not_applicable(platform: Platform) -> NsBindingSelectionMarker {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSBitmapImageRep`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSBitmapImageRep"))]
+pub struct NsBitmapImageRep {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsBitmapImageRep {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsBitmapImageRep {
+    /// The value as a `AppKit.NSImageRep`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_image_rep(&self) -> NsImageRep {
         match self.absent {}
     }
 
-    /// `AppKit.NSCell.lineBreakMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode"))]
-    pub fn line_break_mode(&self) -> NsLineBreakMode {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSCell.lineBreakMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode", set))]
-    pub fn set_line_break_mode(&self, value: NsLineBreakMode) {
-        let _ = value;
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSBitmapImageRep`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsBitmapImageRep> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSCell.allowsUndo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsUndo"))]
-    pub fn allows_undo(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.allowsUndo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsUndo", set))]
-    pub fn set_allows_undo(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.truncatesLastVisibleLine`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "truncatesLastVisibleLine"))]
-    pub fn truncates_last_visible_line(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.truncatesLastVisibleLine`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "truncatesLastVisibleLine", set)
-    )]
-    pub fn set_truncates_last_visible_line(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSCell.userInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
-    )]
-    pub fn user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSCell.userInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection", set)
-    )]
-    pub fn set_user_interface_layout_direction(&self, value: NsUserInterfaceLayoutDirection) {
-        let _ = value;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsBitmapImageRep) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

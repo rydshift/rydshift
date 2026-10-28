@@ -3,216 +3,201 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPopUpButton {
-    /// Sets `AppKit.NSPopUpButton.usesItemFromMenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesItemFromMenu", set))]
-    pub fn set_uses_item_from_menu(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButton.altersStateOfSelectedItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "altersStateOfSelectedItem"))]
-    pub fn alters_state_of_selected_item(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPopUpButton.altersStateOfSelectedItem`.
+impl NsMatrix {
+    /// `AppKit.NSMatrix.scrollCellToVisible(atRow:column:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "altersStateOfSelectedItem", set)
+        rydshift_tool::apple(method = "scrollCellToVisible(atRow:column:)")
     )]
-    pub fn set_alters_state_of_selected_item(&self, value: bool) {
-        let _ = value;
+    pub fn scroll_cell_to_visible(&self, row: isize, col: isize) {
+        let _ = (row, col);
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButton.addItem(withTitle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addItem(withTitle:)"))]
-    pub fn add_item(&self, title: &str) {
-        let _ = title;
+    /// `AppKit.NSMatrix.mouseDownFlags`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mouseDownFlags"))]
+    pub fn mouse_down_flags(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButton.addItems(withTitles:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addItems(withTitles:)"))]
-    pub fn add_items(&self, item_titles: &[&str]) {
-        let _ = item_titles;
+    /// `AppKit.NSMatrix.mouseDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDown(with:)"))]
+    pub fn mouse_down(&self, event: &NsEvent) {
+        let _ = event;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButton.insertItem(withTitle:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertItem(withTitle:at:)"))]
-    pub fn insert_item(&self, title: &str, index: isize) {
-        let _ = (title, index);
+    /// `AppKit.NSMatrix.performKeyEquivalent(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performKeyEquivalent(with:)"))]
+    pub fn perform_key_equivalent(&self, event: &NsEvent) -> bool {
+        let _ = event;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButton.removeItem(withTitle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItem(withTitle:)"))]
-    pub fn remove_item_with_title(&self, title: &str) {
-        let _ = title;
+    /// `AppKit.NSMatrix.sendAction()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendAction()"))]
+    pub fn send_action(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButton.removeItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItem(at:)"))]
-    pub fn remove_item_at(&self, index: isize) {
-        let _ = index;
+    /// `AppKit.NSMatrix.sendDoubleAction()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendDoubleAction()"))]
+    pub fn send_double_action(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButton.removeAllItems()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllItems()"))]
-    pub fn remove_all_items(&self) {
+    /// `AppKit.NSMatrix.textShouldBeginEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textShouldBeginEditing(_:)"))]
+    pub fn text_should_begin_editing(&self, text_object: &NsText) -> bool {
+        let _ = text_object;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButton.itemArray`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemArray"))]
-    pub fn item_array(&self) -> Vec<NsMenuItem> {
+    /// `AppKit.NSMatrix.textShouldEndEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textShouldEndEditing(_:)"))]
+    pub fn text_should_end_editing(&self, text_object: &NsText) -> bool {
+        let _ = text_object;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.textDidBeginEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textDidBeginEditing(_:)"))]
+    pub fn text_did_begin_editing(&self, notification: &Notification) {
+        let _ = notification;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.textDidEndEditing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textDidEndEditing(_:)"))]
+    pub fn text_did_end_editing(&self, notification: &Notification) {
+        let _ = notification;
         match self.absent {}
     }
 }
 
-impl NsPopUpButton {
-    /// `AppKit.NSPopUpButton.numberOfItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
-    pub fn number_of_items(&self) -> isize {
+impl NsMatrix {
+    /// `AppKit.NSMatrix.textDidChange(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textDidChange(_:)"))]
+    pub fn text_did_change(&self, notification: &Notification) {
+        let _ = notification;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButton.index(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
-    pub fn index_(&self, item: &NsMenuItem) -> isize {
-        let _ = item;
+    /// `AppKit.NSMatrix.selectText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectText(_:)"))]
+    pub fn select_text(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButton.indexOfItem(withTitle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withTitle:)"))]
-    pub fn index_of_item_with_title(&self, title: &str) -> isize {
-        let _ = title;
+    /// `AppKit.NSMatrix.selectText(atRow:column:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectText(atRow:column:)"))]
+    pub fn select_text_at_row_column(&self, row: isize, col: isize) -> Option<NsCell> {
+        let _ = (row, col);
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButton.indexOfItem(withTag:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withTag:)"))]
-    pub fn index_of_item_with_tag(&self, tag: isize) -> isize {
-        let _ = tag;
+    /// `AppKit.NSMatrix.acceptsFirstMouse(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "acceptsFirstMouse(for:)"))]
+    pub fn accepts_first_mouse(&self, event: Option<&NsEvent>) -> bool {
+        let _ = event;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButton.indexOfItem(withRepresentedObject:)`.
+    /// `AppKit.NSMatrix.resetCursorRects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetCursorRects()"))]
+    pub fn reset_cursor_rects(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.setToolTip(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setToolTip(_:for:)"))]
+    pub fn set_tool_tip(&self, tool_tip_string: Option<&str>, cell: &NsCell) {
+        let _ = (tool_tip_string, cell);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.toolTip(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toolTip(for:)"))]
+    pub fn tool_tip(&self, cell: &NsCell) -> Option<String> {
+        let _ = cell;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.autorecalculatesCellSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autorecalculatesCellSize"))]
+    pub fn autorecalculates_cell_size(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMatrix.autorecalculatesCellSize`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "indexOfItem(withRepresentedObject:)")
+        rydshift_tool::apple(property = "autorecalculatesCellSize", set)
     )]
-    pub fn index_of_item_with_represented_object(&self, obj: Option<&NsObject>) -> isize {
-        let _ = obj;
+    pub fn set_autorecalculates_cell_size(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButton.item(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(at:)"))]
-    pub fn item_at(&self, index: isize) -> Option<NsMenuItem> {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButton.item(withTitle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(withTitle:)"))]
-    pub fn item_with_title(&self, title: &str) -> Option<NsMenuItem> {
-        let _ = title;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButton.lastItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastItem"))]
-    pub fn last_item(&self) -> Option<NsMenuItem> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButton.select(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "select(_:)"))]
-    pub fn select(&self, item: Option<&NsMenuItem>) {
-        let _ = item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButton.selectItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectItem(at:)"))]
-    pub fn select_item_at(&self, index: isize) {
-        let _ = index;
+    /// `AppKit.NSMatrix.selectedCell()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectedCell()"))]
+    pub fn selected_cell(&self) -> Option<NsCell> {
         match self.absent {}
     }
 }
 
-impl NsPopUpButton {
-    /// `AppKit.NSPopUpButton.selectItem(withTitle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectItem(withTitle:)"))]
-    pub fn select_item_with_title(&self, title: &str) {
-        let _ = title;
+impl NsMatrix {
+    /// `AppKit.NSMatrix.tabKeyTraversesCells`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabKeyTraversesCells"))]
+    pub fn tab_key_traverses_cells(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButton.selectItem(withTag:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectItem(withTag:)"))]
-    pub fn select_item_with_tag(&self, tag: isize) -> bool {
-        let _ = tag;
+    /// Sets `AppKit.NSMatrix.tabKeyTraversesCells`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabKeyTraversesCells", set))]
+    pub fn set_tab_key_traverses_cells(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButton.setTitle(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTitle(_:)"))]
-    pub fn set_title(&self, string: &str) {
-        let _ = string;
+    /// `AppKit.NSMatrix.keyCell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyCell"))]
+    pub fn key_cell(&self) -> Option<NsCell> {
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButton.selectedItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedItem"))]
-    pub fn selected_item(&self) -> Option<NsMenuItem> {
+    /// Sets `AppKit.NSMatrix.keyCell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyCell", set))]
+    pub fn set_key_cell(&self, value: Option<&NsCell>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPopUpButton.indexOfSelectedItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexOfSelectedItem"))]
-    pub fn index_of_selected_item(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSMatrix.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsMatrix> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `AppKit.NSPopUpButton.synchronizeTitleAndSelectedItem()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "synchronizeTitleAndSelectedItem()")
-    )]
-    pub fn synchronize_title_and_selected_item(&self) {
-        match self.absent {}
+    /// `AppKit.NSMatrix.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsMatrix {
+        main.never()
     }
+}
 
-    /// `AppKit.NSPopUpButton.itemTitle(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "itemTitle(at:)"))]
-    pub fn item_title(&self, index: isize) -> String {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButton.itemTitles`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemTitles"))]
-    pub fn item_titles(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButton.titleOfSelectedItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleOfSelectedItem"))]
-    pub fn title_of_selected_item(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPopUpButton.selectedTag()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectedTag()"))]
-    pub fn selected_tag(&self) -> isize {
-        match self.absent {}
-    }
+/// `AppKit.NSMatrix.Mode`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSMatrix.Mode"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsMatrixMode {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "radioModeMatrix"))]
+    RadioModeMatrix,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "highlightModeMatrix"))]
+    HighlightModeMatrix,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "listModeMatrix"))]
+    ListModeMatrix,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "trackModeMatrix"))]
+    TrackModeMatrix,
 }

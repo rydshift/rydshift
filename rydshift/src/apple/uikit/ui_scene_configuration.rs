@@ -93,6 +93,22 @@ impl UiSceneConfiguration {
     pub fn new(main: MainThread) -> UiSceneConfiguration {
         main.never()
     }
+
+    /// `UIKit.UISceneConfiguration.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISceneConfiguration.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(main: MainThread) -> bool {
+        main.never()
+    }
 }
 
 /// `UIKit.UIScene.ConnectionOptions`.
@@ -202,18 +218,5 @@ impl UiSceneDestructionRequestOptions {
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(main: MainThread) -> UiSceneDestructionRequestOptions {
         main.never()
-    }
-}
-
-/// `UIKit.UISceneError`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UISceneError"))]
-pub struct UiSceneError {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiSceneError {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
     }
 }

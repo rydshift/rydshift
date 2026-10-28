@@ -3,205 +3,208 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsScrollView {
-    /// `AppKit.NSScrollView.borderType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderType"))]
-    pub fn border_type(&self) -> NsBorderType {
+impl NsMutableParagraphStyle {
+    /// `AppKit.NSMutableParagraphStyle.lineSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineSpacing"))]
+    pub fn line_spacing(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrollView.borderType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderType", set))]
-    pub fn set_border_type(&self, value: NsBorderType) {
+    /// Sets `AppKit.NSMutableParagraphStyle.lineSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineSpacing", set))]
+    pub fn set_line_spacing(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> NsColor {
+    /// `AppKit.NSMutableParagraphStyle.paragraphSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphSpacing"))]
+    pub fn paragraph_spacing(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrollView.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&self, value: &NsColor) {
+    /// Sets `AppKit.NSMutableParagraphStyle.paragraphSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphSpacing", set))]
+    pub fn set_paragraph_spacing(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
-    pub fn draws_background(&self) -> bool {
+    /// `AppKit.NSMutableParagraphStyle.firstLineHeadIndent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstLineHeadIndent"))]
+    pub fn first_line_head_indent(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrollView.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
-    pub fn set_draws_background(&self, value: bool) {
+    /// Sets `AppKit.NSMutableParagraphStyle.firstLineHeadIndent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstLineHeadIndent", set))]
+    pub fn set_first_line_head_indent(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.hasVerticalScroller`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasVerticalScroller"))]
-    pub fn has_vertical_scroller(&self) -> bool {
+    /// `AppKit.NSMutableParagraphStyle.headIndent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headIndent"))]
+    pub fn head_indent(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrollView.hasVerticalScroller`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasVerticalScroller", set))]
-    pub fn set_has_vertical_scroller(&self, value: bool) {
+    /// Sets `AppKit.NSMutableParagraphStyle.headIndent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headIndent", set))]
+    pub fn set_head_indent(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.hasHorizontalScroller`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasHorizontalScroller"))]
-    pub fn has_horizontal_scroller(&self) -> bool {
+    /// `AppKit.NSMutableParagraphStyle.tailIndent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tailIndent"))]
+    pub fn tail_indent(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrollView.hasHorizontalScroller`.
+    /// Sets `AppKit.NSMutableParagraphStyle.tailIndent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tailIndent", set))]
+    pub fn set_tail_indent(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsMutableParagraphStyle {
+    /// `AppKit.NSMutableParagraphStyle.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode"))]
+    pub fn line_break_mode(&self) -> NsLineBreakMode {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode", set))]
+    pub fn set_line_break_mode(&self, value: NsLineBreakMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.minimumLineHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumLineHeight"))]
+    pub fn minimum_line_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.minimumLineHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumLineHeight", set))]
+    pub fn set_minimum_line_height(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.maximumLineHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumLineHeight"))]
+    pub fn maximum_line_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.maximumLineHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumLineHeight", set))]
+    pub fn set_maximum_line_height(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.baseWritingDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection"))]
+    pub fn base_writing_direction(&self) -> NsWritingDirection {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.baseWritingDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseWritingDirection", set))]
+    pub fn set_base_writing_direction(&self, value: NsWritingDirection) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMutableParagraphStyle.lineHeightMultiple`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineHeightMultiple"))]
+    pub fn line_height_multiple(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.lineHeightMultiple`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineHeightMultiple", set))]
+    pub fn set_line_height_multiple(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsMutableParagraphStyle {
+    /// `AppKit.NSMutableParagraphStyle.paragraphSpacingBefore`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphSpacingBefore"))]
+    pub fn paragraph_spacing_before(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMutableParagraphStyle.paragraphSpacingBefore`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "hasHorizontalScroller", set)
+        rydshift_tool::apple(property = "paragraphSpacingBefore", set)
     )]
-    pub fn set_has_horizontal_scroller(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsScrollView {
-    /// `AppKit.NSScrollView.verticalScroller`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "verticalScroller"))]
-    pub fn vertical_scroller(&self) -> Option<NsScroller> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrollView.verticalScroller`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "verticalScroller", set))]
-    pub fn set_vertical_scroller(&self, value: Option<&NsScroller>) {
+    pub fn set_paragraph_spacing_before(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.horizontalScroller`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "horizontalScroller"))]
-    pub fn horizontal_scroller(&self) -> Option<NsScroller> {
+    /// `AppKit.NSMutableParagraphStyle.hyphenationFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hyphenationFactor"))]
+    pub fn hyphenation_factor(&self) -> f32 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrollView.horizontalScroller`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "horizontalScroller", set))]
-    pub fn set_horizontal_scroller(&self, value: Option<&NsScroller>) {
+    /// Sets `AppKit.NSMutableParagraphStyle.hyphenationFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hyphenationFactor", set))]
+    pub fn set_hyphenation_factor(&self, value: f32) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.autohidesScrollers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autohidesScrollers"))]
-    pub fn autohides_scrollers(&self) -> bool {
+    /// `AppKit.NSMutableParagraphStyle.usesDefaultHyphenation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesDefaultHyphenation"))]
+    pub fn uses_default_hyphenation(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrollView.autohidesScrollers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autohidesScrollers", set))]
-    pub fn set_autohides_scrollers(&self, value: bool) {
+    /// Sets `AppKit.NSMutableParagraphStyle.usesDefaultHyphenation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "usesDefaultHyphenation", set)
+    )]
+    pub fn set_uses_default_hyphenation(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.horizontalLineScroll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "horizontalLineScroll"))]
-    pub fn horizontal_line_scroll(&self) -> f64 {
+    /// `AppKit.NSMutableParagraphStyle.tabStops`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabStops"))]
+    pub fn tab_stops(&self) -> Option<Vec<NsTextTab>> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrollView.horizontalLineScroll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "horizontalLineScroll", set))]
-    pub fn set_horizontal_line_scroll(&self, value: f64) {
+    /// Sets `AppKit.NSMutableParagraphStyle.tabStops`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabStops", set))]
+    pub fn set_tab_stops(&self, value: Option<&[&NsTextTab]>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrollView.verticalLineScroll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "verticalLineScroll"))]
-    pub fn vertical_line_scroll(&self) -> f64 {
+    /// `AppKit.NSMutableParagraphStyle.defaultTabInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultTabInterval"))]
+    pub fn default_tab_interval(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrollView.verticalLineScroll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "verticalLineScroll", set))]
-    pub fn set_vertical_line_scroll(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsScrollView {
-    /// `AppKit.NSScrollView.lineScroll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineScroll"))]
-    pub fn line_scroll(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrollView.lineScroll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineScroll", set))]
-    pub fn set_line_scroll(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.horizontalPageScroll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "horizontalPageScroll"))]
-    pub fn horizontal_page_scroll(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrollView.horizontalPageScroll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "horizontalPageScroll", set))]
-    pub fn set_horizontal_page_scroll(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.verticalPageScroll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "verticalPageScroll"))]
-    pub fn vertical_page_scroll(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrollView.verticalPageScroll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "verticalPageScroll", set))]
-    pub fn set_vertical_page_scroll(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.pageScroll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageScroll"))]
-    pub fn page_scroll(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrollView.pageScroll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageScroll", set))]
-    pub fn set_page_scroll(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrollView.scrollsDynamically`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollsDynamically"))]
-    pub fn scrolls_dynamically(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSScrollView.scrollsDynamically`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollsDynamically", set))]
-    pub fn set_scrolls_dynamically(&self, value: bool) {
+    /// Sets `AppKit.NSMutableParagraphStyle.defaultTabInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultTabInterval", set))]
+    pub fn set_default_tab_interval(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }

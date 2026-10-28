@@ -3,185 +3,163 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsLayoutManager {
-    /// `AppKit.NSLayoutManager.setLocation(_:forStartOfGlyphRange:)`.
+impl NsGestureRecognizer {
+    /// `AppKit.NSGestureRecognizer.delaysSecondaryMouseButtonEvents`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setLocation(_:forStartOfGlyphRange:)")
+        rydshift_tool::apple(property = "delaysSecondaryMouseButtonEvents")
     )]
-    pub fn set_location(&self, location: CgPoint, glyph_range: NsRange) {
-        let _ = (location, glyph_range);
+    pub fn delays_secondary_mouse_button_events(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.setNotShownAttribute(_:forGlyphAt:)`.
+    /// Sets `AppKit.NSGestureRecognizer.delaysSecondaryMouseButtonEvents`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setNotShownAttribute(_:forGlyphAt:)")
+        rydshift_tool::apple(property = "delaysSecondaryMouseButtonEvents", set)
     )]
-    pub fn set_not_shown_attribute(&self, flag: bool, glyph_index: isize) {
-        let _ = (flag, glyph_index);
+    pub fn set_delays_secondary_mouse_button_events(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.setDrawsOutsideLineFragment(_:forGlyphAt:)`.
+    /// `AppKit.NSGestureRecognizer.delaysOtherMouseButtonEvents`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setDrawsOutsideLineFragment(_:forGlyphAt:)")
+        rydshift_tool::apple(property = "delaysOtherMouseButtonEvents")
     )]
-    pub fn set_draws_outside_line_fragment(&self, flag: bool, glyph_index: isize) {
-        let _ = (flag, glyph_index);
+    pub fn delays_other_mouse_button_events(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.setAttachmentSize(_:forGlyphRange:)`.
+    /// Sets `AppKit.NSGestureRecognizer.delaysOtherMouseButtonEvents`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setAttachmentSize(_:forGlyphRange:)")
+        rydshift_tool::apple(property = "delaysOtherMouseButtonEvents", set)
     )]
-    pub fn set_attachment_size(&self, attachment_size: CgSize, glyph_range: NsRange) {
-        let _ = (attachment_size, glyph_range);
+    pub fn set_delays_other_mouse_button_events(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.firstUnlaidCharacterIndex()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstUnlaidCharacterIndex()"))]
-    pub fn first_unlaid_character_index(&self) -> isize {
+    /// `AppKit.NSGestureRecognizer.delaysKeyEvents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysKeyEvents"))]
+    pub fn delays_key_events(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.firstUnlaidGlyphIndex()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstUnlaidGlyphIndex()"))]
-    pub fn first_unlaid_glyph_index(&self) -> isize {
+    /// Sets `AppKit.NSGestureRecognizer.delaysKeyEvents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysKeyEvents", set))]
+    pub fn set_delays_key_events(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.usedRect(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "usedRect(for:)"))]
-    pub fn used_rect(&self, container: &NsTextContainer) -> CgRect {
-        let _ = container;
+    /// `AppKit.NSGestureRecognizer.delaysMagnificationEvents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysMagnificationEvents"))]
+    pub fn delays_magnification_events(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.extraLineFragmentRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "extraLineFragmentRect"))]
-    pub fn extra_line_fragment_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.extraLineFragmentUsedRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "extraLineFragmentUsedRect"))]
-    pub fn extra_line_fragment_used_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.extraLineFragmentTextContainer`.
+    /// Sets `AppKit.NSGestureRecognizer.delaysMagnificationEvents`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "extraLineFragmentTextContainer")
+        rydshift_tool::apple(property = "delaysMagnificationEvents", set)
     )]
-    pub fn extra_line_fragment_text_container(&self) -> Option<NsTextContainer> {
+    pub fn set_delays_magnification_events(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGestureRecognizer.delaysRotationEvents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysRotationEvents"))]
+    pub fn delays_rotation_events(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSGestureRecognizer.delaysRotationEvents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysRotationEvents", set))]
+    pub fn set_delays_rotation_events(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsLayoutManager {
-    /// `AppKit.NSLayoutManager.location(forGlyphAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(forGlyphAt:)"))]
-    pub fn location(&self, glyph_index: isize) -> CgPoint {
-        let _ = glyph_index;
+impl NsGestureRecognizer {
+    /// `AppKit.NSGestureRecognizer.location(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(in:)"))]
+    pub fn location(&self, view: Option<&NsView>) -> CgPoint {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.notShownAttribute(forGlyphAt:)`.
+    /// `AppKit.NSGestureRecognizer.name`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "notShownAttribute(forGlyphAt:)")
+        rydshift_tool::apple(property = "name", available = "macOS 26.0")
     )]
-    pub fn not_shown_attribute(&self, glyph_index: isize) -> bool {
-        let _ = glyph_index;
+    pub fn name(&self, since: SinceMacos26_0) -> Option<String> {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.drawsOutsideLineFragment(forGlyphAt:)`.
+    /// Sets `AppKit.NSGestureRecognizer.name`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "drawsOutsideLineFragment(forGlyphAt:)")
+        rydshift_tool::apple(property = "name", set, available = "macOS 26.0")
     )]
-    pub fn draws_outside_line_fragment(&self, glyph_index: isize) -> bool {
-        let _ = glyph_index;
+    pub fn set_name(&self, since: SinceMacos26_0, value: Option<&str>) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.attachmentSize(forGlyphAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attachmentSize(forGlyphAt:)"))]
-    pub fn attachment_size(&self, glyph_index: isize) -> CgSize {
-        let _ = glyph_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.truncatedGlyphRange(inLineFragmentForGlyphAt:)`.
+    /// `AppKit.NSGestureRecognizer.modifierFlags`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "truncatedGlyphRange(inLineFragmentForGlyphAt:)")
+        rydshift_tool::apple(property = "modifierFlags", available = "macOS 26.0")
     )]
-    pub fn truncated_glyph_range(&self, glyph_index: isize) -> NsRange {
-        let _ = glyph_index;
+    pub fn modifier_flags(&self, since: SinceMacos26_0) -> NsEventModifierFlags {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.glyphRange(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "glyphRange(for:)"))]
-    pub fn glyph_range_for(&self, container: &NsTextContainer) -> NsRange {
-        let _ = container;
+    /// `AppKit.NSGestureRecognizer.allowedTouchTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes"))]
+    pub fn allowed_touch_types(&self) -> NsTouchTouchTypeMask {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.range(ofNominallySpacedGlyphsContaining:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "range(ofNominallySpacedGlyphsContaining:)")
-    )]
-    pub fn range(&self, glyph_index: isize) -> NsRange {
-        let _ = glyph_index;
+    /// Sets `AppKit.NSGestureRecognizer.allowedTouchTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes", set))]
+    pub fn set_allowed_touch_types(&self, value: &NsTouchTouchTypeMask) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.boundingRect(forGlyphRange:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "boundingRect(forGlyphRange:in:)")
-    )]
-    pub fn bounding_rect(&self, glyph_range: NsRange, container: &NsTextContainer) -> CgRect {
-        let _ = (glyph_range, container);
+    /// `AppKit.NSGestureRecognizer.reset()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reset()"))]
+    pub fn reset(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.glyphRange(forBoundingRect:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "glyphRange(forBoundingRect:in:)")
-    )]
-    pub fn glyph_range_for_bounding_rect_in(
-        &self,
-        bounds: CgRect,
-        container: &NsTextContainer,
-    ) -> NsRange {
-        let _ = (bounds, container);
+    /// `AppKit.NSGestureRecognizer.canPrevent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canPrevent(_:)"))]
+    pub fn can_prevent(&self, prevented_gesture_recognizer: &NsGestureRecognizer) -> bool {
+        let _ = prevented_gesture_recognizer;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.glyphRange(forBoundingRectWithoutAdditionalLayout:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "glyphRange(forBoundingRectWithoutAdditionalLayout:in:)")
-    )]
-    pub fn glyph_range_for_bounding_rect_without_additional_layout_in(
-        &self,
-        bounds: CgRect,
-        container: &NsTextContainer,
-    ) -> NsRange {
-        let _ = (bounds, container);
+    /// `AppKit.NSGestureRecognizer.canBePrevented(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canBePrevented(by:)"))]
+    pub fn can_be_prevented(&self, preventing_gesture_recognizer: &NsGestureRecognizer) -> bool {
+        let _ = preventing_gesture_recognizer;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGestureRecognizer.shouldRequireFailure(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shouldRequireFailure(of:)"))]
+    pub fn should_require_failure(&self, other_gesture_recognizer: &NsGestureRecognizer) -> bool {
+        let _ = other_gesture_recognizer;
         match self.absent {}
     }
 }

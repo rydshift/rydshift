@@ -3,201 +3,226 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiAction {
-    /// `UIKit.UIAction.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
+impl UiAccessibilityGuidedAccessError {
+    /// `Foundation.UIAccessibility.GuidedAccessError.errorCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "errorCode"))]
+    pub fn error_code(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIAction.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
+    /// `UIKit.UIAccessibility.GuidedAccessError.errorDomain`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "errorDomain"))]
+    pub fn error_domain(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `UIKit.UIAction.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<UiImage> {
-        match self.absent {}
+    /// `UIKit.UIAccessibility.GuidedAccessError.permissionDenied`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "permissionDenied"))]
+    pub fn permission_denied(platform: Platform) -> UiAccessibilityGuidedAccessErrorCode {
+        platform.never()
     }
 
-    /// Sets `UIKit.UIAction.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIAction.discoverabilityTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "discoverabilityTitle"))]
-    pub fn discoverability_title(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIAction.discoverabilityTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "discoverabilityTitle", set))]
-    pub fn set_discoverability_title(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIAction.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> UiActionIdentifier {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIAction.attributes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributes"))]
-    pub fn attributes(&self) -> UiMenuElementAttributes {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIAction.attributes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributes", set))]
-    pub fn set_attributes(&self, value: &UiMenuElementAttributes) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIAction.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
-    pub fn state(&self) -> UiMenuElementState {
-        match self.absent {}
+    /// `UIKit.UIAccessibility.GuidedAccessError.failed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "failed"))]
+    pub fn failed(platform: Platform) -> UiAccessibilityGuidedAccessErrorCode {
+        platform.never()
     }
 }
 
-impl UiAction {
-    /// Sets `UIKit.UIAction.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state", set))]
-    pub fn set_state(&self, value: UiMenuElementState) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIAction.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiAction> {
-        let _ = coder;
-        main.never()
-    }
-}
-
-/// `UIKit.UIAction.Identifier`.
+/// `UIKit.UIAccessibility.GuidedAccessError.Code`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIAction.Identifier")
+    rydshift_tool::apple(cases = "UIKit.UIAccessibility.GuidedAccessError.Code")
 )]
-pub struct UiActionIdentifier {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiAccessibilityGuidedAccessErrorCode {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "permissionDenied"))]
+    PermissionDenied,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "failed"))]
+    Failed,
+}
+
+/// `UIKit.UIAccessibility.GuidedAccessRestrictionState`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UIAccessibility.GuidedAccessRestrictionState")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiAccessibilityGuidedAccessRestrictionState {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "allow"))]
+    Allow,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "deny"))]
+    Deny,
+}
+
+/// `UIKit.UIAccessibility.HearingDeviceEar`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIAccessibility.HearingDeviceEar")
+)]
+pub struct UiAccessibilityHearingDeviceEar {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiActionIdentifier {
+impl Clone for UiAccessibilityHearingDeviceEar {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiActionIdentifier {
-    /// `UIKit.UIAction.Identifier.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
-    pub fn new(main: MainThread, raw_value: &str) -> UiActionIdentifier {
-        let _ = raw_value;
-        main.never()
+impl UiAccessibilityHearingDeviceEar {
+    /// `UIKit.UIAccessibility.HearingDeviceEar.left`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "left"))]
+    pub fn left(platform: Platform) -> UiAccessibilityHearingDeviceEar {
+        platform.never()
     }
 
-    /// `UIKit.UIAction.Identifier.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> UiActionIdentifier {
-        let _ = raw_value;
-        main.never()
+    /// `UIKit.UIAccessibility.HearingDeviceEar.right`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "right"))]
+    pub fn right(platform: Platform) -> UiAccessibilityHearingDeviceEar {
+        platform.never()
     }
 
-    /// `UIKit.UIAction.Identifier.paste`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "paste", main_actor))]
-    pub fn paste(main: MainThread) -> UiActionIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.pasteAndMatchStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "pasteAndMatchStyle", main_actor)
-    )]
-    pub fn paste_and_match_style(main: MainThread) -> UiActionIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.pasteAndGo`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "pasteAndGo", main_actor)
-    )]
-    pub fn paste_and_go(main: MainThread) -> UiActionIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.pasteAndSearch`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "pasteAndSearch", main_actor)
-    )]
-    pub fn paste_and_search(main: MainThread) -> UiActionIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.newFromPasteboard`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "newFromPasteboard",
-            main_actor,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn new_from_pasteboard(
-        main: MainThread,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> UiActionIdentifier {
-        let _ = since;
-        main.never()
+    /// `UIKit.UIAccessibility.HearingDeviceEar.both`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "both"))]
+    pub fn both(platform: Platform) -> UiAccessibilityHearingDeviceEar {
+        platform.never()
     }
 }
 
-/// `UIKit.UIActivity`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIActivity"))]
-pub struct UiActivity {
+/// `UIKit.UIAccessibilityLocationDescriptor`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIAccessibilityLocationDescriptor", main_actor)
+)]
+pub struct UiAccessibilityLocationDescriptor {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiActivity {
+impl Clone for UiAccessibilityLocationDescriptor {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiActivity {
+impl UiAccessibilityLocationDescriptor {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIActivity`.
+    /// The value, where `object` is a `UIKit.UIAccessibilityLocationDescriptor`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiActivity> {
+    pub fn downcast(object: &NsObject) -> Option<UiAccessibilityLocationDescriptor> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiActivity) -> bool {
+    pub fn identical(&self, other: &UiAccessibilityLocationDescriptor) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiAccessibilityLocationDescriptor {
+    /// `UIKit.UIAccessibilityLocationDescriptor.init(name:view:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:view:)"))]
+    pub fn with_name_view(
+        main: MainThread,
+        name: &str,
+        view: &UiView,
+    ) -> UiAccessibilityLocationDescriptor {
+        let _ = (name, view);
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibilityLocationDescriptor.init(name:point:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:point:in:)"))]
+    pub fn with_name_point_in(
+        main: MainThread,
+        name: &str,
+        point: CgPoint,
+        view: &UiView,
+    ) -> UiAccessibilityLocationDescriptor {
+        let _ = (name, point, view);
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibilityLocationDescriptor.init(attributedName:point:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(attributedName:point:in:)")
+    )]
+    pub fn with_attributed_name_point_in(
+        main: MainThread,
+        attributed_name: &NsAttributedString,
+        point: CgPoint,
+        view: &UiView,
+    ) -> UiAccessibilityLocationDescriptor {
+        let _ = (attributed_name, point, view);
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibilityLocationDescriptor.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIAccessibilityLocationDescriptor.point`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "point"))]
+    pub fn point(&self) -> CgPoint {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIAccessibilityLocationDescriptor.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIAccessibilityLocationDescriptor.attributedName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedName"))]
+    pub fn attributed_name(&self) -> NsAttributedString {
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIAccessibilityNavigationStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "UIKit.UIAccessibilityNavigationStyle")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiAccessibilityNavigationStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
+    Automatic,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "separate"))]
+    Separate,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "combined"))]
+    Combined,
+}
+
+/// `UIKit.UIAccessibility.Notification`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIAccessibility.Notification")
+)]
+pub struct UiAccessibilityNotification {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiAccessibilityNotification {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

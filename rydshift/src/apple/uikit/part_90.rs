@@ -3,168 +3,192 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiCollectionLayoutSectionOrthogonalScrollingProperties {
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.decelerationRate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decelerationRate"))]
-    pub fn deceleration_rate(
-        &self,
-    ) -> UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
+impl UiCellAccessoryInsertOptions {
+    /// `UIKit.UICellAccessory.InsertOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.decelerationRate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decelerationRate", set))]
-    pub fn set_deceleration_rate(
-        &self,
-        value: &UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate,
-    ) {
+    /// Sets `UIKit.UICellAccessory.InsertOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.bounce`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounce"))]
-    pub fn bounce(&self) -> UiCollectionLayoutSectionOrthogonalScrollingPropertiesBounce {
+    /// `UIKit.UICellAccessory.InsertOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.bounce`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounce", set))]
-    pub fn set_bounce(&self, value: UiCollectionLayoutSectionOrthogonalScrollingPropertiesBounce) {
+    /// Sets `UIKit.UICellAccessory.InsertOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&mut self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiCollectionLayoutSectionOrthogonalScrollingProperties {
-        main.never()
+    /// `UIKit.UICellAccessory.InsertOptions.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellAccessory.InsertOptions.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&mut self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
     }
 }
 
-/// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.Bounce`.
+/// `UIKit.UICellAccessory.LabelOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(
-        cases = "UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.Bounce"
-    )
+    rydshift_tool::apple(structure = "UIKit.UICellAccessory.LabelOptions")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiCollectionLayoutSectionOrthogonalScrollingPropertiesBounce {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
-    Automatic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "always"))]
-    Always,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "never"))]
-    Never,
-}
-
-/// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.DecelerationRate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.DecelerationRate"
-    )
-)]
-pub struct UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
+pub struct UiCellAccessoryLabelOptions {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
+impl Clone for UiCellAccessoryLabelOptions {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.DecelerationRate.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(
-        main: MainThread,
-        raw_value: f64,
-    ) -> UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
-        let _ = raw_value;
-        main.never()
+impl UiCellAccessoryLabelOptions {
+    /// `UIKit.UICellAccessory.LabelOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.DecelerationRate.automatic`.
+    /// Sets `UIKit.UICellAccessory.LabelOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellAccessory.LabelOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellAccessory.LabelOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&mut self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellAccessory.LabelOptions.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
+    pub fn font(&self) -> UiFont {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellAccessory.LabelOptions.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
+    pub fn set_font(&mut self, value: &UiFont) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICellAccessory.LabelOptions.adjustsFontForContentSizeCategory`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "automatic", main_actor)
+        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory")
     )]
-    pub fn automatic(
-        main: MainThread,
-    ) -> UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
-        main.never()
+    pub fn adjusts_font_for_content_size_category(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.DecelerationRate.normal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "normal", main_actor))]
-    pub fn normal(
-        main: MainThread,
-    ) -> UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
-        main.never()
-    }
-
-    /// `UIKit.UICollectionLayoutSectionOrthogonalScrollingProperties.DecelerationRate.fast`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fast", main_actor))]
-    pub fn fast(
-        main: MainThread,
-    ) -> UiCollectionLayoutSectionOrthogonalScrollingPropertiesDecelerationRate {
-        main.never()
+    /// Sets `UIKit.UICellAccessory.LabelOptions.adjustsFontForContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory", set)
+    )]
+    pub fn set_adjusts_font_for_content_size_category(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 }
 
-/// `UIKit.UICollectionReusableView`.
+/// `UIKit.UICellAccessory.MultiselectOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UICollectionReusableView", main_actor)
+    rydshift_tool::apple(structure = "UIKit.UICellAccessory.MultiselectOptions")
 )]
-pub struct UiCollectionReusableView {
+pub struct UiCellAccessoryMultiselectOptions {
     pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiCollectionReusableView {
+impl Clone for UiCellAccessoryMultiselectOptions {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiCollectionReusableView {
-    /// The value as a `UIKit.UIView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view(&self) -> UiView {
+impl UiCellAccessoryMultiselectOptions {
+    /// `UIKit.UICellAccessory.MultiselectOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
+    /// Sets `UIKit.UICellAccessory.MultiselectOptions.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UICellAccessory.MultiselectOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UICollectionReusableView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiCollectionReusableView> {
-        let _ = object;
-        None
+    /// Sets `UIKit.UICellAccessory.MultiselectOptions.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&mut self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiCollectionReusableView) -> bool {
-        let _ = other;
+    /// `UIKit.UICellAccessory.MultiselectOptions.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICellAccessory.MultiselectOptions.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&mut self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UICellAccessory.OutlineDisclosureOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UICellAccessory.OutlineDisclosureOptions")
+)]
+pub struct UiCellAccessoryOutlineDisclosureOptions {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiCellAccessoryOutlineDisclosureOptions {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

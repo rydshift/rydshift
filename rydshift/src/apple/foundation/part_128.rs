@@ -3,209 +3,219 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsConditionLock {
-    /// `Foundation.NSConditionLock.init(condition:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(condition:)"))]
-    pub fn with_condition(platform: Platform, condition: isize) -> NsConditionLock {
-        let _ = condition;
+impl NsCompoundPredicate {
+    /// `Foundation.NSCompoundPredicate.init(type:subpredicates:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(type:subpredicates:)"))]
+    pub fn with_type_subpredicates(
+        platform: Platform,
+        type_: NsCompoundPredicateLogicalType,
+        subpredicates: &[&NsPredicate],
+    ) -> NsCompoundPredicate {
+        let _ = (type_, subpredicates);
         platform.never()
     }
 
-    /// `Foundation.NSConditionLock.condition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "condition"))]
-    pub fn condition(&self) -> isize {
+    /// `Foundation.NSCompoundPredicate.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsCompoundPredicate> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSCompoundPredicate.compoundPredicateType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compoundPredicateType"))]
+    pub fn compound_predicate_type(&self) -> NsCompoundPredicateLogicalType {
         match self.absent {}
     }
 
-    /// `Foundation.NSConditionLock.lock(whenCondition:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lock(whenCondition:)"))]
-    pub fn lock_when_condition(&self, condition: isize) {
-        let _ = condition;
-        match self.absent {}
+    /// `Foundation.NSCompoundPredicate.init(andPredicateWithSubpredicates:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(andPredicateWithSubpredicates:)")
+    )]
+    pub fn with_and_predicate_with_subpredicates(
+        platform: Platform,
+        subpredicates: &[&NsPredicate],
+    ) -> NsCompoundPredicate {
+        let _ = subpredicates;
+        platform.never()
     }
 
-    /// `Foundation.NSConditionLock.try()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "try()"))]
-    pub fn try_(&self) -> bool {
-        match self.absent {}
+    /// `Foundation.NSCompoundPredicate.init(orPredicateWithSubpredicates:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(orPredicateWithSubpredicates:)")
+    )]
+    pub fn with_or_predicate_with_subpredicates(
+        platform: Platform,
+        subpredicates: &[&NsPredicate],
+    ) -> NsCompoundPredicate {
+        let _ = subpredicates;
+        platform.never()
     }
 
-    /// `Foundation.NSConditionLock.tryLock(whenCondition:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tryLock(whenCondition:)"))]
-    pub fn try_lock(&self, condition: isize) -> bool {
-        let _ = condition;
-        match self.absent {}
+    /// `Foundation.NSCompoundPredicate.init(notPredicateWithSubpredicate:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(notPredicateWithSubpredicate:)")
+    )]
+    pub fn with_not_predicate_with_subpredicate(
+        platform: Platform,
+        predicate: &NsPredicate,
+    ) -> NsCompoundPredicate {
+        let _ = predicate;
+        platform.never()
     }
 
-    /// `Foundation.NSConditionLock.unlock(withCondition:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unlock(withCondition:)"))]
-    pub fn unlock(&self, condition: isize) {
-        let _ = condition;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSConditionLock.lock(before:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lock(before:)"))]
-    pub fn lock_before(&self, limit: &Date) -> bool {
-        let _ = limit;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSConditionLock.lock(whenCondition:before:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lock(whenCondition:before:)"))]
-    pub fn lock_when_condition_before(&self, condition: isize, limit: &Date) -> bool {
-        let _ = (condition, limit);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSConditionLock.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSConditionLock.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
-    pub fn set_name(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsConditionLock {
-    /// `Foundation.NSConditionLock.init()`.
+    /// `Foundation.NSCompoundPredicate.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsConditionLock {
+    pub fn new(platform: Platform) -> NsCompoundPredicate {
         platform.never()
     }
 }
 
-/// `Foundation.NSCountCommand`.
+/// `Foundation.NSCompoundPredicate.LogicalType`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(
-        class = "Foundation.NSCountCommand",
-        available = "macOS 15.0, macCatalyst 18.0"
-    )
+    rydshift_tool::apple(raw = "Foundation.NSCompoundPredicate.LogicalType")
 )]
-pub struct NsCountCommand {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsCompoundPredicateLogicalType(pub usize);
+
+impl NsCompoundPredicateLogicalType {
+    /// `Foundation.NSCompoundPredicate.LogicalType.not`.
+    pub const NOT: NsCompoundPredicateLogicalType = NsCompoundPredicateLogicalType(0);
+
+    /// `Foundation.NSCompoundPredicate.LogicalType.and`.
+    pub const AND: NsCompoundPredicateLogicalType = NsCompoundPredicateLogicalType(1);
+
+    /// `Foundation.NSCompoundPredicate.LogicalType.or`.
+    pub const OR: NsCompoundPredicateLogicalType = NsCompoundPredicateLogicalType(2);
+}
+
+/// `Foundation.NSCondition`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSCondition"))]
+pub struct NsCondition {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsCountCommand {
+impl Clone for NsCondition {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsCountCommand {
-    /// The value as a `Foundation.NSScriptCommand`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_script_command(&self) -> NsScriptCommand {
-        match self.absent {}
-    }
-
+impl NsCondition {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSCountCommand`.
+    /// The value, where `object` is a `Foundation.NSCondition`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCountCommand> {
+    pub fn downcast(object: &NsObject) -> Option<NsCondition> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCountCommand) -> bool {
+    pub fn identical(&self, other: &NsCondition) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsCountCommand {
-    /// `Foundation.NSCountCommand.init(commandDescription:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(commandDescription:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_command_description(
-        platform: Platform,
-        command_def: &NsScriptCommandDescription,
-    ) -> NsCountCommand {
-        let _ = command_def;
+impl NsCondition {
+    /// `Foundation.NSCondition.wait()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "wait()"))]
+    pub fn wait(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCondition.wait(until:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "wait(until:)"))]
+    pub fn wait_until(&self, limit: &Date) -> bool {
+        let _ = limit;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCondition.signal()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "signal()"))]
+    pub fn signal(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCondition.broadcast()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "broadcast()"))]
+    pub fn broadcast(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCondition.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSCondition.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
+    pub fn set_name(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCondition.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsCondition {
         platform.never()
     }
 
-    /// `Foundation.NSCountCommand.init(coder:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsCountCommand> {
-        let _ = in_coder;
-        platform.never()
+    /// `Foundation.NSCondition.lock()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lock()"))]
+    pub fn lock(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.NSCountCommand.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsCountCommand {
-        platform.never()
+    /// `Foundation.NSCondition.unlock()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unlock()"))]
+    pub fn unlock(&self) {
+        match self.absent {}
     }
 }
 
-/// `Foundation.NSCountedSet`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSCountedSet"))]
-pub struct NsCountedSet {
+/// `Foundation.NSConditionLock`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSConditionLock"))]
+pub struct NsConditionLock {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsCountedSet {
+impl Clone for NsConditionLock {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsCountedSet {
-    /// The value as a `Foundation.NSMutableSet`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_mutable_set(&self) -> NsMutableSet {
-        match self.absent {}
-    }
-
-    /// The value as a `Foundation.NSSet`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_set(&self) -> NsSet {
-        match self.absent {}
-    }
-
+impl NsConditionLock {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSCountedSet`.
+    /// The value, where `object` is a `Foundation.NSConditionLock`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCountedSet> {
+    pub fn downcast(object: &NsObject) -> Option<NsConditionLock> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCountedSet) -> bool {
+    pub fn identical(&self, other: &NsConditionLock) -> bool {
         let _ = other;
         match self.absent {}
     }

@@ -3,240 +3,196 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsGroupTouchBarItem {
-    /// `AppKit.NSGroupTouchBarItem.init(identifier:items:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:items:)"))]
-    pub fn with_identifier_items(
-        main: MainThread,
-        identifier: &NsTouchBarItemIdentifier,
-        items: &[&NsTouchBarItem],
-    ) -> NsGroupTouchBarItem {
-        let _ = (identifier, items);
-        main.never()
+impl NsEventEventTypeMask {
+    /// `AppKit.NSEvent.EventTypeMask.keyDown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "keyDown"))]
+    pub fn key_down(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
     }
 
-    /// `AppKit.NSGroupTouchBarItem.init(identifier:items:allowedCompressionOptions:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(identifier:items:allowedCompressionOptions:)")
-    )]
-    pub fn with_identifier_items_allowed_compression_options(
-        main: MainThread,
-        identifier: &NsTouchBarItemIdentifier,
-        items: &[&NsTouchBarItem],
-        allowed_compression_options: &NsUserInterfaceCompressionOptions,
-    ) -> NsGroupTouchBarItem {
-        let _ = (identifier, items, allowed_compression_options);
-        main.never()
+    /// `AppKit.NSEvent.EventTypeMask.keyUp`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "keyUp"))]
+    pub fn key_up(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
     }
 
-    /// `AppKit.NSGroupTouchBarItem.init(alertStyleWithIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(alertStyleWithIdentifier:)")
-    )]
-    pub fn with_alert_style_with_identifier(
-        main: MainThread,
-        identifier: &NsTouchBarItemIdentifier,
-    ) -> NsGroupTouchBarItem {
-        let _ = identifier;
-        main.never()
+    /// `AppKit.NSEvent.EventTypeMask.flagsChanged`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "flagsChanged"))]
+    pub fn flags_changed(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
     }
 
-    /// `AppKit.NSGroupTouchBarItem.groupTouchBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupTouchBar"))]
-    pub fn group_touch_bar(&self) -> NsTouchBar {
-        match self.absent {}
+    /// `AppKit.NSEvent.EventTypeMask.appKitDefined`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "appKitDefined"))]
+    pub fn app_kit_defined(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSGroupTouchBarItem.groupTouchBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupTouchBar", set))]
-    pub fn set_group_touch_bar(&self, value: &NsTouchBar) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSEvent.EventTypeMask.systemDefined`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemDefined"))]
+    pub fn system_defined(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
     }
 
-    /// `AppKit.NSGroupTouchBarItem.customizationLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel"))]
-    pub fn customization_label(&self) -> Option<String> {
-        match self.absent {}
+    /// `AppKit.NSEvent.EventTypeMask.applicationDefined`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "applicationDefined"))]
+    pub fn application_defined(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSGroupTouchBarItem.customizationLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel", set))]
-    pub fn set_customization_label(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSEvent.EventTypeMask.periodic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "periodic"))]
+    pub fn periodic(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
     }
 
-    /// `AppKit.NSGroupTouchBarItem.groupUserInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "groupUserInterfaceLayoutDirection")
-    )]
-    pub fn group_user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
-        match self.absent {}
+    /// `AppKit.NSEvent.EventTypeMask.cursorUpdate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cursorUpdate"))]
+    pub fn cursor_update(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSGroupTouchBarItem.groupUserInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "groupUserInterfaceLayoutDirection", set)
-    )]
-    pub fn set_group_user_interface_layout_direction(&self, value: NsUserInterfaceLayoutDirection) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSEvent.EventTypeMask.scrollWheel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "scrollWheel"))]
+    pub fn scroll_wheel(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
     }
 
-    /// `AppKit.NSGroupTouchBarItem.prefersEqualWidths`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersEqualWidths"))]
-    pub fn prefers_equal_widths(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl NsGroupTouchBarItem {
-    /// Sets `AppKit.NSGroupTouchBarItem.prefersEqualWidths`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersEqualWidths", set))]
-    pub fn set_prefers_equal_widths(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGroupTouchBarItem.preferredItemWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredItemWidth"))]
-    pub fn preferred_item_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGroupTouchBarItem.preferredItemWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredItemWidth", set))]
-    pub fn set_preferred_item_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGroupTouchBarItem.effectiveCompressionOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "effectiveCompressionOptions")
-    )]
-    pub fn effective_compression_options(&self) -> NsUserInterfaceCompressionOptions {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGroupTouchBarItem.prioritizedCompressionOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "prioritizedCompressionOptions")
-    )]
-    pub fn prioritized_compression_options(&self) -> Vec<NsUserInterfaceCompressionOptions> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGroupTouchBarItem.prioritizedCompressionOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "prioritizedCompressionOptions", set)
-    )]
-    pub fn set_prioritized_compression_options(
-        &self,
-        value: &[&NsUserInterfaceCompressionOptions],
-    ) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGroupTouchBarItem.init(identifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
-    pub fn with_identifier(
-        main: MainThread,
-        identifier: &NsTouchBarItemIdentifier,
-    ) -> NsGroupTouchBarItem {
-        let _ = identifier;
-        main.never()
-    }
-
-    /// `AppKit.NSGroupTouchBarItem.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsGroupTouchBarItem> {
-        let _ = coder;
-        main.never()
-    }
-}
-
-/// `AppKit.NSHapticFeedbackManager`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSHapticFeedbackManager")
-)]
-pub struct NsHapticFeedbackManager {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsHapticFeedbackManager {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsHapticFeedbackManager {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSHapticFeedbackManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsHapticFeedbackManager> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsHapticFeedbackManager) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsHapticFeedbackManager {
-    /// `AppKit.NSHapticFeedbackManager.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsHapticFeedbackManager {
+    /// `AppKit.NSEvent.EventTypeMask.tabletPoint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tabletPoint"))]
+    pub fn tablet_point(platform: Platform) -> NsEventEventTypeMask {
         platform.never()
     }
 }
 
-/// `AppKit.NSHapticFeedbackManager.FeedbackPattern`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSHapticFeedbackManager.FeedbackPattern")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsHapticFeedbackManagerFeedbackPattern {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "generic"))]
-    Generic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alignment"))]
-    Alignment,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "levelChange"))]
-    LevelChange,
+impl NsEventEventTypeMask {
+    /// `AppKit.NSEvent.EventTypeMask.tabletProximity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tabletProximity"))]
+    pub fn tablet_proximity(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.otherMouseDown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "otherMouseDown"))]
+    pub fn other_mouse_down(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.otherMouseUp`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "otherMouseUp"))]
+    pub fn other_mouse_up(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.otherMouseDragged`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "otherMouseDragged"))]
+    pub fn other_mouse_dragged(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.gesture`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gesture"))]
+    pub fn gesture(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.magnify`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "magnify"))]
+    pub fn magnify(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.swipe`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "swipe"))]
+    pub fn swipe(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.rotate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rotate"))]
+    pub fn rotate(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.beginGesture`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "beginGesture"))]
+    pub fn begin_gesture(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.endGesture`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "endGesture"))]
+    pub fn end_gesture(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
 }
 
-/// `AppKit.NSHapticFeedbackManager.PerformanceTime`.
+impl NsEventEventTypeMask {
+    /// `AppKit.NSEvent.EventTypeMask.smartMagnify`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "smartMagnify"))]
+    pub fn smart_magnify(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.pressure`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pressure"))]
+    pub fn pressure(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.directTouch`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "directTouch"))]
+    pub fn direct_touch(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.changeMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "changeMode"))]
+    pub fn change_mode(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.mouseCancelled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "mouseCancelled", available = "macOS 26.0")
+    )]
+    pub fn mouse_cancelled(platform: Platform, since: SinceMacos26_0) -> NsEventEventTypeMask {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.any`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "any"))]
+    pub fn any(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSEvent.GestureAxis`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSEvent.GestureAxis"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsEventGestureAxis {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "horizontal"))]
+    Horizontal,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "vertical"))]
+    Vertical,
+}
+
+/// `AppKit.NSEvent.ModifierFlags`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSHapticFeedbackManager.PerformanceTime")
+    rydshift_tool::apple(structure = "AppKit.NSEvent.ModifierFlags")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsHapticFeedbackManagerPerformanceTime {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "now"))]
-    Now,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "drawCompleted"))]
-    DrawCompleted,
+pub struct NsEventModifierFlags {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsEventModifierFlags {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
 }

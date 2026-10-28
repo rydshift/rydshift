@@ -3,232 +3,212 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSpellChecker {
-    /// `AppKit.NSSpellChecker.substitutionsPanel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "substitutionsPanel"))]
-    pub fn substitutions_panel(&self) -> NsPanel {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSpellChecker.substitutionsPanelAccessoryViewController`.
+impl NsPopover {
+    /// `AppKit.NSPopover.setAccessibilityFocusedWindow(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "substitutionsPanelAccessoryViewController")
+        rydshift_tool::apple(method = "setAccessibilityFocusedWindow(_:)")
     )]
-    pub fn substitutions_panel_accessory_view_controller(&self) -> Option<NsViewController> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSpellChecker.substitutionsPanelAccessoryViewController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "substitutionsPanelAccessoryViewController", set)
-    )]
-    pub fn set_substitutions_panel_accessory_view_controller(
+    pub fn set_accessibility_focused_window(
         &self,
-        value: Option<&NsViewController>,
+        accessibility_focused_window: Option<&NsObject>,
     ) {
-        let _ = value;
+        let _ = accessibility_focused_window;
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.updatePanels()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updatePanels()"))]
-    pub fn update_panels(&self) {
+    /// `AppKit.NSPopover.setAccessibilityWindows(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityWindows(_:)"))]
+    pub fn set_accessibility_windows(&self, accessibility_windows: Option<&[&NsObject]>) {
+        let _ = accessibility_windows;
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.ignoreWord(_:inSpellDocumentWithTag:)`.
+    /// `AppKit.NSPopover.setAccessibilityExtrasMenuBar(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "ignoreWord(_:inSpellDocumentWithTag:)")
+        rydshift_tool::apple(method = "setAccessibilityExtrasMenuBar(_:)")
     )]
-    pub fn ignore_word(&self, word_to_ignore: &str, tag: isize) {
-        let _ = (word_to_ignore, tag);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSpellChecker.ignoredWords(inSpellDocumentWithTag:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "ignoredWords(inSpellDocumentWithTag:)")
-    )]
-    pub fn ignored_words(&self, tag: isize) -> Option<Vec<String>> {
-        let _ = tag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSpellChecker.setIgnoredWords(_:inSpellDocumentWithTag:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setIgnoredWords(_:inSpellDocumentWithTag:)")
-    )]
-    pub fn set_ignored_words(&self, words: &[&str], tag: isize) {
-        let _ = (words, tag);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSpellChecker.guesses(forWordRange:in:language:inSpellDocumentWithTag:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "guesses(forWordRange:in:language:inSpellDocumentWithTag:)")
-    )]
-    pub fn guesses(
+    pub fn set_accessibility_extras_menu_bar(
         &self,
-        range: NsRange,
-        string: &str,
-        language: Option<&str>,
-        tag: isize,
-    ) -> Option<Vec<String>> {
-        let _ = (range, string, language, tag);
+        accessibility_extras_menu_bar: Option<&NsObject>,
+    ) {
+        let _ = accessibility_extras_menu_bar;
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.correction(forWordRange:in:language:inSpellDocumentWithTag:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "correction(forWordRange:in:language:inSpellDocumentWithTag:)"
-        )
-    )]
-    pub fn correction(
-        &self,
-        range: NsRange,
-        string: &str,
-        language: &str,
-        tag: isize,
-    ) -> Option<String> {
-        let _ = (range, string, language, tag);
+    /// `AppKit.NSPopover.setAccessibilityMenuBar(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMenuBar(_:)"))]
+    pub fn set_accessibility_menu_bar(&self, accessibility_menu_bar: Option<&NsObject>) {
+        let _ = accessibility_menu_bar;
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.completions(forPartialWordRange:in:language:inSpellDocumentWithTag:)`.
+    /// `AppKit.NSPopover.setAccessibilityColumnTitles(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "completions(forPartialWordRange:in:language:inSpellDocumentWithTag:)"
-        )
+        rydshift_tool::apple(method = "setAccessibilityColumnTitles(_:)")
     )]
-    pub fn completions(
+    pub fn set_accessibility_column_titles(
         &self,
-        range: NsRange,
-        string: &str,
-        language: Option<&str>,
-        tag: isize,
-    ) -> Option<Vec<String>> {
-        let _ = (range, string, language, tag);
+        accessibility_column_titles: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_column_titles;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.isAccessibilityOrderedByRow()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isAccessibilityOrderedByRow()")
+    )]
+    pub fn is_accessibility_ordered_by_row(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityOrderedByRow(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityOrderedByRow(_:)")
+    )]
+    pub fn set_accessibility_ordered_by_row(&self, accessibility_ordered_by_row: bool) {
+        let _ = accessibility_ordered_by_row;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityHorizontalUnits()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityHorizontalUnits()")
+    )]
+    pub fn accessibility_horizontal_units(&self) -> NsAccessibilityUnits {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityHorizontalUnits(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityHorizontalUnits(_:)")
+    )]
+    pub fn set_accessibility_horizontal_units(
+        &self,
+        accessibility_horizontal_units: NsAccessibilityUnits,
+    ) {
+        let _ = accessibility_horizontal_units;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityVerticalUnits()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityVerticalUnits()")
+    )]
+    pub fn accessibility_vertical_units(&self) -> NsAccessibilityUnits {
         match self.absent {}
     }
 }
 
-impl NsSpellChecker {
-    /// `AppKit.NSSpellChecker.language(forWordRange:in:orthography:)`.
+impl NsPopover {
+    /// `AppKit.NSPopover.setAccessibilityVerticalUnits(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "language(forWordRange:in:orthography:)")
+        rydshift_tool::apple(method = "setAccessibilityVerticalUnits(_:)")
     )]
-    pub fn language_for_word_range_in_orthography(
+    pub fn set_accessibility_vertical_units(
         &self,
-        range: NsRange,
-        string: &str,
-        orthography: Option<&NsOrthography>,
-    ) -> Option<String> {
-        let _ = (range, string, orthography);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSpellChecker.closeSpellDocument(withTag:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "closeSpellDocument(withTag:)")
-    )]
-    pub fn close_spell_document(&self, tag: isize) {
-        let _ = tag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSpellChecker.record(_:toCorrection:forWord:language:inSpellDocumentWithTag:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "record(_:toCorrection:forWord:language:inSpellDocumentWithTag:)"
-        )
-    )]
-    pub fn record(
-        &self,
-        response: NsSpellCheckerCorrectionResponse,
-        correction: &str,
-        word: &str,
-        language: Option<&str>,
-        tag: isize,
+        accessibility_vertical_units: NsAccessibilityUnits,
     ) {
-        let _ = (response, correction, word, language, tag);
+        let _ = accessibility_vertical_units;
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.dismissCorrectionIndicator(for:)`.
+    /// `AppKit.NSPopover.accessibilityHorizontalUnitDescription()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "dismissCorrectionIndicator(for:)")
+        rydshift_tool::apple(method = "accessibilityHorizontalUnitDescription()")
     )]
-    pub fn dismiss_correction_indicator(&self, view: &NsView) {
-        let _ = view;
+    pub fn accessibility_horizontal_unit_description(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.preventsAutocorrection(before:language:)`.
+    /// `AppKit.NSPopover.setAccessibilityHorizontalUnitDescription(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "preventsAutocorrection(before:language:)")
+        rydshift_tool::apple(method = "setAccessibilityHorizontalUnitDescription(_:)")
     )]
-    pub fn prevents_autocorrection(&self, string: &str, language: Option<&str>) -> bool {
-        let _ = (string, language);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSpellChecker.deletesAutospaceBetweenString(_:andString:language:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "deletesAutospaceBetweenString(_:andString:language:)")
-    )]
-    pub fn deletes_autospace_between_string(
+    pub fn set_accessibility_horizontal_unit_description(
         &self,
-        preceding_string: &str,
-        following_string: &str,
-        language: Option<&str>,
-    ) -> bool {
-        let _ = (preceding_string, following_string, language);
+        accessibility_horizontal_unit_description: Option<&str>,
+    ) {
+        let _ = accessibility_horizontal_unit_description;
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.availableLanguages`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availableLanguages"))]
-    pub fn available_languages(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSpellChecker.userPreferredLanguages`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userPreferredLanguages"))]
-    pub fn user_preferred_languages(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSpellChecker.automaticallyIdentifiesLanguages`.
+    /// `AppKit.NSPopover.accessibilityVerticalUnitDescription()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "automaticallyIdentifiesLanguages")
+        rydshift_tool::apple(method = "accessibilityVerticalUnitDescription()")
     )]
-    pub fn automatically_identifies_languages(&self) -> bool {
+    pub fn accessibility_vertical_unit_description(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSpellChecker.automaticallyIdentifiesLanguages`.
+    /// `AppKit.NSPopover.setAccessibilityVerticalUnitDescription(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "automaticallyIdentifiesLanguages", set)
+        rydshift_tool::apple(method = "setAccessibilityVerticalUnitDescription(_:)")
     )]
-    pub fn set_automatically_identifies_languages(&self, value: bool) {
-        let _ = value;
+    pub fn set_accessibility_vertical_unit_description(
+        &self,
+        accessibility_vertical_unit_description: Option<&str>,
+    ) {
+        let _ = accessibility_vertical_unit_description;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityHandles(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHandles(_:)"))]
+    pub fn set_accessibility_handles(&self, accessibility_handles: Option<&[&NsObject]>) {
+        let _ = accessibility_handles;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityWarningValue(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityWarningValue(_:)")
+    )]
+    pub fn set_accessibility_warning_value(&self, accessibility_warning_value: Option<&NsObject>) {
+        let _ = accessibility_warning_value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityCriticalValue(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCriticalValue(_:)")
+    )]
+    pub fn set_accessibility_critical_value(
+        &self,
+        accessibility_critical_value: Option<&NsObject>,
+    ) {
+        let _ = accessibility_critical_value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.isAccessibilityDisclosed()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityDisclosed()"))]
+    pub fn is_accessibility_disclosed(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityDisclosed(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDisclosed(_:)")
+    )]
+    pub fn set_accessibility_disclosed(&self, accessibility_disclosed: bool) {
+        let _ = accessibility_disclosed;
         match self.absent {}
     }
 }

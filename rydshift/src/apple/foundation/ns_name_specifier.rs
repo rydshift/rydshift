@@ -209,20 +209,11 @@ impl NsNotification {
     pub fn new(platform: Platform) -> NsNotification {
         platform.never()
     }
-}
 
-/// `Foundation.NSNotification.Name`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.NSNotification.Name")
-)]
-pub struct NsNotificationName {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsNotificationName {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.NSNotification.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }

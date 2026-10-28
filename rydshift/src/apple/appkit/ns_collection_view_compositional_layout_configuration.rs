@@ -171,6 +171,50 @@ impl NsCollectionViewDiffableDataSourceReference {
         let _ = identifier;
         match self.absent {}
     }
+
+    /// `AppKit.NSCollectionViewDiffableDataSourceReference.collectionView(_:numberOfItemsInSection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:numberOfItemsInSection:)", main_actor)
+    )]
+    pub fn collection_view_number_of_items_in_section(
+        &self,
+        main: MainThread,
+        collection_view: &NsCollectionView,
+        section: isize,
+    ) -> isize {
+        let _ = (collection_view, section);
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionViewDiffableDataSourceReference.collectionView(_:itemForRepresentedObjectAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "collectionView(_:itemForRepresentedObjectAt:)", main_actor)
+    )]
+    pub fn collection_view_item_for_represented_object_at(
+        &self,
+        main: MainThread,
+        collection_view: &NsCollectionView,
+        index_path: &IndexPath,
+    ) -> NsCollectionViewItem {
+        let _ = (collection_view, index_path);
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionViewDiffableDataSourceReference.numberOfSections(in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "numberOfSections(in:)", main_actor)
+    )]
+    pub fn number_of_sections(
+        &self,
+        main: MainThread,
+        collection_view: &NsCollectionView,
+    ) -> isize {
+        let _ = collection_view;
+        main.never()
+    }
 }
 
 /// `AppKit.NSCollectionView.DropOperation`.

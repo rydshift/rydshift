@@ -3,224 +3,192 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiWindow {
-    /// `UIKit.UIWindow.becomeKey()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "becomeKey()"))]
-    pub fn become_key(&self) {
+impl UiTouch {
+    /// `UIKit.UITouch.previousLocation(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "previousLocation(in:)"))]
+    pub fn previous_location(&self, view: Option<&UiView>) -> CgPoint {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `UIKit.UIWindow.resignKey()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resignKey()"))]
-    pub fn resign_key(&self) {
+    /// `UIKit.UITouch.preciseLocation(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "preciseLocation(in:)"))]
+    pub fn precise_location(&self, view: Option<&UiView>) -> CgPoint {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `UIKit.UIWindow.makeKey()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeKey()"))]
-    pub fn make_key(&self) {
+    /// `UIKit.UITouch.precisePreviousLocation(in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "precisePreviousLocation(in:)")
+    )]
+    pub fn precise_previous_location(&self, view: Option<&UiView>) -> CgPoint {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `UIKit.UIWindow.makeKeyAndVisible()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeKeyAndVisible()"))]
-    pub fn make_key_and_visible(&self) {
+    /// `UIKit.UITouch.force`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "force"))]
+    pub fn force(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UIWindow.rootViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rootViewController"))]
-    pub fn root_view_controller(&self) -> Option<UiViewController> {
+    /// `UIKit.UITouch.maximumPossibleForce`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumPossibleForce"))]
+    pub fn maximum_possible_force(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIWindow.rootViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rootViewController", set))]
-    pub fn set_root_view_controller(&self, value: Option<&UiViewController>) {
-        let _ = value;
+    /// `UIKit.UITouch.azimuthAngle(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "azimuthAngle(in:)"))]
+    pub fn azimuth_angle(&self, view: Option<&UiView>) -> f64 {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `UIKit.UIWindow.sendEvent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendEvent(_:)"))]
-    pub fn send_event(&self, event: &UiEvent) {
-        let _ = event;
+    /// `UIKit.UITouch.azimuthUnitVector(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "azimuthUnitVector(in:)"))]
+    pub fn azimuth_unit_vector(&self, view: Option<&UiView>) -> CgVector {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `UIKit.UIWindow.convert(_:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:to:)"))]
-    pub fn convert_to_cg_point(&self, point: CgPoint, window: Option<&UiWindow>) -> CgPoint {
-        let _ = (point, window);
+    /// `UIKit.UITouch.altitudeAngle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "altitudeAngle"))]
+    pub fn altitude_angle(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UIWindow.convert(_:from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:from:)"))]
-    pub fn convert_from_cg_point(&self, point: CgPoint, window: Option<&UiWindow>) -> CgPoint {
-        let _ = (point, window);
+    /// `UIKit.UITouch.estimationUpdateIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "estimationUpdateIndex"))]
+    pub fn estimation_update_index(&self) -> Option<NsNumber> {
         match self.absent {}
     }
 
-    /// `UIKit.UIWindow.convert(_:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:to:)"))]
-    pub fn convert_to_cg_rect(&self, rect: CgRect, window: Option<&UiWindow>) -> CgRect {
-        let _ = (rect, window);
+    /// `UIKit.UITouch.estimatedProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "estimatedProperties"))]
+    pub fn estimated_properties(&self) -> UiTouchProperties {
         match self.absent {}
     }
 }
 
-impl UiWindow {
-    /// `UIKit.UIWindow.convert(_:from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:from:)"))]
-    pub fn convert_from_cg_rect(&self, rect: CgRect, window: Option<&UiWindow>) -> CgRect {
-        let _ = (rect, window);
+impl UiTouch {
+    /// `UIKit.UITouch.estimatedPropertiesExpectingUpdates`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "estimatedPropertiesExpectingUpdates")
+    )]
+    pub fn estimated_properties_expecting_updates(&self) -> UiTouchProperties {
         match self.absent {}
     }
 
-    /// `UIKit.UIWindow.didBecomeVisibleNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didBecomeVisibleNotification")
-    )]
-    pub fn did_become_visible_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `UIKit.UITouch.rollAngle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rollAngle"))]
+    pub fn roll_angle(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `UIKit.UIWindow.didBecomeHiddenNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didBecomeHiddenNotification")
-    )]
-    pub fn did_become_hidden_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIWindow.didBecomeKeyNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didBecomeKeyNotification")
-    )]
-    pub fn did_become_key_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIWindow.didResignKeyNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didResignKeyNotification")
-    )]
-    pub fn did_resign_key_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIWindow.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiWindow> {
-        let _ = coder;
+    /// `UIKit.UITouch.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTouch {
         main.never()
     }
 }
 
-/// `UIKit.UIWindow.Level`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UIWindow.Level"))]
-pub struct UiWindowLevel {
+/// `UIKit.UITouch.Phase`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UITouch.Phase"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiTouchPhase {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "began"))]
+    Began,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "moved"))]
+    Moved,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "stationary"))]
+    Stationary,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "ended"))]
+    Ended,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cancelled"))]
+    Cancelled,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "regionEntered"))]
+    RegionEntered,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "regionMoved"))]
+    RegionMoved,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "regionExited"))]
+    RegionExited,
+}
+
+/// `UIKit.UITouch.Properties`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UITouch.Properties"))]
+pub struct UiTouchProperties {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiWindowLevel {
+impl Clone for UiTouchProperties {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiWindowLevel {
-    /// `UIKit.UIWindow.Level.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
-    pub fn new(main: MainThread, raw_value: f64) -> UiWindowLevel {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `UIKit.UIWindow.Level.init(rawValue:)`.
+impl UiTouchProperties {
+    /// `UIKit.UITouch.Properties.init(rawValue:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: f64) -> UiWindowLevel {
+    pub fn with_raw_value(main: MainThread, raw_value: isize) -> UiTouchProperties {
         let _ = raw_value;
         main.never()
     }
 
-    /// `UIKit.UIWindow.Level.normal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "normal", main_actor))]
-    pub fn normal(main: MainThread) -> UiWindowLevel {
+    /// `UIKit.UITouch.Properties.force`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "force", main_actor))]
+    pub fn force(main: MainThread) -> UiTouchProperties {
         main.never()
     }
 
-    /// `UIKit.UIWindow.Level.alert`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "alert", main_actor))]
-    pub fn alert(main: MainThread) -> UiWindowLevel {
-        main.never()
-    }
-
-    /// `UIKit.UIWindow.Level.statusBar`.
+    /// `UIKit.UITouch.Properties.azimuth`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "statusBar", main_actor)
+        rydshift_tool::apple(static_property = "azimuth", main_actor)
     )]
-    pub fn status_bar(main: MainThread) -> UiWindowLevel {
+    pub fn azimuth(main: MainThread) -> UiTouchProperties {
+        main.never()
+    }
+
+    /// `UIKit.UITouch.Properties.altitude`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "altitude", main_actor)
+    )]
+    pub fn altitude(main: MainThread) -> UiTouchProperties {
+        main.never()
+    }
+
+    /// `UIKit.UITouch.Properties.location`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "location", main_actor)
+    )]
+    pub fn location(main: MainThread) -> UiTouchProperties {
+        main.never()
+    }
+
+    /// `UIKit.UITouch.Properties.roll`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "roll", main_actor))]
+    pub fn roll(main: MainThread) -> UiTouchProperties {
         main.never()
     }
 }
 
-/// `UIKit.UIWindowScene`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIWindowScene", main_actor)
-)]
-pub struct UiWindowScene {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiWindowScene {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiWindowScene {
-    /// The value as a `UIKit.UIScene`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_scene(&self) -> UiScene {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIWindowScene`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiWindowScene> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiWindowScene) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
+/// `UIKit.UITouch.TouchType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UITouch.TouchType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiTouchTouchType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "direct"))]
+    Direct,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "indirect"))]
+    Indirect,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pencil"))]
+    Pencil,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "indirectPointer"))]
+    IndirectPointer,
 }

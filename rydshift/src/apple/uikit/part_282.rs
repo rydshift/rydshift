@@ -3,61 +3,77 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSwipeActionsConfiguration {
-    /// `UIKit.UISwipeActionsConfiguration.init(actions:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(actions:)"))]
-    pub fn with_actions(
-        main: MainThread,
-        actions: &[&UiContextualAction],
-    ) -> UiSwipeActionsConfiguration {
-        let _ = actions;
-        main.never()
-    }
-
-    /// `UIKit.UISwipeActionsConfiguration.actions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "actions"))]
-    pub fn actions(&self) -> Vec<UiContextualAction> {
+impl UiSearchTextField {
+    /// `UIKit.UISearchTextField.allowsDeletingTokens`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsDeletingTokens"))]
+    pub fn allows_deleting_tokens(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UISwipeActionsConfiguration.performsFirstActionWithFullSwipe`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "performsFirstActionWithFullSwipe")
-    )]
-    pub fn performs_first_action_with_full_swipe(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISwipeActionsConfiguration.performsFirstActionWithFullSwipe`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "performsFirstActionWithFullSwipe", set)
-    )]
-    pub fn set_performs_first_action_with_full_swipe(&self, value: bool) {
+    /// Sets `UIKit.UISearchTextField.allowsDeletingTokens`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsDeletingTokens", set))]
+    pub fn set_allows_deleting_tokens(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISwipeActionsConfiguration.init()`.
+    /// `UIKit.UISearchTextField.allowsCopyingTokens`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCopyingTokens"))]
+    pub fn allows_copying_tokens(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchTextField.allowsCopyingTokens`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCopyingTokens", set))]
+    pub fn set_allows_copying_tokens(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchTextField.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiSearchTextField {
+        let _ = frame;
+        main.never()
+    }
+
+    /// `UIKit.UISearchTextField.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiSearchTextField> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UISearchTextField.init(frame:primaryAction:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
+    pub fn with_frame_primary_action(
+        main: MainThread,
+        frame: CgRect,
+        primary_action: Option<&UiAction>,
+    ) -> UiSearchTextField {
+        let _ = (frame, primary_action);
+        main.never()
+    }
+
+    /// `UIKit.UISearchTextField.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSwipeActionsConfiguration {
+    pub fn new(main: MainThread) -> UiSearchTextField {
         main.never()
     }
 }
 
-/// `UIKit.UISwipeGestureRecognizer`.
+/// `UIKit.UISearchToken`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UISwipeGestureRecognizer", main_actor)
+    rydshift_tool::apple(class = "UIKit.UISearchToken", main_actor)
 )]
-pub struct UiSwipeGestureRecognizer {
+pub struct UiSearchToken {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiSwipeGestureRecognizer {
+impl Clone for UiSearchToken {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -65,10 +81,72 @@ impl Clone for UiSwipeGestureRecognizer {
     }
 }
 
-impl UiSwipeGestureRecognizer {
-    /// The value as a `UIKit.UIGestureRecognizer`, a class it descends from.
+impl UiSearchToken {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_gesture_recognizer(&self) -> UiGestureRecognizer {
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UISearchToken`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiSearchToken> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiSearchToken) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiSearchToken {
+    /// `UIKit.UISearchToken.init(icon:text:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(icon:text:)"))]
+    pub fn with_icon_text(main: MainThread, icon: Option<&UiImage>, text: &str) -> UiSearchToken {
+        let _ = (icon, text);
+        main.never()
+    }
+}
+
+/// `UIKit.UISegmentedControl`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UISegmentedControl", main_actor)
+)]
+pub struct UiSegmentedControl {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiSegmentedControl {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiSegmentedControl {
+    /// The value as a `UIKit.UIControl`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_control(&self) -> UiControl {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
@@ -78,103 +156,17 @@ impl UiSwipeGestureRecognizer {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UISwipeGestureRecognizer`.
+    /// The value, where `object` is a `UIKit.UISegmentedControl`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiSwipeGestureRecognizer> {
+    pub fn downcast(object: &NsObject) -> Option<UiSegmentedControl> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiSwipeGestureRecognizer) -> bool {
+    pub fn identical(&self, other: &UiSegmentedControl) -> bool {
         let _ = other;
         match self.absent {}
-    }
-}
-
-impl UiSwipeGestureRecognizer {
-    /// `UIKit.UISwipeGestureRecognizer.numberOfTouchesRequired`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTouchesRequired"))]
-    pub fn number_of_touches_required(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISwipeGestureRecognizer.numberOfTouchesRequired`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "numberOfTouchesRequired", set)
-    )]
-    pub fn set_number_of_touches_required(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISwipeGestureRecognizer.direction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "direction"))]
-    pub fn direction(&self) -> UiSwipeGestureRecognizerDirection {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISwipeGestureRecognizer.direction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "direction", set))]
-    pub fn set_direction(&self, value: &UiSwipeGestureRecognizerDirection) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISwipeGestureRecognizer.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSwipeGestureRecognizer {
-        main.never()
-    }
-
-    /// `UIKit.UISwipeGestureRecognizer.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiSwipeGestureRecognizer> {
-        let _ = coder;
-        main.never()
-    }
-}
-
-/// `UIKit.UISwipeGestureRecognizer.Direction`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UISwipeGestureRecognizer.Direction")
-)]
-pub struct UiSwipeGestureRecognizerDirection {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiSwipeGestureRecognizerDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiSwipeGestureRecognizerDirection {
-    /// `UIKit.UISwipeGestureRecognizer.Direction.right`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "right", main_actor))]
-    pub fn right(main: MainThread) -> UiSwipeGestureRecognizerDirection {
-        main.never()
-    }
-
-    /// `UIKit.UISwipeGestureRecognizer.Direction.left`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "left", main_actor))]
-    pub fn left(main: MainThread) -> UiSwipeGestureRecognizerDirection {
-        main.never()
-    }
-
-    /// `UIKit.UISwipeGestureRecognizer.Direction.up`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "up", main_actor))]
-    pub fn up(main: MainThread) -> UiSwipeGestureRecognizerDirection {
-        main.never()
-    }
-
-    /// `UIKit.UISwipeGestureRecognizer.Direction.down`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "down", main_actor))]
-    pub fn down(main: MainThread) -> UiSwipeGestureRecognizerDirection {
-        main.never()
     }
 }

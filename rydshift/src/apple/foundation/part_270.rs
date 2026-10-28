@@ -3,207 +3,186 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UnitConcentrationMass {
-    /// `Foundation.UnitConcentrationMass.gramsPerLiter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gramsPerLiter"))]
-    pub fn grams_per_liter(platform: Platform) -> UnitConcentrationMass {
-        platform.never()
-    }
-
-    /// `Foundation.UnitConcentrationMass.milligramsPerDeciliter`.
+impl TimeZone {
+    /// `Foundation.TimeZone.knownTimeZoneIdentifiers`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "milligramsPerDeciliter")
+        rydshift_tool::apple(static_property = "knownTimeZoneIdentifiers")
     )]
-    pub fn milligrams_per_deciliter(platform: Platform) -> UnitConcentrationMass {
+    pub fn known_time_zone_identifiers(platform: Platform) -> Vec<String> {
         platform.never()
     }
 
-    /// `Foundation.UnitConcentrationMass.millimolesPerLiter(withGramsPerMole:)`.
+    /// `Foundation.TimeZone.timeZoneDataVersion`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "millimolesPerLiter(withGramsPerMole:)")
+        rydshift_tool::apple(static_property = "timeZoneDataVersion")
     )]
-    pub fn millimoles_per_liter(platform: Platform, grams_per_mole: f64) -> UnitConcentrationMass {
-        let _ = grams_per_mole;
+    pub fn time_zone_data_version(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `Foundation.UnitConcentrationMass.init(forLocale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
-    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitConcentrationMass {
-        let _ = for_locale;
+    /// `Foundation.TimeZone.init(identifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
+    pub fn with_identifier(platform: Platform, identifier: &str) -> Option<TimeZone> {
+        let _ = identifier;
         platform.never()
     }
 
-    /// `Foundation.UnitConcentrationMass.init(symbol:converter:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
-    pub fn with_symbol_converter(
-        platform: Platform,
-        symbol: &str,
-        converter: &UnitConverter,
-    ) -> UnitConcentrationMass {
-        let _ = (symbol, converter);
+    /// `Foundation.TimeZone.init(secondsFromGMT:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(secondsFromGMT:)"))]
+    pub fn with_seconds_from_gmt(platform: Platform, seconds: isize) -> Option<TimeZone> {
+        let _ = seconds;
         platform.never()
     }
 
-    /// `Foundation.UnitConcentrationMass.init(symbol:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
-    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitConcentrationMass {
-        let _ = symbol;
+    /// `Foundation.TimeZone.init(abbreviation:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(abbreviation:)"))]
+    pub fn with_abbreviation(platform: Platform, abbreviation: &str) -> Option<TimeZone> {
+        let _ = abbreviation;
         platform.never()
     }
 
-    /// `Foundation.UnitConcentrationMass.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitConcentrationMass> {
-        let _ = coder;
+    /// `Foundation.TimeZone.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
+    pub fn current(platform: Platform) -> TimeZone {
         platform.never()
+    }
+
+    /// `Foundation.TimeZone.autoupdatingCurrent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "autoupdatingCurrent")
+    )]
+    pub fn autoupdating_current(platform: Platform) -> TimeZone {
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.secondsFromGMT(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "secondsFromGMT(for:)"))]
+    pub fn seconds_from_gmt(&self, date: &Date) -> isize {
+        let _ = date;
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.abbreviation(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "abbreviation(for:)"))]
+    pub fn abbreviation(&self, date: &Date) -> Option<String> {
+        let _ = date;
+        match self.absent {}
     }
 }
 
-/// `Foundation.UnitConverter`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitConverter"))]
-pub struct UnitConverter {
+impl TimeZone {
+    /// `Foundation.TimeZone.isDaylightSavingTime(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDaylightSavingTime(for:)"))]
+    pub fn is_daylight_saving_time(&self, date: &Date) -> bool {
+        let _ = date;
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.daylightSavingTimeOffset(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "daylightSavingTimeOffset(for:)")
+    )]
+    pub fn daylight_saving_time_offset(&self, date: &Date) -> f64 {
+        let _ = date;
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.nextDaylightSavingTimeTransition(after:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "nextDaylightSavingTimeTransition(after:)")
+    )]
+    pub fn next_daylight_saving_time_transition_after(&self, date: &Date) -> Option<Date> {
+        let _ = date;
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.nextDaylightSavingTimeTransition`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "nextDaylightSavingTimeTransition")
+    )]
+    pub fn next_daylight_saving_time_transition(&self) -> Option<Date> {
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.localizedName(for:locale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "localizedName(for:locale:)"))]
+    pub fn localized_name(
+        &self,
+        style: NsTimeZoneNameStyle,
+        locale: Option<&Locale>,
+    ) -> Option<String> {
+        let _ = (style, locale);
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.gmt`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gmt"))]
+    pub fn gmt(platform: Platform) -> TimeZone {
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.Timer`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Timer"))]
+pub struct Timer {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UnitConverter {
+impl Clone for Timer {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UnitConverter {
+impl Timer {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.UnitConverter`.
+    /// The value, where `object` is a `Foundation.Timer`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UnitConverter> {
+    pub fn downcast(object: &NsObject) -> Option<Timer> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UnitConverter) -> bool {
+    pub fn identical(&self, other: &Timer) -> bool {
         let _ = other;
         match self.absent {}
-    }
-}
-
-impl UnitConverter {
-    /// `Foundation.UnitConverter.baseUnitValue(fromValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "baseUnitValue(fromValue:)"))]
-    pub fn base_unit_value(&self, value: f64) -> f64 {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.UnitConverter.value(fromBaseUnitValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "value(fromBaseUnitValue:)"))]
-    pub fn value(&self, base_unit_value: f64) -> f64 {
-        let _ = base_unit_value;
-        match self.absent {}
-    }
-
-    /// `Foundation.UnitConverter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UnitConverter {
-        platform.never()
-    }
-}
-
-/// `Foundation.UnitConverterLinear`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.UnitConverterLinear")
-)]
-pub struct UnitConverterLinear {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UnitConverterLinear {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UnitConverterLinear {
-    /// The value as a `Foundation.UnitConverter`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_unit_converter(&self) -> UnitConverter {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.UnitConverterLinear`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UnitConverterLinear> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UnitConverterLinear) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UnitConverterLinear {
-    /// `Foundation.UnitConverterLinear.coefficient`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "coefficient"))]
-    pub fn coefficient(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.UnitConverterLinear.constant`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "constant"))]
-    pub fn constant(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.UnitConverterLinear.init(coefficient:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coefficient:)"))]
-    pub fn with_coefficient(platform: Platform, coefficient: f64) -> UnitConverterLinear {
-        let _ = coefficient;
-        platform.never()
-    }
-
-    /// `Foundation.UnitConverterLinear.init(coefficient:constant:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coefficient:constant:)"))]
-    pub fn with_coefficient_constant(
-        platform: Platform,
-        coefficient: f64,
-        constant: f64,
-    ) -> UnitConverterLinear {
-        let _ = (coefficient, constant);
-        platform.never()
-    }
-
-    /// `Foundation.UnitConverterLinear.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitConverterLinear> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.UnitConverterLinear.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UnitConverterLinear {
-        platform.never()
     }
 }

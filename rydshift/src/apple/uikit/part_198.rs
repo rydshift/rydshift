@@ -3,245 +3,209 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiMenuIdentifier {
-    /// `UIKit.UIMenu.Identifier.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
-    pub fn new(main: MainThread, raw_value: &str) -> UiMenuIdentifier {
-        let _ = raw_value;
-        main.never()
+impl UiLabel {
+    /// `UIKit.UILabel.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
+    pub fn text(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> UiMenuIdentifier {
-        let _ = raw_value;
-        main.never()
+    /// Sets `UIKit.UILabel.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text", set))]
+    pub fn set_text(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.application`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "application", main_actor)
-    )]
-    pub fn application(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// `UIKit.UILabel.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
+    pub fn font(&self) -> Option<UiFont> {
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.file`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "file", main_actor))]
-    pub fn file(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// Sets `UIKit.UILabel.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
+    pub fn set_font(&self, value: Option<&UiFont>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.edit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "edit", main_actor))]
-    pub fn edit(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// `UIKit.UILabel.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
+    pub fn text_color(&self) -> Option<UiColor> {
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "view", main_actor))]
-    pub fn view(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// Sets `UIKit.UILabel.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
+    pub fn set_text_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.window`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "window", main_actor))]
-    pub fn window(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// `UIKit.UILabel.preferredVibrancy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredVibrancy"))]
+    pub fn preferred_vibrancy(&self) -> UiLabelVibrancy {
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.help`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "help", main_actor))]
-    pub fn help(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// Sets `UIKit.UILabel.preferredVibrancy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredVibrancy", set))]
+    pub fn set_preferred_vibrancy(&self, value: UiLabelVibrancy) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.about`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "about", main_actor))]
-    pub fn about(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// `UIKit.UILabel.shadowColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowColor"))]
+    pub fn shadow_color(&self) -> Option<UiColor> {
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.preferences`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "preferences", main_actor)
-    )]
-    pub fn preferences(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// Sets `UIKit.UILabel.shadowColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowColor", set))]
+    pub fn set_shadow_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
     }
 }
 
-impl UiMenuIdentifier {
-    /// `UIKit.UIMenu.Identifier.services`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "services", main_actor)
-    )]
-    pub fn services(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+impl UiLabel {
+    /// `UIKit.UILabel.shadowOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowOffset"))]
+    pub fn shadow_offset(&self) -> CgSize {
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.hide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hide", main_actor))]
-    pub fn hide(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// Sets `UIKit.UILabel.shadowOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowOffset", set))]
+    pub fn set_shadow_offset(&self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.quit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "quit", main_actor))]
-    pub fn quit(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// `UIKit.UILabel.textAlignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment"))]
+    pub fn text_alignment(&self) -> NsTextAlignment {
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.newItem`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "newItem",
-            main_actor,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn new_item(main: MainThread, since: SinceIos26_0Catalyst26_0) -> UiMenuIdentifier {
-        let _ = since;
-        main.never()
+    /// Sets `UIKit.UILabel.textAlignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment", set))]
+    pub fn set_text_alignment(&self, value: NsTextAlignment) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.open`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "open", main_actor))]
-    pub fn open(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// `UIKit.UILabel.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode"))]
+    pub fn line_break_mode(&self) -> NsLineBreakMode {
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.openRecent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "openRecent", main_actor)
-    )]
-    pub fn open_recent(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// Sets `UIKit.UILabel.lineBreakMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineBreakMode", set))]
+    pub fn set_line_break_mode(&self, value: NsLineBreakMode) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.close`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "close", main_actor))]
-    pub fn close(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// `UIKit.UILabel.attributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText"))]
+    pub fn attributed_text(&self) -> Option<NsAttributedString> {
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.print`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "print", main_actor))]
-    pub fn print(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// Sets `UIKit.UILabel.attributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText", set))]
+    pub fn set_attributed_text(&self, value: Option<&NsAttributedString>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.document`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "document", main_actor)
-    )]
-    pub fn document(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// `UIKit.UILabel.highlightedTextColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightedTextColor"))]
+    pub fn highlighted_text_color(&self) -> Option<UiColor> {
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.undoRedo`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "undoRedo", main_actor)
-    )]
-    pub fn undo_redo(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// Sets `UIKit.UILabel.highlightedTextColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightedTextColor", set))]
+    pub fn set_highlighted_text_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
     }
 }
 
-impl UiMenuIdentifier {
-    /// `UIKit.UIMenu.Identifier.standardEdit`.
+impl UiLabel {
+    /// `UIKit.UILabel.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
+    pub fn is_highlighted(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UILabel.isHighlighted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted", set))]
+    pub fn set_is_highlighted(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UILabel.isUserInteractionEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUserInteractionEnabled"))]
+    pub fn is_user_interaction_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UILabel.isUserInteractionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "standardEdit", main_actor)
+        rydshift_tool::apple(property = "isUserInteractionEnabled", set)
     )]
-    pub fn standard_edit(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    pub fn set_is_user_interaction_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.find`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "find", main_actor))]
-    pub fn find(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    /// `UIKit.UILabel.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
+    pub fn is_enabled(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `UIKit.UIMenu.Identifier.findPanel`.
+    /// Sets `UIKit.UILabel.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
+    pub fn set_is_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UILabel.numberOfLines`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfLines"))]
+    pub fn number_of_lines(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UILabel.numberOfLines`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfLines", set))]
+    pub fn set_number_of_lines(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UILabel.adjustsFontSizeToFitWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "adjustsFontSizeToFitWidth"))]
+    pub fn adjusts_font_size_to_fit_width(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UILabel.adjustsFontSizeToFitWidth`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "findPanel",
-            main_actor,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(property = "adjustsFontSizeToFitWidth", set)
     )]
-    pub fn find_panel(main: MainThread, since: SinceIos26_0Catalyst26_0) -> UiMenuIdentifier {
-        let _ = since;
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.replace`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "replace", main_actor)
-    )]
-    pub fn replace(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.share`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "share", main_actor))]
-    pub fn share(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.textStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textStyle", main_actor)
-    )]
-    pub fn text_style(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.spelling`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "spelling", main_actor)
-    )]
-    pub fn spelling(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.spellingPanel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "spellingPanel", main_actor)
-    )]
-    pub fn spelling_panel(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.spellingOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "spellingOptions", main_actor)
-    )]
-    pub fn spelling_options(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.substitutions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "substitutions", main_actor)
-    )]
-    pub fn substitutions(main: MainThread) -> UiMenuIdentifier {
-        main.never()
+    pub fn set_adjusts_font_size_to_fit_width(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 }

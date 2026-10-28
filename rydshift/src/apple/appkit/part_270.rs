@@ -3,222 +3,192 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSegmentedControl {
-    /// `AppKit.NSSegmentedControl.segmentCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "segmentCount"))]
-    pub fn segment_count(&self) -> isize {
+impl NsPathControl {
+    /// `AppKit.NSPathControl.pathStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pathStyle"))]
+    pub fn path_style(&self) -> NsPathControlStyle {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSegmentedControl.segmentCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "segmentCount", set))]
-    pub fn set_segment_count(&self, value: isize) {
+    /// Sets `AppKit.NSPathControl.pathStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pathStyle", set))]
+    pub fn set_path_style(&self, value: NsPathControlStyle) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSegmentedControl.selectedSegment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedSegment"))]
-    pub fn selected_segment(&self) -> isize {
+    /// `AppKit.NSPathControl.clickedPathItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clickedPathItem"))]
+    pub fn clicked_path_item(&self) -> Option<NsPathControlItem> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSegmentedControl.selectedSegment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedSegment", set))]
-    pub fn set_selected_segment(&self, value: isize) {
+    /// `AppKit.NSPathControl.pathItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pathItems"))]
+    pub fn path_items(&self) -> Vec<NsPathControlItem> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPathControl.pathItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pathItems", set))]
+    pub fn set_path_items(&self, value: &[&NsPathControlItem]) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSegmentedControl.selectSegment(withTag:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectSegment(withTag:)"))]
-    pub fn select_segment(&self, tag: isize) -> bool {
-        let _ = tag;
+    /// `AppKit.NSPathControl.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<NsColor> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSegmentedControl.setWidth(_:forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setWidth(_:forSegment:)"))]
-    pub fn set_width(&self, width: f64, segment: isize) {
-        let _ = (width, segment);
+    /// Sets `AppKit.NSPathControl.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: Option<&NsColor>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSegmentedControl.width(forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "width(forSegment:)"))]
-    pub fn width(&self, segment: isize) -> f64 {
-        let _ = segment;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.setImage(_:forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setImage(_:forSegment:)"))]
-    pub fn set_image(&self, image: Option<&NsImage>, segment: isize) {
-        let _ = (image, segment);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.image(forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "image(forSegment:)"))]
-    pub fn image(&self, segment: isize) -> Option<NsImage> {
-        let _ = segment;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.setImageScaling(_:forSegment:)`.
+    /// `AppKit.NSPathControl.setDraggingSourceOperationMask(_:forLocal:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setImageScaling(_:forSegment:)")
+        rydshift_tool::apple(method = "setDraggingSourceOperationMask(_:forLocal:)")
     )]
-    pub fn set_image_scaling(&self, scaling: NsImageScaling, segment: isize) {
-        let _ = (scaling, segment);
+    pub fn set_dragging_source_operation_mask(&self, mask: &NsDragOperation, is_local: bool) {
+        let _ = (mask, is_local);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPathControl.menu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu"))]
+    pub fn menu(&self) -> Option<NsMenu> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPathControl.menu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu", set))]
+    pub fn set_menu(&self, value: Option<&NsMenu>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsSegmentedControl {
-    /// `AppKit.NSSegmentedControl.imageScaling(forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "imageScaling(forSegment:)"))]
-    pub fn image_scaling(&self, segment: isize) -> NsImageScaling {
-        let _ = segment;
-        match self.absent {}
+impl NsPathControl {
+    /// `AppKit.NSPathControl.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsPathControl {
+        let _ = frame_rect;
+        main.never()
     }
 
-    /// `AppKit.NSSegmentedControl.setLabel(_:forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setLabel(_:forSegment:)"))]
-    pub fn set_label(&self, label: &str, segment: isize) {
-        let _ = (label, segment);
-        match self.absent {}
+    /// `AppKit.NSPathControl.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsPathControl> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `AppKit.NSSegmentedControl.label(forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "label(forSegment:)"))]
-    pub fn label(&self, segment: isize) -> Option<String> {
-        let _ = segment;
-        match self.absent {}
+    /// `AppKit.NSPathControl.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsPathControl {
+        main.never()
     }
+}
 
-    /// `AppKit.NSSegmentedControl.setMenu(_:forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setMenu(_:forSegment:)"))]
-    pub fn set_menu(&self, menu: Option<&NsMenu>, segment: isize) {
-        let _ = (menu, segment);
-        match self.absent {}
-    }
+/// `AppKit.NSPathControlItem`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSPathControlItem"))]
+pub struct NsPathControlItem {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSSegmentedControl.menu(forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "menu(forSegment:)"))]
-    pub fn menu(&self, segment: isize) -> Option<NsMenu> {
-        let _ = segment;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.setSelected(_:forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelected(_:forSegment:)"))]
-    pub fn set_selected(&self, selected: bool, segment: isize) {
-        let _ = (selected, segment);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.isSelected(forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isSelected(forSegment:)"))]
-    pub fn is_selected(&self, segment: isize) -> bool {
-        let _ = segment;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.setEnabled(_:forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setEnabled(_:forSegment:)"))]
-    pub fn set_enabled(&self, enabled: bool, segment: isize) {
-        let _ = (enabled, segment);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.isEnabled(forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEnabled(forSegment:)"))]
-    pub fn is_enabled(&self, segment: isize) -> bool {
-        let _ = segment;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.setToolTip(_:forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setToolTip(_:forSegment:)"))]
-    pub fn set_tool_tip(&self, tool_tip: Option<&str>, segment: isize) {
-        let _ = (tool_tip, segment);
+impl Clone for NsPathControlItem {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsSegmentedControl {
-    /// `AppKit.NSSegmentedControl.toolTip(forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toolTip(forSegment:)"))]
-    pub fn tool_tip(&self, segment: isize) -> Option<String> {
-        let _ = segment;
+impl NsPathControlItem {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSSegmentedControl.setTag(_:forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTag(_:forSegment:)"))]
-    pub fn set_tag(&self, tag: isize, segment: isize) {
-        let _ = (tag, segment);
+    /// The value, where `object` is a `AppKit.NSPathControlItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsPathControlItem> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsPathControlItem) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsPathControlItem {
+    /// `AppKit.NSPathControlItem.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> String {
         match self.absent {}
     }
 
-    /// `AppKit.NSSegmentedControl.tag(forSegment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tag(forSegment:)"))]
-    pub fn tag(&self, segment: isize) -> isize {
-        let _ = segment;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.setShowsMenuIndicator(_:forSegment:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setShowsMenuIndicator(_:forSegment:)")
-    )]
-    pub fn set_shows_menu_indicator(&self, shows_menu_indicator: bool, segment: isize) {
-        let _ = (shows_menu_indicator, segment);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.showsMenuIndicator(forSegment:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "showsMenuIndicator(forSegment:)")
-    )]
-    pub fn shows_menu_indicator(&self, segment: isize) -> bool {
-        let _ = segment;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSegmentedControl.segmentStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "segmentStyle"))]
-    pub fn segment_style(&self) -> NsSegmentedControlStyle {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSegmentedControl.segmentStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "segmentStyle", set))]
-    pub fn set_segment_style(&self, value: NsSegmentedControlStyle) {
+    /// Sets `AppKit.NSPathControlItem.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSegmentedControl.isSpringLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
-    pub fn is_spring_loaded(&self) -> bool {
+    /// `AppKit.NSPathControlItem.attributedTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedTitle"))]
+    pub fn attributed_title(&self) -> NsAttributedString {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSSegmentedControl.isSpringLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
-    pub fn set_is_spring_loaded(&self, value: bool) {
+    /// Sets `AppKit.NSPathControlItem.attributedTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedTitle", set))]
+    pub fn set_attributed_title(&self, value: &NsAttributedString) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSegmentedControl.trackingMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackingMode"))]
-    pub fn tracking_mode(&self) -> NsSegmentedControlSwitchTracking {
+    /// `AppKit.NSPathControlItem.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<NsImage> {
         match self.absent {}
     }
+
+    /// Sets `AppKit.NSPathControlItem.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&self, value: Option<&NsImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPathControlItem.url`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
+    pub fn url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPathControlItem.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsPathControlItem {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSPathControl.Style`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSPathControl.Style"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsPathControlStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "standard"))]
+    Standard,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "popUp"))]
+    PopUp,
 }

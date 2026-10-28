@@ -3,212 +3,164 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTableColumn {
-    /// `AppKit.NSTableColumn.init(identifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
-    pub fn with_identifier(
-        main: MainThread,
-        identifier: &NsUserInterfaceItemIdentifier,
-    ) -> NsTableColumn {
-        let _ = identifier;
-        main.never()
-    }
-
-    /// `AppKit.NSTableColumn.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsTableColumn {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSTableColumn.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> NsUserInterfaceItemIdentifier {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
-    pub fn set_identifier(&self, value: &NsUserInterfaceItemIdentifier) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.tableView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableView"))]
-    pub fn table_view(&self) -> Option<NsTableView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.tableView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tableView", set))]
-    pub fn set_table_view(&self, value: Option<&NsTableView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.width`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "width"))]
-    pub fn width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.width`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "width", set))]
-    pub fn set_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.minWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minWidth"))]
-    pub fn min_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.minWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minWidth", set))]
-    pub fn set_min_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsTableColumn {
-    /// `AppKit.NSTableColumn.maxWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxWidth"))]
-    pub fn max_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.maxWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxWidth", set))]
-    pub fn set_max_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.headerCell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerCell"))]
-    pub fn header_cell(&self) -> NsTableHeaderCell {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.headerCell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerCell", set))]
-    pub fn set_header_cell(&self, value: &NsTableHeaderCell) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
-    pub fn is_editable(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTableColumn.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
-    pub fn set_is_editable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.sizeToFit()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
-    pub fn size_to_fit(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTableColumn.sortDescriptorPrototype`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortDescriptorPrototype"))]
-    pub fn sort_descriptor_prototype(&self) -> Option<NsSortDescriptor> {
-        match self.absent {}
-    }
-}
-
-impl NsTableColumn {
-    /// Sets `AppKit.NSTableColumn.sortDescriptorPrototype`.
+impl NsResponder {
+    /// `AppKit.NSResponder.wantsScrollEventsForSwipeTracking(on:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "sortDescriptorPrototype", set)
+        rydshift_tool::apple(method = "wantsScrollEventsForSwipeTracking(on:)")
     )]
-    pub fn set_sort_descriptor_prototype(&self, value: Option<&NsSortDescriptor>) {
-        let _ = value;
+    pub fn wants_scroll_events_for_swipe_tracking(&self, axis: NsEventGestureAxis) -> bool {
+        let _ = axis;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableColumn.resizingMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizingMask"))]
-    pub fn resizing_mask(&self) -> NsTableColumnResizingOptions {
+    /// `AppKit.NSResponder.wantsForwardedScrollEvents(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "wantsForwardedScrollEvents(for:)")
+    )]
+    pub fn wants_forwarded_scroll_events(&self, axis: NsEventGestureAxis) -> bool {
+        let _ = axis;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableColumn.resizingMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizingMask", set))]
-    pub fn set_resizing_mask(&self, value: &NsTableColumnResizingOptions) {
-        let _ = value;
+    /// `AppKit.NSResponder.undoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager"))]
+    pub fn undo_manager(&self) -> Option<UndoManager> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTableColumn.headerToolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerToolTip"))]
-    pub fn header_tool_tip(&self) -> Option<String> {
+    /// `AppKit.NSResponder.validateProposedFirstResponder(_:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "validateProposedFirstResponder(_:for:)")
+    )]
+    pub fn validate_proposed_first_responder(
+        &self,
+        responder: &NsResponder,
+        event: Option<&NsEvent>,
+    ) -> bool {
+        let _ = (responder, event);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableColumn.headerToolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerToolTip", set))]
-    pub fn set_header_tool_tip(&self, value: Option<&str>) {
-        let _ = value;
+    /// `AppKit.NSResponder.performTextFinderAction(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performTextFinderAction(_:)"))]
+    pub fn perform_text_finder_action(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTableColumn.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
-    pub fn is_hidden(&self) -> bool {
+    /// `AppKit.NSResponder.newWindowForTab(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "newWindowForTab(_:)"))]
+    pub fn new_window_for_tab(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTableColumn.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
-    pub fn set_is_hidden(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSResponder.showWritingTools(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "showWritingTools(_:)", available = "macOS 15.2")
+    )]
+    pub fn show_writing_tools(&self, since: SinceMacos15_2, sender: Option<&NsObject>) {
+        let _ = (since, sender);
         match self.absent {}
     }
 
-    /// `AppKit.NSTableColumn.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTableColumn {
-        main.never()
+    /// `AppKit.NSResponder.insertText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertText(_:)"))]
+    pub fn insert_text(&self, insert_string: &NsObject) {
+        let _ = insert_string;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveForward(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveForward(_:)"))]
+    pub fn move_forward(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveRight(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveRight(_:)"))]
+    pub fn move_right(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 }
 
-/// `AppKit.NSTableColumn.ResizingOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSTableColumn.ResizingOptions")
-)]
-pub struct NsTableColumnResizingOptions {
-    pub(crate) absent: Absent,
-}
+impl NsResponder {
+    /// `AppKit.NSResponder.moveBackward(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveBackward(_:)"))]
+    pub fn move_backward(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
 
-impl Clone for NsTableColumnResizingOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSResponder.moveLeft(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveLeft(_:)"))]
+    pub fn move_left(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveUp(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveUp(_:)"))]
+    pub fn move_up(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveDown(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveDown(_:)"))]
+    pub fn move_down(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveWordForward(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveWordForward(_:)"))]
+    pub fn move_word_forward(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveWordBackward(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveWordBackward(_:)"))]
+    pub fn move_word_backward(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveToBeginningOfLine(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToBeginningOfLine(_:)"))]
+    pub fn move_to_beginning_of_line(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveToEndOfLine(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToEndOfLine(_:)"))]
+    pub fn move_to_end_of_line(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveToBeginningOfParagraph(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveToBeginningOfParagraph(_:)")
+    )]
+    pub fn move_to_beginning_of_paragraph(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveToEndOfParagraph(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToEndOfParagraph(_:)"))]
+    pub fn move_to_end_of_paragraph(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }

@@ -3,219 +3,200 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsGridView {
-    /// `AppKit.NSGridView.cell(atColumnIndex:rowIndex:)`.
+impl NsEvent {
+    /// `AppKit.NSEvent.pressedMouseButtons`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "cell(atColumnIndex:rowIndex:)")
+        rydshift_tool::apple(static_property = "pressedMouseButtons")
     )]
-    pub fn cell_at_column_index_row_index(
-        &self,
-        column_index: isize,
-        row_index: isize,
-    ) -> NsGridCell {
-        let _ = (column_index, row_index);
-        match self.absent {}
+    pub fn pressed_mouse_buttons(platform: Platform) -> isize {
+        platform.never()
     }
 
-    /// `AppKit.NSGridView.cell(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cell(for:)"))]
-    pub fn cell_for(&self, view: &NsView) -> Option<NsGridCell> {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.addRow(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRow(with:)"))]
-    pub fn add_row(&self, views: &[&NsView]) -> NsGridRow {
-        let _ = views;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.insertRow(at:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertRow(at:with:)"))]
-    pub fn insert_row(&self, index: isize, views: &[&NsView]) -> NsGridRow {
-        let _ = (index, views);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.moveRow(at:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveRow(at:to:)"))]
-    pub fn move_row(&self, from_index: isize, to_index: isize) {
-        let _ = (from_index, to_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.removeRow(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeRow(at:)"))]
-    pub fn remove_row(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.addColumn(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addColumn(with:)"))]
-    pub fn add_column(&self, views: &[&NsView]) -> NsGridColumn {
-        let _ = views;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.insertColumn(at:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertColumn(at:with:)"))]
-    pub fn insert_column(&self, index: isize, views: &[&NsView]) -> NsGridColumn {
-        let _ = (index, views);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.moveColumn(at:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveColumn(at:to:)"))]
-    pub fn move_column(&self, from_index: isize, to_index: isize) {
-        let _ = (from_index, to_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.removeColumn(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeColumn(at:)"))]
-    pub fn remove_column(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-}
-
-impl NsGridView {
-    /// `AppKit.NSGridView.xPlacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "xPlacement"))]
-    pub fn x_placement(&self) -> NsGridCellPlacement {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGridView.xPlacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "xPlacement", set))]
-    pub fn set_x_placement(&self, value: NsGridCellPlacement) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.yPlacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "yPlacement"))]
-    pub fn y_placement(&self) -> NsGridCellPlacement {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGridView.yPlacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "yPlacement", set))]
-    pub fn set_y_placement(&self, value: NsGridCellPlacement) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.rowAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowAlignment"))]
-    pub fn row_alignment(&self) -> NsGridRowAlignment {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGridView.rowAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowAlignment", set))]
-    pub fn set_row_alignment(&self, value: NsGridRowAlignment) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.rowSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowSpacing"))]
-    pub fn row_spacing(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGridView.rowSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowSpacing", set))]
-    pub fn set_row_spacing(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGridView.columnSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "columnSpacing"))]
-    pub fn column_spacing(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGridView.columnSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "columnSpacing", set))]
-    pub fn set_column_spacing(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsGridView {
-    /// `AppKit.NSGridView.mergeCells(inHorizontalRange:verticalRange:)`.
+    /// `AppKit.NSEvent.doubleClickInterval`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "mergeCells(inHorizontalRange:verticalRange:)")
+        rydshift_tool::apple(static_property = "doubleClickInterval")
     )]
-    pub fn merge_cells(&self, h_range: NsRange, v_range: NsRange) {
-        let _ = (h_range, v_range);
-        match self.absent {}
+    pub fn double_click_interval(platform: Platform) -> f64 {
+        platform.never()
     }
 
-    /// `AppKit.NSGridView.sizedForContent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sizedForContent"))]
-    pub fn sized_for_content(main: MainThread) -> f64 {
-        main.never()
+    /// `AppKit.NSEvent.keyRepeatDelay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "keyRepeatDelay"))]
+    pub fn key_repeat_delay(platform: Platform) -> f64 {
+        platform.never()
     }
 
-    /// `AppKit.NSGridView.init()`.
+    /// `AppKit.NSEvent.keyRepeatInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "keyRepeatInterval"))]
+    pub fn key_repeat_interval(platform: Platform) -> f64 {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.removeMonitor(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "removeMonitor(_:)"))]
+    pub fn remove_monitor(platform: Platform, event_monitor: &NsObject) {
+        let _ = event_monitor;
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsEvent> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.foreverDuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "foreverDuration"))]
+    pub fn forever_duration(platform: Platform) -> f64 {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsGridView {
-        main.never()
+    pub fn new(platform: Platform) -> NsEvent {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
     }
 }
 
-/// `AppKit.NSGroupTouchBarItem`.
+/// `AppKit.NSEvent.ButtonMask`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSGroupTouchBarItem", main_actor)
+    rydshift_tool::apple(structure = "AppKit.NSEvent.ButtonMask")
 )]
-pub struct NsGroupTouchBarItem {
+pub struct NsEventButtonMask {
     pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
 }
 
-impl Clone for NsGroupTouchBarItem {
+impl Clone for NsEventButtonMask {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsGroupTouchBarItem {
-    /// The value as a `AppKit.NSTouchBarItem`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_touch_bar_item(&self) -> NsTouchBarItem {
-        match self.absent {}
+impl NsEventButtonMask {
+    /// `AppKit.NSEvent.ButtonMask.penTip`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "penTip"))]
+    pub fn pen_tip(platform: Platform) -> NsEventButtonMask {
+        platform.never()
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `AppKit.NSEvent.ButtonMask.penLowerSide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "penLowerSide"))]
+    pub fn pen_lower_side(platform: Platform) -> NsEventButtonMask {
+        platform.never()
     }
 
-    /// The value, where `object` is a `AppKit.NSGroupTouchBarItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsGroupTouchBarItem> {
-        let _ = object;
-        None
+    /// `AppKit.NSEvent.ButtonMask.penUpperSide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "penUpperSide"))]
+    pub fn pen_upper_side(platform: Platform) -> NsEventButtonMask {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSEvent.EventSubtype`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSEvent.EventSubtype"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsEventEventSubtype {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "windowExposed"))]
+    WindowExposed,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "applicationActivated"))]
+    ApplicationActivated,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "applicationDeactivated"))]
+    ApplicationDeactivated,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "windowMoved"))]
+    WindowMoved,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "screenChanged"))]
+    ScreenChanged,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "touch"))]
+    Touch,
+}
+
+/// `AppKit.NSEvent.EventTypeMask`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSEvent.EventTypeMask")
+)]
+pub struct NsEventEventTypeMask {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsEventEventTypeMask {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsEventEventTypeMask {
+    /// `AppKit.NSEvent.EventTypeMask.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: u64) -> NsEventEventTypeMask {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsGroupTouchBarItem) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `AppKit.NSEvent.EventTypeMask.leftMouseDown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "leftMouseDown"))]
+    pub fn left_mouse_down(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.leftMouseUp`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "leftMouseUp"))]
+    pub fn left_mouse_up(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.rightMouseDown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rightMouseDown"))]
+    pub fn right_mouse_down(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.rightMouseUp`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rightMouseUp"))]
+    pub fn right_mouse_up(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.mouseMoved`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mouseMoved"))]
+    pub fn mouse_moved(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.leftMouseDragged`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "leftMouseDragged"))]
+    pub fn left_mouse_dragged(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.rightMouseDragged`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rightMouseDragged"))]
+    pub fn right_mouse_dragged(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.mouseEntered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mouseEntered"))]
+    pub fn mouse_entered(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
+    }
+
+    /// `AppKit.NSEvent.EventTypeMask.mouseExited`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mouseExited"))]
+    pub fn mouse_exited(platform: Platform) -> NsEventEventTypeMask {
+        platform.never()
     }
 }

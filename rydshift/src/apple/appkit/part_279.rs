@@ -3,190 +3,174 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSliderCell {
-    /// Sets `AppKit.NSSliderCell.isVertical`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVertical", set))]
-    pub fn set_is_vertical(&self, value: bool) {
-        let _ = value;
+impl NsPopover {
+    /// `AppKit.NSPopover.isAccessibilityElement()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityElement()"))]
+    pub fn is_accessibility_element(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderCell.trackRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackRect"))]
-    pub fn track_rect(&self) -> CgRect {
+    /// `AppKit.NSPopover.setAccessibilityElement(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityElement(_:)"))]
+    pub fn set_accessibility_element(&self, accessibility_element: bool) {
+        let _ = accessibility_element;
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderCell.knobThickness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "knobThickness"))]
-    pub fn knob_thickness(&self) -> f64 {
+    /// `AppKit.NSPopover.accessibilityFrame()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame()"))]
+    pub fn accessibility_frame(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderCell.knobRect(flipped:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "knobRect(flipped:)"))]
-    pub fn knob_rect(&self, flipped: bool) -> CgRect {
-        let _ = flipped;
+    /// `AppKit.NSPopover.setAccessibilityFrame(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityFrame(_:)"))]
+    pub fn set_accessibility_frame(&self, accessibility_frame: CgRect) {
+        let _ = accessibility_frame;
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderCell.barRect(flipped:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "barRect(flipped:)"))]
-    pub fn bar_rect(&self, flipped: bool) -> CgRect {
-        let _ = flipped;
+    /// `AppKit.NSPopover.isAccessibilityFocused()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityFocused()"))]
+    pub fn is_accessibility_focused(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderCell.drawKnob(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawKnob(_:)"))]
-    pub fn draw_knob_cg_rect(&self, knob_rect: CgRect) {
-        let _ = knob_rect;
+    /// `AppKit.NSPopover.setAccessibilityFocused(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityFocused(_:)"))]
+    pub fn set_accessibility_focused(&self, accessibility_focused: bool) {
+        let _ = accessibility_focused;
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderCell.drawKnob()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawKnob()"))]
-    pub fn draw_knob(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.drawBar(inside:flipped:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawBar(inside:flipped:)"))]
-    pub fn draw_bar(&self, rect: CgRect, flipped: bool) {
-        let _ = (rect, flipped);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.numberOfTickMarks`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTickMarks"))]
-    pub fn number_of_tick_marks(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSliderCell.numberOfTickMarks`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTickMarks", set))]
-    pub fn set_number_of_tick_marks(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsSliderCell {
-    /// `AppKit.NSSliderCell.tickMarkPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tickMarkPosition"))]
-    pub fn tick_mark_position(&self) -> NsSliderTickMarkPosition {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSliderCell.tickMarkPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tickMarkPosition", set))]
-    pub fn set_tick_mark_position(&self, value: NsSliderTickMarkPosition) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.allowsTickMarkValuesOnly`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTickMarkValuesOnly"))]
-    pub fn allows_tick_mark_values_only(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSliderCell.allowsTickMarkValuesOnly`.
+    /// `AppKit.NSPopover.accessibilityActivationPoint()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsTickMarkValuesOnly", set)
+        rydshift_tool::apple(method = "accessibilityActivationPoint()")
     )]
-    pub fn set_allows_tick_mark_values_only(&self, value: bool) {
-        let _ = value;
+    pub fn accessibility_activation_point(&self) -> CgPoint {
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderCell.tickMarkValue(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tickMarkValue(at:)"))]
-    pub fn tick_mark_value(&self, index: isize) -> f64 {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.rectOfTickMark(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rectOfTickMark(at:)"))]
-    pub fn rect_of_tick_mark(&self, index: isize) -> CgRect {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.indexOfTickMark(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfTickMark(at:)"))]
-    pub fn index_of_tick_mark(&self, point: CgPoint) -> isize {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderCell.closestTickMarkValue(toValue:)`.
+    /// `AppKit.NSPopover.setAccessibilityActivationPoint(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "closestTickMarkValue(toValue:)")
+        rydshift_tool::apple(method = "setAccessibilityActivationPoint(_:)")
     )]
-    pub fn closest_tick_mark_value(&self, value: f64) -> f64 {
-        let _ = value;
+    pub fn set_accessibility_activation_point(&self, accessibility_activation_point: CgPoint) {
+        let _ = accessibility_activation_point;
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderCell.drawTickMarks()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawTickMarks()"))]
-    pub fn draw_tick_marks(&self) {
+    /// `AppKit.NSPopover.setAccessibilityTopLevelUIElement(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityTopLevelUIElement(_:)")
+    )]
+    pub fn set_accessibility_top_level_ui_element(
+        &self,
+        accessibility_top_level_ui_element: Option<&NsObject>,
+    ) {
+        let _ = accessibility_top_level_ui_element;
         match self.absent {}
     }
 
-    /// `AppKit.NSSliderCell.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsSliderCell {
-        main.never()
+    /// `AppKit.NSPopover.accessibilityURL()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityURL()"))]
+    pub fn accessibility_url(&self) -> Option<Url> {
+        match self.absent {}
     }
 }
 
-impl NsSliderCell {
-    /// `AppKit.NSSliderCell.init(textCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
-    pub fn with_text_cell(main: MainThread, string: &str) -> NsSliderCell {
-        let _ = string;
-        main.never()
+impl NsPopover {
+    /// `AppKit.NSPopover.setAccessibilityURL(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityURL(_:)"))]
+    pub fn set_accessibility_url(&self, accessibility_url: Option<&Url>) {
+        let _ = accessibility_url;
+        match self.absent {}
     }
 
-    /// `AppKit.NSSliderCell.init(imageCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(imageCell:)"))]
-    pub fn with_image_cell(main: MainThread, image: Option<&NsImage>) -> NsSliderCell {
-        let _ = image;
-        main.never()
+    /// `AppKit.NSPopover.setAccessibilityValue(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityValue(_:)"))]
+    pub fn set_accessibility_value(&self, accessibility_value: Option<&NsObject>) {
+        let _ = accessibility_value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSSliderCell.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsSliderCell {
-        let _ = coder;
-        main.never()
+    /// `AppKit.NSPopover.accessibilityValueDescription()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityValueDescription()")
+    )]
+    pub fn accessibility_value_description(&self) -> Option<String> {
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSSlider.SliderType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSSlider.SliderType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsSliderSliderType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "linear"))]
-    Linear,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "circular"))]
-    Circular,
-}
+    /// `AppKit.NSPopover.setAccessibilityValueDescription(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityValueDescription(_:)")
+    )]
+    pub fn set_accessibility_value_description(
+        &self,
+        accessibility_value_description: Option<&str>,
+    ) {
+        let _ = accessibility_value_description;
+        match self.absent {}
+    }
 
-/// `AppKit.NSSlider.TickMarkPosition`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSSlider.TickMarkPosition")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsSliderTickMarkPosition {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "below"))]
-    Below,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "above"))]
-    Above,
+    /// `AppKit.NSPopover.setAccessibilityVisibleChildren(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleChildren(_:)")
+    )]
+    pub fn set_accessibility_visible_children(
+        &self,
+        accessibility_visible_children: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_visible_children;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilitySubrole()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilitySubrole()"))]
+    pub fn accessibility_subrole(&self) -> Option<NsAccessibilitySubrole> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilitySubrole(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilitySubrole(_:)"))]
+    pub fn set_accessibility_subrole(
+        &self,
+        accessibility_subrole: Option<&NsAccessibilitySubrole>,
+    ) {
+        let _ = accessibility_subrole;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityTitle()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityTitle()"))]
+    pub fn accessibility_title(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityTitle(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityTitle(_:)"))]
+    pub fn set_accessibility_title(&self, accessibility_title: Option<&str>) {
+        let _ = accessibility_title;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityTitleUIElement(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityTitleUIElement(_:)")
+    )]
+    pub fn set_accessibility_title_ui_element(
+        &self,
+        accessibility_title_ui_element: Option<&NsObject>,
+    ) {
+        let _ = accessibility_title_ui_element;
+        match self.absent {}
+    }
 }

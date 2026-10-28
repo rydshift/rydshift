@@ -3,217 +3,187 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsDocument {
-    /// `AppKit.NSDocument.preparePageLayout(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "preparePageLayout(_:)"))]
-    pub fn prepare_page_layout(&self, page_layout: &NsPageLayout) -> bool {
-        let _ = page_layout;
+impl NsColor {
+    /// `AppKit.NSColor.linearExposure`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "linearExposure", available = "macOS 26.0")
+    )]
+    pub fn linear_exposure(&self, since: SinceMacos26_0) -> f64 {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.shouldChangePrintInfo(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shouldChangePrintInfo(_:)"))]
-    pub fn should_change_print_info(&self, new_print_info: &NsPrintInfo) -> bool {
-        let _ = new_print_info;
+    /// `AppKit.NSColor.init(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(from:)"))]
+    pub fn with_from(platform: Platform, paste_board: &NsPasteboard) -> Option<NsColor> {
+        let _ = paste_board;
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.write(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(to:)"))]
+    pub fn write(&self, paste_board: &NsPasteboard) {
+        let _ = paste_board;
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.printInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo"))]
-    pub fn print_info(&self) -> NsPrintInfo {
+    /// `AppKit.NSColor.drawSwatch(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawSwatch(in:)"))]
+    pub fn draw_swatch(&self, rect: CgRect) {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSDocument.printInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo", set))]
-    pub fn set_print_info(&self, value: &NsPrintInfo) {
-        let _ = value;
+    /// `AppKit.NSColor.init(cgColor:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgColor:)"))]
+    pub fn with_cg_color(platform: Platform, cg_color: &CgColor) -> Option<NsColor> {
+        let _ = cg_color;
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.cgColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgColor"))]
+    pub fn cg_color(&self) -> CgColor {
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.printDocument(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printDocument(_:)"))]
-    pub fn print_document(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSColor.init(pasteboardPropertyList:ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)")
+    )]
+    pub fn with_pasteboard_property_list_of_type(
+        platform: Platform,
+        property_list: &NsObject,
+        type_: &NsPasteboardPasteboardType,
+    ) -> Option<NsColor> {
+        let _ = (property_list, type_);
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemColorsDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "systemColorsDidChangeNotification")
+    )]
+    pub fn system_colors_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.accessibilityName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessibilityName"))]
+    pub fn accessibility_name(&self) -> String {
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.saveToPDF(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "saveToPDF(_:)"))]
-    pub fn save_to_pdf(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.pdfPrintOperation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pdfPrintOperation"))]
-    pub fn pdf_print_operation(&self) -> NsPrintOperation {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.allowsDocumentSharing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsDocumentSharing"))]
-    pub fn allows_document_sharing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.prepare(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(_:)"))]
-    pub fn prepare(&self, sharing_service_picker: &NsSharingServicePicker) {
-        let _ = sharing_service_picker;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.isDocumentEdited`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDocumentEdited"))]
-    pub fn is_document_edited(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSColor.readableTypes(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "readableTypes(for:)"))]
+    pub fn readable_types(
+        platform: Platform,
+        pasteboard: &NsPasteboard,
+    ) -> Vec<NsPasteboardPasteboardType> {
+        let _ = pasteboard;
+        platform.never()
     }
 }
 
-impl NsDocument {
-    /// `AppKit.NSDocument.isInViewingMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isInViewingMode"))]
-    pub fn is_in_viewing_mode(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.updateChangeCount(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateChangeCount(_:)"))]
-    pub fn update_change_count(&self, change: NsDocumentChangeType) {
-        let _ = change;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.updateChangeCount(withToken:for:)`.
+impl NsColor {
+    /// `AppKit.NSColor.readingOptions(forType:pasteboard:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "updateChangeCount(withToken:for:)")
+        rydshift_tool::apple(static_method = "readingOptions(forType:pasteboard:)")
     )]
-    pub fn update_change_count_with_token_for(
+    pub fn reading_options(
+        platform: Platform,
+        type_: &NsPasteboardPasteboardType,
+        pasteboard: &NsPasteboard,
+    ) -> NsPasteboardReadingOptions {
+        let _ = (type_, pasteboard);
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.writableTypes(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writableTypes(for:)"))]
+    pub fn writable_types(&self, pasteboard: &NsPasteboard) -> Vec<NsPasteboardPasteboardType> {
+        let _ = pasteboard;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColor.writingOptions(forType:pasteboard:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "writingOptions(forType:pasteboard:)")
+    )]
+    pub fn writing_options(
         &self,
-        change_count_token: &NsObject,
-        save_operation: NsDocumentSaveOperationType,
-    ) {
-        let _ = (change_count_token, save_operation);
+        type_: &NsPasteboardPasteboardType,
+        pasteboard: &NsPasteboard,
+    ) -> NsPasteboardWritingOptions {
+        let _ = (type_, pasteboard);
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.undoManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager"))]
-    pub fn undo_manager(&self) -> Option<UndoManager> {
+    /// `AppKit.NSColor.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSDocument.undoManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager", set))]
-    pub fn set_undo_manager(&self, value: Option<&UndoManager>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.hasUndoManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUndoManager"))]
-    pub fn has_undo_manager(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDocument.hasUndoManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUndoManager", set))]
-    pub fn set_has_undo_manager(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.makeWindowControllers()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeWindowControllers()"))]
-    pub fn make_window_controllers(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.windowControllerWillLoadNib(_:)`.
+    /// `AppKit.NSColor.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "windowControllerWillLoadNib(_:)")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn window_controller_will_load_nib(&self, window_controller: &NsWindowController) {
-        let _ = window_controller;
-        match self.absent {}
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSDocument.windowControllerDidLoadNib(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "windowControllerDidLoadNib(_:)")
-    )]
-    pub fn window_controller_did_load_nib(&self, window_controller: &NsWindowController) {
-        let _ = window_controller;
+/// `AppKit.NSColor.ColorType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSColor.ColorType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsColorColorType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "componentBased"))]
+    ComponentBased,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pattern"))]
+    Pattern,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "catalog"))]
+    Catalog,
+}
+
+/// `AppKit.NSColorList`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSColorList"))]
+pub struct NsColorList {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsColorList {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsDocument {
-    /// `AppKit.NSDocument.setWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setWindow(_:)"))]
-    pub fn set_window(&self, window: Option<&NsWindow>) {
-        let _ = window;
+impl NsColorList {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSDocument.addWindowController(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addWindowController(_:)"))]
-    pub fn add_window_controller(&self, window_controller: &NsWindowController) {
-        let _ = window_controller;
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSColorList`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsColorList> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSDocument.removeWindowController(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeWindowController(_:)"))]
-    pub fn remove_window_controller(&self, window_controller: &NsWindowController) {
-        let _ = window_controller;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsColorList) -> bool {
+        let _ = other;
         match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.showWindows()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showWindows()"))]
-    pub fn show_windows(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.windowControllers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowControllers"))]
-    pub fn window_controllers(&self) -> Vec<NsWindowController> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.displayName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayName"))]
-    pub fn display_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDocument.displayName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayName", set))]
-    pub fn set_display_name(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.defaultDraftName()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "defaultDraftName()"))]
-    pub fn default_draft_name(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.windowForSheet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowForSheet"))]
-    pub fn window_for_sheet(&self) -> Option<NsWindow> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.readableTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "readableTypes"))]
-    pub fn readable_types(main: MainThread) -> Vec<String> {
-        main.never()
     }
 }

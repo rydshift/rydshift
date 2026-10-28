@@ -192,6 +192,22 @@ impl FileHandle {
     pub fn new(platform: Platform) -> FileHandle {
         platform.never()
     }
+
+    /// `Foundation.FileHandle.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `Foundation.FileHandle.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
 }
 
 /// `Foundation.FileHandle.AsyncBytes`.
@@ -214,22 +230,6 @@ impl FileHandleAsyncBytes {
     /// `Foundation.FileHandle.AsyncBytes.makeAsyncIterator()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeAsyncIterator()"))]
     pub fn make_async_iterator(&self) -> FileHandleAsyncBytesIterator {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.FileHandle.AsyncBytes.Iterator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.FileHandle.AsyncBytes.Iterator")
-)]
-pub struct FileHandleAsyncBytesIterator {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for FileHandleAsyncBytesIterator {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

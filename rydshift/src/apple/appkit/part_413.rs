@@ -3,199 +3,158 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsatsTypesetter {
-    /// `AppKit.NSATSTypesetter.paragraphSpacing(afterGlyphAt:withProposedLineFragmentRect:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "paragraphSpacing(afterGlyphAt:withProposedLineFragmentRect:)"
-        )
-    )]
-    pub fn paragraph_spacing_after_glyph_at_with_proposed_line_fragment_rect(
-        &self,
-        glyph_index: isize,
-        rect: CgRect,
-    ) -> f64 {
-        let _ = (glyph_index, rect);
+impl NsTextInsertionIndicator {
+    /// `AppKit.NSTextInsertionIndicator.displayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayMode"))]
+    pub fn display_mode(&self) -> NsTextInsertionIndicatorDisplayMode {
         match self.absent {}
     }
 
-    /// `AppKit.NSATSTypesetter.layoutManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager"))]
-    pub fn layout_manager(&self) -> Option<NsLayoutManager> {
+    /// Sets `AppKit.NSTextInsertionIndicator.displayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayMode", set))]
+    pub fn set_display_mode(&self, value: NsTextInsertionIndicatorDisplayMode) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSATSTypesetter.currentTextContainer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTextContainer"))]
-    pub fn current_text_container(&self) -> Option<NsTextContainer> {
+    /// `AppKit.NSTextInsertionIndicator.color`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
+    pub fn color(&self) -> Option<NsColor> {
         match self.absent {}
     }
 
-    /// `AppKit.NSATSTypesetter.setHardInvalidation(_:forGlyphRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setHardInvalidation(_:forGlyphRange:)")
-    )]
-    pub fn set_hard_invalidation(&self, flag: bool, glyph_range: NsRange) {
-        let _ = (flag, glyph_range);
+    /// Sets `AppKit.NSTextInsertionIndicator.color`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
+    pub fn set_color(&self, value: Option<&NsColor>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSATSTypesetter.shouldBreakLine(byWordBeforeCharacterAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "shouldBreakLine(byWordBeforeCharacterAt:)")
-    )]
-    pub fn should_break_line_by_word_before_character_at(&self, char_index: isize) -> bool {
-        let _ = char_index;
+    /// `AppKit.NSTextInsertionIndicator.automaticModeOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "automaticModeOptions"))]
+    pub fn automatic_mode_options(&self) -> NsTextInsertionIndicatorAutomaticModeOptions {
         match self.absent {}
     }
 
-    /// `AppKit.NSATSTypesetter.shouldBreakLine(byHyphenatingBeforeCharacterAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "shouldBreakLine(byHyphenatingBeforeCharacterAt:)")
-    )]
-    pub fn should_break_line_by_hyphenating_before_character_at(&self, char_index: isize) -> bool {
-        let _ = char_index;
+    /// Sets `AppKit.NSTextInsertionIndicator.automaticModeOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "automaticModeOptions", set))]
+    pub fn set_automatic_mode_options(&self, value: &NsTextInsertionIndicatorAutomaticModeOptions) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSATSTypesetter.hyphenationFactor(forGlyphAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "hyphenationFactor(forGlyphAt:)")
-    )]
-    pub fn hyphenation_factor_for_glyph_at(&self, glyph_index: isize) -> f32 {
-        let _ = glyph_index;
-        match self.absent {}
+    /// `AppKit.NSTextInsertionIndicator.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsTextInsertionIndicator {
+        let _ = frame_rect;
+        main.never()
     }
 
-    /// `AppKit.NSATSTypesetter.boundingBox(forControlGlyphAt:for:proposedLineFragment:glyphPosition:characterIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "boundingBox(forControlGlyphAt:for:proposedLineFragment:glyphPosition:characterIndex:)"
-        )
-    )]
-    pub fn bounding_box(
-        &self,
-        glyph_index: isize,
-        text_container: &NsTextContainer,
-        proposed_rect: CgRect,
-        glyph_position: CgPoint,
-        char_index: isize,
-    ) -> CgRect {
-        let _ = (
-            glyph_index,
-            text_container,
-            proposed_rect,
-            glyph_position,
-            char_index,
-        );
-        match self.absent {}
-    }
-
-    /// `AppKit.NSATSTypesetter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsatsTypesetter {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSCIImageRep`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSCIImageRep"))]
-pub struct NsciImageRep {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsciImageRep {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsciImageRep {
-    /// The value as a `AppKit.NSImageRep`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_image_rep(&self) -> NsImageRep {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSCIImageRep`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsciImageRep> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsciImageRep) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsciImageRep {
-    /// `AppKit.NSCIImageRep.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsciImageRep {
-        platform.never()
-    }
-
-    /// `AppKit.NSCIImageRep.init(coder:)`.
+    /// `AppKit.NSTextInsertionIndicator.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsciImageRep> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTextInsertionIndicator> {
         let _ = coder;
-        platform.never()
+        main.never()
+    }
+
+    /// `AppKit.NSTextInsertionIndicator.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsTextInsertionIndicator {
+        main.never()
     }
 }
 
-/// `AppKit.NSPDFImageRep`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSPDFImageRep"))]
-pub struct NspdfImageRep {
+/// `AppKit.NSTextInsertionIndicator.AutomaticModeOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSTextInsertionIndicator.AutomaticModeOptions")
+)]
+pub struct NsTextInsertionIndicatorAutomaticModeOptions {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NspdfImageRep {
+impl Clone for NsTextInsertionIndicatorAutomaticModeOptions {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NspdfImageRep {
-    /// The value as a `AppKit.NSImageRep`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_image_rep(&self) -> NsImageRep {
-        match self.absent {}
+impl NsTextInsertionIndicatorAutomaticModeOptions {
+    /// `AppKit.NSTextInsertionIndicator.AutomaticModeOptions.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(
+        main: MainThread,
+        raw_value: isize,
+    ) -> NsTextInsertionIndicatorAutomaticModeOptions {
+        let _ = raw_value;
+        main.never()
     }
 
+    /// `AppKit.NSTextInsertionIndicator.AutomaticModeOptions.showEffectsView`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "showEffectsView", main_actor)
+    )]
+    pub fn show_effects_view(main: MainThread) -> NsTextInsertionIndicatorAutomaticModeOptions {
+        main.never()
+    }
+
+    /// `AppKit.NSTextInsertionIndicator.AutomaticModeOptions.showWhileTracking`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "showWhileTracking", main_actor)
+    )]
+    pub fn show_while_tracking(main: MainThread) -> NsTextInsertionIndicatorAutomaticModeOptions {
+        main.never()
+    }
+}
+
+/// `AppKit.NSTextInsertionIndicator.DisplayMode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "AppKit.NSTextInsertionIndicator.DisplayMode")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsTextInsertionIndicatorDisplayMode {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "automatic"))]
+    Automatic,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "hidden"))]
+    Hidden,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "visible"))]
+    Visible,
+}
+
+/// `AppKit.NSTextLayoutFragment`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextLayoutFragment"))]
+pub struct NsTextLayoutFragment {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsTextLayoutFragment {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsTextLayoutFragment {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPDFImageRep`.
+    /// The value, where `object` is a `AppKit.NSTextLayoutFragment`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NspdfImageRep> {
+    pub fn downcast(object: &NsObject) -> Option<NsTextLayoutFragment> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NspdfImageRep) -> bool {
+    pub fn identical(&self, other: &NsTextLayoutFragment) -> bool {
         let _ = other;
         match self.absent {}
     }

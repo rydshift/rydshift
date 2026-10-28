@@ -3,221 +3,186 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMenuItemCell {
-    /// `AppKit.NSMenuItemCell.init(textCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
-    pub fn with_text_cell(main: MainThread, string: &str) -> NsMenuItemCell {
-        let _ = string;
-        main.never()
+impl NsImage {
+    /// `AppKit.NSImage.touchBarShareTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarShareTemplateName")
+    )]
+    pub fn touch_bar_share_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItemCell.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsMenuItemCell {
-        let _ = coder;
-        main.never()
+    /// `AppKit.NSImage.touchBarSidebarTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarSidebarTemplateName")
+    )]
+    pub fn touch_bar_sidebar_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItemCell.menuItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuItem"))]
-    pub fn menu_item(&self) -> Option<NsMenuItem> {
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarSkipAhead15SecondsTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarSkipAhead15SecondsTemplateName")
+    )]
+    pub fn touch_bar_skip_ahead15_seconds_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSMenuItemCell.menuItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuItem", set))]
-    pub fn set_menu_item(&self, value: Option<&NsMenuItem>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarSkipAhead30SecondsTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarSkipAhead30SecondsTemplateName")
+    )]
+    pub fn touch_bar_skip_ahead30_seconds_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItemCell.needsSizing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsSizing"))]
-    pub fn needs_sizing(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarSkipAheadTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarSkipAheadTemplateName")
+    )]
+    pub fn touch_bar_skip_ahead_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSMenuItemCell.needsSizing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsSizing", set))]
-    pub fn set_needs_sizing(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarSkipBack15SecondsTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarSkipBack15SecondsTemplateName")
+    )]
+    pub fn touch_bar_skip_back15_seconds_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItemCell.calcSize()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "calcSize()"))]
-    pub fn calc_size(&self) {
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarSkipBack30SecondsTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarSkipBack30SecondsTemplateName")
+    )]
+    pub fn touch_bar_skip_back30_seconds_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItemCell.needsDisplay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsDisplay"))]
-    pub fn needs_display(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarSkipBackTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarSkipBackTemplateName")
+    )]
+    pub fn touch_bar_skip_back_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSMenuItemCell.needsDisplay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsDisplay", set))]
-    pub fn set_needs_display(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarSkipToEndTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarSkipToEndTemplateName")
+    )]
+    pub fn touch_bar_skip_to_end_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItemCell.stateImageWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stateImageWidth"))]
-    pub fn state_image_width(&self) -> f64 {
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarSkipToStartTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarSkipToStartTemplateName")
+    )]
+    pub fn touch_bar_skip_to_start_template_name(platform: Platform) -> String {
+        platform.never()
     }
 }
 
-impl NsMenuItemCell {
-    /// `AppKit.NSMenuItemCell.imageWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageWidth"))]
-    pub fn image_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItemCell.titleWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleWidth"))]
-    pub fn title_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItemCell.keyEquivalentWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalentWidth"))]
-    pub fn key_equivalent_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItemCell.stateImageRect(forBounds:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stateImageRect(forBounds:)"))]
-    pub fn state_image_rect(&self, cell_frame: CgRect) -> CgRect {
-        let _ = cell_frame;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItemCell.titleRect(forBounds:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "titleRect(forBounds:)"))]
-    pub fn title_rect(&self, cell_frame: CgRect) -> CgRect {
-        let _ = cell_frame;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItemCell.keyEquivalentRect(forBounds:)`.
+impl NsImage {
+    /// `AppKit.NSImage.touchBarSlideshowTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "keyEquivalentRect(forBounds:)")
+        rydshift_tool::apple(static_property = "touchBarSlideshowTemplateName")
     )]
-    pub fn key_equivalent_rect(&self, cell_frame: CgRect) -> CgRect {
-        let _ = cell_frame;
-        match self.absent {}
+    pub fn touch_bar_slideshow_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItemCell.drawSeparatorItem(withFrame:in:)`.
+    /// `AppKit.NSImage.touchBarTagIconTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "drawSeparatorItem(withFrame:in:)")
+        rydshift_tool::apple(static_property = "touchBarTagIconTemplateName")
     )]
-    pub fn draw_separator_item(&self, cell_frame: CgRect, control_view: &NsView) {
-        let _ = (cell_frame, control_view);
-        match self.absent {}
+    pub fn touch_bar_tag_icon_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItemCell.drawStateImage(withFrame:in:)`.
+    /// `AppKit.NSImage.touchBarTextBoldTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "drawStateImage(withFrame:in:)")
+        rydshift_tool::apple(static_property = "touchBarTextBoldTemplateName")
     )]
-    pub fn draw_state_image(&self, cell_frame: CgRect, control_view: &NsView) {
-        let _ = (cell_frame, control_view);
-        match self.absent {}
+    pub fn touch_bar_text_bold_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItemCell.drawImage(withFrame:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawImage(withFrame:in:)"))]
-    pub fn draw_image(&self, cell_frame: CgRect, control_view: &NsView) {
-        let _ = (cell_frame, control_view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItemCell.drawTitle(withFrame:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawTitle(withFrame:in:)"))]
-    pub fn draw_title(&self, cell_frame: CgRect, control_view: &NsView) {
-        let _ = (cell_frame, control_view);
-        match self.absent {}
-    }
-}
-
-impl NsMenuItemCell {
-    /// `AppKit.NSMenuItemCell.drawKeyEquivalent(withFrame:in:)`.
+    /// `AppKit.NSImage.touchBarTextBoxTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "drawKeyEquivalent(withFrame:in:)")
+        rydshift_tool::apple(static_property = "touchBarTextBoxTemplateName")
     )]
-    pub fn draw_key_equivalent(&self, cell_frame: CgRect, control_view: &NsView) {
-        let _ = (cell_frame, control_view);
-        match self.absent {}
+    pub fn touch_bar_text_box_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItemCell.drawBorderAndBackground(withFrame:in:)`.
+    /// `AppKit.NSImage.touchBarTextCenterAlignTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "drawBorderAndBackground(withFrame:in:)")
+        rydshift_tool::apple(static_property = "touchBarTextCenterAlignTemplateName")
     )]
-    pub fn draw_border_and_background(&self, cell_frame: CgRect, control_view: &NsView) {
-        let _ = (cell_frame, control_view);
-        match self.absent {}
+    pub fn touch_bar_text_center_align_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItemCell.tag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag"))]
-    pub fn tag(&self) -> isize {
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarTextItalicTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarTextItalicTemplateName")
+    )]
+    pub fn touch_bar_text_italic_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSMenuItemCell.tag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag", set))]
-    pub fn set_tag(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarTextJustifiedAlignTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarTextJustifiedAlignTemplateName")
+    )]
+    pub fn touch_bar_text_justified_align_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItemCell.init(imageCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(imageCell:)"))]
-    pub fn with_image_cell(main: MainThread, image: Option<&NsImage>) -> NsMenuItemCell {
-        let _ = image;
-        main.never()
+    /// `AppKit.NSImage.touchBarTextLeftAlignTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarTextLeftAlignTemplateName")
+    )]
+    pub fn touch_bar_text_left_align_template_name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `AppKit.NSMenuItemCell.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsMenuItemCell {
-        main.never()
+    /// `AppKit.NSImage.touchBarTextListTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarTextListTemplateName")
+    )]
+    pub fn touch_bar_text_list_template_name(platform: Platform) -> String {
+        platform.never()
     }
-}
 
-/// `AppKit.NSMenu.PresentationStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSMenu.PresentationStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsMenuPresentationStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "regular"))]
-    Regular,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "palette"))]
-    Palette,
-}
-
-/// `AppKit.NSMenu.Properties`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSMenu.Properties"))]
-pub struct NsMenuProperties {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsMenuProperties {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+    /// `AppKit.NSImage.touchBarTextRightAlignTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarTextRightAlignTemplateName")
+    )]
+    pub fn touch_bar_text_right_align_template_name(platform: Platform) -> String {
+        platform.never()
     }
 }

@@ -105,6 +105,22 @@ impl FileWrapper {
     pub fn new(platform: Platform) -> FileWrapper {
         platform.never()
     }
+
+    /// `Foundation.FileWrapper.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `Foundation.FileWrapper.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
 }
 
 /// `Foundation.FileWrapper.ReadingOptions`.

@@ -9,6 +9,15 @@ impl MeasurementFormatter {
     pub fn new(platform: Platform) -> MeasurementFormatter {
         platform.never()
     }
+
+    /// `Foundation.MeasurementFormatter.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
 }
 
 /// `Foundation.MeasurementFormatter.UnitOptions`.

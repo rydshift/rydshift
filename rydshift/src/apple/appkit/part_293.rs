@@ -3,177 +3,179 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsStatusItem {
-    /// `AppKit.NSStatusItem.variableLength`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "variableLength"))]
-    pub fn variable_length(platform: Platform) -> f64 {
-        platform.never()
-    }
-
-    /// `AppKit.NSStatusItem.squareLength`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareLength"))]
-    pub fn square_length(platform: Platform) -> f64 {
-        platform.never()
-    }
-
-    /// `AppKit.NSStatusItem.statusBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "statusBar"))]
-    pub fn status_bar(&self) -> Option<NsStatusBar> {
+impl NsPrintInfo {
+    /// `AppKit.NSPrintInfo.isSelectionOnly`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectionOnly"))]
+    pub fn is_selection_only(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSStatusItem.length`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "length"))]
-    pub fn length(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSStatusItem.length`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "length", set))]
-    pub fn set_length(&self, value: f64) {
+    /// Sets `AppKit.NSPrintInfo.isSelectionOnly`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectionOnly", set))]
+    pub fn set_is_selection_only(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSStatusItem.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu"))]
-    pub fn menu(&self) -> Option<NsMenu> {
+    /// `AppKit.NSPrintInfo.takeSettings(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "takeSettings(from:)"))]
+    pub fn take_settings(&self, in_pdf_info: &NspdfInfo) {
+        let _ = in_pdf_info;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSStatusItem.menu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menu", set))]
-    pub fn set_menu(&self, value: Option<&NsMenu>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSStatusItem.button`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "button"))]
-    pub fn button(&self) -> Option<NsStatusBarButton> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSStatusItem.behavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "behavior"))]
-    pub fn behavior(&self) -> NsStatusItemBehavior {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSStatusItem.behavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "behavior", set))]
-    pub fn set_behavior(&self, value: &NsStatusItemBehavior) {
-        let _ = value;
+    /// `AppKit.NSPrintInfo.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }
 
-impl NsStatusItem {
-    /// `AppKit.NSStatusItem.isVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVisible"))]
-    pub fn is_visible(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSStatusItem.isVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVisible", set))]
-    pub fn set_is_visible(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSStatusItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsStatusItem {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSStatusItem.Behavior`.
+/// `AppKit.NSPrintInfo.AttributeKey`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSStatusItem.Behavior")
+    rydshift_tool::apple(structure = "AppKit.NSPrintInfo.AttributeKey")
 )]
-pub struct NsStatusItemBehavior {
+pub struct NsPrintInfoAttributeKey {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsStatusItemBehavior {
+impl Clone for NsPrintInfoAttributeKey {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsStatusItemBehavior {
-    /// `AppKit.NSStatusItem.Behavior.removalAllowed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "removalAllowed"))]
-    pub fn removal_allowed(platform: Platform) -> NsStatusItemBehavior {
+impl NsPrintInfoAttributeKey {
+    /// `AppKit.NSPrintInfo.AttributeKey.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsPrintInfoAttributeKey {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `AppKit.NSStatusItem.Behavior.terminationOnRemoval`.
+    /// `AppKit.NSPrintInfo.AttributeKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsPrintInfoAttributeKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.AttributeKey.paperName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "paperName"))]
+    pub fn paper_name(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.AttributeKey.paperSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "paperSize"))]
+    pub fn paper_size(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.AttributeKey.orientation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "orientation"))]
+    pub fn orientation(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.AttributeKey.scalingFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "scalingFactor"))]
+    pub fn scaling_factor(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.AttributeKey.leftMargin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "leftMargin"))]
+    pub fn left_margin(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.AttributeKey.rightMargin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rightMargin"))]
+    pub fn right_margin(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.AttributeKey.topMargin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "topMargin"))]
+    pub fn top_margin(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.AttributeKey.bottomMargin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bottomMargin"))]
+    pub fn bottom_margin(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
+    }
+}
+
+impl NsPrintInfoAttributeKey {
+    /// `AppKit.NSPrintInfo.AttributeKey.horizontallyCentered`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "terminationOnRemoval")
+        rydshift_tool::apple(static_property = "horizontallyCentered")
     )]
-    pub fn termination_on_removal(platform: Platform) -> NsStatusItemBehavior {
+    pub fn horizontally_centered(platform: Platform) -> NsPrintInfoAttributeKey {
         platform.never()
     }
-}
 
-/// `AppKit.NSStepper`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSStepper", main_actor))]
-pub struct NsStepper {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsStepper {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsStepper {
-    /// The value as a `AppKit.NSControl`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_control(&self) -> NsControl {
-        match self.absent {}
+    /// `AppKit.NSPrintInfo.AttributeKey.verticallyCentered`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "verticallyCentered"))]
+    pub fn vertically_centered(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 
-    /// The value as a `AppKit.NSView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
-        match self.absent {}
+    /// `AppKit.NSPrintInfo.AttributeKey.horizontalPagination`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "horizontalPagination")
+    )]
+    pub fn horizontal_pagination(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
-        match self.absent {}
+    /// `AppKit.NSPrintInfo.AttributeKey.verticalPagination`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "verticalPagination"))]
+    pub fn vertical_pagination(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `AppKit.NSPrintInfo.AttributeKey.printer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "printer"))]
+    pub fn printer(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 
-    /// The value, where `object` is a `AppKit.NSStepper`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsStepper> {
-        let _ = object;
-        None
+    /// `AppKit.NSPrintInfo.AttributeKey.copies`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "copies"))]
+    pub fn copies(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsStepper) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `AppKit.NSPrintInfo.AttributeKey.allPages`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allPages"))]
+    pub fn all_pages(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.AttributeKey.firstPage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "firstPage"))]
+    pub fn first_page(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.AttributeKey.lastPage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lastPage"))]
+    pub fn last_page(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSPrintInfo.AttributeKey.mustCollate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mustCollate"))]
+    pub fn must_collate(platform: Platform) -> NsPrintInfoAttributeKey {
+        platform.never()
     }
 }

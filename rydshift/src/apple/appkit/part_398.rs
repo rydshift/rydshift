@@ -3,164 +3,235 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindow {
-    /// Sets `AppKit.NSWindow.colorSpace`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorSpace", set))]
-    pub fn set_color_space(&self, value: Option<&NsColorSpace>) {
+impl NsTextAttachmentCell {
+    /// `AppKit.NSTextAttachmentCell.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsTextAttachmentCell {
+        main.never()
+    }
+
+    /// `AppKit.NSTextAttachmentCell.init(textCell:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
+    pub fn with_text_cell(main: MainThread, string: &str) -> NsTextAttachmentCell {
+        let _ = string;
+        main.never()
+    }
+
+    /// `AppKit.NSTextAttachmentCell.init(imageCell:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(imageCell:)"))]
+    pub fn with_image_cell(main: MainThread, image: Option<&NsImage>) -> NsTextAttachmentCell {
+        let _ = image;
+        main.never()
+    }
+
+    /// `AppKit.NSTextAttachmentCell.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsTextAttachmentCell {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSTextAttachmentCell.wantsToTrackMouse()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "wantsToTrackMouse()"))]
+    pub fn wants_to_track_mouse(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextAttachmentCell.cellSize()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellSize()"))]
+    pub fn cell_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextAttachmentCell.cellBaselineOffset()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellBaselineOffset()"))]
+    pub fn cell_baseline_offset(&self) -> CgPoint {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextAttachmentCell.attachment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attachment"))]
+    pub fn attachment(&self) -> Option<NsTextAttachment> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextAttachmentCell.attachment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attachment", set))]
+    pub fn set_attachment(&self, value: Option<&NsTextAttachment>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.canRepresent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canRepresent(_:)"))]
-    pub fn can_represent(&self, display_gamut: NsDisplayGamut) -> bool {
-        let _ = display_gamut;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.windowNumbers(options:)`.
+    /// `AppKit.NSTextAttachmentCell.draw(withFrame:in:characterIndex:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "windowNumbers(options:)")
+        rydshift_tool::apple(method = "draw(withFrame:in:characterIndex:)")
     )]
-    pub fn window_numbers(
-        main: MainThread,
-        options: &NsWindowNumberListOptions,
-    ) -> Option<Vec<NsNumber>> {
-        let _ = options;
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.windowNumber(at:belowWindowWithWindowNumber:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "windowNumber(at:belowWindowWithWindowNumber:)")
-    )]
-    pub fn window_number_at_below_window_with_window_number(
-        main: MainThread,
-        point: CgPoint,
-        window_number: isize,
-    ) -> isize {
-        let _ = (point, window_number);
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.occlusionState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "occlusionState"))]
-    pub fn occlusion_state(&self) -> NsWindowOcclusionState {
+    pub fn draw_with_frame_in_character_index(
+        &self,
+        cell_frame: CgRect,
+        control_view: Option<&NsView>,
+        char_index: isize,
+    ) {
+        let _ = (cell_frame, control_view, char_index);
         match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.titlebarSeparatorStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titlebarSeparatorStyle"))]
-    pub fn titlebar_separator_style(&self) -> NsTitlebarSeparatorStyle {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.titlebarSeparatorStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titlebarSeparatorStyle", set)
-    )]
-    pub fn set_titlebar_separator_style(&self, value: NsTitlebarSeparatorStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.contentViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentViewController"))]
-    pub fn content_view_controller(&self) -> Option<NsViewController> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.contentViewController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "contentViewController", set)
-    )]
-    pub fn set_content_view_controller(&self, value: Option<&NsViewController>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.init(contentViewController:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentViewController:)"))]
-    pub fn with_content_view_controller(
-        main: MainThread,
-        content_view_controller: &NsViewController,
-    ) -> NsWindow {
-        let _ = content_view_controller;
-        main.never()
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.performDrag(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performDrag(with:)"))]
-    pub fn perform_drag(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.initialFirstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "initialFirstResponder"))]
-    pub fn initial_first_responder(&self) -> Option<NsView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.initialFirstResponder`.
+impl NsTextAttachmentCell {
+    /// `AppKit.NSTextAttachmentCell.draw(withFrame:in:characterIndex:layoutManager:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "initialFirstResponder", set)
+        rydshift_tool::apple(method = "draw(withFrame:in:characterIndex:layoutManager:)")
     )]
-    pub fn set_initial_first_responder(&self, value: Option<&NsView>) {
+    pub fn draw_with_frame_in_character_index_layout_manager(
+        &self,
+        cell_frame: CgRect,
+        control_view: Option<&NsView>,
+        char_index: isize,
+        layout_manager: &NsLayoutManager,
+    ) {
+        let _ = (cell_frame, control_view, char_index, layout_manager);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextAttachmentCell.wantsToTrackMouse(for:in:of:atCharacterIndex:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "wantsToTrackMouse(for:in:of:atCharacterIndex:)")
+    )]
+    pub fn wants_to_track_mouse_for_in_of_at_character_index(
+        &self,
+        the_event: &NsEvent,
+        cell_frame: CgRect,
+        control_view: Option<&NsView>,
+        char_index: isize,
+    ) -> bool {
+        let _ = (the_event, cell_frame, control_view, char_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextAttachmentCell.trackMouse(with:in:of:atCharacterIndex:untilMouseUp:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "trackMouse(with:in:of:atCharacterIndex:untilMouseUp:)")
+    )]
+    pub fn track_mouse(
+        &self,
+        the_event: &NsEvent,
+        cell_frame: CgRect,
+        control_view: Option<&NsView>,
+        char_index: isize,
+        flag: bool,
+    ) -> bool {
+        let _ = (the_event, cell_frame, control_view, char_index, flag);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextAttachmentCell.cellFrame(for:proposedLineFragment:glyphPosition:characterIndex:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "cellFrame(for:proposedLineFragment:glyphPosition:characterIndex:)"
+        )
+    )]
+    pub fn cell_frame(
+        &self,
+        text_container: &NsTextContainer,
+        line_frag: CgRect,
+        position: CgPoint,
+        char_index: isize,
+    ) -> CgRect {
+        let _ = (text_container, line_frag, position, char_index);
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSTextAttachmentViewProvider`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSTextAttachmentViewProvider")
+)]
+pub struct NsTextAttachmentViewProvider {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsTextAttachmentViewProvider {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsTextAttachmentViewProvider {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSTextAttachmentViewProvider`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTextAttachmentViewProvider> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsTextAttachmentViewProvider) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsTextAttachmentViewProvider {
+    /// `AppKit.NSTextAttachmentViewProvider.textAttachment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAttachment"))]
+    pub fn text_attachment(&self) -> Option<NsTextAttachment> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextAttachmentViewProvider.textLayoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textLayoutManager"))]
+    pub fn text_layout_manager(&self) -> Option<NsTextLayoutManager> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextAttachmentViewProvider.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<NsView> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextAttachmentViewProvider.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view", set))]
+    pub fn set_view(&self, value: Option<&NsView>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.selectNextKeyView(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectNextKeyView(_:)"))]
-    pub fn select_next_key_view(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextAttachmentViewProvider.loadView()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "loadView()"))]
+    pub fn load_view(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.selectPreviousKeyView(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectPreviousKeyView(_:)"))]
-    pub fn select_previous_key_view(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextAttachmentViewProvider.tracksTextAttachmentViewBounds`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "tracksTextAttachmentViewBounds")
+    )]
+    pub fn tracks_text_attachment_view_bounds(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.selectKeyView(following:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectKeyView(following:)"))]
-    pub fn select_key_view_following(&self, view: &NsView) {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.selectKeyView(preceding:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectKeyView(preceding:)"))]
-    pub fn select_key_view_preceding(&self, view: &NsView) {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.keyViewSelectionDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyViewSelectionDirection"))]
-    pub fn key_view_selection_direction(&self) -> NsWindowSelectionDirection {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.defaultButtonCell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultButtonCell"))]
-    pub fn default_button_cell(&self) -> Option<NsButtonCell> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.defaultButtonCell`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultButtonCell", set))]
-    pub fn set_default_button_cell(&self, value: Option<&NsButtonCell>) {
+    /// Sets `AppKit.NSTextAttachmentViewProvider.tracksTextAttachmentViewBounds`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "tracksTextAttachmentViewBounds", set)
+    )]
+    pub fn set_tracks_text_attachment_view_bounds(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }

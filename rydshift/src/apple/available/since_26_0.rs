@@ -192,17 +192,20 @@ impl SinceIos26_1Catalyst26_1 {
     }
 }
 
-/// The proof that the platform the program runs on has what came in macOS 15.2.
-#[cfg_attr(rydshift, rydshift_tool::apple(token, available = "macOS 15.2"))]
+/// The proof that the platform the program runs on has what came in iOS 26.4, macCatalyst 26.4.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(token, available = "iOS 26.4, macCatalyst 26.4")
+)]
 #[derive(Clone, Copy, Debug)]
-pub struct SinceMacos15_2 {
+pub struct SinceIos26_4Catalyst26_4 {
     absent: Absent,
 }
 
-impl SinceMacos15_2 {
+impl SinceIos26_4Catalyst26_4 {
     /// The proof, where the platform has it: `#available`.
     #[cfg_attr(rydshift, rydshift_tool::apple(detect_available))]
-    pub fn detect(platform: Platform) -> Option<SinceMacos15_2> {
+    pub fn detect(platform: Platform) -> Option<SinceIos26_4Catalyst26_4> {
         let _ = platform;
         None
     }

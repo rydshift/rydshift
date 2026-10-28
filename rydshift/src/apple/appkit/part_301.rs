@@ -3,221 +3,227 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTabViewItem {
-    /// `AppKit.NSTabViewItem.init(viewController:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(viewController:)"))]
-    pub fn with_view_controller(
-        platform: Platform,
-        view_controller: &NsViewController,
-    ) -> NsTabViewItem {
-        let _ = view_controller;
-        platform.never()
-    }
-
-    /// `AppKit.NSTabViewItem.init(identifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
-    pub fn with_identifier(platform: Platform, identifier: Option<&NsObject>) -> NsTabViewItem {
-        let _ = identifier;
-        platform.never()
-    }
-
-    /// `AppKit.NSTabViewItem.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
-    pub fn color(&self) -> NsColor {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTabViewItem.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
-    pub fn set_color(&self, value: &NsColor) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabViewItem.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label"))]
-    pub fn label(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTabViewItem.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label", set))]
-    pub fn set_label(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabViewItem.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<NsImage> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTabViewItem.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&NsImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabViewItem.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> Option<NsView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTabViewItem.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view", set))]
-    pub fn set_view(&self, value: Option<&NsView>) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsTabViewItem {
-    /// `AppKit.NSTabViewItem.viewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewController"))]
-    pub fn view_controller(&self) -> Option<NsViewController> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTabViewItem.viewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewController", set))]
-    pub fn set_view_controller(&self, value: Option<&NsViewController>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabViewItem.tabState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabState"))]
-    pub fn tab_state(&self) -> NsTabViewItemState {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabViewItem.tabView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabView"))]
-    pub fn tab_view(&self) -> Option<NsTabView> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabViewItem.initialFirstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "initialFirstResponder"))]
-    pub fn initial_first_responder(&self) -> Option<NsView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTabViewItem.initialFirstResponder`.
+impl NsResponder {
+    /// `AppKit.NSResponder.encodeRestorableState(with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "initialFirstResponder", set)
+        rydshift_tool::apple(method = "encodeRestorableState(with:)")
     )]
-    pub fn set_initial_first_responder(&self, value: Option<&NsView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabViewItem.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip"))]
-    pub fn tool_tip(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTabViewItem.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip", set))]
-    pub fn set_tool_tip(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabViewItem.drawLabel(_:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawLabel(_:in:)"))]
-    pub fn draw_label(&self, should_truncate_label: bool, label_rect: CgRect) {
-        let _ = (should_truncate_label, label_rect);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabViewItem.sizeOfLabel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeOfLabel(_:)"))]
-    pub fn size_of_label(&self, compute_min: bool) -> CgSize {
-        let _ = compute_min;
-        match self.absent {}
-    }
-}
-
-impl NsTabViewItem {
-    /// `AppKit.NSTabViewItem.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTabViewItem> {
+    pub fn encode_restorable_state_with(&self, coder: &NsCoder) {
         let _ = coder;
-        platform.never()
+        match self.absent {}
     }
 
-    /// `AppKit.NSTabViewItem.init()`.
+    /// `AppKit.NSResponder.encodeRestorableState(with:backgroundQueue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "encodeRestorableState(with:backgroundQueue:)")
+    )]
+    pub fn encode_restorable_state_with_background_queue(
+        &self,
+        coder: &NsCoder,
+        queue: &OperationQueue,
+    ) {
+        let _ = (coder, queue);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.restoreState(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "restoreState(with:)"))]
+    pub fn restore_state(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.invalidateRestorableState()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateRestorableState()"))]
+    pub fn invalidate_restorable_state(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.restorableStateKeyPaths`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "restorableStateKeyPaths")
+    )]
+    pub fn restorable_state_key_paths(main: MainThread) -> Vec<String> {
+        main.never()
+    }
+
+    /// `AppKit.NSResponder.touchBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "touchBar"))]
+    pub fn touch_bar(&self) -> Option<NsTouchBar> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSResponder.touchBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "touchBar", set))]
+    pub fn set_touch_bar(&self, value: Option<&NsTouchBar>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.makeTouchBar()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeTouchBar()"))]
+    pub fn make_touch_bar(&self) -> Option<NsTouchBar> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.userActivity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity"))]
+    pub fn user_activity(&self) -> Option<NsUserActivity> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSResponder.userActivity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity", set))]
+    pub fn set_user_activity(&self, value: Option<&NsUserActivity>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsResponder {
+    /// `AppKit.NSResponder.updateUserActivityState(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateUserActivityState(_:)"))]
+    pub fn update_user_activity_state(&self, user_activity: &NsUserActivity) {
+        let _ = user_activity;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTabViewItem {
-        platform.never()
+    pub fn new(main: MainThread) -> NsResponder {
+        main.never()
+    }
+
+    /// `AppKit.NSResponder.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsResponder> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSResponder.nextResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextResponder"))]
+    pub fn next_responder(&self) -> Option<NsResponder> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSResponder.nextResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextResponder", set))]
+    pub fn set_next_responder(&self, value: Option<&NsResponder>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.performKeyEquivalent(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performKeyEquivalent(with:)"))]
+    pub fn perform_key_equivalent(&self, event: &NsEvent) -> bool {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.mouseDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDown(with:)"))]
+    pub fn mouse_down(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.rightMouseDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDown(with:)"))]
+    pub fn right_mouse_down(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.otherMouseDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDown(with:)"))]
+    pub fn other_mouse_down(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.mouseUp(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseUp(with:)"))]
+    pub fn mouse_up(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 }
 
-/// `AppKit.NSTabViewItem.State`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSTabViewItem.State"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsTabViewItemState {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "selectedTab"))]
-    SelectedTab,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "backgroundTab"))]
-    BackgroundTab,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pressedTab"))]
-    PressedTab,
-}
+impl NsResponder {
+    /// `AppKit.NSResponder.rightMouseUp(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseUp(with:)"))]
+    pub fn right_mouse_up(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
 
-/// `AppKit.NSTabView.TabPosition`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSTabView.TabPosition"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsTabViewTabPosition {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "top"))]
-    Top,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "left"))]
-    Left,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottom"))]
-    Bottom,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "right"))]
-    Right,
-}
+    /// `AppKit.NSResponder.otherMouseUp(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseUp(with:)"))]
+    pub fn other_mouse_up(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
 
-/// `AppKit.NSTabView.TabType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSTabView.TabType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsTabViewTabType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "topTabsBezelBorder"))]
-    TopTabsBezelBorder,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leftTabsBezelBorder"))]
-    LeftTabsBezelBorder,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottomTabsBezelBorder"))]
-    BottomTabsBezelBorder,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "rightTabsBezelBorder"))]
-    RightTabsBezelBorder,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "noTabsBezelBorder"))]
-    NoTabsBezelBorder,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "noTabsLineBorder"))]
-    NoTabsLineBorder,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "noTabsNoBorder"))]
-    NoTabsNoBorder,
-}
+    /// `AppKit.NSResponder.mouseMoved(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseMoved(with:)"))]
+    pub fn mouse_moved(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
 
-/// `AppKit.NSTabView.TabViewBorderType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSTabView.TabViewBorderType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsTabViewTabViewBorderType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "line"))]
-    Line,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bezel"))]
-    Bezel,
+    /// `AppKit.NSResponder.mouseDragged(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDragged(with:)"))]
+    pub fn mouse_dragged(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.mouseCancelled(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "mouseCancelled(with:)", available = "macOS 26.0")
+    )]
+    pub fn mouse_cancelled(&self, since: SinceMacos26_0, event: &NsEvent) {
+        let _ = (since, event);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.scrollWheel(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollWheel(with:)"))]
+    pub fn scroll_wheel(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.rightMouseDragged(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDragged(with:)"))]
+    pub fn right_mouse_dragged(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.otherMouseDragged(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDragged(with:)"))]
+    pub fn other_mouse_dragged(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.mouseEntered(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseEntered(with:)"))]
+    pub fn mouse_entered(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.mouseExited(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseExited(with:)"))]
+    pub fn mouse_exited(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
+    }
 }

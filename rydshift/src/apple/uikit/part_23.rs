@@ -156,6 +156,22 @@ impl NsParagraphStyle {
     pub fn new(platform: Platform) -> NsParagraphStyle {
         platform.never()
     }
+
+    /// `UIKit.NSParagraphStyle.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `UIKit.NSParagraphStyle.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
 }
 
 /// `UIKit.NSParagraphStyle.LineBreakStrategy`.
@@ -192,28 +208,4 @@ impl NsParagraphStyleLineBreakStrategy {
     pub fn standard(platform: Platform) -> NsParagraphStyleLineBreakStrategy {
         platform.never()
     }
-}
-
-/// `UIKit.NSRectAlignment`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.NSRectAlignment"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsRectAlignment {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "top"))]
-    Top,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "topLeading"))]
-    TopLeading,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leading"))]
-    Leading,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottomLeading"))]
-    BottomLeading,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottom"))]
-    Bottom,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottomTrailing"))]
-    BottomTrailing,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "trailing"))]
-    Trailing,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "topTrailing"))]
-    TopTrailing,
 }

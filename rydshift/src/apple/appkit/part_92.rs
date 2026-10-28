@@ -3,224 +3,218 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsColor {
-    /// `AppKit.NSColor.textBackgroundColor`.
+impl NsCell {
+    /// `AppKit.NSCell.setAccessibilityMarkerValues(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "textBackgroundColor")
+        rydshift_tool::apple(method = "setAccessibilityMarkerValues(_:)")
     )]
-    pub fn text_background_color(platform: Platform) -> NsColor {
-        platform.never()
+    pub fn set_accessibility_marker_values(&self, accessibility_marker_values: Option<&NsObject>) {
+        let _ = accessibility_marker_values;
+        match self.absent {}
     }
 
-    /// `AppKit.NSColor.textInsertionPointColor`.
+    /// `AppKit.NSCell.setAccessibilityMarkerGroupUIElement(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "textInsertionPointColor")
+        rydshift_tool::apple(method = "setAccessibilityMarkerGroupUIElement(_:)")
     )]
-    pub fn text_insertion_point_color(platform: Platform) -> NsColor {
-        platform.never()
+    pub fn set_accessibility_marker_group_ui_element(
+        &self,
+        accessibility_marker_group_ui_element: Option<&NsObject>,
+    ) {
+        let _ = accessibility_marker_group_ui_element;
+        match self.absent {}
     }
 
-    /// `AppKit.NSColor.selectedTextColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedTextColor"))]
-    pub fn selected_text_color(platform: Platform) -> NsColor {
-        platform.never()
+    /// `AppKit.NSCell.accessibilityUnits()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityUnits()"))]
+    pub fn accessibility_units(&self) -> NsAccessibilityUnits {
+        match self.absent {}
     }
 
-    /// `AppKit.NSColor.selectedTextBackgroundColor`.
+    /// `AppKit.NSCell.setAccessibilityUnits(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityUnits(_:)"))]
+    pub fn set_accessibility_units(&self, accessibility_units: NsAccessibilityUnits) {
+        let _ = accessibility_units;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.accessibilityUnitDescription()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "selectedTextBackgroundColor")
+        rydshift_tool::apple(method = "accessibilityUnitDescription()")
     )]
-    pub fn selected_text_background_color(platform: Platform) -> NsColor {
-        platform.never()
+    pub fn accessibility_unit_description(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSColor.unemphasizedSelectedTextBackgroundColor`.
+    /// `AppKit.NSCell.setAccessibilityUnitDescription(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "unemphasizedSelectedTextBackgroundColor")
+        rydshift_tool::apple(method = "setAccessibilityUnitDescription(_:)")
     )]
-    pub fn unemphasized_selected_text_background_color(platform: Platform) -> NsColor {
-        platform.never()
+    pub fn set_accessibility_unit_description(&self, accessibility_unit_description: Option<&str>) {
+        let _ = accessibility_unit_description;
+        match self.absent {}
     }
 
-    /// `AppKit.NSColor.unemphasizedSelectedTextColor`.
+    /// `AppKit.NSCell.accessibilityRulerMarkerType()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "unemphasizedSelectedTextColor")
+        rydshift_tool::apple(method = "accessibilityRulerMarkerType()")
     )]
-    pub fn unemphasized_selected_text_color(platform: Platform) -> NsColor {
-        platform.never()
+    pub fn accessibility_ruler_marker_type(&self) -> NsAccessibilityRulerMarkerType {
+        match self.absent {}
     }
 
-    /// `AppKit.NSColor.controlColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "controlColor"))]
-    pub fn control_color(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.controlTextColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "controlTextColor"))]
-    pub fn control_text_color(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.selectedControlColor`.
+    /// `AppKit.NSCell.setAccessibilityRulerMarkerType(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "selectedControlColor")
+        rydshift_tool::apple(method = "setAccessibilityRulerMarkerType(_:)")
     )]
-    pub fn selected_control_color(platform: Platform) -> NsColor {
-        platform.never()
+    pub fn set_accessibility_ruler_marker_type(
+        &self,
+        accessibility_ruler_marker_type: NsAccessibilityRulerMarkerType,
+    ) {
+        let _ = accessibility_ruler_marker_type;
+        match self.absent {}
     }
 
-    /// `AppKit.NSColor.selectedControlTextColor`.
+    /// `AppKit.NSCell.accessibilityMarkerTypeDescription()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "selectedControlTextColor")
+        rydshift_tool::apple(method = "accessibilityMarkerTypeDescription()")
     )]
-    pub fn selected_control_text_color(platform: Platform) -> NsColor {
-        platform.never()
+    pub fn accessibility_marker_type_description(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityMarkerTypeDescription(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMarkerTypeDescription(_:)")
+    )]
+    pub fn set_accessibility_marker_type_description(
+        &self,
+        accessibility_marker_type_description: Option<&str>,
+    ) {
+        let _ = accessibility_marker_type_description;
+        match self.absent {}
     }
 }
 
-impl NsColor {
-    /// `AppKit.NSColor.disabledControlTextColor`.
+impl NsCell {
+    /// `AppKit.NSCell.setAccessibilityHorizontalScrollBar(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "disabledControlTextColor")
+        rydshift_tool::apple(method = "setAccessibilityHorizontalScrollBar(_:)")
     )]
-    pub fn disabled_control_text_color(platform: Platform) -> NsColor {
-        platform.never()
+    pub fn set_accessibility_horizontal_scroll_bar(
+        &self,
+        accessibility_horizontal_scroll_bar: Option<&NsObject>,
+    ) {
+        let _ = accessibility_horizontal_scroll_bar;
+        match self.absent {}
     }
 
-    /// `AppKit.NSColor.keyboardFocusIndicatorColor`.
+    /// `AppKit.NSCell.setAccessibilityVerticalScrollBar(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "keyboardFocusIndicatorColor")
+        rydshift_tool::apple(method = "setAccessibilityVerticalScrollBar(_:)")
     )]
-    pub fn keyboard_focus_indicator_color(platform: Platform) -> NsColor {
-        platform.never()
+    pub fn set_accessibility_vertical_scroll_bar(
+        &self,
+        accessibility_vertical_scroll_bar: Option<&NsObject>,
+    ) {
+        let _ = accessibility_vertical_scroll_bar;
+        match self.absent {}
     }
 
-    /// `AppKit.NSColor.scrubberTexturedBackground`.
+    /// `AppKit.NSCell.accessibilityAllowedValues()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "scrubberTexturedBackground")
+        rydshift_tool::apple(method = "accessibilityAllowedValues()")
     )]
-    pub fn scrubber_textured_background(platform: Platform) -> NsColor {
-        platform.never()
+    pub fn accessibility_allowed_values(&self) -> Option<Vec<NsNumber>> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSColor.systemRed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemRed"))]
-    pub fn system_red(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.systemGreen`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGreen"))]
-    pub fn system_green(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.systemBlue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemBlue"))]
-    pub fn system_blue(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.systemOrange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemOrange"))]
-    pub fn system_orange(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.systemYellow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemYellow"))]
-    pub fn system_yellow(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.systemBrown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemBrown"))]
-    pub fn system_brown(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.systemPink`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemPink"))]
-    pub fn system_pink(platform: Platform) -> NsColor {
-        platform.never()
-    }
-}
-
-impl NsColor {
-    /// `AppKit.NSColor.systemPurple`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemPurple"))]
-    pub fn system_purple(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.systemGray`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGray"))]
-    pub fn system_gray(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.systemTeal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemTeal"))]
-    pub fn system_teal(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.systemIndigo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemIndigo"))]
-    pub fn system_indigo(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.systemMint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemMint"))]
-    pub fn system_mint(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.systemCyan`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemCyan"))]
-    pub fn system_cyan(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.systemFill`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemFill"))]
-    pub fn system_fill(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.secondarySystemFill`.
+    /// `AppKit.NSCell.setAccessibilityAllowedValues(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "secondarySystemFill")
+        rydshift_tool::apple(method = "setAccessibilityAllowedValues(_:)")
     )]
-    pub fn secondary_system_fill(platform: Platform) -> NsColor {
-        platform.never()
+    pub fn set_accessibility_allowed_values(
+        &self,
+        accessibility_allowed_values: Option<&[&NsNumber]>,
+    ) {
+        let _ = accessibility_allowed_values;
+        match self.absent {}
     }
 
-    /// `AppKit.NSColor.tertiarySystemFill`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tertiarySystemFill"))]
-    pub fn tertiary_system_fill(platform: Platform) -> NsColor {
-        platform.never()
-    }
-
-    /// `AppKit.NSColor.quaternarySystemFill`.
+    /// `AppKit.NSCell.setAccessibilityLabelUIElements(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "quaternarySystemFill")
+        rydshift_tool::apple(method = "setAccessibilityLabelUIElements(_:)")
     )]
-    pub fn quaternary_system_fill(platform: Platform) -> NsColor {
-        platform.never()
+    pub fn set_accessibility_label_ui_elements(
+        &self,
+        accessibility_label_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_label_ui_elements;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.accessibilityLabelValue()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabelValue()"))]
+    pub fn accessibility_label_value(&self) -> f32 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityLabelValue(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityLabelValue(_:)")
+    )]
+    pub fn set_accessibility_label_value(&self, accessibility_label_value: f32) {
+        let _ = accessibility_label_value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilitySplitters(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySplitters(_:)")
+    )]
+    pub fn set_accessibility_splitters(&self, accessibility_splitters: Option<&[&NsObject]>) {
+        let _ = accessibility_splitters;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityDecrementButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDecrementButton(_:)")
+    )]
+    pub fn set_accessibility_decrement_button(
+        &self,
+        accessibility_decrement_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_decrement_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSCell.setAccessibilityIncrementButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityIncrementButton(_:)")
+    )]
+    pub fn set_accessibility_increment_button(
+        &self,
+        accessibility_increment_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_increment_button;
+        match self.absent {}
     }
 }

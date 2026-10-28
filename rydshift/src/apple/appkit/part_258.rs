@@ -3,220 +3,252 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsScrubber {
-    /// `AppKit.NSScrubber.showsAdditionalContentIndicators`.
+impl NsOutlineView {
+    /// Sets `AppKit.NSOutlineView.autoresizesOutlineColumn`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "showsAdditionalContentIndicators")
+        rydshift_tool::apple(property = "autoresizesOutlineColumn", set)
     )]
-    pub fn shows_additional_content_indicators(&self) -> bool {
+    pub fn set_autoresizes_outline_column(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrubber.showsAdditionalContentIndicators`.
+    /// `AppKit.NSOutlineView.frameOfOutlineCell(atRow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frameOfOutlineCell(atRow:)"))]
+    pub fn frame_of_outline_cell(&self, row: isize) -> CgRect {
+        let _ = row;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOutlineView.setDropItem(_:dropChildIndex:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "showsAdditionalContentIndicators", set)
+        rydshift_tool::apple(method = "setDropItem(_:dropChildIndex:)")
     )]
-    pub fn set_shows_additional_content_indicators(&self, value: bool) {
+    pub fn set_drop_item(&self, item: Option<&NsObject>, index: isize) {
+        let _ = (item, index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOutlineView.shouldCollapseAutoExpandedItems(forDeposited:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "shouldCollapseAutoExpandedItems(forDeposited:)")
+    )]
+    pub fn should_collapse_auto_expanded_items(&self, deposited: bool) -> bool {
+        let _ = deposited;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOutlineView.autosaveExpandedItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosaveExpandedItems"))]
+    pub fn autosave_expanded_items(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSOutlineView.autosaveExpandedItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "autosaveExpandedItems", set)
+    )]
+    pub fn set_autosave_expanded_items(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubber.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> Option<NsColor> {
+    /// `AppKit.NSOutlineView.insertItems(at:inParent:withAnimation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertItems(at:inParent:withAnimation:)")
+    )]
+    pub fn insert_items(
+        &self,
+        indexes: &IndexSet,
+        parent: Option<&NsObject>,
+        animation_options: &NsTableViewAnimationOptions,
+    ) {
+        let _ = (indexes, parent, animation_options);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrubber.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&self, value: Option<&NsColor>) {
+    /// `AppKit.NSOutlineView.removeItems(at:inParent:withAnimation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeItems(at:inParent:withAnimation:)")
+    )]
+    pub fn remove_items(
+        &self,
+        indexes: &IndexSet,
+        parent: Option<&NsObject>,
+        animation_options: &NsTableViewAnimationOptions,
+    ) {
+        let _ = (indexes, parent, animation_options);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOutlineView.moveItem(at:inParent:to:inParent:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveItem(at:inParent:to:inParent:)")
+    )]
+    pub fn move_item(
+        &self,
+        from_index: isize,
+        old_parent: Option<&NsObject>,
+        to_index: isize,
+        new_parent: Option<&NsObject>,
+    ) {
+        let _ = (from_index, old_parent, to_index, new_parent);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOutlineView.userInterfaceLayoutDirection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
+    )]
+    pub fn user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
+        match self.absent {}
+    }
+}
+
+impl NsOutlineView {
+    /// Sets `AppKit.NSOutlineView.userInterfaceLayoutDirection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "userInterfaceLayoutDirection", set)
+    )]
+    pub fn set_user_interface_layout_direction(&self, value: NsUserInterfaceLayoutDirection) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubber.backgroundView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundView"))]
-    pub fn background_view(&self) -> Option<NsView> {
+    /// `AppKit.NSOutlineView.stronglyReferencesItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stronglyReferencesItems"))]
+    pub fn strongly_references_items(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSScrubber.backgroundView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundView", set))]
-    pub fn set_background_view(&self, value: Option<&NsView>) {
+    /// Sets `AppKit.NSOutlineView.stronglyReferencesItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "stronglyReferencesItems", set)
+    )]
+    pub fn set_strongly_references_items(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScrubber.init(frame:)`.
+    /// `AppKit.NSOutlineView.disclosureButtonIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "disclosureButtonIdentifier")
+    )]
+    pub fn disclosure_button_identifier(main: MainThread) -> NsUserInterfaceItemIdentifier {
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.showHideButtonIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "showHideButtonIdentifier")
+    )]
+    pub fn show_hide_button_identifier(main: MainThread) -> NsUserInterfaceItemIdentifier {
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.selectionDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectionDidChangeNotification")
+    )]
+    pub fn selection_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.columnDidMoveNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "columnDidMoveNotification")
+    )]
+    pub fn column_did_move_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.columnDidResizeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "columnDidResizeNotification")
+    )]
+    pub fn column_did_resize_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.selectionIsChangingNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectionIsChangingNotification")
+    )]
+    pub fn selection_is_changing_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.itemWillExpandNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "itemWillExpandNotification")
+    )]
+    pub fn item_will_expand_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+}
+
+impl NsOutlineView {
+    /// `AppKit.NSOutlineView.itemDidExpandNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "itemDidExpandNotification")
+    )]
+    pub fn item_did_expand_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.itemWillCollapseNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "itemWillCollapseNotification")
+    )]
+    pub fn item_will_collapse_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.itemDidCollapseNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "itemDidCollapseNotification")
+    )]
+    pub fn item_did_collapse_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSOutlineView.init(frame:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsScrubber {
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsOutlineView {
         let _ = frame_rect;
         main.never()
     }
 
-    /// `AppKit.NSScrubber.init(coder:)`.
+    /// `AppKit.NSOutlineView.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsScrubber {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsOutlineView> {
         let _ = coder;
         main.never()
     }
 
-    /// `AppKit.NSScrubber.reloadData()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadData()"))]
-    pub fn reload_data(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.performSequentialBatchUpdates(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "performSequentialBatchUpdates(_:)", callback = "during")
-    )]
-    pub fn perform_sequential_batch_updates(&self, update_block: Box<dyn FnMut()>) {
-        let _ = update_block;
-        match self.absent {}
-    }
-}
-
-impl NsScrubber {
-    /// `AppKit.NSScrubber.insertItems(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertItems(at:)"))]
-    pub fn insert_items(&self, indexes: &IndexSet) {
-        let _ = indexes;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.removeItems(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeItems(at:)"))]
-    pub fn remove_items(&self, indexes: &IndexSet) {
-        let _ = indexes;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.reloadItems(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadItems(at:)"))]
-    pub fn reload_items(&self, indexes: &IndexSet) {
-        let _ = indexes;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.moveItem(at:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveItem(at:to:)"))]
-    pub fn move_item(&self, old_index: isize, new_index: isize) {
-        let _ = (old_index, new_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.scrollItem(at:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollItem(at:to:)"))]
-    pub fn scroll_item(&self, index: isize, alignment: NsScrubberAlignment) {
-        let _ = (index, alignment);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.itemViewForItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "itemViewForItem(at:)"))]
-    pub fn item_view_for_item(&self, index: isize) -> Option<NsScrubberItemView> {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.register(_:forItemIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "register(_:forItemIdentifier:)")
-    )]
-    pub fn register(&self, nib: Option<&NsNib>, item_identifier: &NsUserInterfaceItemIdentifier) {
-        let _ = (nib, item_identifier);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.makeItem(withIdentifier:owner:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "makeItem(withIdentifier:owner:)")
-    )]
-    pub fn make_item(
-        &self,
-        item_identifier: &NsUserInterfaceItemIdentifier,
-        owner: Option<&NsObject>,
-    ) -> Option<NsScrubberItemView> {
-        let _ = (item_identifier, owner);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScrubber.init()`.
+    /// `AppKit.NSOutlineView.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsScrubber {
+    pub fn new(main: MainThread) -> NsOutlineView {
         main.never()
-    }
-}
-
-/// `AppKit.NSScrubber.Alignment`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSScrubber.Alignment"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsScrubberAlignment {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
-    None,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leading"))]
-    Leading,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "trailing"))]
-    Trailing,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "center"))]
-    Center,
-}
-
-/// `AppKit.NSScrubberArrangedView`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSScrubberArrangedView", main_actor)
-)]
-pub struct NsScrubberArrangedView {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsScrubberArrangedView {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsScrubberArrangedView {
-    /// The value as a `AppKit.NSView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSScrubberArrangedView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsScrubberArrangedView> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsScrubberArrangedView) -> bool {
-        let _ = other;
-        match self.absent {}
     }
 }

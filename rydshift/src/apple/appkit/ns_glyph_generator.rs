@@ -174,6 +174,24 @@ impl NsGlyphInfo {
     }
 }
 
+impl NsGlyphInfo {
+    /// `AppKit.NSGlyphInfo.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGlyphInfo.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
 /// `AppKit.NSGradient`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSGradient"))]
 pub struct NsGradient {

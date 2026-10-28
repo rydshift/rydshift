@@ -3,218 +3,210 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsDocumentController {
-    /// `AppKit.NSDocumentController.autosavingDelay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavingDelay"))]
-    pub fn autosaving_delay(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDocumentController.autosavingDelay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavingDelay", set))]
-    pub fn set_autosaving_delay(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.saveAllDocuments(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "saveAllDocuments(_:)"))]
-    pub fn save_all_documents(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.hasEditedDocuments`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasEditedDocuments"))]
-    pub fn has_edited_documents(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.duplicateDocument(withContentsOf:copying:displayName:)`.
+impl NsColorPanelOptions {
+    /// `AppKit.NSColorPanel.Options.grayModeMask`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "duplicateDocument(withContentsOf:copying:displayName:)",
-            throws
-        )
+        rydshift_tool::apple(static_property = "grayModeMask", main_actor)
     )]
-    pub fn duplicate_document(
-        &self,
-        url: &Url,
-        duplicate_by_copying: bool,
-        display_name_or_nil: Option<&str>,
-    ) -> Result<NsDocument, Error> {
-        let _ = (url, duplicate_by_copying, display_name_or_nil);
-        match self.absent {}
+    pub fn gray_mode_mask(main: MainThread) -> NsColorPanelOptions {
+        main.never()
     }
 
-    /// `AppKit.NSDocumentController.allowsAutomaticShareMenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsAutomaticShareMenu"))]
-    pub fn allows_automatic_share_menu(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.standardShareMenuItem()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "standardShareMenuItem()"))]
-    pub fn standard_share_menu_item(&self) -> NsMenuItem {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.maximumRecentDocumentCount`.
+    /// `AppKit.NSColorPanel.Options.rgbModeMask`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "maximumRecentDocumentCount")
+        rydshift_tool::apple(static_property = "rgbModeMask", main_actor)
     )]
-    pub fn maximum_recent_document_count(&self) -> isize {
-        match self.absent {}
+    pub fn rgb_mode_mask(main: MainThread) -> NsColorPanelOptions {
+        main.never()
     }
 
-    /// `AppKit.NSDocumentController.clearRecentDocuments(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clearRecentDocuments(_:)"))]
-    pub fn clear_recent_documents(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    /// `AppKit.NSColorPanel.Options.cmykModeMask`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "cmykModeMask", main_actor)
+    )]
+    pub fn cmyk_mode_mask(main: MainThread) -> NsColorPanelOptions {
+        main.never()
     }
 
-    /// `AppKit.NSDocumentController.noteNewRecentDocument(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteNewRecentDocument(_:)"))]
-    pub fn note_new_recent_document(&self, document: &NsDocument) {
-        let _ = document;
-        match self.absent {}
+    /// `AppKit.NSColorPanel.Options.hsbModeMask`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "hsbModeMask", main_actor)
+    )]
+    pub fn hsb_mode_mask(main: MainThread) -> NsColorPanelOptions {
+        main.never()
+    }
+
+    /// `AppKit.NSColorPanel.Options.customPaletteModeMask`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "customPaletteModeMask", main_actor)
+    )]
+    pub fn custom_palette_mode_mask(main: MainThread) -> NsColorPanelOptions {
+        main.never()
+    }
+
+    /// `AppKit.NSColorPanel.Options.colorListModeMask`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "colorListModeMask", main_actor)
+    )]
+    pub fn color_list_mode_mask(main: MainThread) -> NsColorPanelOptions {
+        main.never()
+    }
+
+    /// `AppKit.NSColorPanel.Options.wheelModeMask`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "wheelModeMask", main_actor)
+    )]
+    pub fn wheel_mode_mask(main: MainThread) -> NsColorPanelOptions {
+        main.never()
+    }
+
+    /// `AppKit.NSColorPanel.Options.crayonModeMask`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "crayonModeMask", main_actor)
+    )]
+    pub fn crayon_mode_mask(main: MainThread) -> NsColorPanelOptions {
+        main.never()
+    }
+
+    /// `AppKit.NSColorPanel.Options.allModesMask`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "allModesMask", main_actor)
+    )]
+    pub fn all_modes_mask(main: MainThread) -> NsColorPanelOptions {
+        main.never()
     }
 }
 
-impl NsDocumentController {
-    /// `AppKit.NSDocumentController.noteNewRecentDocumentURL(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "noteNewRecentDocumentURL(_:)")
-    )]
-    pub fn note_new_recent_document_url(&self, url: &Url) {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.recentDocumentURLs`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "recentDocumentURLs"))]
-    pub fn recent_document_ur_ls(&self) -> Vec<Url> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.defaultType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultType"))]
-    pub fn default_type(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.typeForContents(of:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "typeForContents(of:)", throws)
-    )]
-    pub fn type_for_contents(&self, url: &Url) -> Result<String, Error> {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.documentClassNames`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentClassNames"))]
-    pub fn document_class_names(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.displayName(forType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayName(forType:)"))]
-    pub fn display_name(&self, type_name: &str) -> Option<String> {
-        let _ = type_name;
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSDocument.SaveOperationType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSDocument.SaveOperationType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsDocumentSaveOperationType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "saveOperation"))]
-    SaveOperation,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "saveAsOperation"))]
-    SaveAsOperation,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "saveToOperation"))]
-    SaveToOperation,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "autosaveInPlaceOperation"))]
-    AutosaveInPlaceOperation,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "autosaveElsewhereOperation"))]
-    AutosaveElsewhereOperation,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "autosaveAsOperation"))]
-    AutosaveAsOperation,
-}
-
-/// `AppKit.NSDragOperation`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSDragOperation"))]
-pub struct NsDragOperation {
+/// `AppKit.NSColorPicker`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSColorPicker"))]
+pub struct NsColorPicker {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsDragOperation {
+impl Clone for NsColorPicker {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsDragOperation {
-    /// `AppKit.NSDragOperation.copy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "copy"))]
-    pub fn copy(platform: Platform) -> NsDragOperation {
-        platform.never()
+impl NsColorPicker {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `AppKit.NSDragOperation.link`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "link"))]
-    pub fn link(platform: Platform) -> NsDragOperation {
-        platform.never()
+    /// The value, where `object` is a `AppKit.NSColorPicker`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsColorPicker> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSDragOperation.generic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "generic"))]
-    pub fn generic(platform: Platform) -> NsDragOperation {
-        platform.never()
-    }
-
-    /// `AppKit.NSDragOperation.private`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "private"))]
-    pub fn private(platform: Platform) -> NsDragOperation {
-        platform.never()
-    }
-
-    /// `AppKit.NSDragOperation.move`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "move"))]
-    pub fn move_(platform: Platform) -> NsDragOperation {
-        platform.never()
-    }
-
-    /// `AppKit.NSDragOperation.delete`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "delete"))]
-    pub fn delete(platform: Platform) -> NsDragOperation {
-        platform.never()
-    }
-
-    /// `AppKit.NSDragOperation.every`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "every"))]
-    pub fn every(platform: Platform) -> NsDragOperation {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsColorPicker) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }
 
-/// `AppKit.NSDraggingContext`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSDraggingContext"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsDraggingContext {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "outsideApplication"))]
-    OutsideApplication,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "withinApplication"))]
-    WithinApplication,
+impl NsColorPicker {
+    /// `AppKit.NSColorPicker.init(pickerMask:colorPanel:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(pickerMask:colorPanel:)", main_actor)
+    )]
+    pub fn with_picker_mask_color_panel(
+        main: MainThread,
+        mask: isize,
+        owning_color_panel: &NsColorPanel,
+    ) -> Option<NsColorPicker> {
+        let _ = (mask, owning_color_panel);
+        main.never()
+    }
+
+    /// `AppKit.NSColorPicker.colorPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorPanel"))]
+    pub fn color_panel(&self) -> NsColorPanel {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSColorPicker.insertNewButtonImage(_:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertNewButtonImage(_:in:)", main_actor)
+    )]
+    pub fn insert_new_button_image(
+        &self,
+        main: MainThread,
+        new_button_image: &NsImage,
+        button_cell: &NsButtonCell,
+    ) {
+        let _ = (new_button_image, button_cell);
+        main.never()
+    }
+
+    /// `AppKit.NSColorPicker.viewSizeChanged(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "viewSizeChanged(_:)", main_actor)
+    )]
+    pub fn view_size_changed(&self, main: MainThread, sender: Option<&NsObject>) {
+        let _ = sender;
+        main.never()
+    }
+
+    /// `AppKit.NSColorPicker.attachColorList(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "attachColorList(_:)", main_actor)
+    )]
+    pub fn attach_color_list(&self, main: MainThread, color_list: &NsColorList) {
+        let _ = color_list;
+        main.never()
+    }
+
+    /// `AppKit.NSColorPicker.detachColorList(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "detachColorList(_:)", main_actor)
+    )]
+    pub fn detach_color_list(&self, main: MainThread, color_list: &NsColorList) {
+        let _ = color_list;
+        main.never()
+    }
+
+    /// `AppKit.NSColorPicker.setMode(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setMode(_:)", main_actor))]
+    pub fn set_mode(&self, main: MainThread, mode: NsColorPanelMode) {
+        let _ = mode;
+        main.never()
+    }
+
+    /// `AppKit.NSColorPicker.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsColorPicker {
+        platform.never()
+    }
+
+    /// `AppKit.NSColorPicker.alphaControlAddedOrRemoved(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "alphaControlAddedOrRemoved(_:)", main_actor)
+    )]
+    pub fn alpha_control_added_or_removed(&self, main: MainThread, sender: Option<&NsObject>) {
+        let _ = sender;
+        main.never()
+    }
 }

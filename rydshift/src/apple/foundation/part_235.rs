@@ -3,215 +3,191 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NumberFormatter {
-    /// Sets `Foundation.NumberFormatter.secondaryGroupingSize`.
+impl NsxpcConnection {
+    /// `Foundation.NSXPCConnection.init(serviceName:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "secondaryGroupingSize", set)
+        rydshift_tool::apple(init = "init(serviceName:)", available = "macOS 15.0")
     )]
-    pub fn set_secondary_grouping_size(&self, value: isize) {
+    pub fn with_service_name(platform: Platform, service_name: &str) -> NsxpcConnection {
+        let _ = service_name;
+        platform.never()
+    }
+
+    /// `Foundation.NSXPCConnection.serviceName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "serviceName"))]
+    pub fn service_name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSXPCConnection.init(machServiceName:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(machServiceName:options:)", available = "macOS 15.0")
+    )]
+    pub fn with_mach_service_name_options(
+        platform: Platform,
+        name: &str,
+        options: NsxpcConnectionOptions,
+    ) -> NsxpcConnection {
+        let _ = (name, options);
+        platform.never()
+    }
+
+    /// `Foundation.NSXPCConnection.init(listenerEndpoint:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(listenerEndpoint:)"))]
+    pub fn with_listener_endpoint(
+        platform: Platform,
+        endpoint: &NsxpcListenerEndpoint,
+    ) -> NsxpcConnection {
+        let _ = endpoint;
+        platform.never()
+    }
+
+    /// `Foundation.NSXPCConnection.endpoint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endpoint"))]
+    pub fn endpoint(&self) -> NsxpcListenerEndpoint {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSXPCConnection.exportedInterface`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exportedInterface"))]
+    pub fn exported_interface(&self) -> Option<NsxpcInterface> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSXPCConnection.exportedInterface`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exportedInterface", set))]
+    pub fn set_exported_interface(&self, value: Option<&NsxpcInterface>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.multiplier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "multiplier"))]
-    pub fn multiplier(&self) -> Option<NsNumber> {
+    /// `Foundation.NSXPCConnection.remoteObjectInterface`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "remoteObjectInterface"))]
+    pub fn remote_object_interface(&self) -> Option<NsxpcInterface> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.multiplier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "multiplier", set))]
-    pub fn set_multiplier(&self, value: Option<&NsNumber>) {
+    /// Sets `Foundation.NSXPCConnection.remoteObjectInterface`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "remoteObjectInterface", set)
+    )]
+    pub fn set_remote_object_interface(&self, value: Option<&NsxpcInterface>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.formatWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatWidth"))]
-    pub fn format_width(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.formatWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatWidth", set))]
-    pub fn set_format_width(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.paddingCharacter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paddingCharacter"))]
-    pub fn padding_character(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.paddingCharacter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paddingCharacter", set))]
-    pub fn set_padding_character(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.paddingPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paddingPosition"))]
-    pub fn padding_position(&self) -> NumberFormatterPadPosition {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.paddingPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paddingPosition", set))]
-    pub fn set_padding_position(&self, value: NumberFormatterPadPosition) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.roundingMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingMode"))]
-    pub fn rounding_mode(&self) -> NumberFormatterRoundingMode {
+    /// `Foundation.NSXPCConnection.resume()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resume()"))]
+    pub fn resume(&self) {
         match self.absent {}
     }
 }
 
-impl NumberFormatter {
-    /// Sets `Foundation.NumberFormatter.roundingMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingMode", set))]
-    pub fn set_rounding_mode(&self, value: NumberFormatterRoundingMode) {
-        let _ = value;
+impl NsxpcConnection {
+    /// `Foundation.NSXPCConnection.suspend()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "suspend()"))]
+    pub fn suspend(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.roundingIncrement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingIncrement"))]
-    pub fn rounding_increment(&self) -> Option<NsNumber> {
+    /// `Foundation.NSXPCConnection.activate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activate()"))]
+    pub fn activate(&self) {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.roundingIncrement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingIncrement", set))]
-    pub fn set_rounding_increment(&self, value: Option<&NsNumber>) {
-        let _ = value;
+    /// `Foundation.NSXPCConnection.invalidate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidate()"))]
+    pub fn invalidate(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.minimumIntegerDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumIntegerDigits"))]
-    pub fn minimum_integer_digits(&self) -> isize {
-        match self.absent {}
+    /// `Foundation.NSXPCConnection.current()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "current()"))]
+    pub fn current(platform: Platform) -> Option<NsxpcConnection> {
+        platform.never()
     }
 
-    /// Sets `Foundation.NumberFormatter.minimumIntegerDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumIntegerDigits", set))]
-    pub fn set_minimum_integer_digits(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.maximumIntegerDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumIntegerDigits"))]
-    pub fn maximum_integer_digits(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.maximumIntegerDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumIntegerDigits", set))]
-    pub fn set_maximum_integer_digits(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.minimumFractionDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumFractionDigits"))]
-    pub fn minimum_fraction_digits(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.minimumFractionDigits`.
+    /// `Foundation.NSXPCConnection.setCodeSigningRequirement(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "minimumFractionDigits", set)
+        rydshift_tool::apple(method = "setCodeSigningRequirement(_:)", available = "macOS 15.0")
     )]
-    pub fn set_minimum_fraction_digits(&self, value: isize) {
-        let _ = value;
+    pub fn set_code_signing_requirement(&self, requirement: &str) {
+        let _ = requirement;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.maximumFractionDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumFractionDigits"))]
-    pub fn maximum_fraction_digits(&self) -> isize {
+    /// `Foundation.NSXPCConnection.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsxpcConnection {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSXPCConnection.Options`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NSXPCConnection.Options", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsxpcConnectionOptions(pub usize);
+
+impl NsxpcConnectionOptions {
+    /// `Foundation.NSXPCConnection.Options.privileged`.
+    pub const PRIVILEGED: NsxpcConnectionOptions = NsxpcConnectionOptions(4096);
+}
+
+impl std::ops::BitOr for NsxpcConnectionOptions {
+    type Output = NsxpcConnectionOptions;
+
+    fn bitor(self, other: NsxpcConnectionOptions) -> NsxpcConnectionOptions {
+        NsxpcConnectionOptions(self.0 | other.0)
+    }
+}
+
+/// `Foundation.NSXPCInterface`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSXPCInterface"))]
+pub struct NsxpcInterface {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsxpcInterface {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NumberFormatter {
-    /// Sets `Foundation.NumberFormatter.maximumFractionDigits`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "maximumFractionDigits", set)
-    )]
-    pub fn set_maximum_fraction_digits(&self, value: isize) {
-        let _ = value;
+impl NsxpcInterface {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.minimum`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimum"))]
-    pub fn minimum(&self) -> Option<NsNumber> {
-        match self.absent {}
+    /// The value, where `object` is a `Foundation.NSXPCInterface`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsxpcInterface> {
+        let _ = object;
+        None
     }
 
-    /// Sets `Foundation.NumberFormatter.minimum`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimum", set))]
-    pub fn set_minimum(&self, value: Option<&NsNumber>) {
-        let _ = value;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsxpcInterface) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `Foundation.NumberFormatter.maximum`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximum"))]
-    pub fn maximum(&self) -> Option<NsNumber> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.maximum`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximum", set))]
-    pub fn set_maximum(&self, value: Option<&NsNumber>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.currencyGroupingSeparator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencyGroupingSeparator"))]
-    pub fn currency_grouping_separator(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.currencyGroupingSeparator`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "currencyGroupingSeparator", set)
-    )]
-    pub fn set_currency_grouping_separator(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.isLenient`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLenient"))]
-    pub fn is_lenient(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.isLenient`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLenient", set))]
-    pub fn set_is_lenient(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.usesSignificantDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesSignificantDigits"))]
-    pub fn uses_significant_digits(&self) -> bool {
-        match self.absent {}
+impl NsxpcInterface {
+    /// `Foundation.NSXPCInterface.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsxpcInterface {
+        platform.never()
     }
 }

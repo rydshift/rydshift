@@ -3,220 +3,236 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsRulerView {
-    /// Sets `AppKit.NSRulerView.ruleThickness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ruleThickness", set))]
-    pub fn set_rule_thickness(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.reservedThicknessForMarkers`.
+impl NsMenuItem {
+    /// `AppKit.NSMenuItem.setAccessibilitySelectedRows(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "reservedThicknessForMarkers")
+        rydshift_tool::apple(method = "setAccessibilitySelectedRows(_:)")
     )]
-    pub fn reserved_thickness_for_markers(&self) -> f64 {
+    pub fn set_accessibility_selected_rows(
+        &self,
+        accessibility_selected_rows: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_rows;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSRulerView.reservedThicknessForMarkers`.
+    /// `AppKit.NSMenuItem.setAccessibilityVisibleColumns(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "reservedThicknessForMarkers", set)
+        rydshift_tool::apple(method = "setAccessibilityVisibleColumns(_:)")
     )]
-    pub fn set_reserved_thickness_for_markers(&self, value: f64) {
-        let _ = value;
+    pub fn set_accessibility_visible_columns(
+        &self,
+        accessibility_visible_columns: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_visible_columns;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.reservedThicknessForAccessoryView`.
+    /// `AppKit.NSMenuItem.setAccessibilitySelectedColumns(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "reservedThicknessForAccessoryView")
+        rydshift_tool::apple(method = "setAccessibilitySelectedColumns(_:)")
     )]
-    pub fn reserved_thickness_for_accessory_view(&self) -> f64 {
+    pub fn set_accessibility_selected_columns(
+        &self,
+        accessibility_selected_columns: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_columns;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSRulerView.reservedThicknessForAccessoryView`.
+    /// `AppKit.NSMenuItem.accessibilitySortDirection()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "reservedThicknessForAccessoryView", set)
+        rydshift_tool::apple(method = "accessibilitySortDirection()")
     )]
-    pub fn set_reserved_thickness_for_accessory_view(&self, value: f64) {
-        let _ = value;
+    pub fn accessibility_sort_direction(&self) -> NsAccessibilitySortDirection {
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.measurementUnits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "measurementUnits"))]
-    pub fn measurement_units(&self) -> NsRulerViewUnitName {
+    /// `AppKit.NSMenuItem.setAccessibilitySortDirection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySortDirection(_:)")
+    )]
+    pub fn set_accessibility_sort_direction(
+        &self,
+        accessibility_sort_direction: NsAccessibilitySortDirection,
+    ) {
+        let _ = accessibility_sort_direction;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSRulerView.measurementUnits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "measurementUnits", set))]
-    pub fn set_measurement_units(&self, value: &NsRulerViewUnitName) {
-        let _ = value;
+    /// `AppKit.NSMenuItem.setAccessibilityRowHeaderUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRowHeaderUIElements(_:)")
+    )]
+    pub fn set_accessibility_row_header_ui_elements(
+        &self,
+        accessibility_row_header_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_row_header_ui_elements;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.originOffset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "originOffset"))]
-    pub fn origin_offset(&self) -> f64 {
+    /// `AppKit.NSMenuItem.setAccessibilitySelectedCells(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedCells(_:)")
+    )]
+    pub fn set_accessibility_selected_cells(
+        &self,
+        accessibility_selected_cells: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_cells;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSRulerView.originOffset`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "originOffset", set))]
-    pub fn set_origin_offset(&self, value: f64) {
-        let _ = value;
+    /// `AppKit.NSMenuItem.setAccessibilityVisibleCells(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleCells(_:)")
+    )]
+    pub fn set_accessibility_visible_cells(
+        &self,
+        accessibility_visible_cells: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_visible_cells;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.clientView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clientView"))]
-    pub fn client_view(&self) -> Option<NsView> {
+    /// `AppKit.NSMenuItem.setAccessibilityColumnHeaderUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityColumnHeaderUIElements(_:)")
+    )]
+    pub fn set_accessibility_column_header_ui_elements(
+        &self,
+        accessibility_column_header_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_column_header_ui_elements;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.accessibilityRowIndexRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityRowIndexRange()")
+    )]
+    pub fn accessibility_row_index_range(&self) -> NsRange {
         match self.absent {}
     }
 }
 
-impl NsRulerView {
-    /// Sets `AppKit.NSRulerView.clientView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clientView", set))]
-    pub fn set_client_view(&self, value: Option<&NsView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.addMarker(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addMarker(_:)"))]
-    pub fn add_marker(&self, marker: &NsRulerMarker) {
-        let _ = marker;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.removeMarker(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeMarker(_:)"))]
-    pub fn remove_marker(&self, marker: &NsRulerMarker) {
-        let _ = marker;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.markers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markers"))]
-    pub fn markers(&self) -> Option<Vec<NsRulerMarker>> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSRulerView.markers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markers", set))]
-    pub fn set_markers(&self, value: Option<&[&NsRulerMarker]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.trackMarker(_:withMouseEvent:)`.
+impl NsMenuItem {
+    /// `AppKit.NSMenuItem.setAccessibilityRowIndexRange(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "trackMarker(_:withMouseEvent:)")
+        rydshift_tool::apple(method = "setAccessibilityRowIndexRange(_:)")
     )]
-    pub fn track_marker(&self, marker: &NsRulerMarker, event: &NsEvent) -> bool {
-        let _ = (marker, event);
+    pub fn set_accessibility_row_index_range(&self, accessibility_row_index_range: NsRange) {
+        let _ = accessibility_row_index_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
-    pub fn accessory_view(&self) -> Option<NsView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSRulerView.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
-    pub fn set_accessory_view(&self, value: Option<&NsView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.moveRulerline(fromLocation:toLocation:)`.
+    /// `AppKit.NSMenuItem.accessibilityColumnIndexRange()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "moveRulerline(fromLocation:toLocation:)")
+        rydshift_tool::apple(method = "accessibilityColumnIndexRange()")
     )]
-    pub fn move_rulerline(&self, old_location: f64, new_location: f64) {
-        let _ = (old_location, new_location);
+    pub fn accessibility_column_index_range(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.invalidateHashMarks()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateHashMarks()"))]
-    pub fn invalidate_hash_marks(&self) {
-        match self.absent {}
-    }
-}
-
-impl NsRulerView {
-    /// `AppKit.NSRulerView.drawHashMarksAndLabels(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawHashMarksAndLabels(in:)"))]
-    pub fn draw_hash_marks_and_labels(&self, rect: CgRect) {
-        let _ = rect;
+    /// `AppKit.NSMenuItem.setAccessibilityColumnIndexRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityColumnIndexRange(_:)")
+    )]
+    pub fn set_accessibility_column_index_range(&self, accessibility_column_index_range: NsRange) {
+        let _ = accessibility_column_index_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.drawMarkers(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawMarkers(in:)"))]
-    pub fn draw_markers(&self, rect: CgRect) {
-        let _ = rect;
+    /// `AppKit.NSMenuItem.accessibilityInsertionPointLineNumber()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityInsertionPointLineNumber()")
+    )]
+    pub fn accessibility_insertion_point_line_number(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.isFlipped`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFlipped"))]
-    pub fn is_flipped(&self) -> bool {
+    /// `AppKit.NSMenuItem.setAccessibilityInsertionPointLineNumber(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityInsertionPointLineNumber(_:)")
+    )]
+    pub fn set_accessibility_insertion_point_line_number(
+        &self,
+        accessibility_insertion_point_line_number: isize,
+    ) {
+        let _ = accessibility_insertion_point_line_number;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsRulerView {
-        let _ = frame_rect;
-        main.never()
+    /// `AppKit.NSMenuItem.accessibilitySharedCharacterRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySharedCharacterRange()")
+    )]
+    pub fn accessibility_shared_character_range(&self) -> NsRange {
+        match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsRulerView {
-        main.never()
+    /// `AppKit.NSMenuItem.setAccessibilitySharedCharacterRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySharedCharacterRange(_:)")
+    )]
+    pub fn set_accessibility_shared_character_range(
+        &self,
+        accessibility_shared_character_range: NsRange,
+    ) {
+        let _ = accessibility_shared_character_range;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSRulerView.Orientation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSRulerView.Orientation")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsRulerViewOrientation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "horizontalRuler"))]
-    HorizontalRuler,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "verticalRuler"))]
-    VerticalRuler,
-}
+    /// `AppKit.NSMenuItem.setAccessibilitySharedTextUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySharedTextUIElements(_:)")
+    )]
+    pub fn set_accessibility_shared_text_ui_elements(
+        &self,
+        accessibility_shared_text_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_shared_text_ui_elements;
+        match self.absent {}
+    }
 
-/// `AppKit.NSRulerView.UnitName`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSRulerView.UnitName")
-)]
-pub struct NsRulerViewUnitName {
-    pub(crate) absent: Absent,
-}
+    /// `AppKit.NSMenuItem.accessibilityVisibleCharacterRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityVisibleCharacterRange()")
+    )]
+    pub fn accessibility_visible_character_range(&self) -> NsRange {
+        match self.absent {}
+    }
 
-impl Clone for NsRulerViewUnitName {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSMenuItem.setAccessibilityVisibleCharacterRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleCharacterRange(_:)")
+    )]
+    pub fn set_accessibility_visible_character_range(
+        &self,
+        accessibility_visible_character_range: NsRange,
+    ) {
+        let _ = accessibility_visible_character_range;
         match self.absent {}
     }
 }

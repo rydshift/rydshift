@@ -3,188 +3,177 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiView {
-    /// `UIKit.UIView.firstBaselineAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstBaselineAnchor"))]
-    pub fn first_baseline_anchor(&self) -> NsLayoutYAxisAnchor {
+impl UiTextInputMode {
+    /// `UIKit.UITextInputMode.primaryLanguage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryLanguage"))]
+    pub fn primary_language(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.lastBaselineAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastBaselineAnchor"))]
-    pub fn last_baseline_anchor(&self) -> NsLayoutYAxisAnchor {
-        match self.absent {}
+    /// `UIKit.UITextInputMode.activeInputModes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "activeInputModes"))]
+    pub fn active_input_modes(main: MainThread) -> Vec<UiTextInputMode> {
+        main.never()
     }
 
-    /// `UIKit.UIView.constraintsAffectingLayout(for:)`.
+    /// `UIKit.UITextInputMode.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTextInputMode> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UITextInputMode.currentInputModeDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "constraintsAffectingLayout(for:)")
+        rydshift_tool::apple(static_property = "currentInputModeDidChangeNotification")
     )]
-    pub fn constraints_affecting_layout(
-        &self,
-        axis: NsLayoutConstraintAxis,
-    ) -> Vec<NsLayoutConstraint> {
-        let _ = axis;
-        match self.absent {}
+    pub fn current_input_mode_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `UIKit.UIView.hasAmbiguousLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasAmbiguousLayout"))]
-    pub fn has_ambiguous_layout(&self) -> bool {
-        match self.absent {}
+    /// `UIKit.UITextInputMode.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextInputMode {
+        main.never()
     }
 
-    /// `UIKit.UIView.exerciseAmbiguityInLayout()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "exerciseAmbiguityInLayout()"))]
-    pub fn exercise_ambiguity_in_layout(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.restorationIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "restorationIdentifier"))]
-    pub fn restoration_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.restorationIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "restorationIdentifier", set)
-    )]
-    pub fn set_restoration_identifier(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.encodeRestorableState(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encodeRestorableState(with:)")
-    )]
-    pub fn encode_restorable_state(&self, coder: &NsCoder) {
+    /// `UIKit.UITextInputMode.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
         match self.absent {}
     }
 
-    /// `UIKit.UIView.decodeRestorableState(with:)`.
+    /// `UIKit.UITextInputMode.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "decodeRestorableState(with:)")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn decode_restorable_state(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
+    pub fn supports_secure_coding(main: MainThread) -> bool {
+        main.never()
     }
+}
 
-    /// `UIKit.UIView.snapshotView(afterScreenUpdates:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "snapshotView(afterScreenUpdates:)")
-    )]
-    pub fn snapshot_view(&self, after_updates: bool) -> Option<UiView> {
-        let _ = after_updates;
+/// `UIKit.UITextInputPasswordRules`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITextInputPasswordRules", main_actor)
+)]
+pub struct UiTextInputPasswordRules {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextInputPasswordRules {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiView {
-    /// `UIKit.UIView.resizableSnapshotView(from:afterScreenUpdates:withCapInsets:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "resizableSnapshotView(from:afterScreenUpdates:withCapInsets:)"
-        )
-    )]
-    pub fn resizable_snapshot_view(
-        &self,
-        rect: CgRect,
-        after_updates: bool,
-        cap_insets: &UiEdgeInsets,
-    ) -> Option<UiView> {
-        let _ = (rect, after_updates, cap_insets);
+impl UiTextInputPasswordRules {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.drawHierarchy(in:afterScreenUpdates:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "drawHierarchy(in:afterScreenUpdates:)")
-    )]
-    pub fn draw_hierarchy(&self, rect: CgRect, after_updates: bool) -> bool {
-        let _ = (rect, after_updates);
+    /// The value, where `object` is a `UIKit.UITextInputPasswordRules`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextInputPasswordRules> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextInputPasswordRules) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTextInputPasswordRules {
+    /// `UIKit.UITextInputPasswordRules.passwordRulesDescriptor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRulesDescriptor"))]
+    pub fn password_rules_descriptor(&self) -> String {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.overrideUserInterfaceStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "overrideUserInterfaceStyle")
-    )]
-    pub fn override_user_interface_style(&self) -> UiUserInterfaceStyle {
+    /// `UIKit.UITextInputPasswordRules.init(descriptor:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(descriptor:)"))]
+    pub fn with_descriptor(
+        main: MainThread,
+        password_rules_descriptor: &str,
+    ) -> UiTextInputPasswordRules {
+        let _ = password_rules_descriptor;
+        main.never()
+    }
+
+    /// `UIKit.UITextInputPasswordRules.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTextInputPasswordRules> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UITextInputPasswordRules.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIView.overrideUserInterfaceStyle`.
+    /// `UIKit.UITextInputPasswordRules.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "overrideUserInterfaceStyle", set)
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn set_override_user_interface_style(&self, value: UiUserInterfaceStyle) {
-        let _ = value;
+    pub fn supports_secure_coding(main: MainThread) -> bool {
+        main.never()
+    }
+}
+
+/// `UIKit.UITextInputStringTokenizer`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITextInputStringTokenizer", main_actor)
+)]
+pub struct UiTextInputStringTokenizer {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextInputStringTokenizer {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTextInputStringTokenizer {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.minimumContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "minimumContentSizeCategory")
-    )]
-    pub fn minimum_content_size_category(&self) -> Option<UiContentSizeCategory> {
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UITextInputStringTokenizer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextInputStringTokenizer> {
+        let _ = object;
+        None
     }
 
-    /// Sets `UIKit.UIView.minimumContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "minimumContentSizeCategory", set)
-    )]
-    pub fn set_minimum_content_size_category(&self, value: Option<&UiContentSizeCategory>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.maximumContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "maximumContentSizeCategory")
-    )]
-    pub fn maximum_content_size_category(&self) -> Option<UiContentSizeCategory> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIView.maximumContentSizeCategory`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "maximumContentSizeCategory", set)
-    )]
-    pub fn set_maximum_content_size_category(&self, value: Option<&UiContentSizeCategory>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.appliedContentSizeCategoryLimitsDescription`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "appliedContentSizeCategoryLimitsDescription")
-    )]
-    pub fn applied_content_size_category_limits_description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.updateTraitsIfNeeded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateTraitsIfNeeded()"))]
-    pub fn update_traits_if_needed(&self) {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextInputStringTokenizer) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

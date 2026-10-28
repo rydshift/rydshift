@@ -3,209 +3,232 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiNavigationBar {
-    /// Sets `UIKit.UINavigationBar.barTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barTintColor", set))]
-    pub fn set_bar_tint_color(&self, value: Option<&UiColor>) {
+impl UiListContentConfiguration {
+    /// Sets `UIKit.UIListContentConfiguration.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&mut self, value: Option<&UiImage>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationBar.setBackgroundImage(_:for:barMetrics:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setBackgroundImage(_:for:barMetrics:)")
-    )]
-    pub fn set_background_image_for_bar_metrics(
-        &self,
-        background_image: Option<&UiImage>,
-        bar_position: UiBarPosition,
-        bar_metrics: UiBarMetrics,
-    ) {
-        let _ = (background_image, bar_position, bar_metrics);
+    /// `UIKit.UIListContentConfiguration.imageProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageProperties"))]
+    pub fn image_properties(&self) -> UiListContentConfigurationImageProperties {
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationBar.backgroundImage(for:barMetrics:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "backgroundImage(for:barMetrics:)")
-    )]
-    pub fn background_image_for_bar_metrics(
-        &self,
-        bar_position: UiBarPosition,
-        bar_metrics: UiBarMetrics,
-    ) -> Option<UiImage> {
-        let _ = (bar_position, bar_metrics);
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationBar.setBackgroundImage(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setBackgroundImage(_:for:)"))]
-    pub fn set_background_image_for(
-        &self,
-        background_image: Option<&UiImage>,
-        bar_metrics: UiBarMetrics,
-    ) {
-        let _ = (background_image, bar_metrics);
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationBar.backgroundImage(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "backgroundImage(for:)"))]
-    pub fn background_image_for(&self, bar_metrics: UiBarMetrics) -> Option<UiImage> {
-        let _ = bar_metrics;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationBar.shadowImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowImage"))]
-    pub fn shadow_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationBar.shadowImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shadowImage", set))]
-    pub fn set_shadow_image(&self, value: Option<&UiImage>) {
+    /// Sets `UIKit.UIListContentConfiguration.imageProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageProperties", set))]
+    pub fn set_image_properties(&mut self, value: &UiListContentConfigurationImageProperties) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationBar.setTitleVerticalPositionAdjustment(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setTitleVerticalPositionAdjustment(_:for:)")
-    )]
-    pub fn set_title_vertical_position_adjustment(
-        &self,
-        adjustment: f64,
-        bar_metrics: UiBarMetrics,
-    ) {
-        let _ = (adjustment, bar_metrics);
+    /// `UIKit.UIListContentConfiguration.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
+    pub fn text(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationBar.titleVerticalPositionAdjustment(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "titleVerticalPositionAdjustment(for:)")
-    )]
-    pub fn title_vertical_position_adjustment(&self, bar_metrics: UiBarMetrics) -> f64 {
-        let _ = bar_metrics;
+    /// Sets `UIKit.UIListContentConfiguration.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text", set))]
+    pub fn set_text(&mut self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationBar.backIndicatorImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backIndicatorImage"))]
-    pub fn back_indicator_image(&self) -> Option<UiImage> {
+    /// `UIKit.UIListContentConfiguration.attributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText"))]
+    pub fn attributed_text(&self) -> Option<NsAttributedString> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIListContentConfiguration.attributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedText", set))]
+    pub fn set_attributed_text(&mut self, value: Option<&NsAttributedString>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIListContentConfiguration.textProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textProperties"))]
+    pub fn text_properties(&self) -> UiListContentConfigurationTextProperties {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIListContentConfiguration.textProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textProperties", set))]
+    pub fn set_text_properties(&mut self, value: &UiListContentConfigurationTextProperties) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIListContentConfiguration.secondaryText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryText"))]
+    pub fn secondary_text(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
-impl UiNavigationBar {
-    /// Sets `UIKit.UINavigationBar.backIndicatorImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backIndicatorImage", set))]
-    pub fn set_back_indicator_image(&self, value: Option<&UiImage>) {
+impl UiListContentConfiguration {
+    /// Sets `UIKit.UIListContentConfiguration.secondaryText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryText", set))]
+    pub fn set_secondary_text(&mut self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationBar.backIndicatorTransitionMaskImage`.
+    /// `UIKit.UIListContentConfiguration.secondaryAttributedText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryAttributedText"))]
+    pub fn secondary_attributed_text(&self) -> Option<NsAttributedString> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIListContentConfiguration.secondaryAttributedText`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "backIndicatorTransitionMaskImage")
+        rydshift_tool::apple(property = "secondaryAttributedText", set)
     )]
-    pub fn back_indicator_transition_mask_image(&self) -> Option<UiImage> {
+    pub fn set_secondary_attributed_text(&mut self, value: Option<&NsAttributedString>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UINavigationBar.backIndicatorTransitionMaskImage`.
+    /// `UIKit.UIListContentConfiguration.secondaryTextProperties`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryTextProperties"))]
+    pub fn secondary_text_properties(&self) -> UiListContentConfigurationTextProperties {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIListContentConfiguration.secondaryTextProperties`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "backIndicatorTransitionMaskImage", set)
+        rydshift_tool::apple(property = "secondaryTextProperties", set)
     )]
-    pub fn set_back_indicator_transition_mask_image(&self, value: Option<&UiImage>) {
+    pub fn set_secondary_text_properties(
+        &mut self,
+        value: &UiListContentConfigurationTextProperties,
+    ) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationBar.standardAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardAppearance"))]
-    pub fn standard_appearance(&self) -> UiNavigationBarAppearance {
+    /// `UIKit.UIListContentConfiguration.directionalLayoutMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "directionalLayoutMargins"))]
+    pub fn directional_layout_margins(&self) -> NsDirectionalEdgeInsets {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UINavigationBar.standardAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardAppearance", set))]
-    pub fn set_standard_appearance(&self, value: &UiNavigationBarAppearance) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationBar.compactAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compactAppearance"))]
-    pub fn compact_appearance(&self) -> Option<UiNavigationBarAppearance> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationBar.compactAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compactAppearance", set))]
-    pub fn set_compact_appearance(&self, value: Option<&UiNavigationBarAppearance>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationBar.scrollEdgeAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollEdgeAppearance"))]
-    pub fn scroll_edge_appearance(&self) -> Option<UiNavigationBarAppearance> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UINavigationBar.scrollEdgeAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollEdgeAppearance", set))]
-    pub fn set_scroll_edge_appearance(&self, value: Option<&UiNavigationBarAppearance>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UINavigationBar.compactScrollEdgeAppearance`.
+    /// Sets `UIKit.UIListContentConfiguration.directionalLayoutMargins`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "compactScrollEdgeAppearance")
+        rydshift_tool::apple(property = "directionalLayoutMargins", set)
     )]
-    pub fn compact_scroll_edge_appearance(&self) -> Option<UiNavigationBarAppearance> {
+    pub fn set_directional_layout_margins(&mut self, value: &NsDirectionalEdgeInsets) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIListContentConfiguration.prefersSideBySideTextAndSecondaryText`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "prefersSideBySideTextAndSecondaryText")
+    )]
+    pub fn prefers_side_by_side_text_and_secondary_text(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIListContentConfiguration.prefersSideBySideTextAndSecondaryText`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "prefersSideBySideTextAndSecondaryText", set)
+    )]
+    pub fn set_prefers_side_by_side_text_and_secondary_text(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIListContentConfiguration.imageToTextPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageToTextPadding"))]
+    pub fn image_to_text_padding(&self) -> f64 {
         match self.absent {}
     }
 }
 
-impl UiNavigationBar {
-    /// Sets `UIKit.UINavigationBar.compactScrollEdgeAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "compactScrollEdgeAppearance", set)
-    )]
-    pub fn set_compact_scroll_edge_appearance(&self, value: Option<&UiNavigationBarAppearance>) {
+impl UiListContentConfiguration {
+    /// Sets `UIKit.UIListContentConfiguration.imageToTextPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageToTextPadding", set))]
+    pub fn set_image_to_text_padding(&mut self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UINavigationBar.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiNavigationBar {
-        let _ = frame;
-        main.never()
+    /// `UIKit.UIListContentConfiguration.textToSecondaryTextHorizontalPadding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "textToSecondaryTextHorizontalPadding")
+    )]
+    pub fn text_to_secondary_text_horizontal_padding(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `UIKit.UINavigationBar.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiNavigationBar> {
-        let _ = coder;
-        main.never()
+    /// Sets `UIKit.UIListContentConfiguration.textToSecondaryTextHorizontalPadding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "textToSecondaryTextHorizontalPadding", set)
+    )]
+    pub fn set_text_to_secondary_text_horizontal_padding(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UINavigationBar.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiNavigationBar {
-        main.never()
+    /// `UIKit.UIListContentConfiguration.textToSecondaryTextVerticalPadding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "textToSecondaryTextVerticalPadding")
+    )]
+    pub fn text_to_secondary_text_vertical_padding(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIListContentConfiguration.textToSecondaryTextVerticalPadding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "textToSecondaryTextVerticalPadding", set)
+    )]
+    pub fn set_text_to_secondary_text_vertical_padding(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIListContentConfiguration.alpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha"))]
+    pub fn alpha(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIListContentConfiguration.alpha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alpha", set))]
+    pub fn set_alpha(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIListContentConfiguration.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIListContentConfiguration.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIListContentConfiguration.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
     }
 }

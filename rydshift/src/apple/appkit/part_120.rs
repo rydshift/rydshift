@@ -3,188 +3,224 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsDocument {
-    /// Sets `AppKit.NSDocument.fileModificationDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileModificationDate", set))]
-    pub fn set_file_modification_date(&self, value: Option<&Date>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.isDraft`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDraft"))]
-    pub fn is_draft(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDocument.isDraft`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDraft", set))]
-    pub fn set_is_draft(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.continueActivity(_:)`.
+impl NsColor {
+    /// `AppKit.NSColor.textBackgroundColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "continueActivity(_:)", callback = "during")
+        rydshift_tool::apple(static_property = "textBackgroundColor")
     )]
-    pub fn continue_activity(&self, block: Box<dyn FnMut()>) {
-        let _ = block;
-        match self.absent {}
+    pub fn text_background_color(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// `AppKit.NSDocument.continueAsynchronousWorkOnMainThread(_:)`.
+    /// `AppKit.NSColor.textInsertionPointColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "continueAsynchronousWorkOnMainThread(_:)",
-            callback = "main"
-        )
+        rydshift_tool::apple(static_property = "textInsertionPointColor")
     )]
-    pub fn continue_asynchronous_work_on_main_thread(&self, block: Box<dyn FnMut()>) {
-        let _ = block;
-        match self.absent {}
+    pub fn text_insertion_point_color(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// `AppKit.NSDocument.performSynchronousFileAccess(_:)`.
+    /// `AppKit.NSColor.selectedTextColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "selectedTextColor"))]
+    pub fn selected_text_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.selectedTextBackgroundColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "performSynchronousFileAccess(_:)", callback = "during")
+        rydshift_tool::apple(static_property = "selectedTextBackgroundColor")
     )]
-    pub fn perform_synchronous_file_access(&self, block: Box<dyn FnMut()>) {
-        let _ = block;
-        match self.absent {}
+    pub fn selected_text_background_color(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// `AppKit.NSDocument.revertToSaved(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "revertToSaved(_:)"))]
-    pub fn revert_to_saved(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.revert(toContentsOf:ofType:)`.
+    /// `AppKit.NSColor.unemphasizedSelectedTextBackgroundColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "revert(toContentsOf:ofType:)", throws)
+        rydshift_tool::apple(static_property = "unemphasizedSelectedTextBackgroundColor")
     )]
-    pub fn revert(&self, url: &Url, type_name: &str) -> Result<(), Error> {
-        let _ = (url, type_name);
-        match self.absent {}
+    pub fn unemphasized_selected_text_background_color(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// `AppKit.NSDocument.read(from:ofType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:ofType:)", throws))]
-    pub fn read_from_of_type_url(&self, url: &Url, type_name: &str) -> Result<(), Error> {
-        let _ = (url, type_name);
-        match self.absent {}
+    /// `AppKit.NSColor.unemphasizedSelectedTextColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "unemphasizedSelectedTextColor")
+    )]
+    pub fn unemphasized_selected_text_color(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// `AppKit.NSDocument.read(from:ofType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:ofType:)", throws))]
-    pub fn read_from_of_type_file_wrapper(
-        &self,
-        file_wrapper: &FileWrapper,
-        type_name: &str,
-    ) -> Result<(), Error> {
-        let _ = (file_wrapper, type_name);
-        match self.absent {}
+    /// `AppKit.NSColor.controlColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "controlColor"))]
+    pub fn control_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.controlTextColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "controlTextColor"))]
+    pub fn control_text_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.selectedControlColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectedControlColor")
+    )]
+    pub fn selected_control_color(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.selectedControlTextColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectedControlTextColor")
+    )]
+    pub fn selected_control_text_color(platform: Platform) -> NsColor {
+        platform.never()
     }
 }
 
-impl NsDocument {
-    /// `AppKit.NSDocument.read(from:ofType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:ofType:)", throws))]
-    pub fn read_from_of_type_u8(&self, data: &[u8], type_name: &str) -> Result<(), Error> {
-        let _ = (data, type_name);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.isEntireFileLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEntireFileLoaded"))]
-    pub fn is_entire_file_loaded(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.write(to:ofType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(to:ofType:)", throws))]
-    pub fn write_to_of_type(&self, url: &Url, type_name: &str) -> Result<(), Error> {
-        let _ = (url, type_name);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.fileWrapper(ofType:)`.
+impl NsColor {
+    /// `AppKit.NSColor.disabledControlTextColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "fileWrapper(ofType:)", throws)
+        rydshift_tool::apple(static_property = "disabledControlTextColor")
     )]
-    pub fn file_wrapper(&self, type_name: &str) -> Result<FileWrapper, Error> {
-        let _ = type_name;
-        match self.absent {}
+    pub fn disabled_control_text_color(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// `AppKit.NSDocument.data(ofType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "data(ofType:)", throws))]
-    pub fn data(&self, type_name: &str) -> Result<Vec<u8>, Error> {
-        let _ = type_name;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.unblockUserInteraction()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unblockUserInteraction()"))]
-    pub fn unblock_user_interaction(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.autosavingIsImplicitlyCancellable`.
+    /// `AppKit.NSColor.keyboardFocusIndicatorColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "autosavingIsImplicitlyCancellable")
+        rydshift_tool::apple(static_property = "keyboardFocusIndicatorColor")
     )]
-    pub fn autosaving_is_implicitly_cancellable(&self) -> bool {
-        match self.absent {}
+    pub fn keyboard_focus_indicator_color(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// `AppKit.NSDocument.writeSafely(to:ofType:for:)`.
+    /// `AppKit.NSColor.scrubberTexturedBackground`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "writeSafely(to:ofType:for:)", throws)
+        rydshift_tool::apple(static_property = "scrubberTexturedBackground")
     )]
-    pub fn write_safely(
-        &self,
-        url: &Url,
-        type_name: &str,
-        save_operation: NsDocumentSaveOperationType,
-    ) -> Result<(), Error> {
-        let _ = (url, type_name, save_operation);
-        match self.absent {}
+    pub fn scrubber_textured_background(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// `AppKit.NSDocument.write(to:ofType:for:originalContentsURL:)`.
+    /// `AppKit.NSColor.systemRed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemRed"))]
+    pub fn system_red(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemGreen`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGreen"))]
+    pub fn system_green(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemBlue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemBlue"))]
+    pub fn system_blue(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemOrange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemOrange"))]
+    pub fn system_orange(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemYellow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemYellow"))]
+    pub fn system_yellow(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemBrown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemBrown"))]
+    pub fn system_brown(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemPink`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemPink"))]
+    pub fn system_pink(platform: Platform) -> NsColor {
+        platform.never()
+    }
+}
+
+impl NsColor {
+    /// `AppKit.NSColor.systemPurple`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemPurple"))]
+    pub fn system_purple(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemGray`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGray"))]
+    pub fn system_gray(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemTeal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemTeal"))]
+    pub fn system_teal(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemIndigo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemIndigo"))]
+    pub fn system_indigo(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemMint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemMint"))]
+    pub fn system_mint(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemCyan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemCyan"))]
+    pub fn system_cyan(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.systemFill`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemFill"))]
+    pub fn system_fill(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.secondarySystemFill`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "write(to:ofType:for:originalContentsURL:)", throws)
+        rydshift_tool::apple(static_property = "secondarySystemFill")
     )]
-    pub fn write_to_of_type_for_original_contents_url(
-        &self,
-        url: &Url,
-        type_name: &str,
-        save_operation: NsDocumentSaveOperationType,
-        absolute_original_contents_url: Option<&Url>,
-    ) -> Result<(), Error> {
-        let _ = (
-            url,
-            type_name,
-            save_operation,
-            absolute_original_contents_url,
-        );
-        match self.absent {}
+    pub fn secondary_system_fill(platform: Platform) -> NsColor {
+        platform.never()
     }
 
-    /// `AppKit.NSDocument.keepBackupFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keepBackupFile"))]
-    pub fn keep_backup_file(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSColor.tertiarySystemFill`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tertiarySystemFill"))]
+    pub fn tertiary_system_fill(platform: Platform) -> NsColor {
+        platform.never()
+    }
+
+    /// `AppKit.NSColor.quaternarySystemFill`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "quaternarySystemFill")
+    )]
+    pub fn quaternary_system_fill(platform: Platform) -> NsColor {
+        platform.never()
     }
 }

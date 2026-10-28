@@ -3,163 +3,163 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsLayoutManager {
-    /// `AppKit.NSLayoutManager.textContainerChangedTextView(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textContainerChangedTextView(_:)")
-    )]
-    pub fn text_container_changed_text_view(&self, container: &NsTextContainer) {
-        let _ = container;
-        match self.absent {}
+impl NsFontWidth {
+    /// `AppKit.NSFont.Width.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: f64) -> NsFontWidth {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.showsInvisibleCharacters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsInvisibleCharacters"))]
-    pub fn shows_invisible_characters(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSFont.Width.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: f64) -> NsFontWidth {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// Sets `AppKit.NSLayoutManager.showsInvisibleCharacters`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsInvisibleCharacters", set)
-    )]
-    pub fn set_shows_invisible_characters(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSFont.Width.compressed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "compressed"))]
+    pub fn compressed(platform: Platform) -> NsFontWidth {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.showsControlCharacters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsControlCharacters"))]
-    pub fn shows_control_characters(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSFont.Width.condensed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "condensed"))]
+    pub fn condensed(platform: Platform) -> NsFontWidth {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSLayoutManager.showsControlCharacters`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsControlCharacters", set)
-    )]
-    pub fn set_shows_control_characters(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSFont.Width.standard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "standard"))]
+    pub fn standard(platform: Platform) -> NsFontWidth {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.usesDefaultHyphenation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesDefaultHyphenation"))]
-    pub fn uses_default_hyphenation(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSFont.Width.expanded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "expanded"))]
+    pub fn expanded(platform: Platform) -> NsFontWidth {
+        platform.never()
     }
+}
 
-    /// Sets `AppKit.NSLayoutManager.usesDefaultHyphenation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "usesDefaultHyphenation", set)
-    )]
-    pub fn set_uses_default_hyphenation(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `AppKit.NSFormCell`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSFormCell", main_actor)
+)]
+pub struct NsFormCell {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `AppKit.NSLayoutManager.usesFontLeading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontLeading"))]
-    pub fn uses_font_leading(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLayoutManager.usesFontLeading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontLeading", set))]
-    pub fn set_uses_font_leading(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.allowsNonContiguousLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsNonContiguousLayout"))]
-    pub fn allows_non_contiguous_layout(&self) -> bool {
+impl Clone for NsFormCell {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl NsLayoutManager {
-    /// Sets `AppKit.NSLayoutManager.allowsNonContiguousLayout`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsNonContiguousLayout", set)
-    )]
-    pub fn set_allows_non_contiguous_layout(&self, value: bool) {
+impl NsFormCell {
+    /// The value as a `AppKit.NSActionCell`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_action_cell(&self) -> NsActionCell {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSCell`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_cell(&self) -> NsCell {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSFormCell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsFormCell> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsFormCell) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsFormCell {
+    /// `AppKit.NSFormCell.init(textCell:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
+    pub fn with_text_cell(main: MainThread, string: Option<&str>) -> NsFormCell {
+        let _ = string;
+        main.never()
+    }
+
+    /// `AppKit.NSFormCell.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsFormCell {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSFormCell.titleWidth(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "titleWidth(_:)"))]
+    pub fn title_width_cg_size(&self, size: CgSize) -> f64 {
+        let _ = size;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFormCell.titleWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleWidth"))]
+    pub fn title_width(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSFormCell.titleWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleWidth", set))]
+    pub fn set_title_width(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.hasNonContiguousLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasNonContiguousLayout"))]
-    pub fn has_non_contiguous_layout(&self) -> bool {
+    /// `AppKit.NSFormCell.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> String {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.limitsLayoutForSuspiciousContents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "limitsLayoutForSuspiciousContents")
-    )]
-    pub fn limits_layout_for_suspicious_contents(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLayoutManager.limitsLayoutForSuspiciousContents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "limitsLayoutForSuspiciousContents", set)
-    )]
-    pub fn set_limits_layout_for_suspicious_contents(&self, value: bool) {
+    /// Sets `AppKit.NSFormCell.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.backgroundLayoutEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundLayoutEnabled"))]
-    pub fn background_layout_enabled(&self) -> bool {
+    /// `AppKit.NSFormCell.titleFont`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleFont"))]
+    pub fn title_font(&self) -> NsFont {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSLayoutManager.backgroundLayoutEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "backgroundLayoutEnabled", set)
-    )]
-    pub fn set_background_layout_enabled(&self, value: bool) {
+    /// Sets `AppKit.NSFormCell.titleFont`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleFont", set))]
+    pub fn set_title_font(&self, value: &NsFont) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.defaultAttachmentScaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultAttachmentScaling"))]
-    pub fn default_attachment_scaling(&self) -> NsImageScaling {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLayoutManager.defaultAttachmentScaling`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "defaultAttachmentScaling", set)
-    )]
-    pub fn set_default_attachment_scaling(&self, value: NsImageScaling) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.typesetter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typesetter"))]
-    pub fn typesetter(&self) -> NsTypesetter {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLayoutManager.typesetter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typesetter", set))]
-    pub fn set_typesetter(&self, value: &NsTypesetter) {
-        let _ = value;
+    /// `AppKit.NSFormCell.isOpaque`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque"))]
+    pub fn is_opaque(&self) -> bool {
         match self.absent {}
     }
 }

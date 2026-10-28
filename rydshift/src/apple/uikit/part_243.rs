@@ -3,124 +3,148 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiResponder {
-    /// `UIKit.UIResponder.textInputMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInputMode"))]
-    pub fn text_input_mode(&self) -> Option<UiTextInputMode> {
+impl UiPopoverPresentationController {
+    /// `UIKit.UIPopoverPresentationController.permittedArrowDirections`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "permittedArrowDirections"))]
+    pub fn permitted_arrow_directions(&self) -> UiPopoverArrowDirection {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.textInputContextIdentifier`.
+    /// Sets `UIKit.UIPopoverPresentationController.permittedArrowDirections`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "textInputContextIdentifier")
+        rydshift_tool::apple(property = "permittedArrowDirections", set)
     )]
-    pub fn text_input_context_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.clearTextInputContextIdentifier(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "clearTextInputContextIdentifier(_:)")
-    )]
-    pub fn clear_text_input_context_identifier(main: MainThread, identifier: &str) {
-        let _ = identifier;
-        main.never()
-    }
-
-    /// `UIKit.UIResponder.reloadInputViews()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadInputViews()"))]
-    pub fn reload_input_views(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.userActivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity"))]
-    pub fn user_activity(&self) -> Option<NsUserActivity> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIResponder.userActivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity", set))]
-    pub fn set_user_activity(&self, value: Option<&NsUserActivity>) {
+    pub fn set_permitted_arrow_directions(&self, value: &UiPopoverArrowDirection) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.updateUserActivityState(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateUserActivityState(_:)"))]
-    pub fn update_user_activity_state(&self, activity: &NsUserActivity) {
-        let _ = activity;
+    /// `UIKit.UIPopoverPresentationController.sourceView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceView"))]
+    pub fn source_view(&self) -> Option<UiView> {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.restoreUserActivityState(_:)`.
+    /// Sets `UIKit.UIPopoverPresentationController.sourceView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceView", set))]
+    pub fn set_source_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPopoverPresentationController.sourceRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceRect"))]
+    pub fn source_rect(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPopoverPresentationController.sourceRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceRect", set))]
+    pub fn set_source_rect(&self, value: CgRect) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPopoverPresentationController.canOverlapSourceViewRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canOverlapSourceViewRect"))]
+    pub fn can_overlap_source_view_rect(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPopoverPresentationController.canOverlapSourceViewRect`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "restoreUserActivityState(_:)")
+        rydshift_tool::apple(property = "canOverlapSourceViewRect", set)
     )]
-    pub fn restore_user_activity_state(&self, activity: &NsUserActivity) {
-        let _ = activity;
+    pub fn set_can_overlap_source_view_rect(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.captureTextFromCamera(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "captureTextFromCamera(_:)"))]
-    pub fn capture_text_from_camera(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `UIKit.UIPopoverPresentationController.arrowDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrowDirection"))]
+    pub fn arrow_direction(&self) -> UiPopoverArrowDirection {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiResponder {
+    /// `UIKit.UIPopoverPresentationController.passthroughViews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passthroughViews"))]
+    pub fn passthrough_views(&self) -> Option<Vec<UiView>> {
+        match self.absent {}
+    }
+}
+
+impl UiPopoverPresentationController {
+    /// Sets `UIKit.UIPopoverPresentationController.passthroughViews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passthroughViews", set))]
+    pub fn set_passthrough_views(&self, value: Option<&[&UiView]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPopoverPresentationController.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPopoverPresentationController.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPopoverPresentationController.popoverLayoutMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "popoverLayoutMargins"))]
+    pub fn popover_layout_margins(&self) -> UiEdgeInsets {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPopoverPresentationController.popoverLayoutMargins`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "popoverLayoutMargins", set))]
+    pub fn set_popover_layout_margins(&self, value: &UiEdgeInsets) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPopoverPresentationController.adaptiveSheetPresentationController`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "adaptiveSheetPresentationController")
+    )]
+    pub fn adaptive_sheet_presentation_controller(&self) -> UiSheetPresentationController {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPopoverPresentationController.init(presentedViewController:presenting:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(presentedViewController:presenting:)")
+    )]
+    pub fn with_presented_view_controller_presenting(
+        main: MainThread,
+        presented_view_controller: &UiViewController,
+        presenting_view_controller: Option<&UiViewController>,
+    ) -> UiPopoverPresentationController {
+        let _ = (presented_view_controller, presenting_view_controller);
         main.never()
     }
 }
 
-/// `UIKit.UIReturnKeyType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIReturnKeyType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiReturnKeyType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
-    Default,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "go"))]
-    Go,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "google"))]
-    Google,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "join"))]
-    Join,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "next"))]
-    Next,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "route"))]
-    Route,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "search"))]
-    Search,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "send"))]
-    Send,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "yahoo"))]
-    Yahoo,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "done"))]
-    Done,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "emergencyCall"))]
-    EmergencyCall,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "continue"))]
-    Continue,
-}
-
-/// `UIKit.UIRotationGestureRecognizer`.
+/// `UIKit.UIPresentationController`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIRotationGestureRecognizer", main_actor)
+    rydshift_tool::apple(class = "UIKit.UIPresentationController", main_actor)
 )]
-pub struct UiRotationGestureRecognizer {
+pub struct UiPresentationController {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiRotationGestureRecognizer {
+impl Clone for UiPresentationController {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -128,64 +152,24 @@ impl Clone for UiRotationGestureRecognizer {
     }
 }
 
-impl UiRotationGestureRecognizer {
-    /// The value as a `UIKit.UIGestureRecognizer`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_gesture_recognizer(&self) -> UiGestureRecognizer {
-        match self.absent {}
-    }
-
+impl UiPresentationController {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIRotationGestureRecognizer`.
+    /// The value, where `object` is a `UIKit.UIPresentationController`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiRotationGestureRecognizer> {
+    pub fn downcast(object: &NsObject) -> Option<UiPresentationController> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiRotationGestureRecognizer) -> bool {
+    pub fn identical(&self, other: &UiPresentationController) -> bool {
         let _ = other;
         match self.absent {}
-    }
-}
-
-impl UiRotationGestureRecognizer {
-    /// `UIKit.UIRotationGestureRecognizer.rotation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rotation"))]
-    pub fn rotation(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIRotationGestureRecognizer.rotation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rotation", set))]
-    pub fn set_rotation(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIRotationGestureRecognizer.velocity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "velocity"))]
-    pub fn velocity(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIRotationGestureRecognizer.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiRotationGestureRecognizer {
-        main.never()
-    }
-
-    /// `UIKit.UIRotationGestureRecognizer.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiRotationGestureRecognizer> {
-        let _ = coder;
-        main.never()
     }
 }

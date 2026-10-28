@@ -3,251 +3,223 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWorkspace {
-    /// `AppKit.NSWorkspace.didDeactivateApplicationNotification`.
+impl NsTextField {
+    /// `AppKit.NSTextField.init(wrappingLabelWithString:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didDeactivateApplicationNotification")
+        rydshift_tool::apple(init = "init(wrappingLabelWithString:)")
     )]
-    pub fn did_deactivate_application_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    pub fn with_wrapping_label_with_string(main: MainThread, string_value: &str) -> NsTextField {
+        let _ = string_value;
+        main.never()
     }
 
-    /// `AppKit.NSWorkspace.localizedVolumeNameUserInfoKey`.
+    /// `AppKit.NSTextField.init(labelWithAttributedString:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "localizedVolumeNameUserInfoKey")
+        rydshift_tool::apple(init = "init(labelWithAttributedString:)")
     )]
-    pub fn localized_volume_name_user_info_key(platform: Platform) -> String {
-        platform.never()
+    pub fn with_label_with_attributed_string(
+        main: MainThread,
+        attributed_string_value: &NsAttributedString,
+    ) -> NsTextField {
+        let _ = attributed_string_value;
+        main.never()
     }
 
-    /// `AppKit.NSWorkspace.volumeURLUserInfoKey`.
+    /// `AppKit.NSTextField.init(string:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
+    pub fn with_string(main: MainThread, string_value: &str) -> NsTextField {
+        let _ = string_value;
+        main.never()
+    }
+
+    /// `AppKit.NSTextField.allowsEditingTextAttributes`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "volumeURLUserInfoKey")
+        rydshift_tool::apple(property = "allowsEditingTextAttributes")
     )]
-    pub fn volume_url_user_info_key(platform: Platform) -> String {
-        platform.never()
+    pub fn allows_editing_text_attributes(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.oldLocalizedVolumeNameUserInfoKey`.
+    /// Sets `AppKit.NSTextField.allowsEditingTextAttributes`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "oldLocalizedVolumeNameUserInfoKey")
+        rydshift_tool::apple(property = "allowsEditingTextAttributes", set)
     )]
-    pub fn old_localized_volume_name_user_info_key(platform: Platform) -> String {
-        platform.never()
+    pub fn set_allows_editing_text_attributes(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.oldVolumeURLUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "oldVolumeURLUserInfoKey")
-    )]
-    pub fn old_volume_url_user_info_key(platform: Platform) -> String {
-        platform.never()
+    /// `AppKit.NSTextField.importsGraphics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "importsGraphics"))]
+    pub fn imports_graphics(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.didMountNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didMountNotification")
-    )]
-    pub fn did_mount_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// Sets `AppKit.NSTextField.importsGraphics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "importsGraphics", set))]
+    pub fn set_imports_graphics(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.didUnmountNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didUnmountNotification")
-    )]
-    pub fn did_unmount_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// `AppKit.NSTextField.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsTextField {
+        let _ = frame_rect;
+        main.never()
     }
 
-    /// `AppKit.NSWorkspace.willUnmountNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willUnmountNotification")
-    )]
-    pub fn will_unmount_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// `AppKit.NSTextField.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTextField> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `AppKit.NSWorkspace.didRenameVolumeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didRenameVolumeNotification")
-    )]
-    pub fn did_rename_volume_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.willPowerOffNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willPowerOffNotification")
-    )]
-    pub fn will_power_off_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-}
-
-impl NsWorkspace {
-    /// `AppKit.NSWorkspace.willSleepNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willSleepNotification")
-    )]
-    pub fn will_sleep_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.didWakeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didWakeNotification")
-    )]
-    pub fn did_wake_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.screensDidSleepNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "screensDidSleepNotification")
-    )]
-    pub fn screens_did_sleep_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.screensDidWakeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "screensDidWakeNotification")
-    )]
-    pub fn screens_did_wake_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.sessionDidBecomeActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "sessionDidBecomeActiveNotification")
-    )]
-    pub fn session_did_become_active_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.sessionDidResignActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "sessionDidResignActiveNotification")
-    )]
-    pub fn session_did_resign_active_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.didChangeFileLabelsNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeFileLabelsNotification")
-    )]
-    pub fn did_change_file_labels_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.activeSpaceDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "activeSpaceDidChangeNotification")
-    )]
-    pub fn active_space_did_change_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.init()`.
+    /// `AppKit.NSTextField.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsWorkspace {
-        platform.never()
+    pub fn new(main: MainThread) -> NsTextField {
+        main.never()
     }
 }
 
-/// `AppKit.NSWorkspace.Authorization`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSWorkspace.Authorization")
-)]
-pub struct NsWorkspaceAuthorization {
-    pub(crate) absent: Absent,
-}
+impl NsTextField {
+    /// `AppKit.NSTextField.accessibilityString(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
+    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
+        let _ = range;
+        match self.absent {}
+    }
 
-impl Clone for NsWorkspaceAuthorization {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSTextField.accessibilityLine(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLine(for:)"))]
+    pub fn accessibility_line(&self, index: isize) -> isize {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.accessibilityRange(forLine:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
+    )]
+    pub fn accessibility_range(&self, line_number: isize) -> NsRange {
+        let _ = line_number;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.accessibilityFrame(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
+    pub fn accessibility_frame(&self, range: NsRange) -> CgRect {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.accessibilityValue()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityValue()"))]
+    pub fn accessibility_value(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.accessibilityAttributedString(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
+    )]
+    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.accessibilityVisibleCharacterRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityVisibleCharacterRange()")
+    )]
+    pub fn accessibility_visible_character_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextField.contentType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentType"))]
+    pub fn content_type(&self) -> Option<NsTextContentType> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextField.contentType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentType", set))]
+    pub fn set_content_type(&self, value: Option<&NsTextContentType>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsWorkspaceAuthorization {
+/// `AppKit.NSTextField.BezelStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "AppKit.NSTextField.BezelStyle")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsTextFieldBezelStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "squareBezel"))]
+    SquareBezel,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "roundedBezel"))]
+    RoundedBezel,
+}
+
+/// `AppKit.NSTextFieldCell`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSTextFieldCell", main_actor)
+)]
+pub struct NsTextFieldCell {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsTextFieldCell {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsTextFieldCell {
+    /// The value as a `AppKit.NSActionCell`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_action_cell(&self) -> NsActionCell {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSCell`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_cell(&self) -> NsCell {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSWorkspace.Authorization`.
+    /// The value, where `object` is a `AppKit.NSTextFieldCell`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsWorkspaceAuthorization> {
+    pub fn downcast(object: &NsObject) -> Option<NsTextFieldCell> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsWorkspaceAuthorization) -> bool {
+    pub fn identical(&self, other: &NsTextFieldCell) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsWorkspaceAuthorization {
-    /// `AppKit.NSWorkspace.Authorization.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsWorkspaceAuthorization {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSWorkspace.AuthorizationType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSWorkspace.AuthorizationType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsWorkspaceAuthorizationType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "createSymbolicLink"))]
-    CreateSymbolicLink,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "setAttributes"))]
-    SetAttributes,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "replaceFile"))]
-    ReplaceFile,
-}
-
-/// `AppKit.NSWorkspace.DesktopImageOptionKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSWorkspace.DesktopImageOptionKey")
-)]
-pub struct NsWorkspaceDesktopImageOptionKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsWorkspaceDesktopImageOptionKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

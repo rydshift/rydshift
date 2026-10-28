@@ -3,222 +3,221 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMatrix {
-    /// `AppKit.NSMatrix.init(frame:)`.
+impl NsGridView {
+    /// `AppKit.NSGridView.init(frame:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsMatrix {
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsGridView {
         let _ = frame_rect;
         main.never()
     }
 
-    /// `AppKit.NSMatrix.init(frame:mode:prototype:numberOfRows:numberOfColumns:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(frame:mode:prototype:numberOfRows:numberOfColumns:)")
-    )]
-    pub fn with_frame_mode_prototype_number_of_rows_number_of_columns(
-        main: MainThread,
-        frame_rect: CgRect,
-        mode: NsMatrixMode,
-        cell: &NsCell,
-        rows_high: isize,
-        cols_wide: isize,
-    ) -> NsMatrix {
-        let _ = (frame_rect, mode, cell, rows_high, cols_wide);
+    /// `AppKit.NSGridView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsGridView> {
+        let _ = coder;
         main.never()
     }
 
-    /// `AppKit.NSMatrix.prototype`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prototype"))]
-    pub fn prototype(&self) -> Option<NsCell> {
+    /// `AppKit.NSGridView.init(numberOfColumns:rows:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(numberOfColumns:rows:)"))]
+    pub fn with_number_of_columns_rows(
+        main: MainThread,
+        column_count: isize,
+        row_count: isize,
+    ) -> NsGridView {
+        let _ = (column_count, row_count);
+        main.never()
+    }
+
+    /// `AppKit.NSGridView.init(views:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(views:)"))]
+    pub fn with_views(main: MainThread, rows: &[&[&NsView]]) -> NsGridView {
+        let _ = rows;
+        main.never()
+    }
+
+    /// `AppKit.NSGridView.numberOfRows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfRows"))]
+    pub fn number_of_rows(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMatrix.prototype`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prototype", set))]
-    pub fn set_prototype(&self, value: Option<&NsCell>) {
-        let _ = value;
+    /// `AppKit.NSGridView.numberOfColumns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfColumns"))]
+    pub fn number_of_columns(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.makeCell(atRow:column:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeCell(atRow:column:)"))]
-    pub fn make_cell(&self, row: isize, col: isize) -> NsCell {
-        let _ = (row, col);
+    /// `AppKit.NSGridView.row(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "row(at:)"))]
+    pub fn row(&self, index: isize) -> NsGridRow {
+        let _ = index;
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.mode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mode"))]
-    pub fn mode(&self) -> NsMatrixMode {
+    /// `AppKit.NSGridView.index(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
+    pub fn index_of_ns_grid_row(&self, row: &NsGridRow) -> isize {
+        let _ = row;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMatrix.mode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mode", set))]
-    pub fn set_mode(&self, value: NsMatrixMode) {
-        let _ = value;
+    /// `AppKit.NSGridView.column(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "column(at:)"))]
+    pub fn column(&self, index: isize) -> NsGridColumn {
+        let _ = index;
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.allowsEmptySelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsEmptySelection"))]
-    pub fn allows_empty_selection(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMatrix.allowsEmptySelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsEmptySelection", set))]
-    pub fn set_allows_empty_selection(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.cells`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cells"))]
-    pub fn cells(&self) -> Vec<NsCell> {
+    /// `AppKit.NSGridView.index(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
+    pub fn index_of_ns_grid_column(&self, column: &NsGridColumn) -> isize {
+        let _ = column;
         match self.absent {}
     }
 }
 
-impl NsMatrix {
-    /// `AppKit.NSMatrix.selectedCells`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedCells"))]
-    pub fn selected_cells(&self) -> Vec<NsCell> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.selectedRow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRow"))]
-    pub fn selected_row(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.selectedColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedColumn"))]
-    pub fn selected_column(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.isSelectionByRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectionByRect"))]
-    pub fn is_selection_by_rect(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMatrix.isSelectionByRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectionByRect", set))]
-    pub fn set_is_selection_by_rect(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.setSelectionFrom(_:to:anchor:highlight:)`.
+impl NsGridView {
+    /// `AppKit.NSGridView.cell(atColumnIndex:rowIndex:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setSelectionFrom(_:to:anchor:highlight:)")
+        rydshift_tool::apple(method = "cell(atColumnIndex:rowIndex:)")
     )]
-    pub fn set_selection_from(
+    pub fn cell_at_column_index_row_index(
         &self,
-        start_pos: isize,
-        end_pos: isize,
-        anchor_pos: isize,
-        lit: bool,
-    ) {
-        let _ = (start_pos, end_pos, anchor_pos, lit);
+        column_index: isize,
+        row_index: isize,
+    ) -> NsGridCell {
+        let _ = (column_index, row_index);
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.deselectSelectedCell()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectSelectedCell()"))]
-    pub fn deselect_selected_cell(&self) {
+    /// `AppKit.NSGridView.cell(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cell(for:)"))]
+    pub fn cell_for(&self, view: &NsView) -> Option<NsGridCell> {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.deselectAllCells()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectAllCells()"))]
-    pub fn deselect_all_cells(&self) {
+    /// `AppKit.NSGridView.addRow(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRow(with:)"))]
+    pub fn add_row(&self, views: &[&NsView]) -> NsGridRow {
+        let _ = views;
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.selectCell(atRow:column:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectCell(atRow:column:)"))]
-    pub fn select_cell_at_row_column(&self, row: isize, col: isize) {
-        let _ = (row, col);
+    /// `AppKit.NSGridView.insertRow(at:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertRow(at:with:)"))]
+    pub fn insert_row(&self, index: isize, views: &[&NsView]) -> NsGridRow {
+        let _ = (index, views);
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.selectAll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
-    pub fn select_all(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSGridView.moveRow(at:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveRow(at:to:)"))]
+    pub fn move_row(&self, from_index: isize, to_index: isize) {
+        let _ = (from_index, to_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGridView.removeRow(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeRow(at:)"))]
+    pub fn remove_row(&self, index: isize) {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGridView.addColumn(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addColumn(with:)"))]
+    pub fn add_column(&self, views: &[&NsView]) -> NsGridColumn {
+        let _ = views;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGridView.insertColumn(at:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertColumn(at:with:)"))]
+    pub fn insert_column(&self, index: isize, views: &[&NsView]) -> NsGridColumn {
+        let _ = (index, views);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGridView.moveColumn(at:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveColumn(at:to:)"))]
+    pub fn move_column(&self, from_index: isize, to_index: isize) {
+        let _ = (from_index, to_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGridView.removeColumn(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeColumn(at:)"))]
+    pub fn remove_column(&self, index: isize) {
+        let _ = index;
         match self.absent {}
     }
 }
 
-impl NsMatrix {
-    /// `AppKit.NSMatrix.selectCell(withTag:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectCell(withTag:)"))]
-    pub fn select_cell_with_tag(&self, tag: isize) -> bool {
-        let _ = tag;
+impl NsGridView {
+    /// `AppKit.NSGridView.xPlacement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "xPlacement"))]
+    pub fn x_placement(&self) -> NsGridCellPlacement {
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.cellSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellSize"))]
-    pub fn cell_size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMatrix.cellSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellSize", set))]
-    pub fn set_cell_size(&self, value: CgSize) {
+    /// Sets `AppKit.NSGridView.xPlacement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "xPlacement", set))]
+    pub fn set_x_placement(&self, value: NsGridCellPlacement) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.intercellSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intercellSpacing"))]
-    pub fn intercell_spacing(&self) -> CgSize {
+    /// `AppKit.NSGridView.yPlacement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "yPlacement"))]
+    pub fn y_placement(&self) -> NsGridCellPlacement {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMatrix.intercellSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intercellSpacing", set))]
-    pub fn set_intercell_spacing(&self, value: CgSize) {
+    /// Sets `AppKit.NSGridView.yPlacement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "yPlacement", set))]
+    pub fn set_y_placement(&self, value: NsGridCellPlacement) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.setScrollable(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setScrollable(_:)"))]
-    pub fn set_scrollable(&self, flag: bool) {
-        let _ = flag;
+    /// `AppKit.NSGridView.rowAlignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowAlignment"))]
+    pub fn row_alignment(&self) -> NsGridRowAlignment {
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
-    pub fn background_color(&self) -> NsColor {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMatrix.backgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
-    pub fn set_background_color(&self, value: &NsColor) {
+    /// Sets `AppKit.NSGridView.rowAlignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowAlignment", set))]
+    pub fn set_row_alignment(&self, value: NsGridRowAlignment) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.cellBackgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellBackgroundColor"))]
-    pub fn cell_background_color(&self) -> Option<NsColor> {
+    /// `AppKit.NSGridView.rowSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowSpacing"))]
+    pub fn row_spacing(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMatrix.cellBackgroundColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellBackgroundColor", set))]
-    pub fn set_cell_background_color(&self, value: Option<&NsColor>) {
+    /// Sets `AppKit.NSGridView.rowSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowSpacing", set))]
+    pub fn set_row_spacing(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGridView.columnSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "columnSpacing"))]
+    pub fn column_spacing(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSGridView.columnSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "columnSpacing", set))]
+    pub fn set_column_spacing(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }

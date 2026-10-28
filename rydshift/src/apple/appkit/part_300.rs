@@ -3,205 +3,181 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTabViewController {
-    /// `AppKit.NSTabViewController.selectedTabViewItemIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedTabViewItemIndex"))]
-    pub fn selected_tab_view_item_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTabViewController.selectedTabViewItemIndex`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "selectedTabViewItemIndex", set)
-    )]
-    pub fn set_selected_tab_view_item_index(&self, value: isize) {
+impl NsProgressIndicator {
+    /// Sets `AppKit.NSProgressIndicator.observedProgress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "observedProgress", set))]
+    pub fn set_observed_progress(&self, value: Option<&Progress>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewController.addTabViewItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTabViewItem(_:)"))]
-    pub fn add_tab_view_item(&self, tab_view_item: &NsTabViewItem) {
-        let _ = tab_view_item;
+    /// `AppKit.NSProgressIndicator.usesThreadedAnimation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesThreadedAnimation"))]
+    pub fn uses_threaded_animation(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewController.insertTabViewItem(_:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertTabViewItem(_:at:)"))]
-    pub fn insert_tab_view_item(&self, tab_view_item: &NsTabViewItem, index: isize) {
-        let _ = (tab_view_item, index);
+    /// Sets `AppKit.NSProgressIndicator.usesThreadedAnimation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "usesThreadedAnimation", set)
+    )]
+    pub fn set_uses_threaded_animation(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewController.removeTabViewItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeTabViewItem(_:)"))]
-    pub fn remove_tab_view_item(&self, tab_view_item: &NsTabViewItem) {
-        let _ = tab_view_item;
+    /// `AppKit.NSProgressIndicator.startAnimation(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startAnimation(_:)"))]
+    pub fn start_animation(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewController.tabViewItem(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabViewItem(for:)"))]
-    pub fn tab_view_item(&self, view_controller: &NsViewController) -> Option<NsTabViewItem> {
-        let _ = view_controller;
+    /// `AppKit.NSProgressIndicator.stopAnimation(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopAnimation(_:)"))]
+    pub fn stop_animation(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewController.viewDidLoad()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidLoad()"))]
-    pub fn view_did_load(&self) {
+    /// `AppKit.NSProgressIndicator.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
+    pub fn style(&self) -> NsProgressIndicatorStyle {
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewController.tabView(_:willSelect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabView(_:willSelect:)"))]
-    pub fn tab_view_will_select(
-        &self,
-        tab_view: &NsTabView,
-        tab_view_item: Option<&NsTabViewItem>,
-    ) {
-        let _ = (tab_view, tab_view_item);
+    /// Sets `AppKit.NSProgressIndicator.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
+    pub fn set_style(&self, value: NsProgressIndicatorStyle) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewController.tabView(_:didSelect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabView(_:didSelect:)"))]
-    pub fn tab_view_did_select(&self, tab_view: &NsTabView, tab_view_item: Option<&NsTabViewItem>) {
-        let _ = (tab_view, tab_view_item);
+    /// `AppKit.NSProgressIndicator.sizeToFit()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
+    pub fn size_to_fit(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSTabViewController.tabView(_:shouldSelect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabView(_:shouldSelect:)"))]
-    pub fn tab_view_should_select(
-        &self,
-        tab_view: &NsTabView,
-        tab_view_item: Option<&NsTabViewItem>,
-    ) -> bool {
-        let _ = (tab_view, tab_view_item);
+    /// `AppKit.NSProgressIndicator.isDisplayedWhenStopped`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDisplayedWhenStopped"))]
+    pub fn is_displayed_when_stopped(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSProgressIndicator.isDisplayedWhenStopped`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isDisplayedWhenStopped", set)
+    )]
+    pub fn set_is_displayed_when_stopped(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsTabViewController {
-    /// `AppKit.NSTabViewController.toolbar(_:itemForItemIdentifier:willBeInsertedIntoToolbar:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "toolbar(_:itemForItemIdentifier:willBeInsertedIntoToolbar:)"
-        )
-    )]
-    pub fn toolbar(
-        &self,
-        toolbar: &NsToolbar,
-        item_identifier: &NsToolbarItemIdentifier,
-        flag: bool,
-    ) -> Option<NsToolbarItem> {
-        let _ = (toolbar, item_identifier, flag);
-        match self.absent {}
+impl NsProgressIndicator {
+    /// `AppKit.NSProgressIndicator.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsProgressIndicator {
+        let _ = frame_rect;
+        main.never()
     }
 
-    /// `AppKit.NSTabViewController.toolbarDefaultItemIdentifiers(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toolbarDefaultItemIdentifiers(_:)")
-    )]
-    pub fn toolbar_default_item_identifiers(
-        &self,
-        toolbar: &NsToolbar,
-    ) -> Vec<NsToolbarItemIdentifier> {
-        let _ = toolbar;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabViewController.toolbarAllowedItemIdentifiers(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toolbarAllowedItemIdentifiers(_:)")
-    )]
-    pub fn toolbar_allowed_item_identifiers(
-        &self,
-        toolbar: &NsToolbar,
-    ) -> Vec<NsToolbarItemIdentifier> {
-        let _ = toolbar;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabViewController.toolbarSelectableItemIdentifiers(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toolbarSelectableItemIdentifiers(_:)")
-    )]
-    pub fn toolbar_selectable_item_identifiers(
-        &self,
-        toolbar: &NsToolbar,
-    ) -> Vec<NsToolbarItemIdentifier> {
-        let _ = toolbar;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTabViewController.init(coder:)`.
+    /// `AppKit.NSProgressIndicator.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTabViewController> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsProgressIndicator> {
         let _ = coder;
         main.never()
     }
 
-    /// `AppKit.NSTabViewController.init()`.
+    /// `AppKit.NSProgressIndicator.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTabViewController {
+    pub fn new(main: MainThread) -> NsProgressIndicator {
         main.never()
     }
-}
 
-/// `AppKit.NSTabViewController.TabStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "AppKit.NSTabViewController.TabStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum NsTabViewControllerTabStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "segmentedControlOnTop"))]
-    SegmentedControlOnTop,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "segmentedControlOnBottom"))]
-    SegmentedControlOnBottom,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "toolbar"))]
-    Toolbar,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unspecified"))]
-    Unspecified,
-}
-
-/// `AppKit.NSTabViewItem`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTabViewItem"))]
-pub struct NsTabViewItem {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTabViewItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSProgressIndicator.accessibilityValue()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityValue()"))]
+    pub fn accessibility_value(&self) -> Option<NsNumber> {
         match self.absent {}
     }
 }
 
-impl NsTabViewItem {
+/// `AppKit.NSProgressIndicator.Style`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "AppKit.NSProgressIndicator.Style")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsProgressIndicatorStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bar"))]
+    Bar,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "spinning"))]
+    Spinning,
+}
+
+/// `AppKit.NSRectAlignment`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSRectAlignment"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsRectAlignment {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "top"))]
+    Top,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "topLeading"))]
+    TopLeading,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leading"))]
+    Leading,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottomLeading"))]
+    BottomLeading,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottom"))]
+    Bottom,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottomTrailing"))]
+    BottomTrailing,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "trailing"))]
+    Trailing,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "topTrailing"))]
+    TopTrailing,
+}
+
+/// `AppKit.NSResponder`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSResponder", main_actor)
+)]
+pub struct NsResponder {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsResponder {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsResponder {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSTabViewItem`.
+    /// The value, where `object` is a `AppKit.NSResponder`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTabViewItem> {
+    pub fn downcast(object: &NsObject) -> Option<NsResponder> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTabViewItem) -> bool {
+    pub fn identical(&self, other: &NsResponder) -> bool {
         let _ = other;
         match self.absent {}
     }

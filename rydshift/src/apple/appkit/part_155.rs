@@ -3,201 +3,222 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsGradient {
-    /// `AppKit.NSGradient.init(starting:ending:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(starting:ending:)"))]
-    pub fn with_starting_ending(
-        platform: Platform,
-        starting_color: &NsColor,
-        ending_color: &NsColor,
-    ) -> Option<NsGradient> {
-        let _ = (starting_color, ending_color);
-        platform.never()
+impl NsDocumentController {
+    /// `AppKit.NSDocumentController.autosavingDelay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavingDelay"))]
+    pub fn autosaving_delay(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `AppKit.NSGradient.init(colors:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(colors:)"))]
-    pub fn with_colors(platform: Platform, color_array: &[&NsColor]) -> Option<NsGradient> {
-        let _ = color_array;
-        platform.never()
+    /// Sets `AppKit.NSDocumentController.autosavingDelay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavingDelay", set))]
+    pub fn set_autosaving_delay(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSGradient.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsGradient> {
+    /// `AppKit.NSDocumentController.saveAllDocuments(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "saveAllDocuments(_:)"))]
+    pub fn save_all_documents(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.hasEditedDocuments`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasEditedDocuments"))]
+    pub fn has_edited_documents(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.duplicateDocument(withContentsOf:copying:displayName:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "duplicateDocument(withContentsOf:copying:displayName:)",
+            throws
+        )
+    )]
+    pub fn duplicate_document(
+        &self,
+        url: &Url,
+        duplicate_by_copying: bool,
+        display_name_or_nil: Option<&str>,
+    ) -> Result<NsDocument, Error> {
+        let _ = (url, duplicate_by_copying, display_name_or_nil);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.allowsAutomaticShareMenu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsAutomaticShareMenu"))]
+    pub fn allows_automatic_share_menu(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.standardShareMenuItem()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "standardShareMenuItem()"))]
+    pub fn standard_share_menu_item(&self) -> NsMenuItem {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.maximumRecentDocumentCount`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "maximumRecentDocumentCount")
+    )]
+    pub fn maximum_recent_document_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.clearRecentDocuments(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clearRecentDocuments(_:)"))]
+    pub fn clear_recent_documents(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.noteNewRecentDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteNewRecentDocument(_:)"))]
+    pub fn note_new_recent_document(&self, document: &NsDocument) {
+        let _ = document;
+        match self.absent {}
+    }
+}
+
+impl NsDocumentController {
+    /// `AppKit.NSDocumentController.noteNewRecentDocumentURL(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "noteNewRecentDocumentURL(_:)")
+    )]
+    pub fn note_new_recent_document_url(&self, url: &Url) {
+        let _ = url;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.recentDocumentURLs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "recentDocumentURLs"))]
+    pub fn recent_document_ur_ls(&self) -> Vec<Url> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.defaultType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultType"))]
+    pub fn default_type(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.typeForContents(of:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "typeForContents(of:)", throws)
+    )]
+    pub fn type_for_contents(&self, url: &Url) -> Result<String, Error> {
+        let _ = url;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.documentClassNames`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentClassNames"))]
+    pub fn document_class_names(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.displayName(forType:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayName(forType:)"))]
+    pub fn display_name(&self, type_name: &str) -> Option<String> {
+        let _ = type_name;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.validateMenuItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateMenuItem(_:)"))]
+    pub fn validate_menu_item(&self, menu_item: &NsMenuItem) -> bool {
+        let _ = menu_item;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSGradient.draw(from:to:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(from:to:options:)"))]
-    pub fn draw_from_to_options(
-        &self,
-        starting_point: CgPoint,
-        ending_point: CgPoint,
-        options: &NsGradientDrawingOptions,
-    ) {
-        let _ = (starting_point, ending_point, options);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGradient.draw(in:angle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(in:angle:)"))]
-    pub fn draw_in_angle_cg_rect(&self, rect: CgRect, angle: f64) {
-        let _ = (rect, angle);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGradient.draw(in:angle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(in:angle:)"))]
-    pub fn draw_in_angle_ns_bezier_path(&self, path: &NsBezierPath, angle: f64) {
-        let _ = (path, angle);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGradient.draw(fromCenter:radius:toCenter:radius:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draw(fromCenter:radius:toCenter:radius:options:)")
-    )]
-    pub fn draw_from_center_radius_to_center_radius_options(
-        &self,
-        start_center: CgPoint,
-        start_radius: f64,
-        end_center: CgPoint,
-        end_radius: f64,
-        options: &NsGradientDrawingOptions,
-    ) {
-        let _ = (start_center, start_radius, end_center, end_radius, options);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGradient.draw(in:relativeCenterPosition:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draw(in:relativeCenterPosition:)")
-    )]
-    pub fn draw_in_relative_center_position_cg_rect(
-        &self,
-        rect: CgRect,
-        relative_center_position: CgPoint,
-    ) {
-        let _ = (rect, relative_center_position);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGradient.draw(in:relativeCenterPosition:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "draw(in:relativeCenterPosition:)")
-    )]
-    pub fn draw_in_relative_center_position_ns_bezier_path(
-        &self,
-        path: &NsBezierPath,
-        relative_center_position: CgPoint,
-    ) {
-        let _ = (path, relative_center_position);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGradient.colorSpace`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorSpace"))]
-    pub fn color_space(&self) -> NsColorSpace {
         match self.absent {}
     }
 }
 
-impl NsGradient {
-    /// `AppKit.NSGradient.numberOfColorStops`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfColorStops"))]
-    pub fn number_of_color_stops(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGradient.interpolatedColor(atLocation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "interpolatedColor(atLocation:)")
-    )]
-    pub fn interpolated_color(&self, location: f64) -> NsColor {
-        let _ = location;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGradient.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsGradient {
-        platform.never()
-    }
-}
-
-/// `AppKit.NSGradient.DrawingOptions`.
+/// `AppKit.NSDocument.SaveOperationType`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSGradient.DrawingOptions")
+    rydshift_tool::apple(cases = "AppKit.NSDocument.SaveOperationType")
 )]
-pub struct NsGradientDrawingOptions {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsDocumentSaveOperationType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "saveOperation"))]
+    SaveOperation,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "saveAsOperation"))]
+    SaveAsOperation,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "saveToOperation"))]
+    SaveToOperation,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "autosaveInPlaceOperation"))]
+    AutosaveInPlaceOperation,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "autosaveElsewhereOperation"))]
+    AutosaveElsewhereOperation,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "autosaveAsOperation"))]
+    AutosaveAsOperation,
+}
+
+/// `AppKit.NSDragOperation`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSDragOperation"))]
+pub struct NsDragOperation {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsGradientDrawingOptions {
+impl Clone for NsDragOperation {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsGradientDrawingOptions {
-    /// `AppKit.NSGradient.DrawingOptions.drawsBeforeStartingLocation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "drawsBeforeStartingLocation")
-    )]
-    pub fn draws_before_starting_location(platform: Platform) -> NsGradientDrawingOptions {
+impl NsDragOperation {
+    /// `AppKit.NSDragOperation.copy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "copy"))]
+    pub fn copy(platform: Platform) -> NsDragOperation {
         platform.never()
     }
 
-    /// `AppKit.NSGradient.DrawingOptions.drawsAfterEndingLocation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "drawsAfterEndingLocation")
-    )]
-    pub fn draws_after_ending_location(platform: Platform) -> NsGradientDrawingOptions {
+    /// `AppKit.NSDragOperation.link`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "link"))]
+    pub fn link(platform: Platform) -> NsDragOperation {
         platform.never()
     }
-}
 
-/// `AppKit.NSGraphicsContext`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSGraphicsContext"))]
-pub struct NsGraphicsContext {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsGraphicsContext {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsGraphicsContext {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `AppKit.NSDragOperation.generic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "generic"))]
+    pub fn generic(platform: Platform) -> NsDragOperation {
+        platform.never()
     }
 
-    /// The value, where `object` is a `AppKit.NSGraphicsContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsGraphicsContext> {
-        let _ = object;
-        None
+    /// `AppKit.NSDragOperation.private`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "private"))]
+    pub fn private(platform: Platform) -> NsDragOperation {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsGraphicsContext) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `AppKit.NSDragOperation.move`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "move"))]
+    pub fn move_(platform: Platform) -> NsDragOperation {
+        platform.never()
+    }
+
+    /// `AppKit.NSDragOperation.delete`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "delete"))]
+    pub fn delete(platform: Platform) -> NsDragOperation {
+        platform.never()
+    }
+
+    /// `AppKit.NSDragOperation.every`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "every"))]
+    pub fn every(platform: Platform) -> NsDragOperation {
+        platform.never()
     }
 }

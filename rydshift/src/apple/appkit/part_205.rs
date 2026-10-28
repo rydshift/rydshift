@@ -3,145 +3,171 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsObjectController {
-    /// `AppKit.NSObjectController.init(content:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(content:)"))]
-    pub fn with_content(platform: Platform, content: Option<&NsObject>) -> NsObjectController {
-        let _ = content;
+impl NsImageSymbolConfiguration {
+    /// `AppKit.NSImage.SymbolConfiguration.init(pointSize:weight:scale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pointSize:weight:scale:)"))]
+    pub fn with_point_size_weight_scale(
+        platform: Platform,
+        point_size: f64,
+        weight: &NsFontWeight,
+        scale: NsImageSymbolScale,
+    ) -> NsImageSymbolConfiguration {
+        let _ = (point_size, weight, scale);
         platform.never()
     }
 
-    /// `AppKit.NSObjectController.init(coder:)`.
+    /// `AppKit.NSImage.SymbolConfiguration.init(pointSize:weight:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pointSize:weight:)"))]
+    pub fn with_point_size_weight(
+        platform: Platform,
+        point_size: f64,
+        weight: &NsFontWeight,
+    ) -> NsImageSymbolConfiguration {
+        let _ = (point_size, weight);
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.SymbolConfiguration.init(textStyle:scale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textStyle:scale:)"))]
+    pub fn with_text_style_scale(
+        platform: Platform,
+        style: &NsFontTextStyle,
+        scale: NsImageSymbolScale,
+    ) -> NsImageSymbolConfiguration {
+        let _ = (style, scale);
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.SymbolConfiguration.init(textStyle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textStyle:)"))]
+    pub fn with_text_style(
+        platform: Platform,
+        style: &NsFontTextStyle,
+    ) -> NsImageSymbolConfiguration {
+        let _ = style;
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.SymbolConfiguration.init(scale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(scale:)"))]
+    pub fn with_scale(platform: Platform, scale: NsImageSymbolScale) -> NsImageSymbolConfiguration {
+        let _ = scale;
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.SymbolConfiguration.preferringMonochrome()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "preferringMonochrome()")
+    )]
+    pub fn preferring_monochrome(platform: Platform) -> NsImageSymbolConfiguration {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.SymbolConfiguration.preferringHierarchical()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "preferringHierarchical()")
+    )]
+    pub fn preferring_hierarchical(platform: Platform) -> NsImageSymbolConfiguration {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.SymbolConfiguration.init(hierarchicalColor:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(hierarchicalColor:)"))]
+    pub fn with_hierarchical_color(
+        platform: Platform,
+        hierarchical_color: &NsColor,
+    ) -> NsImageSymbolConfiguration {
+        let _ = hierarchical_color;
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.SymbolConfiguration.init(paletteColors:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(paletteColors:)"))]
+    pub fn with_palette_colors(
+        platform: Platform,
+        palette_colors: &[&NsColor],
+    ) -> NsImageSymbolConfiguration {
+        let _ = palette_colors;
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.SymbolConfiguration.preferringMulticolor()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "preferringMulticolor()")
+    )]
+    pub fn preferring_multicolor(platform: Platform) -> NsImageSymbolConfiguration {
+        platform.never()
+    }
+}
+
+impl NsImageSymbolConfiguration {
+    /// `AppKit.NSImage.SymbolConfiguration.applying(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "applying(_:)"))]
+    pub fn applying(
+        &self,
+        configuration: &NsImageSymbolConfiguration,
+    ) -> NsImageSymbolConfiguration {
+        let _ = configuration;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.SymbolConfiguration.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsObjectController> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsImageSymbolConfiguration> {
         let _ = coder;
         platform.never()
     }
 
-    /// `AppKit.NSObjectController.automaticallyPreparesContent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyPreparesContent")
-    )]
-    pub fn automatically_prepares_content(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSObjectController.automaticallyPreparesContent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyPreparesContent", set)
-    )]
-    pub fn set_automatically_prepares_content(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSObjectController.prepareContent()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepareContent()"))]
-    pub fn prepare_content(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSObjectController.addObject(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addObject(_:)"))]
-    pub fn add_object(&self, object: &NsObject) {
-        let _ = object;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSObjectController.removeObject(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeObject(_:)"))]
-    pub fn remove_object(&self, object: &NsObject) {
-        let _ = object;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSObjectController.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
-    pub fn is_editable(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSObjectController.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
-    pub fn set_is_editable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSObjectController.canAdd`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canAdd"))]
-    pub fn can_add(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl NsObjectController {
-    /// `AppKit.NSObjectController.canRemove`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canRemove"))]
-    pub fn can_remove(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSObjectController.entityName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "entityName"))]
-    pub fn entity_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSObjectController.entityName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "entityName", set))]
-    pub fn set_entity_name(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSObjectController.fetchPredicate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fetchPredicate"))]
-    pub fn fetch_predicate(&self) -> Option<NsPredicate> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSObjectController.fetchPredicate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fetchPredicate", set))]
-    pub fn set_fetch_predicate(&self, value: Option<&NsPredicate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSObjectController.usesLazyFetching`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesLazyFetching"))]
-    pub fn uses_lazy_fetching(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSObjectController.usesLazyFetching`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesLazyFetching", set))]
-    pub fn set_uses_lazy_fetching(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSObjectController.init()`.
+    /// `AppKit.NSImage.SymbolConfiguration.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsObjectController {
+    pub fn new(platform: Platform) -> NsImageSymbolConfiguration {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.SymbolConfiguration.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.SymbolConfiguration.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
 }
 
-/// `AppKit.NSOpenPanel`.
+/// `AppKit.NSImage.SymbolScale`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSImage.SymbolScale"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsImageSymbolScale {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "small"))]
+    Small,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
+    Medium,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "large"))]
+    Large,
+}
+
+/// `AppKit.NSImageView`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSOpenPanel", main_actor)
+    rydshift_tool::apple(class = "AppKit.NSImageView", main_actor)
 )]
-pub struct NsOpenPanel {
+pub struct NsImageView {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for NsOpenPanel {
+impl Clone for NsImageView {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -149,22 +175,16 @@ impl Clone for NsOpenPanel {
     }
 }
 
-impl NsOpenPanel {
-    /// The value as a `AppKit.NSSavePanel`, a class it descends from.
+impl NsImageView {
+    /// The value as a `AppKit.NSControl`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_save_panel(&self) -> NsSavePanel {
+    pub fn as_ns_control(&self) -> NsControl {
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSPanel`, a class it descends from.
+    /// The value as a `AppKit.NSView`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_panel(&self) -> NsPanel {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSWindow`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_window(&self) -> NsWindow {
+    pub fn as_ns_view(&self) -> NsView {
         match self.absent {}
     }
 
@@ -180,16 +200,16 @@ impl NsOpenPanel {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSOpenPanel`.
+    /// The value, where `object` is a `AppKit.NSImageView`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsOpenPanel> {
+    pub fn downcast(object: &NsObject) -> Option<NsImageView> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsOpenPanel) -> bool {
+    pub fn identical(&self, other: &NsImageView) -> bool {
         let _ = other;
         match self.absent {}
     }

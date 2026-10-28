@@ -3,239 +3,165 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NumberFormatStyleConfigurationPrecision {
-    /// `Foundation.NumberFormatStyleConfiguration.Precision.significantDigits(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "significantDigits(_:)")
-    )]
-    pub fn significant_digits(
-        platform: Platform,
-        digits: isize,
-    ) -> NumberFormatStyleConfigurationPrecision {
-        let _ = digits;
+impl NsurlQueryItem {
+    /// `Foundation.NSURLQueryItem.init(name:value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:value:)"))]
+    pub fn with_name_value(platform: Platform, name: &str, value: Option<&str>) -> NsurlQueryItem {
+        let _ = (name, value);
         platform.never()
     }
 
-    /// `Foundation.NumberFormatStyleConfiguration.Precision.integerAndFractionLength(integer:fraction:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "integerAndFractionLength(integer:fraction:)")
-    )]
-    pub fn integer_and_fraction_length(
-        platform: Platform,
-        integer: isize,
-        fraction: isize,
-    ) -> NumberFormatStyleConfigurationPrecision {
-        let _ = (integer, fraction);
-        platform.never()
-    }
-
-    /// `Foundation.NumberFormatStyleConfiguration.Precision.integerLength(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "integerLength(_:)"))]
-    pub fn integer_length(
-        platform: Platform,
-        length: isize,
-    ) -> NumberFormatStyleConfigurationPrecision {
-        let _ = length;
-        platform.never()
-    }
-
-    /// `Foundation.NumberFormatStyleConfiguration.Precision.fractionLength(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "fractionLength(_:)"))]
-    pub fn fraction_length(
-        platform: Platform,
-        length: isize,
-    ) -> NumberFormatStyleConfigurationPrecision {
-        let _ = length;
-        platform.never()
-    }
-
-    /// `Foundation.NumberFormatStyleConfiguration.Precision.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
+    /// `Foundation.NSURLQueryItem.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> String {
         match self.absent {}
+    }
+
+    /// `Foundation.NSURLQueryItem.value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value"))]
+    pub fn value(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLQueryItem.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsurlQueryItem> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSURLQueryItem.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsurlQueryItem {
+        platform.never()
+    }
+
+    /// `Foundation.NSURLQueryItem.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLQueryItem.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
 }
 
-/// `Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        structure = "Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy"
-    )
-)]
-pub struct NumberFormatStyleConfigurationSignDisplayStrategy {
+/// `Foundation.NSURLRequest`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSURLRequest"))]
+pub struct NsurlRequest {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NumberFormatStyleConfigurationSignDisplayStrategy {
+impl Clone for NsurlRequest {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NumberFormatStyleConfigurationSignDisplayStrategy {
-    /// `Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy.automatic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automatic"))]
-    pub fn automatic(platform: Platform) -> NumberFormatStyleConfigurationSignDisplayStrategy {
-        platform.never()
-    }
-
-    /// `Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy.never`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "never"))]
-    pub fn never_(platform: Platform) -> NumberFormatStyleConfigurationSignDisplayStrategy {
-        platform.never()
-    }
-
-    /// `Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy.always(includingZero:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "always(includingZero:)")
-    )]
-    pub fn always(
-        platform: Platform,
-        including_zero: bool,
-    ) -> NumberFormatStyleConfigurationSignDisplayStrategy {
-        let _ = including_zero;
-        platform.never()
-    }
-
-    /// `Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.NumberFormatter`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NumberFormatter"))]
-pub struct NumberFormatter {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NumberFormatter {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NumberFormatter {
-    /// The value as a `Foundation.Formatter`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_formatter(&self) -> Formatter {
-        match self.absent {}
-    }
-
+impl NsurlRequest {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NumberFormatter`.
+    /// The value, where `object` is a `Foundation.NSURLRequest`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NumberFormatter> {
+    pub fn downcast(object: &NsObject) -> Option<NsurlRequest> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NumberFormatter) -> bool {
+    pub fn identical(&self, other: &NsurlRequest) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NumberFormatter {
-    /// `Foundation.NumberFormatter.formattingContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext"))]
-    pub fn formatting_context(&self) -> FormatterContext {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.formattingContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext", set))]
-    pub fn set_formatting_context(&self, value: FormatterContext) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.string(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:)"))]
-    pub fn string(&self, number: &NsNumber) -> Option<String> {
-        let _ = number;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.number(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "number(from:)"))]
-    pub fn number(&self, string: &str) -> Option<NsNumber> {
-        let _ = string;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.localizedString(from:number:)`.
+impl NsurlRequest {
+    /// `Foundation.NSURLRequest.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "localizedString(from:number:)")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn localized_string(
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
+
+    /// `Foundation.NSURLRequest.init(url:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(url:)"))]
+    pub fn with_url(platform: Platform, url: &Url) -> NsurlRequest {
+        let _ = url;
+        platform.never()
+    }
+
+    /// `Foundation.NSURLRequest.init(url:cachePolicy:timeoutInterval:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(url:cachePolicy:timeoutInterval:)")
+    )]
+    pub fn with_url_cache_policy_timeout_interval(
         platform: Platform,
-        num: &NsNumber,
-        nstyle: NumberFormatterStyle,
-    ) -> String {
-        let _ = (num, nstyle);
+        url: &Url,
+        cache_policy: NsurlRequestCachePolicy,
+        timeout_interval: f64,
+    ) -> NsurlRequest {
+        let _ = (url, cache_policy, timeout_interval);
         platform.never()
     }
 
-    /// `Foundation.NumberFormatter.defaultFormatterBehavior()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "defaultFormatterBehavior()")
-    )]
-    pub fn default_formatter_behavior(platform: Platform) -> NumberFormatterBehavior {
-        platform.never()
-    }
-
-    /// `Foundation.NumberFormatter.setDefaultFormatterBehavior(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "setDefaultFormatterBehavior(_:)")
-    )]
-    pub fn set_default_formatter_behavior(platform: Platform, behavior: NumberFormatterBehavior) {
-        let _ = behavior;
-        platform.never()
-    }
-
-    /// `Foundation.NumberFormatter.minimumGroupingDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumGroupingDigits"))]
-    pub fn minimum_grouping_digits(&self) -> isize {
+    /// `Foundation.NSURLRequest.url`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
+    pub fn url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.minimumGroupingDigits`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "minimumGroupingDigits", set)
-    )]
-    pub fn set_minimum_grouping_digits(&self, value: isize) {
-        let _ = value;
+    /// `Foundation.NSURLRequest.cachePolicy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cachePolicy"))]
+    pub fn cache_policy(&self) -> NsurlRequestCachePolicy {
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.numberStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberStyle"))]
-    pub fn number_style(&self) -> NumberFormatterStyle {
+    /// `Foundation.NSURLRequest.timeoutInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeoutInterval"))]
+    pub fn timeout_interval(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLRequest.mainDocumentURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mainDocumentURL"))]
+    pub fn main_document_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLRequest.networkServiceType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "networkServiceType"))]
+    pub fn network_service_type(&self) -> NsurlRequestNetworkServiceType {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLRequest.allowsCellularAccess`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCellularAccess"))]
+    pub fn allows_cellular_access(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLRequest.allowsExpensiveNetworkAccess`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsExpensiveNetworkAccess")
+    )]
+    pub fn allows_expensive_network_access(&self) -> bool {
         match self.absent {}
     }
 }

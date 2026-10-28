@@ -137,6 +137,22 @@ impl UiPasteControlConfiguration {
     pub fn new(main: MainThread) -> UiPasteControlConfiguration {
         main.never()
     }
+
+    /// `UIKit.UIPasteControl.Configuration.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteControl.Configuration.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(main: MainThread) -> bool {
+        main.never()
+    }
 }
 
 /// `UIKit.UIPasteControl.DisplayMode`.

@@ -3,94 +3,155 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPageControlTimerProgress {
-    /// `UIKit.UIPageControlTimerProgress.init(preferredDuration:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(preferredDuration:)"))]
-    pub fn with_preferred_duration(
-        platform: Platform,
-        preferred_duration: f64,
-    ) -> UiPageControlTimerProgress {
-        let _ = preferred_duration;
-        platform.never()
-    }
-
-    /// `UIKit.UIPageControlTimerProgress.resetsToInitialPageAfterEnd`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "resetsToInitialPageAfterEnd")
-    )]
-    pub fn resets_to_initial_page_after_end(&self) -> bool {
+impl UiMotionEffectGroup {
+    /// `UIKit.UIMotionEffectGroup.motionEffects`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "motionEffects"))]
+    pub fn motion_effects(&self) -> Option<Vec<UiMotionEffect>> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPageControlTimerProgress.resetsToInitialPageAfterEnd`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "resetsToInitialPageAfterEnd", set)
-    )]
-    pub fn set_resets_to_initial_page_after_end(&self, value: bool) {
+    /// Sets `UIKit.UIMotionEffectGroup.motionEffects`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "motionEffects", set))]
+    pub fn set_motion_effects(&self, value: Option<&[&UiMotionEffect]>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPageControlTimerProgress.isRunning`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRunning"))]
-    pub fn is_running(&self) -> bool {
-        match self.absent {}
+    /// `UIKit.UIMotionEffectGroup.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiMotionEffectGroup {
+        main.never()
     }
 
-    /// `UIKit.UIPageControlTimerProgress.resumeTimer()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resumeTimer()"))]
-    pub fn resume_timer(&self) {
-        match self.absent {}
+    /// `UIKit.UIMotionEffectGroup.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiMotionEffectGroup> {
+        let _ = coder;
+        main.never()
     }
+}
 
-    /// `UIKit.UIPageControlTimerProgress.pauseTimer()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pauseTimer()"))]
-    pub fn pause_timer(&self) {
-        match self.absent {}
-    }
+/// `UIKit.UIMutableApplicationShortcutItem`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIMutableApplicationShortcutItem")
+)]
+pub struct UiMutableApplicationShortcutItem {
+    pub(crate) absent: Absent,
+}
 
-    /// `UIKit.UIPageControlTimerProgress.preferredDuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredDuration"))]
-    pub fn preferred_duration(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageControlTimerProgress.preferredDuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredDuration", set))]
-    pub fn set_preferred_duration(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControlTimerProgress.setDuration(_:forPage:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDuration(_:forPage:)"))]
-    pub fn set_duration(&self, duration: f64, page: isize) {
-        let _ = (duration, page);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageControlTimerProgress.duration(forPage:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "duration(forPage:)"))]
-    pub fn duration(&self, page: isize) -> f64 {
-        let _ = page;
+impl Clone for UiMutableApplicationShortcutItem {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-/// `UIKit.UIPageViewController`.
+impl UiMutableApplicationShortcutItem {
+    /// The value as a `UIKit.UIApplicationShortcutItem`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_application_shortcut_item(&self) -> UiApplicationShortcutItem {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIMutableApplicationShortcutItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiMutableApplicationShortcutItem> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiMutableApplicationShortcutItem) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiMutableApplicationShortcutItem {
+    /// `UIKit.UIMutableApplicationShortcutItem.type`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "type"))]
+    pub fn type_(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIMutableApplicationShortcutItem.type`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "type", set))]
+    pub fn set_type(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIMutableApplicationShortcutItem.localizedTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedTitle"))]
+    pub fn localized_title(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIMutableApplicationShortcutItem.localizedTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedTitle", set))]
+    pub fn set_localized_title(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIMutableApplicationShortcutItem.localizedSubtitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedSubtitle"))]
+    pub fn localized_subtitle(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIMutableApplicationShortcutItem.localizedSubtitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedSubtitle", set))]
+    pub fn set_localized_subtitle(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIMutableApplicationShortcutItem.icon`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "icon"))]
+    pub fn icon(&self) -> Option<UiApplicationShortcutIcon> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIMutableApplicationShortcutItem.icon`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "icon", set))]
+    pub fn set_icon(&self, value: Option<&UiApplicationShortcutIcon>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIMutableApplicationShortcutItem.init(type:localizedTitle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(type:localizedTitle:)"))]
+    pub fn with_type_localized_title(
+        platform: Platform,
+        type_: &str,
+        localized_title: &str,
+    ) -> UiMutableApplicationShortcutItem {
+        let _ = (type_, localized_title);
+        platform.never()
+    }
+}
+
+/// `UIKit.UINavigationBar`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIPageViewController", main_actor)
+    rydshift_tool::apple(class = "UIKit.UINavigationBar", main_actor)
 )]
-pub struct UiPageViewController {
+pub struct UiNavigationBar {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiPageViewController {
+impl Clone for UiNavigationBar {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -98,10 +159,10 @@ impl Clone for UiPageViewController {
     }
 }
 
-impl UiPageViewController {
-    /// The value as a `UIKit.UIViewController`, a class it descends from.
+impl UiNavigationBar {
+    /// The value as a `UIKit.UIView`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view_controller(&self) -> UiViewController {
+    pub fn as_ui_view(&self) -> UiView {
         match self.absent {}
     }
 
@@ -117,112 +178,17 @@ impl UiPageViewController {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIPageViewController`.
+    /// The value, where `object` is a `UIKit.UINavigationBar`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPageViewController> {
+    pub fn downcast(object: &NsObject) -> Option<UiNavigationBar> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPageViewController) -> bool {
+    pub fn identical(&self, other: &UiNavigationBar) -> bool {
         let _ = other;
         match self.absent {}
     }
-}
-
-impl UiPageViewController {
-    /// `UIKit.UIPageViewController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPageViewController> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIPageViewController.transitionStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transitionStyle"))]
-    pub fn transition_style(&self) -> UiPageViewControllerTransitionStyle {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageViewController.navigationOrientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "navigationOrientation"))]
-    pub fn navigation_orientation(&self) -> UiPageViewControllerNavigationOrientation {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageViewController.spineLocation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spineLocation"))]
-    pub fn spine_location(&self) -> UiPageViewControllerSpineLocation {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageViewController.isDoubleSided`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDoubleSided"))]
-    pub fn is_double_sided(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPageViewController.isDoubleSided`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDoubleSided", set))]
-    pub fn set_is_double_sided(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageViewController.gestureRecognizers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers"))]
-    pub fn gesture_recognizers(&self) -> Vec<UiGestureRecognizer> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageViewController.viewControllers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewControllers"))]
-    pub fn view_controllers(&self) -> Option<Vec<UiViewController>> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPageViewController.init(nibName:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
-    pub fn with_nib_name_bundle(
-        main: MainThread,
-        nib_name_or_nil: Option<&str>,
-        nib_bundle_or_nil: Option<&Bundle>,
-    ) -> UiPageViewController {
-        let _ = (nib_name_or_nil, nib_bundle_or_nil);
-        main.never()
-    }
-
-    /// `UIKit.UIPageViewController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiPageViewController {
-        main.never()
-    }
-}
-
-/// `UIKit.UIPageViewController.NavigationDirection`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIPageViewController.NavigationDirection")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiPageViewControllerNavigationDirection {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "forward"))]
-    Forward,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "reverse"))]
-    Reverse,
-}
-
-/// `UIKit.UIPageViewController.NavigationOrientation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "UIKit.UIPageViewController.NavigationOrientation")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiPageViewControllerNavigationOrientation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "horizontal"))]
-    Horizontal,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "vertical"))]
-    Vertical,
 }

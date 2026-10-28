@@ -3,209 +3,212 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTraitLegibilityWeight {
-    /// `UIKit.UITraitLegibilityWeight.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiLegibilityWeight {
-        platform.never()
+impl UiTextField {
+    /// `UIKit.UITextField.minimumFontSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumFontSize"))]
+    pub fn minimum_font_size(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitLegibilityWeight.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
+    /// Sets `UIKit.UITextField.minimumFontSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumFontSize", set))]
+    pub fn set_minimum_font_size(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitLegibilityWeight.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
+    /// `UIKit.UITextField.background`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background"))]
+    pub fn background(&self) -> Option<UiImage> {
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitLegibilityWeight.affectsColorAppearance`.
+    /// Sets `UIKit.UITextField.background`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "background", set))]
+    pub fn set_background(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.disabledBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "disabledBackground"))]
+    pub fn disabled_background(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.disabledBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "disabledBackground", set))]
+    pub fn set_disabled_background(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
+    pub fn is_editing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.allowsEditingTextAttributes`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
+        rydshift_tool::apple(property = "allowsEditingTextAttributes")
     )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitListEnvironment`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitListEnvironment")
-)]
-pub struct UiTraitListEnvironment {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitListEnvironment {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    pub fn allows_editing_text_attributes(&self) -> bool {
         match self.absent {}
     }
-}
 
-impl UiTraitListEnvironment {
-    /// `UIKit.UITraitListEnvironment.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiListEnvironment {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitListEnvironment.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitListEnvironment.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitListEnvironment.affectsColorAppearance`.
+    /// Sets `UIKit.UITextField.allowsEditingTextAttributes`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
+        rydshift_tool::apple(property = "allowsEditingTextAttributes", set)
     )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
+    pub fn set_allows_editing_text_attributes(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `UIKit.UITraitOverrides`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UITraitOverrides"))]
-pub struct UiTraitOverrides {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitOverrides {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UITextField.clearButtonMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearButtonMode"))]
+    pub fn clear_button_mode(&self) -> UiTextFieldViewMode {
         match self.absent {}
     }
 }
 
-impl UiTraitOverrides {
-    /// `UIKit.UITraitOverrides.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
+impl UiTextField {
+    /// Sets `UIKit.UITextField.clearButtonMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearButtonMode", set))]
+    pub fn set_clear_button_mode(&self, value: UiTextFieldViewMode) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITraitOverrides.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
+    /// `UIKit.UITextField.leftView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftView"))]
+    pub fn left_view(&self) -> Option<UiView> {
         match self.absent {}
     }
-}
 
-/// `UIKit.UITraitPreferredContentSizeCategory`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitPreferredContentSizeCategory")
-)]
-pub struct UiTraitPreferredContentSizeCategory {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitPreferredContentSizeCategory {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Sets `UIKit.UITextField.leftView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftView", set))]
+    pub fn set_left_view(&self, value: Option<&UiView>) {
+        let _ = value;
         match self.absent {}
     }
-}
 
-impl UiTraitPreferredContentSizeCategory {
-    /// `UIKit.UITraitPreferredContentSizeCategory.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiContentSizeCategory {
-        platform.never()
+    /// `UIKit.UITextField.leftViewMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftViewMode"))]
+    pub fn left_view_mode(&self) -> UiTextFieldViewMode {
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitPreferredContentSizeCategory.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
+    /// Sets `UIKit.UITextField.leftViewMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftViewMode", set))]
+    pub fn set_left_view_mode(&self, value: UiTextFieldViewMode) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitPreferredContentSizeCategory.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
+    /// `UIKit.UITextField.rightView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightView"))]
+    pub fn right_view(&self) -> Option<UiView> {
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitPreferredContentSizeCategory.affectsColorAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
-    )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
+    /// Sets `UIKit.UITextField.rightView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightView", set))]
+    pub fn set_right_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `UIKit.UITraitSceneCaptureState`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitSceneCaptureState")
-)]
-pub struct UiTraitSceneCaptureState {
-    pub(crate) absent: Absent,
-}
+    /// `UIKit.UITextField.rightViewMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightViewMode"))]
+    pub fn right_view_mode(&self) -> UiTextFieldViewMode {
+        match self.absent {}
+    }
 
-impl Clone for UiTraitSceneCaptureState {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Sets `UIKit.UITextField.rightViewMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightViewMode", set))]
+    pub fn set_right_view_mode(&self, value: UiTextFieldViewMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.borderRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "borderRect(forBounds:)"))]
+    pub fn border_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
         match self.absent {}
     }
 }
 
-impl UiTraitSceneCaptureState {
-    /// `UIKit.UITraitSceneCaptureState.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiSceneCaptureState {
-        platform.never()
+impl UiTextField {
+    /// `UIKit.UITextField.textRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textRect(forBounds:)"))]
+    pub fn text_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitSceneCaptureState.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
+    /// `UIKit.UITextField.placeholderRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "placeholderRect(forBounds:)"))]
+    pub fn placeholder_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitSceneCaptureState.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
+    /// `UIKit.UITextField.editingRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "editingRect(forBounds:)"))]
+    pub fn editing_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitSceneCaptureState.affectsColorAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
-    )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
+    /// `UIKit.UITextField.clearButtonRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clearButtonRect(forBounds:)"))]
+    pub fn clear_button_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
+        match self.absent {}
     }
-}
 
-/// `UIKit.UITraitToolbarItemPresentationSize`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitToolbarItemPresentationSize")
-)]
-pub struct UiTraitToolbarItemPresentationSize {
-    pub(crate) absent: Absent,
-}
+    /// `UIKit.UITextField.leftViewRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "leftViewRect(forBounds:)"))]
+    pub fn left_view_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
+        match self.absent {}
+    }
 
-impl Clone for UiTraitToolbarItemPresentationSize {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UITextField.rightViewRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightViewRect(forBounds:)"))]
+    pub fn right_view_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.drawPlaceholder(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawPlaceholder(in:)"))]
+    pub fn draw_placeholder(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.inputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputView"))]
+    pub fn input_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.inputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputView", set))]
+    pub fn set_input_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.inputAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAccessoryView"))]
+    pub fn input_accessory_view(&self) -> Option<UiView> {
         match self.absent {}
     }
 }

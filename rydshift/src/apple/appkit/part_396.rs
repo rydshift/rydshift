@@ -3,222 +3,187 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindow {
-    /// Sets `AppKit.NSWindow.allowsToolTipsWhenApplicationIsInactive`.
+impl NsTextAlternatives {
+    /// `AppKit.NSTextAlternatives.init(primaryString:alternativeStrings:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsToolTipsWhenApplicationIsInactive", set)
+        rydshift_tool::apple(init = "init(primaryString:alternativeStrings:)")
     )]
-    pub fn set_allows_tool_tips_when_application_is_inactive(&self, value: bool) {
-        let _ = value;
+    pub fn with_primary_string_alternative_strings(
+        platform: Platform,
+        primary_string: &str,
+        alternative_strings: &[&str],
+    ) -> NsTextAlternatives {
+        let _ = (primary_string, alternative_strings);
+        platform.never()
+    }
+
+    /// `AppKit.NSTextAlternatives.primaryString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryString"))]
+    pub fn primary_string(&self) -> String {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.backingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backingType"))]
-    pub fn backing_type(&self) -> NsWindowBackingStoreType {
+    /// `AppKit.NSTextAlternatives.alternativeStrings`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternativeStrings"))]
+    pub fn alternative_strings(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.backingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backingType", set))]
-    pub fn set_backing_type(&self, value: NsWindowBackingStoreType) {
-        let _ = value;
+    /// `AppKit.NSTextAlternatives.noteSelectedAlternativeString(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "noteSelectedAlternativeString(_:)")
+    )]
+    pub fn note_selected_alternative_string(&self, alternative_string: &str) {
+        let _ = alternative_string;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.level`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "level"))]
-    pub fn level(&self) -> NsWindowLevel {
+    /// `AppKit.NSTextAlternatives.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextAlternatives> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSTextAlternatives.selectedAlternativeStringNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "selectedAlternativeStringNotification")
+    )]
+    pub fn selected_alternative_string_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextAlternatives.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextAlternatives {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextAlternatives.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.level`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "level", set))]
-    pub fn set_level(&self, value: &NsWindowLevel) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSTextAlternatives.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSWindow.depthLimit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "depthLimit"))]
-    pub fn depth_limit(&self) -> NsWindowDepth {
-        match self.absent {}
-    }
+/// `AppKit.NSTextAttachment`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextAttachment"))]
+pub struct NsTextAttachment {
+    pub(crate) absent: Absent,
+}
 
-    /// Sets `AppKit.NSWindow.depthLimit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "depthLimit", set))]
-    pub fn set_depth_limit(&self, value: NsWindowDepth) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setDynamicDepthLimit(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDynamicDepthLimit(_:)"))]
-    pub fn set_dynamic_depth_limit(&self, flag: bool) {
-        let _ = flag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.hasDynamicDepthLimit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasDynamicDepthLimit"))]
-    pub fn has_dynamic_depth_limit(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.screen`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "screen"))]
-    pub fn screen(&self) -> Option<NsScreen> {
+impl Clone for NsTextAttachment {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.deepestScreen`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "deepestScreen"))]
-    pub fn deepest_screen(&self) -> Option<NsScreen> {
+impl NsTextAttachment {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.hasShadow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasShadow"))]
-    pub fn has_shadow(&self) -> bool {
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSTextAttachment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTextAttachment> {
+        let _ = object;
+        None
     }
 
-    /// Sets `AppKit.NSWindow.hasShadow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasShadow", set))]
-    pub fn set_has_shadow(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.invalidateShadow()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateShadow()"))]
-    pub fn invalidate_shadow(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.alphaValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alphaValue"))]
-    pub fn alpha_value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.alphaValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alphaValue", set))]
-    pub fn set_alpha_value(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.isOpaque`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque"))]
-    pub fn is_opaque(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.isOpaque`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque", set))]
-    pub fn set_is_opaque(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.sharingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sharingType"))]
-    pub fn sharing_type(&self) -> NsWindowSharingType {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.sharingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sharingType", set))]
-    pub fn set_sharing_type(&self, value: NsWindowSharingType) {
-        let _ = value;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsTextAttachment) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl NsWindow {
-    /// `AppKit.NSWindow.allowsConcurrentViewDrawing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsConcurrentViewDrawing")
-    )]
-    pub fn allows_concurrent_view_drawing(&self) -> bool {
+impl NsTextAttachment {
+    /// `AppKit.NSTextAttachment.init(data:ofType:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:ofType:)"))]
+    pub fn with_data_of_type(
+        platform: Platform,
+        content_data: Option<&[u8]>,
+        uti: Option<&str>,
+    ) -> NsTextAttachment {
+        let _ = (content_data, uti);
+        platform.never()
+    }
+
+    /// `AppKit.NSTextAttachment.init(fileWrapper:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(fileWrapper:)"))]
+    pub fn with_file_wrapper(
+        platform: Platform,
+        file_wrapper: Option<&FileWrapper>,
+    ) -> NsTextAttachment {
+        let _ = file_wrapper;
+        platform.never()
+    }
+
+    /// `AppKit.NSTextAttachment.contents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contents"))]
+    pub fn contents(&self) -> Option<Vec<u8>> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.allowsConcurrentViewDrawing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsConcurrentViewDrawing", set)
-    )]
-    pub fn set_allows_concurrent_view_drawing(&self, value: bool) {
+    /// Sets `AppKit.NSTextAttachment.contents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contents", set))]
+    pub fn set_contents(&self, value: Option<&[u8]>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.displaysWhenScreenProfileChanges`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "displaysWhenScreenProfileChanges")
-    )]
-    pub fn displays_when_screen_profile_changes(&self) -> bool {
+    /// `AppKit.NSTextAttachment.fileType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileType"))]
+    pub fn file_type(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.displaysWhenScreenProfileChanges`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "displaysWhenScreenProfileChanges", set)
-    )]
-    pub fn set_displays_when_screen_profile_changes(&self, value: bool) {
+    /// Sets `AppKit.NSTextAttachment.fileType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileType", set))]
+    pub fn set_file_type(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.canBecomeVisibleWithoutLogin`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "canBecomeVisibleWithoutLogin")
-    )]
-    pub fn can_become_visible_without_login(&self) -> bool {
+    /// `AppKit.NSTextAttachment.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<NsImage> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.canBecomeVisibleWithoutLogin`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "canBecomeVisibleWithoutLogin", set)
-    )]
-    pub fn set_can_become_visible_without_login(&self, value: bool) {
+    /// Sets `AppKit.NSTextAttachment.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&self, value: Option<&NsImage>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.collectionBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionBehavior"))]
-    pub fn collection_behavior(&self) -> NsWindowCollectionBehavior {
+    /// `AppKit.NSTextAttachment.bounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
+    pub fn bounds(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindow.collectionBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionBehavior", set))]
-    pub fn set_collection_behavior(&self, value: &NsWindowCollectionBehavior) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.animationBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationBehavior"))]
-    pub fn animation_behavior(&self) -> NsWindowAnimationBehavior {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.animationBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationBehavior", set))]
-    pub fn set_animation_behavior(&self, value: NsWindowAnimationBehavior) {
+    /// Sets `AppKit.NSTextAttachment.bounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds", set))]
+    pub fn set_bounds(&self, value: CgRect) {
         let _ = value;
         match self.absent {}
     }

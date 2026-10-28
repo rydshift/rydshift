@@ -3,220 +3,144 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextCheckingResult {
-    /// `Foundation.NSTextCheckingResult.linkCheckingResult(range:url:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "linkCheckingResult(range:url:)")
-    )]
-    pub fn link_checking_result(
-        platform: Platform,
-        range: NsRange,
-        url: &Url,
-    ) -> NsTextCheckingResult {
-        let _ = (range, url);
-        platform.never()
+impl NsString {
+    /// `Foundation.NSString.intValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue"))]
+    pub fn int_value(&self) -> i32 {
+        match self.absent {}
     }
 
-    /// `Foundation.NSTextCheckingResult.quoteCheckingResult(range:replacementString:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "quoteCheckingResult(range:replacementString:)")
-    )]
-    pub fn quote_checking_result(
-        platform: Platform,
-        range: NsRange,
-        replacement_string: &str,
-    ) -> NsTextCheckingResult {
-        let _ = (range, replacement_string);
-        platform.never()
+    /// `Foundation.NSString.integerValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "integerValue"))]
+    pub fn integer_value(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `Foundation.NSTextCheckingResult.dashCheckingResult(range:replacementString:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "dashCheckingResult(range:replacementString:)")
-    )]
-    pub fn dash_checking_result(
-        platform: Platform,
-        range: NsRange,
-        replacement_string: &str,
-    ) -> NsTextCheckingResult {
-        let _ = (range, replacement_string);
-        platform.never()
+    /// `Foundation.NSString.longLongValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "longLongValue"))]
+    pub fn long_long_value(&self) -> i64 {
+        match self.absent {}
     }
 
-    /// `Foundation.NSTextCheckingResult.replacementCheckingResult(range:replacementString:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "replacementCheckingResult(range:replacementString:)"
-        )
-    )]
-    pub fn replacement_checking_result(
-        platform: Platform,
-        range: NsRange,
-        replacement_string: &str,
-    ) -> NsTextCheckingResult {
-        let _ = (range, replacement_string);
-        platform.never()
+    /// `Foundation.NSString.boolValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boolValue"))]
+    pub fn bool_value(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.NSTextCheckingResult.correctionCheckingResult(range:replacementString:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "correctionCheckingResult(range:replacementString:)")
-    )]
-    pub fn correction_checking_result_range_replacement_string(
-        platform: Platform,
-        range: NsRange,
-        replacement_string: &str,
-    ) -> NsTextCheckingResult {
-        let _ = (range, replacement_string);
-        platform.never()
+    /// `Foundation.NSString.uppercased`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uppercased"))]
+    pub fn uppercased(&self) -> String {
+        match self.absent {}
     }
 
-    /// `Foundation.NSTextCheckingResult.correctionCheckingResult(range:replacementString:alternativeStrings:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "correctionCheckingResult(range:replacementString:alternativeStrings:)"
-        )
-    )]
-    pub fn correction_checking_result_range_replacement_string_alternative_strings(
-        platform: Platform,
-        range: NsRange,
-        replacement_string: &str,
-        alternative_strings: &[&str],
-    ) -> NsTextCheckingResult {
-        let _ = (range, replacement_string, alternative_strings);
-        platform.never()
+    /// `Foundation.NSString.lowercased`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lowercased"))]
+    pub fn lowercased(&self) -> String {
+        match self.absent {}
     }
 
-    /// `Foundation.NSTextCheckingResult.phoneNumberCheckingResult(range:phoneNumber:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "phoneNumberCheckingResult(range:phoneNumber:)")
-    )]
-    pub fn phone_number_checking_result(
-        platform: Platform,
-        range: NsRange,
-        phone_number: &str,
-    ) -> NsTextCheckingResult {
-        let _ = (range, phone_number);
-        platform.never()
+    /// `Foundation.NSString.capitalized`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capitalized"))]
+    pub fn capitalized(&self) -> String {
+        match self.absent {}
     }
 
-    /// `Foundation.NSTextCheckingResult.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTextCheckingResult {
-        platform.never()
+    /// `Foundation.NSString.localizedUppercase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedUppercase"))]
+    pub fn localized_uppercase(&self) -> String {
+        match self.absent {}
     }
-}
 
-/// `Foundation.NSTextCheckingResult.CheckingType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSTextCheckingResult.CheckingType", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsTextCheckingResultCheckingType(pub u64);
-
-impl NsTextCheckingResultCheckingType {
-    /// `Foundation.NSTextCheckingResult.CheckingType.allSystemTypes`.
-    pub const ALL_SYSTEM_TYPES: NsTextCheckingResultCheckingType =
-        NsTextCheckingResultCheckingType(4294967295);
-
-    /// `Foundation.NSTextCheckingResult.CheckingType.allCustomTypes`.
-    pub const ALL_CUSTOM_TYPES: NsTextCheckingResultCheckingType =
-        NsTextCheckingResultCheckingType(18446744069414584320);
-
-    /// `Foundation.NSTextCheckingResult.CheckingType.allTypes`.
-    pub const ALL_TYPES: NsTextCheckingResultCheckingType =
-        NsTextCheckingResultCheckingType(18446744073709551615);
-
-    /// `Foundation.NSTextCheckingResult.CheckingType.orthography`.
-    pub const ORTHOGRAPHY: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(1);
-
-    /// `Foundation.NSTextCheckingResult.CheckingType.spelling`.
-    pub const SPELLING: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(2);
-
-    /// `Foundation.NSTextCheckingResult.CheckingType.grammar`.
-    pub const GRAMMAR: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(4);
-
-    /// `Foundation.NSTextCheckingResult.CheckingType.date`.
-    pub const DATE: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(8);
-
-    /// `Foundation.NSTextCheckingResult.CheckingType.address`.
-    pub const ADDRESS: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(16);
-
-    /// `Foundation.NSTextCheckingResult.CheckingType.link`.
-    pub const LINK: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(32);
-
-    /// `Foundation.NSTextCheckingResult.CheckingType.quote`.
-    pub const QUOTE: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(64);
-
-    /// `Foundation.NSTextCheckingResult.CheckingType.dash`.
-    pub const DASH: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(128);
-
-    /// `Foundation.NSTextCheckingResult.CheckingType.replacement`.
-    pub const REPLACEMENT: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(256);
-
-    /// `Foundation.NSTextCheckingResult.CheckingType.correction`.
-    pub const CORRECTION: NsTextCheckingResultCheckingType = NsTextCheckingResultCheckingType(512);
-
-    /// `Foundation.NSTextCheckingResult.CheckingType.regularExpression`.
-    pub const REGULAR_EXPRESSION: NsTextCheckingResultCheckingType =
-        NsTextCheckingResultCheckingType(1024);
-
-    /// `Foundation.NSTextCheckingResult.CheckingType.phoneNumber`.
-    pub const PHONE_NUMBER: NsTextCheckingResultCheckingType =
-        NsTextCheckingResultCheckingType(2048);
-
-    /// `Foundation.NSTextCheckingResult.CheckingType.transitInformation`.
-    pub const TRANSIT_INFORMATION: NsTextCheckingResultCheckingType =
-        NsTextCheckingResultCheckingType(4096);
-}
-
-impl std::ops::BitOr for NsTextCheckingResultCheckingType {
-    type Output = NsTextCheckingResultCheckingType;
-
-    fn bitor(self, other: NsTextCheckingResultCheckingType) -> NsTextCheckingResultCheckingType {
-        NsTextCheckingResultCheckingType(self.0 | other.0)
+    /// `Foundation.NSString.localizedLowercase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedLowercase"))]
+    pub fn localized_lowercase(&self) -> String {
+        match self.absent {}
     }
-}
 
-/// `Foundation.NSTimeZone`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSTimeZone"))]
-pub struct NsTimeZone {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTimeZone {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.NSString.localizedCapitalized`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedCapitalized"))]
+    pub fn localized_capitalized(&self) -> String {
         match self.absent {}
     }
 }
 
-impl NsTimeZone {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsString {
+    /// `Foundation.NSString.uppercased(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "uppercased(with:)"))]
+    pub fn uppercased_with(&self, locale: Option<&Locale>) -> String {
+        let _ = locale;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSTimeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTimeZone> {
-        let _ = object;
-        None
+    /// `Foundation.NSString.lowercased(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lowercased(with:)"))]
+    pub fn lowercased_with(&self, locale: Option<&Locale>) -> String {
+        let _ = locale;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTimeZone) -> bool {
-        let _ = other;
+    /// `Foundation.NSString.capitalized(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "capitalized(with:)"))]
+    pub fn capitalized_with(&self, locale: Option<&Locale>) -> String {
+        let _ = locale;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.lineRange(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lineRange(for:)"))]
+    pub fn line_range(&self, range: NsRange) -> NsRange {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.paragraphRange(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "paragraphRange(for:)"))]
+    pub fn paragraph_range(&self, range: NsRange) -> NsRange {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.decomposedStringWithCanonicalMapping`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "decomposedStringWithCanonicalMapping")
+    )]
+    pub fn decomposed_string_with_canonical_mapping(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.precomposedStringWithCanonicalMapping`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "precomposedStringWithCanonicalMapping")
+    )]
+    pub fn precomposed_string_with_canonical_mapping(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.decomposedStringWithCompatibilityMapping`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "decomposedStringWithCompatibilityMapping")
+    )]
+    pub fn decomposed_string_with_compatibility_mapping(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.precomposedStringWithCompatibilityMapping`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "precomposedStringWithCompatibilityMapping")
+    )]
+    pub fn precomposed_string_with_compatibility_mapping(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.components(separatedBy:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "components(separatedBy:)"))]
+    pub fn components_separated_by_str(&self, separator: &str) -> Vec<String> {
+        let _ = separator;
         match self.absent {}
     }
 }

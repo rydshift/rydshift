@@ -3,211 +3,236 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl OutputStream {
-    /// `Foundation.OutputStream.hasSpaceAvailable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasSpaceAvailable"))]
-    pub fn has_space_available(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.OutputStream.init(url:append:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(url:append:)"))]
-    pub fn with_url_append(
-        platform: Platform,
-        url: &Url,
-        should_append: bool,
-    ) -> Option<OutputStream> {
-        let _ = (url, should_append);
-        platform.never()
-    }
-
-    /// `Foundation.OutputStream.init(toFileAtPath:append:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(toFileAtPath:append:)"))]
-    pub fn with_to_file_at_path_append(
-        platform: Platform,
-        path: &str,
-        should_append: bool,
-    ) -> Option<OutputStream> {
-        let _ = (path, should_append);
-        platform.never()
-    }
-
-    /// `Foundation.OutputStream.toMemory()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "toMemory()"))]
-    pub fn to_memory(platform: Platform) -> OutputStream {
-        platform.never()
-    }
-
-    /// `Foundation.OutputStream.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> OutputStream {
-        platform.never()
-    }
-}
-
-/// `Foundation.PersonNameComponents`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.PersonNameComponents")
-)]
-pub struct PersonNameComponents {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for PersonNameComponents {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PersonNameComponents {
-    /// `Foundation.PersonNameComponents.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> PersonNameComponents {
-        platform.never()
-    }
-
-    /// `Foundation.PersonNameComponents.namePrefix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "namePrefix"))]
-    pub fn name_prefix(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.PersonNameComponents.namePrefix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "namePrefix", set))]
-    pub fn set_name_prefix(&mut self, value: Option<&str>) {
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.roundingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingMode", set))]
+    pub fn set_rounding_mode(&self, value: NumberFormatterRoundingMode) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.givenName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "givenName"))]
-    pub fn given_name(&self) -> Option<String> {
+    /// `Foundation.NumberFormatter.roundingIncrement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingIncrement"))]
+    pub fn rounding_increment(&self) -> Option<NsNumber> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.PersonNameComponents.givenName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "givenName", set))]
-    pub fn set_given_name(&mut self, value: Option<&str>) {
+    /// Sets `Foundation.NumberFormatter.roundingIncrement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingIncrement", set))]
+    pub fn set_rounding_increment(&self, value: Option<&NsNumber>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.middleName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "middleName"))]
-    pub fn middle_name(&self) -> Option<String> {
+    /// `Foundation.NumberFormatter.minimumIntegerDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumIntegerDigits"))]
+    pub fn minimum_integer_digits(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `Foundation.PersonNameComponents.middleName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "middleName", set))]
-    pub fn set_middle_name(&mut self, value: Option<&str>) {
+    /// Sets `Foundation.NumberFormatter.minimumIntegerDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumIntegerDigits", set))]
+    pub fn set_minimum_integer_digits(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.familyName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "familyName"))]
-    pub fn family_name(&self) -> Option<String> {
+    /// `Foundation.NumberFormatter.maximumIntegerDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumIntegerDigits"))]
+    pub fn maximum_integer_digits(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `Foundation.PersonNameComponents.familyName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "familyName", set))]
-    pub fn set_family_name(&mut self, value: Option<&str>) {
+    /// Sets `Foundation.NumberFormatter.maximumIntegerDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumIntegerDigits", set))]
+    pub fn set_maximum_integer_digits(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.nameSuffix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nameSuffix"))]
-    pub fn name_suffix(&self) -> Option<String> {
-        match self.absent {}
-    }
-}
-
-impl PersonNameComponents {
-    /// Sets `Foundation.PersonNameComponents.nameSuffix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nameSuffix", set))]
-    pub fn set_name_suffix(&mut self, value: Option<&str>) {
-        let _ = value;
+    /// `Foundation.NumberFormatter.minimumFractionDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumFractionDigits"))]
+    pub fn minimum_fraction_digits(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.nickname`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nickname"))]
-    pub fn nickname(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.PersonNameComponents.nickname`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nickname", set))]
-    pub fn set_nickname(&mut self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.phoneticRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "phoneticRepresentation"))]
-    pub fn phonetic_representation(&self) -> Option<PersonNameComponents> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.PersonNameComponents.phoneticRepresentation`.
+    /// Sets `Foundation.NumberFormatter.minimumFractionDigits`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "phoneticRepresentation", set)
+        rydshift_tool::apple(property = "minimumFractionDigits", set)
     )]
-    pub fn set_phonetic_representation(&mut self, value: Option<&PersonNameComponents>) {
+    pub fn set_minimum_fraction_digits(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
+    /// `Foundation.NumberFormatter.maximumFractionDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumFractionDigits"))]
+    pub fn maximum_fraction_digits(&self) -> isize {
         match self.absent {}
     }
+}
 
-    /// `Foundation.PersonNameComponents.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.formatted()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formatted()"))]
-    pub fn formatted(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", throws))]
-    pub fn new_str(platform: Platform, value: &str) -> Result<PersonNameComponents, Error> {
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.maximumFractionDigits`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "maximumFractionDigits", set)
+    )]
+    pub fn set_maximum_fraction_digits(&self, value: isize) {
         let _ = value;
-        platform.never()
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.minimum`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimum"))]
+    pub fn minimum(&self) -> Option<NsNumber> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.minimum`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimum", set))]
+    pub fn set_minimum(&self, value: Option<&NsNumber>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.maximum`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximum"))]
+    pub fn maximum(&self) -> Option<NsNumber> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.maximum`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximum", set))]
+    pub fn set_maximum(&self, value: Option<&NsNumber>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.currencyGroupingSeparator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencyGroupingSeparator"))]
+    pub fn currency_grouping_separator(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.currencyGroupingSeparator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "currencyGroupingSeparator", set)
+    )]
+    pub fn set_currency_grouping_separator(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.isLenient`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLenient"))]
+    pub fn is_lenient(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.isLenient`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLenient", set))]
+    pub fn set_is_lenient(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.usesSignificantDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesSignificantDigits"))]
+    pub fn uses_significant_digits(&self) -> bool {
+        match self.absent {}
     }
 }
 
-/// `Foundation.PersonNameComponents.AttributedStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.PersonNameComponents.AttributedStyle")
-)]
-pub struct PersonNameComponentsAttributedStyle {
-    pub(crate) absent: Absent,
-}
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.usesSignificantDigits`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "usesSignificantDigits", set)
+    )]
+    pub fn set_uses_significant_digits(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl Clone for PersonNameComponentsAttributedStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.NumberFormatter.minimumSignificantDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumSignificantDigits"))]
+    pub fn minimum_significant_digits(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.minimumSignificantDigits`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "minimumSignificantDigits", set)
+    )]
+    pub fn set_minimum_significant_digits(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.maximumSignificantDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumSignificantDigits"))]
+    pub fn maximum_significant_digits(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.maximumSignificantDigits`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "maximumSignificantDigits", set)
+    )]
+    pub fn set_maximum_significant_digits(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.isPartialStringValidationEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isPartialStringValidationEnabled")
+    )]
+    pub fn is_partial_string_validation_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.isPartialStringValidationEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isPartialStringValidationEnabled", set)
+    )]
+    pub fn set_is_partial_string_validation_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.hasThousandSeparators`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "hasThousandSeparators", available = "macOS 15.0")
+    )]
+    pub fn has_thousand_separators(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.hasThousandSeparators`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "hasThousandSeparators", set, available = "macOS 15.0")
+    )]
+    pub fn set_has_thousand_separators(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.thousandSeparator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "thousandSeparator", available = "macOS 15.0")
+    )]
+    pub fn thousand_separator(&self) -> Option<String> {
         match self.absent {}
     }
 }

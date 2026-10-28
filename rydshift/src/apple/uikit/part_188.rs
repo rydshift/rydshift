@@ -3,104 +3,76 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiLayoutPriority {
-    /// `UIKit.UILayoutPriority.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: f32) -> UiLayoutPriority {
-        let _ = raw_value;
+impl UiImageSymbolConfiguration {
+    /// `UIKit.UIImage.SymbolConfiguration.init(locale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(locale:)"))]
+    pub fn with_locale(platform: Platform, locale: Option<&Locale>) -> UiImageSymbolConfiguration {
+        let _ = locale;
         platform.never()
     }
 
-    /// `UIKit.UILayoutPriority.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: f32) -> UiLayoutPriority {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `UIKit.UILayoutPriority.required`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "required"))]
-    pub fn required(platform: Platform) -> UiLayoutPriority {
-        platform.never()
-    }
-
-    /// `UIKit.UILayoutPriority.defaultHigh`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultHigh"))]
-    pub fn default_high(platform: Platform) -> UiLayoutPriority {
-        platform.never()
-    }
-
-    /// `UIKit.UILayoutPriority.dragThatCanResizeScene`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "dragThatCanResizeScene")
-    )]
-    pub fn drag_that_can_resize_scene(platform: Platform) -> UiLayoutPriority {
-        platform.never()
-    }
-
-    /// `UIKit.UILayoutPriority.sceneSizeStayPut`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sceneSizeStayPut"))]
-    pub fn scene_size_stay_put(platform: Platform) -> UiLayoutPriority {
-        platform.never()
-    }
-
-    /// `UIKit.UILayoutPriority.dragThatCannotResizeScene`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "dragThatCannotResizeScene")
-    )]
-    pub fn drag_that_cannot_resize_scene(platform: Platform) -> UiLayoutPriority {
-        platform.never()
-    }
-
-    /// `UIKit.UILayoutPriority.defaultLow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultLow"))]
-    pub fn default_low(platform: Platform) -> UiLayoutPriority {
-        platform.never()
-    }
-
-    /// `UIKit.UILayoutPriority.fittingSizeLevel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fittingSizeLevel"))]
-    pub fn fitting_size_level(platform: Platform) -> UiLayoutPriority {
+    /// `UIKit.UIImage.SymbolConfiguration.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UiImageSymbolConfiguration> {
+        let _ = coder;
         platform.never()
     }
 }
 
-/// `UIKit.UILegibilityWeight`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UILegibilityWeight"))]
+/// `UIKit.UIImage.SymbolScale`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIImage.SymbolScale"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiLegibilityWeight {
+pub enum UiImageSymbolScale {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "default"))]
+    Default,
     #[cfg_attr(rydshift, rydshift_tool::apple(case = "unspecified"))]
     Unspecified,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "small"))]
+    Small,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
+    Medium,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "large"))]
+    Large,
+}
+
+/// `UIKit.UIImage.SymbolWeight`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "UIKit.UIImage.SymbolWeight"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum UiImageSymbolWeight {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "unspecified"))]
+    Unspecified,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "ultraLight"))]
+    UltraLight,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "thin"))]
+    Thin,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "light"))]
+    Light,
     #[cfg_attr(rydshift, rydshift_tool::apple(case = "regular"))]
     Regular,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
+    Medium,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "semibold"))]
+    Semibold,
     #[cfg_attr(rydshift, rydshift_tool::apple(case = "bold"))]
     Bold,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "heavy"))]
+    Heavy,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "black"))]
+    Black,
 }
 
-/// `UIKit.UILetterformAwareSizingRule`.
+/// `UIKit.UIImageView`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "UIKit.UILetterformAwareSizingRule")
+    rydshift_tool::apple(class = "UIKit.UIImageView", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UiLetterformAwareSizingRule {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "typographic"))]
-    Typographic,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "oversize"))]
-    Oversize,
-}
-
-/// `UIKit.UILexicon`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UILexicon", main_actor))]
-pub struct UiLexicon {
+pub struct UiImageView {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiLexicon {
+impl Clone for UiImageView {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -108,115 +80,117 @@ impl Clone for UiLexicon {
     }
 }
 
-impl UiLexicon {
+impl UiImageView {
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UILexicon`.
+    /// The value, where `object` is a `UIKit.UIImageView`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiLexicon> {
+    pub fn downcast(object: &NsObject) -> Option<UiImageView> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiLexicon) -> bool {
+    pub fn identical(&self, other: &UiImageView) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiLexicon {
-    /// `UIKit.UILexicon.entries`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "entries"))]
-    pub fn entries(&self) -> Vec<UiLexiconEntry> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UILexicon.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiLexicon {
+impl UiImageView {
+    /// `UIKit.UIImageView.init(image:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(image:)"))]
+    pub fn with_image(main: MainThread, image: Option<&UiImage>) -> UiImageView {
+        let _ = image;
         main.never()
     }
-}
 
-/// `UIKit.UILexiconEntry`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UILexiconEntry", main_actor)
-)]
-pub struct UiLexiconEntry {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiLexiconEntry {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiLexiconEntry {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UILexiconEntry`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiLexiconEntry> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiLexiconEntry) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiLexiconEntry {
-    /// `UIKit.UILexiconEntry.documentText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentText"))]
-    pub fn document_text(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UILexiconEntry.userInput`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userInput"))]
-    pub fn user_input(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UILexiconEntry.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiLexiconEntry {
+    /// `UIKit.UIImageView.init(image:highlightedImage:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(image:highlightedImage:)"))]
+    pub fn with_image_highlighted_image(
+        main: MainThread,
+        image: Option<&UiImage>,
+        highlighted_image: Option<&UiImage>,
+    ) -> UiImageView {
+        let _ = (image, highlighted_image);
         main.never()
     }
-}
 
-/// `UIKit.UIListContentConfiguration`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIListContentConfiguration")
-)]
-pub struct UiListContentConfiguration {
-    pub(crate) absent: Absent,
-}
+    /// `UIKit.UIImageView.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
 
-impl Clone for UiListContentConfiguration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Sets `UIKit.UIImageView.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImageView.highlightedImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightedImage"))]
+    pub fn highlighted_image(&self) -> Option<UiImage> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIImageView.highlightedImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightedImage", set))]
+    pub fn set_highlighted_image(&self, value: Option<&UiImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImageView.preferredSymbolConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredSymbolConfiguration")
+    )]
+    pub fn preferred_symbol_configuration(&self) -> Option<UiImageSymbolConfiguration> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIImageView.preferredSymbolConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredSymbolConfiguration", set)
+    )]
+    pub fn set_preferred_symbol_configuration(&self, value: Option<&UiImageSymbolConfiguration>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImageView.isUserInteractionEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUserInteractionEnabled"))]
+    pub fn is_user_interaction_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIImageView.isUserInteractionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isUserInteractionEnabled", set)
+    )]
+    pub fn set_is_user_interaction_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }

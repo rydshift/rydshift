@@ -127,6 +127,7 @@ export function chooseBindings(model: Model, types: ReadonlyMap<string, BoundTyp
 			for (const built of memberBindings(model, types, type, declaration)) add(built);
 		}
 		for (const built of inheritedInitializers(model, types, type)) add(built);
+		for (const built of conformedRequirements(model, types, type)) add(built);
 	}
 	for (const declaration of model.declarations.values()) {
 		if (declaration.kind !== "swift.func" || model.parents.has(declaration.precise) || !isPublic(declaration)) continue;
@@ -137,8 +138,16 @@ export function chooseBindings(model: Model, types: ReadonlyMap<string, BoundTyp
 	return { bindings, skipped };
 }
 
+/** The module a member of `type` that `declaration` declares is written in: the later of its
+ * type's and its declarer's, which sees both, as modules stand on those listed before them. */
+function writtenIn(type: BoundType, declaration: Declaration): RustModule {
+	const declarer = rustModule(declaration.module, [declaration.path[0] ?? ""]) ?? type.module;
+	const order = (name: RustModule) => RUST_MODULES.findIndex((config) => config.name === name);
+	return order(declarer) > order(type.module) ? declarer : type.module;
+}
+
 function memberBindings(model: Model, types: ReadonlyMap<string, BoundType>, type: BoundType, declaration: Declaration): (Built | null)[] {
-	const module = rustModule(declaration.module, [declaration.path[0] ?? ""]) ?? type.module;
+	const module = writtenIn(type, declaration);
 	const record = type.kind.kind === "record";
 	const valued = type.kind.kind === "raw" || type.kind.kind === "cases";
 	switch (declaration.kind) {
@@ -193,12 +202,7 @@ function inheritedInitializers(model: Model, types: ReadonlyMap<string, BoundTyp
 			if (declared.has(title) || !isPublic(declaration)) continue;
 			declared.add(title);
 			const what = `${type.swift}.${title}`;
-			// It is written in the module that stands on the other of its class's and its declarer's,
-			// which sees both: modules stand on those listed before them.
-			const declarer = rustModule(declaration.module, [declaration.path[0] ?? ""]) ?? type.module;
-			const order = (name: RustModule) => RUST_MODULES.findIndex((config) => config.name === name);
-			const module = order(declarer) > order(type.module) ? declarer : type.module;
-			const made = binding(model, types, type, declaration, module, "init", false);
+			const made = binding(model, types, type, declaration, writtenIn(type, declaration), "init", false);
 			if (made === null) continue;
 			if ("reason" in made) {
 				built.push({ ...made, what });
@@ -207,6 +211,54 @@ function inheritedInitializers(model: Model, types: ReadonlyMap<string, BoundTyp
 			// An initializer a class inherits runs where the class does.
 			const proof: Binding["proof"] = type.kind.mainActor ? "main_thread" : "platform";
 			built.push({ ...made, mainActor: type.kind.mainActor, isolation: null, proof, precise: `${declaration.precise}@${type.precise}`, what, declaredIn: null });
+		}
+	}
+	return built;
+}
+
+/** The Objective-C protocols `precise` conforms to, and those they inherit. */
+function protocolsOf(model: Model, precise: string): Set<string> {
+	const found = new Set<string>();
+	const pending = [...(model.conformances.get(precise) ?? [])];
+	for (let next = pending.pop(); next !== undefined; next = pending.pop()) {
+		if (found.has(next) || !next.includes("c:objc(pl)")) continue;
+		found.add(next);
+		pending.push(...(model.conformances.get(next) ?? []));
+	}
+	return found;
+}
+
+/** The requirements of the Objective-C protocols a class conforms to, which a graph lists only on
+ * the protocol (`setAccessibilityIdentifier(_:)`, `identifier`): each that the class and its
+ * ancestors do not declare, on the class nearest the root that conforms. Swift's rule of which an
+ * optional one a class has is the probe's to apply. */
+function conformedRequirements(model: Model, types: ReadonlyMap<string, BoundType>, type: BoundType): Built[] {
+	if (type.kind.kind !== "class") return [];
+	const ancestors: string[] = [];
+	for (let ancestor = model.superclasses.get(type.precise); ancestor !== undefined; ancestor = model.superclasses.get(ancestor)) ancestors.push(ancestor);
+	const inherited = new Set(ancestors.flatMap((ancestor) => [...protocolsOf(model, ancestor)]));
+	const declared = new Set([type.precise, ...ancestors].flatMap((owner) => (model.members.get(owner) ?? []).map((member) => model.declarations.get(member)?.path.at(-1))));
+	const built: Built[] = [];
+	for (const protocol of [...protocolsOf(model, type.precise)].sort()) {
+		if (inherited.has(protocol)) continue;
+		for (const member of model.members.get(protocol) ?? []) {
+			const declaration = model.declarations.get(member);
+			const title = declaration?.path.at(-1);
+			if (declaration === undefined || title === undefined || declared.has(title) || !isPublic(declaration)) continue;
+			declared.add(title);
+			const what = `${type.swift}.${title}`;
+			// A class's witness of a requirement runs where the class does, unless it says otherwise.
+			const mainActor = type.kind.mainActor && !keyword(declaration.fragments, "nonisolated");
+			for (const made of memberBindings(model, types, type, declaration)) {
+				if (made === null) continue;
+				if ("reason" in made) {
+					built.push({ ...made, what: made.what.endsWith(" (set)") ? `${what} (set)` : what });
+					continue;
+				}
+				const proof: Binding["proof"] = made.receiver === "none" ? "main_thread" : null;
+				const isolated = mainActor ? { mainActor, isolation: null, proof } : {};
+				built.push({ ...made, ...isolated, precise: `${declaration.precise}@${type.precise}`, what: made.set ? `${what} (set)` : what });
+			}
 		}
 	}
 	return built;

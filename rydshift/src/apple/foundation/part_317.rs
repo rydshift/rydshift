@@ -3,221 +3,238 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlSessionTask {
-    /// Sets `Foundation.URLSessionTask.countOfBytesClientExpectsToReceive`.
+impl UrlResourceValues {
+    /// `Foundation.URLResourceValues.isUbiquitousItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUbiquitousItem"))]
+    pub fn is_ubiquitous_item(&self) -> Option<bool> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.ubiquitousItemHasUnresolvedConflicts`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "countOfBytesClientExpectsToReceive", set)
+        rydshift_tool::apple(property = "ubiquitousItemHasUnresolvedConflicts")
     )]
-    pub fn set_count_of_bytes_client_expects_to_receive(&self, value: i64) {
-        let _ = value;
+    pub fn ubiquitous_item_has_unresolved_conflicts(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionTask.countOfBytesSent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "countOfBytesSent"))]
-    pub fn count_of_bytes_sent(&self) -> i64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTask.countOfBytesReceived`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "countOfBytesReceived"))]
-    pub fn count_of_bytes_received(&self) -> i64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTask.countOfBytesExpectedToSend`.
+    /// `Foundation.URLResourceValues.ubiquitousItemIsDownloading`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "countOfBytesExpectedToSend")
+        rydshift_tool::apple(property = "ubiquitousItemIsDownloading")
     )]
-    pub fn count_of_bytes_expected_to_send(&self) -> i64 {
+    pub fn ubiquitous_item_is_downloading(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionTask.countOfBytesExpectedToReceive`.
+    /// `Foundation.URLResourceValues.ubiquitousItemIsUploaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ubiquitousItemIsUploaded"))]
+    pub fn ubiquitous_item_is_uploaded(&self) -> Option<bool> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.ubiquitousItemIsUploading`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ubiquitousItemIsUploading"))]
+    pub fn ubiquitous_item_is_uploading(&self) -> Option<bool> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.ubiquitousItemDownloadingStatus`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "countOfBytesExpectedToReceive")
+        rydshift_tool::apple(property = "ubiquitousItemDownloadingStatus")
     )]
-    pub fn count_of_bytes_expected_to_receive(&self) -> i64 {
+    pub fn ubiquitous_item_downloading_status(&self) -> Option<UrlUbiquitousItemDownloadingStatus> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionTask.taskDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "taskDescription"))]
-    pub fn task_description(&self) -> Option<String> {
+    /// `Foundation.URLResourceValues.ubiquitousItemDownloadingError`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "ubiquitousItemDownloadingError")
+    )]
+    pub fn ubiquitous_item_downloading_error(&self) -> Option<NsError> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLSessionTask.taskDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "taskDescription", set))]
-    pub fn set_task_description(&self, value: Option<&str>) {
-        let _ = value;
+    /// `Foundation.URLResourceValues.ubiquitousItemUploadingError`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "ubiquitousItemUploadingError")
+    )]
+    pub fn ubiquitous_item_uploading_error(&self) -> Option<NsError> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionTask.cancel()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancel()"))]
-    pub fn cancel(&self) {
+    /// `Foundation.URLResourceValues.ubiquitousItemDownloadRequested`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "ubiquitousItemDownloadRequested")
+    )]
+    pub fn ubiquitous_item_download_requested(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionTask.state`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
-    pub fn state(&self) -> UrlSessionTaskState {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTask.suspend()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "suspend()"))]
-    pub fn suspend(&self) {
+    /// `Foundation.URLResourceValues.ubiquitousItemContainerDisplayName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "ubiquitousItemContainerDisplayName")
+    )]
+    pub fn ubiquitous_item_container_display_name(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
-impl UrlSessionTask {
-    /// `Foundation.URLSessionTask.resume()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resume()"))]
-    pub fn resume(&self) {
+impl UrlResourceValues {
+    /// `Foundation.URLResourceValues.ubiquitousItemIsExcludedFromSync`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "ubiquitousItemIsExcludedFromSync")
+    )]
+    pub fn ubiquitous_item_is_excluded_from_sync(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionTask.priority`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "priority"))]
-    pub fn priority(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLSessionTask.priority`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "priority", set))]
-    pub fn set_priority(&self, value: f32) {
+    /// Sets `Foundation.URLResourceValues.ubiquitousItemIsExcludedFromSync`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "ubiquitousItemIsExcludedFromSync", set)
+    )]
+    pub fn set_ubiquitous_item_is_excluded_from_sync(&mut self, value: Option<bool>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionTask.prefersIncrementalDelivery`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "prefersIncrementalDelivery")
-    )]
-    pub fn prefers_incremental_delivery(&self) -> bool {
+    /// `Foundation.URLResourceValues.ubiquitousItemIsShared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ubiquitousItemIsShared"))]
+    pub fn ubiquitous_item_is_shared(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLSessionTask.prefersIncrementalDelivery`.
+    /// `Foundation.URLResourceValues.ubiquitousSharedItemCurrentUserRole`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "prefersIncrementalDelivery", set)
+        rydshift_tool::apple(property = "ubiquitousSharedItemCurrentUserRole")
     )]
-    pub fn set_prefers_incremental_delivery(&self, value: bool) {
-        let _ = value;
+    pub fn ubiquitous_shared_item_current_user_role(&self) -> Option<UrlUbiquitousSharedItemRole> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionTask.defaultPriority`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultPriority"))]
-    pub fn default_priority(platform: Platform) -> f32 {
-        platform.never()
+    /// `Foundation.URLResourceValues.ubiquitousSharedItemCurrentUserPermissions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "ubiquitousSharedItemCurrentUserPermissions")
+    )]
+    pub fn ubiquitous_shared_item_current_user_permissions(
+        &self,
+    ) -> Option<UrlUbiquitousSharedItemPermissions> {
+        match self.absent {}
     }
 
-    /// `Foundation.URLSessionTask.lowPriority`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lowPriority"))]
-    pub fn low_priority(platform: Platform) -> f32 {
-        platform.never()
+    /// `Foundation.URLResourceValues.ubiquitousSharedItemOwnerNameComponents`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "ubiquitousSharedItemOwnerNameComponents")
+    )]
+    pub fn ubiquitous_shared_item_owner_name_components(&self) -> Option<PersonNameComponents> {
+        match self.absent {}
     }
 
-    /// `Foundation.URLSessionTask.highPriority`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "highPriority"))]
-    pub fn high_priority(platform: Platform) -> f32 {
-        platform.never()
+    /// `Foundation.URLResourceValues.ubiquitousSharedItemMostRecentEditorNameComponents`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "ubiquitousSharedItemMostRecentEditorNameComponents")
+    )]
+    pub fn ubiquitous_shared_item_most_recent_editor_name_components(
+        &self,
+    ) -> Option<PersonNameComponents> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.fileProtection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileProtection"))]
+    pub fn file_protection(&self) -> Option<UrlFileProtection> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.fileSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileSize"))]
+    pub fn file_size(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.fileAllocatedSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileAllocatedSize"))]
+    pub fn file_allocated_size(&self) -> Option<isize> {
+        match self.absent {}
     }
 }
 
-/// `Foundation.URLSessionTaskMetrics`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.URLSessionTaskMetrics")
-)]
-pub struct UrlSessionTaskMetrics {
+impl UrlResourceValues {
+    /// `Foundation.URLResourceValues.totalFileSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "totalFileSize"))]
+    pub fn total_file_size(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.totalFileAllocatedSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "totalFileAllocatedSize"))]
+    pub fn total_file_allocated_size(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.isAliasFile`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAliasFile"))]
+    pub fn is_alias_file(&self) -> Option<bool> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.ubiquitousItemIsSyncPaused`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "ubiquitousItemIsSyncPaused",
+            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn ubiquitous_item_is_sync_paused(&self, since: Since26_0) -> Option<bool> {
+        let _ = since;
+        match self.absent {}
+    }
+}
+
+/// `Foundation.URLResponse`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.URLResponse"))]
+pub struct UrlResponse {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UrlSessionTaskMetrics {
+impl Clone for UrlResponse {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UrlSessionTaskMetrics {
+impl UrlResponse {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.URLSessionTaskMetrics`.
+    /// The value, where `object` is a `Foundation.URLResponse`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UrlSessionTaskMetrics> {
+    pub fn downcast(object: &NsObject) -> Option<UrlResponse> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UrlSessionTaskMetrics) -> bool {
+    pub fn identical(&self, other: &UrlResponse) -> bool {
         let _ = other;
         match self.absent {}
     }
-}
-
-impl UrlSessionTaskMetrics {
-    /// `Foundation.URLSessionTaskMetrics.transactionMetrics`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transactionMetrics"))]
-    pub fn transaction_metrics(&self) -> Vec<UrlSessionTaskTransactionMetrics> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskMetrics.taskInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "taskInterval"))]
-    pub fn task_interval(&self) -> DateInterval {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionTaskMetrics.redirectCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redirectCount"))]
-    pub fn redirect_count(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.URLSessionTaskMetrics.DomainResolutionProtocol`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.URLSessionTaskMetrics.DomainResolutionProtocol")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UrlSessionTaskMetricsDomainResolutionProtocol(pub isize);
-
-impl UrlSessionTaskMetricsDomainResolutionProtocol {
-    /// `Foundation.URLSessionTaskMetrics.DomainResolutionProtocol.unknown`.
-    pub const UNKNOWN: UrlSessionTaskMetricsDomainResolutionProtocol =
-        UrlSessionTaskMetricsDomainResolutionProtocol(0);
-
-    /// `Foundation.URLSessionTaskMetrics.DomainResolutionProtocol.udp`.
-    pub const UDP: UrlSessionTaskMetricsDomainResolutionProtocol =
-        UrlSessionTaskMetricsDomainResolutionProtocol(1);
-
-    /// `Foundation.URLSessionTaskMetrics.DomainResolutionProtocol.tcp`.
-    pub const TCP: UrlSessionTaskMetricsDomainResolutionProtocol =
-        UrlSessionTaskMetricsDomainResolutionProtocol(2);
-
-    /// `Foundation.URLSessionTaskMetrics.DomainResolutionProtocol.tls`.
-    pub const TLS: UrlSessionTaskMetricsDomainResolutionProtocol =
-        UrlSessionTaskMetricsDomainResolutionProtocol(3);
-
-    /// `Foundation.URLSessionTaskMetrics.DomainResolutionProtocol.https`.
-    pub const HTTPS: UrlSessionTaskMetricsDomainResolutionProtocol =
-        UrlSessionTaskMetricsDomainResolutionProtocol(4);
 }

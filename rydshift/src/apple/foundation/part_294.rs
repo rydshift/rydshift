@@ -3,214 +3,174 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlError {
-    /// `Foundation.URLError.cannotCreateFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotCreateFile"))]
-    pub fn cannot_create_file(platform: Platform) -> UrlErrorCode {
+impl Url {
+    /// `Foundation.URL.moviesDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "moviesDirectory"))]
+    pub fn movies_directory(platform: Platform) -> Url {
         platform.never()
     }
 
-    /// `Foundation.URLError.cannotOpenFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotOpenFile"))]
-    pub fn cannot_open_file(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.URL.musicDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "musicDirectory"))]
+    pub fn music_directory(platform: Platform) -> Url {
         platform.never()
     }
 
-    /// `Foundation.URLError.cannotCloseFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotCloseFile"))]
-    pub fn cannot_close_file(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.URL.picturesDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "picturesDirectory"))]
+    pub fn pictures_directory(platform: Platform) -> Url {
         platform.never()
     }
 
-    /// `Foundation.URLError.cannotWriteToFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotWriteToFile"))]
-    pub fn cannot_write_to_file(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.cannotRemoveFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotRemoveFile"))]
-    pub fn cannot_remove_file(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.cannotMoveFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotMoveFile"))]
-    pub fn cannot_move_file(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.downloadDecodingFailedMidStream`.
+    /// `Foundation.URL.sharedPublicDirectory`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "downloadDecodingFailedMidStream")
+        rydshift_tool::apple(static_property = "sharedPublicDirectory")
     )]
-    pub fn download_decoding_failed_mid_stream(platform: Platform) -> UrlErrorCode {
+    pub fn shared_public_directory(platform: Platform) -> Url {
         platform.never()
     }
 
-    /// `Foundation.URLError.downloadDecodingFailedToComplete`.
+    /// `Foundation.URL.trashDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "trashDirectory"))]
+    pub fn trash_directory(platform: Platform) -> Url {
+        platform.never()
+    }
+
+    /// `Foundation.URL.init(for:in:appropriateFor:create:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "downloadDecodingFailedToComplete")
+        rydshift_tool::apple(init = "init(for:in:appropriateFor:create:)", throws)
     )]
-    pub fn download_decoding_failed_to_complete(platform: Platform) -> UrlErrorCode {
+    pub fn with_for_in_appropriate_for_create(
+        platform: Platform,
+        directory: FileManagerSearchPathDirectory,
+        domain: FileManagerSearchPathDomainMask,
+        url: Option<&Url>,
+        should_create: bool,
+    ) -> Result<Url, Error> {
+        let _ = (directory, domain, url, should_create);
         platform.never()
     }
 
-    /// `Foundation.URLError.internationalRoamingOff`.
+    /// `Foundation.URL.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.init(fileReferenceLiteralResourceName:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "internationalRoamingOff")
+        rydshift_tool::apple(init = "init(fileReferenceLiteralResourceName:)")
     )]
-    pub fn international_roaming_off(platform: Platform) -> UrlErrorCode {
+    pub fn with_file_reference_literal_resource_name(platform: Platform, name: &str) -> Url {
+        let _ = name;
         platform.never()
     }
 
-    /// `Foundation.URLError.callIsActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "callIsActive"))]
-    pub fn call_is_active(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.URL.formatted()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formatted()"))]
+    pub fn formatted(&self) -> String {
+        match self.absent {}
+    }
+}
+
+impl Url {
+    /// `Foundation.URL.resourceBytes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resourceBytes"))]
+    pub fn resource_bytes(&self) -> UrlAsyncBytes {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.init(resource:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(resource:)"))]
+    pub fn with_resource(platform: Platform, resource: &UrlResource) -> Option<Url> {
+        let _ = resource;
         platform.never()
     }
 }
 
-impl UrlError {
-    /// `Foundation.URLError.dataNotAllowed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dataNotAllowed"))]
-    pub fn data_not_allowed(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.requestBodyStreamExhausted`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "requestBodyStreamExhausted")
-    )]
-    pub fn request_body_stream_exhausted(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.backgroundSessionRequiresSharedContainer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "backgroundSessionRequiresSharedContainer")
-    )]
-    pub fn background_session_requires_shared_container(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.backgroundSessionInUseByAnotherProcess`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "backgroundSessionInUseByAnotherProcess")
-    )]
-    pub fn background_session_in_use_by_another_process(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.backgroundSessionWasDisconnected`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "backgroundSessionWasDisconnected")
-    )]
-    pub fn background_session_was_disconnected(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-}
-
-/// `Foundation.URLError.BackgroundTaskCancelledReason`.
+/// `Foundation.URL.AsyncBytes`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "Foundation.URLError.BackgroundTaskCancelledReason")
+    rydshift_tool::apple(structure = "Foundation.URL.AsyncBytes")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UrlErrorBackgroundTaskCancelledReason {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "userForceQuitApplication"))]
-    UserForceQuitApplication,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "backgroundUpdatesDisabled"))]
-    BackgroundUpdatesDisabled,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "insufficientSystemResources"))]
-    InsufficientSystemResources,
-}
-
-/// `Foundation.URLError.Code`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.URLError.Code"))]
-pub struct UrlErrorCode {
+pub struct UrlAsyncBytes {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UrlErrorCode {
+impl Clone for UrlAsyncBytes {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UrlErrorCode {
-    /// `Foundation.URLError.Code.rawValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue"))]
-    pub fn raw_value(&self) -> isize {
+impl UrlAsyncBytes {
+    /// `Foundation.URL.AsyncBytes.makeAsyncIterator()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeAsyncIterator()"))]
+    pub fn make_async_iterator(&self) -> UrlAsyncBytesAsyncIterator {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.URL.AsyncBytes.AsyncIterator`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.URL.AsyncBytes.AsyncIterator")
+)]
+pub struct UrlAsyncBytesAsyncIterator {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlAsyncBytesAsyncIterator {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.URLAuthenticationChallenge`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.URLAuthenticationChallenge")
+)]
+pub struct UrlAuthenticationChallenge {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlAuthenticationChallenge {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UrlAuthenticationChallenge {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.URLError.Code.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: isize) -> UrlErrorCode {
-        let _ = raw_value;
-        platform.never()
+    /// The value, where `object` is a `Foundation.URLAuthenticationChallenge`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UrlAuthenticationChallenge> {
+        let _ = object;
+        None
     }
 
-    /// `Foundation.URLError.Code.unknown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unknown"))]
-    pub fn unknown(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.cancelled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cancelled"))]
-    pub fn cancelled(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.badURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "badURL"))]
-    pub fn bad_url(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.timedOut`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "timedOut"))]
-    pub fn timed_out(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.unsupportedURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unsupportedURL"))]
-    pub fn unsupported_url(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.cannotFindHost`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotFindHost"))]
-    pub fn cannot_find_host(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.cannotConnectToHost`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "cannotConnectToHost")
-    )]
-    pub fn cannot_connect_to_host(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.networkConnectionLost`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "networkConnectionLost")
-    )]
-    pub fn network_connection_lost(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UrlAuthenticationChallenge) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

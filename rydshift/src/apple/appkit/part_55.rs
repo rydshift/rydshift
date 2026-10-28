@@ -3,218 +3,214 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsBrowser {
-    /// `AppKit.NSBrowser.validateVisibleColumns()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateVisibleColumns()"))]
-    pub fn validate_visible_columns(&self) {
+impl NsArrayController {
+    /// `AppKit.NSArrayController.canSelectPrevious`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canSelectPrevious"))]
+    pub fn can_select_previous(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSBrowser.scrollColumnsRight(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollColumnsRight(by:)"))]
-    pub fn scroll_columns_right(&self, shift_amount: isize) {
-        let _ = shift_amount;
+    /// `AppKit.NSArrayController.addObject(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addObject(_:)"))]
+    pub fn add_object(&self, object: &NsObject) {
+        let _ = object;
         match self.absent {}
     }
 
-    /// `AppKit.NSBrowser.scrollColumnsLeft(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollColumnsLeft(by:)"))]
-    pub fn scroll_columns_left(&self, shift_amount: isize) {
-        let _ = shift_amount;
+    /// `AppKit.NSArrayController.add(contentsOf:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "add(contentsOf:)"))]
+    pub fn add_(&self, objects: &[&NsObject]) {
+        let _ = objects;
         match self.absent {}
     }
 
-    /// `AppKit.NSBrowser.scrollColumnToVisible(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollColumnToVisible(_:)"))]
-    pub fn scroll_column_to_visible(&self, column: isize) {
-        let _ = column;
+    /// `AppKit.NSArrayController.insert(_:atArrangedObjectIndex:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insert(_:atArrangedObjectIndex:)")
+    )]
+    pub fn insert_at_arranged_object_index(&self, object: &NsObject, index: isize) {
+        let _ = (object, index);
         match self.absent {}
     }
 
-    /// `AppKit.NSBrowser.lastColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastColumn"))]
-    pub fn last_column(&self) -> isize {
+    /// `AppKit.NSArrayController.insert(contentsOf:atArrangedObjectIndexes:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insert(contentsOf:atArrangedObjectIndexes:)")
+    )]
+    pub fn insert_contents_of_at_arranged_object_indexes(
+        &self,
+        objects: &[&NsObject],
+        indexes: &IndexSet,
+    ) {
+        let _ = (objects, indexes);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSBrowser.lastColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastColumn", set))]
-    pub fn set_last_column(&self, value: isize) {
-        let _ = value;
+    /// `AppKit.NSArrayController.remove(atArrangedObjectIndex:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "remove(atArrangedObjectIndex:)")
+    )]
+    pub fn remove_at_arranged_object_index(&self, index: isize) {
+        let _ = index;
         match self.absent {}
     }
 
-    /// `AppKit.NSBrowser.addColumn()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addColumn()"))]
-    pub fn add_column(&self) {
+    /// `AppKit.NSArrayController.remove(atArrangedObjectIndexes:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "remove(atArrangedObjectIndexes:)")
+    )]
+    pub fn remove_at_arranged_object_indexes(&self, indexes: &IndexSet) {
+        let _ = indexes;
         match self.absent {}
     }
 
-    /// `AppKit.NSBrowser.numberOfVisibleColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfVisibleColumns"))]
-    pub fn number_of_visible_columns(&self) -> isize {
+    /// `AppKit.NSArrayController.removeObject(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeObject(_:)"))]
+    pub fn remove_object(&self, object: &NsObject) {
+        let _ = object;
         match self.absent {}
     }
 
-    /// `AppKit.NSBrowser.firstVisibleColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstVisibleColumn"))]
-    pub fn first_visible_column(&self) -> isize {
+    /// `AppKit.NSArrayController.remove(contentsOf:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(contentsOf:)"))]
+    pub fn remove_contents_of(&self, objects: &[&NsObject]) {
+        let _ = objects;
         match self.absent {}
     }
 
-    /// `AppKit.NSBrowser.lastVisibleColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastVisibleColumn"))]
-    pub fn last_visible_column(&self) -> isize {
+    /// `AppKit.NSArrayController.init(content:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(content:)"))]
+    pub fn with_content(platform: Platform, content: Option<&NsObject>) -> NsArrayController {
+        let _ = content;
+        platform.never()
+    }
+}
+
+impl NsArrayController {
+    /// `AppKit.NSArrayController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsArrayController> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSArrayController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsArrayController {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSAttributedString.DocumentAttributeKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.NSAttributedString.DocumentAttributeKey")
+)]
+pub struct NsAttributedStringDocumentAttributeKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsAttributedStringDocumentAttributeKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsBrowser {
-    /// `AppKit.NSBrowser.selectAll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
-    pub fn select_all(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+impl NsAttributedStringDocumentAttributeKey {
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", module = "AppKit"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsAttributedStringDocumentAttributeKey {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.tile()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tile()"))]
-    pub fn tile(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.doClick(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "doClick(_:)"))]
-    pub fn do_click(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.doDoubleClick(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "doDoubleClick(_:)"))]
-    pub fn do_double_click(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.sendAction()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendAction()"))]
-    pub fn send_action(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.titleFrame(ofColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "titleFrame(ofColumn:)"))]
-    pub fn title_frame(&self, column: isize) -> CgRect {
-        let _ = column;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.drawTitle(ofColumn:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawTitle(ofColumn:in:)"))]
-    pub fn draw_title(&self, column: isize, rect: CgRect) {
-        let _ = (column, rect);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.titleHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleHeight"))]
-    pub fn title_height(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.frame(ofColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(ofColumn:)"))]
-    pub fn frame_of_column(&self, column: isize) -> CgRect {
-        let _ = column;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.frame(ofInsideOfColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(ofInsideOfColumn:)"))]
-    pub fn frame_of_inside_of_column(&self, column: isize) -> CgRect {
-        let _ = column;
-        match self.absent {}
-    }
-}
-
-impl NsBrowser {
-    /// `AppKit.NSBrowser.frame(ofRow:inColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(ofRow:inColumn:)"))]
-    pub fn frame_of_row_in_column(&self, row: isize, column: isize) -> CgRect {
-        let _ = (row, column);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.columnWidth(forColumnContentWidth:)`.
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.init(rawValue:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "columnWidth(forColumnContentWidth:)")
+        rydshift_tool::apple(init = "init(rawValue:)", module = "AppKit")
     )]
-    pub fn column_width(&self, column_content_width: f64) -> f64 {
-        let _ = column_content_width;
-        match self.absent {}
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: &str,
+    ) -> NsAttributedStringDocumentAttributeKey {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.columnContentWidth(forColumnWidth:)`.
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.documentType`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "columnContentWidth(forColumnWidth:)")
+        rydshift_tool::apple(static_property = "documentType", module = "AppKit")
     )]
-    pub fn column_content_width(&self, column_width: f64) -> f64 {
-        let _ = column_width;
-        match self.absent {}
+    pub fn document_type(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.columnResizingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "columnResizingType"))]
-    pub fn column_resizing_type(&self) -> NsBrowserColumnResizingType {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSBrowser.columnResizingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "columnResizingType", set))]
-    pub fn set_column_resizing_type(&self, value: NsBrowserColumnResizingType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSBrowser.prefersAllColumnUserResizing`.
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.characterEncoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "prefersAllColumnUserResizing")
+        rydshift_tool::apple(static_property = "characterEncoding", module = "AppKit")
     )]
-    pub fn prefers_all_column_user_resizing(&self) -> bool {
-        match self.absent {}
+    pub fn character_encoding(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSBrowser.prefersAllColumnUserResizing`.
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.defaultAttributes`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "prefersAllColumnUserResizing", set)
+        rydshift_tool::apple(static_property = "defaultAttributes", module = "AppKit")
     )]
-    pub fn set_prefers_all_column_user_resizing(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    pub fn default_attributes(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.setWidth(_:ofColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setWidth(_:ofColumn:)"))]
-    pub fn set_width(&self, column_width: f64, column_index: isize) {
-        let _ = (column_width, column_index);
-        match self.absent {}
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.paperSize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "paperSize", module = "AppKit")
+    )]
+    pub fn paper_size(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.width(ofColumn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "width(ofColumn:)"))]
-    pub fn width(&self, column: isize) -> f64 {
-        let _ = column;
-        match self.absent {}
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.viewSize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "viewSize", module = "AppKit")
+    )]
+    pub fn view_size(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
     }
 
-    /// `AppKit.NSBrowser.rowHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowHeight"))]
-    pub fn row_height(&self) -> f64 {
-        match self.absent {}
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.viewZoom`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "viewZoom", module = "AppKit")
+    )]
+    pub fn view_zoom(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.viewMode`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "viewMode", module = "AppKit")
+    )]
+    pub fn view_mode(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSAttributedString.DocumentAttributeKey.defaultFontExcluded`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "defaultFontExcluded", module = "AppKit")
+    )]
+    pub fn default_font_excluded(platform: Platform) -> NsAttributedStringDocumentAttributeKey {
+        platform.never()
     }
 }

@@ -3,250 +3,196 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiApplication {
-    /// `UIKit.UIApplication.supportsAlternateIcons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "supportsAlternateIcons"))]
-    pub fn supports_alternate_icons(&self) -> bool {
+impl UiActivityViewControllerCollaborationModeRestriction {
+    /// `UIKit.UIActivityViewController.CollaborationModeRestriction.disabledMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "disabledMode"))]
+    pub fn disabled_mode(&self) -> UiActivityCollaborationMode {
         match self.absent {}
     }
 
-    /// `UIKit.UIApplication.alternateIconName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternateIconName"))]
-    pub fn alternate_icon_name(&self) -> Option<String> {
+    /// `UIKit.UIActivityViewController.CollaborationModeRestriction.alertTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alertTitle"))]
+    pub fn alert_title(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UIApplication.extendStateRestoration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "extendStateRestoration()"))]
-    pub fn extend_state_restoration(&self) {
+    /// `UIKit.UIActivityViewController.CollaborationModeRestriction.alertMessage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alertMessage"))]
+    pub fn alert_message(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UIApplication.completeStateRestoration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "completeStateRestoration()"))]
-    pub fn complete_state_restoration(&self) {
+    /// `UIKit.UIActivityViewController.CollaborationModeRestriction.alertDismissButtonTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alertDismissButtonTitle"))]
+    pub fn alert_dismiss_button_title(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UIApplication.ignoreSnapshotOnNextApplicationLaunch()`.
+    /// `UIKit.UIActivityViewController.CollaborationModeRestriction.alertRecoverySuggestionButtonTitle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "ignoreSnapshotOnNextApplicationLaunch()")
+        rydshift_tool::apple(property = "alertRecoverySuggestionButtonTitle")
     )]
-    pub fn ignore_snapshot_on_next_application_launch(&self) {
+    pub fn alert_recovery_suggestion_button_title(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `UIKit.UIApplication.didEnterBackgroundNotification`.
+    /// `UIKit.UIActivityViewController.CollaborationModeRestriction.alertRecoverySuggestionButtonLaunchURL`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didEnterBackgroundNotification")
+        rydshift_tool::apple(property = "alertRecoverySuggestionButtonLaunchURL")
     )]
-    pub fn did_enter_background_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn alert_recovery_suggestion_button_launch_url(&self) -> Option<Url> {
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.willEnterForegroundNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willEnterForegroundNotification")
-    )]
-    pub fn will_enter_foreground_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.didFinishLaunchingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didFinishLaunchingNotification")
-    )]
-    pub fn did_finish_launching_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.didBecomeActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didBecomeActiveNotification")
-    )]
-    pub fn did_become_active_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.willResignActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willResignActiveNotification")
-    )]
-    pub fn will_resign_active_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-}
-
-impl UiApplication {
-    /// `UIKit.UIApplication.didReceiveMemoryWarningNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didReceiveMemoryWarningNotification")
-    )]
-    pub fn did_receive_memory_warning_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.willTerminateNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willTerminateNotification")
-    )]
-    pub fn will_terminate_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.significantTimeChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "significantTimeChangeNotification")
-    )]
-    pub fn significant_time_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.backgroundRefreshStatusDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "backgroundRefreshStatusDidChangeNotification")
-    )]
-    pub fn background_refresh_status_did_change_notification(
+    /// `UIKit.UIActivityViewController.CollaborationModeRestriction.init(disabledMode:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(disabledMode:)"))]
+    pub fn with_disabled_mode(
         main: MainThread,
-    ) -> NsNotificationName {
+        disabled_mode: UiActivityCollaborationMode,
+    ) -> UiActivityViewControllerCollaborationModeRestriction {
+        let _ = disabled_mode;
         main.never()
     }
 
-    /// `UIKit.UIApplication.protectedDataWillBecomeUnavailableNotification`.
+    /// `UIKit.UIActivityViewController.CollaborationModeRestriction.init(disabledMode:alertTitle:alertMessage:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "protectedDataWillBecomeUnavailableNotification")
+        rydshift_tool::apple(init = "init(disabledMode:alertTitle:alertMessage:)")
     )]
-    pub fn protected_data_will_become_unavailable_notification(
+    pub fn with_disabled_mode_alert_title_alert_message(
         main: MainThread,
-    ) -> NsNotificationName {
+        disabled_mode: UiActivityCollaborationMode,
+        alert_title: &str,
+        alert_message: &str,
+    ) -> UiActivityViewControllerCollaborationModeRestriction {
+        let _ = (disabled_mode, alert_title, alert_message);
         main.never()
     }
 
-    /// `UIKit.UIApplication.protectedDataDidBecomeAvailableNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "protectedDataDidBecomeAvailableNotification")
-    )]
-    pub fn protected_data_did_become_available_notification(
-        main: MainThread,
-    ) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.openSettingsURLString`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "openSettingsURLString")
-    )]
-    pub fn open_settings_url_string(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.openDefaultApplicationsSettingsURLString`.
+    /// `UIKit.UIActivityViewController.CollaborationModeRestriction.init(disabledMode:alertTitle:alertMessage:alertDismissButtonTitle:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "openDefaultApplicationsSettingsURLString",
-            available = "iOS 18.3, macCatalyst 18.3"
+            init = "init(disabledMode:alertTitle:alertMessage:alertDismissButtonTitle:)"
         )
     )]
-    pub fn open_default_applications_settings_url_string(
+    pub fn with_disabled_mode_alert_title_alert_message_alert_dismiss_button_title(
         main: MainThread,
-        since: SinceIos18_3Catalyst18_3,
-    ) -> String {
-        let _ = since;
+        disabled_mode: UiActivityCollaborationMode,
+        alert_title: &str,
+        alert_message: &str,
+        alert_dismiss_button_title: &str,
+    ) -> UiActivityViewControllerCollaborationModeRestriction {
+        let _ = (
+            disabled_mode,
+            alert_title,
+            alert_message,
+            alert_dismiss_button_title,
+        );
         main.never()
     }
 
-    /// `UIKit.UIApplication.userDidTakeScreenshotNotification`.
+    /// `UIKit.UIActivityViewController.CollaborationModeRestriction.init(disabledMode:alertTitle:alertMessage:alertDismissButtonTitle:alertRecoverySuggestionButtonTitle:alertRecoverySuggestionButtonLaunch:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "userDidTakeScreenshotNotification")
+        rydshift_tool::apple(
+            init = "init(disabledMode:alertTitle:alertMessage:alertDismissButtonTitle:alertRecoverySuggestionButtonTitle:alertRecoverySuggestionButtonLaunch:)"
+        )
     )]
-    pub fn user_did_take_screenshot_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.invalidInterfaceOrientationException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "invalidInterfaceOrientationException")
-    )]
-    pub fn invalid_interface_orientation_exception(main: MainThread) -> NsExceptionName {
+    pub fn with_disabled_mode_alert_title_alert_message_alert_dismiss_button_title_alert_recovery_suggestion_button_title_alert_recovery_suggestion_button_launch(
+        main: MainThread,
+        disabled_mode: UiActivityCollaborationMode,
+        alert_title: &str,
+        alert_message: &str,
+        alert_dismiss_button_title: &str,
+        alert_recovery_suggestion_button_title: &str,
+        alert_recovery_suggestion_button_launch_url: &Url,
+    ) -> UiActivityViewControllerCollaborationModeRestriction {
+        let _ = (
+            disabled_mode,
+            alert_title,
+            alert_message,
+            alert_dismiss_button_title,
+            alert_recovery_suggestion_button_title,
+            alert_recovery_suggestion_button_launch_url,
+        );
         main.never()
     }
 }
 
-impl UiApplication {
-    /// `UIKit.UIApplication.backgroundFetchIntervalMinimum`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "backgroundFetchIntervalMinimum")
-    )]
-    pub fn background_fetch_interval_minimum(main: MainThread) -> f64 {
+impl UiActivityViewControllerCollaborationModeRestriction {
+    /// `UIKit.UIActivityViewController.CollaborationModeRestriction.description()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "description()"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIActivityViewController.CollaborationModeRestriction.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(
+        main: MainThread,
+        coder: &NsCoder,
+    ) -> Option<UiActivityViewControllerCollaborationModeRestriction> {
+        let _ = coder;
         main.never()
     }
 
-    /// `UIKit.UIApplication.backgroundFetchIntervalNever`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "backgroundFetchIntervalNever")
-    )]
-    pub fn background_fetch_interval_never(main: MainThread) -> f64 {
-        main.never()
+    /// `UIKit.UIActivityViewController.CollaborationModeRestriction.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiApplication {
+    /// `UIKit.UIActivityViewController.CollaborationModeRestriction.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(main: MainThread) -> bool {
         main.never()
     }
 }
 
-/// `UIKit.UIApplication.ExtensionPointIdentifier`.
+/// `UIKit.UIAlertAction`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIApplication.ExtensionPointIdentifier")
+    rydshift_tool::apple(class = "UIKit.UIAlertAction", main_actor)
 )]
-pub struct UiApplicationExtensionPointIdentifier {
+pub struct UiAlertAction {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiApplicationExtensionPointIdentifier {
+impl Clone for UiAlertAction {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiApplicationExtensionPointIdentifier {
-    /// `UIKit.UIApplication.ExtensionPointIdentifier.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(
-        main: MainThread,
-        raw_value: &str,
-    ) -> UiApplicationExtensionPointIdentifier {
-        let _ = raw_value;
-        main.never()
+impl UiAlertAction {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `UIKit.UIApplication.ExtensionPointIdentifier.keyboard`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "keyboard", main_actor)
-    )]
-    pub fn keyboard(main: MainThread) -> UiApplicationExtensionPointIdentifier {
-        main.never()
+    /// The value, where `object` is a `UIKit.UIAlertAction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiAlertAction> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiAlertAction) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

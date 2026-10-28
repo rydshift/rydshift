@@ -3,199 +3,191 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewController {
-    /// `UIKit.UIViewController.showDetailTargetDidChangeNotification`.
+impl UiTextView {
+    /// `UIKit.UITextView.setBaseWritingDirection(_:for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "showDetailTargetDidChangeNotification")
+        rydshift_tool::apple(method = "setBaseWritingDirection(_:for:)")
     )]
-    pub fn show_detail_target_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIViewController.hierarchyInconsistencyException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "hierarchyInconsistencyException")
-    )]
-    pub fn hierarchy_inconsistency_exception(main: MainThread) -> NsExceptionName {
-        main.never()
-    }
-
-    /// `UIKit.UIViewController.navigationItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "navigationItem"))]
-    pub fn navigation_item(&self) -> UiNavigationItem {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.hidesBottomBarWhenPushed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBottomBarWhenPushed"))]
-    pub fn hides_bottom_bar_when_pushed(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.hidesBottomBarWhenPushed`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "hidesBottomBarWhenPushed", set)
-    )]
-    pub fn set_hides_bottom_bar_when_pushed(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.navigationController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "navigationController"))]
-    pub fn navigation_controller(&self) -> Option<UiNavigationController> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.toolbarItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbarItems"))]
-    pub fn toolbar_items(&self) -> Option<Vec<UiBarButtonItem>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.toolbarItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbarItems", set))]
-    pub fn set_toolbar_items(&self, value: Option<&[&UiBarButtonItem]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.setToolbarItems(_:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setToolbarItems(_:animated:)")
-    )]
-    pub fn set_toolbar_items_animated(
+    pub fn set_base_writing_direction(
         &self,
-        toolbar_items: Option<&[&UiBarButtonItem]>,
-        animated: bool,
+        writing_direction: NsWritingDirection,
+        range: &UiTextRange,
     ) {
-        let _ = (toolbar_items, animated);
+        let _ = (writing_direction, range);
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.splitViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "splitViewController"))]
-    pub fn split_view_controller(&self) -> Option<UiSplitViewController> {
+    /// `UIKit.UITextView.firstRect(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstRect(for:)"))]
+    pub fn first_rect(&self, range: &UiTextRange) -> CgRect {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.caretRect(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretRect(for:)"))]
+    pub fn caret_rect(&self, position: &UiTextPosition) -> CgRect {
+        let _ = position;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.selectionRects(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectionRects(for:)"))]
+    pub fn selection_rects(&self, range: &UiTextRange) -> Vec<UiTextSelectionRect> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.closestPosition(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closestPosition(to:)"))]
+    pub fn closest_position_to(&self, point: CgPoint) -> Option<UiTextPosition> {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.closestPosition(to:within:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closestPosition(to:within:)"))]
+    pub fn closest_position_to_within(
+        &self,
+        point: CgPoint,
+        range: &UiTextRange,
+    ) -> Option<UiTextPosition> {
+        let _ = (point, range);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.characterRange(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterRange(at:)"))]
+    pub fn character_range_at(&self, point: CgPoint) -> Option<UiTextRange> {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.shouldChangeText(in:replacementText:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "shouldChangeText(in:replacementText:)")
+    )]
+    pub fn should_change_text(&self, range: &UiTextRange, text: &str) -> bool {
+        let _ = (range, text);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.position(within:atCharacterOffset:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "position(within:atCharacterOffset:)")
+    )]
+    pub fn position_within_at_character_offset(
+        &self,
+        range: &UiTextRange,
+        offset: isize,
+    ) -> Option<UiTextPosition> {
+        let _ = (range, offset);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.characterOffset(of:within:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterOffset(of:within:)"))]
+    pub fn character_offset(&self, position: &UiTextPosition, range: &UiTextRange) -> isize {
+        let _ = (position, range);
         match self.absent {}
     }
 }
 
-impl UiViewController {
-    /// `UIKit.UIViewController.collapseSecondaryViewController(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collapseSecondaryViewController(_:for:)")
-    )]
-    pub fn collapse_secondary_view_controller(
-        &self,
-        secondary_view_controller: &UiViewController,
-        split_view_controller: &UiSplitViewController,
-    ) {
-        let _ = (secondary_view_controller, split_view_controller);
+impl UiTextView {
+    /// `UIKit.UITextView.textInputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInputView"))]
+    pub fn text_input_view(&self) -> UiView {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.separateSecondaryViewController(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "separateSecondaryViewController(for:)")
-    )]
-    pub fn separate_secondary_view_controller(
-        &self,
-        split_view_controller: &UiSplitViewController,
-    ) -> Option<UiViewController> {
-        let _ = split_view_controller;
+    /// `UIKit.UITextView.selectionAffinity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionAffinity"))]
+    pub fn selection_affinity(&self) -> UiTextStorageDirection {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.tabBarItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabBarItem"))]
-    pub fn tab_bar_item(&self) -> Option<UiTabBarItem> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.tabBarItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabBarItem", set))]
-    pub fn set_tab_bar_item(&self, value: Option<&UiTabBarItem>) {
+    /// Sets `UIKit.UITextView.selectionAffinity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionAffinity", set))]
+    pub fn set_selection_affinity(&self, value: UiTextStorageDirection) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.tabBarController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabBarController"))]
-    pub fn tab_bar_controller(&self) -> Option<UiTabBarController> {
+    /// `UIKit.UITextView.insertDictationResult(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertDictationResult(_:)"))]
+    pub fn insert_dictation_result(&self, dictation_result: &[&UiDictationPhrase]) {
+        let _ = dictation_result;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.childViewControllerForTouchBar`.
+    /// `UIKit.UITextView.dictationRecordingDidEnd()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dictationRecordingDidEnd()"))]
+    pub fn dictation_recording_did_end(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.dictationRecognitionFailed()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "childViewControllerForTouchBar",
-            available = "macCatalyst 18.0"
-        )
+        rydshift_tool::apple(method = "dictationRecognitionFailed()")
     )]
-    pub fn child_view_controller_for_touch_bar(&self) -> Option<UiViewController> {
+    pub fn dictation_recognition_failed(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.setNeedsTouchBarUpdate()`.
+    /// `UIKit.UITextView.frame(forDictationResultPlaceholder:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setNeedsTouchBarUpdate()", available = "macCatalyst 18.0")
+        rydshift_tool::apple(method = "frame(forDictationResultPlaceholder:)")
     )]
-    pub fn set_needs_touch_bar_update(&self) {
+    pub fn frame(&self, placeholder: &NsObject) -> CgRect {
+        let _ = placeholder;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiViewController {
-        main.never()
-    }
-}
-
-/// `UIKit.UIViewController.Transition`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIViewController.Transition", main_actor)
-)]
-pub struct UiViewControllerTransition {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiViewControllerTransition {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiViewControllerTransition {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `UIKit.UITextView.removeDictationResultPlaceholder(_:willInsertResult:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeDictationResultPlaceholder(_:willInsertResult:)")
+    )]
+    pub fn remove_dictation_result_placeholder(
+        &self,
+        placeholder: &NsObject,
+        will_insert_result: bool,
+    ) {
+        let _ = (placeholder, will_insert_result);
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIViewController.Transition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiViewControllerTransition> {
-        let _ = object;
-        None
+    /// `UIKit.UITextView.insertText(_:alternatives:style:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertText(_:alternatives:style:)")
+    )]
+    pub fn insert_text_alternatives_style(
+        &self,
+        text: &str,
+        alternatives: &[&str],
+        style: UiTextAlternativeStyle,
+    ) {
+        let _ = (text, alternatives, style);
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiViewControllerTransition) -> bool {
-        let _ = other;
+    /// `UIKit.UITextView.setAttributedMarkedText(_:selectedRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAttributedMarkedText(_:selectedRange:)")
+    )]
+    pub fn set_attributed_marked_text(
+        &self,
+        marked_text: Option<&NsAttributedString>,
+        selected_range: NsRange,
+    ) {
+        let _ = (marked_text, selected_range);
         match self.absent {}
     }
 }

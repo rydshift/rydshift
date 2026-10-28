@@ -3,181 +3,226 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSplitView {
-    /// `AppKit.NSSplitView.maxPossiblePositionOfDivider(at:)`.
+impl NsPopover {
+    /// `AppKit.NSPopover.setAccessibilitySortDirection(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "maxPossiblePositionOfDivider(at:)")
+        rydshift_tool::apple(method = "setAccessibilitySortDirection(_:)")
     )]
-    pub fn max_possible_position_of_divider(&self, divider_index: isize) -> f64 {
-        let _ = divider_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSplitView.setPosition(_:ofDividerAt:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setPosition(_:ofDividerAt:)"))]
-    pub fn set_position(&self, position: f64, divider_index: isize) {
-        let _ = (position, divider_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSplitView.holdingPriorityForSubview(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "holdingPriorityForSubview(at:)")
-    )]
-    pub fn holding_priority_for_subview(&self, subview_index: isize) -> NsLayoutConstraintPriority {
-        let _ = subview_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSplitView.setHoldingPriority(_:forSubviewAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setHoldingPriority(_:forSubviewAt:)")
-    )]
-    pub fn set_holding_priority(
+    pub fn set_accessibility_sort_direction(
         &self,
-        priority: &NsLayoutConstraintPriority,
-        subview_index: isize,
+        accessibility_sort_direction: NsAccessibilitySortDirection,
     ) {
-        let _ = (priority, subview_index);
+        let _ = accessibility_sort_direction;
         match self.absent {}
     }
 
-    /// `AppKit.NSSplitView.arrangesAllSubviews`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrangesAllSubviews"))]
-    pub fn arranges_all_subviews(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSplitView.arrangesAllSubviews`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrangesAllSubviews", set))]
-    pub fn set_arranges_all_subviews(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSplitView.arrangedSubviews`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrangedSubviews"))]
-    pub fn arranged_subviews(&self) -> Vec<NsView> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSplitView.addArrangedSubview(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addArrangedSubview(_:)"))]
-    pub fn add_arranged_subview(&self, view: &NsView) {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSplitView.insertArrangedSubview(_:at:)`.
+    /// `AppKit.NSPopover.setAccessibilityRowHeaderUIElements(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertArrangedSubview(_:at:)")
+        rydshift_tool::apple(method = "setAccessibilityRowHeaderUIElements(_:)")
     )]
-    pub fn insert_arranged_subview(&self, view: &NsView, index: isize) {
-        let _ = (view, index);
+    pub fn set_accessibility_row_header_ui_elements(
+        &self,
+        accessibility_row_header_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_row_header_ui_elements;
         match self.absent {}
     }
 
-    /// `AppKit.NSSplitView.removeArrangedSubview(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeArrangedSubview(_:)"))]
-    pub fn remove_arranged_subview(&self, view: &NsView) {
-        let _ = view;
-        match self.absent {}
-    }
-}
-
-impl NsSplitView {
-    /// `AppKit.NSSplitView.willResizeSubviewsNotification`.
+    /// `AppKit.NSPopover.setAccessibilitySelectedCells(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "willResizeSubviewsNotification")
+        rydshift_tool::apple(method = "setAccessibilitySelectedCells(_:)")
     )]
-    pub fn will_resize_subviews_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn set_accessibility_selected_cells(
+        &self,
+        accessibility_selected_cells: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_selected_cells;
+        match self.absent {}
     }
 
-    /// `AppKit.NSSplitView.didResizeSubviewsNotification`.
+    /// `AppKit.NSPopover.setAccessibilityVisibleCells(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didResizeSubviewsNotification")
+        rydshift_tool::apple(method = "setAccessibilityVisibleCells(_:)")
     )]
-    pub fn did_resize_subviews_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn set_accessibility_visible_cells(
+        &self,
+        accessibility_visible_cells: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_visible_cells;
+        match self.absent {}
     }
 
-    /// `AppKit.NSSplitView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsSplitView {
-        let _ = frame_rect;
-        main.never()
+    /// `AppKit.NSPopover.setAccessibilityColumnHeaderUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityColumnHeaderUIElements(_:)")
+    )]
+    pub fn set_accessibility_column_header_ui_elements(
+        &self,
+        accessibility_column_header_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_column_header_ui_elements;
+        match self.absent {}
     }
 
-    /// `AppKit.NSSplitView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsSplitView> {
-        let _ = coder;
-        main.never()
+    /// `AppKit.NSPopover.accessibilityRowIndexRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityRowIndexRange()")
+    )]
+    pub fn accessibility_row_index_range(&self) -> NsRange {
+        match self.absent {}
     }
 
-    /// `AppKit.NSSplitView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsSplitView {
-        main.never()
+    /// `AppKit.NSPopover.setAccessibilityRowIndexRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRowIndexRange(_:)")
+    )]
+    pub fn set_accessibility_row_index_range(&self, accessibility_row_index_range: NsRange) {
+        let _ = accessibility_row_index_range;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSSplitViewController`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSSplitViewController", main_actor)
-)]
-pub struct NsSplitViewController {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
+    /// `AppKit.NSPopover.accessibilityColumnIndexRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityColumnIndexRange()")
+    )]
+    pub fn accessibility_column_index_range(&self) -> NsRange {
+        match self.absent {}
+    }
 
-impl Clone for NsSplitViewController {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `AppKit.NSPopover.setAccessibilityColumnIndexRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityColumnIndexRange(_:)")
+    )]
+    pub fn set_accessibility_column_index_range(&self, accessibility_column_index_range: NsRange) {
+        let _ = accessibility_column_index_range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityInsertionPointLineNumber()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityInsertionPointLineNumber()")
+    )]
+    pub fn accessibility_insertion_point_line_number(&self) -> isize {
         match self.absent {}
     }
 }
 
-impl NsSplitViewController {
-    /// The value as a `AppKit.NSViewController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view_controller(&self) -> NsViewController {
+impl NsPopover {
+    /// `AppKit.NSPopover.setAccessibilityInsertionPointLineNumber(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityInsertionPointLineNumber(_:)")
+    )]
+    pub fn set_accessibility_insertion_point_line_number(
+        &self,
+        accessibility_insertion_point_line_number: isize,
+    ) {
+        let _ = accessibility_insertion_point_line_number;
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_responder(&self) -> NsResponder {
+    /// `AppKit.NSPopover.accessibilitySharedCharacterRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySharedCharacterRange()")
+    )]
+    pub fn accessibility_shared_character_range(&self) -> NsRange {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSPopover.setAccessibilitySharedCharacterRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySharedCharacterRange(_:)")
+    )]
+    pub fn set_accessibility_shared_character_range(
+        &self,
+        accessibility_shared_character_range: NsRange,
+    ) {
+        let _ = accessibility_shared_character_range;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSSplitViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsSplitViewController> {
-        let _ = object;
-        None
+    /// `AppKit.NSPopover.setAccessibilitySharedTextUIElements(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySharedTextUIElements(_:)")
+    )]
+    pub fn set_accessibility_shared_text_ui_elements(
+        &self,
+        accessibility_shared_text_ui_elements: Option<&[&NsObject]>,
+    ) {
+        let _ = accessibility_shared_text_ui_elements;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsSplitViewController) -> bool {
-        let _ = other;
+    /// `AppKit.NSPopover.accessibilityVisibleCharacterRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityVisibleCharacterRange()")
+    )]
+    pub fn accessibility_visible_character_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityVisibleCharacterRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityVisibleCharacterRange(_:)")
+    )]
+    pub fn set_accessibility_visible_character_range(
+        &self,
+        accessibility_visible_character_range: NsRange,
+    ) {
+        let _ = accessibility_visible_character_range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityNumberOfCharacters()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityNumberOfCharacters()")
+    )]
+    pub fn accessibility_number_of_characters(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityNumberOfCharacters(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityNumberOfCharacters(_:)")
+    )]
+    pub fn set_accessibility_number_of_characters(
+        &self,
+        accessibility_number_of_characters: isize,
+    ) {
+        let _ = accessibility_number_of_characters;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilitySelectedText()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilitySelectedText()"))]
+    pub fn accessibility_selected_text(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilitySelectedText(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedText(_:)")
+    )]
+    pub fn set_accessibility_selected_text(&self, accessibility_selected_text: Option<&str>) {
+        let _ = accessibility_selected_text;
         match self.absent {}
     }
 }

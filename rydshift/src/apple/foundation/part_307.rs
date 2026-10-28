@@ -3,201 +3,170 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.isApplication`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isApplication"))]
-    pub fn is_application(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.applicationIsScriptable`.
+impl UrlRequest {
+    /// `Foundation.URLRequest.init(url:cachePolicy:timeoutInterval:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "applicationIsScriptable", available = "macOS 15.0")
+        rydshift_tool::apple(init = "init(url:cachePolicy:timeoutInterval:)")
     )]
-    pub fn application_is_scriptable(&self) -> Option<bool> {
+    pub fn with_url_cache_policy_timeout_interval(
+        platform: Platform,
+        url: &Url,
+        cache_policy: NsurlRequestCachePolicy,
+        timeout_interval: f64,
+    ) -> UrlRequest {
+        let _ = (url, cache_policy, timeout_interval);
+        platform.never()
+    }
+
+    /// `Foundation.URLRequest.url`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
+    pub fn url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.isSystemImmutable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSystemImmutable"))]
-    pub fn is_system_immutable(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.isUserImmutable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUserImmutable"))]
-    pub fn is_user_immutable(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLResourceValues.isUserImmutable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUserImmutable", set))]
-    pub fn set_is_user_immutable(&mut self, value: Option<bool>) {
+    /// Sets `Foundation.URLRequest.url`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url", set))]
+    pub fn set_url(&mut self, value: Option<&Url>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
-    pub fn is_hidden(&self) -> Option<bool> {
+    /// `Foundation.URLRequest.cachePolicy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cachePolicy"))]
+    pub fn cache_policy(&self) -> NsurlRequestCachePolicy {
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLResourceValues.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
-    pub fn set_is_hidden(&mut self, value: Option<bool>) {
+    /// Sets `Foundation.URLRequest.cachePolicy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cachePolicy", set))]
+    pub fn set_cache_policy(&mut self, value: NsurlRequestCachePolicy) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.hasHiddenExtension`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasHiddenExtension"))]
-    pub fn has_hidden_extension(&self) -> Option<bool> {
+    /// `Foundation.URLRequest.timeoutInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeoutInterval"))]
+    pub fn timeout_interval(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLResourceValues.hasHiddenExtension`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasHiddenExtension", set))]
-    pub fn set_has_hidden_extension(&mut self, value: Option<bool>) {
+    /// Sets `Foundation.URLRequest.timeoutInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeoutInterval", set))]
+    pub fn set_timeout_interval(&mut self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.creationDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "creationDate"))]
-    pub fn creation_date(&self) -> Option<Date> {
+    /// `Foundation.URLRequest.mainDocumentURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mainDocumentURL"))]
+    pub fn main_document_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLRequest.mainDocumentURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mainDocumentURL", set))]
+    pub fn set_main_document_url(&mut self, value: Option<&Url>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.networkServiceType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "networkServiceType"))]
+    pub fn network_service_type(&self) -> NsurlRequestNetworkServiceType {
         match self.absent {}
     }
 }
 
-impl UrlResourceValues {
-    /// Sets `Foundation.URLResourceValues.creationDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "creationDate", set))]
-    pub fn set_creation_date(&mut self, value: Option<&Date>) {
+impl UrlRequest {
+    /// Sets `Foundation.URLRequest.networkServiceType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "networkServiceType", set))]
+    pub fn set_network_service_type(&mut self, value: NsurlRequestNetworkServiceType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.contentAccessDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentAccessDate"))]
-    pub fn content_access_date(&self) -> Option<Date> {
+    /// `Foundation.URLRequest.allowsCellularAccess`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCellularAccess"))]
+    pub fn allows_cellular_access(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLResourceValues.contentAccessDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentAccessDate", set))]
-    pub fn set_content_access_date(&mut self, value: Option<&Date>) {
+    /// Sets `Foundation.URLRequest.allowsCellularAccess`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCellularAccess", set))]
+    pub fn set_allows_cellular_access(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.contentModificationDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentModificationDate"))]
-    pub fn content_modification_date(&self) -> Option<Date> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLResourceValues.contentModificationDate`.
+    /// `Foundation.URLRequest.allowsExpensiveNetworkAccess`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "contentModificationDate", set)
+        rydshift_tool::apple(property = "allowsExpensiveNetworkAccess")
     )]
-    pub fn set_content_modification_date(&mut self, value: Option<&Date>) {
+    pub fn allows_expensive_network_access(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLRequest.allowsExpensiveNetworkAccess`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsExpensiveNetworkAccess", set)
+    )]
+    pub fn set_allows_expensive_network_access(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.attributeModificationDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributeModificationDate"))]
-    pub fn attribute_modification_date(&self) -> Option<Date> {
+    /// `Foundation.URLRequest.allowsConstrainedNetworkAccess`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsConstrainedNetworkAccess")
+    )]
+    pub fn allows_constrained_network_access(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.linkCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "linkCount"))]
-    pub fn link_count(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.parentDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parentDirectory"))]
-    pub fn parent_directory(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volume`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volume"))]
-    pub fn volume(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.localizedTypeDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedTypeDescription"))]
-    pub fn localized_type_description(&self) -> Option<String> {
-        match self.absent {}
-    }
-}
-
-impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.labelNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "labelNumber"))]
-    pub fn label_number(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLResourceValues.labelNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "labelNumber", set))]
-    pub fn set_label_number(&mut self, value: Option<isize>) {
+    /// Sets `Foundation.URLRequest.allowsConstrainedNetworkAccess`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsConstrainedNetworkAccess", set)
+    )]
+    pub fn set_allows_constrained_network_access(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.localizedLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedLabel"))]
-    pub fn localized_label(&self) -> Option<String> {
+    /// `Foundation.URLRequest.allowsUltraConstrainedNetworkAccess`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "allowsUltraConstrainedNetworkAccess",
+            available = "macOS 26.1, iOS 26.1, macCatalyst 26.1"
+        )
+    )]
+    pub fn allows_ultra_constrained_network_access(&self, since: Since26_1) -> bool {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.fileIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileIdentifier"))]
-    pub fn file_identifier(&self) -> Option<u64> {
+    /// Sets `Foundation.URLRequest.allowsUltraConstrainedNetworkAccess`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "allowsUltraConstrainedNetworkAccess",
+            set,
+            available = "macOS 26.1, iOS 26.1, macCatalyst 26.1"
+        )
+    )]
+    pub fn set_allows_ultra_constrained_network_access(&mut self, since: Since26_1, value: bool) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.fileContentIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileContentIdentifier"))]
-    pub fn file_content_identifier(&self) -> Option<i64> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.preferredIOBlockSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredIOBlockSize"))]
-    pub fn preferred_io_block_size(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.isReadable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isReadable"))]
-    pub fn is_readable(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.isWritable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isWritable"))]
-    pub fn is_writable(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.isExecutable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExecutable"))]
-    pub fn is_executable(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.fileSecurity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileSecurity"))]
-    pub fn file_security(&self) -> Option<NsFileSecurity> {
+    /// `Foundation.URLRequest.assumesHTTP3Capable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "assumesHTTP3Capable"))]
+    pub fn assumes_http3_capable(&self) -> bool {
         match self.absent {}
     }
 }

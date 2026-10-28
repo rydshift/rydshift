@@ -3,226 +3,234 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsLayoutDimension {
-    /// `AppKit.NSLayoutDimension.constraint(equalToConstant:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "constraint(equalToConstant:)")
-    )]
-    pub fn constraint_equal_to_constant(&self, c: f64) -> NsLayoutConstraint {
-        let _ = c;
-        match self.absent {}
+impl NsFontPanelModeMask {
+    /// `AppKit.NSFontPanel.ModeMask.face`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "face", main_actor))]
+    pub fn face(main: MainThread) -> NsFontPanelModeMask {
+        main.never()
     }
 
-    /// `AppKit.NSLayoutDimension.constraint(greaterThanOrEqualToConstant:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "constraint(greaterThanOrEqualToConstant:)")
-    )]
-    pub fn constraint_greater_than_or_equal_to_constant(&self, c: f64) -> NsLayoutConstraint {
-        let _ = c;
-        match self.absent {}
+    /// `AppKit.NSFontPanel.ModeMask.size`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "size", main_actor))]
+    pub fn size(main: MainThread) -> NsFontPanelModeMask {
+        main.never()
     }
 
-    /// `AppKit.NSLayoutDimension.constraint(lessThanOrEqualToConstant:)`.
+    /// `AppKit.NSFontPanel.ModeMask.collection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "constraint(lessThanOrEqualToConstant:)")
+        rydshift_tool::apple(static_property = "collection", main_actor)
     )]
-    pub fn constraint_less_than_or_equal_to_constant(&self, c: f64) -> NsLayoutConstraint {
-        let _ = c;
-        match self.absent {}
+    pub fn collection(main: MainThread) -> NsFontPanelModeMask {
+        main.never()
     }
 
-    /// `AppKit.NSLayoutDimension.constraint(equalTo:multiplier:)`.
+    /// `AppKit.NSFontPanel.ModeMask.underlineEffect`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "constraint(equalTo:multiplier:)")
+        rydshift_tool::apple(static_property = "underlineEffect", main_actor)
     )]
-    pub fn constraint_equal_to_multiplier(
-        &self,
-        anchor: &NsLayoutDimension,
-        m: f64,
-    ) -> NsLayoutConstraint {
-        let _ = (anchor, m);
-        match self.absent {}
+    pub fn underline_effect(main: MainThread) -> NsFontPanelModeMask {
+        main.never()
     }
 
-    /// `AppKit.NSLayoutDimension.constraint(greaterThanOrEqualTo:multiplier:)`.
+    /// `AppKit.NSFontPanel.ModeMask.strikethroughEffect`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "constraint(greaterThanOrEqualTo:multiplier:)")
+        rydshift_tool::apple(static_property = "strikethroughEffect", main_actor)
     )]
-    pub fn constraint_greater_than_or_equal_to_multiplier(
-        &self,
-        anchor: &NsLayoutDimension,
-        m: f64,
-    ) -> NsLayoutConstraint {
-        let _ = (anchor, m);
-        match self.absent {}
+    pub fn strikethrough_effect(main: MainThread) -> NsFontPanelModeMask {
+        main.never()
     }
 
-    /// `AppKit.NSLayoutDimension.constraint(lessThanOrEqualTo:multiplier:)`.
+    /// `AppKit.NSFontPanel.ModeMask.textColorEffect`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "constraint(lessThanOrEqualTo:multiplier:)")
+        rydshift_tool::apple(static_property = "textColorEffect", main_actor)
     )]
-    pub fn constraint_less_than_or_equal_to_multiplier(
-        &self,
-        anchor: &NsLayoutDimension,
-        m: f64,
-    ) -> NsLayoutConstraint {
-        let _ = (anchor, m);
-        match self.absent {}
+    pub fn text_color_effect(main: MainThread) -> NsFontPanelModeMask {
+        main.never()
     }
 
-    /// `AppKit.NSLayoutDimension.constraint(equalTo:multiplier:constant:)`.
+    /// `AppKit.NSFontPanel.ModeMask.documentColorEffect`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "constraint(equalTo:multiplier:constant:)")
+        rydshift_tool::apple(static_property = "documentColorEffect", main_actor)
     )]
-    pub fn constraint_equal_to_multiplier_constant(
-        &self,
-        anchor: &NsLayoutDimension,
-        m: f64,
-        c: f64,
-    ) -> NsLayoutConstraint {
-        let _ = (anchor, m, c);
-        match self.absent {}
+    pub fn document_color_effect(main: MainThread) -> NsFontPanelModeMask {
+        main.never()
     }
 
-    /// `AppKit.NSLayoutDimension.constraint(greaterThanOrEqualTo:multiplier:constant:)`.
+    /// `AppKit.NSFontPanel.ModeMask.shadowEffect`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "constraint(greaterThanOrEqualTo:multiplier:constant:)")
+        rydshift_tool::apple(static_property = "shadowEffect", main_actor)
     )]
-    pub fn constraint_greater_than_or_equal_to_multiplier_constant(
-        &self,
-        anchor: &NsLayoutDimension,
-        m: f64,
-        c: f64,
-    ) -> NsLayoutConstraint {
-        let _ = (anchor, m, c);
-        match self.absent {}
+    pub fn shadow_effect(main: MainThread) -> NsFontPanelModeMask {
+        main.never()
     }
 
-    /// `AppKit.NSLayoutDimension.constraint(lessThanOrEqualTo:multiplier:constant:)`.
+    /// `AppKit.NSFontPanel.ModeMask.allEffects`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "constraint(lessThanOrEqualTo:multiplier:constant:)")
+        rydshift_tool::apple(static_property = "allEffects", main_actor)
     )]
-    pub fn constraint_less_than_or_equal_to_multiplier_constant(
-        &self,
-        anchor: &NsLayoutDimension,
-        m: f64,
-        c: f64,
-    ) -> NsLayoutConstraint {
-        let _ = (anchor, m, c);
-        match self.absent {}
+    pub fn all_effects(main: MainThread) -> NsFontPanelModeMask {
+        main.never()
     }
 
-    /// `AppKit.NSLayoutDimension.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsLayoutDimension {
-        platform.never()
+    /// `AppKit.NSFontPanel.ModeMask.standardModes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "standardModes", main_actor)
+    )]
+    pub fn standard_modes(main: MainThread) -> NsFontPanelModeMask {
+        main.never()
     }
 }
 
-/// `AppKit.NSLayoutGuide`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSLayoutGuide"))]
-pub struct NsLayoutGuide {
+impl NsFontPanelModeMask {
+    /// `AppKit.NSFontPanel.ModeMask.allModes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "allModes", main_actor)
+    )]
+    pub fn all_modes(main: MainThread) -> NsFontPanelModeMask {
+        main.never()
+    }
+}
+
+/// `AppKit.NSFontRenderingMode`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSFontRenderingMode"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsFontRenderingMode {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "defaultRenderingMode"))]
+    DefaultRenderingMode,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "antialiasedRenderingMode"))]
+    AntialiasedRenderingMode,
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(case = "integerAdvancementsRenderingMode")
+    )]
+    IntegerAdvancementsRenderingMode,
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(case = "antialiasedIntegerAdvancementsRenderingMode")
+    )]
+    AntialiasedIntegerAdvancementsRenderingMode,
+}
+
+/// `AppKit.NSFont.TextStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "AppKit.NSFont.TextStyle"))]
+pub struct NsFontTextStyle {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsLayoutGuide {
+impl Clone for NsFontTextStyle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsLayoutGuide {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+impl NsFontTextStyle {
+    /// `AppKit.NSFont.TextStyle.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontTextStyle {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// The value, where `object` is a `AppKit.NSLayoutGuide`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsLayoutGuide> {
-        let _ = object;
-        None
+    /// `AppKit.NSFont.TextStyle.largeTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "largeTitle"))]
+    pub fn large_title(platform: Platform) -> NsFontTextStyle {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsLayoutGuide) -> bool {
-        let _ = other;
+    /// `AppKit.NSFont.TextStyle.title1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "title1"))]
+    pub fn title1(platform: Platform) -> NsFontTextStyle {
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.TextStyle.title2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "title2"))]
+    pub fn title2(platform: Platform) -> NsFontTextStyle {
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.TextStyle.title3`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "title3"))]
+    pub fn title3(platform: Platform) -> NsFontTextStyle {
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.TextStyle.headline`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "headline"))]
+    pub fn headline(platform: Platform) -> NsFontTextStyle {
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.TextStyle.subheadline`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "subheadline"))]
+    pub fn subheadline(platform: Platform) -> NsFontTextStyle {
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.TextStyle.body`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "body"))]
+    pub fn body(platform: Platform) -> NsFontTextStyle {
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.TextStyle.callout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "callout"))]
+    pub fn callout(platform: Platform) -> NsFontTextStyle {
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.TextStyle.footnote`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "footnote"))]
+    pub fn footnote(platform: Platform) -> NsFontTextStyle {
+        platform.never()
+    }
+}
+
+impl NsFontTextStyle {
+    /// `AppKit.NSFont.TextStyle.caption1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "caption1"))]
+    pub fn caption1(platform: Platform) -> NsFontTextStyle {
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.TextStyle.caption2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "caption2"))]
+    pub fn caption2(platform: Platform) -> NsFontTextStyle {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSFont.TextStyleOptionKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSFont.TextStyleOptionKey")
+)]
+pub struct NsFontTextStyleOptionKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsFontTextStyleOptionKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsLayoutGuide {
-    /// `AppKit.NSLayoutGuide.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
-    pub fn frame(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutGuide.owningView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "owningView"))]
-    pub fn owning_view(&self) -> Option<NsView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLayoutGuide.owningView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "owningView", set))]
-    pub fn set_owning_view(&self, value: Option<&NsView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutGuide.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> NsUserInterfaceItemIdentifier {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLayoutGuide.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
-    pub fn set_identifier(&self, value: &NsUserInterfaceItemIdentifier) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutGuide.leadingAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leadingAnchor"))]
-    pub fn leading_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutGuide.trailingAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailingAnchor"))]
-    pub fn trailing_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutGuide.leftAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftAnchor"))]
-    pub fn left_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutGuide.rightAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightAnchor"))]
-    pub fn right_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutGuide.topAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topAnchor"))]
-    pub fn top_anchor(&self) -> NsLayoutYAxisAnchor {
-        match self.absent {}
+impl NsFontTextStyleOptionKey {
+    /// `AppKit.NSFont.TextStyleOptionKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontTextStyleOptionKey {
+        let _ = raw_value;
+        platform.never()
     }
 }

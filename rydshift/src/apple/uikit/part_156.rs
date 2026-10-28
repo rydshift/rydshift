@@ -3,212 +3,225 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiFontDescriptorSymbolicTraits {
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: u32) -> UiFontDescriptorSymbolicTraits {
-        let _ = raw_value;
-        platform.never()
+impl UiEvent {
+    /// `UIKit.UIEvent.type`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "type"))]
+    pub fn type_(&self) -> UiEventEventType {
+        match self.absent {}
     }
 
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.traitItalic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "traitItalic"))]
-    pub fn trait_italic(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
+    /// `UIKit.UIEvent.subtype`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtype"))]
+    pub fn subtype(&self) -> UiEventEventSubtype {
+        match self.absent {}
     }
 
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.traitBold`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "traitBold"))]
-    pub fn trait_bold(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
+    /// `UIKit.UIEvent.timestamp`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timestamp"))]
+    pub fn timestamp(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.traitExpanded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "traitExpanded"))]
-    pub fn trait_expanded(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
+    /// `UIKit.UIEvent.modifierFlags`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modifierFlags"))]
+    pub fn modifier_flags(&self) -> UiKeyModifierFlags {
+        match self.absent {}
     }
 
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.traitCondensed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "traitCondensed"))]
-    pub fn trait_condensed(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
+    /// `UIKit.UIEvent.buttonMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonMask"))]
+    pub fn button_mask(&self) -> UiEventButtonMask {
+        match self.absent {}
     }
 
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.traitMonoSpace`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "traitMonoSpace"))]
-    pub fn trait_mono_space(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
+    /// `UIKit.UIEvent.coalescedTouches(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "coalescedTouches(for:)"))]
+    pub fn coalesced_touches(&self, touch: &UiTouch) -> Option<Vec<UiTouch>> {
+        let _ = touch;
+        match self.absent {}
     }
 
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.traitVertical`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "traitVertical"))]
-    pub fn trait_vertical(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
+    /// `UIKit.UIEvent.predictedTouches(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "predictedTouches(for:)"))]
+    pub fn predicted_touches(&self, touch: &UiTouch) -> Option<Vec<UiTouch>> {
+        let _ = touch;
+        match self.absent {}
     }
 
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.traitUIOptimized`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "traitUIOptimized"))]
-    pub fn trait_ui_optimized(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.traitTightLeading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "traitTightLeading"))]
-    pub fn trait_tight_leading(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.traitLooseLeading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "traitLooseLeading"))]
-    pub fn trait_loose_leading(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
+    /// `UIKit.UIEvent.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiEvent {
+        main.never()
     }
 }
 
-impl UiFontDescriptorSymbolicTraits {
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.classMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "classMask"))]
-    pub fn class_mask(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.classOldStyleSerifs`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "classOldStyleSerifs")
-    )]
-    pub fn class_old_style_serifs(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.classTransitionalSerifs`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "classTransitionalSerifs")
-    )]
-    pub fn class_transitional_serifs(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.classModernSerifs`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "classModernSerifs"))]
-    pub fn class_modern_serifs(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.classClarendonSerifs`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "classClarendonSerifs")
-    )]
-    pub fn class_clarendon_serifs(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.classSlabSerifs`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "classSlabSerifs"))]
-    pub fn class_slab_serifs(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.classFreeformSerifs`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "classFreeformSerifs")
-    )]
-    pub fn class_freeform_serifs(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.classSansSerif`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "classSansSerif"))]
-    pub fn class_sans_serif(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.classOrnamentals`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "classOrnamentals"))]
-    pub fn class_ornamentals(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.classScripts`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "classScripts"))]
-    pub fn class_scripts(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-}
-
-impl UiFontDescriptorSymbolicTraits {
-    /// `UIKit.UIFontDescriptor.SymbolicTraits.classSymbolic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "classSymbolic"))]
-    pub fn class_symbolic(platform: Platform) -> UiFontDescriptorSymbolicTraits {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIFontDescriptor.SystemDesign`.
+/// `UIKit.UIEventAttribution`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIFontDescriptor.SystemDesign")
+    rydshift_tool::apple(class = "UIKit.UIEventAttribution", main_actor)
 )]
-pub struct UiFontDescriptorSystemDesign {
+pub struct UiEventAttribution {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiFontDescriptorSystemDesign {
+impl Clone for UiEventAttribution {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiFontDescriptorSystemDesign {
-    /// `UIKit.UIFontDescriptor.SystemDesign.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiFontDescriptorSystemDesign {
-        let _ = raw_value;
-        platform.never()
+impl UiEventAttribution {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `UIKit.UIFontDescriptor.SystemDesign.default`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
-    pub fn default(platform: Platform) -> UiFontDescriptorSystemDesign {
-        platform.never()
+    /// The value, where `object` is a `UIKit.UIEventAttribution`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiEventAttribution> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIFontDescriptor.SystemDesign.rounded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rounded"))]
-    pub fn rounded(platform: Platform) -> UiFontDescriptorSystemDesign {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.SystemDesign.serif`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "serif"))]
-    pub fn serif(platform: Platform) -> UiFontDescriptorSystemDesign {
-        platform.never()
-    }
-
-    /// `UIKit.UIFontDescriptor.SystemDesign.monospaced`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "monospaced"))]
-    pub fn monospaced(platform: Platform) -> UiFontDescriptorSystemDesign {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiEventAttribution) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }
 
-/// `UIKit.UIFontDescriptor.TraitKey`.
+impl UiEventAttribution {
+    /// `UIKit.UIEventAttribution.sourceIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceIdentifier"))]
+    pub fn source_identifier(&self) -> u8 {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIEventAttribution.destinationURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "destinationURL"))]
+    pub fn destination_url(&self) -> Url {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIEventAttribution.reportEndpoint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "reportEndpoint"))]
+    pub fn report_endpoint(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIEventAttribution.sourceDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceDescription"))]
+    pub fn source_description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIEventAttribution.purchaser`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "purchaser"))]
+    pub fn purchaser(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIEventAttribution.init(sourceIdentifier:destinationURL:sourceDescription:purchaser:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(sourceIdentifier:destinationURL:sourceDescription:purchaser:)"
+        )
+    )]
+    pub fn with_source_identifier_destination_url_source_description_purchaser(
+        main: MainThread,
+        source_identifier: u8,
+        destination_url: &Url,
+        source_description: &str,
+        purchaser: &str,
+    ) -> UiEventAttribution {
+        let _ = (
+            source_identifier,
+            destination_url,
+            source_description,
+            purchaser,
+        );
+        main.never()
+    }
+}
+
+/// `UIKit.UIEventAttributionView`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIFontDescriptor.TraitKey")
+    rydshift_tool::apple(class = "UIKit.UIEventAttributionView", main_actor)
 )]
-pub struct UiFontDescriptorTraitKey {
+pub struct UiEventAttributionView {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiFontDescriptorTraitKey {
+impl Clone for UiEventAttributionView {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
+    }
+}
+
+impl UiEventAttributionView {
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIEventAttributionView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiEventAttributionView> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiEventAttributionView) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiEventAttributionView {
+    /// `UIKit.UIEventAttributionView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiEventAttributionView {
+        let _ = frame;
+        main.never()
+    }
+
+    /// `UIKit.UIEventAttributionView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiEventAttributionView> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UIEventAttributionView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiEventAttributionView {
+        main.never()
     }
 }

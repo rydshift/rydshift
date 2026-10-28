@@ -3,225 +3,210 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsView {
-    /// `AppKit.NSView.draw(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(_:)"))]
-    pub fn draw(&self, dirty_rect: CgRect) {
-        let _ = dirty_rect;
+impl NsTabViewItem {
+    /// `AppKit.NSTabViewItem.viewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewController"))]
+    pub fn view_controller(&self) -> Option<NsViewController> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.displayIgnoringOpacity(_:in:)`.
+    /// Sets `AppKit.NSTabViewItem.viewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewController", set))]
+    pub fn set_view_controller(&self, value: Option<&NsViewController>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTabViewItem.tabState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabState"))]
+    pub fn tab_state(&self) -> NsTabViewItemState {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTabViewItem.tabView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabView"))]
+    pub fn tab_view(&self) -> Option<NsTabView> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTabViewItem.initialFirstResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "initialFirstResponder"))]
+    pub fn initial_first_responder(&self) -> Option<NsView> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTabViewItem.initialFirstResponder`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "displayIgnoringOpacity(_:in:)")
+        rydshift_tool::apple(property = "initialFirstResponder", set)
     )]
-    pub fn display_ignoring_opacity_in(&self, rect: CgRect, context: &NsGraphicsContext) {
-        let _ = (rect, context);
+    pub fn set_initial_first_responder(&self, value: Option<&NsView>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.bitmapImageRepForCachingDisplay(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "bitmapImageRepForCachingDisplay(in:)")
-    )]
-    pub fn bitmap_image_rep_for_caching_display(&self, rect: CgRect) -> Option<NsBitmapImageRep> {
-        let _ = rect;
+    /// `AppKit.NSTabViewItem.toolTip`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip"))]
+    pub fn tool_tip(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.cacheDisplay(in:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cacheDisplay(in:to:)"))]
-    pub fn cache_display(&self, rect: CgRect, bitmap_image_rep: &NsBitmapImageRep) {
-        let _ = (rect, bitmap_image_rep);
+    /// Sets `AppKit.NSTabViewItem.toolTip`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip", set))]
+    pub fn set_tool_tip(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.viewWillDraw()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillDraw()"))]
-    pub fn view_will_draw(&self) {
+    /// `AppKit.NSTabViewItem.drawLabel(_:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawLabel(_:in:)"))]
+    pub fn draw_label(&self, should_truncate_label: bool, label_rect: CgRect) {
+        let _ = (should_truncate_label, label_rect);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.scroll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scroll(_:)"))]
-    pub fn scroll(&self, point: CgPoint) {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.scrollToVisible(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollToVisible(_:)"))]
-    pub fn scroll_to_visible(&self, rect: CgRect) -> bool {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.autoscroll(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "autoscroll(with:)"))]
-    pub fn autoscroll(&self, event: &NsEvent) -> bool {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.adjustScroll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "adjustScroll(_:)"))]
-    pub fn adjust_scroll(&self, new_visible: CgRect) -> CgRect {
-        let _ = new_visible;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.translateRectsNeedingDisplay(in:by:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "translateRectsNeedingDisplay(in:by:)")
-    )]
-    pub fn translate_rects_needing_display(&self, clip_rect: CgRect, delta: CgSize) {
-        let _ = (clip_rect, delta);
+    /// `AppKit.NSTabViewItem.sizeOfLabel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeOfLabel(_:)"))]
+    pub fn size_of_label(&self, compute_min: bool) -> CgSize {
+        let _ = compute_min;
         match self.absent {}
     }
 }
 
-impl NsView {
-    /// `AppKit.NSView.hitTest(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hitTest(_:)"))]
-    pub fn hit_test(&self, point: CgPoint) -> Option<NsView> {
-        let _ = point;
-        match self.absent {}
+impl NsTabViewItem {
+    /// `AppKit.NSTabViewItem.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTabViewItem> {
+        let _ = coder;
+        platform.never()
     }
 
-    /// `AppKit.NSView.isMousePoint(_:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isMousePoint(_:in:)"))]
-    pub fn is_mouse_point(&self, point: CgPoint, rect: CgRect) -> bool {
-        let _ = (point, rect);
-        match self.absent {}
+    /// `AppKit.NSTabViewItem.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTabViewItem {
+        platform.never()
     }
 
-    /// `AppKit.NSView.viewWithTag(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWithTag(_:)"))]
-    pub fn view_with_tag(&self, tag: isize) -> Option<NsView> {
-        let _ = tag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.tag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag"))]
-    pub fn tag(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.performKeyEquivalent(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performKeyEquivalent(with:)"))]
-    pub fn perform_key_equivalent(&self, event: &NsEvent) -> bool {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.acceptsFirstMouse(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "acceptsFirstMouse(for:)"))]
-    pub fn accepts_first_mouse(&self, event: Option<&NsEvent>) -> bool {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.shouldDelayWindowOrdering(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "shouldDelayWindowOrdering(for:)")
-    )]
-    pub fn should_delay_window_ordering(&self, event: &NsEvent) -> bool {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.needsPanelToBecomeKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsPanelToBecomeKey"))]
-    pub fn needs_panel_to_become_key(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.mouseDownCanMoveWindow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mouseDownCanMoveWindow"))]
-    pub fn mouse_down_can_move_window(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.wantsRestingTouches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsRestingTouches"))]
-    pub fn wants_resting_touches(&self) -> bool {
+    /// `AppKit.NSTabViewItem.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }
 
-impl NsView {
-    /// Sets `AppKit.NSView.wantsRestingTouches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsRestingTouches", set))]
-    pub fn set_wants_resting_touches(&self, value: bool) {
-        let _ = value;
+/// `AppKit.NSTabViewItem.State`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSTabViewItem.State"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsTabViewItemState {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "selectedTab"))]
+    SelectedTab,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "backgroundTab"))]
+    BackgroundTab,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pressedTab"))]
+    PressedTab,
+}
+
+/// `AppKit.NSTabView.TabPosition`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSTabView.TabPosition"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsTabViewTabPosition {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "top"))]
+    Top,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "left"))]
+    Left,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottom"))]
+    Bottom,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "right"))]
+    Right,
+}
+
+/// `AppKit.NSTabView.TabType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSTabView.TabType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsTabViewTabType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "topTabsBezelBorder"))]
+    TopTabsBezelBorder,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leftTabsBezelBorder"))]
+    LeftTabsBezelBorder,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottomTabsBezelBorder"))]
+    BottomTabsBezelBorder,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "rightTabsBezelBorder"))]
+    RightTabsBezelBorder,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "noTabsBezelBorder"))]
+    NoTabsBezelBorder,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "noTabsLineBorder"))]
+    NoTabsLineBorder,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "noTabsNoBorder"))]
+    NoTabsNoBorder,
+}
+
+/// `AppKit.NSTabView.TabViewBorderType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "AppKit.NSTabView.TabViewBorderType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsTabViewTabViewBorderType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "line"))]
+    Line,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bezel"))]
+    Bezel,
+}
+
+/// `AppKit.NSTableCellView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSTableCellView", main_actor)
+)]
+pub struct NsTableCellView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsTableCellView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsTableCellView {
+    /// The value as a `AppKit.NSView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view(&self) -> NsView {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.layerContentsRedrawPolicy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layerContentsRedrawPolicy"))]
-    pub fn layer_contents_redraw_policy(&self) -> NsViewLayerContentsRedrawPolicy {
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.layerContentsRedrawPolicy`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "layerContentsRedrawPolicy", set)
-    )]
-    pub fn set_layer_contents_redraw_policy(&self, value: NsViewLayerContentsRedrawPolicy) {
-        let _ = value;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.layerContentsPlacement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layerContentsPlacement"))]
-    pub fn layer_contents_placement(&self) -> NsViewLayerContentsPlacement {
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSTableCellView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsTableCellView> {
+        let _ = object;
+        None
     }
 
-    /// Sets `AppKit.NSView.layerContentsPlacement`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "layerContentsPlacement", set)
-    )]
-    pub fn set_layer_contents_placement(&self, value: NsViewLayerContentsPlacement) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.wantsLayer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsLayer"))]
-    pub fn wants_layer(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSView.wantsLayer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsLayer", set))]
-    pub fn set_wants_layer(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.wantsUpdateLayer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsUpdateLayer"))]
-    pub fn wants_update_layer(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.updateLayer()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateLayer()"))]
-    pub fn update_layer(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.canDrawSubviewsIntoLayer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canDrawSubviewsIntoLayer"))]
-    pub fn can_draw_subviews_into_layer(&self) -> bool {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsTableCellView) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

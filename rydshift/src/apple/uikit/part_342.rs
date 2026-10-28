@@ -3,153 +3,198 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTraitVerticalSizeClass {
-    /// `UIKit.UITraitVerticalSizeClass.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiUserInterfaceSizeClass {
-        platform.never()
+impl UiTextField {
+    /// `UIKit.UITextField.unmarkText()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unmarkText()"))]
+    pub fn unmark_text(&self) {
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitVerticalSizeClass.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
+    /// `UIKit.UITextField.beginningOfDocument`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "beginningOfDocument"))]
+    pub fn beginning_of_document(&self) -> UiTextPosition {
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitVerticalSizeClass.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
+    /// `UIKit.UITextField.endOfDocument`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endOfDocument"))]
+    pub fn end_of_document(&self) -> UiTextPosition {
+        match self.absent {}
     }
 
-    /// `UIKit.UITraitVerticalSizeClass.affectsColorAppearance`.
+    /// `UIKit.UITextField.textRange(from:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textRange(from:to:)"))]
+    pub fn text_range(
+        &self,
+        from_position: &UiTextPosition,
+        to_position: &UiTextPosition,
+    ) -> Option<UiTextRange> {
+        let _ = (from_position, to_position);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.position(from:offset:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "position(from:offset:)"))]
+    pub fn position_from_offset(
+        &self,
+        position: &UiTextPosition,
+        offset: isize,
+    ) -> Option<UiTextPosition> {
+        let _ = (position, offset);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.position(from:in:offset:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "position(from:in:offset:)"))]
+    pub fn position_from_in_offset(
+        &self,
+        position: &UiTextPosition,
+        direction: UiTextLayoutDirection,
+        offset: isize,
+    ) -> Option<UiTextPosition> {
+        let _ = (position, direction, offset);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.compare(_:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:to:)"))]
+    pub fn compare(&self, position: &UiTextPosition, other: &UiTextPosition) -> ComparisonResult {
+        let _ = (position, other);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.offset(from:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "offset(from:to:)"))]
+    pub fn offset(&self, from: &UiTextPosition, to_position: &UiTextPosition) -> isize {
+        let _ = (from, to_position);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.position(within:farthestIn:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
+        rydshift_tool::apple(method = "position(within:farthestIn:)")
     )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
+    pub fn position_within_farthest_in(
+        &self,
+        range: &UiTextRange,
+        direction: UiTextLayoutDirection,
+    ) -> Option<UiTextPosition> {
+        let _ = (range, direction);
+        match self.absent {}
     }
-}
 
-/// `UIKit.UITransitionContextViewControllerKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITransitionContextViewControllerKey")
-)]
-pub struct UiTransitionContextViewControllerKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTransitionContextViewControllerKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UITextField.characterRange(byExtending:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "characterRange(byExtending:in:)")
+    )]
+    pub fn character_range_by_extending_in(
+        &self,
+        position: &UiTextPosition,
+        direction: UiTextLayoutDirection,
+    ) -> Option<UiTextRange> {
+        let _ = (position, direction);
         match self.absent {}
     }
 }
 
-impl UiTransitionContextViewControllerKey {
-    /// `UIKit.UITransitionContextViewControllerKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(
-        platform: Platform,
-        raw_value: &str,
-    ) -> UiTransitionContextViewControllerKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `UIKit.UITransitionContextViewControllerKey.from`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "from"))]
-    pub fn from(platform: Platform) -> UiTransitionContextViewControllerKey {
-        platform.never()
-    }
-
-    /// `UIKit.UITransitionContextViewControllerKey.to`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "to"))]
-    pub fn to(platform: Platform) -> UiTransitionContextViewControllerKey {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITransitionContextViewKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITransitionContextViewKey")
-)]
-pub struct UiTransitionContextViewKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTransitionContextViewKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiTransitionContextViewKey {
-    /// `UIKit.UITransitionContextViewKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiTransitionContextViewKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `UIKit.UITransitionContextViewKey.from`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "from"))]
-    pub fn from(platform: Platform) -> UiTransitionContextViewKey {
-        platform.never()
-    }
-
-    /// `UIKit.UITransitionContextViewKey.to`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "to"))]
-    pub fn to(platform: Platform) -> UiTransitionContextViewKey {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIUpdateActionPhase`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        class = "UIKit.UIUpdateActionPhase",
-        main_actor,
-        available = "iOS 18.0"
-    )
-)]
-pub struct UiUpdateActionPhase {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiUpdateActionPhase {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiUpdateActionPhase {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl UiTextField {
+    /// `UIKit.UITextField.baseWritingDirection(for:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "baseWritingDirection(for:in:)")
+    )]
+    pub fn base_writing_direction(
+        &self,
+        position: &UiTextPosition,
+        direction: UiTextStorageDirection,
+    ) -> NsWritingDirection {
+        let _ = (position, direction);
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIUpdateActionPhase`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiUpdateActionPhase> {
-        let _ = object;
-        None
+    /// `UIKit.UITextField.setBaseWritingDirection(_:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setBaseWritingDirection(_:for:)")
+    )]
+    pub fn set_base_writing_direction(
+        &self,
+        writing_direction: NsWritingDirection,
+        range: &UiTextRange,
+    ) {
+        let _ = (writing_direction, range);
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiUpdateActionPhase) -> bool {
-        let _ = other;
+    /// `UIKit.UITextField.firstRect(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstRect(for:)"))]
+    pub fn first_rect(&self, range: &UiTextRange) -> CgRect {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.caretRect(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretRect(for:)"))]
+    pub fn caret_rect(&self, position: &UiTextPosition) -> CgRect {
+        let _ = position;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.selectionRects(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectionRects(for:)"))]
+    pub fn selection_rects(&self, range: &UiTextRange) -> Vec<UiTextSelectionRect> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.closestPosition(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closestPosition(to:)"))]
+    pub fn closest_position_to(&self, point: CgPoint) -> Option<UiTextPosition> {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.closestPosition(to:within:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closestPosition(to:within:)"))]
+    pub fn closest_position_to_within(
+        &self,
+        point: CgPoint,
+        range: &UiTextRange,
+    ) -> Option<UiTextPosition> {
+        let _ = (point, range);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.characterRange(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterRange(at:)"))]
+    pub fn character_range_at(&self, point: CgPoint) -> Option<UiTextRange> {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.shouldChangeText(in:replacementText:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "shouldChangeText(in:replacementText:)")
+    )]
+    pub fn should_change_text(&self, range: &UiTextRange, text: &str) -> bool {
+        let _ = (range, text);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.position(within:atCharacterOffset:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "position(within:atCharacterOffset:)")
+    )]
+    pub fn position_within_at_character_offset(
+        &self,
+        range: &UiTextRange,
+        offset: isize,
+    ) -> Option<UiTextPosition> {
+        let _ = (range, offset);
         match self.absent {}
     }
 }

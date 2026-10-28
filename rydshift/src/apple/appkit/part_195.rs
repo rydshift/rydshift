@@ -3,235 +3,228 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMenu {
-    /// `AppKit.NSMenu.item(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(at:)"))]
-    pub fn item_at(&self, index: isize) -> Option<NsMenuItem> {
-        let _ = index;
+impl NsImage {
+    /// `AppKit.NSImage.canInit(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canInit(with:)"))]
+    pub fn can_init(platform: Platform, pasteboard: &NsPasteboard) -> bool {
+        let _ = pasteboard;
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.cacheMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cacheMode"))]
+    pub fn cache_mode(&self) -> NsImageCacheMode {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.index(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
-    pub fn index_(&self, item: &NsMenuItem) -> isize {
-        let _ = item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.indexOfItem(withTitle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withTitle:)"))]
-    pub fn index_of_item_with_title(&self, title: &str) -> isize {
-        let _ = title;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.indexOfItem(withTag:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withTag:)"))]
-    pub fn index_of_item_with_tag(&self, tag: isize) -> isize {
-        let _ = tag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.indexOfItem(withRepresentedObject:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "indexOfItem(withRepresentedObject:)")
-    )]
-    pub fn index_of_item_with_represented_object(&self, object: Option<&NsObject>) -> isize {
-        let _ = object;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.indexOfItem(withSubmenu:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfItem(withSubmenu:)"))]
-    pub fn index_of_item_with_submenu(&self, submenu: Option<&NsMenu>) -> isize {
-        let _ = submenu;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.item(withTitle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(withTitle:)"))]
-    pub fn item_with_title(&self, title: &str) -> Option<NsMenuItem> {
-        let _ = title;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.item(withTag:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(withTag:)"))]
-    pub fn item_with_tag(&self, tag: isize) -> Option<NsMenuItem> {
-        let _ = tag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.autoenablesItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoenablesItems"))]
-    pub fn autoenables_items(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenu.autoenablesItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoenablesItems", set))]
-    pub fn set_autoenables_items(&self, value: bool) {
+    /// Sets `AppKit.NSImage.cacheMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cacheMode", set))]
+    pub fn set_cache_mode(&self, value: NsImageCacheMode) {
         let _ = value;
         match self.absent {}
+    }
+
+    /// `AppKit.NSImage.alignmentRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignmentRect"))]
+    pub fn alignment_rect(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSImage.alignmentRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignmentRect", set))]
+    pub fn set_alignment_rect(&self, value: CgRect) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.isTemplate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTemplate"))]
+    pub fn is_template(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSImage.isTemplate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTemplate", set))]
+    pub fn set_is_template(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.accessibilityDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessibilityDescription"))]
+    pub fn accessibility_description(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSImage.accessibilityDescription`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "accessibilityDescription", set)
+    )]
+    pub fn set_accessibility_description(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.init(cgImage:size:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgImage:size:)"))]
+    pub fn with_cg_image_size(platform: Platform, cg_image: &CgImage, size: CgSize) -> NsImage {
+        let _ = (cg_image, size);
+        platform.never()
     }
 }
 
-impl NsMenu {
-    /// `AppKit.NSMenu.update()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update()"))]
-    pub fn update(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.performKeyEquivalent(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performKeyEquivalent(with:)"))]
-    pub fn perform_key_equivalent(&self, event: &NsEvent) -> bool {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.itemChanged(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "itemChanged(_:)"))]
-    pub fn item_changed(&self, item: &NsMenuItem) {
-        let _ = item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.performActionForItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performActionForItem(at:)"))]
-    pub fn perform_action_for_item(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.menuBarHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuBarHeight"))]
-    pub fn menu_bar_height(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.cancelTracking()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancelTracking()"))]
-    pub fn cancel_tracking(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.cancelTrackingWithoutAnimation()`.
+impl NsImage {
+    /// `AppKit.NSImage.recommendedLayerContentsScale(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "cancelTrackingWithoutAnimation()")
+        rydshift_tool::apple(method = "recommendedLayerContentsScale(_:)")
     )]
-    pub fn cancel_tracking_without_animation(&self) {
+    pub fn recommended_layer_contents_scale(&self, preferred_contents_scale: f64) -> f64 {
+        let _ = preferred_contents_scale;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.highlightedItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "highlightedItem"))]
-    pub fn highlighted_item(&self) -> Option<NsMenuItem> {
+    /// `AppKit.NSImage.capInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capInsets"))]
+    pub fn cap_insets(&self) -> NsEdgeInsets {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.minimumWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumWidth"))]
-    pub fn minimum_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenu.minimumWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumWidth", set))]
-    pub fn set_minimum_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsMenu {
-    /// `AppKit.NSMenu.size`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size"))]
-    pub fn size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenu.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
-    pub fn font(&self) -> Option<NsFont> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenu.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
-    pub fn set_font(&self, value: Option<&NsFont>) {
+    /// Sets `AppKit.NSImage.capInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capInsets", set))]
+    pub fn set_cap_insets(&self, value: NsEdgeInsets) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.allowsContextMenuPlugIns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsContextMenuPlugIns"))]
-    pub fn allows_context_menu_plug_ins(&self) -> bool {
+    /// `AppKit.NSImage.resizingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizingMode"))]
+    pub fn resizing_mode(&self) -> NsImageResizingMode {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMenu.allowsContextMenuPlugIns`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsContextMenuPlugIns", set)
-    )]
-    pub fn set_allows_context_menu_plug_ins(&self, value: bool) {
+    /// Sets `AppKit.NSImage.resizingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizingMode", set))]
+    pub fn set_resizing_mode(&self, value: NsImageResizingMode) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.automaticallyInsertsWritingToolsItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "automaticallyInsertsWritingToolsItems",
-            available = "macOS 15.2"
-        )
-    )]
-    pub fn automatically_inserts_writing_tools_items(&self, since: SinceMacos15_2) -> bool {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenu.automaticallyInsertsWritingToolsItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "automaticallyInsertsWritingToolsItems",
-            set,
-            available = "macOS 15.2"
-        )
-    )]
-    pub fn set_automatically_inserts_writing_tools_items(
+    /// `AppKit.NSImage.withSymbolConfiguration(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withSymbolConfiguration(_:)"))]
+    pub fn with_symbol_configuration(
         &self,
-        since: SinceMacos15_2,
-        value: bool,
-    ) {
-        let _ = (since, value);
+        configuration: &NsImageSymbolConfiguration,
+    ) -> Option<NsImage> {
+        let _ = configuration;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.showsStateColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsStateColumn"))]
-    pub fn shows_state_column(&self) -> bool {
+    /// `AppKit.NSImage.symbolConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolConfiguration"))]
+    pub fn symbol_configuration(&self) -> NsImageSymbolConfiguration {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMenu.showsStateColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsStateColumn", set))]
-    pub fn set_shows_state_column(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSImage.withLocale(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withLocale(_:)"))]
+    pub fn with_locale(&self, locale: Option<&Locale>) -> NsImage {
+        let _ = locale;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenu.userInterfaceLayoutDirection`.
+    /// `AppKit.NSImage.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Option<Locale> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.init(pasteboardPropertyList:ofType:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
+        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)")
     )]
-    pub fn user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
-        match self.absent {}
+    pub fn with_pasteboard_property_list_of_type(
+        platform: Platform,
+        property_list: &NsObject,
+        type_: &NsPasteboardPasteboardType,
+    ) -> Option<NsImage> {
+        let _ = (property_list, type_);
+        platform.never()
+    }
+}
+
+impl NsImage {
+    /// `AppKit.NSImage.addTemplateName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "addTemplateName"))]
+    pub fn add_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.bluetoothTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "bluetoothTemplateName")
+    )]
+    pub fn bluetooth_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.bonjourName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bonjourName"))]
+    pub fn bonjour_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.bookmarksTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "bookmarksTemplateName")
+    )]
+    pub fn bookmarks_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.cautionName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cautionName"))]
+    pub fn caution_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.computerName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "computerName"))]
+    pub fn computer_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.enterFullScreenTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "enterFullScreenTemplateName")
+    )]
+    pub fn enter_full_screen_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.exitFullScreenTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "exitFullScreenTemplateName")
+    )]
+    pub fn exit_full_screen_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.folderName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "folderName"))]
+    pub fn folder_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.folderBurnableName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "folderBurnableName"))]
+    pub fn folder_burnable_name(platform: Platform) -> String {
+        platform.never()
     }
 }
