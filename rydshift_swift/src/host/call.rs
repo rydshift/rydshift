@@ -61,6 +61,8 @@ impl<'ir> Lowering<'ir, '_> {
                             target: SwiftExpression::name("_"),
                             value,
                         });
+                    } else if let SwiftExpression::Name(name) = &value {
+                        discard_spilled(name, out);
                     }
                     SwiftExpression::Tuple(Vec::new())
                 }
@@ -411,4 +413,22 @@ enum Lowered {
         place: SwiftExpression,
         value: SwiftExpression,
     },
+}
+
+/// Makes the constant an earlier operand was held in, where it is `name` and was held among `out`,
+/// a discard: a proof is handed to nothing, and Swift warns of a constant never read.
+fn discard_spilled(name: &str, out: &mut [Statement]) {
+    let held = out.iter_mut().rev().find(
+        |statement| matches!(statement, Statement::Let { name: bound, ty: None, value: Some(_) } if bound == name),
+    );
+    if let Some(statement) = held
+        && let Statement::Let {
+            value: Some(value), ..
+        } = statement
+    {
+        *statement = Statement::Assign {
+            target: SwiftExpression::name("_"),
+            value: value.clone(),
+        };
+    }
 }
