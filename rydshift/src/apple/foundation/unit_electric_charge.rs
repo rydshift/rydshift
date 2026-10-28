@@ -9,7 +9,7 @@
     rydshift_tool::apple(class = "Foundation.UnitElectricCharge")
 )]
 pub struct UnitElectricCharge {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for UnitElectricCharge {
@@ -129,7 +129,7 @@ impl UnitElectricCharge {
     rydshift_tool::apple(class = "Foundation.UnitElectricCurrent")
 )]
 pub struct UnitElectricCurrent {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for UnitElectricCurrent {

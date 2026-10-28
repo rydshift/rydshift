@@ -81,7 +81,7 @@ impl std::ops::BitOr for NsCalendarUnit {
 /// `Foundation.NSCharacterSet`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSCharacterSet"))]
 pub struct NsCharacterSet {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for NsCharacterSet {

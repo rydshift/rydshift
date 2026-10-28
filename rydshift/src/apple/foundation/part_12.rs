@@ -69,7 +69,7 @@ impl ByteCountFormatStyle {
     rydshift_tool::apple(structure = "Foundation.ByteCountFormatStyle.Attributed")
 )]
 pub struct ByteCountFormatStyleAttributed {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for ByteCountFormatStyleAttributed {
@@ -194,7 +194,7 @@ pub enum ByteCountFormatStyleStyle {
     rydshift_tool::apple(structure = "Foundation.ByteCountFormatStyle.Units")
 )]
 pub struct ByteCountFormatStyleUnits {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for ByteCountFormatStyleUnits {

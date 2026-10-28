@@ -3,210 +3,200 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsScriptClassDescription {
-    /// `Foundation.NSScriptClassDescription.suiteName`.
+impl NsNotificationName {
+    /// `Foundation.NSNotification.Name.NSSystemClockDidChange`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "suiteName", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(static_property = "NSSystemClockDidChange")
     )]
-    pub fn suite_name(&self) -> Option<String> {
-        match self.absent {}
+    pub fn ns_system_clock_did_change(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `Foundation.NSScriptClassDescription.className`.
+    /// `Foundation.NSNotification.Name.NSFileHandleReadToEndOfFileCompletion`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "className", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(static_property = "NSFileHandleReadToEndOfFileCompletion")
     )]
-    pub fn class_name(&self) -> Option<String> {
-        match self.absent {}
+    pub fn ns_file_handle_read_to_end_of_file_completion(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `Foundation.NSScriptClassDescription.implementationClassName`.
+    /// `Foundation.NSNotification.Name.NSFileHandleConnectionAccepted`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSFileHandleConnectionAccepted")
+    )]
+    pub fn ns_file_handle_connection_accepted(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSFileHandleDataAvailable`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSFileHandleDataAvailable")
+    )]
+    pub fn ns_file_handle_data_available(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSProcessInfoPowerStateDidChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSProcessInfoPowerStateDidChange")
+    )]
+    pub fn ns_process_info_power_state_did_change(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSBundleResourceRequestLowDiskSpace`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "implementationClassName",
-            available = "macOS 15.0, macCatalyst 18.0"
+            static_property = "NSBundleResourceRequestLowDiskSpace",
+            available = "iOS 18.0, macCatalyst 18.0"
         )
     )]
-    pub fn implementation_class_name(&self) -> Option<String> {
-        match self.absent {}
+    pub fn ns_bundle_resource_request_low_disk_space(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `Foundation.NSScriptClassDescription.supportsCommand(_:)`.
+    /// `Foundation.NSNotification.Name.NSExtensionHostWillEnterForeground`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "supportsCommand(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
+            static_property = "NSExtensionHostWillEnterForeground",
+            available = "iOS 18.0, macCatalyst 18.0"
         )
     )]
-    pub fn supports_command(&self, command_description: &NsScriptCommandDescription) -> bool {
-        let _ = command_description;
-        match self.absent {}
+    pub fn ns_extension_host_will_enter_foreground(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `Foundation.NSScriptClassDescription.type(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "type(forKey:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn type_(&self, key: &str) -> Option<String> {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSScriptClassDescription.forKey(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "forKey(_:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn for_key(&self, key: &str) -> Option<NsScriptClassDescription> {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSScriptClassDescription.defaultSubcontainerAttributeKey`.
+    /// `Foundation.NSNotification.Name.NSExtensionHostDidEnterBackground`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "defaultSubcontainerAttributeKey",
-            available = "macOS 15.0, macCatalyst 18.0"
+            static_property = "NSExtensionHostDidEnterBackground",
+            available = "iOS 18.0, macCatalyst 18.0"
         )
     )]
-    pub fn default_subcontainer_attribute_key(&self) -> Option<String> {
-        match self.absent {}
+    pub fn ns_extension_host_did_enter_background(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `Foundation.NSScriptClassDescription.isLocationRequiredToCreate(forKey:)`.
+    /// `Foundation.NSNotification.Name.NSExtensionHostWillResignActive`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "isLocationRequiredToCreate(forKey:)",
-            available = "macOS 15.0, macCatalyst 18.0"
+            static_property = "NSExtensionHostWillResignActive",
+            available = "iOS 18.0, macCatalyst 18.0"
         )
     )]
-    pub fn is_location_required_to_create(&self, to_many_relationship_key: &str) -> bool {
-        let _ = to_many_relationship_key;
-        match self.absent {}
+    pub fn ns_extension_host_will_resign_active(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `Foundation.NSScriptClassDescription.hasProperty(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "hasProperty(forKey:)", available = "macOS 15.0")
-    )]
-    pub fn has_property(&self, key: &str) -> bool {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSScriptClassDescription.hasOrderedToManyRelationship(forKey:)`.
+    /// `Foundation.NSNotification.Name.NSExtensionHostDidBecomeActive`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "hasOrderedToManyRelationship(forKey:)",
-            available = "macOS 15.0"
+            static_property = "NSExtensionHostDidBecomeActive",
+            available = "iOS 18.0, macCatalyst 18.0"
         )
     )]
-    pub fn has_ordered_to_many_relationship(&self, key: &str) -> bool {
-        let _ = key;
-        match self.absent {}
-    }
-}
-
-impl NsScriptClassDescription {
-    /// `Foundation.NSScriptClassDescription.hasReadableProperty(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "hasReadableProperty(forKey:)", available = "macOS 15.0")
-    )]
-    pub fn has_readable_property(&self, key: &str) -> bool {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSScriptClassDescription.hasWritableProperty(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "hasWritableProperty(forKey:)", available = "macOS 15.0")
-    )]
-    pub fn has_writable_property(&self, key: &str) -> bool {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSScriptClassDescription.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsScriptClassDescription {
+    pub fn ns_extension_host_did_become_active(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 }
 
-/// `Foundation.NSScriptCoercionHandler`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        class = "Foundation.NSScriptCoercionHandler",
-        available = "macOS 15.0, macCatalyst 18.0"
-    )
-)]
-pub struct NsScriptCoercionHandler {
-    absent: Absent,
+/// `Foundation.NSNull`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSNull"))]
+pub struct NsNull {
+    pub(crate) absent: Absent,
 }
 
-impl Clone for NsScriptCoercionHandler {
+impl Clone for NsNull {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsScriptCoercionHandler {
+impl NsNull {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSScriptCoercionHandler`.
+    /// The value, where `object` is a `Foundation.NSNull`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsScriptCoercionHandler> {
+    pub fn downcast(object: &NsObject) -> Option<NsNull> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsScriptCoercionHandler) -> bool {
+    pub fn identical(&self, other: &NsNull) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsScriptCoercionHandler {
-    /// `Foundation.NSScriptCoercionHandler.shared()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "shared()",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn shared(platform: Platform) -> NsScriptCoercionHandler {
+impl NsNull {
+    /// `Foundation.NSNull.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsNull> {
+        let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.NSScriptCoercionHandler.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsScriptCoercionHandler {
+    /// `Foundation.NSNull.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsNull {
         platform.never()
+    }
+}
+
+/// `Foundation.NSNumber`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSNumber"))]
+pub struct NsNumber {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsNumber {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsNumber {
+    /// The value as a `Foundation.NSValue`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_value(&self) -> NsValue {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.NSNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsNumber> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsNumber) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

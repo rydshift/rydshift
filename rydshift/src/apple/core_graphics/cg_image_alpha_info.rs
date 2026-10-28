@@ -128,7 +128,7 @@ impl CgInterpolationQuality {
 /// `CoreGraphics.CGLayer`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "CoreGraphics.CGLayer"))]
 pub struct CgLayer {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgLayer {

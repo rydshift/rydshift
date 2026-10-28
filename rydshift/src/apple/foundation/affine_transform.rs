@@ -9,7 +9,7 @@
     rydshift_tool::apple(structure = "Foundation.AffineTransform", available = "macOS 15.0")
 )]
 pub struct AffineTransform {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AffineTransform {

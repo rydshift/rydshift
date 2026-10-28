@@ -82,7 +82,7 @@ impl AttributedStringCharacterView {
     rydshift_tool::apple(structure = "Foundation.AttributedString.FormattingOptions")
 )]
 pub struct AttributedStringFormattingOptions {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributedStringFormattingOptions {
@@ -111,7 +111,7 @@ impl AttributedStringFormattingOptions {
     rydshift_tool::apple(structure = "Foundation.AttributedString.Index")
 )]
 pub struct AttributedStringIndex {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributedStringIndex {
@@ -127,7 +127,7 @@ impl Clone for AttributedStringIndex {
     rydshift_tool::apple(structure = "Foundation.AttributedString.InterpolationOptions")
 )]
 pub struct AttributedStringInterpolationOptions {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributedStringInterpolationOptions {
@@ -156,7 +156,7 @@ impl AttributedStringInterpolationOptions {
     rydshift_tool::apple(structure = "Foundation.AttributedString.LocalizationOptions")
 )]
 pub struct AttributedStringLocalizationOptions {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributedStringLocalizationOptions {

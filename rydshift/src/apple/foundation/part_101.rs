@@ -3,209 +3,213 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NotificationCenter {
-    /// `Foundation.NotificationCenter.default`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
-    pub fn default(platform: Platform) -> NotificationCenter {
-        platform.never()
-    }
-
-    /// `Foundation.NotificationCenter.post(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "post(_:)"))]
-    pub fn post(&self, notification: &Notification) {
-        let _ = notification;
+impl MassFormatter {
+    /// `Foundation.MassFormatter.numberFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberFormatter"))]
+    pub fn number_formatter(&self) -> Option<NumberFormatter> {
         match self.absent {}
     }
 
-    /// `Foundation.NotificationCenter.init()`.
+    /// Sets `Foundation.MassFormatter.numberFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberFormatter", set))]
+    pub fn set_number_formatter(&self, value: Option<&NumberFormatter>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.MassFormatter.unitStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitStyle"))]
+    pub fn unit_style(&self) -> FormatterUnitStyle {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.MassFormatter.unitStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitStyle", set))]
+    pub fn set_unit_style(&self, value: FormatterUnitStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.MassFormatter.isForPersonMassUse`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isForPersonMassUse"))]
+    pub fn is_for_person_mass_use(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.MassFormatter.isForPersonMassUse`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isForPersonMassUse", set))]
+    pub fn set_is_for_person_mass_use(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.MassFormatter.string(fromValue:unit:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(fromValue:unit:)"))]
+    pub fn string_from_value_unit(&self, value: f64, unit: MassFormatterUnit) -> String {
+        let _ = (value, unit);
+        match self.absent {}
+    }
+
+    /// `Foundation.MassFormatter.string(fromKilograms:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(fromKilograms:)"))]
+    pub fn string_from_kilograms(&self, number_in_kilograms: f64) -> String {
+        let _ = number_in_kilograms;
+        match self.absent {}
+    }
+
+    /// `Foundation.MassFormatter.unitString(fromValue:unit:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unitString(fromValue:unit:)"))]
+    pub fn unit_string(&self, value: f64, unit: MassFormatterUnit) -> String {
+        let _ = (value, unit);
+        match self.absent {}
+    }
+
+    /// `Foundation.MassFormatter.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<MassFormatter> {
+        let _ = coder;
+        platform.never()
+    }
+}
+
+impl MassFormatter {
+    /// `Foundation.MassFormatter.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NotificationCenter {
+    pub fn new(platform: Platform) -> MassFormatter {
         platform.never()
     }
 }
 
-/// `Foundation.NotificationCenter.Notifications`.
+/// `Foundation.MassFormatter.Unit`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "Foundation.MassFormatter.Unit"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct MassFormatterUnit(pub isize);
+
+impl MassFormatterUnit {
+    /// `Foundation.MassFormatter.Unit.gram`.
+    pub const GRAM: MassFormatterUnit = MassFormatterUnit(11);
+
+    /// `Foundation.MassFormatter.Unit.kilogram`.
+    pub const KILOGRAM: MassFormatterUnit = MassFormatterUnit(14);
+
+    /// `Foundation.MassFormatter.Unit.ounce`.
+    pub const OUNCE: MassFormatterUnit = MassFormatterUnit(1537);
+
+    /// `Foundation.MassFormatter.Unit.pound`.
+    pub const POUND: MassFormatterUnit = MassFormatterUnit(1538);
+
+    /// `Foundation.MassFormatter.Unit.stone`.
+    pub const STONE: MassFormatterUnit = MassFormatterUnit(1539);
+}
+
+/// `Foundation.MeasurementFormatter`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "Foundation.NotificationCenter.Notifications")
+    rydshift_tool::apple(class = "Foundation.MeasurementFormatter")
 )]
-pub struct NotificationCenterNotifications {
-    absent: Absent,
+pub struct MeasurementFormatter {
+    pub(crate) absent: Absent,
 }
 
-impl Clone for NotificationCenterNotifications {
+impl Clone for MeasurementFormatter {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NotificationCenterNotifications {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NotificationCenterNotifications) -> bool {
-        let _ = other;
+impl MeasurementFormatter {
+    /// The value as a `Foundation.Formatter`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_formatter(&self) -> Formatter {
         match self.absent {}
     }
-}
 
-impl NotificationCenterNotifications {
-    /// `Foundation.NotificationCenter.Notifications.makeAsyncIterator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeAsyncIterator()"))]
-    pub fn make_async_iterator(&self) -> NotificationCenterNotificationsIterator {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.NotificationCenter.Notifications.Iterator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.NotificationCenter.Notifications.Iterator")
-)]
-pub struct NotificationCenterNotificationsIterator {
-    absent: Absent,
-}
-
-impl Clone for NotificationCenterNotificationsIterator {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.NotificationCenter.Publisher`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.NotificationCenter.Publisher")
-)]
-pub struct NotificationCenterPublisher {
-    absent: Absent,
-}
-
-impl Clone for NotificationCenterPublisher {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NotificationCenterPublisher {
-    /// `Foundation.NotificationCenter.Publisher.center`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "center"))]
-    pub fn center(&self) -> NotificationCenter {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.NotificationQueue`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NotificationQueue"))]
-pub struct NotificationQueue {
-    absent: Absent,
-}
-
-impl Clone for NotificationQueue {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NotificationQueue {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NotificationQueue`.
+    /// The value, where `object` is a `Foundation.MeasurementFormatter`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NotificationQueue> {
+    pub fn downcast(object: &NsObject) -> Option<MeasurementFormatter> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NotificationQueue) -> bool {
+    pub fn identical(&self, other: &MeasurementFormatter) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NotificationQueue {
-    /// `Foundation.NotificationQueue.default`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
-    pub fn default(platform: Platform) -> NotificationQueue {
-        platform.never()
-    }
-
-    /// `Foundation.NotificationQueue.init(notificationCenter:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(notificationCenter:)"))]
-    pub fn with_notification_center(
-        platform: Platform,
-        notification_center: &NotificationCenter,
-    ) -> NotificationQueue {
-        let _ = notification_center;
-        platform.never()
-    }
-
-    /// `Foundation.NotificationQueue.enqueue(_:postingStyle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enqueue(_:postingStyle:)"))]
-    pub fn enqueue(
-        &self,
-        notification: &Notification,
-        posting_style: NotificationQueuePostingStyle,
-    ) {
-        let _ = (notification, posting_style);
+impl MeasurementFormatter {
+    /// `Foundation.MeasurementFormatter.unitOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitOptions"))]
+    pub fn unit_options(&self) -> MeasurementFormatterUnitOptions {
         match self.absent {}
     }
 
-    /// `Foundation.NotificationQueue.dequeueNotifications(matching:coalesceMask:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "dequeueNotifications(matching:coalesceMask:)")
-    )]
-    pub fn dequeue_notifications(&self, notification: &Notification, coalesce_mask: isize) {
-        let _ = (notification, coalesce_mask);
+    /// Sets `Foundation.MeasurementFormatter.unitOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitOptions", set))]
+    pub fn set_unit_options(&self, value: MeasurementFormatterUnitOptions) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NotificationQueue.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NotificationQueue {
-        platform.never()
+    /// `Foundation.MeasurementFormatter.unitStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitStyle"))]
+    pub fn unit_style(&self) -> FormatterUnitStyle {
+        match self.absent {}
     }
-}
 
-/// `Foundation.NotificationQueue.NotificationCoalescing`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.NotificationQueue.NotificationCoalescing", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NotificationQueueNotificationCoalescing(pub usize);
+    /// Sets `Foundation.MeasurementFormatter.unitStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitStyle", set))]
+    pub fn set_unit_style(&self, value: FormatterUnitStyle) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl NotificationQueueNotificationCoalescing {
-    /// `Foundation.NotificationQueue.NotificationCoalescing.none`.
-    pub const NONE: NotificationQueueNotificationCoalescing =
-        NotificationQueueNotificationCoalescing(0);
+    /// `Foundation.MeasurementFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Option<Locale> {
+        match self.absent {}
+    }
 
-    /// `Foundation.NotificationQueue.NotificationCoalescing.onName`.
-    pub const ON_NAME: NotificationQueueNotificationCoalescing =
-        NotificationQueueNotificationCoalescing(1);
+    /// Sets `Foundation.MeasurementFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
+    pub fn set_locale(&self, value: Option<&Locale>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `Foundation.NotificationQueue.NotificationCoalescing.onSender`.
-    pub const ON_SENDER: NotificationQueueNotificationCoalescing =
-        NotificationQueueNotificationCoalescing(2);
-}
+    /// `Foundation.MeasurementFormatter.numberFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberFormatter"))]
+    pub fn number_formatter(&self) -> Option<NumberFormatter> {
+        match self.absent {}
+    }
 
-impl std::ops::BitOr for NotificationQueueNotificationCoalescing {
-    type Output = NotificationQueueNotificationCoalescing;
+    /// Sets `Foundation.MeasurementFormatter.numberFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberFormatter", set))]
+    pub fn set_number_formatter(&self, value: Option<&NumberFormatter>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    fn bitor(
-        self,
-        other: NotificationQueueNotificationCoalescing,
-    ) -> NotificationQueueNotificationCoalescing {
-        NotificationQueueNotificationCoalescing(self.0 | other.0)
+    /// `Foundation.MeasurementFormatter.string(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:)"))]
+    pub fn string(&self, unit: &Unit) -> String {
+        let _ = unit;
+        match self.absent {}
+    }
+
+    /// `Foundation.MeasurementFormatter.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<MeasurementFormatter> {
+        let _ = coder;
+        platform.never()
     }
 }

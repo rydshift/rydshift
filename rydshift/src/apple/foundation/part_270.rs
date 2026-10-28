@@ -3,248 +3,207 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlErrorCode {
-    /// `Foundation.URLError.Code.dnsLookupFailed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dnsLookupFailed"))]
-    pub fn dns_lookup_failed(platform: Platform) -> UrlErrorCode {
+impl UnitConcentrationMass {
+    /// `Foundation.UnitConcentrationMass.gramsPerLiter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gramsPerLiter"))]
+    pub fn grams_per_liter(platform: Platform) -> UnitConcentrationMass {
         platform.never()
     }
 
-    /// `Foundation.URLError.Code.httpTooManyRedirects`.
+    /// `Foundation.UnitConcentrationMass.milligramsPerDeciliter`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "httpTooManyRedirects")
+        rydshift_tool::apple(static_property = "milligramsPerDeciliter")
     )]
-    pub fn http_too_many_redirects(platform: Platform) -> UrlErrorCode {
+    pub fn milligrams_per_deciliter(platform: Platform) -> UnitConcentrationMass {
         platform.never()
     }
 
-    /// `Foundation.URLError.Code.resourceUnavailable`.
+    /// `Foundation.UnitConcentrationMass.millimolesPerLiter(withGramsPerMole:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "resourceUnavailable")
+        rydshift_tool::apple(static_method = "millimolesPerLiter(withGramsPerMole:)")
     )]
-    pub fn resource_unavailable(platform: Platform) -> UrlErrorCode {
+    pub fn millimoles_per_liter(platform: Platform, grams_per_mole: f64) -> UnitConcentrationMass {
+        let _ = grams_per_mole;
         platform.never()
     }
 
-    /// `Foundation.URLError.Code.notConnectedToInternet`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "notConnectedToInternet")
-    )]
-    pub fn not_connected_to_internet(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitConcentrationMass.init(forLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
+    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitConcentrationMass {
+        let _ = for_locale;
         platform.never()
     }
 
-    /// `Foundation.URLError.Code.redirectToNonExistentLocation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "redirectToNonExistentLocation")
-    )]
-    pub fn redirect_to_non_existent_location(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitConcentrationMass.init(symbol:converter:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
+    pub fn with_symbol_converter(
+        platform: Platform,
+        symbol: &str,
+        converter: &UnitConverter,
+    ) -> UnitConcentrationMass {
+        let _ = (symbol, converter);
         platform.never()
     }
 
-    /// `Foundation.URLError.Code.badServerResponse`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "badServerResponse"))]
-    pub fn bad_server_response(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitConcentrationMass.init(symbol:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitConcentrationMass {
+        let _ = symbol;
         platform.never()
     }
 
-    /// `Foundation.URLError.Code.userCancelledAuthentication`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "userCancelledAuthentication")
-    )]
-    pub fn user_cancelled_authentication(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.userAuthenticationRequired`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "userAuthenticationRequired")
-    )]
-    pub fn user_authentication_required(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.zeroByteResource`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zeroByteResource"))]
-    pub fn zero_byte_resource(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.cannotDecodeRawData`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "cannotDecodeRawData")
-    )]
-    pub fn cannot_decode_raw_data(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitConcentrationMass.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitConcentrationMass> {
+        let _ = coder;
         platform.never()
     }
 }
 
-impl UrlErrorCode {
-    /// `Foundation.URLError.Code.cannotDecodeContentData`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "cannotDecodeContentData")
-    )]
-    pub fn cannot_decode_content_data(platform: Platform) -> UrlErrorCode {
-        platform.never()
+/// `Foundation.UnitConverter`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitConverter"))]
+pub struct UnitConverter {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UnitConverter {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UnitConverter {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.Code.cannotParseResponse`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "cannotParseResponse")
-    )]
-    pub fn cannot_parse_response(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// The value, where `object` is a `Foundation.UnitConverter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UnitConverter> {
+        let _ = object;
+        None
     }
 
-    /// `Foundation.URLError.Code.appTransportSecurityRequiresSecureConnection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "appTransportSecurityRequiresSecureConnection")
-    )]
-    pub fn app_transport_security_requires_secure_connection(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UnitConverter) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UnitConverter {
+    /// `Foundation.UnitConverter.baseUnitValue(fromValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "baseUnitValue(fromValue:)"))]
+    pub fn base_unit_value(&self, value: f64) -> f64 {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.Code.fileDoesNotExist`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileDoesNotExist"))]
-    pub fn file_does_not_exist(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// `Foundation.UnitConverter.value(fromBaseUnitValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "value(fromBaseUnitValue:)"))]
+    pub fn value(&self, base_unit_value: f64) -> f64 {
+        let _ = base_unit_value;
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.Code.fileIsDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileIsDirectory"))]
-    pub fn file_is_directory(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.noPermissionsToReadFile`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "noPermissionsToReadFile")
-    )]
-    pub fn no_permissions_to_read_file(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.dataLengthExceedsMaximum`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "dataLengthExceedsMaximum")
-    )]
-    pub fn data_length_exceeds_maximum(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.secureConnectionFailed`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "secureConnectionFailed")
-    )]
-    pub fn secure_connection_failed(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.serverCertificateHasBadDate`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "serverCertificateHasBadDate")
-    )]
-    pub fn server_certificate_has_bad_date(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.serverCertificateUntrusted`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "serverCertificateUntrusted")
-    )]
-    pub fn server_certificate_untrusted(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitConverter.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UnitConverter {
         platform.never()
     }
 }
 
-impl UrlErrorCode {
-    /// `Foundation.URLError.Code.serverCertificateHasUnknownRoot`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "serverCertificateHasUnknownRoot")
-    )]
-    pub fn server_certificate_has_unknown_root(platform: Platform) -> UrlErrorCode {
+/// `Foundation.UnitConverterLinear`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.UnitConverterLinear")
+)]
+pub struct UnitConverterLinear {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UnitConverterLinear {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UnitConverterLinear {
+    /// The value as a `Foundation.UnitConverter`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_unit_converter(&self) -> UnitConverter {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.UnitConverterLinear`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UnitConverterLinear> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UnitConverterLinear) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UnitConverterLinear {
+    /// `Foundation.UnitConverterLinear.coefficient`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "coefficient"))]
+    pub fn coefficient(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.UnitConverterLinear.constant`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "constant"))]
+    pub fn constant(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.UnitConverterLinear.init(coefficient:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coefficient:)"))]
+    pub fn with_coefficient(platform: Platform, coefficient: f64) -> UnitConverterLinear {
+        let _ = coefficient;
         platform.never()
     }
 
-    /// `Foundation.URLError.Code.serverCertificateNotYetValid`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "serverCertificateNotYetValid")
-    )]
-    pub fn server_certificate_not_yet_valid(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitConverterLinear.init(coefficient:constant:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coefficient:constant:)"))]
+    pub fn with_coefficient_constant(
+        platform: Platform,
+        coefficient: f64,
+        constant: f64,
+    ) -> UnitConverterLinear {
+        let _ = (coefficient, constant);
         platform.never()
     }
 
-    /// `Foundation.URLError.Code.clientCertificateRejected`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "clientCertificateRejected")
-    )]
-    pub fn client_certificate_rejected(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitConverterLinear.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitConverterLinear> {
+        let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.URLError.Code.clientCertificateRequired`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "clientCertificateRequired")
-    )]
-    pub fn client_certificate_required(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.cannotLoadFromNetwork`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "cannotLoadFromNetwork")
-    )]
-    pub fn cannot_load_from_network(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.cannotCreateFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotCreateFile"))]
-    pub fn cannot_create_file(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.cannotOpenFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotOpenFile"))]
-    pub fn cannot_open_file(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.cannotCloseFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotCloseFile"))]
-    pub fn cannot_close_file(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.cannotWriteToFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotWriteToFile"))]
-    pub fn cannot_write_to_file(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.cannotRemoveFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotRemoveFile"))]
-    pub fn cannot_remove_file(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitConverterLinear.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UnitConverterLinear {
         platform.never()
     }
 }

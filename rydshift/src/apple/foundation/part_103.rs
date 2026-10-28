@@ -3,176 +3,235 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAffineTransformStruct {
-    /// `Foundation.NSAffineTransformStruct.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsAffineTransformStruct {
-        platform.never()
+impl Morphology {
+    /// Sets `Foundation.Morphology.grammaticalPerson`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "grammaticalPerson", set))]
+    pub fn set_grammatical_person(&mut self, value: Option<MorphologyGrammaticalPerson>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.NSAffineTransformStruct.init(m11:m12:m21:m22:tX:tY:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(m11:m12:m21:m22:tX:tY:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_m11_m12_m21_m22_t_x_t_y(
-        platform: Platform,
-        m_11: f64,
-        m_12: f64,
-        m_21: f64,
-        m_22: f64,
-        t_x: f64,
-        t_y: f64,
-    ) -> NsAffineTransformStruct {
-        let _ = (m_11, m_12, m_21, m_22, t_x, t_y);
+    /// `Foundation.Morphology.pronounType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pronounType"))]
+    pub fn pronoun_type(&self) -> Option<MorphologyPronounType> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Morphology.pronounType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pronounType", set))]
+    pub fn set_pronoun_type(&mut self, value: Option<MorphologyPronounType>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Morphology.determination`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "determination"))]
+    pub fn determination(&self) -> Option<MorphologyDetermination> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Morphology.determination`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "determination", set))]
+    pub fn set_determination(&mut self, value: Option<MorphologyDetermination>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Morphology.definiteness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "definiteness"))]
+    pub fn definiteness(&self) -> Option<MorphologyDefiniteness> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Morphology.definiteness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "definiteness", set))]
+    pub fn set_definiteness(&mut self, value: Option<MorphologyDefiniteness>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Morphology.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.Morphology.isUnspecified`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUnspecified"))]
+    pub fn is_unspecified(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.Morphology.user`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "user"))]
+    pub fn user(platform: Platform) -> Morphology {
         platform.never()
     }
 }
 
-/// `Foundation.NSAppleEventDescriptor`.
+/// `Foundation.Morphology.Definiteness`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(
-        class = "Foundation.NSAppleEventDescriptor",
-        available = "macOS 15.0, macCatalyst 18.0"
-    )
+    rydshift_tool::apple(cases = "Foundation.Morphology.Definiteness")
 )]
-pub struct NsAppleEventDescriptor {
-    absent: Absent,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum MorphologyDefiniteness {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "indefinite"))]
+    Indefinite,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "definite"))]
+    Definite,
 }
 
-impl Clone for NsAppleEventDescriptor {
+/// `Foundation.Morphology.Determination`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "Foundation.Morphology.Determination")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum MorphologyDetermination {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "independent"))]
+    Independent,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "dependent"))]
+    Dependent,
+}
+
+/// `Foundation.Morphology.GrammaticalCase`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "Foundation.Morphology.GrammaticalCase")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum MorphologyGrammaticalCase {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "nominative"))]
+    Nominative,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "accusative"))]
+    Accusative,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "dative"))]
+    Dative,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "genitive"))]
+    Genitive,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "prepositional"))]
+    Prepositional,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "ablative"))]
+    Ablative,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "adessive"))]
+    Adessive,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "allative"))]
+    Allative,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "elative"))]
+    Elative,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "illative"))]
+    Illative,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "essive"))]
+    Essive,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "inessive"))]
+    Inessive,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "locative"))]
+    Locative,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "translative"))]
+    Translative,
+}
+
+/// `Foundation.Morphology.GrammaticalGender`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "Foundation.Morphology.GrammaticalGender")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum MorphologyGrammaticalGender {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "feminine"))]
+    Feminine,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "masculine"))]
+    Masculine,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "neuter"))]
+    Neuter,
+}
+
+/// `Foundation.Morphology.GrammaticalNumber`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "Foundation.Morphology.GrammaticalNumber")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum MorphologyGrammaticalNumber {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "singular"))]
+    Singular,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "zero"))]
+    Zero,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "plural"))]
+    Plural,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pluralTwo"))]
+    PluralTwo,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pluralFew"))]
+    PluralFew,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pluralMany"))]
+    PluralMany,
+}
+
+/// `Foundation.Morphology.GrammaticalPerson`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "Foundation.Morphology.GrammaticalPerson")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum MorphologyGrammaticalPerson {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "first"))]
+    First,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "second"))]
+    Second,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "third"))]
+    Third,
+}
+
+/// `Foundation.Morphology.PartOfSpeech`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "Foundation.Morphology.PartOfSpeech")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum MorphologyPartOfSpeech {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "determiner"))]
+    Determiner,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pronoun"))]
+    Pronoun,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "letter"))]
+    Letter,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "adverb"))]
+    Adverb,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "particle"))]
+    Particle,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "adjective"))]
+    Adjective,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "adposition"))]
+    Adposition,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "verb"))]
+    Verb,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "noun"))]
+    Noun,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "conjunction"))]
+    Conjunction,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "numeral"))]
+    Numeral,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "interjection"))]
+    Interjection,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "preposition"))]
+    Preposition,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "abbreviation"))]
+    Abbreviation,
+}
+
+/// `Foundation.Morphology.Pronoun`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.Morphology.Pronoun")
+)]
+pub struct MorphologyPronoun {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for MorphologyPronoun {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
-    }
-}
-
-impl NsAppleEventDescriptor {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.NSAppleEventDescriptor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsAppleEventDescriptor> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsAppleEventDescriptor) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsAppleEventDescriptor {
-    /// `Foundation.NSAppleEventDescriptor.null()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "null()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn null(platform: Platform) -> NsAppleEventDescriptor {
-        platform.never()
-    }
-
-    /// `Foundation.NSAppleEventDescriptor.init(boolean:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(boolean:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_boolean(platform: Platform, boolean: bool) -> NsAppleEventDescriptor {
-        let _ = boolean;
-        platform.never()
-    }
-
-    /// `Foundation.NSAppleEventDescriptor.init(int32:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(int32:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_int32(platform: Platform, signed_int: i32) -> NsAppleEventDescriptor {
-        let _ = signed_int;
-        platform.never()
-    }
-
-    /// `Foundation.NSAppleEventDescriptor.init(double:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(double:)", available = "macOS 15.0")
-    )]
-    pub fn with_double(platform: Platform, double_value: f64) -> NsAppleEventDescriptor {
-        let _ = double_value;
-        platform.never()
-    }
-
-    /// `Foundation.NSAppleEventDescriptor.init(string:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(string:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_string(platform: Platform, string: &str) -> NsAppleEventDescriptor {
-        let _ = string;
-        platform.never()
-    }
-
-    /// `Foundation.NSAppleEventDescriptor.init(date:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(date:)", available = "macOS 15.0")
-    )]
-    pub fn with_date(platform: Platform, date: &Date) -> NsAppleEventDescriptor {
-        let _ = date;
-        platform.never()
-    }
-
-    /// `Foundation.NSAppleEventDescriptor.init(fileURL:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(fileURL:)", available = "macOS 15.0")
-    )]
-    pub fn with_file_url(platform: Platform, file_url: &Url) -> NsAppleEventDescriptor {
-        let _ = file_url;
-        platform.never()
-    }
-
-    /// `Foundation.NSAppleEventDescriptor.list()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "list()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn list(platform: Platform) -> NsAppleEventDescriptor {
-        platform.never()
-    }
-
-    /// `Foundation.NSAppleEventDescriptor.record()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "record()",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn record(platform: Platform) -> NsAppleEventDescriptor {
-        platform.never()
-    }
-
-    /// `Foundation.NSAppleEventDescriptor.currentProcess()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "currentProcess()", available = "macOS 15.0")
-    )]
-    pub fn current_process(platform: Platform) -> NsAppleEventDescriptor {
-        platform.never()
     }
 }

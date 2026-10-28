@@ -119,7 +119,7 @@ impl CgEvent {
     )
 )]
 pub struct CgEventSource {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgEventSource {

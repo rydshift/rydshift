@@ -17,7 +17,7 @@ impl DateFormatStyleSymbol {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.CyclicYear")
 )]
 pub struct DateFormatStyleSymbolCyclicYear {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolCyclicYear {
@@ -65,7 +65,7 @@ impl DateFormatStyleSymbolCyclicYear {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.Day")
 )]
 pub struct DateFormatStyleSymbolDay {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolDay {
@@ -126,7 +126,7 @@ impl DateFormatStyleSymbolDay {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.DayOfYear")
 )]
 pub struct DateFormatStyleSymbolDayOfYear {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolDayOfYear {
@@ -174,7 +174,7 @@ impl DateFormatStyleSymbolDayOfYear {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.DayPeriod")
 )]
 pub struct DateFormatStyleSymbolDayPeriod {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolDayPeriod {

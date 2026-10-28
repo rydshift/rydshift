@@ -68,7 +68,7 @@ pub enum DateFormatStyleSymbolDayPeriodWidth {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.Era")
 )]
 pub struct DateFormatStyleSymbolEra {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolEra {
@@ -116,7 +116,7 @@ impl DateFormatStyleSymbolEra {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.Hour")
 )]
 pub struct DateFormatStyleSymbolHour {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolHour {
@@ -192,7 +192,7 @@ impl DateFormatStyleSymbolHour {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.Hour.AMPMStyle")
 )]
 pub struct DateFormatStyleSymbolHourAmpmStyle {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolHourAmpmStyle {

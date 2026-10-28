@@ -60,7 +60,7 @@ impl Data {
 /// `Foundation.Data.Iterator`.
 #[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.Data.Iterator"))]
 pub struct DataIterator {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DataIterator {
@@ -81,7 +81,7 @@ impl DataIterator {
 /// `Foundation.Date`.
 #[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.Date"))]
 pub struct Date {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for Date {

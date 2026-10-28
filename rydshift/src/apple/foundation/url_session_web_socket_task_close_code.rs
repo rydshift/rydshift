@@ -63,109 +63,157 @@ impl UrlSessionWebSocketTaskCloseCode {
         UrlSessionWebSocketTaskCloseCode(1015);
 }
 
-/// `Foundation.UserDefaults`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UserDefaults"))]
-pub struct UserDefaults {
-    absent: Absent,
+/// `Foundation.URLThumbnailDictionaryItem`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.URLThumbnailDictionaryItem")
+)]
+pub struct UrlThumbnailDictionaryItem {
+    pub(crate) absent: Absent,
 }
 
-impl Clone for UserDefaults {
+impl Clone for UrlThumbnailDictionaryItem {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UserDefaults {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+impl UrlThumbnailDictionaryItem {
+    /// `Foundation.URLThumbnailDictionaryItem.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> UrlThumbnailDictionaryItem {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// The value, where `object` is a `Foundation.UserDefaults`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UserDefaults> {
-        let _ = object;
-        None
+    /// `Foundation.URLThumbnailDictionaryItem.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UrlThumbnailDictionaryItem {
+        let _ = raw_value;
+        platform.never()
     }
+}
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UserDefaults) -> bool {
-        let _ = other;
+/// `Foundation.URLUbiquitousItemDownloadingStatus`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.URLUbiquitousItemDownloadingStatus")
+)]
+pub struct UrlUbiquitousItemDownloadingStatus {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlUbiquitousItemDownloadingStatus {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UserDefaults {
-    /// `Foundation.UserDefaults.standard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "standard"))]
-    pub fn standard(platform: Platform) -> UserDefaults {
+impl UrlUbiquitousItemDownloadingStatus {
+    /// `Foundation.URLUbiquitousItemDownloadingStatus.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: &str,
+    ) -> UrlUbiquitousItemDownloadingStatus {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `Foundation.UserDefaults.resetStandardUserDefaults()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "resetStandardUserDefaults()")
-    )]
-    pub fn reset_standard_user_defaults(platform: Platform) {
+    /// `Foundation.URLUbiquitousItemDownloadingStatus.notDownloaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "notDownloaded"))]
+    pub fn not_downloaded(platform: Platform) -> UrlUbiquitousItemDownloadingStatus {
         platform.never()
     }
 
-    /// `Foundation.UserDefaults.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UserDefaults {
+    /// `Foundation.URLUbiquitousItemDownloadingStatus.downloaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "downloaded"))]
+    pub fn downloaded(platform: Platform) -> UrlUbiquitousItemDownloadingStatus {
         platform.never()
     }
 
-    /// `Foundation.UserDefaults.init(suiteName:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(suiteName:)"))]
-    pub fn with_suite_name(platform: Platform, suitename: Option<&str>) -> Option<UserDefaults> {
-        let _ = suitename;
+    /// `Foundation.URLUbiquitousItemDownloadingStatus.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
+    pub fn current(platform: Platform) -> UrlUbiquitousItemDownloadingStatus {
+        platform.never()
+    }
+}
+
+/// `Foundation.URLUbiquitousSharedItemPermissions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.URLUbiquitousSharedItemPermissions")
+)]
+pub struct UrlUbiquitousSharedItemPermissions {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlUbiquitousSharedItemPermissions {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UrlUbiquitousSharedItemPermissions {
+    /// `Foundation.URLUbiquitousSharedItemPermissions.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: &str,
+    ) -> UrlUbiquitousSharedItemPermissions {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `Foundation.UserDefaults.removeObject(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeObject(forKey:)"))]
-    pub fn remove_object(&self, default_name: &str) {
-        let _ = default_name;
-        match self.absent {}
+    /// `Foundation.URLUbiquitousSharedItemPermissions.readOnly`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "readOnly"))]
+    pub fn read_only(platform: Platform) -> UrlUbiquitousSharedItemPermissions {
+        platform.never()
     }
 
-    /// `Foundation.UserDefaults.string(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(forKey:)"))]
-    pub fn string(&self, default_name: &str) -> Option<String> {
-        let _ = default_name;
+    /// `Foundation.URLUbiquitousSharedItemPermissions.readWrite`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "readWrite"))]
+    pub fn read_write(platform: Platform) -> UrlUbiquitousSharedItemPermissions {
+        platform.never()
+    }
+}
+
+/// `Foundation.URLUbiquitousSharedItemRole`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.URLUbiquitousSharedItemRole")
+)]
+pub struct UrlUbiquitousSharedItemRole {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlUbiquitousSharedItemRole {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `Foundation.UserDefaults.data(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "data(forKey:)"))]
-    pub fn data(&self, default_name: &str) -> Option<Vec<u8>> {
-        let _ = default_name;
-        match self.absent {}
+impl UrlUbiquitousSharedItemRole {
+    /// `Foundation.URLUbiquitousSharedItemRole.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UrlUbiquitousSharedItemRole {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `Foundation.UserDefaults.stringArray(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stringArray(forKey:)"))]
-    pub fn string_array(&self, default_name: &str) -> Option<Vec<String>> {
-        let _ = default_name;
-        match self.absent {}
+    /// `Foundation.URLUbiquitousSharedItemRole.owner`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "owner"))]
+    pub fn owner(platform: Platform) -> UrlUbiquitousSharedItemRole {
+        platform.never()
     }
 
-    /// `Foundation.UserDefaults.integer(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "integer(forKey:)"))]
-    pub fn integer(&self, default_name: &str) -> isize {
-        let _ = default_name;
-        match self.absent {}
-    }
-
-    /// `Foundation.UserDefaults.float(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "float(forKey:)"))]
-    pub fn float(&self, default_name: &str) -> f32 {
-        let _ = default_name;
-        match self.absent {}
+    /// `Foundation.URLUbiquitousSharedItemRole.participant`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "participant"))]
+    pub fn participant(platform: Platform) -> UrlUbiquitousSharedItemRole {
+        platform.never()
     }
 }

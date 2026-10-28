@@ -25,7 +25,7 @@ impl CgFontPostScriptFormat {
 /// `CoreGraphics.CGFunction`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "CoreGraphics.CGFunction"))]
 pub struct CgFunction {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgFunction {
@@ -50,7 +50,7 @@ impl CgFunction {
     rydshift_tool::apple(structure = "CoreGraphics.CGFunctionCallbacks")
 )]
 pub struct CgFunctionCallbacks {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgFunctionCallbacks {
@@ -92,7 +92,7 @@ pub struct CgGlyphDeprecatedEnum(pub i32);
 /// `CoreGraphics.CGGradient`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "CoreGraphics.CGGradient"))]
 pub struct CgGradient {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgGradient {
@@ -153,7 +153,7 @@ impl std::ops::BitOr for CgGradientDrawingOptions {
 /// `CoreGraphics.CGImage`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "CoreGraphics.CGImage"))]
 pub struct CgImage {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgImage {

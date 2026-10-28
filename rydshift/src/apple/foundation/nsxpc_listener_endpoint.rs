@@ -9,7 +9,7 @@
     rydshift_tool::apple(class = "Foundation.NSXPCListenerEndpoint")
 )]
 pub struct NsxpcListenerEndpoint {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for NsxpcListenerEndpoint {
@@ -64,7 +64,7 @@ impl NsxpcListenerEndpoint {
     )
 )]
 pub struct NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategy {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategy {
@@ -110,7 +110,7 @@ impl NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategy {
     rydshift_tool::apple(structure = "Foundation.NumberFormatStyleConfiguration.Grouping")
 )]
 pub struct NumberFormatStyleConfigurationGrouping {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for NumberFormatStyleConfigurationGrouping {
@@ -152,7 +152,7 @@ impl NumberFormatStyleConfigurationGrouping {
     rydshift_tool::apple(structure = "Foundation.NumberFormatStyleConfiguration.Notation")
 )]
 pub struct NumberFormatStyleConfigurationNotation {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for NumberFormatStyleConfigurationNotation {
@@ -200,7 +200,7 @@ impl NumberFormatStyleConfigurationNotation {
     rydshift_tool::apple(structure = "Foundation.NumberFormatStyleConfiguration.Precision")
 )]
 pub struct NumberFormatStyleConfigurationPrecision {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for NumberFormatStyleConfigurationPrecision {

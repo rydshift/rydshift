@@ -108,7 +108,7 @@ impl CgRect {
     rydshift_tool::apple(class = "CoreGraphics.CGRenderingBufferProvider")
 )]
 pub struct CgRenderingBufferProvider {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgRenderingBufferProvider {
@@ -164,7 +164,7 @@ impl CgScreenUpdateMoveDelta {
 /// `CoreGraphics.CGShading`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "CoreGraphics.CGShading"))]
 pub struct CgShading {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgShading {

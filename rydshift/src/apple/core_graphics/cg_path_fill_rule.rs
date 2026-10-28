@@ -16,7 +16,7 @@ pub enum CgPathFillRule {
 /// `CoreGraphics.CGPattern`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "CoreGraphics.CGPattern"))]
 pub struct CgPattern {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgPattern {
@@ -41,7 +41,7 @@ impl CgPattern {
     rydshift_tool::apple(structure = "CoreGraphics.CGPatternCallbacks")
 )]
 pub struct CgPatternCallbacks {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgPatternCallbacks {

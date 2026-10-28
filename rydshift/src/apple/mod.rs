@@ -6,9 +6,19 @@
 //! `MainThread::detect()` are `None`, and no value of the platform's types exists, so nothing
 //! reached from one runs.
 
+#[cfg(any(feature = "appkit", feature = "uikit"))]
+pub mod actions;
+#[cfg(feature = "appkit")]
+pub mod appkit;
 pub mod available;
 #[cfg(feature = "core_graphics")]
 pub mod core_graphics;
 #[cfg(feature = "foundation")]
 pub mod foundation;
 pub mod host;
+#[cfg(feature = "foundation")]
+pub mod notifications;
+#[cfg(feature = "foundation")]
+pub mod timers;
+#[cfg(feature = "uikit")]
+pub mod uikit;

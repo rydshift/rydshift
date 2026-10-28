@@ -52,13 +52,16 @@ declares it, and a member of an isolated type is isolated unless its fragments s
 
 `pixi run generate:apple` (`tooling/apple/`) writes the modules of `rydshift::apple` that are
 generated, each behind a feature of its own: `core_graphics` (CoreGraphics, and the geometry
-CoreFoundation declares) and `foundation` (Foundation, and `NSObject`), with the availability
-tokens they share in `available`. Its inputs are pinned to one Xcode build and cached under
+CoreFoundation declares), `foundation` (Foundation, and `NSObject`), `appkit` (AppKit, on macOS)
+and `uikit` (UIKit, on iOS and Catalyst), with the availability tokens they share in `available`.
+Each module is bound over the ones before it, in that order, so a binding names no type of a later
+one; AppKit and UIKit share Objective-C classes, which each binds as its own. Its inputs are pinned to one Xcode build and cached under
 `RYDSHIFT_APPLE_INPUTS`, by default `target/apple-inputs`: each module's graphs for each platform,
 merged into one model in which a platform has a symbol where its own graph has it, since what that
 graph says, and Catalyst has what iOS has where it says nothing of its own.
 
-- **Types.** A class or a structure is a handle; an Objective-C enumeration or option set is its
+- **Types.** A class or a structure is a handle, and so is a typed enumeration
+  (`NSNotification.Name`), a structure over a raw value its constants make; an Objective-C enumeration or option set is its
   raw value, with a constant of each case; an enum of Swift's whose cases hold nothing is its
   cases; a structure of C's whose fields each cross as a value is a record, and otherwise a
   handle. A type is bound where the baseline has it, and a value's type only where every
@@ -67,7 +70,8 @@ graph says, and Catalyst has what iOS has where it says nothing of its own.
   their labels, then by what they take, and those still alike are left out. A member that is
   deprecated anywhere, generic, async, or takes or gives what does not cross is left out too.
   `CGFloat` crosses as `f64` where Swift converts one to the other, which is where a value of
-  one is written and not inside an optional or an array.
+  one is written and not inside an optional or an array. A parameter of `Any` takes an
+  `&NsObject`, which every class bound is.
 - **Raw values** are in no graph: a program the generator compiles and runs on the Mac reads
   each.
 - **Swift is asked.** Each binding becomes a probe, a function that makes its call as a
@@ -118,8 +122,20 @@ type of it:
 
 A call is an entry into the program (`RydshiftApple`'s `Boundary`): a panic there has no Rust frame
 to unwind into and ends the process as one that leaves `main` does. The runtime's `Callback`
-refuses a call Rust would refuse: an `FnMut` while it runs, an `FnOnce` a second time. One the
-platform keeps is dropped when the platform lets go of it, on the main thread.
+refuses a call Rust would refuse: an `FnMut` while it runs, an `FnOnce` a second time. An
+`FnOnce` drops what it owns as its call ends, since the call consumes it; any other the platform
+keeps is dropped when the platform lets go of it, on the main thread.
+
+A control's action is a selector sent to a target, which neither Rust nor a closure is.
+`rydshift::apple::actions::{appkit, uikit}::on_action` hands the control `RydshiftApple`'s
+`ActionTarget`, an object that calls a `main` callback, and gives a guard, `Action`, which keeps
+it: AppKit holds a control's target weakly. Dropping the guard detaches the target, where the
+control still sends to it, and drops the closure. UIKit's is the control's primary action.
+`rydshift::apple::timers` is the same over `RydshiftApple`'s `TimerTarget`: a `Timeout` or an
+`Interval` on the main run loop, in its common modes, whose guard invalidates the timer and drops
+the closure, as `rydshift::web::timers`' do. `rydshift::apple::notifications::observe` hands a
+notification center `NotificationTarget`, which hands each notification of a name to a closure:
+during the post where it is posted on the main thread, and after a hop to it otherwise.
 
 Natively, what reaches the platform through no value of it takes a proof that no native code
 has: `Platform`, which `Platform::detect()` gives in every translation, or `MainThread`. Its

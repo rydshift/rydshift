@@ -170,7 +170,7 @@ impl DateFormatStyle {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Attributed")
 )]
 pub struct DateFormatStyleAttributed {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleAttributed {

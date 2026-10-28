@@ -6,3 +6,4 @@
 use crate::apple::host::{Absent, Platform};
 
 include!("since_26_0.rs");
+include!("since_macos_15_2_ios_18_2_catalyst_18_2.rs");

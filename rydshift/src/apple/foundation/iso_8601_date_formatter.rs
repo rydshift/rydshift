@@ -9,7 +9,7 @@
     rydshift_tool::apple(class = "Foundation.ISO8601DateFormatter")
 )]
 pub struct Iso8601DateFormatter {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for Iso8601DateFormatter {
@@ -186,7 +186,7 @@ impl std::ops::BitOr for Iso8601DateFormatterOptions {
 /// `Foundation.JSONDecoder`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.JSONDecoder"))]
 pub struct JsonDecoder {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for JsonDecoder {

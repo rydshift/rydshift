@@ -3,221 +3,216 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl IndexSet {
-    /// `Foundation.IndexSet.init(integer:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(integer:)"))]
-    pub fn with_integer(platform: Platform, integer: isize) -> IndexSet {
-        let _ = integer;
-        platform.never()
+impl HttpCookie {
+    /// `Foundation.HTTPCookie.commentURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "commentURL"))]
+    pub fn comment_url(&self) -> Option<Url> {
+        match self.absent {}
     }
 
-    /// `Foundation.IndexSet.init()`.
+    /// `Foundation.HTTPCookie.portList`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "portList"))]
+    pub fn port_list(&self) -> Option<Vec<NsNumber>> {
+        match self.absent {}
+    }
+
+    /// `Foundation.HTTPCookie.sameSitePolicy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sameSitePolicy"))]
+    pub fn same_site_policy(&self) -> Option<HttpCookieStringPolicy> {
+        match self.absent {}
+    }
+
+    /// `Foundation.HTTPCookie.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> IndexSet {
+    pub fn new(platform: Platform) -> HttpCookie {
+        platform.never()
+    }
+}
+
+/// `Foundation.HTTPCookie.AcceptPolicy`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.HTTPCookie.AcceptPolicy")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HttpCookieAcceptPolicy(pub usize);
+
+impl HttpCookieAcceptPolicy {
+    /// `Foundation.HTTPCookie.AcceptPolicy.always`.
+    pub const ALWAYS: HttpCookieAcceptPolicy = HttpCookieAcceptPolicy(0);
+
+    /// `Foundation.HTTPCookie.AcceptPolicy.never`.
+    pub const NEVER: HttpCookieAcceptPolicy = HttpCookieAcceptPolicy(1);
+
+    /// `Foundation.HTTPCookie.AcceptPolicy.onlyFromMainDocumentDomain`.
+    pub const ONLY_FROM_MAIN_DOCUMENT_DOMAIN: HttpCookieAcceptPolicy = HttpCookieAcceptPolicy(2);
+}
+
+/// `Foundation.HTTPCookiePropertyKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.HTTPCookiePropertyKey")
+)]
+pub struct HttpCookiePropertyKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for HttpCookiePropertyKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl HttpCookiePropertyKey {
+    /// `Foundation.HTTPCookiePropertyKey.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> HttpCookiePropertyKey {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `Foundation.IndexSet.count`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count"))]
-    pub fn count(&self) -> isize {
-        match self.absent {}
+    /// `Foundation.HTTPCookiePropertyKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> HttpCookiePropertyKey {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `Foundation.IndexSet.rangeView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeView"))]
-    pub fn range_view(&self) -> IndexSetRangeView {
-        match self.absent {}
+    /// `Foundation.HTTPCookiePropertyKey.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
     }
 
-    /// `Foundation.IndexSet.startIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startIndex"))]
-    pub fn start_index(&self) -> IndexSetIndex {
-        match self.absent {}
+    /// `Foundation.HTTPCookiePropertyKey.value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "value"))]
+    pub fn value(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
     }
 
-    /// `Foundation.IndexSet.endIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endIndex"))]
-    pub fn end_index(&self) -> IndexSetIndex {
-        match self.absent {}
+    /// `Foundation.HTTPCookiePropertyKey.originURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "originURL"))]
+    pub fn origin_url(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
     }
 
-    /// `Foundation.IndexSet.subscript(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)"))]
-    pub fn get(&self, index: &IndexSetIndex) -> isize {
-        let _ = index;
-        match self.absent {}
+    /// `Foundation.HTTPCookiePropertyKey.version`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "version"))]
+    pub fn version(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
     }
 
-    /// `Foundation.IndexSet.first`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "first"))]
-    pub fn first(&self) -> Option<isize> {
-        match self.absent {}
+    /// `Foundation.HTTPCookiePropertyKey.domain`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "domain"))]
+    pub fn domain(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
     }
 
-    /// `Foundation.IndexSet.last`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "last"))]
-    pub fn last(&self) -> Option<isize> {
-        match self.absent {}
+    /// `Foundation.HTTPCookiePropertyKey.path`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "path"))]
+    pub fn path(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
     }
 
-    /// `Foundation.IndexSet.integerGreaterThan(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "integerGreaterThan(_:)"))]
-    pub fn integer_greater_than(&self, integer: isize) -> Option<isize> {
-        let _ = integer;
-        match self.absent {}
+    /// `Foundation.HTTPCookiePropertyKey.secure`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "secure"))]
+    pub fn secure(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
+    }
+
+    /// `Foundation.HTTPCookiePropertyKey.expires`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "expires"))]
+    pub fn expires(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
     }
 }
 
-impl IndexSet {
-    /// `Foundation.IndexSet.integerLessThan(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "integerLessThan(_:)"))]
-    pub fn integer_less_than(&self, integer: isize) -> Option<isize> {
-        let _ = integer;
-        match self.absent {}
+impl HttpCookiePropertyKey {
+    /// `Foundation.HTTPCookiePropertyKey.comment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "comment"))]
+    pub fn comment(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
     }
 
-    /// `Foundation.IndexSet.integerGreaterThanOrEqualTo(_:)`.
+    /// `Foundation.HTTPCookiePropertyKey.commentURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "commentURL"))]
+    pub fn comment_url(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
+    }
+
+    /// `Foundation.HTTPCookiePropertyKey.discard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "discard"))]
+    pub fn discard(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
+    }
+
+    /// `Foundation.HTTPCookiePropertyKey.maximumAge`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "maximumAge"))]
+    pub fn maximum_age(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
+    }
+
+    /// `Foundation.HTTPCookiePropertyKey.port`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "port"))]
+    pub fn port(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
+    }
+
+    /// `Foundation.HTTPCookiePropertyKey.setByJavaScript`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "integerGreaterThanOrEqualTo(_:)")
+        rydshift_tool::apple(
+            static_property = "setByJavaScript",
+            available = "macOS 15.2, iOS 18.2, macCatalyst 18.2"
+        )
     )]
-    pub fn integer_greater_than_or_equal_to(&self, integer: isize) -> Option<isize> {
-        let _ = integer;
-        match self.absent {}
+    pub fn set_by_java_script(
+        platform: Platform,
+        since: SinceMacos15_2Ios18_2Catalyst18_2,
+    ) -> HttpCookiePropertyKey {
+        let _ = since;
+        platform.never()
     }
 
-    /// `Foundation.IndexSet.integerLessThanOrEqualTo(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "integerLessThanOrEqualTo(_:)")
-    )]
-    pub fn integer_less_than_or_equal_to(&self, integer: isize) -> Option<isize> {
-        let _ = integer;
-        match self.absent {}
+    /// `Foundation.HTTPCookiePropertyKey.sameSitePolicy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sameSitePolicy"))]
+    pub fn same_site_policy(platform: Platform) -> HttpCookiePropertyKey {
+        platform.never()
     }
+}
 
-    /// `Foundation.IndexSet.contains(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
-    pub fn contains(&self, integer: isize) -> bool {
-        let _ = integer;
-        match self.absent {}
-    }
+/// `Foundation.HTTPCookieStorage`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.HTTPCookieStorage"))]
+pub struct HttpCookieStorage {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.IndexSet.contains(integersIn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(integersIn:)"))]
-    pub fn contains_integers_in(&self, index_set: &IndexSet) -> bool {
-        let _ = index_set;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.index(after:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(after:)"))]
-    pub fn index_after(&self, i: &IndexSetIndex) -> IndexSetIndex {
-        let _ = i;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.index(before:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(before:)"))]
-    pub fn index_before(&self, i: &IndexSetIndex) -> IndexSetIndex {
-        let _ = i;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.formUnion(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formUnion(_:)"))]
-    pub fn form_union(&mut self, other: &IndexSet) {
-        let _ = other;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.union(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "union(_:)"))]
-    pub fn union_(&self, other: &IndexSet) -> IndexSet {
-        let _ = other;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.symmetricDifference(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "symmetricDifference(_:)"))]
-    pub fn symmetric_difference(&self, other: &IndexSet) -> IndexSet {
-        let _ = other;
+impl Clone for HttpCookieStorage {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl IndexSet {
-    /// `Foundation.IndexSet.formSymmetricDifference(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formSymmetricDifference(_:)"))]
-    pub fn form_symmetric_difference(&mut self, other: &IndexSet) {
+impl HttpCookieStorage {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.HTTPCookieStorage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<HttpCookieStorage> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &HttpCookieStorage) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.intersection(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersection(_:)"))]
-    pub fn intersection(&self, other: &IndexSet) -> IndexSet {
-        let _ = other;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.formIntersection(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formIntersection(_:)"))]
-    pub fn form_intersection(&mut self, other: &IndexSet) {
-        let _ = other;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.update(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update(with:)"))]
-    pub fn update(&mut self, integer: isize) -> Option<isize> {
-        let _ = integer;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.remove(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
-    pub fn remove(&mut self, integer: isize) -> Option<isize> {
-        let _ = integer;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.removeAll()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAll()"))]
-    pub fn remove_all(&mut self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.isEmpty`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmpty"))]
-    pub fn is_empty(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.shift(startingAt:by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shift(startingAt:by:)"))]
-    pub fn shift(&mut self, integer: isize, delta: isize) {
-        let _ = (integer, delta);
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-impl IndexSet {
-    /// `Foundation.IndexSet.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
         match self.absent {}
     }
 }

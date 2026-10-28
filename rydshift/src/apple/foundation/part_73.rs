@@ -3,200 +3,221 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl JsonDecoder {
-    /// `Foundation.JSONDecoder.allowsJSON5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsJSON5"))]
-    pub fn allows_json5(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.JSONDecoder.allowsJSON5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsJSON5", set))]
-    pub fn set_allows_json5(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.JSONDecoder.assumesTopLevelDictionary`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "assumesTopLevelDictionary"))]
-    pub fn assumes_top_level_dictionary(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.JSONDecoder.assumesTopLevelDictionary`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "assumesTopLevelDictionary", set)
-    )]
-    pub fn set_assumes_top_level_dictionary(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.JSONDecoder.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> JsonDecoder {
+impl IndexSet {
+    /// `Foundation.IndexSet.init(integer:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(integer:)"))]
+    pub fn with_integer(platform: Platform, integer: isize) -> IndexSet {
+        let _ = integer;
         platform.never()
     }
-}
 
-/// `Foundation.JSONEncoder`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.JSONEncoder"))]
-pub struct JsonEncoder {
-    absent: Absent,
-}
+    /// `Foundation.IndexSet.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> IndexSet {
+        platform.never()
+    }
 
-impl Clone for JsonEncoder {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.IndexSet.count`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count"))]
+    pub fn count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.rangeView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeView"))]
+    pub fn range_view(&self) -> IndexSetRangeView {
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.startIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startIndex"))]
+    pub fn start_index(&self) -> IndexSetIndex {
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.endIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endIndex"))]
+    pub fn end_index(&self) -> IndexSetIndex {
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.subscript(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)"))]
+    pub fn get(&self, index: &IndexSetIndex) -> isize {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.first`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "first"))]
+    pub fn first(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.last`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "last"))]
+    pub fn last(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.integerGreaterThan(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "integerGreaterThan(_:)"))]
+    pub fn integer_greater_than(&self, integer: isize) -> Option<isize> {
+        let _ = integer;
         match self.absent {}
     }
 }
 
-impl JsonEncoder {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &JsonEncoder) -> bool {
+impl IndexSet {
+    /// `Foundation.IndexSet.integerLessThan(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "integerLessThan(_:)"))]
+    pub fn integer_less_than(&self, integer: isize) -> Option<isize> {
+        let _ = integer;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.integerGreaterThanOrEqualTo(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "integerGreaterThanOrEqualTo(_:)")
+    )]
+    pub fn integer_greater_than_or_equal_to(&self, integer: isize) -> Option<isize> {
+        let _ = integer;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.integerLessThanOrEqualTo(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "integerLessThanOrEqualTo(_:)")
+    )]
+    pub fn integer_less_than_or_equal_to(&self, integer: isize) -> Option<isize> {
+        let _ = integer;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.contains(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
+    pub fn contains(&self, integer: isize) -> bool {
+        let _ = integer;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.contains(integersIn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(integersIn:)"))]
+    pub fn contains_integers_in(&self, index_set: &IndexSet) -> bool {
+        let _ = index_set;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.index(after:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(after:)"))]
+    pub fn index_after(&self, i: &IndexSetIndex) -> IndexSetIndex {
+        let _ = i;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.index(before:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(before:)"))]
+    pub fn index_before(&self, i: &IndexSetIndex) -> IndexSetIndex {
+        let _ = i;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.formUnion(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formUnion(_:)"))]
+    pub fn form_union(&mut self, other: &IndexSet) {
+        let _ = other;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.union(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "union(_:)"))]
+    pub fn union_(&self, other: &IndexSet) -> IndexSet {
+        let _ = other;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.symmetricDifference(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "symmetricDifference(_:)"))]
+    pub fn symmetric_difference(&self, other: &IndexSet) -> IndexSet {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl JsonEncoder {
-    /// `Foundation.JSONEncoder.outputFormatting`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "outputFormatting"))]
-    pub fn output_formatting(&self) -> JsonEncoderOutputFormatting {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.JSONEncoder.outputFormatting`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "outputFormatting", set))]
-    pub fn set_output_formatting(&self, value: &JsonEncoderOutputFormatting) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.JSONEncoder.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> JsonEncoder {
-        platform.never()
-    }
-}
-
-/// `Foundation.JSONEncoder.OutputFormatting`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.JSONEncoder.OutputFormatting")
-)]
-pub struct JsonEncoderOutputFormatting {
-    absent: Absent,
-}
-
-impl Clone for JsonEncoderOutputFormatting {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl JsonEncoderOutputFormatting {
-    /// `Foundation.JSONEncoder.OutputFormatting.prettyPrinted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "prettyPrinted"))]
-    pub fn pretty_printed(platform: Platform) -> JsonEncoderOutputFormatting {
-        platform.never()
-    }
-
-    /// `Foundation.JSONEncoder.OutputFormatting.sortedKeys`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sortedKeys"))]
-    pub fn sorted_keys(platform: Platform) -> JsonEncoderOutputFormatting {
-        platform.never()
-    }
-
-    /// `Foundation.JSONEncoder.OutputFormatting.withoutEscapingSlashes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "withoutEscapingSlashes")
-    )]
-    pub fn without_escaping_slashes(platform: Platform) -> JsonEncoderOutputFormatting {
-        platform.never()
-    }
-}
-
-/// `Foundation.JSONSerialization`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.JSONSerialization"))]
-pub struct JsonSerialization {
-    absent: Absent,
-}
-
-impl Clone for JsonSerialization {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl JsonSerialization {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.JSONSerialization`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<JsonSerialization> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &JsonSerialization) -> bool {
+impl IndexSet {
+    /// `Foundation.IndexSet.formSymmetricDifference(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formSymmetricDifference(_:)"))]
+    pub fn form_symmetric_difference(&mut self, other: &IndexSet) {
         let _ = other;
         match self.absent {}
     }
-}
 
-impl JsonSerialization {
-    /// `Foundation.JSONSerialization.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> JsonSerialization {
-        platform.never()
+    /// `Foundation.IndexSet.intersection(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersection(_:)"))]
+    pub fn intersection(&self, other: &IndexSet) -> IndexSet {
+        let _ = other;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.formIntersection(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formIntersection(_:)"))]
+    pub fn form_intersection(&mut self, other: &IndexSet) {
+        let _ = other;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.update(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update(with:)"))]
+    pub fn update(&mut self, integer: isize) -> Option<isize> {
+        let _ = integer;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.remove(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
+    pub fn remove(&mut self, integer: isize) -> Option<isize> {
+        let _ = integer;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.removeAll()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAll()"))]
+    pub fn remove_all(&mut self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.isEmpty`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmpty"))]
+    pub fn is_empty(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.shift(startingAt:by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shift(startingAt:by:)"))]
+    pub fn shift(&mut self, integer: isize, delta: isize) {
+        let _ = (integer, delta);
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
     }
 }
 
-/// `Foundation.JSONSerialization.ReadingOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.JSONSerialization.ReadingOptions", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct JsonSerializationReadingOptions(pub usize);
-
-impl JsonSerializationReadingOptions {
-    /// `Foundation.JSONSerialization.ReadingOptions.mutableContainers`.
-    pub const MUTABLE_CONTAINERS: JsonSerializationReadingOptions =
-        JsonSerializationReadingOptions(1);
-
-    /// `Foundation.JSONSerialization.ReadingOptions.mutableLeaves`.
-    pub const MUTABLE_LEAVES: JsonSerializationReadingOptions = JsonSerializationReadingOptions(2);
-
-    /// `Foundation.JSONSerialization.ReadingOptions.fragmentsAllowed`.
-    pub const FRAGMENTS_ALLOWED: JsonSerializationReadingOptions =
-        JsonSerializationReadingOptions(4);
-
-    /// `Foundation.JSONSerialization.ReadingOptions.json5Allowed`.
-    pub const JSON_5_ALLOWED: JsonSerializationReadingOptions = JsonSerializationReadingOptions(8);
-
-    /// `Foundation.JSONSerialization.ReadingOptions.topLevelDictionaryAssumed`.
-    pub const TOP_LEVEL_DICTIONARY_ASSUMED: JsonSerializationReadingOptions =
-        JsonSerializationReadingOptions(16);
-}
-
-impl std::ops::BitOr for JsonSerializationReadingOptions {
-    type Output = JsonSerializationReadingOptions;
-
-    fn bitor(self, other: JsonSerializationReadingOptions) -> JsonSerializationReadingOptions {
-        JsonSerializationReadingOptions(self.0 | other.0)
+impl IndexSet {
+    /// `Foundation.IndexSet.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
     }
 }

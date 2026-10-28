@@ -175,47 +175,62 @@ export async function typecheck(bindings: readonly Binding[], types: ReadonlyMap
 	return { kept, skipped };
 }
 
-/** The raw value of each constant of `types` the Mac has, by its identifier, and each type's
- * raw type, read on the Mac. A constant newer than the baseline is read where the Mac has it. */
-export async function rawValues(candidates: readonly RawCandidate[], sdk: Sdk): Promise<RawRead> {
-	const lines = ["import Foundation", "import CoreGraphics", ""];
+/** The raw value of each constant of `candidates`, by its identifier, and each one's raw type,
+ * read by a program run on the Mac: built for the Mac where it has the type, and for Mac Catalyst,
+ * which runs on it, where only that has it. A constant newer than the baseline is read where the
+ * platform has it. */
+export async function rawValues(candidates: readonly RawCandidate[], sdks: ReadonlyMap<Platform, Sdk>): Promise<RawRead> {
+	const values = new Map<string, bigint>();
+	const rawTypes = new Map<string, string>();
+	for (const platform of ["macos", "catalyst"] as const) {
+		const sdk = sdks.get(platform);
+		if (sdk === undefined) throw new Error(`no SDK of ${platform}`);
+		const read = candidates.filter((candidate) => candidate.readOn === platform);
+		if (read.length === 0) continue;
+		const output = await readRaw(read, platform, sdk);
+		for (const line of output.split("\n")) {
+			const [kind, precise, value] = line.split("\t");
+			if (precise === undefined || value === undefined) continue;
+			if (kind === "type") rawTypes.set(precise, value);
+			else if (kind === "value") values.set(precise, BigInt(value));
+		}
+	}
+	return { values, rawTypes };
+}
+
+/** What the program that reads the values of `candidates` on `platform` prints. */
+async function readRaw(candidates: readonly RawCandidate[], platform: "macos" | "catalyst", sdk: Sdk): Promise<string> {
+	const domain = platform === "macos" ? "macOS" : "macCatalyst";
+	const modules = new Set(["Foundation", ...candidates.flatMap((candidate) => moduleOf(candidate.swift))]);
+	const lines = [...[...modules].sort(codeUnitOrder).map((module) => `import ${module}`), ""];
 	for (const type of candidates) {
-		if (!type.onMac) continue;
 		lines.push(`print("type\\t${type.precise}\\t\\(String(reflecting: ${type.swift}.RawValue.self))")`);
 		for (const constant of type.constants) {
-			const since = constant.availability.macos;
+			const since = constant.availability[platform];
 			if (since.kind === "never") continue;
 			const read = `print("value\\t${constant.precise}\\t\\(${type.swift}.${constant.swift}.rawValue)")`;
-			lines.push(since.kind === "version" && newerThanBaseline(since, "macos") ? `if #available(macOS ${since.version.major}.${since.version.minor}, *) { ${read} }` : read);
+			lines.push(since.kind === "version" && newerThanBaseline(since, platform) ? `if #available(${domain} ${since.version.major}.${since.version.minor}, *) { ${read} }` : read);
 		}
 	}
 	const source = lines.join("\n");
 	const arch = Deno.build.arch === "aarch64" ? "arm64" : "x86_64";
-	const key = await digest(`${arch}\n${source}`);
+	// The program runs here, so it is built for this machine's architecture.
+	const target = sdk.target.replace(/^[a-z0-9_]+-/, `${arch}-`);
+	const key = await digest(`${target}\n${source}`);
 	const cached = cachePath(`probes/raw-${key}.txt`);
-	let output: string;
 	try {
-		output = await Deno.readTextFile(cached);
+		return await Deno.readTextFile(cached);
 	} catch (error) {
 		if (!(error instanceof Deno.errors.NotFound)) throw error;
-		const directory = await Deno.makeTempDir({ prefix: "rydshift-apple-raw-" });
-		await Deno.writeTextFile(`${directory}/raw.swift`, source);
-		const built = await run("xcrun", ["swiftc", "-swift-version", "6", "-target", `${arch}-apple-macos15.0`, "-sdk", sdk.path, "raw.swift", "-o", "raw"], directory);
-		if (!built.success) throw new Error(`the probe of raw values does not build:\n${built.stderr}`);
-		const ran = await run(`${directory}/raw`, []);
-		if (!ran.success) throw new Error(`the probe of raw values failed:\n${ran.stderr}`);
-		output = ran.stdout;
-		await Deno.remove(directory, { recursive: true });
-		await Deno.mkdir(cachePath("probes"), { recursive: true });
-		await Deno.writeTextFile(cached, output);
 	}
-	const values = new Map<string, bigint>();
-	const rawTypes = new Map<string, string>();
-	for (const line of output.split("\n")) {
-		const [kind, precise, value] = line.split("\t");
-		if (precise === undefined || value === undefined) continue;
-		if (kind === "type") rawTypes.set(precise, value);
-		else if (kind === "value") values.set(precise, BigInt(value));
-	}
-	return { values, rawTypes };
+	const directory = await Deno.makeTempDir({ prefix: `rydshift-apple-raw-${platform}-` });
+	await Deno.writeTextFile(`${directory}/raw.swift`, source);
+	const built = await run("xcrun", ["swiftc", "-swift-version", "6", "-target", target, "-sdk", sdk.path, ...sdk.flags, "raw.swift", "-o", "raw"], directory);
+	if (!built.success) throw new Error(`the probe of raw values on ${platform} does not build:\n${built.stderr}`);
+	const ran = await run(`${directory}/raw`, []);
+	if (!ran.success) throw new Error(`the probe of raw values on ${platform} failed:\n${ran.stderr}`);
+	await Deno.remove(directory, { recursive: true });
+	await Deno.mkdir(cachePath("probes"), { recursive: true });
+	await Deno.writeTextFile(cached, ran.stdout);
+	return ran.stdout;
 }

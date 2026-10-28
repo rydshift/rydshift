@@ -3,188 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl RelativeDateTimeFormatter {
-    /// `Foundation.RelativeDateTimeFormatter.dateTimeStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateTimeStyle"))]
-    pub fn date_time_style(&self) -> RelativeDateTimeFormatterDateTimeStyle {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.RelativeDateTimeFormatter.dateTimeStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateTimeStyle", set))]
-    pub fn set_date_time_style(&self, value: RelativeDateTimeFormatterDateTimeStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.RelativeDateTimeFormatter.unitsStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle"))]
-    pub fn units_style(&self) -> RelativeDateTimeFormatterUnitsStyle {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.RelativeDateTimeFormatter.unitsStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle", set))]
-    pub fn set_units_style(&self, value: RelativeDateTimeFormatterUnitsStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.RelativeDateTimeFormatter.formattingContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext"))]
-    pub fn formatting_context(&self) -> FormatterContext {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.RelativeDateTimeFormatter.formattingContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext", set))]
-    pub fn set_formatting_context(&self, value: FormatterContext) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.RelativeDateTimeFormatter.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
-    pub fn calendar(&self) -> Option<Calendar> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.RelativeDateTimeFormatter.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
-    pub fn set_calendar(&self, value: Option<&Calendar>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.RelativeDateTimeFormatter.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Option<Locale> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.RelativeDateTimeFormatter.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&self, value: Option<&Locale>) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl RelativeDateTimeFormatter {
-    /// `Foundation.RelativeDateTimeFormatter.localizedString(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "localizedString(from:)"))]
-    pub fn localized_string_from(&self, date_components: &DateComponents) -> String {
-        let _ = date_components;
-        match self.absent {}
-    }
-
-    /// `Foundation.RelativeDateTimeFormatter.localizedString(fromTimeInterval:)`.
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.positiveInfinitySymbol`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "localizedString(fromTimeInterval:)")
+        rydshift_tool::apple(property = "positiveInfinitySymbol", set)
     )]
-    pub fn localized_string_from_time_interval(&self, time_interval: f64) -> String {
-        let _ = time_interval;
+    pub fn set_positive_infinity_symbol(&self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.RelativeDateTimeFormatter.localizedString(for:relativeTo:)`.
+    /// `Foundation.NumberFormatter.negativeInfinitySymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativeInfinitySymbol"))]
+    pub fn negative_infinity_symbol(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.negativeInfinitySymbol`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "localizedString(for:relativeTo:)")
+        rydshift_tool::apple(property = "negativeInfinitySymbol", set)
     )]
-    pub fn localized_string_for_relative_to(&self, date: &Date, reference_date: &Date) -> String {
-        let _ = (date, reference_date);
+    pub fn set_negative_infinity_symbol(&self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.RelativeDateTimeFormatter.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<RelativeDateTimeFormatter> {
-        let _ = coder;
-        platform.never()
+    /// `Foundation.NumberFormatter.positivePrefix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positivePrefix"))]
+    pub fn positive_prefix(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `Foundation.RelativeDateTimeFormatter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> RelativeDateTimeFormatter {
-        platform.never()
+    /// Sets `Foundation.NumberFormatter.positivePrefix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positivePrefix", set))]
+    pub fn set_positive_prefix(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `Foundation.RelativeDateTimeFormatter.DateTimeStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.RelativeDateTimeFormatter.DateTimeStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct RelativeDateTimeFormatterDateTimeStyle(pub isize);
+    /// `Foundation.NumberFormatter.positiveSuffix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positiveSuffix"))]
+    pub fn positive_suffix(&self) -> Option<String> {
+        match self.absent {}
+    }
 
-impl RelativeDateTimeFormatterDateTimeStyle {
-    /// `Foundation.RelativeDateTimeFormatter.DateTimeStyle.numeric`.
-    pub const NUMERIC: RelativeDateTimeFormatterDateTimeStyle =
-        RelativeDateTimeFormatterDateTimeStyle(0);
+    /// Sets `Foundation.NumberFormatter.positiveSuffix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positiveSuffix", set))]
+    pub fn set_positive_suffix(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `Foundation.RelativeDateTimeFormatter.DateTimeStyle.named`.
-    pub const NAMED: RelativeDateTimeFormatterDateTimeStyle =
-        RelativeDateTimeFormatterDateTimeStyle(1);
-}
+    /// `Foundation.NumberFormatter.negativePrefix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativePrefix"))]
+    pub fn negative_prefix(&self) -> Option<String> {
+        match self.absent {}
+    }
 
-/// `Foundation.RelativeDateTimeFormatter.UnitsStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.RelativeDateTimeFormatter.UnitsStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct RelativeDateTimeFormatterUnitsStyle(pub isize);
+    /// Sets `Foundation.NumberFormatter.negativePrefix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativePrefix", set))]
+    pub fn set_negative_prefix(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl RelativeDateTimeFormatterUnitsStyle {
-    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.full`.
-    pub const FULL: RelativeDateTimeFormatterUnitsStyle = RelativeDateTimeFormatterUnitsStyle(0);
-
-    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.spellOut`.
-    pub const SPELL_OUT: RelativeDateTimeFormatterUnitsStyle =
-        RelativeDateTimeFormatterUnitsStyle(1);
-
-    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.short`.
-    pub const SHORT: RelativeDateTimeFormatterUnitsStyle = RelativeDateTimeFormatterUnitsStyle(2);
-
-    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.abbreviated`.
-    pub const ABBREVIATED: RelativeDateTimeFormatterUnitsStyle =
-        RelativeDateTimeFormatterUnitsStyle(3);
-}
-
-/// `Foundation.RunLoop`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.RunLoop"))]
-pub struct RunLoop {
-    absent: Absent,
-}
-
-impl Clone for RunLoop {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.NumberFormatter.negativeSuffix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativeSuffix"))]
+    pub fn negative_suffix(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
-impl RunLoop {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.negativeSuffix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativeSuffix", set))]
+    pub fn set_negative_suffix(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.RunLoop`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<RunLoop> {
-        let _ = object;
-        None
+    /// `Foundation.NumberFormatter.currencyCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencyCode"))]
+    pub fn currency_code(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &RunLoop) -> bool {
-        let _ = other;
+    /// Sets `Foundation.NumberFormatter.currencyCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencyCode", set))]
+    pub fn set_currency_code(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.currencySymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencySymbol"))]
+    pub fn currency_symbol(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.currencySymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencySymbol", set))]
+    pub fn set_currency_symbol(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.internationalCurrencySymbol`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "internationalCurrencySymbol")
+    )]
+    pub fn international_currency_symbol(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.internationalCurrencySymbol`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "internationalCurrencySymbol", set)
+    )]
+    pub fn set_international_currency_symbol(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.percentSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentSymbol"))]
+    pub fn percent_symbol(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.percentSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentSymbol", set))]
+    pub fn set_percent_symbol(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.perMillSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "perMillSymbol"))]
+    pub fn per_mill_symbol(&self) -> Option<String> {
+        match self.absent {}
+    }
+}
+
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.perMillSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "perMillSymbol", set))]
+    pub fn set_per_mill_symbol(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.minusSign`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minusSign"))]
+    pub fn minus_sign(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.minusSign`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minusSign", set))]
+    pub fn set_minus_sign(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.plusSign`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "plusSign"))]
+    pub fn plus_sign(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.plusSign`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "plusSign", set))]
+    pub fn set_plus_sign(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.exponentSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exponentSymbol"))]
+    pub fn exponent_symbol(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.exponentSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exponentSymbol", set))]
+    pub fn set_exponent_symbol(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.groupingSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingSize"))]
+    pub fn grouping_size(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.groupingSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingSize", set))]
+    pub fn set_grouping_size(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.secondaryGroupingSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryGroupingSize"))]
+    pub fn secondary_grouping_size(&self) -> isize {
         match self.absent {}
     }
 }

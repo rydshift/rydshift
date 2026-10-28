@@ -3,121 +3,191 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsDateInterval {
-    /// `Foundation.NSDateInterval.startDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startDate"))]
-    pub fn start_date(&self) -> Date {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSDateInterval.endDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endDate"))]
-    pub fn end_date(&self) -> Date {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSDateInterval.duration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration"))]
-    pub fn duration(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSDateInterval.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsDateInterval {
+impl NsComparisonPredicate {
+    /// `Foundation.NSComparisonPredicate.init(leftExpression:rightExpression:modifier:type:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(leftExpression:rightExpression:modifier:type:options:)")
+    )]
+    pub fn with_left_expression_right_expression_modifier_type_options(
+        platform: Platform,
+        lhs: &NsExpression,
+        rhs: &NsExpression,
+        modifier: NsComparisonPredicateModifier,
+        type_: NsComparisonPredicateOperator,
+        options: NsComparisonPredicateOptions,
+    ) -> NsComparisonPredicate {
+        let _ = (lhs, rhs, modifier, type_, options);
         platform.never()
     }
 
-    /// `Foundation.NSDateInterval.init(coder:)`.
+    /// `Foundation.NSComparisonPredicate.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> NsDateInterval {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsComparisonPredicate> {
         let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.NSDateInterval.init(start:duration:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(start:duration:)"))]
-    pub fn with_start_duration(
-        platform: Platform,
-        start_date: &Date,
-        duration: f64,
-    ) -> NsDateInterval {
-        let _ = (start_date, duration);
+    /// `Foundation.NSComparisonPredicate.predicateOperatorType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "predicateOperatorType"))]
+    pub fn predicate_operator_type(&self) -> NsComparisonPredicateOperator {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSComparisonPredicate.comparisonPredicateModifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "comparisonPredicateModifier")
+    )]
+    pub fn comparison_predicate_modifier(&self) -> NsComparisonPredicateModifier {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSComparisonPredicate.leftExpression`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftExpression"))]
+    pub fn left_expression(&self) -> NsExpression {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSComparisonPredicate.rightExpression`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightExpression"))]
+    pub fn right_expression(&self) -> NsExpression {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSComparisonPredicate.options`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "options"))]
+    pub fn options(&self) -> NsComparisonPredicateOptions {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSComparisonPredicate.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsComparisonPredicate {
         platform.never()
     }
+}
 
-    /// `Foundation.NSDateInterval.init(start:end:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(start:end:)"))]
-    pub fn with_start_end(
-        platform: Platform,
-        start_date: &Date,
-        end_date: &Date,
-    ) -> NsDateInterval {
-        let _ = (start_date, end_date);
-        platform.never()
-    }
+/// `Foundation.NSComparisonPredicate.Modifier`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NSComparisonPredicate.Modifier")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsComparisonPredicateModifier(pub usize);
 
-    /// `Foundation.NSDateInterval.compare(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:)"))]
-    pub fn compare(&self, date_interval: &DateInterval) -> ComparisonResult {
-        let _ = date_interval;
-        match self.absent {}
-    }
+impl NsComparisonPredicateModifier {
+    /// `Foundation.NSComparisonPredicate.Modifier.direct`.
+    pub const DIRECT: NsComparisonPredicateModifier = NsComparisonPredicateModifier(0);
 
-    /// `Foundation.NSDateInterval.isEqual(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
-    pub fn is_equal(&self, date_interval: &DateInterval) -> bool {
-        let _ = date_interval;
-        match self.absent {}
-    }
+    /// `Foundation.NSComparisonPredicate.Modifier.all`.
+    pub const ALL: NsComparisonPredicateModifier = NsComparisonPredicateModifier(1);
 
-    /// `Foundation.NSDateInterval.intersects(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersects(_:)"))]
-    pub fn intersects(&self, date_interval: &DateInterval) -> bool {
-        let _ = date_interval;
-        match self.absent {}
+    /// `Foundation.NSComparisonPredicate.Modifier.any`.
+    pub const ANY: NsComparisonPredicateModifier = NsComparisonPredicateModifier(2);
+}
+
+/// `Foundation.NSComparisonPredicate.Operator`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NSComparisonPredicate.Operator")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsComparisonPredicateOperator(pub usize);
+
+impl NsComparisonPredicateOperator {
+    /// `Foundation.NSComparisonPredicate.Operator.lessThan`.
+    pub const LESS_THAN: NsComparisonPredicateOperator = NsComparisonPredicateOperator(0);
+
+    /// `Foundation.NSComparisonPredicate.Operator.lessThanOrEqualTo`.
+    pub const LESS_THAN_OR_EQUAL_TO: NsComparisonPredicateOperator =
+        NsComparisonPredicateOperator(1);
+
+    /// `Foundation.NSComparisonPredicate.Operator.greaterThan`.
+    pub const GREATER_THAN: NsComparisonPredicateOperator = NsComparisonPredicateOperator(2);
+
+    /// `Foundation.NSComparisonPredicate.Operator.greaterThanOrEqualTo`.
+    pub const GREATER_THAN_OR_EQUAL_TO: NsComparisonPredicateOperator =
+        NsComparisonPredicateOperator(3);
+
+    /// `Foundation.NSComparisonPredicate.Operator.equalTo`.
+    pub const EQUAL_TO: NsComparisonPredicateOperator = NsComparisonPredicateOperator(4);
+
+    /// `Foundation.NSComparisonPredicate.Operator.notEqualTo`.
+    pub const NOT_EQUAL_TO: NsComparisonPredicateOperator = NsComparisonPredicateOperator(5);
+
+    /// `Foundation.NSComparisonPredicate.Operator.matches`.
+    pub const MATCHES: NsComparisonPredicateOperator = NsComparisonPredicateOperator(6);
+
+    /// `Foundation.NSComparisonPredicate.Operator.like`.
+    pub const LIKE: NsComparisonPredicateOperator = NsComparisonPredicateOperator(7);
+
+    /// `Foundation.NSComparisonPredicate.Operator.beginsWith`.
+    pub const BEGINS_WITH: NsComparisonPredicateOperator = NsComparisonPredicateOperator(8);
+
+    /// `Foundation.NSComparisonPredicate.Operator.endsWith`.
+    pub const ENDS_WITH: NsComparisonPredicateOperator = NsComparisonPredicateOperator(9);
+
+    /// `Foundation.NSComparisonPredicate.Operator.in`.
+    pub const IN: NsComparisonPredicateOperator = NsComparisonPredicateOperator(10);
+
+    /// `Foundation.NSComparisonPredicate.Operator.customSelector`.
+    pub const CUSTOM_SELECTOR: NsComparisonPredicateOperator = NsComparisonPredicateOperator(11);
+
+    /// `Foundation.NSComparisonPredicate.Operator.contains`.
+    pub const CONTAINS: NsComparisonPredicateOperator = NsComparisonPredicateOperator(99);
+
+    /// `Foundation.NSComparisonPredicate.Operator.between`.
+    pub const BETWEEN: NsComparisonPredicateOperator = NsComparisonPredicateOperator(100);
+}
+
+/// `Foundation.NSComparisonPredicate.Options`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NSComparisonPredicate.Options", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsComparisonPredicateOptions(pub usize);
+
+impl NsComparisonPredicateOptions {
+    /// `Foundation.NSComparisonPredicate.Options.caseInsensitive`.
+    pub const CASE_INSENSITIVE: NsComparisonPredicateOptions = NsComparisonPredicateOptions(1);
+
+    /// `Foundation.NSComparisonPredicate.Options.diacriticInsensitive`.
+    pub const DIACRITIC_INSENSITIVE: NsComparisonPredicateOptions = NsComparisonPredicateOptions(2);
+
+    /// `Foundation.NSComparisonPredicate.Options.normalized`.
+    pub const NORMALIZED: NsComparisonPredicateOptions = NsComparisonPredicateOptions(4);
+}
+
+impl std::ops::BitOr for NsComparisonPredicateOptions {
+    type Output = NsComparisonPredicateOptions;
+
+    fn bitor(self, other: NsComparisonPredicateOptions) -> NsComparisonPredicateOptions {
+        NsComparisonPredicateOptions(self.0 | other.0)
     }
 }
 
-impl NsDateInterval {
-    /// `Foundation.NSDateInterval.intersection(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersection(with:)"))]
-    pub fn intersection(&self, date_interval: &DateInterval) -> Option<DateInterval> {
-        let _ = date_interval;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSDateInterval.contains(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
-    pub fn contains(&self, date: &Date) -> bool {
-        let _ = date;
-        match self.absent {}
-    }
+/// `Foundation.NSCompoundPredicate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.NSCompoundPredicate")
+)]
+pub struct NsCompoundPredicate {
+    pub(crate) absent: Absent,
 }
 
-/// `Foundation.NSDecimalNumber`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSDecimalNumber"))]
-pub struct NsDecimalNumber {
-    absent: Absent,
-}
-
-impl Clone for NsDecimalNumber {
+impl Clone for NsCompoundPredicate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsDecimalNumber {
-    /// The value as a `Foundation.NSNumber`, a class it descends from.
+impl NsCompoundPredicate {
+    /// The value as a `Foundation.NSPredicate`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_number(&self) -> NsNumber {
-        match self.absent {}
-    }
-
-    /// The value as a `Foundation.NSValue`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_value(&self) -> NsValue {
+    pub fn as_ns_predicate(&self) -> NsPredicate {
         match self.absent {}
     }
 
@@ -127,91 +197,17 @@ impl NsDecimalNumber {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSDecimalNumber`.
+    /// The value, where `object` is a `Foundation.NSCompoundPredicate`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsDecimalNumber> {
+    pub fn downcast(object: &NsObject) -> Option<NsCompoundPredicate> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsDecimalNumber) -> bool {
+    pub fn identical(&self, other: &NsCompoundPredicate) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsDecimalNumber {
-    /// `Foundation.NSDecimalNumber.init(mantissa:exponent:isNegative:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(mantissa:exponent:isNegative:)")
-    )]
-    pub fn with_mantissa_exponent_is_negative(
-        platform: Platform,
-        mantissa: u64,
-        exponent: i16,
-        flag: bool,
-    ) -> NsDecimalNumber {
-        let _ = (mantissa, exponent, flag);
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.init(decimal:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(decimal:)"))]
-    pub fn with_decimal(platform: Platform, dcm: &Decimal) -> NsDecimalNumber {
-        let _ = dcm;
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.init(string:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
-    pub fn with_string(platform: Platform, number_value: Option<&str>) -> NsDecimalNumber {
-        let _ = number_value;
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.decimalValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decimalValue"))]
-    pub fn decimal_value(&self) -> Decimal {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSDecimalNumber.zero`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zero"))]
-    pub fn zero(platform: Platform) -> NsDecimalNumber {
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.one`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "one"))]
-    pub fn one(platform: Platform) -> NsDecimalNumber {
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.minimum`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "minimum"))]
-    pub fn minimum(platform: Platform) -> NsDecimalNumber {
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.maximum`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "maximum"))]
-    pub fn maximum(platform: Platform) -> NsDecimalNumber {
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.notANumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "notANumber"))]
-    pub fn not_a_number(platform: Platform) -> NsDecimalNumber {
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.adding(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "adding(_:)"))]
-    pub fn adding(&self, decimal_number: &NsDecimalNumber) -> NsDecimalNumber {
-        let _ = decimal_number;
         match self.absent {}
     }
 }

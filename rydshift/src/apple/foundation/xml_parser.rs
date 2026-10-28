@@ -6,7 +6,7 @@
 /// `Foundation.XMLParser`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.XMLParser"))]
 pub struct XmlParser {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for XmlParser {

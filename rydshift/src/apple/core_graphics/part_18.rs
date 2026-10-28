@@ -178,7 +178,7 @@ impl CgPathDrawingMode {
     rydshift_tool::apple(structure = "CoreGraphics.CGPathElement")
 )]
 pub struct CgPathElement {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgPathElement {

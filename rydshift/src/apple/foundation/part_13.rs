@@ -79,7 +79,7 @@ impl ByteCountFormatStyleUnits {
     rydshift_tool::apple(class = "Foundation.ByteCountFormatter")
 )]
 pub struct ByteCountFormatter {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for ByteCountFormatter {
@@ -139,6 +139,13 @@ impl ByteCountFormatter {
         match self.absent {}
     }
 
+    /// `Foundation.ByteCountFormatter.string(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(for:)"))]
+    pub fn string_for(&self, obj: Option<&NsObject>) -> Option<String> {
+        let _ = obj;
+        match self.absent {}
+    }
+
     /// `Foundation.ByteCountFormatter.allowedUnits`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedUnits"))]
     pub fn allowed_units(&self) -> ByteCountFormatterUnits {
@@ -187,13 +194,6 @@ impl ByteCountFormatter {
     /// `Foundation.ByteCountFormatter.includesUnit`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "includesUnit"))]
     pub fn includes_unit(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.ByteCountFormatter.includesUnit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "includesUnit", set))]
-    pub fn set_includes_unit(&self, value: bool) {
-        let _ = value;
         match self.absent {}
     }
 }

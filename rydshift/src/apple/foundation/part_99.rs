@@ -3,233 +3,174 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Morphology {
-    /// Sets `Foundation.Morphology.grammaticalPerson`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "grammaticalPerson", set))]
-    pub fn set_grammatical_person(&mut self, value: Option<MorphologyGrammaticalPerson>) {
-        let _ = value;
-        match self.absent {}
+impl LocaleScript {
+    /// `Foundation.Locale.Script.lao`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lao"))]
+    pub fn lao(platform: Platform) -> LocaleScript {
+        platform.never()
     }
 
-    /// `Foundation.Morphology.pronounType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pronounType"))]
-    pub fn pronoun_type(&self) -> Option<MorphologyPronounType> {
-        match self.absent {}
+    /// `Foundation.Locale.Script.latin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latin"))]
+    pub fn latin(platform: Platform) -> LocaleScript {
+        platform.never()
     }
 
-    /// Sets `Foundation.Morphology.pronounType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pronounType", set))]
-    pub fn set_pronoun_type(&mut self, value: Option<MorphologyPronounType>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.Locale.Script.malayalam`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "malayalam"))]
+    pub fn malayalam(platform: Platform) -> LocaleScript {
+        platform.never()
     }
 
-    /// `Foundation.Morphology.determination`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "determination"))]
-    pub fn determination(&self) -> Option<MorphologyDetermination> {
-        match self.absent {}
+    /// `Foundation.Locale.Script.meiteiMayek`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "meiteiMayek"))]
+    pub fn meitei_mayek(platform: Platform) -> LocaleScript {
+        platform.never()
     }
 
-    /// Sets `Foundation.Morphology.determination`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "determination", set))]
-    pub fn set_determination(&mut self, value: Option<MorphologyDetermination>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.Locale.Script.myanmar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "myanmar"))]
+    pub fn myanmar(platform: Platform) -> LocaleScript {
+        platform.never()
     }
 
-    /// `Foundation.Morphology.definiteness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "definiteness"))]
-    pub fn definiteness(&self) -> Option<MorphologyDefiniteness> {
-        match self.absent {}
+    /// `Foundation.Locale.Script.odia`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "odia"))]
+    pub fn odia(platform: Platform) -> LocaleScript {
+        platform.never()
     }
 
-    /// Sets `Foundation.Morphology.definiteness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "definiteness", set))]
-    pub fn set_definiteness(&mut self, value: Option<MorphologyDefiniteness>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.Locale.Script.olChiki`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "olChiki"))]
+    pub fn ol_chiki(platform: Platform) -> LocaleScript {
+        platform.never()
     }
 
-    /// `Foundation.Morphology.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
+    /// `Foundation.Locale.Script.sinhala`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sinhala"))]
+    pub fn sinhala(platform: Platform) -> LocaleScript {
+        platform.never()
     }
 
-    /// `Foundation.Morphology.isUnspecified`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUnspecified"))]
-    pub fn is_unspecified(&self) -> bool {
-        match self.absent {}
+    /// `Foundation.Locale.Script.syriac`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "syriac"))]
+    pub fn syriac(platform: Platform) -> LocaleScript {
+        platform.never()
     }
 
-    /// `Foundation.Morphology.user`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "user"))]
-    pub fn user(platform: Platform) -> Morphology {
+    /// `Foundation.Locale.Script.tamil`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tamil"))]
+    pub fn tamil(platform: Platform) -> LocaleScript {
         platform.never()
     }
 }
 
-/// `Foundation.Morphology.Definiteness`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "Foundation.Morphology.Definiteness")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum MorphologyDefiniteness {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "indefinite"))]
-    Indefinite,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "definite"))]
-    Definite,
+impl LocaleScript {
+    /// `Foundation.Locale.Script.telugu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "telugu"))]
+    pub fn telugu(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.thaana`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "thaana"))]
+    pub fn thaana(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.thai`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "thai"))]
+    pub fn thai(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.tibetan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tibetan"))]
+    pub fn tibetan(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.isISOScript`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isISOScript"))]
+    pub fn is_iso_script(&self) -> bool {
+        match self.absent {}
+    }
 }
 
-/// `Foundation.Morphology.Determination`.
+/// `Foundation.Locale.Subdivision`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "Foundation.Morphology.Determination")
+    rydshift_tool::apple(structure = "Foundation.Locale.Subdivision")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum MorphologyDetermination {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "independent"))]
-    Independent,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "dependent"))]
-    Dependent,
+pub struct LocaleSubdivision {
+    pub(crate) absent: Absent,
 }
 
-/// `Foundation.Morphology.GrammaticalCase`.
+impl Clone for LocaleSubdivision {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl LocaleSubdivision {
+    /// `Foundation.Locale.Subdivision.init(stringLiteral:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(stringLiteral:)"))]
+    pub fn with_string_literal(platform: Platform, value: &str) -> LocaleSubdivision {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Subdivision.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Locale.Subdivision.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
+    pub fn set_identifier(&mut self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Subdivision.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Subdivision.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, identifier: &str) -> LocaleSubdivision {
+        let _ = identifier;
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Subdivision.subdivision(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "subdivision(for:)"))]
+    pub fn subdivision(platform: Platform, region: &LocaleRegion) -> LocaleSubdivision {
+        let _ = region;
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Subdivision.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.Locale.Variant`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "Foundation.Morphology.GrammaticalCase")
+    rydshift_tool::apple(structure = "Foundation.Locale.Variant")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum MorphologyGrammaticalCase {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "nominative"))]
-    Nominative,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "accusative"))]
-    Accusative,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "dative"))]
-    Dative,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "genitive"))]
-    Genitive,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "prepositional"))]
-    Prepositional,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "ablative"))]
-    Ablative,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "adessive"))]
-    Adessive,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "allative"))]
-    Allative,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "elative"))]
-    Elative,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "illative"))]
-    Illative,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "essive"))]
-    Essive,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "inessive"))]
-    Inessive,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "locative"))]
-    Locative,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "translative"))]
-    Translative,
+pub struct LocaleVariant {
+    pub(crate) absent: Absent,
 }
 
-/// `Foundation.Morphology.GrammaticalGender`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "Foundation.Morphology.GrammaticalGender")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum MorphologyGrammaticalGender {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "feminine"))]
-    Feminine,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "masculine"))]
-    Masculine,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "neuter"))]
-    Neuter,
-}
-
-/// `Foundation.Morphology.GrammaticalNumber`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "Foundation.Morphology.GrammaticalNumber")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum MorphologyGrammaticalNumber {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "singular"))]
-    Singular,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "zero"))]
-    Zero,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "plural"))]
-    Plural,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pluralTwo"))]
-    PluralTwo,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pluralFew"))]
-    PluralFew,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pluralMany"))]
-    PluralMany,
-}
-
-/// `Foundation.Morphology.GrammaticalPerson`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "Foundation.Morphology.GrammaticalPerson")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum MorphologyGrammaticalPerson {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "first"))]
-    First,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "second"))]
-    Second,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "third"))]
-    Third,
-}
-
-/// `Foundation.Morphology.PartOfSpeech`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "Foundation.Morphology.PartOfSpeech")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum MorphologyPartOfSpeech {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "determiner"))]
-    Determiner,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pronoun"))]
-    Pronoun,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "letter"))]
-    Letter,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "adverb"))]
-    Adverb,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "particle"))]
-    Particle,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "adjective"))]
-    Adjective,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "adposition"))]
-    Adposition,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "verb"))]
-    Verb,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "noun"))]
-    Noun,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "conjunction"))]
-    Conjunction,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "numeral"))]
-    Numeral,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "interjection"))]
-    Interjection,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "preposition"))]
-    Preposition,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "abbreviation"))]
-    Abbreviation,
-}
-
-/// `Foundation.Morphology.Pronoun`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.Morphology.Pronoun")
-)]
-pub struct MorphologyPronoun {
-    absent: Absent,
-}
-
-impl Clone for MorphologyPronoun {
+impl Clone for LocaleVariant {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}

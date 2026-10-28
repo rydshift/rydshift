@@ -3,166 +3,203 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlRequest {
-    /// Sets `Foundation.URLRequest.networkServiceType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "networkServiceType", set))]
-    pub fn set_network_service_type(&mut self, value: NsurlRequestNetworkServiceType) {
-        let _ = value;
-        match self.absent {}
+impl UnitEnergy {
+    /// `Foundation.UnitEnergy.kilojoules`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kilojoules"))]
+    pub fn kilojoules(platform: Platform) -> UnitEnergy {
+        platform.never()
     }
 
-    /// `Foundation.URLRequest.allowsCellularAccess`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCellularAccess"))]
-    pub fn allows_cellular_access(&self) -> bool {
-        match self.absent {}
+    /// `Foundation.UnitEnergy.joules`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "joules"))]
+    pub fn joules(platform: Platform) -> UnitEnergy {
+        platform.never()
     }
 
-    /// Sets `Foundation.URLRequest.allowsCellularAccess`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCellularAccess", set))]
-    pub fn set_allows_cellular_access(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.UnitEnergy.kilocalories`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kilocalories"))]
+    pub fn kilocalories(platform: Platform) -> UnitEnergy {
+        platform.never()
     }
 
-    /// `Foundation.URLRequest.allowsExpensiveNetworkAccess`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsExpensiveNetworkAccess")
-    )]
-    pub fn allows_expensive_network_access(&self) -> bool {
-        match self.absent {}
+    /// `Foundation.UnitEnergy.calories`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "calories"))]
+    pub fn calories(platform: Platform) -> UnitEnergy {
+        platform.never()
     }
 
-    /// Sets `Foundation.URLRequest.allowsExpensiveNetworkAccess`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsExpensiveNetworkAccess", set)
-    )]
-    pub fn set_allows_expensive_network_access(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.UnitEnergy.kilowattHours`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kilowattHours"))]
+    pub fn kilowatt_hours(platform: Platform) -> UnitEnergy {
+        platform.never()
     }
 
-    /// `Foundation.URLRequest.allowsConstrainedNetworkAccess`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsConstrainedNetworkAccess")
-    )]
-    pub fn allows_constrained_network_access(&self) -> bool {
-        match self.absent {}
+    /// `Foundation.UnitEnergy.init(forLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
+    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitEnergy {
+        let _ = for_locale;
+        platform.never()
     }
 
-    /// Sets `Foundation.URLRequest.allowsConstrainedNetworkAccess`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsConstrainedNetworkAccess", set)
-    )]
-    pub fn set_allows_constrained_network_access(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.UnitEnergy.init(symbol:converter:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
+    pub fn with_symbol_converter(
+        platform: Platform,
+        symbol: &str,
+        converter: &UnitConverter,
+    ) -> UnitEnergy {
+        let _ = (symbol, converter);
+        platform.never()
     }
 
-    /// `Foundation.URLRequest.allowsUltraConstrainedNetworkAccess`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "allowsUltraConstrainedNetworkAccess",
-            available = "macOS 26.1, iOS 26.1, macCatalyst 26.1"
-        )
-    )]
-    pub fn allows_ultra_constrained_network_access(&self, since: Since26_1) -> bool {
-        let _ = since;
-        match self.absent {}
+    /// `Foundation.UnitEnergy.init(symbol:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitEnergy {
+        let _ = symbol;
+        platform.never()
     }
 
-    /// Sets `Foundation.URLRequest.allowsUltraConstrainedNetworkAccess`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "allowsUltraConstrainedNetworkAccess",
-            set,
-            available = "macOS 26.1, iOS 26.1, macCatalyst 26.1"
-        )
-    )]
-    pub fn set_allows_ultra_constrained_network_access(&mut self, since: Since26_1, value: bool) {
-        let _ = (since, value);
-        match self.absent {}
+    /// `Foundation.UnitEnergy.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitEnergy> {
+        let _ = coder;
+        platform.never()
     }
+}
 
-    /// `Foundation.URLRequest.assumesHTTP3Capable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "assumesHTTP3Capable"))]
-    pub fn assumes_http3_capable(&self) -> bool {
+/// `Foundation.UnitFrequency`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitFrequency"))]
+pub struct UnitFrequency {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UnitFrequency {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UrlRequest {
-    /// Sets `Foundation.URLRequest.assumesHTTP3Capable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "assumesHTTP3Capable", set))]
-    pub fn set_assumes_http3_capable(&mut self, value: bool) {
-        let _ = value;
+impl UnitFrequency {
+    /// The value as a `Foundation.Dimension`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_dimension(&self) -> Dimension {
         match self.absent {}
     }
 
-    /// `Foundation.URLRequest.attribution`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attribution"))]
-    pub fn attribution(&self) -> NsurlRequestAttribution {
+    /// The value as a `Foundation.Unit`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_unit(&self) -> Unit {
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLRequest.attribution`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attribution", set))]
-    pub fn set_attribution(&mut self, value: NsurlRequestAttribution) {
-        let _ = value;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.URLRequest.requiresDNSSECValidation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresDNSSECValidation"))]
-    pub fn requires_dnssec_validation(&self) -> bool {
-        match self.absent {}
+    /// The value, where `object` is a `Foundation.UnitFrequency`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UnitFrequency> {
+        let _ = object;
+        None
     }
 
-    /// Sets `Foundation.URLRequest.requiresDNSSECValidation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "requiresDNSSECValidation", set)
-    )]
-    pub fn set_requires_dnssec_validation(&mut self, value: bool) {
-        let _ = value;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UnitFrequency) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `Foundation.URLRequest.allowsPersistentDNS`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsPersistentDNS"))]
-    pub fn allows_persistent_dns(&self) -> bool {
-        match self.absent {}
+impl UnitFrequency {
+    /// `Foundation.UnitFrequency.terahertz`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "terahertz"))]
+    pub fn terahertz(platform: Platform) -> UnitFrequency {
+        platform.never()
     }
 
-    /// Sets `Foundation.URLRequest.allowsPersistentDNS`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsPersistentDNS", set))]
-    pub fn set_allows_persistent_dns(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.UnitFrequency.gigahertz`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gigahertz"))]
+    pub fn gigahertz(platform: Platform) -> UnitFrequency {
+        platform.never()
     }
 
-    /// `Foundation.URLRequest.httpMethod`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpMethod"))]
-    pub fn http_method(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.UnitFrequency.megahertz`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "megahertz"))]
+    pub fn megahertz(platform: Platform) -> UnitFrequency {
+        platform.never()
     }
 
-    /// Sets `Foundation.URLRequest.httpMethod`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpMethod", set))]
-    pub fn set_http_method(&mut self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.UnitFrequency.kilohertz`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kilohertz"))]
+    pub fn kilohertz(platform: Platform) -> UnitFrequency {
+        platform.never()
     }
 
-    /// `Foundation.URLRequest.value(forHTTPHeaderField:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "value(forHTTPHeaderField:)"))]
-    pub fn value(&self, field: &str) -> Option<String> {
-        let _ = field;
-        match self.absent {}
+    /// `Foundation.UnitFrequency.hertz`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hertz"))]
+    pub fn hertz(platform: Platform) -> UnitFrequency {
+        platform.never()
+    }
+
+    /// `Foundation.UnitFrequency.millihertz`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "millihertz"))]
+    pub fn millihertz(platform: Platform) -> UnitFrequency {
+        platform.never()
+    }
+
+    /// `Foundation.UnitFrequency.microhertz`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "microhertz"))]
+    pub fn microhertz(platform: Platform) -> UnitFrequency {
+        platform.never()
+    }
+
+    /// `Foundation.UnitFrequency.nanohertz`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nanohertz"))]
+    pub fn nanohertz(platform: Platform) -> UnitFrequency {
+        platform.never()
+    }
+
+    /// `Foundation.UnitFrequency.framesPerSecond`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "framesPerSecond"))]
+    pub fn frames_per_second(platform: Platform) -> UnitFrequency {
+        platform.never()
+    }
+
+    /// `Foundation.UnitFrequency.init(forLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
+    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitFrequency {
+        let _ = for_locale;
+        platform.never()
+    }
+}
+
+impl UnitFrequency {
+    /// `Foundation.UnitFrequency.init(symbol:converter:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
+    pub fn with_symbol_converter(
+        platform: Platform,
+        symbol: &str,
+        converter: &UnitConverter,
+    ) -> UnitFrequency {
+        let _ = (symbol, converter);
+        platform.never()
+    }
+
+    /// `Foundation.UnitFrequency.init(symbol:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitFrequency {
+        let _ = symbol;
+        platform.never()
+    }
+
+    /// `Foundation.UnitFrequency.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitFrequency> {
+        let _ = coder;
+        platform.never()
     }
 }

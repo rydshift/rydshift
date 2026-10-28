@@ -3,184 +3,185 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWhoseSpecifier {
-    /// `Foundation.NSWhoseSpecifier.init(coder:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsWhoseSpecifier> {
-        let _ = in_coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSWhoseSpecifier.init(containerClassDescription:containerSpecifier:key:test:)`.
+impl NsScriptObjectSpecifier {
+    /// `Foundation.NSScriptObjectSpecifier.containerIsRangeContainerObject`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            init = "init(containerClassDescription:containerSpecifier:key:test:)",
+            property = "containerIsRangeContainerObject",
             available = "macOS 15.0, macCatalyst 18.0"
         )
     )]
-    pub fn with_container_class_description_container_specifier_key_test(
-        platform: Platform,
-        class_desc: &NsScriptClassDescription,
-        container: Option<&NsScriptObjectSpecifier>,
-        property: &str,
-        test: &NsScriptWhoseTest,
-    ) -> NsWhoseSpecifier {
-        let _ = (class_desc, container, property, test);
-        platform.never()
-    }
-
-    /// `Foundation.NSWhoseSpecifier.test`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "test", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn test(&self) -> NsScriptWhoseTest {
+    pub fn container_is_range_container_object(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSWhoseSpecifier.test`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "test", set, available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn set_test(&self, value: &NsScriptWhoseTest) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSWhoseSpecifier.startSubelementIndex`.
+    /// Sets `Foundation.NSScriptObjectSpecifier.containerIsRangeContainerObject`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "startSubelementIndex",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn start_subelement_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSWhoseSpecifier.startSubelementIndex`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "startSubelementIndex",
+            property = "containerIsRangeContainerObject",
             set,
             available = "macOS 15.0, macCatalyst 18.0"
         )
     )]
-    pub fn set_start_subelement_index(&self, value: isize) {
+    pub fn set_container_is_range_container_object(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSWhoseSpecifier.endSubelementIndex`.
+    /// `Foundation.NSScriptObjectSpecifier.key`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "endSubelementIndex",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(property = "key", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn end_subelement_index(&self) -> isize {
+    pub fn key(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSWhoseSpecifier.endSubelementIndex`.
+    /// Sets `Foundation.NSScriptObjectSpecifier.key`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "key", set, available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn set_key(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSScriptObjectSpecifier.containerClassDescription`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "endSubelementIndex",
+            property = "containerClassDescription",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn container_class_description(&self) -> Option<NsScriptClassDescription> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSScriptObjectSpecifier.containerClassDescription`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "containerClassDescription",
             set,
             available = "macOS 15.0, macCatalyst 18.0"
         )
     )]
-    pub fn set_end_subelement_index(&self, value: isize) {
+    pub fn set_container_class_description(&self, value: Option<&NsScriptClassDescription>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSWhoseSpecifier.init(containerSpecifier:key:)`.
+    /// `Foundation.NSScriptObjectSpecifier.keyClassDescription`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            init = "init(containerSpecifier:key:)",
+            property = "keyClassDescription",
             available = "macOS 15.0, macCatalyst 18.0"
         )
     )]
-    pub fn with_container_specifier_key(
-        platform: Platform,
-        container: &NsScriptObjectSpecifier,
-        property: &str,
-    ) -> NsWhoseSpecifier {
-        let _ = (container, property);
-        platform.never()
+    pub fn key_class_description(&self) -> Option<NsScriptClassDescription> {
+        match self.absent {}
     }
 
-    /// `Foundation.NSWhoseSpecifier.init(containerClassDescription:containerSpecifier:key:)`.
+    /// `Foundation.NSScriptObjectSpecifier.evaluationErrorNumber`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            init = "init(containerClassDescription:containerSpecifier:key:)",
+            property = "evaluationErrorNumber",
             available = "macOS 15.0, macCatalyst 18.0"
         )
     )]
-    pub fn with_container_class_description_container_specifier_key(
-        platform: Platform,
-        class_desc: &NsScriptClassDescription,
-        container: Option<&NsScriptObjectSpecifier>,
-        property: &str,
-    ) -> NsWhoseSpecifier {
-        let _ = (class_desc, container, property);
-        platform.never()
+    pub fn evaluation_error_number(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSScriptObjectSpecifier.evaluationErrorNumber`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "evaluationErrorNumber",
+            set,
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_evaluation_error_number(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSScriptObjectSpecifier.evaluationError`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "evaluationError",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn evaluation_error(&self) -> Option<NsScriptObjectSpecifier> {
+        match self.absent {}
     }
 }
 
-impl NsWhoseSpecifier {
-    /// `Foundation.NSWhoseSpecifier.init()`.
+impl NsScriptObjectSpecifier {
+    /// `Foundation.NSScriptObjectSpecifier.descriptor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "descriptor", available = "macOS 15.0")
+    )]
+    pub fn descriptor(&self) -> Option<NsAppleEventDescriptor> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSScriptObjectSpecifier.init()`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn new(platform: Platform) -> NsWhoseSpecifier {
+    pub fn new(platform: Platform) -> NsScriptObjectSpecifier {
         platform.never()
     }
 }
 
-/// `Foundation.NSURL`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSURL"))]
-pub struct Nsurl {
-    absent: Absent,
+/// `Foundation.NSScriptSuiteRegistry`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "Foundation.NSScriptSuiteRegistry",
+        available = "macOS 15.0, macCatalyst 18.0"
+    )
+)]
+pub struct NsScriptSuiteRegistry {
+    pub(crate) absent: Absent,
 }
 
-impl Clone for Nsurl {
+impl Clone for NsScriptSuiteRegistry {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl Nsurl {
+impl NsScriptSuiteRegistry {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSURL`.
+    /// The value, where `object` is a `Foundation.NSScriptSuiteRegistry`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<Nsurl> {
+    pub fn downcast(object: &NsObject) -> Option<NsScriptSuiteRegistry> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &Nsurl) -> bool {
+    pub fn identical(&self, other: &NsScriptSuiteRegistry) -> bool {
         let _ = other;
         match self.absent {}
     }

@@ -107,6 +107,15 @@ impl Bundle {
 }
 
 impl Bundle {
+    /// `Foundation.Bundle.didLoadNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didLoadNotification")
+    )]
+    pub fn did_load_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
     /// `Foundation.Bundle.preservationPriority(forTag:)`.
     #[cfg_attr(
         rydshift,
@@ -133,7 +142,7 @@ impl Bundle {
     rydshift_tool::apple(structure = "Foundation.ByteCountFormatStyle")
 )]
 pub struct ByteCountFormatStyle {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for ByteCountFormatStyle {

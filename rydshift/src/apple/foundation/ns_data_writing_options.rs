@@ -47,7 +47,7 @@ impl std::ops::BitOr for NsDataWritingOptions {
 /// `Foundation.NSDate`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSDate"))]
 pub struct NsDate {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for NsDate {
@@ -162,6 +162,13 @@ impl NsDate {
     /// `Foundation.NSDate.description`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
     pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDate.description(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "description(with:)"))]
+    pub fn description_with(&self, locale: Option<&NsObject>) -> String {
+        let _ = locale;
         match self.absent {}
     }
 

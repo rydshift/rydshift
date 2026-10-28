@@ -3,215 +3,179 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NumberFormatter {
-    /// Sets `Foundation.NumberFormatter.positiveInfinitySymbol`.
+impl NsUniqueIdSpecifier {
+    /// `Foundation.NSUniqueIDSpecifier.init(coder:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "positiveInfinitySymbol", set)
+        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn set_positive_infinity_symbol(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
+    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsUniqueIdSpecifier> {
+        let _ = in_coder;
+        platform.never()
     }
 
-    /// `Foundation.NumberFormatter.negativeInfinitySymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativeInfinitySymbol"))]
-    pub fn negative_infinity_symbol(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.negativeInfinitySymbol`.
+    /// `Foundation.NSUniqueIDSpecifier.init(containerClassDescription:containerSpecifier:key:uniqueID:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "negativeInfinitySymbol", set)
+        rydshift_tool::apple(
+            init = "init(containerClassDescription:containerSpecifier:key:uniqueID:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
     )]
-    pub fn set_negative_infinity_symbol(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
+    pub fn with_container_class_description_container_specifier_key_unique_id(
+        platform: Platform,
+        class_desc: &NsScriptClassDescription,
+        container: Option<&NsScriptObjectSpecifier>,
+        property: &str,
+        unique_id: &NsObject,
+    ) -> NsUniqueIdSpecifier {
+        let _ = (class_desc, container, property, unique_id);
+        platform.never()
     }
 
-    /// `Foundation.NumberFormatter.positivePrefix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positivePrefix"))]
-    pub fn positive_prefix(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.NSUniqueIDSpecifier.init(containerSpecifier:key:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(containerSpecifier:key:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn with_container_specifier_key(
+        platform: Platform,
+        container: &NsScriptObjectSpecifier,
+        property: &str,
+    ) -> NsUniqueIdSpecifier {
+        let _ = (container, property);
+        platform.never()
     }
 
-    /// Sets `Foundation.NumberFormatter.positivePrefix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positivePrefix", set))]
-    pub fn set_positive_prefix(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.NSUniqueIDSpecifier.init(containerClassDescription:containerSpecifier:key:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(containerClassDescription:containerSpecifier:key:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn with_container_class_description_container_specifier_key(
+        platform: Platform,
+        class_desc: &NsScriptClassDescription,
+        container: Option<&NsScriptObjectSpecifier>,
+        property: &str,
+    ) -> NsUniqueIdSpecifier {
+        let _ = (class_desc, container, property);
+        platform.never()
     }
 
-    /// `Foundation.NumberFormatter.positiveSuffix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positiveSuffix"))]
-    pub fn positive_suffix(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.NSUniqueIDSpecifier.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn new(platform: Platform) -> NsUniqueIdSpecifier {
+        platform.never()
     }
+}
 
-    /// Sets `Foundation.NumberFormatter.positiveSuffix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positiveSuffix", set))]
-    pub fn set_positive_suffix(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `Foundation.NSUserActivity`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSUserActivity"))]
+pub struct NsUserActivity {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.NumberFormatter.negativePrefix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativePrefix"))]
-    pub fn negative_prefix(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.negativePrefix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativePrefix", set))]
-    pub fn set_negative_prefix(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.negativeSuffix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativeSuffix"))]
-    pub fn negative_suffix(&self) -> Option<String> {
+impl Clone for NsUserActivity {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NumberFormatter {
-    /// Sets `Foundation.NumberFormatter.negativeSuffix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativeSuffix", set))]
-    pub fn set_negative_suffix(&self, value: Option<&str>) {
-        let _ = value;
+impl NsUserActivity {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.currencyCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencyCode"))]
-    pub fn currency_code(&self) -> Option<String> {
-        match self.absent {}
+    /// The value, where `object` is a `Foundation.NSUserActivity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsUserActivity> {
+        let _ = object;
+        None
     }
 
-    /// Sets `Foundation.NumberFormatter.currencyCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencyCode", set))]
-    pub fn set_currency_code(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.currencySymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencySymbol"))]
-    pub fn currency_symbol(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.currencySymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencySymbol", set))]
-    pub fn set_currency_symbol(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.internationalCurrencySymbol`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "internationalCurrencySymbol")
-    )]
-    pub fn international_currency_symbol(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.internationalCurrencySymbol`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "internationalCurrencySymbol", set)
-    )]
-    pub fn set_international_currency_symbol(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.percentSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentSymbol"))]
-    pub fn percent_symbol(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.percentSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentSymbol", set))]
-    pub fn set_percent_symbol(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.perMillSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "perMillSymbol"))]
-    pub fn per_mill_symbol(&self) -> Option<String> {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsUserActivity) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl NumberFormatter {
-    /// Sets `Foundation.NumberFormatter.perMillSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "perMillSymbol", set))]
-    pub fn set_per_mill_symbol(&self, value: Option<&str>) {
+impl NsUserActivity {
+    /// `Foundation.NSUserActivity.init(activityType:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(activityType:)"))]
+    pub fn with_activity_type(platform: Platform, activity_type: &str) -> NsUserActivity {
+        let _ = activity_type;
+        platform.never()
+    }
+
+    /// `Foundation.NSUserActivity.activityType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activityType"))]
+    pub fn activity_type(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSUserActivity.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSUserActivity.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.minusSign`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minusSign"))]
-    pub fn minus_sign(&self) -> Option<String> {
+    /// `Foundation.NSUserActivity.needsSave`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsSave"))]
+    pub fn needs_save(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.minusSign`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minusSign", set))]
-    pub fn set_minus_sign(&self, value: Option<&str>) {
+    /// Sets `Foundation.NSUserActivity.needsSave`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsSave", set))]
+    pub fn set_needs_save(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.plusSign`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "plusSign"))]
-    pub fn plus_sign(&self) -> Option<String> {
+    /// `Foundation.NSUserActivity.webpageURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "webpageURL"))]
+    pub fn webpage_url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.plusSign`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "plusSign", set))]
-    pub fn set_plus_sign(&self, value: Option<&str>) {
+    /// Sets `Foundation.NSUserActivity.webpageURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "webpageURL", set))]
+    pub fn set_webpage_url(&self, value: Option<&Url>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.exponentSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exponentSymbol"))]
-    pub fn exponent_symbol(&self) -> Option<String> {
+    /// `Foundation.NSUserActivity.referrerURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "referrerURL"))]
+    pub fn referrer_url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.exponentSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exponentSymbol", set))]
-    pub fn set_exponent_symbol(&self, value: Option<&str>) {
+    /// Sets `Foundation.NSUserActivity.referrerURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "referrerURL", set))]
+    pub fn set_referrer_url(&self, value: Option<&Url>) {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.groupingSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingSize"))]
-    pub fn grouping_size(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.groupingSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingSize", set))]
-    pub fn set_grouping_size(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.secondaryGroupingSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "secondaryGroupingSize"))]
-    pub fn secondary_grouping_size(&self) -> isize {
         match self.absent {}
     }
 }

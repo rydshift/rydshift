@@ -3,211 +3,162 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl OutputStream {
-    /// `Foundation.OutputStream.hasSpaceAvailable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasSpaceAvailable"))]
-    pub fn has_space_available(&self) -> bool {
+impl Nsurl {
+    /// `Foundation.NSURL.resourceSpecifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resourceSpecifier"))]
+    pub fn resource_specifier(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.OutputStream.init(url:append:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(url:append:)"))]
-    pub fn with_url_append(
-        platform: Platform,
-        url: &Url,
-        should_append: bool,
-    ) -> Option<OutputStream> {
-        let _ = (url, should_append);
-        platform.never()
-    }
-
-    /// `Foundation.OutputStream.init(toFileAtPath:append:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(toFileAtPath:append:)"))]
-    pub fn with_to_file_at_path_append(
-        platform: Platform,
-        path: &str,
-        should_append: bool,
-    ) -> Option<OutputStream> {
-        let _ = (path, should_append);
-        platform.never()
-    }
-
-    /// `Foundation.OutputStream.toMemory()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "toMemory()"))]
-    pub fn to_memory(platform: Platform) -> OutputStream {
-        platform.never()
-    }
-
-    /// `Foundation.OutputStream.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> OutputStream {
-        platform.never()
-    }
-}
-
-/// `Foundation.PersonNameComponents`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.PersonNameComponents")
-)]
-pub struct PersonNameComponents {
-    absent: Absent,
-}
-
-impl Clone for PersonNameComponents {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PersonNameComponents {
-    /// `Foundation.PersonNameComponents.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> PersonNameComponents {
-        platform.never()
-    }
-
-    /// `Foundation.PersonNameComponents.namePrefix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "namePrefix"))]
-    pub fn name_prefix(&self) -> Option<String> {
+    /// `Foundation.NSURL.host`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "host"))]
+    pub fn host(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.PersonNameComponents.namePrefix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "namePrefix", set))]
-    pub fn set_name_prefix(&mut self, value: Option<&str>) {
-        let _ = value;
+    /// `Foundation.NSURL.port`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port"))]
+    pub fn port(&self) -> Option<NsNumber> {
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.givenName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "givenName"))]
-    pub fn given_name(&self) -> Option<String> {
+    /// `Foundation.NSURL.user`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "user"))]
+    pub fn user(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.PersonNameComponents.givenName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "givenName", set))]
-    pub fn set_given_name(&mut self, value: Option<&str>) {
-        let _ = value;
+    /// `Foundation.NSURL.password`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "password"))]
+    pub fn password(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.middleName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "middleName"))]
-    pub fn middle_name(&self) -> Option<String> {
+    /// `Foundation.NSURL.path`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "path"))]
+    pub fn path(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.PersonNameComponents.middleName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "middleName", set))]
-    pub fn set_middle_name(&mut self, value: Option<&str>) {
-        let _ = value;
+    /// `Foundation.NSURL.fragment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fragment"))]
+    pub fn fragment(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.familyName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "familyName"))]
-    pub fn family_name(&self) -> Option<String> {
+    /// `Foundation.NSURL.query`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "query"))]
+    pub fn query(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.PersonNameComponents.familyName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "familyName", set))]
-    pub fn set_family_name(&mut self, value: Option<&str>) {
-        let _ = value;
+    /// `Foundation.NSURL.relativePath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "relativePath"))]
+    pub fn relative_path(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.nameSuffix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nameSuffix"))]
-    pub fn name_suffix(&self) -> Option<String> {
+    /// `Foundation.NSURL.hasDirectoryPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasDirectoryPath"))]
+    pub fn has_directory_path(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl PersonNameComponents {
-    /// Sets `Foundation.PersonNameComponents.nameSuffix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nameSuffix", set))]
-    pub fn set_name_suffix(&mut self, value: Option<&str>) {
-        let _ = value;
+impl Nsurl {
+    /// `Foundation.NSURL.isFileURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFileURL"))]
+    pub fn is_file_url(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.nickname`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nickname"))]
-    pub fn nickname(&self) -> Option<String> {
+    /// `Foundation.NSURL.standardized`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardized"))]
+    pub fn standardized(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.PersonNameComponents.nickname`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nickname", set))]
-    pub fn set_nickname(&mut self, value: Option<&str>) {
-        let _ = value;
+    /// `Foundation.NSURL.isFileReferenceURL()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isFileReferenceURL()"))]
+    pub fn is_file_reference_url(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.phoneticRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "phoneticRepresentation"))]
-    pub fn phonetic_representation(&self) -> Option<PersonNameComponents> {
+    /// `Foundation.NSURL.fileReferenceURL()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileReferenceURL()"))]
+    pub fn file_reference_url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.PersonNameComponents.phoneticRepresentation`.
+    /// `Foundation.NSURL.filePathURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filePathURL"))]
+    pub fn file_path_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURL.setResourceValue(_:forKey:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "phoneticRepresentation", set)
+        rydshift_tool::apple(method = "setResourceValue(_:forKey:)", throws)
     )]
-    pub fn set_phonetic_representation(&mut self, value: Option<&PersonNameComponents>) {
-        let _ = value;
+    pub fn set_resource_value(
+        &self,
+        value: Option<&NsObject>,
+        key: &UrlResourceKey,
+    ) -> Result<(), Error> {
+        let _ = (value, key);
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
+    /// `Foundation.NSURL.removeCachedResourceValue(forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeCachedResourceValue(forKey:)")
+    )]
+    pub fn remove_cached_resource_value(&self, key: &UrlResourceKey) {
+        let _ = key;
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
+    /// `Foundation.NSURL.removeAllCachedResourceValues()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeAllCachedResourceValues()")
+    )]
+    pub fn remove_all_cached_resource_values(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
+    /// `Foundation.NSURL.bookmarkData(options:includingResourceValuesForKeys:relativeTo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "bookmarkData(options:includingResourceValuesForKeys:relativeTo:)",
+            throws
+        )
+    )]
+    pub fn bookmark_data_options_including_resource_values_for_keys_relative_to(
+        &self,
+        options: NsurlBookmarkCreationOptions,
+        keys: Option<&[&UrlResourceKey]>,
+        relative_url: Option<&Url>,
+    ) -> Result<Vec<u8>, Error> {
+        let _ = (options, keys, relative_url);
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.formatted()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formatted()"))]
-    pub fn formatted(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", throws))]
-    pub fn new_str(platform: Platform, value: &str) -> Result<PersonNameComponents, Error> {
-        let _ = value;
+    /// `Foundation.NSURL.writeBookmarkData(_:to:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "writeBookmarkData(_:to:options:)", throws)
+    )]
+    pub fn write_bookmark_data(
+        platform: Platform,
+        bookmark_data: &[u8],
+        bookmark_file_url: &Url,
+        options: isize,
+    ) -> Result<(), Error> {
+        let _ = (bookmark_data, bookmark_file_url, options);
         platform.never()
-    }
-}
-
-/// `Foundation.PersonNameComponents.AttributedStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.PersonNameComponents.AttributedStyle")
-)]
-pub struct PersonNameComponentsAttributedStyle {
-    absent: Absent,
-}
-
-impl Clone for PersonNameComponentsAttributedStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
     }
 }

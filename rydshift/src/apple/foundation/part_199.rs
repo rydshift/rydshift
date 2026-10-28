@@ -3,213 +3,211 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsUserAutomatorTask {
-    /// `Foundation.NSUserAutomatorTask.init(url:)`.
+impl NsScriptCommandDescription {
+    /// `Foundation.NSScriptCommandDescription.init(coder:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(url:)", throws, available = "macOS 15.0")
+        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn with_url(platform: Platform, url: &Url) -> Result<NsUserAutomatorTask, Error> {
-        let _ = url;
+    pub fn with_coder(
+        platform: Platform,
+        in_coder: &NsCoder,
+    ) -> Option<NsScriptCommandDescription> {
+        let _ = in_coder;
         platform.never()
     }
 
-    /// `Foundation.NSUserAutomatorTask.init()`.
+    /// `Foundation.NSScriptCommandDescription.suiteName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
+        rydshift_tool::apple(property = "suiteName", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn new(platform: Platform) -> NsUserAutomatorTask {
-        platform.never()
+    pub fn suite_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSScriptCommandDescription.commandName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "commandName", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn command_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSScriptCommandDescription.commandClassName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "commandClassName",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn command_class_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSScriptCommandDescription.returnType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "returnType", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn return_type(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSScriptCommandDescription.argumentNames`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "argumentNames",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn argument_names(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSScriptCommandDescription.typeForArgument(withName:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "typeForArgument(withName:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn type_for_argument(&self, argument_name: &str) -> Option<String> {
+        let _ = argument_name;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSScriptCommandDescription.isOptionalArgument(withName:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "isOptionalArgument(withName:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn is_optional_argument(&self, argument_name: &str) -> bool {
+        let _ = argument_name;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSScriptCommandDescription.createCommandInstance()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "createCommandInstance()",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn create_command_instance(&self) -> NsScriptCommand {
+        match self.absent {}
     }
 }
 
-/// `Foundation.NSUserScriptTask`.
+/// `Foundation.NSScriptExecutionContext`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "Foundation.NSUserScriptTask", available = "macOS 15.0")
+    rydshift_tool::apple(
+        class = "Foundation.NSScriptExecutionContext",
+        available = "macOS 15.0, macCatalyst 18.0"
+    )
 )]
-pub struct NsUserScriptTask {
-    absent: Absent,
+pub struct NsScriptExecutionContext {
+    pub(crate) absent: Absent,
 }
 
-impl Clone for NsUserScriptTask {
+impl Clone for NsScriptExecutionContext {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsUserScriptTask {
+impl NsScriptExecutionContext {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSUserScriptTask`.
+    /// The value, where `object` is a `Foundation.NSScriptExecutionContext`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsUserScriptTask> {
+    pub fn downcast(object: &NsObject) -> Option<NsScriptExecutionContext> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsUserScriptTask) -> bool {
+    pub fn identical(&self, other: &NsScriptExecutionContext) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsUserScriptTask {
-    /// `Foundation.NSUserScriptTask.init(url:)`.
+impl NsScriptExecutionContext {
+    /// `Foundation.NSScriptExecutionContext.shared()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(url:)", throws, available = "macOS 15.0")
+        rydshift_tool::apple(
+            static_method = "shared()",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
     )]
-    pub fn with_url(platform: Platform, url: &Url) -> Result<NsUserScriptTask, Error> {
-        let _ = url;
+    pub fn shared(platform: Platform) -> NsScriptExecutionContext {
         platform.never()
     }
 
-    /// `Foundation.NSUserScriptTask.scriptURL`.
+    /// `Foundation.NSScriptExecutionContext.init()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "scriptURL", available = "macOS 15.0")
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn script_url(&self) -> Url {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSUserScriptTask.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
-    )]
-    pub fn new(platform: Platform) -> NsUserScriptTask {
+    pub fn new(platform: Platform) -> NsScriptExecutionContext {
         platform.never()
     }
 }
 
-/// `Foundation.NSUserUnixTask`.
+/// `Foundation.NSScriptObjectSpecifier`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "Foundation.NSUserUnixTask", available = "macOS 15.0")
+    rydshift_tool::apple(
+        class = "Foundation.NSScriptObjectSpecifier",
+        available = "macOS 15.0, macCatalyst 18.0"
+    )
 )]
-pub struct NsUserUnixTask {
-    absent: Absent,
+pub struct NsScriptObjectSpecifier {
+    pub(crate) absent: Absent,
 }
 
-impl Clone for NsUserUnixTask {
+impl Clone for NsScriptObjectSpecifier {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsUserUnixTask {
-    /// The value as a `Foundation.NSUserScriptTask`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_user_script_task(&self) -> NsUserScriptTask {
-        match self.absent {}
-    }
-
+impl NsScriptObjectSpecifier {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSUserUnixTask`.
+    /// The value, where `object` is a `Foundation.NSScriptObjectSpecifier`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsUserUnixTask> {
+    pub fn downcast(object: &NsObject) -> Option<NsScriptObjectSpecifier> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsUserUnixTask) -> bool {
+    pub fn identical(&self, other: &NsScriptObjectSpecifier) -> bool {
         let _ = other;
         match self.absent {}
-    }
-}
-
-impl NsUserUnixTask {
-    /// `Foundation.NSUserUnixTask.standardInput`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "standardInput", available = "macOS 15.0")
-    )]
-    pub fn standard_input(&self) -> Option<FileHandle> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSUserUnixTask.standardInput`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "standardInput", set, available = "macOS 15.0")
-    )]
-    pub fn set_standard_input(&self, value: Option<&FileHandle>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSUserUnixTask.standardOutput`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "standardOutput", available = "macOS 15.0")
-    )]
-    pub fn standard_output(&self) -> Option<FileHandle> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSUserUnixTask.standardOutput`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "standardOutput", set, available = "macOS 15.0")
-    )]
-    pub fn set_standard_output(&self, value: Option<&FileHandle>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSUserUnixTask.standardError`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "standardError", available = "macOS 15.0")
-    )]
-    pub fn standard_error(&self) -> Option<FileHandle> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSUserUnixTask.standardError`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "standardError", set, available = "macOS 15.0")
-    )]
-    pub fn set_standard_error(&self, value: Option<&FileHandle>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSUserUnixTask.init(url:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(url:)", throws, available = "macOS 15.0")
-    )]
-    pub fn with_url(platform: Platform, url: &Url) -> Result<NsUserUnixTask, Error> {
-        let _ = url;
-        platform.never()
-    }
-
-    /// `Foundation.NSUserUnixTask.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
-    )]
-    pub fn new(platform: Platform) -> NsUserUnixTask {
-        platform.never()
     }
 }

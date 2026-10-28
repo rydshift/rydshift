@@ -210,7 +210,7 @@ impl CalendarRecurrenceRule {
     rydshift_tool::apple(structure = "Foundation.Calendar.RecurrenceRule.End")
 )]
 pub struct CalendarRecurrenceRuleEnd {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CalendarRecurrenceRuleEnd {

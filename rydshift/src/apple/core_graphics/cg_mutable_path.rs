@@ -6,7 +6,7 @@
 /// `CoreGraphics.CGMutablePath`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "CoreGraphics.CGMutablePath"))]
 pub struct CgMutablePath {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgMutablePath {
@@ -204,7 +204,7 @@ impl CgMutablePath {
 /// `CoreGraphics.CGPath`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "CoreGraphics.CGPath"))]
 pub struct CgPath {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgPath {

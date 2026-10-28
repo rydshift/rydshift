@@ -56,7 +56,7 @@ impl DateRelativeFormatStyle {
     rydshift_tool::apple(structure = "Foundation.Date.RelativeFormatStyle.Presentation")
 )]
 pub struct DateRelativeFormatStylePresentation {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateRelativeFormatStylePresentation {
@@ -92,7 +92,7 @@ impl DateRelativeFormatStylePresentation {
     rydshift_tool::apple(structure = "Foundation.Date.RelativeFormatStyle.UnitsStyle")
 )]
 pub struct DateRelativeFormatStyleUnitsStyle {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateRelativeFormatStyleUnitsStyle {
@@ -140,7 +140,7 @@ impl DateRelativeFormatStyleUnitsStyle {
     rydshift_tool::apple(structure = "Foundation.Date.VerbatimFormatStyle")
 )]
 pub struct DateVerbatimFormatStyle {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateVerbatimFormatStyle {

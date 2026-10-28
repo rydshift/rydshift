@@ -3,243 +3,210 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCalendar {
-    /// `Foundation.NSCalendar.components(in:from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "components(in:from:)"))]
-    pub fn components_in_from(&self, timezone: &TimeZone, date: &Date) -> DateComponents {
-        let _ = (timezone, date);
+impl NsArray {
+    /// `Foundation.NSArray.makeIterator()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeIterator()"))]
+    pub fn make_iterator(&self) -> NsFastEnumerationIterator {
         match self.absent {}
     }
 
-    /// `Foundation.NSCalendar.compare(_:to:toUnitGranularity:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "compare(_:to:toUnitGranularity:)")
-    )]
-    pub fn compare(&self, date_1: &Date, date_2: &Date, unit: NsCalendarUnit) -> ComparisonResult {
-        let _ = (date_1, date_2, unit);
+    /// `Foundation.NSArray.underestimatedCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "underestimatedCount"))]
+    pub fn underestimated_count(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.NSCalendar.isDate(_:equalTo:toUnitGranularity:)`.
+    /// `Foundation.NSArray.init(array:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(array:)"))]
+    pub fn with_array_ns_array(platform: Platform, an_array: &NsArray) -> NsArray {
+        let _ = an_array;
+        platform.never()
+    }
+
+    /// `Foundation.NSArray.pathsMatchingExtensions(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pathsMatchingExtensions(_:)"))]
+    pub fn paths_matching_extensions(&self, filter_types: &[&str]) -> Vec<String> {
+        let _ = filter_types;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSArray.removeObserver(_:fromObjectsAt:forKeyPath:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "isDate(_:equalTo:toUnitGranularity:)")
+        rydshift_tool::apple(method = "removeObserver(_:fromObjectsAt:forKeyPath:)")
     )]
-    pub fn is_date_equal_to_to_unit_granularity(
+    pub fn remove_observer_from_objects_at_for_key_path(
         &self,
-        date_1: &Date,
-        date_2: &Date,
-        unit: NsCalendarUnit,
-    ) -> bool {
-        let _ = (date_1, date_2, unit);
+        observer: &NsObject,
+        indexes: &IndexSet,
+        key_path: &str,
+    ) {
+        let _ = (observer, indexes, key_path);
         match self.absent {}
     }
 
-    /// `Foundation.NSCalendar.isDate(_:inSameDayAs:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDate(_:inSameDayAs:)"))]
-    pub fn is_date_in_same_day_as(&self, date_1: &Date, date_2: &Date) -> bool {
-        let _ = (date_1, date_2);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.isDateInToday(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDateInToday(_:)"))]
-    pub fn is_date_in_today(&self, date: &Date) -> bool {
-        let _ = date;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.isDateInYesterday(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDateInYesterday(_:)"))]
-    pub fn is_date_in_yesterday(&self, date: &Date) -> bool {
-        let _ = date;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.isDateInTomorrow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDateInTomorrow(_:)"))]
-    pub fn is_date_in_tomorrow(&self, date: &Date) -> bool {
-        let _ = date;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.isDateInWeekend(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDateInWeekend(_:)"))]
-    pub fn is_date_in_weekend(&self, date: &Date) -> bool {
-        let _ = date;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.components(_:from:to:options:)`.
+    /// `Foundation.NSArray.removeObserver(_:forKeyPath:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "components(_:from:to:options:)")
+        rydshift_tool::apple(method = "removeObserver(_:forKeyPath:)")
     )]
-    pub fn components_from_to_options_date_components_date_components(
-        &self,
-        unit_flags: NsCalendarUnit,
-        starting_date_comp: &DateComponents,
-        result_date_comp: &DateComponents,
-        options: NsCalendarOptions,
-    ) -> DateComponents {
-        let _ = (unit_flags, starting_date_comp, result_date_comp, options);
+    pub fn remove_observer_for_key_path(&self, observer: &NsObject, key_path: &str) {
+        let _ = (observer, key_path);
         match self.absent {}
     }
 
-    /// `Foundation.NSCalendar.date(byAdding:value:to:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "date(byAdding:value:to:options:)")
-    )]
-    pub fn date_by_adding_value_to_options(
-        &self,
-        unit: NsCalendarUnit,
-        value: isize,
-        date: &Date,
-        options: NsCalendarOptions,
-    ) -> Option<Date> {
-        let _ = (unit, value, date, options);
-        match self.absent {}
-    }
-}
-
-impl NsCalendar {
-    /// `Foundation.NSCalendar.nextDate(after:matching:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "nextDate(after:matching:options:)")
-    )]
-    pub fn next_date_after_matching_options(
-        &self,
-        date: &Date,
-        comps: &DateComponents,
-        options: NsCalendarOptions,
-    ) -> Option<Date> {
-        let _ = (date, comps, options);
+    /// `Foundation.NSArray.count`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count"))]
+    pub fn count(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.NSCalendar.nextDate(after:matching:value:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "nextDate(after:matching:value:options:)")
-    )]
-    pub fn next_date_after_matching_value_options(
-        &self,
-        date: &Date,
-        unit: NsCalendarUnit,
-        value: isize,
-        options: NsCalendarOptions,
-    ) -> Option<Date> {
-        let _ = (date, unit, value, options);
-        match self.absent {}
+    /// `Foundation.NSArray.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsArray {
+        platform.never()
     }
 
-    /// `Foundation.NSCalendar.nextDate(after:matchingHour:minute:second:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "nextDate(after:matchingHour:minute:second:options:)")
-    )]
-    pub fn next_date_after_matching_hour_minute_second_options(
-        &self,
-        date: &Date,
-        hour_value: isize,
-        minute_value: isize,
-        second_value: isize,
-        options: NsCalendarOptions,
-    ) -> Option<Date> {
-        let _ = (date, hour_value, minute_value, second_value, options);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.date(bySettingUnit:value:of:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "date(bySettingUnit:value:of:options:)")
-    )]
-    pub fn date_by_setting_unit_value_of_options(
-        &self,
-        unit: NsCalendarUnit,
-        v: isize,
-        date: &Date,
-        opts: NsCalendarOptions,
-    ) -> Option<Date> {
-        let _ = (unit, v, date, opts);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.date(bySettingHour:minute:second:of:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "date(bySettingHour:minute:second:of:options:)")
-    )]
-    pub fn date_by_setting_hour_minute_second_of_options(
-        &self,
-        h: isize,
-        m: isize,
-        s: isize,
-        date: &Date,
-        opts: NsCalendarOptions,
-    ) -> Option<Date> {
-        let _ = (h, m, s, date, opts);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.date(_:matchesComponents:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "date(_:matchesComponents:)"))]
-    pub fn date_matches_components(&self, date: &Date, components: &DateComponents) -> bool {
-        let _ = (date, components);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.init(coder:)`.
+    /// `Foundation.NSArray.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsCalendar> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsArray> {
         let _ = coder;
         platform.never()
     }
+
+    /// `Foundation.NSArray.componentsJoined(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "componentsJoined(by:)"))]
+    pub fn components_joined(&self, separator: &str) -> String {
+        let _ = separator;
+        match self.absent {}
+    }
 }
 
-/// `Foundation.NSCalendar.Options`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSCalendar.Options", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsCalendarOptions(pub usize);
+impl NsArray {
+    /// `Foundation.NSArray.contains(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
+    pub fn contains(&self, an_object: &NsObject) -> bool {
+        let _ = an_object;
+        match self.absent {}
+    }
 
-impl NsCalendarOptions {
-    /// `Foundation.NSCalendar.Options.wrapComponents`.
-    pub const WRAP_COMPONENTS: NsCalendarOptions = NsCalendarOptions(1);
+    /// `Foundation.NSArray.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
 
-    /// `Foundation.NSCalendar.Options.matchStrictly`.
-    pub const MATCH_STRICTLY: NsCalendarOptions = NsCalendarOptions(2);
+    /// `Foundation.NSArray.description(withLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "description(withLocale:)"))]
+    pub fn description_with_locale(&self, locale: Option<&NsObject>) -> String {
+        let _ = locale;
+        match self.absent {}
+    }
 
-    /// `Foundation.NSCalendar.Options.searchBackwards`.
-    pub const SEARCH_BACKWARDS: NsCalendarOptions = NsCalendarOptions(4);
+    /// `Foundation.NSArray.description(withLocale:indent:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "description(withLocale:indent:)")
+    )]
+    pub fn description_with_locale_indent(
+        &self,
+        locale: Option<&NsObject>,
+        level: isize,
+    ) -> String {
+        let _ = (locale, level);
+        match self.absent {}
+    }
 
-    /// `Foundation.NSCalendar.Options.matchPreviousTimePreservingSmallerUnits`.
-    pub const MATCH_PREVIOUS_TIME_PRESERVING_SMALLER_UNITS: NsCalendarOptions =
-        NsCalendarOptions(256);
+    /// `Foundation.NSArray.index(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
+    pub fn index_of(&self, an_object: &NsObject) -> isize {
+        let _ = an_object;
+        match self.absent {}
+    }
 
-    /// `Foundation.NSCalendar.Options.matchNextTimePreservingSmallerUnits`.
-    pub const MATCH_NEXT_TIME_PRESERVING_SMALLER_UNITS: NsCalendarOptions = NsCalendarOptions(512);
+    /// `Foundation.NSArray.index(of:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:in:)"))]
+    pub fn index_of_in(&self, an_object: &NsObject, range: NsRange) -> isize {
+        let _ = (an_object, range);
+        match self.absent {}
+    }
 
-    /// `Foundation.NSCalendar.Options.matchNextTime`.
-    pub const MATCH_NEXT_TIME: NsCalendarOptions = NsCalendarOptions(1024);
+    /// `Foundation.NSArray.indexOfObjectIdentical(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfObjectIdentical(to:)"))]
+    pub fn index_of_object_identical_to(&self, an_object: &NsObject) -> isize {
+        let _ = an_object;
+        match self.absent {}
+    }
 
-    /// `Foundation.NSCalendar.Options.matchFirst`.
-    pub const MATCH_FIRST: NsCalendarOptions = NsCalendarOptions(4096);
+    /// `Foundation.NSArray.indexOfObjectIdentical(to:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "indexOfObjectIdentical(to:in:)")
+    )]
+    pub fn index_of_object_identical_to_in(&self, an_object: &NsObject, range: NsRange) -> isize {
+        let _ = (an_object, range);
+        match self.absent {}
+    }
 
-    /// `Foundation.NSCalendar.Options.matchLast`.
-    pub const MATCH_LAST: NsCalendarOptions = NsCalendarOptions(8192);
+    /// `Foundation.NSArray.isEqual(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
+    pub fn is_equal(&self, other_array: &[&NsObject]) -> bool {
+        let _ = other_array;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSArray.objectEnumerator()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "objectEnumerator()"))]
+    pub fn object_enumerator(&self) -> NsEnumerator {
+        match self.absent {}
+    }
 }
 
-impl std::ops::BitOr for NsCalendarOptions {
-    type Output = NsCalendarOptions;
+impl NsArray {
+    /// `Foundation.NSArray.reverseObjectEnumerator()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reverseObjectEnumerator()"))]
+    pub fn reverse_object_enumerator(&self) -> NsEnumerator {
+        match self.absent {}
+    }
 
-    fn bitor(self, other: NsCalendarOptions) -> NsCalendarOptions {
-        NsCalendarOptions(self.0 | other.0)
+    /// `Foundation.NSArray.sortedArrayHint`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortedArrayHint"))]
+    pub fn sorted_array_hint(&self) -> Vec<u8> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSArray.write(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(to:)", throws))]
+    pub fn write(&self, url: &Url) -> Result<(), Error> {
+        let _ = url;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSArray.init(object:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(object:)"))]
+    pub fn with_object(platform: Platform, an_object: &NsObject) -> NsArray {
+        let _ = an_object;
+        platform.never()
+    }
+
+    /// `Foundation.NSArray.init(array:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(array:)"))]
+    pub fn with_array_ns_object(platform: Platform, array: &[&NsObject]) -> NsArray {
+        let _ = array;
+        platform.never()
+    }
+
+    /// `Foundation.NSArray.init(array:copyItems:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(array:copyItems:)"))]
+    pub fn with_array_copy_items(platform: Platform, array: &[&NsObject], flag: bool) -> NsArray {
+        let _ = (array, flag);
+        platform.never()
+    }
+
+    /// `Foundation.NSArray.setValue(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setValue(_:forKey:)"))]
+    pub fn set_value(&self, value: Option<&NsObject>, key: &str) {
+        let _ = (value, key);
+        match self.absent {}
     }
 }

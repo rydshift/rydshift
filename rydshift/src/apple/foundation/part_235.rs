@@ -3,217 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl RunLoop {
-    /// `Foundation.RunLoop.now`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "now"))]
-    pub fn now(&self) -> RunLoopSchedulerTimeType {
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.minimumTolerance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumTolerance"))]
-    pub fn minimum_tolerance(&self) -> RunLoopSchedulerTimeTypeStride {
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> RunLoop {
-        platform.never()
-    }
-
-    /// `Foundation.RunLoop.main`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "main"))]
-    pub fn main(platform: Platform) -> RunLoop {
-        platform.never()
-    }
-
-    /// `Foundation.RunLoop.run()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "run()"))]
-    pub fn run(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.run(until:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "run(until:)"))]
-    pub fn run_until(&self, limit_date: &Date) {
-        let _ = limit_date;
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.perform(_:)`.
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.secondaryGroupingSize`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "perform(_:)", callback = "hopped")
+        rydshift_tool::apple(property = "secondaryGroupingSize", set)
     )]
-    pub fn perform(&self, block: Box<dyn FnMut()>) {
-        let _ = block;
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> RunLoop {
-        platform.never()
-    }
-}
-
-/// `Foundation.RunLoop.SchedulerOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.RunLoop.SchedulerOptions")
-)]
-pub struct RunLoopSchedulerOptions {
-    absent: Absent,
-}
-
-impl Clone for RunLoopSchedulerOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.RunLoop.SchedulerTimeType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.RunLoop.SchedulerTimeType")
-)]
-pub struct RunLoopSchedulerTimeType {
-    absent: Absent,
-}
-
-impl Clone for RunLoopSchedulerTimeType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl RunLoopSchedulerTimeType {
-    /// `Foundation.RunLoop.SchedulerTimeType.date`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "date"))]
-    pub fn date(&self) -> Date {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.RunLoop.SchedulerTimeType.date`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "date", set))]
-    pub fn set_date(&mut self, value: &Date) {
+    pub fn set_secondary_grouping_size(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.RunLoop.SchedulerTimeType.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, date: &Date) -> RunLoopSchedulerTimeType {
-        let _ = date;
-        platform.never()
-    }
-
-    /// `Foundation.RunLoop.SchedulerTimeType.distance(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "distance(to:)"))]
-    pub fn distance(&self, other: &RunLoopSchedulerTimeType) -> RunLoopSchedulerTimeTypeStride {
-        let _ = other;
+    /// `Foundation.NumberFormatter.multiplier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "multiplier"))]
+    pub fn multiplier(&self) -> Option<NsNumber> {
         match self.absent {}
     }
 
-    /// `Foundation.RunLoop.SchedulerTimeType.advanced(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "advanced(by:)"))]
-    pub fn advanced(&self, n: &RunLoopSchedulerTimeTypeStride) -> RunLoopSchedulerTimeType {
-        let _ = n;
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.SchedulerTimeType.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.RunLoop.SchedulerTimeType.Stride`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.RunLoop.SchedulerTimeType.Stride")
-)]
-pub struct RunLoopSchedulerTimeTypeStride {
-    absent: Absent,
-}
-
-impl Clone for RunLoopSchedulerTimeTypeStride {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl RunLoopSchedulerTimeTypeStride {
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.magnitude`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnitude"))]
-    pub fn magnitude(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.RunLoop.SchedulerTimeType.Stride.magnitude`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnitude", set))]
-    pub fn set_magnitude(&mut self, value: f64) {
+    /// Sets `Foundation.NumberFormatter.multiplier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "multiplier", set))]
+    pub fn set_multiplier(&self, value: Option<&NsNumber>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.timeInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeInterval"))]
-    pub fn time_interval(&self) -> f64 {
+    /// `Foundation.NumberFormatter.formatWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatWidth"))]
+    pub fn format_width(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.init(integerLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(integerLiteral:)"))]
-    pub fn with_integer_literal(platform: Platform, value: f64) -> RunLoopSchedulerTimeTypeStride {
+    /// Sets `Foundation.NumberFormatter.formatWidth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatWidth", set))]
+    pub fn set_format_width(&self, value: isize) {
         let _ = value;
-        platform.never()
+        match self.absent {}
     }
 
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.init(floatLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(floatLiteral:)"))]
-    pub fn with_float_literal(platform: Platform, value: f64) -> RunLoopSchedulerTimeTypeStride {
+    /// `Foundation.NumberFormatter.paddingCharacter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paddingCharacter"))]
+    pub fn padding_character(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.paddingCharacter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paddingCharacter", set))]
+    pub fn set_padding_character(&self, value: Option<&str>) {
         let _ = value;
-        platform.never()
+        match self.absent {}
     }
 
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, time_interval: f64) -> RunLoopSchedulerTimeTypeStride {
-        let _ = time_interval;
-        platform.never()
+    /// `Foundation.NumberFormatter.paddingPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paddingPosition"))]
+    pub fn padding_position(&self) -> NumberFormatterPadPosition {
+        match self.absent {}
     }
 
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.seconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "seconds(_:)"))]
-    pub fn seconds_isize(platform: Platform, s: isize) -> RunLoopSchedulerTimeTypeStride {
-        let _ = s;
-        platform.never()
+    /// Sets `Foundation.NumberFormatter.paddingPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paddingPosition", set))]
+    pub fn set_padding_position(&self, value: NumberFormatterPadPosition) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.seconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "seconds(_:)"))]
-    pub fn seconds_f64(platform: Platform, s: f64) -> RunLoopSchedulerTimeTypeStride {
-        let _ = s;
-        platform.never()
+    /// `Foundation.NumberFormatter.roundingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingMode"))]
+    pub fn rounding_mode(&self) -> NumberFormatterRoundingMode {
+        match self.absent {}
+    }
+}
+
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.roundingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingMode", set))]
+    pub fn set_rounding_mode(&self, value: NumberFormatterRoundingMode) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.milliseconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "milliseconds(_:)"))]
-    pub fn milliseconds(platform: Platform, ms: isize) -> RunLoopSchedulerTimeTypeStride {
-        let _ = ms;
-        platform.never()
+    /// `Foundation.NumberFormatter.roundingIncrement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingIncrement"))]
+    pub fn rounding_increment(&self) -> Option<NsNumber> {
+        match self.absent {}
     }
 
-    /// `Foundation.RunLoop.SchedulerTimeType.Stride.microseconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "microseconds(_:)"))]
-    pub fn microseconds(platform: Platform, us: isize) -> RunLoopSchedulerTimeTypeStride {
-        let _ = us;
-        platform.never()
+    /// Sets `Foundation.NumberFormatter.roundingIncrement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "roundingIncrement", set))]
+    pub fn set_rounding_increment(&self, value: Option<&NsNumber>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.minimumIntegerDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumIntegerDigits"))]
+    pub fn minimum_integer_digits(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.minimumIntegerDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumIntegerDigits", set))]
+    pub fn set_minimum_integer_digits(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.maximumIntegerDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumIntegerDigits"))]
+    pub fn maximum_integer_digits(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.maximumIntegerDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumIntegerDigits", set))]
+    pub fn set_maximum_integer_digits(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.minimumFractionDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumFractionDigits"))]
+    pub fn minimum_fraction_digits(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.minimumFractionDigits`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "minimumFractionDigits", set)
+    )]
+    pub fn set_minimum_fraction_digits(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.maximumFractionDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumFractionDigits"))]
+    pub fn maximum_fraction_digits(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.maximumFractionDigits`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "maximumFractionDigits", set)
+    )]
+    pub fn set_maximum_fraction_digits(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.minimum`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimum"))]
+    pub fn minimum(&self) -> Option<NsNumber> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.minimum`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimum", set))]
+    pub fn set_minimum(&self, value: Option<&NsNumber>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.maximum`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximum"))]
+    pub fn maximum(&self) -> Option<NsNumber> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.maximum`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximum", set))]
+    pub fn set_maximum(&self, value: Option<&NsNumber>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.currencyGroupingSeparator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currencyGroupingSeparator"))]
+    pub fn currency_grouping_separator(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.currencyGroupingSeparator`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "currencyGroupingSeparator", set)
+    )]
+    pub fn set_currency_grouping_separator(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.isLenient`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLenient"))]
+    pub fn is_lenient(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.isLenient`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLenient", set))]
+    pub fn set_is_lenient(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.usesSignificantDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesSignificantDigits"))]
+    pub fn uses_significant_digits(&self) -> bool {
+        match self.absent {}
     }
 }

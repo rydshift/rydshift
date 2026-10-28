@@ -9,7 +9,7 @@
     rydshift_tool::apple(structure = "Foundation.Decimal.FormatStyle.Attributed")
 )]
 pub struct DecimalFormatStyleAttributed {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DecimalFormatStyleAttributed {
@@ -47,7 +47,7 @@ impl DecimalFormatStyleAttributed {
     rydshift_tool::apple(structure = "Foundation.Decimal.FormatStyle.Currency")
 )]
 pub struct DecimalFormatStyleCurrency {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DecimalFormatStyleCurrency {
@@ -197,7 +197,7 @@ impl DecimalFormatStyleCurrency {
     rydshift_tool::apple(structure = "Foundation.Decimal.FormatStyle.Percent")
 )]
 pub struct DecimalFormatStylePercent {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DecimalFormatStylePercent {

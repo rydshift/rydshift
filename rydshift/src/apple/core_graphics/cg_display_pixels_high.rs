@@ -139,6 +139,47 @@ pub fn cgpdf_context_end_tag(platform: Platform, context: &CgContext) {
     platform.never()
 }
 
+/// `CoreGraphics.CGPDFContextSetIDTree(_:_:)`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(function = "CoreGraphics.CGPDFContextSetIDTree(_:_:)")
+)]
+pub fn cgpdf_context_set_id_tree(
+    platform: Platform,
+    context: &CgContext,
+    id_tree_dictionary: &CgpdfDictionaryRef,
+) {
+    let _ = (context, id_tree_dictionary);
+    platform.never()
+}
+
+/// `CoreGraphics.CGPDFContextSetParentTree(_:_:)`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(function = "CoreGraphics.CGPDFContextSetParentTree(_:_:)")
+)]
+pub fn cgpdf_context_set_parent_tree(
+    platform: Platform,
+    context: &CgContext,
+    parent_tree_dictionary: &CgpdfDictionaryRef,
+) {
+    let _ = (context, parent_tree_dictionary);
+    platform.never()
+}
+
+/// `CoreGraphics.CGPDFStreamGetDictionary(_:)`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(function = "CoreGraphics.CGPDFStreamGetDictionary(_:)")
+)]
+pub fn cgpdf_stream_get_dictionary(
+    platform: Platform,
+    stream: &CgpdfStreamRef,
+) -> Option<CgpdfDictionaryRef> {
+    let _ = stream;
+    platform.never()
+}
+
 /// `CoreGraphics.CGColorSpaceCopyBaseColorSpace(_:)`.
 #[cfg_attr(
     rydshift,
@@ -202,41 +243,5 @@ pub fn cg_color_space_create_extended(
     space: &CgColorSpace,
 ) -> Option<CgColorSpace> {
     let _ = space;
-    platform.never()
-}
-
-/// `CoreGraphics.CGColorSpaceCreateExtendedLinearized(_:)`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(function = "CoreGraphics.CGColorSpaceCreateExtendedLinearized(_:)")
-)]
-pub fn cg_color_space_create_extended_linearized(
-    platform: Platform,
-    space: &CgColorSpace,
-) -> Option<CgColorSpace> {
-    let _ = space;
-    platform.never()
-}
-
-/// `CoreGraphics.CGColorSpaceCreateLinearized(_:)`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(function = "CoreGraphics.CGColorSpaceCreateLinearized(_:)")
-)]
-pub fn cg_color_space_create_linearized(
-    platform: Platform,
-    space: &CgColorSpace,
-) -> Option<CgColorSpace> {
-    let _ = space;
-    platform.never()
-}
-
-/// `CoreGraphics.CGColorSpaceIsHLGBased(_:)`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(function = "CoreGraphics.CGColorSpaceIsHLGBased(_:)")
-)]
-pub fn cg_color_space_is_hlg_based(platform: Platform, s: &CgColorSpace) -> bool {
-    let _ = s;
     platform.never()
 }

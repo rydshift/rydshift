@@ -47,7 +47,7 @@ impl DateFormatStyleSymbolStandaloneWeekday {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.TimeZone")
 )]
 pub struct DateFormatStyleSymbolTimeZone {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolTimeZone {
@@ -152,7 +152,7 @@ pub enum DateFormatStyleSymbolTimeZoneWidth {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.VerbatimHour")
 )]
 pub struct DateFormatStyleSymbolVerbatimHour {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolVerbatimHour {
@@ -204,7 +204,7 @@ impl DateFormatStyleSymbolVerbatimHour {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.VerbatimHour.Clock")
 )]
 pub struct DateFormatStyleSymbolVerbatimHourClock {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolVerbatimHourClock {

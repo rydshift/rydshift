@@ -3,183 +3,165 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl FileHandleAsyncBytes {
-    /// `Foundation.FileHandle.AsyncBytes.makeAsyncIterator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeAsyncIterator()"))]
-    pub fn make_async_iterator(&self) -> FileHandleAsyncBytesIterator {
-        match self.absent {}
+impl FileAttributeType {
+    /// `Foundation.FileAttributeType.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> FileAttributeType {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.FileAttributeType.typeDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeDirectory"))]
+    pub fn type_directory(platform: Platform) -> FileAttributeType {
+        platform.never()
+    }
+
+    /// `Foundation.FileAttributeType.typeRegular`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeRegular"))]
+    pub fn type_regular(platform: Platform) -> FileAttributeType {
+        platform.never()
+    }
+
+    /// `Foundation.FileAttributeType.typeSymbolicLink`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeSymbolicLink"))]
+    pub fn type_symbolic_link(platform: Platform) -> FileAttributeType {
+        platform.never()
+    }
+
+    /// `Foundation.FileAttributeType.typeSocket`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeSocket"))]
+    pub fn type_socket(platform: Platform) -> FileAttributeType {
+        platform.never()
+    }
+
+    /// `Foundation.FileAttributeType.typeCharacterSpecial`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "typeCharacterSpecial")
+    )]
+    pub fn type_character_special(platform: Platform) -> FileAttributeType {
+        platform.never()
+    }
+
+    /// `Foundation.FileAttributeType.typeBlockSpecial`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeBlockSpecial"))]
+    pub fn type_block_special(platform: Platform) -> FileAttributeType {
+        platform.never()
+    }
+
+    /// `Foundation.FileAttributeType.typeUnknown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeUnknown"))]
+    pub fn type_unknown(platform: Platform) -> FileAttributeType {
+        platform.never()
     }
 }
 
-/// `Foundation.FileHandle.AsyncBytes.Iterator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.FileHandle.AsyncBytes.Iterator")
-)]
-pub struct FileHandleAsyncBytesIterator {
-    absent: Absent,
+/// `Foundation.FileHandle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.FileHandle"))]
+pub struct FileHandle {
+    pub(crate) absent: Absent,
 }
 
-impl Clone for FileHandleAsyncBytesIterator {
+impl Clone for FileHandle {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-/// `Foundation.FileManager`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.FileManager"))]
-pub struct FileManager {
-    absent: Absent,
-}
-
-impl Clone for FileManager {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl FileManager {
+impl FileHandle {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.FileManager`.
+    /// The value, where `object` is a `Foundation.FileHandle`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<FileManager> {
+    pub fn downcast(object: &NsObject) -> Option<FileHandle> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &FileManager) -> bool {
+    pub fn identical(&self, other: &FileHandle) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl FileManager {
-    /// `Foundation.FileManager.replaceItemAt(_:withItemAt:backupItemName:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "replaceItemAt(_:withItemAt:backupItemName:options:)",
-            throws
-        )
-    )]
-    pub fn replace_item_at(
-        &self,
-        original_item_url: &Url,
-        new_item_url: &Url,
-        backup_item_name: Option<&str>,
-        options: FileManagerItemReplacementOptions,
-    ) -> Result<Option<Url>, Error> {
-        let _ = (original_item_url, new_item_url, backup_item_name, options);
+impl FileHandle {
+    /// `Foundation.FileHandle.readToEnd()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "readToEnd()", throws))]
+    pub fn read_to_end(&self) -> Result<Option<Vec<u8>>, Error> {
         match self.absent {}
     }
 
-    /// `Foundation.FileManager.default`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
-    pub fn default(platform: Platform) -> FileManager {
+    /// `Foundation.FileHandle.read(upToCount:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(upToCount:)", throws))]
+    pub fn read(&self, count: isize) -> Result<Option<Vec<u8>>, Error> {
+        let _ = count;
+        match self.absent {}
+    }
+
+    /// `Foundation.FileHandle.offset()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "offset()", throws))]
+    pub fn offset(&self) -> Result<u64, Error> {
+        match self.absent {}
+    }
+
+    /// `Foundation.FileHandle.seekToEnd()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "seekToEnd()", throws))]
+    pub fn seek_to_end(&self) -> Result<u64, Error> {
+        match self.absent {}
+    }
+
+    /// `Foundation.FileHandle.bytes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bytes"))]
+    pub fn bytes(&self) -> FileHandleAsyncBytes {
+        match self.absent {}
+    }
+
+    /// `Foundation.FileHandle.availableData`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availableData"))]
+    pub fn available_data(&self) -> Vec<u8> {
+        match self.absent {}
+    }
+
+    /// `Foundation.FileHandle.init(fileDescriptor:closeOnDealloc:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(fileDescriptor:closeOnDealloc:)")
+    )]
+    pub fn with_file_descriptor_close_on_dealloc(
+        platform: Platform,
+        fd: i32,
+        closeopt: bool,
+    ) -> FileHandle {
+        let _ = (fd, closeopt);
         platform.never()
     }
 
-    /// `Foundation.FileManager.urls(for:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "urls(for:in:)"))]
-    pub fn urls(
-        &self,
-        directory: FileManagerSearchPathDirectory,
-        domain_mask: FileManagerSearchPathDomainMask,
-    ) -> Vec<Url> {
-        let _ = (directory, domain_mask);
+    /// `Foundation.FileHandle.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<FileHandle> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.FileHandle.seek(toOffset:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "seek(toOffset:)", throws))]
+    pub fn seek(&self, offset: u64) -> Result<(), Error> {
+        let _ = offset;
         match self.absent {}
     }
 
-    /// `Foundation.FileManager.url(for:in:appropriateFor:create:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "url(for:in:appropriateFor:create:)", throws)
-    )]
-    pub fn url_for_in_appropriate_for_create(
-        &self,
-        directory: FileManagerSearchPathDirectory,
-        domain: FileManagerSearchPathDomainMask,
-        url: Option<&Url>,
-        should_create: bool,
-    ) -> Result<Url, Error> {
-        let _ = (directory, domain, url, should_create);
-        match self.absent {}
-    }
-
-    /// `Foundation.FileManager.createSymbolicLink(at:withDestinationURL:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "createSymbolicLink(at:withDestinationURL:)", throws)
-    )]
-    pub fn create_symbolic_link_at_with_destination_url(
-        &self,
-        url: &Url,
-        dest_url: &Url,
-    ) -> Result<(), Error> {
-        let _ = (url, dest_url);
-        match self.absent {}
-    }
-
-    /// `Foundation.FileManager.contentsOfDirectory(atPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "contentsOfDirectory(atPath:)", throws)
-    )]
-    pub fn contents_of_directory(&self, path: &str) -> Result<Vec<String>, Error> {
-        let _ = path;
-        match self.absent {}
-    }
-
-    /// `Foundation.FileManager.subpathsOfDirectory(atPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "subpathsOfDirectory(atPath:)", throws)
-    )]
-    pub fn subpaths_of_directory(&self, path: &str) -> Result<Vec<String>, Error> {
-        let _ = path;
-        match self.absent {}
-    }
-
-    /// `Foundation.FileManager.createSymbolicLink(atPath:withDestinationPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "createSymbolicLink(atPath:withDestinationPath:)", throws)
-    )]
-    pub fn create_symbolic_link_at_path_with_destination_path(
-        &self,
-        path: &str,
-        dest_path: &str,
-    ) -> Result<(), Error> {
-        let _ = (path, dest_path);
-        match self.absent {}
-    }
-
-    /// `Foundation.FileManager.destinationOfSymbolicLink(atPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "destinationOfSymbolicLink(atPath:)", throws)
-    )]
-    pub fn destination_of_symbolic_link(&self, path: &str) -> Result<String, Error> {
-        let _ = path;
-        match self.absent {}
-    }
-
-    /// `Foundation.FileManager.copyItem(atPath:toPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "copyItem(atPath:toPath:)", throws)
-    )]
-    pub fn copy_item_at_path_to_path(&self, src_path: &str, dst_path: &str) -> Result<(), Error> {
-        let _ = (src_path, dst_path);
+    /// `Foundation.FileHandle.truncate(atOffset:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "truncate(atOffset:)", throws))]
+    pub fn truncate(&self, offset: u64) -> Result<(), Error> {
+        let _ = offset;
         match self.absent {}
     }
 }

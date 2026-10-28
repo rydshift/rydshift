@@ -3,220 +3,192 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlComponents {
-    /// `Foundation.URLComponents.init()`.
+impl Timer {
+    /// `Foundation.Timer.publish(every:tolerance:on:in:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "publish(every:tolerance:on:in:options:)")
+    )]
+    pub fn publish(
+        platform: Platform,
+        interval: f64,
+        tolerance: Option<f64>,
+        run_loop: &RunLoop,
+        mode: &RunLoopMode,
+        options: Option<&RunLoopSchedulerOptions>,
+    ) -> TimerTimerPublisher {
+        let _ = (interval, tolerance, run_loop, mode, options);
+        platform.never()
+    }
+
+    /// `Foundation.Timer.fire()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fire()"))]
+    pub fn fire(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.Timer.fireDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fireDate"))]
+    pub fn fire_date(&self) -> Date {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Timer.fireDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fireDate", set))]
+    pub fn set_fire_date(&self, value: &Date) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Timer.timeInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeInterval"))]
+    pub fn time_interval(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.Timer.tolerance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tolerance"))]
+    pub fn tolerance(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Timer.tolerance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tolerance", set))]
+    pub fn set_tolerance(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Timer.invalidate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidate()"))]
+    pub fn invalidate(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.Timer.isValid`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isValid"))]
+    pub fn is_valid(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.Timer.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UrlComponents {
+    pub fn new(platform: Platform) -> Timer {
         platform.never()
     }
+}
 
-    /// `Foundation.URLComponents.init(url:resolvingAgainstBaseURL:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(url:resolvingAgainstBaseURL:)")
-    )]
-    pub fn with_url_resolving_against_base_url(
-        platform: Platform,
-        url: &Url,
-        resolve: bool,
-    ) -> Option<UrlComponents> {
-        let _ = (url, resolve);
-        platform.never()
-    }
+/// `Foundation.Timer.TimerPublisher`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.Timer.TimerPublisher")
+)]
+pub struct TimerTimerPublisher {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.URLComponents.init(string:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
-    pub fn with_string(platform: Platform, string: &str) -> Option<UrlComponents> {
-        let _ = string;
-        platform.never()
-    }
-
-    /// `Foundation.URLComponents.init(string:encodingInvalidCharacters:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(string:encodingInvalidCharacters:)")
-    )]
-    pub fn with_string_encoding_invalid_characters(
-        platform: Platform,
-        string: &str,
-        encoding_invalid_characters: bool,
-    ) -> Option<UrlComponents> {
-        let _ = (string, encoding_invalid_characters);
-        platform.never()
-    }
-
-    /// `Foundation.URLComponents.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
-    pub fn url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLComponents.url(relativeTo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "url(relativeTo:)"))]
-    pub fn url_relative_to(&self, base: Option<&Url>) -> Option<Url> {
-        let _ = base;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLComponents.string`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "string"))]
-    pub fn string(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLComponents.scheme`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scheme"))]
-    pub fn scheme(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLComponents.scheme`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scheme", set))]
-    pub fn set_scheme(&mut self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLComponents.user`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "user"))]
-    pub fn user(&self) -> Option<String> {
+impl Clone for TimerTimerPublisher {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UrlComponents {
-    /// Sets `Foundation.URLComponents.user`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "user", set))]
-    pub fn set_user(&mut self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLComponents.password`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "password"))]
-    pub fn password(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLComponents.password`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "password", set))]
-    pub fn set_password(&mut self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLComponents.host`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "host"))]
-    pub fn host(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLComponents.host`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "host", set))]
-    pub fn set_host(&mut self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLComponents.port`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port"))]
-    pub fn port(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLComponents.port`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port", set))]
-    pub fn set_port(&mut self, value: Option<isize>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLComponents.path`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "path"))]
-    pub fn path(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLComponents.path`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "path", set))]
-    pub fn set_path(&mut self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLComponents.query`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "query"))]
-    pub fn query(&self) -> Option<String> {
+impl TimerTimerPublisher {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &TimerTimerPublisher) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl UrlComponents {
-    /// Sets `Foundation.URLComponents.query`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "query", set))]
-    pub fn set_query(&mut self, value: Option<&str>) {
-        let _ = value;
+impl TimerTimerPublisher {
+    /// `Foundation.Timer.TimerPublisher.interval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interval"))]
+    pub fn interval(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `Foundation.URLComponents.fragment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fragment"))]
-    pub fn fragment(&self) -> Option<String> {
+    /// `Foundation.Timer.TimerPublisher.tolerance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tolerance"))]
+    pub fn tolerance(&self) -> Option<f64> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLComponents.fragment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fragment", set))]
-    pub fn set_fragment(&mut self, value: Option<&str>) {
-        let _ = value;
+    /// `Foundation.Timer.TimerPublisher.runLoop`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "runLoop"))]
+    pub fn run_loop(&self) -> RunLoop {
         match self.absent {}
     }
 
-    /// `Foundation.URLComponents.percentEncodedUser`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedUser"))]
-    pub fn percent_encoded_user(&self) -> Option<String> {
+    /// `Foundation.Timer.TimerPublisher.mode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mode"))]
+    pub fn mode(&self) -> RunLoopMode {
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLComponents.percentEncodedUser`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedUser", set))]
-    pub fn set_percent_encoded_user(&mut self, value: Option<&str>) {
-        let _ = value;
+    /// `Foundation.Timer.TimerPublisher.options`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "options"))]
+    pub fn options(&self) -> Option<RunLoopSchedulerOptions> {
         match self.absent {}
     }
 
-    /// `Foundation.URLComponents.percentEncodedPassword`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedPassword"))]
-    pub fn percent_encoded_password(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLComponents.percentEncodedPassword`.
+    /// `Foundation.Timer.TimerPublisher.init(interval:tolerance:runLoop:mode:options:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "percentEncodedPassword", set)
+        rydshift_tool::apple(init = "init(interval:tolerance:runLoop:mode:options:)")
     )]
-    pub fn set_percent_encoded_password(&mut self, value: Option<&str>) {
-        let _ = value;
+    pub fn with_interval_tolerance_run_loop_mode_options(
+        platform: Platform,
+        interval: f64,
+        tolerance: Option<f64>,
+        run_loop: &RunLoop,
+        mode: &RunLoopMode,
+        options: Option<&RunLoopSchedulerOptions>,
+    ) -> TimerTimerPublisher {
+        let _ = (interval, tolerance, run_loop, mode, options);
+        platform.never()
+    }
+}
+
+/// `Foundation.UndoManager`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.UndoManager", main_actor)
+)]
+pub struct UndoManager {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UndoManager {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UndoManager {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.URLComponents.encodedHost`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "encodedHost"))]
-    pub fn encoded_host(&self) -> Option<String> {
-        match self.absent {}
+    /// The value, where `object` is a `Foundation.UndoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UndoManager> {
+        let _ = object;
+        None
     }
 
-    /// Sets `Foundation.URLComponents.encodedHost`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "encodedHost", set))]
-    pub fn set_encoded_host(&mut self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLComponents.percentEncodedPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedPath"))]
-    pub fn percent_encoded_path(&self) -> String {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UndoManager) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

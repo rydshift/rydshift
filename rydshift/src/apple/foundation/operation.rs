@@ -6,7 +6,7 @@
 /// `Foundation.Operation`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Operation"))]
 pub struct Operation {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for Operation {
@@ -170,7 +170,7 @@ impl Operation {
 /// `Foundation.OperationQueue`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.OperationQueue"))]
 pub struct OperationQueue {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for OperationQueue {

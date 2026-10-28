@@ -82,7 +82,7 @@ impl AttributedStringUnicodeScalarView {
     rydshift_tool::apple(structure = "Foundation.AttributedSubstring")
 )]
 pub struct AttributedSubstring {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributedSubstring {
@@ -185,7 +185,7 @@ impl AttributedSubstring {
 /// `Foundation.BlockOperation`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.BlockOperation"))]
 pub struct BlockOperation {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for BlockOperation {

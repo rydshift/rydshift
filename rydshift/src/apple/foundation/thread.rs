@@ -6,7 +6,7 @@
 /// `Foundation.Thread`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Thread"))]
 pub struct Thread {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for Thread {
@@ -198,7 +198,7 @@ impl Thread {
 /// `Foundation.TimeZone`.
 #[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.TimeZone"))]
 pub struct TimeZone {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for TimeZone {

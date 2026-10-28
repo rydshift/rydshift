@@ -151,7 +151,7 @@ impl CgContext {
 /// `CoreGraphics.CGDataConsumer`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "CoreGraphics.CGDataConsumer"))]
 pub struct CgDataConsumer {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgDataConsumer {
@@ -176,7 +176,7 @@ impl CgDataConsumer {
     rydshift_tool::apple(structure = "CoreGraphics.CGDataConsumerCallbacks")
 )]
 pub struct CgDataConsumerCallbacks {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgDataConsumerCallbacks {
@@ -197,7 +197,7 @@ impl CgDataConsumerCallbacks {
 /// `CoreGraphics.CGDataProvider`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "CoreGraphics.CGDataProvider"))]
 pub struct CgDataProvider {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgDataProvider {

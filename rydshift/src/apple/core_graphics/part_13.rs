@@ -119,7 +119,7 @@ impl CgEventSource {
 /// `CoreGraphics.CGFont`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "CoreGraphics.CGFont"))]
 pub struct CgFont {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgFont {

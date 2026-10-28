@@ -53,7 +53,7 @@ impl UrlSessionTaskState {
     rydshift_tool::apple(class = "Foundation.URLSessionTaskTransactionMetrics")
 )]
 pub struct UrlSessionTaskTransactionMetrics {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for UrlSessionTaskTransactionMetrics {

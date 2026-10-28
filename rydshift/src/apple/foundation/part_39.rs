@@ -41,7 +41,7 @@ impl DateFormatStyleSymbolHourAmpmStyle {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.Minute")
 )]
 pub struct DateFormatStyleSymbolMinute {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolMinute {
@@ -83,7 +83,7 @@ impl DateFormatStyleSymbolMinute {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.Month")
 )]
 pub struct DateFormatStyleSymbolMonth {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolMonth {
@@ -143,7 +143,7 @@ impl DateFormatStyleSymbolMonth {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.Quarter")
 )]
 pub struct DateFormatStyleSymbolQuarter {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolQuarter {
@@ -203,7 +203,7 @@ impl DateFormatStyleSymbolQuarter {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.Second")
 )]
 pub struct DateFormatStyleSymbolSecond {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolSecond {

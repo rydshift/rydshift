@@ -91,7 +91,7 @@ impl NsDataCompressionAlgorithm {
 /// `Foundation.NSDataDetector`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSDataDetector"))]
 pub struct NsDataDetector {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for NsDataDetector {

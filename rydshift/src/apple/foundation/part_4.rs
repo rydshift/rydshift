@@ -127,7 +127,7 @@ impl AttributedString {
     rydshift_tool::apple(structure = "Foundation.AttributedString.AttributeInvalidationCondition")
 )]
 pub struct AttributedStringAttributeInvalidationCondition {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributedStringAttributeInvalidationCondition {
@@ -170,7 +170,7 @@ pub enum AttributedStringAttributeMergePolicy {
     rydshift_tool::apple(structure = "Foundation.AttributedString.CharacterView")
 )]
 pub struct AttributedStringCharacterView {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributedStringCharacterView {

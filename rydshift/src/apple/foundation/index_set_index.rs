@@ -9,7 +9,7 @@
     rydshift_tool::apple(structure = "Foundation.IndexSet.Index")
 )]
 pub struct IndexSetIndex {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for IndexSetIndex {
@@ -33,7 +33,7 @@ impl IndexSetIndex {
     rydshift_tool::apple(structure = "Foundation.IndexSet.RangeView")
 )]
 pub struct IndexSetRangeView {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for IndexSetRangeView {
@@ -116,7 +116,7 @@ impl std::ops::BitOr for InlinePresentationIntent {
 /// `Foundation.InputStream`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.InputStream"))]
 pub struct InputStream {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for InputStream {

@@ -3,195 +3,200 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UserDefaults {
-    /// `Foundation.UserDefaults.double(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "double(forKey:)"))]
-    pub fn double(&self, default_name: &str) -> f64 {
-        let _ = default_name;
+impl UrlComponents {
+    /// Sets `Foundation.URLComponents.percentEncodedPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedPath", set))]
+    pub fn set_percent_encoded_path(&mut self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.UserDefaults.bool(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "bool(forKey:)"))]
-    pub fn bool(&self, default_name: &str) -> bool {
-        let _ = default_name;
+    /// `Foundation.URLComponents.percentEncodedQuery`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQuery"))]
+    pub fn percent_encoded_query(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.UserDefaults.url(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "url(forKey:)"))]
-    pub fn url(&self, default_name: &str) -> Option<Url> {
-        let _ = default_name;
+    /// Sets `Foundation.URLComponents.percentEncodedQuery`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQuery", set))]
+    pub fn set_percent_encoded_query(&mut self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.UserDefaults.set(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
-    pub fn set_for_key_isize(&self, value: isize, default_name: &str) {
-        let _ = (value, default_name);
+    /// `Foundation.URLComponents.percentEncodedFragment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedFragment"))]
+    pub fn percent_encoded_fragment(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.UserDefaults.set(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
-    pub fn set_for_key_f32(&self, value: f32, default_name: &str) {
-        let _ = (value, default_name);
+    /// Sets `Foundation.URLComponents.percentEncodedFragment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "percentEncodedFragment", set)
+    )]
+    pub fn set_percent_encoded_fragment(&mut self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.UserDefaults.set(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
-    pub fn set_for_key_f64(&self, value: f64, default_name: &str) {
-        let _ = (value, default_name);
+    /// `Foundation.URLComponents.queryItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "queryItems"))]
+    pub fn query_items(&self) -> Option<Vec<UrlQueryItem>> {
         match self.absent {}
     }
 
-    /// `Foundation.UserDefaults.set(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
-    pub fn set_for_key_bool(&self, value: bool, default_name: &str) {
-        let _ = (value, default_name);
+    /// Sets `Foundation.URLComponents.queryItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "queryItems", set))]
+    pub fn set_query_items(&mut self, value: Option<&[&UrlQueryItem]>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.UserDefaults.set(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
-    pub fn set_for_key_option_url(&self, url: Option<&Url>, default_name: &str) {
-        let _ = (url, default_name);
+    /// `Foundation.URLComponents.percentEncodedQueryItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQueryItems"))]
+    pub fn percent_encoded_query_items(&self) -> Option<Vec<UrlQueryItem>> {
         match self.absent {}
     }
 
-    /// `Foundation.UserDefaults.addSuite(named:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addSuite(named:)"))]
-    pub fn add_suite(&self, suite_name: &str) {
-        let _ = suite_name;
+    /// Sets `Foundation.URLComponents.percentEncodedQueryItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "percentEncodedQueryItems", set)
+    )]
+    pub fn set_percent_encoded_query_items(&mut self, value: Option<&[&UrlQueryItem]>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.UserDefaults.removeSuite(named:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeSuite(named:)"))]
-    pub fn remove_suite(&self, suite_name: &str) {
-        let _ = suite_name;
+    /// `Foundation.URLComponents.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 }
 
-impl UserDefaults {
-    /// `Foundation.UserDefaults.volatileDomainNames`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volatileDomainNames"))]
-    pub fn volatile_domain_names(&self) -> Vec<String> {
+impl UrlComponents {
+    /// `Foundation.URLComponents.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.UserDefaults.removeVolatileDomain(forName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "removeVolatileDomain(forName:)")
-    )]
-    pub fn remove_volatile_domain(&self, domain_name: &str) {
-        let _ = domain_name;
+    /// `Foundation.URLComponents.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
         match self.absent {}
-    }
-
-    /// `Foundation.UserDefaults.removePersistentDomain(forName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "removePersistentDomain(forName:)")
-    )]
-    pub fn remove_persistent_domain(&self, domain_name: &str) {
-        let _ = domain_name;
-        match self.absent {}
-    }
-
-    /// `Foundation.UserDefaults.synchronize()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "synchronize()"))]
-    pub fn synchronize(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.UserDefaults.objectIsForced(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "objectIsForced(forKey:)"))]
-    pub fn object_is_forced_for_key(&self, key: &str) -> bool {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `Foundation.UserDefaults.objectIsForced(forKey:inDomain:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "objectIsForced(forKey:inDomain:)")
-    )]
-    pub fn object_is_forced_for_key_in_domain(&self, key: &str, domain: &str) -> bool {
-        let _ = (key, domain);
-        match self.absent {}
-    }
-
-    /// `Foundation.UserDefaults.globalDomain`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "globalDomain"))]
-    pub fn global_domain(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `Foundation.UserDefaults.argumentDomain`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "argumentDomain"))]
-    pub fn argument_domain(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `Foundation.UserDefaults.registrationDomain`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "registrationDomain"))]
-    pub fn registration_domain(platform: Platform) -> String {
-        platform.never()
     }
 }
 
-/// `Foundation.UUID`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.UUID"))]
-pub struct Uuid {
-    absent: Absent,
+/// `Foundation.URLCredential`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.URLCredential"))]
+pub struct UrlCredential {
+    pub(crate) absent: Absent,
 }
 
-impl Clone for Uuid {
+impl Clone for UrlCredential {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl Uuid {
-    /// `Foundation.UUID.init()`.
+impl UrlCredential {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.URLCredential`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UrlCredential> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UrlCredential) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UrlCredential {
+    /// `Foundation.URLCredential.persistence`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "persistence"))]
+    pub fn persistence(&self) -> UrlCredentialPersistence {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLCredential.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UrlCredential> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.URLCredential.init(user:password:persistence:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(user:password:persistence:)")
+    )]
+    pub fn with_user_password_persistence(
+        platform: Platform,
+        user: &str,
+        password: &str,
+        persistence: UrlCredentialPersistence,
+    ) -> UrlCredential {
+        let _ = (user, password, persistence);
+        platform.never()
+    }
+
+    /// `Foundation.URLCredential.user`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "user"))]
+    pub fn user(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLCredential.password`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "password"))]
+    pub fn password(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLCredential.hasPassword`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasPassword"))]
+    pub fn has_password(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLCredential.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> Uuid {
+    pub fn new(platform: Platform) -> UrlCredential {
         platform.never()
     }
+}
 
-    /// `Foundation.UUID.init(uuidString:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(uuidString:)"))]
-    pub fn with_uuid_string(platform: Platform, string: &str) -> Option<Uuid> {
-        let _ = string;
-        platform.never()
-    }
+/// `Foundation.URLCredential.Persistence`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.URLCredential.Persistence")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UrlCredentialPersistence(pub usize);
 
-    /// `Foundation.UUID.uuidString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uuidString"))]
-    pub fn uuid_string(&self) -> String {
-        match self.absent {}
-    }
+impl UrlCredentialPersistence {
+    /// `Foundation.URLCredential.Persistence.none`.
+    pub const NONE: UrlCredentialPersistence = UrlCredentialPersistence(0);
 
-    /// `Foundation.UUID.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
+    /// `Foundation.URLCredential.Persistence.forSession`.
+    pub const FOR_SESSION: UrlCredentialPersistence = UrlCredentialPersistence(1);
 
-    /// `Foundation.UUID.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
+    /// `Foundation.URLCredential.Persistence.permanent`.
+    pub const PERMANENT: UrlCredentialPersistence = UrlCredentialPersistence(2);
 
-    /// `Foundation.UUID.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
+    /// `Foundation.URLCredential.Persistence.synchronizable`.
+    pub const SYNCHRONIZABLE: UrlCredentialPersistence = UrlCredentialPersistence(3);
 }

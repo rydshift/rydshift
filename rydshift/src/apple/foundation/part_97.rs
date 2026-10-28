@@ -3,213 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl MassFormatter {
-    /// `Foundation.MassFormatter.numberFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberFormatter"))]
-    pub fn number_formatter(&self) -> Option<NumberFormatter> {
-        match self.absent {}
+impl LocaleRegion {
+    /// `Foundation.Locale.Region.turksCaicosIslands`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "turksCaicosIslands"))]
+    pub fn turks_caicos_islands(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// Sets `Foundation.MassFormatter.numberFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberFormatter", set))]
-    pub fn set_number_formatter(&self, value: Option<&NumberFormatter>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.Locale.Region.tuvalu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tuvalu"))]
+    pub fn tuvalu(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.MassFormatter.unitStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitStyle"))]
-    pub fn unit_style(&self) -> FormatterUnitStyle {
-        match self.absent {}
+    /// `Foundation.Locale.Region.uganda`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uganda"))]
+    pub fn uganda(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// Sets `Foundation.MassFormatter.unitStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitStyle", set))]
-    pub fn set_unit_style(&self, value: FormatterUnitStyle) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.Locale.Region.ukraine`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ukraine"))]
+    pub fn ukraine(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.MassFormatter.isForPersonMassUse`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isForPersonMassUse"))]
-    pub fn is_for_person_mass_use(&self) -> bool {
-        match self.absent {}
+    /// `Foundation.Locale.Region.unitedArabEmirates`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unitedArabEmirates"))]
+    pub fn united_arab_emirates(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// Sets `Foundation.MassFormatter.isForPersonMassUse`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isForPersonMassUse", set))]
-    pub fn set_is_for_person_mass_use(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.Locale.Region.unitedKingdom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unitedKingdom"))]
+    pub fn united_kingdom(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.MassFormatter.string(fromValue:unit:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(fromValue:unit:)"))]
-    pub fn string_from_value_unit(&self, value: f64, unit: MassFormatterUnit) -> String {
-        let _ = (value, unit);
-        match self.absent {}
+    /// `Foundation.Locale.Region.unitedStates`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unitedStates"))]
+    pub fn united_states(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.MassFormatter.string(fromKilograms:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(fromKilograms:)"))]
-    pub fn string_from_kilograms(&self, number_in_kilograms: f64) -> String {
-        let _ = number_in_kilograms;
-        match self.absent {}
+    /// `Foundation.Locale.Region.unitedStatesOutlyingIslands`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "unitedStatesOutlyingIslands")
+    )]
+    pub fn united_states_outlying_islands(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.MassFormatter.unitString(fromValue:unit:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unitString(fromValue:unit:)"))]
-    pub fn unit_string(&self, value: f64, unit: MassFormatterUnit) -> String {
-        let _ = (value, unit);
-        match self.absent {}
+    /// `Foundation.Locale.Region.unitedStatesVirginIslands`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "unitedStatesVirginIslands")
+    )]
+    pub fn united_states_virgin_islands(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.MassFormatter.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<MassFormatter> {
-        let _ = coder;
+    /// `Foundation.Locale.Region.uruguay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uruguay"))]
+    pub fn uruguay(platform: Platform) -> LocaleRegion {
         platform.never()
     }
 }
 
-impl MassFormatter {
-    /// `Foundation.MassFormatter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> MassFormatter {
+impl LocaleRegion {
+    /// `Foundation.Locale.Region.uzbekistan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uzbekistan"))]
+    pub fn uzbekistan(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.vanuatu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "vanuatu"))]
+    pub fn vanuatu(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.vaticanCity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "vaticanCity"))]
+    pub fn vatican_city(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.venezuela`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "venezuela"))]
+    pub fn venezuela(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.vietnam`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "vietnam"))]
+    pub fn vietnam(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.wallisFutuna`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "wallisFutuna"))]
+    pub fn wallis_futuna(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.westernSahara`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "westernSahara"))]
+    pub fn western_sahara(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.yemen`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "yemen"))]
+    pub fn yemen(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.zambia`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zambia"))]
+    pub fn zambia(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.zimbabwe`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zimbabwe"))]
+    pub fn zimbabwe(platform: Platform) -> LocaleRegion {
         platform.never()
     }
 }
 
-/// `Foundation.MassFormatter.Unit`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "Foundation.MassFormatter.Unit"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct MassFormatterUnit(pub isize);
+impl LocaleRegion {
+    /// `Foundation.Locale.Region.world`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "world"))]
+    pub fn world(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
 
-impl MassFormatterUnit {
-    /// `Foundation.MassFormatter.Unit.gram`.
-    pub const GRAM: MassFormatterUnit = MassFormatterUnit(11);
+    /// `Foundation.Locale.Region.latinAmerica`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinAmerica"))]
+    pub fn latin_america(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
 
-    /// `Foundation.MassFormatter.Unit.kilogram`.
-    pub const KILOGRAM: MassFormatterUnit = MassFormatterUnit(14);
+    /// `Foundation.Locale.Region.isISORegion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isISORegion"))]
+    pub fn is_iso_region(&self) -> bool {
+        match self.absent {}
+    }
 
-    /// `Foundation.MassFormatter.Unit.ounce`.
-    pub const OUNCE: MassFormatterUnit = MassFormatterUnit(1537);
+    /// `Foundation.Locale.Region.subRegions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subRegions"))]
+    pub fn sub_regions(&self) -> Vec<LocaleRegion> {
+        match self.absent {}
+    }
 
-    /// `Foundation.MassFormatter.Unit.pound`.
-    pub const POUND: MassFormatterUnit = MassFormatterUnit(1538);
+    /// `Foundation.Locale.Region.containingRegion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "containingRegion"))]
+    pub fn containing_region(&self) -> Option<LocaleRegion> {
+        match self.absent {}
+    }
 
-    /// `Foundation.MassFormatter.Unit.stone`.
-    pub const STONE: MassFormatterUnit = MassFormatterUnit(1539);
+    /// `Foundation.Locale.Region.continent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "continent"))]
+    pub fn continent(&self) -> Option<LocaleRegion> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Region.isoRegions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isoRegions"))]
+    pub fn iso_regions(platform: Platform) -> Vec<LocaleRegion> {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.subcontinent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "subcontinent",
+            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn subcontinent(&self, since: Since26_0) -> Option<LocaleRegion> {
+        let _ = since;
+        match self.absent {}
+    }
 }
 
-/// `Foundation.MeasurementFormatter`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.MeasurementFormatter")
-)]
-pub struct MeasurementFormatter {
-    absent: Absent,
+/// `Foundation.Locale.Script`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.Locale.Script"))]
+pub struct LocaleScript {
+    pub(crate) absent: Absent,
 }
 
-impl Clone for MeasurementFormatter {
+impl Clone for LocaleScript {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
-    }
-}
-
-impl MeasurementFormatter {
-    /// The value as a `Foundation.Formatter`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_formatter(&self) -> Formatter {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.MeasurementFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<MeasurementFormatter> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &MeasurementFormatter) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl MeasurementFormatter {
-    /// `Foundation.MeasurementFormatter.unitOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitOptions"))]
-    pub fn unit_options(&self) -> MeasurementFormatterUnitOptions {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.MeasurementFormatter.unitOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitOptions", set))]
-    pub fn set_unit_options(&self, value: MeasurementFormatterUnitOptions) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.MeasurementFormatter.unitStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitStyle"))]
-    pub fn unit_style(&self) -> FormatterUnitStyle {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.MeasurementFormatter.unitStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitStyle", set))]
-    pub fn set_unit_style(&self, value: FormatterUnitStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.MeasurementFormatter.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Option<Locale> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.MeasurementFormatter.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&self, value: Option<&Locale>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.MeasurementFormatter.numberFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberFormatter"))]
-    pub fn number_formatter(&self) -> Option<NumberFormatter> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.MeasurementFormatter.numberFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberFormatter", set))]
-    pub fn set_number_formatter(&self, value: Option<&NumberFormatter>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.MeasurementFormatter.string(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:)"))]
-    pub fn string(&self, unit: &Unit) -> String {
-        let _ = unit;
-        match self.absent {}
-    }
-
-    /// `Foundation.MeasurementFormatter.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<MeasurementFormatter> {
-        let _ = coder;
-        platform.never()
     }
 }

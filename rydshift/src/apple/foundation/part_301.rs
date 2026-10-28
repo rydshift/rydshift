@@ -3,234 +3,204 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Xmldtd {
-    /// `Foundation.XMLDTD.replaceChild(at:with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "replaceChild(at:with:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn replace_child(&self, index: isize, node: &XmlNode) {
-        let _ = (index, node);
+impl UrlRequest {
+    /// Sets `Foundation.URLRequest.assumesHTTP3Capable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "assumesHTTP3Capable", set))]
+    pub fn set_assumes_http3_capable(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.XMLDTD.entityDeclaration(forName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "entityDeclaration(forName:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn entity_declaration(&self, name: &str) -> Option<XmldtdNode> {
-        let _ = name;
+    /// `Foundation.URLRequest.attribution`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attribution"))]
+    pub fn attribution(&self) -> NsurlRequestAttribution {
         match self.absent {}
     }
 
-    /// `Foundation.XMLDTD.notationDeclaration(forName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "notationDeclaration(forName:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn notation_declaration(&self, name: &str) -> Option<XmldtdNode> {
-        let _ = name;
+    /// Sets `Foundation.URLRequest.attribution`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attribution", set))]
+    pub fn set_attribution(&mut self, value: NsurlRequestAttribution) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.XMLDTD.elementDeclaration(forName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "elementDeclaration(forName:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn element_declaration(&self, name: &str) -> Option<XmldtdNode> {
-        let _ = name;
+    /// `Foundation.URLRequest.requiresDNSSECValidation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresDNSSECValidation"))]
+    pub fn requires_dnssec_validation(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.XMLDTD.attributeDeclaration(forName:elementName:)`.
+    /// Sets `Foundation.URLRequest.requiresDNSSECValidation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "attributeDeclaration(forName:elementName:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(property = "requiresDNSSECValidation", set)
     )]
-    pub fn attribute_declaration(&self, name: &str, element_name: &str) -> Option<XmldtdNode> {
-        let _ = (name, element_name);
+    pub fn set_requires_dnssec_validation(&mut self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.XMLDTD.predefinedEntityDeclaration(forName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "predefinedEntityDeclaration(forName:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn predefined_entity_declaration(platform: Platform, name: &str) -> Option<XmldtdNode> {
-        let _ = name;
-        platform.never()
+    /// `Foundation.URLRequest.allowsPersistentDNS`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsPersistentDNS"))]
+    pub fn allows_persistent_dns(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLRequest.allowsPersistentDNS`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsPersistentDNS", set))]
+    pub fn set_allows_persistent_dns(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.httpMethod`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpMethod"))]
+    pub fn http_method(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLRequest.httpMethod`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpMethod", set))]
+    pub fn set_http_method(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.value(forHTTPHeaderField:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "value(forHTTPHeaderField:)"))]
+    pub fn value(&self, field: &str) -> Option<String> {
+        let _ = field;
+        match self.absent {}
     }
 }
 
-/// `Foundation.XMLDTDNode`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        class = "Foundation.XMLDTDNode",
-        available = "macOS 15.0, macCatalyst 18.0"
-    )
-)]
-pub struct XmldtdNode {
-    absent: Absent,
+impl UrlRequest {
+    /// `Foundation.URLRequest.setValue(_:forHTTPHeaderField:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setValue(_:forHTTPHeaderField:)")
+    )]
+    pub fn set_value(&mut self, value: Option<&str>, field: &str) {
+        let _ = (value, field);
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.addValue(_:forHTTPHeaderField:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addValue(_:forHTTPHeaderField:)")
+    )]
+    pub fn add_value(&mut self, value: &str, field: &str) {
+        let _ = (value, field);
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.httpBody`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBody"))]
+    pub fn http_body(&self) -> Option<Vec<u8>> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLRequest.httpBody`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBody", set))]
+    pub fn set_http_body(&mut self, value: Option<&[u8]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.httpBodyStream`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBodyStream"))]
+    pub fn http_body_stream(&self) -> Option<InputStream> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLRequest.httpBodyStream`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBodyStream", set))]
+    pub fn set_http_body_stream(&mut self, value: Option<&InputStream>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.httpShouldHandleCookies`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpShouldHandleCookies"))]
+    pub fn http_should_handle_cookies(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLRequest.httpShouldHandleCookies`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "httpShouldHandleCookies", set)
+    )]
+    pub fn set_http_should_handle_cookies(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.cookiePartitionIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "cookiePartitionIdentifier",
+            available = "macOS 15.2, iOS 18.2, macCatalyst 18.2"
+        )
+    )]
+    pub fn cookie_partition_identifier(
+        &self,
+        since: SinceMacos15_2Ios18_2Catalyst18_2,
+    ) -> Option<String> {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLRequest.cookiePartitionIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "cookiePartitionIdentifier",
+            set,
+            available = "macOS 15.2, iOS 18.2, macCatalyst 18.2"
+        )
+    )]
+    pub fn set_cookie_partition_identifier(
+        &mut self,
+        since: SinceMacos15_2Ios18_2Catalyst18_2,
+        value: Option<&str>,
+    ) {
+        let _ = (since, value);
+        match self.absent {}
+    }
 }
 
-impl Clone for XmldtdNode {
+impl UrlRequest {
+    /// `Foundation.URLRequest.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.URLResource`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.URLResource"))]
+pub struct UrlResource {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlResource {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl XmldtdNode {
-    /// The value as a `Foundation.XMLNode`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_xml_node(&self) -> XmlNode {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.XMLDTDNode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<XmldtdNode> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &XmldtdNode) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl XmldtdNode {
-    /// `Foundation.XMLDTDNode.init(xmlString:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(xmlString:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_xml_string(platform: Platform, string: &str) -> Option<XmldtdNode> {
-        let _ = string;
-        platform.never()
-    }
-
-    /// `Foundation.XMLDTDNode.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> XmldtdNode {
-        platform.never()
-    }
-
-    /// `Foundation.XMLDTDNode.isExternal`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isExternal", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn is_external(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.XMLDTDNode.publicID`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "publicID", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn public_id(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.XMLDTDNode.publicID`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "publicID",
-            set,
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn set_public_id(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.XMLDTDNode.systemID`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "systemID", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn system_id(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.XMLDTDNode.systemID`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "systemID",
-            set,
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn set_system_id(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.XMLDTDNode.notationName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "notationName",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn notation_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.XMLDTDNode.notationName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "notationName",
-            set,
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn set_notation_name(&self, value: Option<&str>) {
-        let _ = value;
         match self.absent {}
     }
 }

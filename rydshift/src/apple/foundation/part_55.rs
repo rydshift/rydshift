@@ -116,7 +116,7 @@ impl Decimal {
     rydshift_tool::apple(structure = "Foundation.Decimal.FormatStyle")
 )]
 pub struct DecimalFormatStyle {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DecimalFormatStyle {

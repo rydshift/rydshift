@@ -209,7 +209,7 @@ impl CgColorBufferFormat {
     rydshift_tool::apple(class = "CoreGraphics.CGColorConversionInfo")
 )]
 pub struct CgColorConversionInfo {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgColorConversionInfo {

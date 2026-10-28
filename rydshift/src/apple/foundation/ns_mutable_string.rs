@@ -6,7 +6,7 @@
 /// `Foundation.NSMutableString`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSMutableString"))]
 pub struct NsMutableString {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for NsMutableString {
@@ -130,7 +130,7 @@ impl NsMutableString {
     rydshift_tool::apple(class = "Foundation.NSMutableURLRequest")
 )]
 pub struct NsMutableUrlRequest {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for NsMutableUrlRequest {

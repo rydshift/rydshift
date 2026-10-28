@@ -9,7 +9,7 @@
     rydshift_tool::apple(class = "Foundation.URLCredentialStorage")
 )]
 pub struct UrlCredentialStorage {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for UrlCredentialStorage {
@@ -134,7 +134,7 @@ pub enum UrlDirectoryHint {
 /// `Foundation.URLError`.
 #[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.URLError"))]
 pub struct UrlError {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for UrlError {

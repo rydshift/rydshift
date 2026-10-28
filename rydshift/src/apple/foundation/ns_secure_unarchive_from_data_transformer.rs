@@ -9,7 +9,7 @@
     rydshift_tool::apple(class = "Foundation.NSSecureUnarchiveFromDataTransformer")
 )]
 pub struct NsSecureUnarchiveFromDataTransformer {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for NsSecureUnarchiveFromDataTransformer {
@@ -58,7 +58,7 @@ impl NsSecureUnarchiveFromDataTransformer {
 /// `Foundation.NSSet`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSSet"))]
 pub struct NsSet {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for NsSet {
@@ -145,6 +145,13 @@ impl NsSet {
         platform.never()
     }
 
+    /// `Foundation.NSSet.contains(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
+    pub fn contains(&self, an_object: &NsObject) -> bool {
+        let _ = an_object;
+        match self.absent {}
+    }
+
     /// `Foundation.NSSet.description`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
     pub fn description(&self) -> String {
@@ -152,49 +159,32 @@ impl NsSet {
     }
 }
 
-/// `Foundation.NSSetCommand`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        class = "Foundation.NSSetCommand",
-        available = "macOS 15.0, macCatalyst 18.0"
-    )
-)]
-pub struct NsSetCommand {
-    absent: Absent,
-}
-
-impl Clone for NsSetCommand {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsSetCommand {
-    /// The value as a `Foundation.NSScriptCommand`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_script_command(&self) -> NsScriptCommand {
+impl NsSet {
+    /// `Foundation.NSSet.description(withLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "description(withLocale:)"))]
+    pub fn description_with_locale(&self, locale: Option<&NsObject>) -> String {
+        let _ = locale;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.NSSetCommand`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsSetCommand> {
+    /// `Foundation.NSSet.init(object:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(object:)"))]
+    pub fn with_object(platform: Platform, object: &NsObject) -> NsSet {
         let _ = object;
-        None
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsSetCommand) -> bool {
-        let _ = other;
+    /// `Foundation.NSSet.init(array:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(array:)"))]
+    pub fn with_array(platform: Platform, array: &[&NsObject]) -> NsSet {
+        let _ = array;
+        platform.never()
+    }
+
+    /// `Foundation.NSSet.setValue(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setValue(_:forKey:)"))]
+    pub fn set_value(&self, value: Option<&NsObject>, key: &str) {
+        let _ = (value, key);
         match self.absent {}
     }
 }

@@ -3,220 +3,185 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl OperationQueue {
-    /// `Foundation.OperationQueue.now`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "now"))]
-    pub fn now(&self) -> OperationQueueSchedulerTimeType {
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.minimumTolerance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumTolerance"))]
-    pub fn minimum_tolerance(&self) -> OperationQueueSchedulerTimeTypeStride {
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.progress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progress"))]
-    pub fn progress(&self) -> Progress {
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.addOperation(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addOperation(_:)"))]
-    pub fn add_operation_operation(&self, op: &Operation) {
-        let _ = op;
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.addOperations(_:waitUntilFinished:)`.
+impl NsWhoseSpecifier {
+    /// `Foundation.NSWhoseSpecifier.init(coder:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "addOperations(_:waitUntilFinished:)")
+        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn add_operations(&self, ops: &[&Operation], wait: bool) {
-        let _ = (ops, wait);
+    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsWhoseSpecifier> {
+        let _ = in_coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSWhoseSpecifier.init(containerClassDescription:containerSpecifier:key:test:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(containerClassDescription:containerSpecifier:key:test:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn with_container_class_description_container_specifier_key_test(
+        platform: Platform,
+        class_desc: &NsScriptClassDescription,
+        container: Option<&NsScriptObjectSpecifier>,
+        property: &str,
+        test: &NsScriptWhoseTest,
+    ) -> NsWhoseSpecifier {
+        let _ = (class_desc, container, property, test);
+        platform.never()
+    }
+
+    /// `Foundation.NSWhoseSpecifier.test`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "test", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn test(&self) -> NsScriptWhoseTest {
         match self.absent {}
     }
 
-    /// `Foundation.OperationQueue.addOperation(_:)`.
+    /// Sets `Foundation.NSWhoseSpecifier.test`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "addOperation(_:)", callback = "hopped")
+        rydshift_tool::apple(property = "test", set, available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn add_operation_box_dyn_fn_mut(&self, block: Box<dyn FnMut()>) {
-        let _ = block;
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.addBarrierBlock(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addBarrierBlock(_:)", callback = "hopped")
-    )]
-    pub fn add_barrier_block(&self, barrier: Box<dyn FnMut()>) {
-        let _ = barrier;
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.maxConcurrentOperationCount`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "maxConcurrentOperationCount")
-    )]
-    pub fn max_concurrent_operation_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.OperationQueue.maxConcurrentOperationCount`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "maxConcurrentOperationCount", set)
-    )]
-    pub fn set_max_concurrent_operation_count(&self, value: isize) {
+    pub fn set_test(&self, value: &NsScriptWhoseTest) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.OperationQueue.isSuspended`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSuspended"))]
-    pub fn is_suspended(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl OperationQueue {
-    /// Sets `Foundation.OperationQueue.isSuspended`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSuspended", set))]
-    pub fn set_is_suspended(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.OperationQueue.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
-    pub fn set_name(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.qualityOfService`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "qualityOfService"))]
-    pub fn quality_of_service(&self) -> QualityOfService {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.OperationQueue.qualityOfService`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "qualityOfService", set))]
-    pub fn set_quality_of_service(&self, value: QualityOfService) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.cancelAllOperations()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancelAllOperations()"))]
-    pub fn cancel_all_operations(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.waitUntilAllOperationsAreFinished()`.
+    /// `Foundation.NSWhoseSpecifier.startSubelementIndex`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "waitUntilAllOperationsAreFinished()")
+        rydshift_tool::apple(
+            property = "startSubelementIndex",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
     )]
-    pub fn wait_until_all_operations_are_finished(&self) {
+    pub fn start_subelement_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.OperationQueue.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> Option<OperationQueue> {
-        platform.never()
-    }
-
-    /// `Foundation.OperationQueue.main`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "main"))]
-    pub fn main(platform: Platform) -> OperationQueue {
-        platform.never()
-    }
-
-    /// `Foundation.OperationQueue.defaultMaxConcurrentOperationCount`.
+    /// Sets `Foundation.NSWhoseSpecifier.startSubelementIndex`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "defaultMaxConcurrentOperationCount")
+        rydshift_tool::apple(
+            property = "startSubelementIndex",
+            set,
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
     )]
-    pub fn default_max_concurrent_operation_count(platform: Platform) -> isize {
+    pub fn set_start_subelement_index(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSWhoseSpecifier.endSubelementIndex`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "endSubelementIndex",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn end_subelement_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSWhoseSpecifier.endSubelementIndex`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "endSubelementIndex",
+            set,
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_end_subelement_index(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSWhoseSpecifier.init(containerSpecifier:key:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(containerSpecifier:key:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn with_container_specifier_key(
+        platform: Platform,
+        container: &NsScriptObjectSpecifier,
+        property: &str,
+    ) -> NsWhoseSpecifier {
+        let _ = (container, property);
+        platform.never()
+    }
+
+    /// `Foundation.NSWhoseSpecifier.init(containerClassDescription:containerSpecifier:key:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(containerClassDescription:containerSpecifier:key:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn with_container_class_description_container_specifier_key(
+        platform: Platform,
+        class_desc: &NsScriptClassDescription,
+        container: Option<&NsScriptObjectSpecifier>,
+        property: &str,
+    ) -> NsWhoseSpecifier {
+        let _ = (class_desc, container, property);
         platform.never()
     }
 }
 
-impl OperationQueue {
-    /// `Foundation.OperationQueue.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> OperationQueue {
+impl NsWhoseSpecifier {
+    /// `Foundation.NSWhoseSpecifier.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn new(platform: Platform) -> NsWhoseSpecifier {
         platform.never()
     }
 }
 
-/// `Foundation.Operation.QueuePriority`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.Operation.QueuePriority")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct OperationQueuePriority(pub isize);
-
-impl OperationQueuePriority {
-    /// `Foundation.Operation.QueuePriority.veryLow`.
-    pub const VERY_LOW: OperationQueuePriority = OperationQueuePriority(-8);
-
-    /// `Foundation.Operation.QueuePriority.low`.
-    pub const LOW: OperationQueuePriority = OperationQueuePriority(-4);
-
-    /// `Foundation.Operation.QueuePriority.normal`.
-    pub const NORMAL: OperationQueuePriority = OperationQueuePriority(0);
-
-    /// `Foundation.Operation.QueuePriority.high`.
-    pub const HIGH: OperationQueuePriority = OperationQueuePriority(4);
-
-    /// `Foundation.Operation.QueuePriority.veryHigh`.
-    pub const VERY_HIGH: OperationQueuePriority = OperationQueuePriority(8);
+/// `Foundation.NSURL`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSURL"))]
+pub struct Nsurl {
+    pub(crate) absent: Absent,
 }
 
-/// `Foundation.OperationQueue.SchedulerOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.OperationQueue.SchedulerOptions")
-)]
-pub struct OperationQueueSchedulerOptions {
-    absent: Absent,
-}
-
-impl Clone for OperationQueueSchedulerOptions {
+impl Clone for Nsurl {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-/// `Foundation.OperationQueue.SchedulerTimeType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.OperationQueue.SchedulerTimeType")
-)]
-pub struct OperationQueueSchedulerTimeType {
-    absent: Absent,
-}
+impl Nsurl {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
 
-impl Clone for OperationQueueSchedulerTimeType {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// The value, where `object` is a `Foundation.NSURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<Nsurl> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &Nsurl) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

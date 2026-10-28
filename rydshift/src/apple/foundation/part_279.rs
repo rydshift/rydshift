@@ -3,210 +3,219 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.volumeSupportsPersistentIDs`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "volumeSupportsPersistentIDs")
-    )]
-    pub fn volume_supports_persistent_i_ds(&self) -> Option<bool> {
-        match self.absent {}
+impl UnitLength {
+    /// `Foundation.UnitLength.megameters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "megameters"))]
+    pub fn megameters(platform: Platform) -> UnitLength {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsSymbolicLinks`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "volumeSupportsSymbolicLinks")
-    )]
-    pub fn volume_supports_symbolic_links(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.UnitLength.kilometers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kilometers"))]
+    pub fn kilometers(platform: Platform) -> UnitLength {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsHardLinks`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSupportsHardLinks"))]
-    pub fn volume_supports_hard_links(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.UnitLength.hectometers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hectometers"))]
+    pub fn hectometers(platform: Platform) -> UnitLength {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsJournaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSupportsJournaling"))]
-    pub fn volume_supports_journaling(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.UnitLength.decameters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "decameters"))]
+    pub fn decameters(platform: Platform) -> UnitLength {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeIsJournaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsJournaling"))]
-    pub fn volume_is_journaling(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.UnitLength.meters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "meters"))]
+    pub fn meters(platform: Platform) -> UnitLength {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsSparseFiles`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSupportsSparseFiles"))]
-    pub fn volume_supports_sparse_files(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.UnitLength.decimeters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "decimeters"))]
+    pub fn decimeters(platform: Platform) -> UnitLength {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsZeroRuns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSupportsZeroRuns"))]
-    pub fn volume_supports_zero_runs(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.UnitLength.centimeters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "centimeters"))]
+    pub fn centimeters(platform: Platform) -> UnitLength {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsCaseSensitiveNames`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "volumeSupportsCaseSensitiveNames")
-    )]
-    pub fn volume_supports_case_sensitive_names(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.UnitLength.millimeters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "millimeters"))]
+    pub fn millimeters(platform: Platform) -> UnitLength {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsCasePreservedNames`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "volumeSupportsCasePreservedNames")
-    )]
-    pub fn volume_supports_case_preserved_names(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.UnitLength.micrometers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "micrometers"))]
+    pub fn micrometers(platform: Platform) -> UnitLength {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsRootDirectoryDates`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "volumeSupportsRootDirectoryDates")
-    )]
-    pub fn volume_supports_root_directory_dates(&self) -> Option<bool> {
+    /// `Foundation.UnitLength.nanometers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nanometers"))]
+    pub fn nanometers(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+}
+
+impl UnitLength {
+    /// `Foundation.UnitLength.picometers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "picometers"))]
+    pub fn picometers(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.inches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inches"))]
+    pub fn inches(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.feet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "feet"))]
+    pub fn feet(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.yards`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "yards"))]
+    pub fn yards(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.miles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "miles"))]
+    pub fn miles(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.scandinavianMiles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "scandinavianMiles"))]
+    pub fn scandinavian_miles(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.lightyears`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lightyears"))]
+    pub fn lightyears(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.nauticalMiles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nauticalMiles"))]
+    pub fn nautical_miles(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.fathoms`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fathoms"))]
+    pub fn fathoms(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.furlongs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "furlongs"))]
+    pub fn furlongs(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+}
+
+impl UnitLength {
+    /// `Foundation.UnitLength.astronomicalUnits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "astronomicalUnits"))]
+    pub fn astronomical_units(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.parsecs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "parsecs"))]
+    pub fn parsecs(platform: Platform) -> UnitLength {
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.init(forLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
+    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitLength {
+        let _ = for_locale;
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.init(symbol:converter:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
+    pub fn with_symbol_converter(
+        platform: Platform,
+        symbol: &str,
+        converter: &UnitConverter,
+    ) -> UnitLength {
+        let _ = (symbol, converter);
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.init(symbol:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitLength {
+        let _ = symbol;
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitLength> {
+        let _ = coder;
+        platform.never()
+    }
+}
+
+/// `Foundation.UnitMass`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitMass"))]
+pub struct UnitMass {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UnitMass {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.volumeSupportsVolumeSizes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSupportsVolumeSizes"))]
-    pub fn volume_supports_volume_sizes(&self) -> Option<bool> {
+impl UnitMass {
+    /// The value as a `Foundation.Dimension`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_dimension(&self) -> Dimension {
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsRenaming`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSupportsRenaming"))]
-    pub fn volume_supports_renaming(&self) -> Option<bool> {
+    /// The value as a `Foundation.Unit`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_unit(&self) -> Unit {
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsAdvisoryFileLocking`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "volumeSupportsAdvisoryFileLocking")
-    )]
-    pub fn volume_supports_advisory_file_locking(&self) -> Option<bool> {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsExtendedSecurity`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "volumeSupportsExtendedSecurity")
-    )]
-    pub fn volume_supports_extended_security(&self) -> Option<bool> {
-        match self.absent {}
+    /// The value, where `object` is a `Foundation.UnitMass`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UnitMass> {
+        let _ = object;
+        None
     }
 
-    /// `Foundation.URLResourceValues.volumeIsBrowsable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsBrowsable"))]
-    pub fn volume_is_browsable(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeMaximumFileSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeMaximumFileSize"))]
-    pub fn volume_maximum_file_size(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeIsEjectable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsEjectable"))]
-    pub fn volume_is_ejectable(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeIsRemovable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsRemovable"))]
-    pub fn volume_is_removable(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeIsInternal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsInternal"))]
-    pub fn volume_is_internal(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeIsAutomounted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsAutomounted"))]
-    pub fn volume_is_automounted(&self) -> Option<bool> {
-        match self.absent {}
-    }
-}
-
-impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.volumeIsLocal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsLocal"))]
-    pub fn volume_is_local(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeIsReadOnly`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsReadOnly"))]
-    pub fn volume_is_read_only(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeCreationDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeCreationDate"))]
-    pub fn volume_creation_date(&self) -> Option<Date> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeURLForRemounting`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeURLForRemounting"))]
-    pub fn volume_url_for_remounting(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeUUIDString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeUUIDString"))]
-    pub fn volume_uuid_string(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeName"))]
-    pub fn volume_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLResourceValues.volumeName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeName", set))]
-    pub fn set_volume_name(&mut self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeLocalizedName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeLocalizedName"))]
-    pub fn volume_localized_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeIsEncrypted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsEncrypted"))]
-    pub fn volume_is_encrypted(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeIsRootFileSystem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsRootFileSystem"))]
-    pub fn volume_is_root_file_system(&self) -> Option<bool> {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UnitMass) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

@@ -169,7 +169,7 @@ impl CgpdfTagType {
     )
 )]
 pub struct CgpsConverter {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgpsConverter {

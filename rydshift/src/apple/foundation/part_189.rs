@@ -3,184 +3,222 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsString {
-    /// `Foundation.NSString.hasPrefix(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hasPrefix(_:)"))]
-    pub fn has_prefix(&self, str: &str) -> bool {
-        let _ = str;
-        match self.absent {}
+impl NsPredicate {
+    /// `Foundation.NSPredicate.init(format:argumentArray:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(format:argumentArray:)"))]
+    pub fn with_format_argument_array(
+        platform: Platform,
+        predicate_format: &str,
+        arguments: Option<&[&NsObject]>,
+    ) -> NsPredicate {
+        let _ = (predicate_format, arguments);
+        platform.never()
     }
 
-    /// `Foundation.NSString.hasSuffix(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hasSuffix(_:)"))]
-    pub fn has_suffix(&self, str: &str) -> bool {
-        let _ = str;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.commonPrefix(with:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "commonPrefix(with:options:)"))]
-    pub fn common_prefix(&self, str: &str, mask: NsStringCompareOptions) -> String {
-        let _ = (str, mask);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.contains(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
-    pub fn contains(&self, str: &str) -> bool {
-        let _ = str;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.localizedCaseInsensitiveContains(_:)`.
+    /// `Foundation.NSPredicate.init(fromMetadataQueryString:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "localizedCaseInsensitiveContains(_:)")
+        rydshift_tool::apple(init = "init(fromMetadataQueryString:)", available = "macOS 15.0")
     )]
-    pub fn localized_case_insensitive_contains(&self, str: &str) -> bool {
-        let _ = str;
+    pub fn with_from_metadata_query_string(
+        platform: Platform,
+        query_string: &str,
+    ) -> Option<NsPredicate> {
+        let _ = query_string;
+        platform.never()
+    }
+
+    /// `Foundation.NSPredicate.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value(platform: Platform, value: bool) -> NsPredicate {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSPredicate.predicateFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "predicateFormat"))]
+    pub fn predicate_format(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.NSString.localizedStandardContains(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "localizedStandardContains(_:)")
-    )]
-    pub fn localized_standard_contains(&self, str: &str) -> bool {
-        let _ = str;
+    /// `Foundation.NSPredicate.evaluate(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "evaluate(with:)"))]
+    pub fn evaluate(&self, object: Option<&NsObject>) -> bool {
+        let _ = object;
         match self.absent {}
     }
 
-    /// `Foundation.NSString.localizedStandardRange(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "localizedStandardRange(of:)"))]
-    pub fn localized_standard_range(&self, str: &str) -> NsRange {
-        let _ = str;
+    /// `Foundation.NSPredicate.allowEvaluation()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "allowEvaluation()"))]
+    pub fn allow_evaluation(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.NSString.range(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(of:)"))]
-    pub fn range_of(&self, search_string: &str) -> NsRange {
-        let _ = search_string;
-        match self.absent {}
+    /// `Foundation.NSPredicate.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsPredicate> {
+        let _ = coder;
+        platform.never()
     }
 
-    /// `Foundation.NSString.range(of:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(of:options:)"))]
-    pub fn range_of_options(&self, search_string: &str, mask: NsStringCompareOptions) -> NsRange {
-        let _ = (search_string, mask);
-        match self.absent {}
+    /// `Foundation.NSPredicate.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsPredicate {
+        platform.never()
     }
+}
 
-    /// `Foundation.NSString.range(of:options:range:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(of:options:range:)"))]
-    pub fn range_of_options_range(
-        &self,
-        search_string: &str,
-        mask: NsStringCompareOptions,
-        range_of_receiver_to_search: NsRange,
-    ) -> NsRange {
-        let _ = (search_string, mask, range_of_receiver_to_search);
+/// `Foundation.NSPropertySpecifier`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "Foundation.NSPropertySpecifier",
+        available = "macOS 15.0, macCatalyst 18.0"
+    )
+)]
+pub struct NsPropertySpecifier {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsPropertySpecifier {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsString {
-    /// `Foundation.NSString.range(of:options:range:locale:)`.
+impl NsPropertySpecifier {
+    /// The value as a `Foundation.NSScriptObjectSpecifier`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_script_object_specifier(&self) -> NsScriptObjectSpecifier {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.NSPropertySpecifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsPropertySpecifier> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsPropertySpecifier) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsPropertySpecifier {
+    /// `Foundation.NSPropertySpecifier.init(containerSpecifier:key:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "range(of:options:range:locale:)")
+        rydshift_tool::apple(
+            init = "init(containerSpecifier:key:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
     )]
-    pub fn range_of_options_range_locale(
-        &self,
-        search_string: &str,
-        mask: NsStringCompareOptions,
-        range_of_receiver_to_search: NsRange,
-        locale: Option<&Locale>,
-    ) -> NsRange {
-        let _ = (search_string, mask, range_of_receiver_to_search, locale);
-        match self.absent {}
+    pub fn with_container_specifier_key(
+        platform: Platform,
+        container: &NsScriptObjectSpecifier,
+        property: &str,
+    ) -> NsPropertySpecifier {
+        let _ = (container, property);
+        platform.never()
     }
 
-    /// `Foundation.NSString.rangeOfCharacter(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rangeOfCharacter(from:)"))]
-    pub fn range_of_character_from(&self, search_set: &CharacterSet) -> NsRange {
-        let _ = search_set;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.rangeOfCharacter(from:options:)`.
+    /// `Foundation.NSPropertySpecifier.init(containerClassDescription:containerSpecifier:key:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "rangeOfCharacter(from:options:)")
+        rydshift_tool::apple(
+            init = "init(containerClassDescription:containerSpecifier:key:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
     )]
-    pub fn range_of_character_from_options(
-        &self,
-        search_set: &CharacterSet,
-        mask: NsStringCompareOptions,
-    ) -> NsRange {
-        let _ = (search_set, mask);
-        match self.absent {}
+    pub fn with_container_class_description_container_specifier_key(
+        platform: Platform,
+        class_desc: &NsScriptClassDescription,
+        container: Option<&NsScriptObjectSpecifier>,
+        property: &str,
+    ) -> NsPropertySpecifier {
+        let _ = (class_desc, container, property);
+        platform.never()
     }
 
-    /// `Foundation.NSString.rangeOfCharacter(from:options:range:)`.
+    /// `Foundation.NSPropertySpecifier.init(coder:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "rangeOfCharacter(from:options:range:)")
+        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn range_of_character_from_options_range(
-        &self,
-        search_set: &CharacterSet,
-        mask: NsStringCompareOptions,
-        range_of_receiver_to_search: NsRange,
-    ) -> NsRange {
-        let _ = (search_set, mask, range_of_receiver_to_search);
-        match self.absent {}
+    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsPropertySpecifier> {
+        let _ = in_coder;
+        platform.never()
     }
 
-    /// `Foundation.NSString.rangeOfComposedCharacterSequence(at:)`.
+    /// `Foundation.NSPropertySpecifier.init()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "rangeOfComposedCharacterSequence(at:)")
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn range_of_composed_character_sequence(&self, index: isize) -> NsRange {
-        let _ = index;
+    pub fn new(platform: Platform) -> NsPropertySpecifier {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSProtocolChecker`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "Foundation.NSProtocolChecker",
+        available = "macOS 15.0, macCatalyst 18.0"
+    )
+)]
+pub struct NsProtocolChecker {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsProtocolChecker {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsProtocolChecker {
+    /// The value as a `Foundation.NSProxy`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_proxy(&self) -> NsProxy {
         match self.absent {}
     }
 
-    /// `Foundation.NSString.rangeOfComposedCharacterSequences(for:)`.
+    /// The value, where `object` is a `Foundation.NSProtocolChecker`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsProxy) -> Option<NsProtocolChecker> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsProtocolChecker) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsProtocolChecker {
+    /// `Foundation.NSProtocolChecker.target`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "rangeOfComposedCharacterSequences(for:)")
+        rydshift_tool::apple(property = "target", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn range_of_composed_character_sequences(&self, range: NsRange) -> NsRange {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.appending(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "appending(_:)"))]
-    pub fn appending(&self, a_string: &str) -> String {
-        let _ = a_string;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.doubleValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue"))]
-    pub fn double_value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.floatValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue"))]
-    pub fn float_value(&self) -> f32 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.intValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue"))]
-    pub fn int_value(&self) -> i32 {
+    pub fn target(&self) -> Option<NsObject> {
         match self.absent {}
     }
 }

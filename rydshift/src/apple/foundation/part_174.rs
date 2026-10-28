@@ -3,199 +3,162 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsRangeSpecifier {
-    /// `Foundation.NSRangeSpecifier.init(coder:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsRangeSpecifier> {
-        let _ = in_coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSRangeSpecifier.init(containerClassDescription:containerSpecifier:key:start:end:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(containerClassDescription:containerSpecifier:key:start:end:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_container_class_description_container_specifier_key_start_end(
-        platform: Platform,
-        class_desc: &NsScriptClassDescription,
-        container: Option<&NsScriptObjectSpecifier>,
-        property: &str,
-        start_spec: Option<&NsScriptObjectSpecifier>,
-        end_spec: Option<&NsScriptObjectSpecifier>,
-    ) -> NsRangeSpecifier {
-        let _ = (class_desc, container, property, start_spec, end_spec);
-        platform.never()
-    }
-
-    /// `Foundation.NSRangeSpecifier.startSpecifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "startSpecifier",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn start_specifier(&self) -> Option<NsScriptObjectSpecifier> {
+impl NsMutableUrlRequest {
+    /// `Foundation.NSMutableURLRequest.url`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
+    pub fn url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSRangeSpecifier.startSpecifier`.
+    /// Sets `Foundation.NSMutableURLRequest.url`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url", set))]
+    pub fn set_url(&self, value: Option<&Url>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.cachePolicy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cachePolicy"))]
+    pub fn cache_policy(&self) -> NsurlRequestCachePolicy {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.cachePolicy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cachePolicy", set))]
+    pub fn set_cache_policy(&self, value: NsurlRequestCachePolicy) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.timeoutInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeoutInterval"))]
+    pub fn timeout_interval(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.timeoutInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeoutInterval", set))]
+    pub fn set_timeout_interval(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.mainDocumentURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mainDocumentURL"))]
+    pub fn main_document_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.mainDocumentURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mainDocumentURL", set))]
+    pub fn set_main_document_url(&self, value: Option<&Url>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.networkServiceType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "networkServiceType"))]
+    pub fn network_service_type(&self) -> NsurlRequestNetworkServiceType {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.networkServiceType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "networkServiceType", set))]
+    pub fn set_network_service_type(&self, value: NsurlRequestNetworkServiceType) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsMutableUrlRequest {
+    /// `Foundation.NSMutableURLRequest.allowsCellularAccess`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCellularAccess"))]
+    pub fn allows_cellular_access(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.allowsCellularAccess`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCellularAccess", set))]
+    pub fn set_allows_cellular_access(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.allowsExpensiveNetworkAccess`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsExpensiveNetworkAccess")
+    )]
+    pub fn allows_expensive_network_access(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.allowsExpensiveNetworkAccess`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsExpensiveNetworkAccess", set)
+    )]
+    pub fn set_allows_expensive_network_access(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.allowsConstrainedNetworkAccess`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsConstrainedNetworkAccess")
+    )]
+    pub fn allows_constrained_network_access(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.allowsConstrainedNetworkAccess`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsConstrainedNetworkAccess", set)
+    )]
+    pub fn set_allows_constrained_network_access(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.allowsUltraConstrainedNetworkAccess`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "startSpecifier",
+            property = "allowsUltraConstrainedNetworkAccess",
+            available = "macOS 26.1, iOS 26.1, macCatalyst 26.1"
+        )
+    )]
+    pub fn allows_ultra_constrained_network_access(&self, since: Since26_1) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.allowsUltraConstrainedNetworkAccess`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "allowsUltraConstrainedNetworkAccess",
             set,
-            available = "macOS 15.0, macCatalyst 18.0"
+            available = "macOS 26.1, iOS 26.1, macCatalyst 26.1"
         )
     )]
-    pub fn set_start_specifier(&self, value: Option<&NsScriptObjectSpecifier>) {
+    pub fn set_allows_ultra_constrained_network_access(&self, since: Since26_1, value: bool) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSMutableURLRequest.assumesHTTP3Capable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "assumesHTTP3Capable"))]
+    pub fn assumes_http3_capable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSMutableURLRequest.assumesHTTP3Capable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "assumesHTTP3Capable", set))]
+    pub fn set_assumes_http3_capable(&self, value: bool) {
         let _ = value;
         match self.absent {}
-    }
-
-    /// `Foundation.NSRangeSpecifier.endSpecifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "endSpecifier",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn end_specifier(&self) -> Option<NsScriptObjectSpecifier> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSRangeSpecifier.endSpecifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "endSpecifier",
-            set,
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn set_end_specifier(&self, value: Option<&NsScriptObjectSpecifier>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSRangeSpecifier.init(containerSpecifier:key:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(containerSpecifier:key:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_container_specifier_key(
-        platform: Platform,
-        container: &NsScriptObjectSpecifier,
-        property: &str,
-    ) -> NsRangeSpecifier {
-        let _ = (container, property);
-        platform.never()
-    }
-
-    /// `Foundation.NSRangeSpecifier.init(containerClassDescription:containerSpecifier:key:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(containerClassDescription:containerSpecifier:key:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_container_class_description_container_specifier_key(
-        platform: Platform,
-        class_desc: &NsScriptClassDescription,
-        container: Option<&NsScriptObjectSpecifier>,
-        property: &str,
-    ) -> NsRangeSpecifier {
-        let _ = (class_desc, container, property);
-        platform.never()
-    }
-
-    /// `Foundation.NSRangeSpecifier.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsRangeSpecifier {
-        platform.never()
-    }
-}
-
-/// `Foundation.NSRecursiveLock`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSRecursiveLock"))]
-pub struct NsRecursiveLock {
-    absent: Absent,
-}
-
-impl Clone for NsRecursiveLock {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsRecursiveLock {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.NSRecursiveLock`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsRecursiveLock> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsRecursiveLock) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsRecursiveLock {
-    /// `Foundation.NSRecursiveLock.try()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "try()"))]
-    pub fn try_(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSRecursiveLock.lock(before:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lock(before:)"))]
-    pub fn lock(&self, limit: &Date) -> bool {
-        let _ = limit;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSRecursiveLock.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSRecursiveLock.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
-    pub fn set_name(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSRecursiveLock.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsRecursiveLock {
-        platform.never()
     }
 }

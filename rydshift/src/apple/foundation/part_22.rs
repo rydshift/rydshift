@@ -177,7 +177,7 @@ impl CocoaError {
     rydshift_tool::apple(structure = "Foundation.CocoaError.Code")
 )]
 pub struct CocoaErrorCode {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CocoaErrorCode {

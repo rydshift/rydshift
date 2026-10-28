@@ -12,7 +12,7 @@
     )
 )]
 pub struct NsNameSpecifier {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for NsNameSpecifier {
@@ -147,7 +147,7 @@ impl NsNameSpecifier {
 /// `Foundation.NSNotification`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSNotification"))]
 pub struct NsNotification {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for NsNotification {
@@ -180,6 +180,12 @@ impl NsNotification {
 }
 
 impl NsNotification {
+    /// `Foundation.NSNotification.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> NsNotificationName {
+        match self.absent {}
+    }
+
     /// `Foundation.NSNotification.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
     pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsNotification> {
@@ -187,9 +193,36 @@ impl NsNotification {
         platform.never()
     }
 
+    /// `Foundation.NSNotification.init(name:object:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:object:)"))]
+    pub fn with_name_object(
+        platform: Platform,
+        a_name: &NsNotificationName,
+        an_object: Option<&NsObject>,
+    ) -> NsNotification {
+        let _ = (a_name, an_object);
+        platform.never()
+    }
+
     /// `Foundation.NSNotification.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(platform: Platform) -> NsNotification {
         platform.never()
+    }
+}
+
+/// `Foundation.NSNotification.Name`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.NSNotification.Name")
+)]
+pub struct NsNotificationName {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsNotificationName {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }

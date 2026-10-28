@@ -3,227 +3,185 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlSessionConfiguration {
-    /// `Foundation.URLSessionConfiguration.requiresDNSSECValidation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresDNSSECValidation"))]
-    pub fn requires_dnssec_validation(&self) -> bool {
-        match self.absent {}
+impl UnitVolume {
+    /// `Foundation.UnitVolume.cubicMillimeters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicMillimeters"))]
+    pub fn cubic_millimeters(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// Sets `Foundation.URLSessionConfiguration.requiresDNSSECValidation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "requiresDNSSECValidation", set)
-    )]
-    pub fn set_requires_dnssec_validation(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.UnitVolume.cubicInches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicInches"))]
+    pub fn cubic_inches(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// `Foundation.URLSessionConfiguration.waitsForConnectivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "waitsForConnectivity"))]
-    pub fn waits_for_connectivity(&self) -> bool {
-        match self.absent {}
+    /// `Foundation.UnitVolume.cubicFeet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicFeet"))]
+    pub fn cubic_feet(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// Sets `Foundation.URLSessionConfiguration.waitsForConnectivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "waitsForConnectivity", set))]
-    pub fn set_waits_for_connectivity(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.UnitVolume.cubicYards`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicYards"))]
+    pub fn cubic_yards(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// `Foundation.URLSessionConfiguration.isDiscretionary`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDiscretionary"))]
-    pub fn is_discretionary(&self) -> bool {
-        match self.absent {}
+    /// `Foundation.UnitVolume.cubicMiles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicMiles"))]
+    pub fn cubic_miles(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// Sets `Foundation.URLSessionConfiguration.isDiscretionary`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDiscretionary", set))]
-    pub fn set_is_discretionary(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.UnitVolume.acreFeet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "acreFeet"))]
+    pub fn acre_feet(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// `Foundation.URLSessionConfiguration.sharedContainerIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sharedContainerIdentifier"))]
-    pub fn shared_container_identifier(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.UnitVolume.bushels`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bushels"))]
+    pub fn bushels(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// Sets `Foundation.URLSessionConfiguration.sharedContainerIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sharedContainerIdentifier", set)
-    )]
-    pub fn set_shared_container_identifier(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.UnitVolume.teaspoons`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "teaspoons"))]
+    pub fn teaspoons(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// `Foundation.URLSessionConfiguration.sessionSendsLaunchEvents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sessionSendsLaunchEvents"))]
-    pub fn session_sends_launch_events(&self) -> bool {
-        match self.absent {}
+    /// `Foundation.UnitVolume.tablespoons`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tablespoons"))]
+    pub fn tablespoons(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// Sets `Foundation.URLSessionConfiguration.sessionSendsLaunchEvents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sessionSendsLaunchEvents", set)
-    )]
-    pub fn set_session_sends_launch_events(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.UnitVolume.fluidOunces`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fluidOunces"))]
+    pub fn fluid_ounces(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 }
 
-impl UrlSessionConfiguration {
-    /// `Foundation.URLSessionConfiguration.httpShouldSetCookies`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpShouldSetCookies"))]
-    pub fn http_should_set_cookies(&self) -> bool {
-        match self.absent {}
+impl UnitVolume {
+    /// `Foundation.UnitVolume.cups`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cups"))]
+    pub fn cups(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// Sets `Foundation.URLSessionConfiguration.httpShouldSetCookies`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpShouldSetCookies", set))]
-    pub fn set_http_should_set_cookies(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.UnitVolume.pints`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pints"))]
+    pub fn pints(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// `Foundation.URLSessionConfiguration.httpCookieAcceptPolicy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpCookieAcceptPolicy"))]
-    pub fn http_cookie_accept_policy(&self) -> HttpCookieAcceptPolicy {
-        match self.absent {}
+    /// `Foundation.UnitVolume.quarts`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "quarts"))]
+    pub fn quarts(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// Sets `Foundation.URLSessionConfiguration.httpCookieAcceptPolicy`.
+    /// `Foundation.UnitVolume.gallons`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gallons"))]
+    pub fn gallons(platform: Platform) -> UnitVolume {
+        platform.never()
+    }
+
+    /// `Foundation.UnitVolume.imperialTeaspoons`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialTeaspoons"))]
+    pub fn imperial_teaspoons(platform: Platform) -> UnitVolume {
+        platform.never()
+    }
+
+    /// `Foundation.UnitVolume.imperialTablespoons`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "httpCookieAcceptPolicy", set)
+        rydshift_tool::apple(static_property = "imperialTablespoons")
     )]
-    pub fn set_http_cookie_accept_policy(&self, value: HttpCookieAcceptPolicy) {
-        let _ = value;
-        match self.absent {}
+    pub fn imperial_tablespoons(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// `Foundation.URLSessionConfiguration.httpMaximumConnectionsPerHost`.
+    /// `Foundation.UnitVolume.imperialFluidOunces`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "httpMaximumConnectionsPerHost")
+        rydshift_tool::apple(static_property = "imperialFluidOunces")
     )]
-    pub fn http_maximum_connections_per_host(&self) -> isize {
-        match self.absent {}
+    pub fn imperial_fluid_ounces(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// Sets `Foundation.URLSessionConfiguration.httpMaximumConnectionsPerHost`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "httpMaximumConnectionsPerHost", set)
-    )]
-    pub fn set_http_maximum_connections_per_host(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.UnitVolume.imperialPints`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialPints"))]
+    pub fn imperial_pints(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// `Foundation.URLSessionConfiguration.httpCookieStorage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpCookieStorage"))]
-    pub fn http_cookie_storage(&self) -> Option<HttpCookieStorage> {
-        match self.absent {}
+    /// `Foundation.UnitVolume.imperialQuarts`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialQuarts"))]
+    pub fn imperial_quarts(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// Sets `Foundation.URLSessionConfiguration.httpCookieStorage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpCookieStorage", set))]
-    pub fn set_http_cookie_storage(&self, value: Option<&HttpCookieStorage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionConfiguration.urlCredentialStorage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "urlCredentialStorage"))]
-    pub fn url_credential_storage(&self) -> Option<UrlCredentialStorage> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLSessionConfiguration.urlCredentialStorage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "urlCredentialStorage", set))]
-    pub fn set_url_credential_storage(&self, value: Option<&UrlCredentialStorage>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.UnitVolume.imperialGallons`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialGallons"))]
+    pub fn imperial_gallons(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 }
 
-impl UrlSessionConfiguration {
-    /// `Foundation.URLSessionConfiguration.urlCache`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "urlCache"))]
-    pub fn url_cache(&self) -> Option<UrlCache> {
-        match self.absent {}
+impl UnitVolume {
+    /// `Foundation.UnitVolume.metricCups`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "metricCups"))]
+    pub fn metric_cups(platform: Platform) -> UnitVolume {
+        platform.never()
     }
 
-    /// Sets `Foundation.URLSessionConfiguration.urlCache`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "urlCache", set))]
-    pub fn set_url_cache(&self, value: Option<&UrlCache>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.UnitVolume.init(forLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
+    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitVolume {
+        let _ = for_locale;
+        platform.never()
     }
 
-    /// `Foundation.URLSessionConfiguration.usesClassicLoadingMode`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "usesClassicLoadingMode",
-            available = "macOS 15.4, iOS 18.4, macCatalyst 18.4"
-        )
-    )]
-    pub fn uses_classic_loading_mode(&self, since: SinceMacos15_4Ios18_4Catalyst18_4) -> bool {
-        let _ = since;
-        match self.absent {}
+    /// `Foundation.UnitVolume.init(symbol:converter:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
+    pub fn with_symbol_converter(
+        platform: Platform,
+        symbol: &str,
+        converter: &UnitConverter,
+    ) -> UnitVolume {
+        let _ = (symbol, converter);
+        platform.never()
     }
 
-    /// Sets `Foundation.URLSessionConfiguration.usesClassicLoadingMode`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "usesClassicLoadingMode",
-            set,
-            available = "macOS 15.4, iOS 18.4, macCatalyst 18.4"
-        )
-    )]
-    pub fn set_uses_classic_loading_mode(
-        &self,
-        since: SinceMacos15_4Ios18_4Catalyst18_4,
-        value: bool,
-    ) {
-        let _ = (since, value);
-        match self.absent {}
+    /// `Foundation.UnitVolume.init(symbol:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitVolume {
+        let _ = symbol;
+        platform.never()
     }
 
-    /// `Foundation.URLSessionConfiguration.enablesEarlyData`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "enablesEarlyData",
-            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn enables_early_data(&self, since: Since26_0) -> bool {
-        let _ = since;
-        match self.absent {}
+    /// `Foundation.UnitVolume.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitVolume> {
+        let _ = coder;
+        platform.never()
     }
+}
 
-    /// Sets `Foundation.URLSessionConfiguration.enablesEarlyData`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "enablesEarlyData",
-            set,
-            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_enables_early_data(&self, since: Since26_0, value: bool) {
-        let _ = (since, value);
+/// `Foundation.URL`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.URL"))]
+pub struct Url {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for Url {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

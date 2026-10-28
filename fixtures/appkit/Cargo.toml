@@ -1,0 +1,20 @@
+[package]
+name = "fixtures_appkit"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+
+[dependencies]
+rydshift = { path = "../../rydshift", features = ["appkit"] }
+
+# A fixture is a program whose panics, indexing, unwrapping and `dbg!` are what it tests.
+[lints.clippy]
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+
+# rydshift compiles every crate it analyses with `--cfg rydshift`, under which a binding is an
+# attribute (`#[cfg_attr(rydshift, rydshift_tool::apple(..))]`).
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(rydshift)"] }

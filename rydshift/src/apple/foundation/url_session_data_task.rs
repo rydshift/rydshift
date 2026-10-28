@@ -9,7 +9,7 @@
     rydshift_tool::apple(class = "Foundation.URLSessionDataTask")
 )]
 pub struct UrlSessionDataTask {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for UrlSessionDataTask {
@@ -53,7 +53,7 @@ impl UrlSessionDataTask {
     rydshift_tool::apple(structure = "Foundation.URLSession.DataTaskPublisher")
 )]
 pub struct UrlSessionDataTaskPublisher {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for UrlSessionDataTaskPublisher {
@@ -115,7 +115,7 @@ impl UrlSessionDelayedRequestDisposition {
     rydshift_tool::apple(class = "Foundation.URLSessionDownloadTask")
 )]
 pub struct UrlSessionDownloadTask {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for UrlSessionDownloadTask {

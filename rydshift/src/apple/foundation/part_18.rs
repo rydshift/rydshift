@@ -104,7 +104,7 @@ pub enum CalendarRecurrenceRuleFrequency {
     rydshift_tool::apple(structure = "Foundation.Calendar.RecurrenceRule.Month")
 )]
 pub struct CalendarRecurrenceRuleMonth {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CalendarRecurrenceRuleMonth {
@@ -202,7 +202,7 @@ pub enum CalendarSearchDirection {
 /// `Foundation.CharacterSet`.
 #[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.CharacterSet"))]
 pub struct CharacterSet {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CharacterSet {

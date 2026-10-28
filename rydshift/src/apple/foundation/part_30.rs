@@ -36,7 +36,7 @@ impl DateComponents {
     rydshift_tool::apple(structure = "Foundation.Date.ComponentsFormatStyle")
 )]
 pub struct DateComponentsFormatStyle {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateComponentsFormatStyle {
@@ -128,7 +128,7 @@ impl DateComponentsFormatStyle {
     rydshift_tool::apple(structure = "Foundation.Date.ComponentsFormatStyle.Field")
 )]
 pub struct DateComponentsFormatStyleField {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateComponentsFormatStyleField {
@@ -194,7 +194,7 @@ impl DateComponentsFormatStyleField {
     rydshift_tool::apple(structure = "Foundation.Date.ComponentsFormatStyle.Style")
 )]
 pub struct DateComponentsFormatStyleStyle {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateComponentsFormatStyleStyle {

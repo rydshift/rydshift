@@ -3,192 +3,212 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl OperationQueueSchedulerTimeType {
-    /// `Foundation.OperationQueue.SchedulerTimeType.date`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "date"))]
-    pub fn date(&self) -> Date {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.OperationQueue.SchedulerTimeType.date`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "date", set))]
-    pub fn set_date(&mut self, value: &Date) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.SchedulerTimeType.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, date: &Date) -> OperationQueueSchedulerTimeType {
-        let _ = date;
-        platform.never()
-    }
-
-    /// `Foundation.OperationQueue.SchedulerTimeType.distance(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "distance(to:)"))]
-    pub fn distance(
-        &self,
-        other: &OperationQueueSchedulerTimeType,
-    ) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = other;
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.SchedulerTimeType.advanced(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "advanced(by:)"))]
-    pub fn advanced(
-        &self,
-        n: &OperationQueueSchedulerTimeTypeStride,
-    ) -> OperationQueueSchedulerTimeType {
-        let _ = n;
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.SchedulerTimeType.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.OperationQueue.SchedulerTimeType.Stride`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.OperationQueue.SchedulerTimeType.Stride")
-)]
-pub struct OperationQueueSchedulerTimeTypeStride {
-    absent: Absent,
-}
-
-impl Clone for OperationQueueSchedulerTimeTypeStride {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl OperationQueueSchedulerTimeTypeStride {
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.magnitude`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnitude"))]
-    pub fn magnitude(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.OperationQueue.SchedulerTimeType.Stride.magnitude`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnitude", set))]
-    pub fn set_magnitude(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.timeInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeInterval"))]
-    pub fn time_interval(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.init(integerLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(integerLiteral:)"))]
-    pub fn with_integer_literal(
+impl Nsurl {
+    /// `Foundation.NSURL.init(fileURLWithPath:isDirectory:relativeTo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(fileURLWithPath:isDirectory:relativeTo:)")
+    )]
+    pub fn with_file_url_with_path_is_directory_relative_to(
         platform: Platform,
-        value: f64,
-    ) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = value;
+        path: &str,
+        is_dir: bool,
+        base_url: Option<&Url>,
+    ) -> Nsurl {
+        let _ = (path, is_dir, base_url);
         platform.never()
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.init(floatLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(floatLiteral:)"))]
-    pub fn with_float_literal(
+    /// `Foundation.NSURL.init(fileURLWithPath:relativeTo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(fileURLWithPath:relativeTo:)")
+    )]
+    pub fn with_file_url_with_path_relative_to(
         platform: Platform,
-        value: f64,
-    ) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = value;
+        path: &str,
+        base_url: Option<&Url>,
+    ) -> Nsurl {
+        let _ = (path, base_url);
         platform.never()
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, time_interval: f64) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = time_interval;
+    /// `Foundation.NSURL.init(fileURLWithPath:isDirectory:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(fileURLWithPath:isDirectory:)")
+    )]
+    pub fn with_file_url_with_path_is_directory(
+        platform: Platform,
+        path: &str,
+        is_dir: bool,
+    ) -> Nsurl {
+        let _ = (path, is_dir);
         platform.never()
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.seconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "seconds(_:)"))]
-    pub fn seconds_isize(platform: Platform, s: isize) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = s;
+    /// `Foundation.NSURL.init(fileURLWithPath:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(fileURLWithPath:)"))]
+    pub fn with_file_url_with_path(platform: Platform, path: &str) -> Nsurl {
+        let _ = path;
         platform.never()
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.seconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "seconds(_:)"))]
-    pub fn seconds_f64(platform: Platform, s: f64) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = s;
+    /// `Foundation.NSURL.fileURL(withPath:isDirectory:relativeTo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "fileURL(withPath:isDirectory:relativeTo:)")
+    )]
+    pub fn file_url_with_path_is_directory_relative_to(
+        platform: Platform,
+        path: &str,
+        is_dir: bool,
+        base_url: Option<&Url>,
+    ) -> Url {
+        let _ = (path, is_dir, base_url);
         platform.never()
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.milliseconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "milliseconds(_:)"))]
-    pub fn milliseconds(platform: Platform, ms: isize) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = ms;
+    /// `Foundation.NSURL.fileURL(withPath:relativeTo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "fileURL(withPath:relativeTo:)")
+    )]
+    pub fn file_url_with_path_relative_to(
+        platform: Platform,
+        path: &str,
+        base_url: Option<&Url>,
+    ) -> Url {
+        let _ = (path, base_url);
         platform.never()
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.microseconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "microseconds(_:)"))]
-    pub fn microseconds(platform: Platform, us: isize) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = us;
+    /// `Foundation.NSURL.fileURL(withPath:isDirectory:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "fileURL(withPath:isDirectory:)")
+    )]
+    pub fn file_url_with_path_is_directory(platform: Platform, path: &str, is_dir: bool) -> Url {
+        let _ = (path, is_dir);
+        platform.never()
+    }
+
+    /// `Foundation.NSURL.fileURL(withPath:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "fileURL(withPath:)"))]
+    pub fn file_url_with_path(platform: Platform, path: &str) -> Url {
+        let _ = path;
+        platform.never()
+    }
+
+    /// `Foundation.NSURL.init(string:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
+    pub fn with_string(platform: Platform, url_string: &str) -> Option<Nsurl> {
+        let _ = url_string;
+        platform.never()
+    }
+
+    /// `Foundation.NSURL.init(string:relativeTo:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:relativeTo:)"))]
+    pub fn with_string_relative_to(
+        platform: Platform,
+        url_string: &str,
+        base_url: Option<&Url>,
+    ) -> Option<Nsurl> {
+        let _ = (url_string, base_url);
         platform.never()
     }
 }
 
-impl OperationQueueSchedulerTimeTypeStride {
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.nanoseconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "nanoseconds(_:)"))]
-    pub fn nanoseconds(platform: Platform, ns: isize) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = ns;
+impl Nsurl {
+    /// `Foundation.NSURL.init(string:encodingInvalidCharacters:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(string:encodingInvalidCharacters:)")
+    )]
+    pub fn with_string_encoding_invalid_characters(
+        platform: Platform,
+        url_string: &str,
+        encoding_invalid_characters: bool,
+    ) -> Option<Nsurl> {
+        let _ = (url_string, encoding_invalid_characters);
         platform.never()
     }
-}
 
-/// `Foundation.OutputStream`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.OutputStream"))]
-pub struct OutputStream {
-    absent: Absent,
-}
+    /// `Foundation.NSURL.init(dataRepresentation:relativeTo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(dataRepresentation:relativeTo:)")
+    )]
+    pub fn with_data_representation_relative_to(
+        platform: Platform,
+        data: &[u8],
+        base_url: Option<&Url>,
+    ) -> Nsurl {
+        let _ = (data, base_url);
+        platform.never()
+    }
 
-impl Clone for OutputStream {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.NSURL.init(absoluteURLWithDataRepresentation:relativeTo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(absoluteURLWithDataRepresentation:relativeTo:)")
+    )]
+    pub fn with_absolute_url_with_data_representation_relative_to(
+        platform: Platform,
+        data: &[u8],
+        base_url: Option<&Url>,
+    ) -> Nsurl {
+        let _ = (data, base_url);
+        platform.never()
+    }
+
+    /// `Foundation.NSURL.absoluteURL(withDataRepresentation:relativeTo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "absoluteURL(withDataRepresentation:relativeTo:)")
+    )]
+    pub fn absolute_url_with_data_representation_relative_to(
+        platform: Platform,
+        data: &[u8],
+        base_url: Option<&Url>,
+    ) -> Url {
+        let _ = (data, base_url);
+        platform.never()
+    }
+
+    /// `Foundation.NSURL.dataRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataRepresentation"))]
+    pub fn data_representation(&self) -> Vec<u8> {
         match self.absent {}
     }
-}
 
-impl OutputStream {
-    /// The value as a `Foundation.Stream`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_stream(&self) -> Stream {
+    /// `Foundation.NSURL.absoluteString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteString"))]
+    pub fn absolute_string(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `Foundation.NSURL.relativeString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "relativeString"))]
+    pub fn relative_string(&self) -> String {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.OutputStream`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<OutputStream> {
-        let _ = object;
-        None
+    /// `Foundation.NSURL.baseURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseURL"))]
+    pub fn base_url(&self) -> Option<Url> {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &OutputStream) -> bool {
-        let _ = other;
+    /// `Foundation.NSURL.absoluteURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteURL"))]
+    pub fn absolute_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURL.scheme`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scheme"))]
+    pub fn scheme(&self) -> Option<String> {
         match self.absent {}
     }
 }

@@ -51,8 +51,8 @@ export function nowhere(availability: Availability): boolean {
 }
 
 /** Whether what has `availability` is wherever its module is. */
-export function everywhere(availability: Availability): boolean {
-	return PLATFORMS.every((platform) => availability[platform].kind !== "never") && !needsToken(availability);
+export function everywhere(availability: Availability, platforms: readonly Platform[] = PLATFORMS): boolean {
+	return platforms.every((platform) => availability[platform].kind !== "never") && !needsToken(availability);
 }
 
 function written(version: Version): string {

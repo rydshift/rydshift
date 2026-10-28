@@ -165,7 +165,7 @@ impl CgContentInfo {
 /// `CoreGraphics.CGContext`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "CoreGraphics.CGContext"))]
 pub struct CgContext {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgContext {

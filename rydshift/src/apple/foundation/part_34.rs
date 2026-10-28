@@ -123,7 +123,7 @@ impl DateFormatStringStringInterpolation {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle")
 )]
 pub struct DateFormatStyle {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyle {

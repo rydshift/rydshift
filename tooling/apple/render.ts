@@ -2,7 +2,7 @@
 // a struct with an attribute that says what it is in Swift, and each member a function whose body
 // runs nothing natively, since no value of the platform's exists there.
 import type { Binding } from "./bindings.ts";
-import type { BoundType, Field } from "./plan.ts";
+import { type BoundType, type Field, modulePlatforms } from "./plan.ts";
 import { availableText, everywhere } from "./tokens.ts";
 import type { Availability } from "./model.ts";
 import { memberName, snakeCase } from "../bindings/names.ts";
@@ -31,15 +31,18 @@ function exact(fields: readonly Field[], types: ReadonlyMap<string, BoundType>):
 
 /** A type's declaration, and what its kind gives it: its constants, its casts and its clone. */
 export function renderType(type: BoundType, types: ReadonlyMap<string, BoundType>, values: ReadonlyMap<string, bigint>): string {
-	const where = everywhere(type.presence) ? [] : [`available = ${quoted(availableText(type.presence))}`];
+	// Where a type is wherever its module is, the build of a platform without it rejects its framework.
+	const where = everywhere(type.presence, modulePlatforms(type.module)) ? [] : [`available = ${quoted(availableText(type.presence))}`];
 	switch (type.kind.kind) {
 		case "class": {
 			const main = type.kind.mainActor;
-			const fields = main ? "    absent: Absent,\n    /// Keeps the value on the main thread, which made it.\n    local: PhantomData<*const ()>,\n" : "    absent: Absent,\n";
+			// A module that adds members to another's type reads its absence: the crate sees the
+			// field, and a crate that depends on it does not, so it never takes the type for empty.
+			const fields = main ? "    pub(crate) absent: Absent,\n    /// Keeps the value on the main thread, which made it.\n    local: PhantomData<*const ()>,\n" : "    pub(crate) absent: Absent,\n";
 			return `${documented(type.swift)}${attribute([`class = ${quoted(type.swift)}`, ...(main ? ["main_actor"] : []), ...where])}pub struct ${type.rust} {\n${fields}}\n\n${renderClone(type, main)}`;
 		}
 		case "structure":
-			return `${documented(type.swift)}${attribute([`structure = ${quoted(type.swift)}`, ...where])}pub struct ${type.rust} {\n    absent: Absent,\n}\n\n${renderClone(type, false)}`;
+			return `${documented(type.swift)}${attribute([`structure = ${quoted(type.swift)}`, ...where])}pub struct ${type.rust} {\n    pub(crate) absent: Absent,\n}\n\n${renderClone(type, false)}`;
 		case "raw": {
 			const constants = type.kind.constants.flatMap((constant) => {
 				const value = values.get(constant.precise);
@@ -104,7 +107,7 @@ function entries(binding: Binding): string[] {
 		...(binding.set ? ["set"] : []),
 		...(binding.throws ? ["throws"] : []),
 		...(binding.isolation === null ? [] : [binding.isolation]),
-		...(everywhere(binding.availability) ? [] : [`available = ${quoted(availableText(binding.availability))}`]),
+		...(everywhere(binding.availability, modulePlatforms(binding.module)) ? [] : [`available = ${quoted(availableText(binding.availability))}`]),
 		...(binding.declaredIn === null ? [] : [`module = ${quoted(binding.declaredIn)}`]),
 		...(binding.delivery === null ? [] : [`callback = ${quoted(binding.delivery)}`]),
 	];

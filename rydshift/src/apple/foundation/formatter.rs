@@ -6,7 +6,7 @@
 /// `Foundation.Formatter`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Formatter"))]
 pub struct Formatter {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for Formatter {
@@ -39,6 +39,20 @@ impl Formatter {
 }
 
 impl Formatter {
+    /// `Foundation.Formatter.string(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(for:)"))]
+    pub fn string(&self, obj: Option<&NsObject>) -> Option<String> {
+        let _ = obj;
+        match self.absent {}
+    }
+
+    /// `Foundation.Formatter.editingString(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "editingString(for:)"))]
+    pub fn editing_string(&self, obj: &NsObject) -> Option<String> {
+        let _ = obj;
+        match self.absent {}
+    }
+
     /// `Foundation.Formatter.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
     pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<Formatter> {
@@ -97,7 +111,7 @@ impl FormatterUnitStyle {
 /// `Foundation.HTTPCookie`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.HTTPCookie"))]
 pub struct HttpCookie {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for HttpCookie {
@@ -188,25 +202,5 @@ impl HttpCookie {
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "comment"))]
     pub fn comment(&self) -> Option<String> {
         match self.absent {}
-    }
-}
-
-impl HttpCookie {
-    /// `Foundation.HTTPCookie.commentURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "commentURL"))]
-    pub fn comment_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.HTTPCookie.portList`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "portList"))]
-    pub fn port_list(&self) -> Option<Vec<NsNumber>> {
-        match self.absent {}
-    }
-
-    /// `Foundation.HTTPCookie.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> HttpCookie {
-        platform.never()
     }
 }

@@ -26,7 +26,7 @@ pub enum AttributeScopesFoundationAttributesMeasurementAttributeComponent {
     )
 )]
 pub struct AttributeScopesFoundationAttributesNumberFormatAttributes {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributeScopesFoundationAttributesNumberFormatAttributes {
@@ -103,7 +103,7 @@ pub enum AttributeScopesFoundationAttributesPersonNameComponentAttributeComponen
     rydshift_tool::apple(structure = "Foundation.AttributedString")
 )]
 pub struct AttributedString {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributedString {

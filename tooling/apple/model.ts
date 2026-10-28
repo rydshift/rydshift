@@ -67,8 +67,31 @@ function deprecated(symbol: Symbol): boolean {
 }
 
 /** The model of `graphs`, each platform's. */
+/** The frameworks of one platform's: AppKit, and UIKit, which declare some Objective-C classes
+ * alike (`NSLayoutConstraint`), each its own type under one identifier. What their graphs declare is
+ * identified within the framework. */
+export const PLATFORM_MODULES: ReadonlySet<string> = new Set(["AppKit", "UIKit"]);
+
+/** The identifier `precise` has in the model, named in a graph of `module`'s: the framework's own
+ * where it declares one of that identifier. */
+export function qualifiedIn(model: Model, module: string, precise: string): string {
+	const own = `${module}:${precise}`;
+	return PLATFORM_MODULES.has(module) && model.declarations.has(own) ? own : precise;
+}
+
 export function buildModel(graphs: ReadonlyMap<Platform, readonly Graph[]>): Model {
 	const seen = new Map<string, { symbol: Symbol; graph: Graph; on: Map<Platform, Symbol> }>();
+	// What each platform's framework declares, which its graphs' relationships name as its own.
+	const declared = new Map<string, Set<string>>();
+	for (const platform of PLATFORMS) {
+		for (const graph of graphs.get(platform) ?? []) {
+			if (!PLATFORM_MODULES.has(graph.module)) continue;
+			const own = declared.get(graph.module) ?? new Set<string>();
+			for (const symbol of graph.symbols) own.add(symbol.precise);
+			declared.set(graph.module, own);
+		}
+	}
+	const qualified = (graph: Graph, precise: string) => (declared.get(graph.module)?.has(precise) === true ? `${graph.module}:${precise}` : precise);
 	const parents = new Map<string, string>();
 	const members = new Map<string, string[]>();
 	const superclasses = new Map<string, string>();
@@ -76,11 +99,13 @@ export function buildModel(graphs: ReadonlyMap<Platform, readonly Graph[]>): Mod
 	for (const platform of PLATFORMS) {
 		for (const graph of graphs.get(platform) ?? []) {
 			for (const symbol of graph.symbols) {
-				const entry = seen.get(symbol.precise);
-				if (entry === undefined) seen.set(symbol.precise, { symbol, graph, on: new Map([[platform, symbol]]) });
+				const id = qualified(graph, symbol.precise);
+				const entry = seen.get(id);
+				if (entry === undefined) seen.set(id, { symbol, graph, on: new Map([[platform, symbol]]) });
 				else if (!entry.on.has(platform)) entry.on.set(platform, symbol);
 			}
-			for (const relation of graph.relationships) {
+			for (const named of graph.relationships) {
+				const relation = { kind: named.kind, source: qualified(graph, named.source), target: qualified(graph, named.target) };
 				switch (relation.kind) {
 					case "memberOf":
 						if (!parents.has(relation.source)) {

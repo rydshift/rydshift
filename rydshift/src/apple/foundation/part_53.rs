@@ -51,7 +51,7 @@ impl DateVerbatimFormatStyle {
     rydshift_tool::apple(structure = "Foundation.Date.VerbatimFormatStyle.Attributed")
 )]
 pub struct DateVerbatimFormatStyleAttributed {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateVerbatimFormatStyleAttributed {
@@ -114,7 +114,7 @@ impl DateVerbatimFormatStyleAttributed {
 /// `Foundation.Decimal`.
 #[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.Decimal"))]
 pub struct Decimal {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for Decimal {

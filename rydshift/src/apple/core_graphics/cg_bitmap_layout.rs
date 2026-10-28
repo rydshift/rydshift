@@ -140,7 +140,7 @@ impl CgBlendMode {
 /// `CoreGraphics.CGColor`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "CoreGraphics.CGColor"))]
 pub struct CgColor {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgColor {

@@ -3,221 +3,225 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsCoder {
-    /// `Foundation.NSCoder.decodeSize(forKey:)`.
+impl NsCalendar {
+    /// Sets `Foundation.NSCalendar.firstWeekday`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstWeekday", set))]
+    pub fn set_first_weekday(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.minimumDaysInFirstWeek`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumDaysInFirstWeek"))]
+    pub fn minimum_days_in_first_week(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSCalendar.minimumDaysInFirstWeek`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "decodeSize(forKey:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(property = "minimumDaysInFirstWeek", set)
     )]
-    pub fn decode_size_for_key(&self, key: &str) -> CgSize {
-        let _ = key;
+    pub fn set_minimum_days_in_first_week(&self, value: isize) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.decodeRect(forKey:)`.
+    /// `Foundation.NSCalendar.eraSymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "eraSymbols"))]
+    pub fn era_symbols(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.longEraSymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "longEraSymbols"))]
+    pub fn long_era_symbols(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.monthSymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "monthSymbols"))]
+    pub fn month_symbols(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.shortMonthSymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shortMonthSymbols"))]
+    pub fn short_month_symbols(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.veryShortMonthSymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "veryShortMonthSymbols"))]
+    pub fn very_short_month_symbols(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.standaloneMonthSymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standaloneMonthSymbols"))]
+    pub fn standalone_month_symbols(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCalendar.shortStandaloneMonthSymbols`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "decodeRect(forKey:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(property = "shortStandaloneMonthSymbols")
     )]
-    pub fn decode_rect_for_key(&self, key: &str) -> CgRect {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.encode(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(_:)"))]
-    pub fn encode_u8(&self, data: &[u8]) {
-        let _ = data;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.decodeData()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decodeData()"))]
-    pub fn decode_data(&self) -> Option<Vec<u8>> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.version(forClassName:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "version(forClassName:)"))]
-    pub fn version(&self, class_name: &str) -> isize {
-        let _ = class_name;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.systemVersion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "systemVersion"))]
-    pub fn system_version(&self) -> u32 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.allowsKeyedCoding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsKeyedCoding"))]
-    pub fn allows_keyed_coding(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(_:forKey:)"))]
-    pub fn encode_for_key_bool(&self, value: bool, key: &str) {
-        let _ = (value, key);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.encodeCInt(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encodeCInt(_:forKey:)"))]
-    pub fn encode_c_int(&self, value: i32, key: &str) {
-        let _ = (value, key);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(_:forKey:)"))]
-    pub fn encode_for_key_i32(&self, value: i32, key: &str) {
-        let _ = (value, key);
+    pub fn short_standalone_month_symbols(&self) -> Vec<String> {
         match self.absent {}
     }
 }
 
-impl NsCoder {
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(_:forKey:)"))]
-    pub fn encode_for_key_i64(&self, value: i64, key: &str) {
-        let _ = (value, key);
+impl NsCalendar {
+    /// `Foundation.NSCalendar.veryShortStandaloneMonthSymbols`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "veryShortStandaloneMonthSymbols")
+    )]
+    pub fn very_short_standalone_month_symbols(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(_:forKey:)"))]
-    pub fn encode_for_key_f32(&self, value: f32, key: &str) {
-        let _ = (value, key);
+    /// `Foundation.NSCalendar.weekdaySymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekdaySymbols"))]
+    pub fn weekday_symbols(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(_:forKey:)"))]
-    pub fn encode_for_key_f64(&self, value: f64, key: &str) {
-        let _ = (value, key);
+    /// `Foundation.NSCalendar.shortWeekdaySymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shortWeekdaySymbols"))]
+    pub fn short_weekday_symbols(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.containsValue(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "containsValue(forKey:)"))]
-    pub fn contains_value(&self, key: &str) -> bool {
-        let _ = key;
+    /// `Foundation.NSCalendar.veryShortWeekdaySymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "veryShortWeekdaySymbols"))]
+    pub fn very_short_weekday_symbols(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.decodeBool(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decodeBool(forKey:)"))]
-    pub fn decode_bool(&self, key: &str) -> bool {
-        let _ = key;
+    /// `Foundation.NSCalendar.standaloneWeekdaySymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standaloneWeekdaySymbols"))]
+    pub fn standalone_weekday_symbols(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.decodeCInt(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decodeCInt(forKey:)"))]
-    pub fn decode_c_int(&self, key: &str) -> i32 {
-        let _ = key;
+    /// `Foundation.NSCalendar.shortStandaloneWeekdaySymbols`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "shortStandaloneWeekdaySymbols")
+    )]
+    pub fn short_standalone_weekday_symbols(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.decodeInt32(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decodeInt32(forKey:)"))]
-    pub fn decode_int32(&self, key: &str) -> i32 {
-        let _ = key;
+    /// `Foundation.NSCalendar.veryShortStandaloneWeekdaySymbols`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "veryShortStandaloneWeekdaySymbols")
+    )]
+    pub fn very_short_standalone_weekday_symbols(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.decodeInt64(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decodeInt64(forKey:)"))]
-    pub fn decode_int64(&self, key: &str) -> i64 {
-        let _ = key;
+    /// `Foundation.NSCalendar.quarterSymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "quarterSymbols"))]
+    pub fn quarter_symbols(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.decodeFloat(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decodeFloat(forKey:)"))]
-    pub fn decode_float(&self, key: &str) -> f32 {
-        let _ = key;
+    /// `Foundation.NSCalendar.shortQuarterSymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shortQuarterSymbols"))]
+    pub fn short_quarter_symbols(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.decodeDouble(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decodeDouble(forKey:)"))]
-    pub fn decode_double(&self, key: &str) -> f64 {
-        let _ = key;
+    /// `Foundation.NSCalendar.standaloneQuarterSymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standaloneQuarterSymbols"))]
+    pub fn standalone_quarter_symbols(&self) -> Vec<String> {
         match self.absent {}
     }
 }
 
-impl NsCoder {
-    /// `Foundation.NSCoder.encode(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(_:forKey:)"))]
-    pub fn encode_for_key_isize(&self, value: isize, key: &str) {
-        let _ = (value, key);
+impl NsCalendar {
+    /// `Foundation.NSCalendar.shortStandaloneQuarterSymbols`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "shortStandaloneQuarterSymbols")
+    )]
+    pub fn short_standalone_quarter_symbols(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.decodeInteger(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decodeInteger(forKey:)"))]
-    pub fn decode_integer(&self, key: &str) -> isize {
-        let _ = key;
+    /// `Foundation.NSCalendar.amSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "amSymbol"))]
+    pub fn am_symbol(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.requiresSecureCoding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresSecureCoding"))]
-    pub fn requires_secure_coding(&self) -> bool {
+    /// `Foundation.NSCalendar.pmSymbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pmSymbol"))]
+    pub fn pm_symbol(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.decodingFailurePolicy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decodingFailurePolicy"))]
-    pub fn decoding_failure_policy(&self) -> NsCoderDecodingFailurePolicy {
+    /// `Foundation.NSCalendar.minimumRange(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "minimumRange(of:)"))]
+    pub fn minimum_range(&self, unit: NsCalendarUnit) -> NsRange {
+        let _ = unit;
         match self.absent {}
     }
 
-    /// `Foundation.NSCoder.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsCoder {
-        platform.never()
+    /// `Foundation.NSCalendar.maximumRange(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "maximumRange(of:)"))]
+    pub fn maximum_range(&self, unit: NsCalendarUnit) -> NsRange {
+        let _ = unit;
+        match self.absent {}
     }
-}
 
-/// `Foundation.NSCoder.DecodingFailurePolicy`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSCoder.DecodingFailurePolicy")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsCoderDecodingFailurePolicy(pub isize);
+    /// `Foundation.NSCalendar.range(of:in:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(of:in:for:)"))]
+    pub fn range(&self, smaller: NsCalendarUnit, larger: NsCalendarUnit, date: &Date) -> NsRange {
+        let _ = (smaller, larger, date);
+        match self.absent {}
+    }
 
-impl NsCoderDecodingFailurePolicy {
-    /// `Foundation.NSCoder.DecodingFailurePolicy.raiseException`.
-    pub const RAISE_EXCEPTION: NsCoderDecodingFailurePolicy = NsCoderDecodingFailurePolicy(0);
+    /// `Foundation.NSCalendar.ordinality(of:in:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ordinality(of:in:for:)"))]
+    pub fn ordinality(
+        &self,
+        smaller: NsCalendarUnit,
+        larger: NsCalendarUnit,
+        date: &Date,
+    ) -> isize {
+        let _ = (smaller, larger, date);
+        match self.absent {}
+    }
 
-    /// `Foundation.NSCoder.DecodingFailurePolicy.setErrorAndReturn`.
-    pub const SET_ERROR_AND_RETURN: NsCoderDecodingFailurePolicy = NsCoderDecodingFailurePolicy(1);
-}
+    /// `Foundation.NSCalendar.date(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "date(from:)"))]
+    pub fn date_from(&self, comps: &DateComponents) -> Option<Date> {
+        let _ = comps;
+        match self.absent {}
+    }
 
-/// `Foundation.NSCollectionChangeType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSCollectionChangeType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsCollectionChangeType(pub isize);
+    /// `Foundation.NSCalendar.components(_:from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "components(_:from:)"))]
+    pub fn components_from(&self, unit_flags: NsCalendarUnit, date: &Date) -> DateComponents {
+        let _ = (unit_flags, date);
+        match self.absent {}
+    }
 
-impl NsCollectionChangeType {
-    /// `Foundation.NSCollectionChangeType.insert`.
-    pub const INSERT: NsCollectionChangeType = NsCollectionChangeType(0);
-
-    /// `Foundation.NSCollectionChangeType.remove`.
-    pub const REMOVE: NsCollectionChangeType = NsCollectionChangeType(1);
+    /// `Foundation.NSCalendar.date(byAdding:to:options:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "date(byAdding:to:options:)"))]
+    pub fn date_by_adding_to_options(
+        &self,
+        comps: &DateComponents,
+        date: &Date,
+        opts: NsCalendarOptions,
+    ) -> Option<Date> {
+        let _ = (comps, date, opts);
+        match self.absent {}
+    }
 }

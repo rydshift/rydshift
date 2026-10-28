@@ -148,7 +148,7 @@ impl AffineTransform {
     rydshift_tool::apple(structure = "Foundation.AttributeContainer")
 )]
 pub struct AttributeContainer {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributeContainer {
@@ -219,7 +219,7 @@ impl AttributeContainer {
     rydshift_tool::apple(structure = "Foundation.AttributeScopeCodableConfiguration")
 )]
 pub struct AttributeScopeCodableConfiguration {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributeScopeCodableConfiguration {

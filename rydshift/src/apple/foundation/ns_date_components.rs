@@ -6,7 +6,7 @@
 /// `Foundation.NSDateComponents`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSDateComponents"))]
 pub struct NsDateComponents {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for NsDateComponents {

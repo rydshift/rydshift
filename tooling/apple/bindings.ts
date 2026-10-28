@@ -2,8 +2,8 @@
 // Swift calls, what it takes and gives in Rust, where it runs and since when each platform has it.
 import type { Fragment } from "./graph.ts";
 import { PLATFORMS } from "./inputs.ts";
-import { type Availability, type Declaration, isMainActor, type Model, NEVER } from "./model.ts";
-import { boundOf, type BoundType, isPublic, propertyFragments, type RustModule, rustModule, type Skip, swiftPath } from "./plan.ts";
+import { type Availability, type Declaration, isMainActor, type Model, NEVER, qualifiedIn } from "./model.ts";
+import { boundOf, type BoundType, isPublic, propertyFragments, RUST_MODULES, type RustModule, rustModule, type Skip, swiftPath } from "./plan.ts";
 import { type Delivery, delivered, type Mapped, mapType, type Mapping, parameterType, parseType, type Position, type SwiftType } from "./types.ts";
 import { needsToken, nowhere, tokenName } from "./tokens.ts";
 
@@ -75,6 +75,7 @@ function resolved(model: Model, type: SwiftType, owner: string | null, depth = 0
 		case "function":
 			return { ...type, params: type.params.map((param) => resolved(model, param, owner, depth)), output: resolved(model, type.output, owner, depth) };
 		case "unsupported":
+		case "any":
 			return type;
 		case "named": {
 			if (type.spelling === "Self" && owner !== null) return { ...type, precise: owner };
@@ -192,7 +193,12 @@ function inheritedInitializers(model: Model, types: ReadonlyMap<string, BoundTyp
 			if (declared.has(title) || !isPublic(declaration)) continue;
 			declared.add(title);
 			const what = `${type.swift}.${title}`;
-			const made = binding(model, types, type, declaration, type.module, "init", false);
+			// It is written in the module that stands on the other of its class's and its declarer's,
+			// which sees both: modules stand on those listed before them.
+			const declarer = rustModule(declaration.module, [declaration.path[0] ?? ""]) ?? type.module;
+			const order = (name: RustModule) => RUST_MODULES.findIndex((config) => config.name === name);
+			const module = order(declarer) > order(type.module) ? declarer : type.module;
+			const made = binding(model, types, type, declaration, module, "init", false);
 			if (made === null) continue;
 			if ("reason" in made) {
 				built.push({ ...made, what });
@@ -222,9 +228,15 @@ function binding(model: Model, types: ReadonlyMap<string, BoundType>, type: Boun
 	if (spelled === null) return skip("a name Swift spells otherwise");
 	const owner = type?.precise ?? null;
 	const references = new Set<string>();
+	// A binding names types of its own module and of those its module stands on, which are listed
+	// before it.
+	const order = (name: RustModule) => RUST_MODULES.findIndex((config) => config.name === name);
 	const bound = (precise: string) => {
-		const found = boundOf(types, precise);
-		if (found !== null) references.add(precise);
+		const own = qualifiedIn(model, declaration.module, precise);
+		const named = types.get(own);
+		if (named === undefined || order(named.module) > order(module)) return null;
+		const found = boundOf(types, own);
+		if (found !== null) references.add(own);
 		return found;
 	};
 	const map = (swift: SwiftType, position: Position): Mapping => mapType(resolved(model, swift, owner), position, bound);

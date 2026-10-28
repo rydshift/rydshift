@@ -3,183 +3,218 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsScriptSuiteRegistry {
-    /// `Foundation.NSScriptSuiteRegistry.shared()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "shared()",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn shared(platform: Platform) -> NsScriptSuiteRegistry {
+impl NsOrderedCollectionDifference {
+    /// `Foundation.NSOrderedCollectionDifference.init(changes:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(changes:)"))]
+    pub fn with_changes(
+        platform: Platform,
+        changes: &[&NsOrderedCollectionChange],
+    ) -> NsOrderedCollectionDifference {
+        let _ = changes;
         platform.never()
     }
 
-    /// `Foundation.NSScriptSuiteRegistry.setShared(_:)`.
+    /// `Foundation.NSOrderedCollectionDifference.init(insert:insertedObjects:remove:removedObjects:additionalChanges:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_method = "setShared(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
+            init = "init(insert:insertedObjects:remove:removedObjects:additionalChanges:)"
         )
     )]
-    pub fn set_shared(platform: Platform, registry: &NsScriptSuiteRegistry) {
-        let _ = registry;
+    pub fn with_insert_inserted_objects_remove_removed_objects_additional_changes(
+        platform: Platform,
+        inserts: &IndexSet,
+        inserted_objects: Option<&[&NsObject]>,
+        removes: &IndexSet,
+        removed_objects: Option<&[&NsObject]>,
+        changes: &[&NsOrderedCollectionChange],
+    ) -> NsOrderedCollectionDifference {
+        let _ = (inserts, inserted_objects, removes, removed_objects, changes);
         platform.never()
     }
 
-    /// `Foundation.NSScriptSuiteRegistry.loadSuites(from:)`.
+    /// `Foundation.NSOrderedCollectionDifference.init(insert:insertedObjects:remove:removedObjects:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "loadSuites(from:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(init = "init(insert:insertedObjects:remove:removedObjects:)")
     )]
-    pub fn load_suites(&self, bundle: &Bundle) {
-        let _ = bundle;
+    pub fn with_insert_inserted_objects_remove_removed_objects(
+        platform: Platform,
+        inserts: &IndexSet,
+        inserted_objects: Option<&[&NsObject]>,
+        removes: &IndexSet,
+        removed_objects: Option<&[&NsObject]>,
+    ) -> NsOrderedCollectionDifference {
+        let _ = (inserts, inserted_objects, removes, removed_objects);
+        platform.never()
+    }
+
+    /// `Foundation.NSOrderedCollectionDifference.insertions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "insertions"))]
+    pub fn insertions(&self) -> Vec<NsOrderedCollectionChange> {
         match self.absent {}
     }
 
-    /// `Foundation.NSScriptSuiteRegistry.register(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "register(_:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn register_ns_script_class_description(
-        &self,
-        class_description: &NsScriptClassDescription,
-    ) {
-        let _ = class_description;
+    /// `Foundation.NSOrderedCollectionDifference.removals`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "removals"))]
+    pub fn removals(&self) -> Vec<NsOrderedCollectionChange> {
         match self.absent {}
     }
 
-    /// `Foundation.NSScriptSuiteRegistry.register(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "register(_:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn register_ns_script_command_description(
-        &self,
-        command_description: &NsScriptCommandDescription,
-    ) {
-        let _ = command_description;
+    /// `Foundation.NSOrderedCollectionDifference.hasChanges`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasChanges"))]
+    pub fn has_changes(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.NSScriptSuiteRegistry.suiteNames`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "suiteNames", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn suite_names(&self) -> Vec<String> {
+    /// `Foundation.NSOrderedCollectionDifference.inverse()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inverse()"))]
+    pub fn inverse(&self) -> NsOrderedCollectionDifference {
         match self.absent {}
     }
 
-    /// `Foundation.NSScriptSuiteRegistry.bundle(forSuite:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "bundle(forSuite:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn bundle(&self, suite_name: &str) -> Option<Bundle> {
-        let _ = suite_name;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSScriptSuiteRegistry.aeteResource(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "aeteResource(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn aete_resource(&self, language_name: &str) -> Option<Vec<u8>> {
-        let _ = language_name;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSScriptSuiteRegistry.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsScriptSuiteRegistry {
+    /// `Foundation.NSOrderedCollectionDifference.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsOrderedCollectionDifference {
         platform.never()
     }
 }
 
-/// `Foundation.NSScriptWhoseTest`.
+/// `Foundation.NSOrderedCollectionDifferenceCalculationOptions`.
 #[cfg_attr(
     rydshift,
     rydshift_tool::apple(
-        class = "Foundation.NSScriptWhoseTest",
-        available = "macOS 15.0, macCatalyst 18.0"
+        raw = "Foundation.NSOrderedCollectionDifferenceCalculationOptions",
+        options
     )
 )]
-pub struct NsScriptWhoseTest {
-    absent: Absent,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsOrderedCollectionDifferenceCalculationOptions(pub usize);
+
+impl NsOrderedCollectionDifferenceCalculationOptions {
+    /// `Foundation.NSOrderedCollectionDifferenceCalculationOptions.omitInsertedObjects`.
+    pub const OMIT_INSERTED_OBJECTS: NsOrderedCollectionDifferenceCalculationOptions =
+        NsOrderedCollectionDifferenceCalculationOptions(1);
+
+    /// `Foundation.NSOrderedCollectionDifferenceCalculationOptions.omitRemovedObjects`.
+    pub const OMIT_REMOVED_OBJECTS: NsOrderedCollectionDifferenceCalculationOptions =
+        NsOrderedCollectionDifferenceCalculationOptions(2);
+
+    /// `Foundation.NSOrderedCollectionDifferenceCalculationOptions.inferMoves`.
+    pub const INFER_MOVES: NsOrderedCollectionDifferenceCalculationOptions =
+        NsOrderedCollectionDifferenceCalculationOptions(4);
 }
 
-impl Clone for NsScriptWhoseTest {
+impl std::ops::BitOr for NsOrderedCollectionDifferenceCalculationOptions {
+    type Output = NsOrderedCollectionDifferenceCalculationOptions;
+
+    fn bitor(
+        self,
+        other: NsOrderedCollectionDifferenceCalculationOptions,
+    ) -> NsOrderedCollectionDifferenceCalculationOptions {
+        NsOrderedCollectionDifferenceCalculationOptions(self.0 | other.0)
+    }
+}
+
+/// `Foundation.NSOrderedSet`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSOrderedSet"))]
+pub struct NsOrderedSet {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsOrderedSet {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsScriptWhoseTest {
+impl NsOrderedSet {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSScriptWhoseTest`.
+    /// The value, where `object` is a `Foundation.NSOrderedSet`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsScriptWhoseTest> {
+    pub fn downcast(object: &NsObject) -> Option<NsOrderedSet> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsScriptWhoseTest) -> bool {
+    pub fn identical(&self, other: &NsOrderedSet) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsScriptWhoseTest {
-    /// `Foundation.NSScriptWhoseTest.isTrue()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "isTrue()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn is_true(&self) -> bool {
+impl NsOrderedSet {
+    /// `Foundation.NSOrderedSet.makeIterator()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeIterator()"))]
+    pub fn make_iterator(&self) -> NsFastEnumerationIterator {
         match self.absent {}
     }
 
-    /// `Foundation.NSScriptWhoseTest.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsScriptWhoseTest {
+    /// `Foundation.NSOrderedSet.underestimatedCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "underestimatedCount"))]
+    pub fn underestimated_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSOrderedSet.filtered(using:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "filtered(using:)"))]
+    pub fn filtered(&self, p: &NsPredicate) -> NsOrderedSet {
+        let _ = p;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSOrderedSet.count`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count"))]
+    pub fn count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSOrderedSet.index(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
+    pub fn index_(&self, object: &NsObject) -> isize {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSOrderedSet.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsOrderedSet {
         platform.never()
     }
 
-    /// `Foundation.NSScriptWhoseTest.init(coder:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsScriptWhoseTest> {
-        let _ = in_coder;
+    /// `Foundation.NSOrderedSet.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsOrderedSet> {
+        let _ = coder;
         platform.never()
+    }
+
+    /// `Foundation.NSOrderedSet.isEqual(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
+    pub fn is_equal(&self, other: &NsOrderedSet) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSOrderedSet.contains(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
+    pub fn contains(&self, object: &NsObject) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSOrderedSet.intersects(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersects(_:)"))]
+    pub fn intersects(&self, other: &NsOrderedSet) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

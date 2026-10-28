@@ -98,103 +98,102 @@ impl NsSwappedFloat {
     }
 }
 
-/// `Foundation.NSTextCheckingResult`.
+/// `Foundation.NSTextCheckingKey`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "Foundation.NSTextCheckingResult")
+    rydshift_tool::apple(structure = "Foundation.NSTextCheckingKey")
 )]
-pub struct NsTextCheckingResult {
-    absent: Absent,
+pub struct NsTextCheckingKey {
+    pub(crate) absent: Absent,
 }
 
-impl Clone for NsTextCheckingResult {
+impl Clone for NsTextCheckingKey {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsTextCheckingResult {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.NSTextCheckingResult`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTextCheckingResult> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTextCheckingResult) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsTextCheckingResult {
-    /// `Foundation.NSTextCheckingResult.resultType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resultType"))]
-    pub fn result_type(&self) -> NsTextCheckingResultCheckingType {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.range`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "range"))]
-    pub fn range(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextCheckingResult> {
-        let _ = coder;
+impl NsTextCheckingKey {
+    /// `Foundation.NSTextCheckingKey.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsTextCheckingKey {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `Foundation.NSTextCheckingResult.orthography`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orthography"))]
-    pub fn orthography(&self) -> Option<NsOrthography> {
-        match self.absent {}
+    /// `Foundation.NSTextCheckingKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsTextCheckingKey {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `Foundation.NSTextCheckingResult.date`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "date"))]
-    pub fn date(&self) -> Option<Date> {
-        match self.absent {}
+    /// `Foundation.NSTextCheckingKey.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> NsTextCheckingKey {
+        platform.never()
     }
 
-    /// `Foundation.NSTextCheckingResult.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
-    pub fn time_zone(&self) -> Option<TimeZone> {
-        match self.absent {}
+    /// `Foundation.NSTextCheckingKey.jobTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "jobTitle"))]
+    pub fn job_title(platform: Platform) -> NsTextCheckingKey {
+        platform.never()
     }
 
-    /// `Foundation.NSTextCheckingResult.duration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration"))]
-    pub fn duration(&self) -> f64 {
-        match self.absent {}
+    /// `Foundation.NSTextCheckingKey.organization`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "organization"))]
+    pub fn organization(platform: Platform) -> NsTextCheckingKey {
+        platform.never()
     }
 
-    /// `Foundation.NSTextCheckingResult.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
-    pub fn url(&self) -> Option<Url> {
-        match self.absent {}
+    /// `Foundation.NSTextCheckingKey.street`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "street"))]
+    pub fn street(platform: Platform) -> NsTextCheckingKey {
+        platform.never()
     }
 
-    /// `Foundation.NSTextCheckingResult.replacementString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "replacementString"))]
-    pub fn replacement_string(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.NSTextCheckingKey.city`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "city"))]
+    pub fn city(platform: Platform) -> NsTextCheckingKey {
+        platform.never()
     }
 
-    /// `Foundation.NSTextCheckingResult.alternativeStrings`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternativeStrings"))]
-    pub fn alternative_strings(&self) -> Option<Vec<String>> {
-        match self.absent {}
+    /// `Foundation.NSTextCheckingKey.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "state"))]
+    pub fn state(platform: Platform) -> NsTextCheckingKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSTextCheckingKey.zip`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zip"))]
+    pub fn zip(platform: Platform) -> NsTextCheckingKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSTextCheckingKey.country`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "country"))]
+    pub fn country(platform: Platform) -> NsTextCheckingKey {
+        platform.never()
+    }
+}
+
+impl NsTextCheckingKey {
+    /// `Foundation.NSTextCheckingKey.phone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "phone"))]
+    pub fn phone(platform: Platform) -> NsTextCheckingKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSTextCheckingKey.airline`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "airline"))]
+    pub fn airline(platform: Platform) -> NsTextCheckingKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSTextCheckingKey.flight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "flight"))]
+    pub fn flight(platform: Platform) -> NsTextCheckingKey {
+        platform.never()
     }
 }

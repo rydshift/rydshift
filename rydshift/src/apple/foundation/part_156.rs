@@ -3,221 +3,212 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMutableDictionary {
-    /// `Foundation.NSMutableDictionary.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsMutableDictionary {
-        platform.never()
-    }
-
-    /// `Foundation.NSMutableDictionary.init(capacity:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(capacity:)"))]
-    pub fn with_capacity(platform: Platform, num_items: isize) -> NsMutableDictionary {
-        let _ = num_items;
-        platform.never()
-    }
-
-    /// `Foundation.NSMutableDictionary.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsMutableDictionary> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSMutableDictionary.removeAllObjects()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllObjects()"))]
-    pub fn remove_all_objects(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableDictionary.init(dictionary:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(dictionary:)"))]
-    pub fn with_dictionary(
+impl NsKeyedUnarchiver {
+    /// `Foundation.NSKeyedUnarchiver.init(forReadingFrom:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forReadingFrom:)", throws))]
+    pub fn with_for_reading_from(
         platform: Platform,
-        other_dictionary: &NsDictionary,
-    ) -> NsMutableDictionary {
-        let _ = other_dictionary;
+        data: &[u8],
+    ) -> Result<NsKeyedUnarchiver, Error> {
+        let _ = data;
         platform.never()
     }
-}
 
-/// `Foundation.NSMutableIndexSet`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSMutableIndexSet"))]
-pub struct NsMutableIndexSet {
-    absent: Absent,
-}
-
-impl Clone for NsMutableIndexSet {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsMutableIndexSet {
-    /// The value as a `Foundation.NSIndexSet`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_index_set(&self) -> NsIndexSet {
+    /// `Foundation.NSKeyedUnarchiver.finishDecoding()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "finishDecoding()"))]
+    pub fn finish_decoding(&self) {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `Foundation.NSKeyedUnarchiver.containsValue(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "containsValue(forKey:)"))]
+    pub fn contains_value(&self, key: &str) -> bool {
+        let _ = key;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSMutableIndexSet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsMutableIndexSet> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsMutableIndexSet) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsMutableIndexSet {
-    /// `Foundation.NSMutableIndexSet.add(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "add(_:)"))]
-    pub fn add_index_set(&self, index_set: &IndexSet) {
-        let _ = index_set;
+    /// `Foundation.NSKeyedUnarchiver.decodeBool(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decodeBool(forKey:)"))]
+    pub fn decode_bool(&self, key: &str) -> bool {
+        let _ = key;
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableIndexSet.remove(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
-    pub fn remove_index_set(&self, index_set: &IndexSet) {
-        let _ = index_set;
+    /// `Foundation.NSKeyedUnarchiver.decodeInt32(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decodeInt32(forKey:)"))]
+    pub fn decode_int32(&self, key: &str) -> i32 {
+        let _ = key;
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableIndexSet.removeAllIndexes()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllIndexes()"))]
-    pub fn remove_all_indexes(&self) {
+    /// `Foundation.NSKeyedUnarchiver.decodeInt64(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decodeInt64(forKey:)"))]
+    pub fn decode_int64(&self, key: &str) -> i64 {
+        let _ = key;
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableIndexSet.add(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "add(_:)"))]
-    pub fn add_isize(&self, value: isize) {
+    /// `Foundation.NSKeyedUnarchiver.decodeFloat(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decodeFloat(forKey:)"))]
+    pub fn decode_float(&self, key: &str) -> f32 {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSKeyedUnarchiver.decodeDouble(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decodeDouble(forKey:)"))]
+    pub fn decode_double(&self, key: &str) -> f64 {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSKeyedUnarchiver.requiresSecureCoding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresSecureCoding"))]
+    pub fn requires_secure_coding(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSKeyedUnarchiver.requiresSecureCoding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresSecureCoding", set))]
+    pub fn set_requires_secure_coding(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
+}
 
-    /// `Foundation.NSMutableIndexSet.remove(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
-    pub fn remove_isize(&self, value: isize) {
-        let _ = value;
+impl NsKeyedUnarchiver {
+    /// `Foundation.NSKeyedUnarchiver.decodingFailurePolicy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decodingFailurePolicy"))]
+    pub fn decoding_failure_policy(&self) -> NsCoderDecodingFailurePolicy {
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableIndexSet.add(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "add(in:)"))]
-    pub fn add_in(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableIndexSet.remove(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(in:)"))]
-    pub fn remove_in(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableIndexSet.shiftIndexesStarting(at:by:)`.
+    /// Sets `Foundation.NSKeyedUnarchiver.decodingFailurePolicy`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "shiftIndexesStarting(at:by:)")
+        rydshift_tool::apple(property = "decodingFailurePolicy", set)
     )]
-    pub fn shift_indexes_starting(&self, index: isize, delta: isize) {
-        let _ = (index, delta);
+    pub fn set_decoding_failure_policy(&self, value: NsCoderDecodingFailurePolicy) {
+        let _ = value;
         match self.absent {}
     }
-
-    /// `Foundation.NSMutableIndexSet.init(indexesIn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(indexesIn:)"))]
-    pub fn with_indexes_in(platform: Platform, range: NsRange) -> NsMutableIndexSet {
-        let _ = range;
-        platform.never()
-    }
-
-    /// `Foundation.NSMutableIndexSet.init(indexSet:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(indexSet:)"))]
-    pub fn with_index_set(platform: Platform, index_set: &IndexSet) -> NsMutableIndexSet {
-        let _ = index_set;
-        platform.never()
-    }
 }
 
-impl NsMutableIndexSet {
-    /// `Foundation.NSMutableIndexSet.init(index:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(index:)"))]
-    pub fn with_index(platform: Platform, value: isize) -> NsMutableIndexSet {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSMutableIndexSet.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsMutableIndexSet> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSMutableIndexSet.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsMutableIndexSet {
-        platform.never()
-    }
-}
-
-/// `Foundation.NSMutableOrderedSet`.
+/// `Foundation.NSLinguisticTag`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "Foundation.NSMutableOrderedSet")
+    rydshift_tool::apple(structure = "Foundation.NSLinguisticTag")
 )]
-pub struct NsMutableOrderedSet {
-    absent: Absent,
+pub struct NsLinguisticTag {
+    pub(crate) absent: Absent,
 }
 
-impl Clone for NsMutableOrderedSet {
+impl Clone for NsLinguisticTag {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsMutableOrderedSet {
-    /// The value as a `Foundation.NSOrderedSet`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_ordered_set(&self) -> NsOrderedSet {
-        match self.absent {}
+impl NsLinguisticTag {
+    /// `Foundation.NSLinguisticTag.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsLinguisticTag {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `Foundation.NSLinguisticTag.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsLinguisticTag {
+        let _ = raw_value;
+        platform.never()
+    }
+}
+
+/// `Foundation.NSLinguisticTagScheme`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.NSLinguisticTagScheme")
+)]
+pub struct NsLinguisticTagScheme {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsLinguisticTagScheme {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// The value, where `object` is a `Foundation.NSMutableOrderedSet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsMutableOrderedSet> {
-        let _ = object;
-        None
+impl NsLinguisticTagScheme {
+    /// `Foundation.NSLinguisticTagScheme.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsLinguisticTagScheme {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsMutableOrderedSet) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `Foundation.NSLinguisticTagScheme.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsLinguisticTagScheme {
+        let _ = raw_value;
+        platform.never()
     }
+}
+
+/// `Foundation.NSLinguisticTagger.Options`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NSLinguisticTagger.Options", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsLinguisticTaggerOptions(pub usize);
+
+impl NsLinguisticTaggerOptions {
+    /// `Foundation.NSLinguisticTagger.Options.omitWords`.
+    pub const OMIT_WORDS: NsLinguisticTaggerOptions = NsLinguisticTaggerOptions(1);
+
+    /// `Foundation.NSLinguisticTagger.Options.omitPunctuation`.
+    pub const OMIT_PUNCTUATION: NsLinguisticTaggerOptions = NsLinguisticTaggerOptions(2);
+
+    /// `Foundation.NSLinguisticTagger.Options.omitWhitespace`.
+    pub const OMIT_WHITESPACE: NsLinguisticTaggerOptions = NsLinguisticTaggerOptions(4);
+
+    /// `Foundation.NSLinguisticTagger.Options.omitOther`.
+    pub const OMIT_OTHER: NsLinguisticTaggerOptions = NsLinguisticTaggerOptions(8);
+
+    /// `Foundation.NSLinguisticTagger.Options.joinNames`.
+    pub const JOIN_NAMES: NsLinguisticTaggerOptions = NsLinguisticTaggerOptions(16);
+}
+
+impl std::ops::BitOr for NsLinguisticTaggerOptions {
+    type Output = NsLinguisticTaggerOptions;
+
+    fn bitor(self, other: NsLinguisticTaggerOptions) -> NsLinguisticTaggerOptions {
+        NsLinguisticTaggerOptions(self.0 | other.0)
+    }
+}
+
+/// `Foundation.NSLinguisticTaggerUnit`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NSLinguisticTaggerUnit")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsLinguisticTaggerUnit(pub isize);
+
+impl NsLinguisticTaggerUnit {
+    /// `Foundation.NSLinguisticTaggerUnit.word`.
+    pub const WORD: NsLinguisticTaggerUnit = NsLinguisticTaggerUnit(0);
+
+    /// `Foundation.NSLinguisticTaggerUnit.sentence`.
+    pub const SENTENCE: NsLinguisticTaggerUnit = NsLinguisticTaggerUnit(1);
+
+    /// `Foundation.NSLinguisticTaggerUnit.paragraph`.
+    pub const PARAGRAPH: NsLinguisticTaggerUnit = NsLinguisticTaggerUnit(2);
+
+    /// `Foundation.NSLinguisticTaggerUnit.document`.
+    pub const DOCUMENT: NsLinguisticTaggerUnit = NsLinguisticTaggerUnit(3);
 }

@@ -97,7 +97,7 @@ impl CharacterSet {
 /// `Foundation.CocoaError`.
 #[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.CocoaError"))]
 pub struct CocoaError {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CocoaError {

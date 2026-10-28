@@ -10,13 +10,20 @@ export const XCODE_BUILD = "17F42";
 export const PLATFORMS = ["macos", "ios", "catalyst"] as const;
 export type Platform = typeof PLATFORMS[number];
 
-/** The modules extracted. Each module's graph has what it declares, and a graph of what it adds
- * to each module it extends (`Foundation@ObjectiveC`). */
-export const EXTRACTED = ["ObjectiveC", "CoreFoundation", "CoreGraphics", "Foundation"] as const;
+/** The modules extracted, each on the platforms that have it. Each module's graph has what it
+ * declares, and a graph of what it adds to each module it extends (`Foundation@ObjectiveC`). */
+export const EXTRACTED: readonly { readonly module: string; readonly on: readonly Platform[] }[] = [
+	{ module: "ObjectiveC", on: PLATFORMS },
+	{ module: "CoreFoundation", on: PLATFORMS },
+	{ module: "CoreGraphics", on: PLATFORMS },
+	{ module: "Foundation", on: PLATFORMS },
+	{ module: "AppKit", on: ["macos"] },
+	{ module: "UIKit", on: ["ios", "catalyst"] },
+];
 
 /** The modules whose types the bindings are on: an extension of any other module's types (Swift's
  * own, Darwin's) adds to nothing bound. */
-export const BOUND_MODULES: ReadonlySet<string> = new Set(EXTRACTED);
+export const BOUND_MODULES: ReadonlySet<string> = new Set(EXTRACTED.map((extracted) => extracted.module));
 
 /** A platform's graphs: each module's own, and its extensions of the modules bound. */
 export type PlatformGraphs = readonly Graph[];
@@ -116,7 +123,7 @@ export async function loadInputs(): Promise<Inputs> {
 		const target = await sdk(platform);
 		sdks.set(platform, target);
 		const directory = `${root}/${platform}`;
-		for (const module of EXTRACTED) await extract(module, platform, target, directory);
+		for (const extracted of EXTRACTED) if (extracted.on.includes(platform)) await extract(extracted.module, platform, target, directory);
 		const files: string[] = [];
 		for await (const entry of Deno.readDir(directory)) if (entry.isFile && isRead(entry.name)) files.push(entry.name);
 		files.sort(codeUnitOrder);

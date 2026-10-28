@@ -35,7 +35,7 @@ impl DateFormatStyleSymbolSecond {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.SecondFraction")
 )]
 pub struct DateFormatStyleSymbolSecondFraction {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolSecondFraction {
@@ -79,7 +79,7 @@ impl DateFormatStyleSymbolSecondFraction {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.StandaloneMonth")
 )]
 pub struct DateFormatStyleSymbolStandaloneMonth {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolStandaloneMonth {
@@ -133,7 +133,7 @@ impl DateFormatStyleSymbolStandaloneMonth {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.StandaloneQuarter")
 )]
 pub struct DateFormatStyleSymbolStandaloneQuarter {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolStandaloneQuarter {
@@ -187,7 +187,7 @@ impl DateFormatStyleSymbolStandaloneQuarter {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.StandaloneWeekday")
 )]
 pub struct DateFormatStyleSymbolStandaloneWeekday {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolStandaloneWeekday {

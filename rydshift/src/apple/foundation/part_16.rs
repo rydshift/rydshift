@@ -237,7 +237,7 @@ pub enum CalendarMatchingPolicy {
     rydshift_tool::apple(structure = "Foundation.Calendar.RecurrenceRule")
 )]
 pub struct CalendarRecurrenceRule {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CalendarRecurrenceRule {

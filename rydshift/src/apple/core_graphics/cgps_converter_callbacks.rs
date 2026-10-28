@@ -12,7 +12,7 @@
     )
 )]
 pub struct CgpsConverterCallbacks {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgpsConverterCallbacks {
@@ -62,7 +62,7 @@ impl CgpsConverterCallbacks {
     rydshift_tool::apple(class = "CoreGraphics.ColorSyncProfile")
 )]
 pub struct ColorSyncProfile {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for ColorSyncProfile {
@@ -84,7 +84,7 @@ impl ColorSyncProfile {
 /// `CoreGraphics.IOSurfaceRef`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "CoreGraphics.IOSurfaceRef"))]
 pub struct IoSurfaceRef {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for IoSurfaceRef {

@@ -194,7 +194,7 @@ impl ComparisonResult {
     rydshift_tool::apple(structure = "Foundation.CurrencyFormatStyleConfiguration.Presentation")
 )]
 pub struct CurrencyFormatStyleConfigurationPresentation {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CurrencyFormatStyleConfigurationPresentation {
@@ -244,7 +244,7 @@ impl CurrencyFormatStyleConfigurationPresentation {
     )
 )]
 pub struct CurrencyFormatStyleConfigurationSignDisplayStrategy {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CurrencyFormatStyleConfigurationSignDisplayStrategy {

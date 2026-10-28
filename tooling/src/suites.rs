@@ -116,10 +116,18 @@ pub const SUITES: &[Suite] = &[
         run: Run::Never,
         platform: Some(HostPlatform::Web),
     },
-    // Apple's bindings, written by hand, over what Foundation does on every platform.
+    // Apple's bindings, as `rydshift::apple` generates them, over what Foundation does on every
+    // platform.
     Suite {
         package: "fixtures_apple",
         directory: "fixtures/apple",
+        run: Run::Expected,
+        platform: Some(HostPlatform::Apple),
+    },
+    // AppKit's, on the Mac.
+    Suite {
+        package: "fixtures_appkit",
+        directory: "fixtures/appkit",
         run: Run::Expected,
         platform: Some(HostPlatform::Apple),
     },

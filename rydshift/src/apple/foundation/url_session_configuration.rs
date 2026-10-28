@@ -9,7 +9,7 @@
     rydshift_tool::apple(class = "Foundation.URLSessionConfiguration")
 )]
 pub struct UrlSessionConfiguration {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for UrlSessionConfiguration {

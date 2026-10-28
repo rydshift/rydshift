@@ -3,169 +3,186 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlCache {
-    /// `Foundation.URLCache.init(memoryCapacity:diskCapacity:directory:)`.
+impl TimeZone {
+    /// `Foundation.TimeZone.knownTimeZoneIdentifiers`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(memoryCapacity:diskCapacity:directory:)")
+        rydshift_tool::apple(static_property = "knownTimeZoneIdentifiers")
     )]
-    pub fn with_memory_capacity_disk_capacity_directory(
-        platform: Platform,
-        memory_capacity: isize,
-        disk_capacity: isize,
-        directory: Option<&Url>,
-    ) -> UrlCache {
-        let _ = (memory_capacity, disk_capacity, directory);
+    pub fn known_time_zone_identifiers(platform: Platform) -> Vec<String> {
         platform.never()
     }
 
-    /// `Foundation.URLCache.shared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
-    pub fn shared(platform: Platform) -> UrlCache {
-        platform.never()
-    }
-
-    /// Sets `Foundation.URLCache.shared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared", set))]
-    pub fn set_shared(platform: Platform, value: &UrlCache) {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.URLCache.cachedResponse(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cachedResponse(for:)"))]
-    pub fn cached_response(&self, request: &UrlRequest) -> Option<CachedUrlResponse> {
-        let _ = request;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLCache.storeCachedResponse(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "storeCachedResponse(_:for:)"))]
-    pub fn store_cached_response_for_url_request(
-        &self,
-        cached_response: &CachedUrlResponse,
-        request: &UrlRequest,
-    ) {
-        let _ = (cached_response, request);
-        match self.absent {}
-    }
-
-    /// `Foundation.URLCache.removeCachedResponse(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeCachedResponse(for:)"))]
-    pub fn remove_cached_response_for_url_request(&self, request: &UrlRequest) {
-        let _ = request;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLCache.removeAllCachedResponses()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllCachedResponses()"))]
-    pub fn remove_all_cached_responses(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLCache.removeCachedResponses(since:)`.
+    /// `Foundation.TimeZone.timeZoneDataVersion`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "removeCachedResponses(since:)")
+        rydshift_tool::apple(static_property = "timeZoneDataVersion")
     )]
-    pub fn remove_cached_responses(&self, date: &Date) {
+    pub fn time_zone_data_version(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.init(identifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
+    pub fn with_identifier(platform: Platform, identifier: &str) -> Option<TimeZone> {
+        let _ = identifier;
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.init(secondsFromGMT:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(secondsFromGMT:)"))]
+    pub fn with_seconds_from_gmt(platform: Platform, seconds: isize) -> Option<TimeZone> {
+        let _ = seconds;
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.init(abbreviation:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(abbreviation:)"))]
+    pub fn with_abbreviation(platform: Platform, abbreviation: &str) -> Option<TimeZone> {
+        let _ = abbreviation;
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
+    pub fn current(platform: Platform) -> TimeZone {
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.autoupdatingCurrent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "autoupdatingCurrent")
+    )]
+    pub fn autoupdating_current(platform: Platform) -> TimeZone {
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.secondsFromGMT(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "secondsFromGMT(for:)"))]
+    pub fn seconds_from_gmt(&self, date: &Date) -> isize {
         let _ = date;
         match self.absent {}
     }
 
-    /// `Foundation.URLCache.memoryCapacity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "memoryCapacity"))]
-    pub fn memory_capacity(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLCache.memoryCapacity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "memoryCapacity", set))]
-    pub fn set_memory_capacity(&self, value: isize) {
-        let _ = value;
+    /// `Foundation.TimeZone.abbreviation(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "abbreviation(for:)"))]
+    pub fn abbreviation(&self, date: &Date) -> Option<String> {
+        let _ = date;
         match self.absent {}
     }
 }
 
-impl UrlCache {
-    /// `Foundation.URLCache.diskCapacity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "diskCapacity"))]
-    pub fn disk_capacity(&self) -> isize {
+impl TimeZone {
+    /// `Foundation.TimeZone.isDaylightSavingTime(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDaylightSavingTime(for:)"))]
+    pub fn is_daylight_saving_time(&self, date: &Date) -> bool {
+        let _ = date;
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLCache.diskCapacity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "diskCapacity", set))]
-    pub fn set_disk_capacity(&self, value: isize) {
-        let _ = value;
+    /// `Foundation.TimeZone.daylightSavingTimeOffset(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "daylightSavingTimeOffset(for:)")
+    )]
+    pub fn daylight_saving_time_offset(&self, date: &Date) -> f64 {
+        let _ = date;
         match self.absent {}
     }
 
-    /// `Foundation.URLCache.currentMemoryUsage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentMemoryUsage"))]
-    pub fn current_memory_usage(&self) -> isize {
+    /// `Foundation.TimeZone.nextDaylightSavingTimeTransition(after:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "nextDaylightSavingTimeTransition(after:)")
+    )]
+    pub fn next_daylight_saving_time_transition_after(&self, date: &Date) -> Option<Date> {
+        let _ = date;
         match self.absent {}
     }
 
-    /// `Foundation.URLCache.currentDiskUsage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentDiskUsage"))]
-    pub fn current_disk_usage(&self) -> isize {
+    /// `Foundation.TimeZone.nextDaylightSavingTimeTransition`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "nextDaylightSavingTimeTransition")
+    )]
+    pub fn next_daylight_saving_time_transition(&self) -> Option<Date> {
         match self.absent {}
     }
 
-    /// `Foundation.URLCache.storeCachedResponse(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "storeCachedResponse(_:for:)"))]
-    pub fn store_cached_response_for_url_session_data_task(
+    /// `Foundation.TimeZone.localizedName(for:locale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "localizedName(for:locale:)"))]
+    pub fn localized_name(
         &self,
-        cached_response: &CachedUrlResponse,
-        data_task: &UrlSessionDataTask,
-    ) {
-        let _ = (cached_response, data_task);
+        style: NsTimeZoneNameStyle,
+        locale: Option<&Locale>,
+    ) -> Option<String> {
+        let _ = (style, locale);
         match self.absent {}
     }
 
-    /// `Foundation.URLCache.removeCachedResponse(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeCachedResponse(for:)"))]
-    pub fn remove_cached_response_for_url_session_data_task(&self, data_task: &UrlSessionDataTask) {
-        let _ = data_task;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLCache.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UrlCache {
+    /// `Foundation.TimeZone.gmt`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gmt"))]
+    pub fn gmt(platform: Platform) -> TimeZone {
         platform.never()
     }
+
+    /// `Foundation.TimeZone.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
 }
 
-/// `Foundation.URLCache.StoragePolicy`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.URLCache.StoragePolicy")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UrlCacheStoragePolicy(pub usize);
-
-impl UrlCacheStoragePolicy {
-    /// `Foundation.URLCache.StoragePolicy.allowed`.
-    pub const ALLOWED: UrlCacheStoragePolicy = UrlCacheStoragePolicy(0);
-
-    /// `Foundation.URLCache.StoragePolicy.allowedInMemoryOnly`.
-    pub const ALLOWED_IN_MEMORY_ONLY: UrlCacheStoragePolicy = UrlCacheStoragePolicy(1);
-
-    /// `Foundation.URLCache.StoragePolicy.notAllowed`.
-    pub const NOT_ALLOWED: UrlCacheStoragePolicy = UrlCacheStoragePolicy(2);
+/// `Foundation.Timer`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Timer"))]
+pub struct Timer {
+    pub(crate) absent: Absent,
 }
 
-/// `Foundation.URLComponents`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.URLComponents"))]
-pub struct UrlComponents {
-    absent: Absent,
-}
-
-impl Clone for UrlComponents {
+impl Clone for Timer {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl Timer {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.Timer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<Timer> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &Timer) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

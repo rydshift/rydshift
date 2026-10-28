@@ -3,190 +3,200 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NumberFormatter {
-    /// Sets `Foundation.NumberFormatter.usesSignificantDigits`.
+impl NsUserAppleScriptTask {
+    /// `Foundation.NSUserAppleScriptTask.init(url:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "usesSignificantDigits", set)
+        rydshift_tool::apple(init = "init(url:)", throws, available = "macOS 15.0")
     )]
-    pub fn set_uses_significant_digits(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    pub fn with_url(platform: Platform, url: &Url) -> Result<NsUserAppleScriptTask, Error> {
+        let _ = url;
+        platform.never()
     }
 
-    /// `Foundation.NumberFormatter.minimumSignificantDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumSignificantDigits"))]
-    pub fn minimum_significant_digits(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.minimumSignificantDigits`.
+    /// `Foundation.NSUserAppleScriptTask.init()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "minimumSignificantDigits", set)
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
     )]
-    pub fn set_minimum_significant_digits(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
+    pub fn new(platform: Platform) -> NsUserAppleScriptTask {
+        platform.never()
     }
+}
 
-    /// `Foundation.NumberFormatter.maximumSignificantDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumSignificantDigits"))]
-    pub fn maximum_significant_digits(&self) -> isize {
-        match self.absent {}
-    }
+/// `Foundation.NSUserAutomatorTask`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.NSUserAutomatorTask", available = "macOS 15.0")
+)]
+pub struct NsUserAutomatorTask {
+    pub(crate) absent: Absent,
+}
 
-    /// Sets `Foundation.NumberFormatter.maximumSignificantDigits`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "maximumSignificantDigits", set)
-    )]
-    pub fn set_maximum_significant_digits(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.isPartialStringValidationEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isPartialStringValidationEnabled")
-    )]
-    pub fn is_partial_string_validation_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.isPartialStringValidationEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isPartialStringValidationEnabled", set)
-    )]
-    pub fn set_is_partial_string_validation_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.hasThousandSeparators`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "hasThousandSeparators", available = "macOS 15.0")
-    )]
-    pub fn has_thousand_separators(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.hasThousandSeparators`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "hasThousandSeparators", set, available = "macOS 15.0")
-    )]
-    pub fn set_has_thousand_separators(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.thousandSeparator`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "thousandSeparator", available = "macOS 15.0")
-    )]
-    pub fn thousand_separator(&self) -> Option<String> {
+impl Clone for NsUserAutomatorTask {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NumberFormatter {
-    /// Sets `Foundation.NumberFormatter.thousandSeparator`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "thousandSeparator", set, available = "macOS 15.0")
-    )]
-    pub fn set_thousand_separator(&self, value: Option<&str>) {
-        let _ = value;
+impl NsUserAutomatorTask {
+    /// The value as a `Foundation.NSUserScriptTask`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_user_script_task(&self) -> NsUserScriptTask {
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.localizesFormat`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "localizesFormat", available = "macOS 15.0")
-    )]
-    pub fn localizes_format(&self) -> bool {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.localizesFormat`.
+    /// The value, where `object` is a `Foundation.NSUserAutomatorTask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsUserAutomatorTask> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsUserAutomatorTask) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsUserAutomatorTask {
+    /// `Foundation.NSUserAutomatorTask.init(url:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "localizesFormat", set, available = "macOS 15.0")
+        rydshift_tool::apple(init = "init(url:)", throws, available = "macOS 15.0")
     )]
-    pub fn set_localizes_format(&self, value: bool) {
-        let _ = value;
+    pub fn with_url(platform: Platform, url: &Url) -> Result<NsUserAutomatorTask, Error> {
+        let _ = url;
+        platform.never()
+    }
+
+    /// `Foundation.NSUserAutomatorTask.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
+    )]
+    pub fn new(platform: Platform) -> NsUserAutomatorTask {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSUserScriptTask`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.NSUserScriptTask", available = "macOS 15.0")
+)]
+pub struct NsUserScriptTask {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsUserScriptTask {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsUserScriptTask {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.format`.
+    /// The value, where `object` is a `Foundation.NSUserScriptTask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsUserScriptTask> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsUserScriptTask) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsUserScriptTask {
+    /// `Foundation.NSUserScriptTask.init(url:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "format", available = "macOS 15.0")
+        rydshift_tool::apple(init = "init(url:)", throws, available = "macOS 15.0")
     )]
-    pub fn format(&self) -> String {
+    pub fn with_url(platform: Platform, url: &Url) -> Result<NsUserScriptTask, Error> {
+        let _ = url;
+        platform.never()
+    }
+
+    /// `Foundation.NSUserScriptTask.scriptURL`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "scriptURL", available = "macOS 15.0")
+    )]
+    pub fn script_url(&self) -> Url {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.format`.
+    /// `Foundation.NSUserScriptTask.init()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "format", set, available = "macOS 15.0")
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
     )]
-    pub fn set_format(&self, value: &str) {
-        let _ = value;
+    pub fn new(platform: Platform) -> NsUserScriptTask {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSUserUnixTask`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.NSUserUnixTask", available = "macOS 15.0")
+)]
+pub struct NsUserUnixTask {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsUserUnixTask {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsUserUnixTask {
+    /// The value as a `Foundation.NSUserScriptTask`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_user_script_task(&self) -> NsUserScriptTask {
         match self.absent {}
     }
 
-    /// `Foundation.NumberFormatter.attributedStringForZero`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "attributedStringForZero", available = "macOS 15.0")
-    )]
-    pub fn attributed_string_for_zero(&self) -> NsAttributedString {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NumberFormatter.attributedStringForZero`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "attributedStringForZero", set, available = "macOS 15.0")
-    )]
-    pub fn set_attributed_string_for_zero(&self, value: &NsAttributedString) {
-        let _ = value;
-        match self.absent {}
+    /// The value, where `object` is a `Foundation.NSUserUnixTask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsUserUnixTask> {
+        let _ = object;
+        None
     }
 
-    /// `Foundation.NumberFormatter.attributedStringForNil`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "attributedStringForNil", available = "macOS 15.0")
-    )]
-    pub fn attributed_string_for_nil(&self) -> NsAttributedString {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NumberFormatter.attributedStringForNil`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "attributedStringForNil", set, available = "macOS 15.0")
-    )]
-    pub fn set_attributed_string_for_nil(&self, value: &NsAttributedString) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NumberFormatter.attributedStringForNotANumber`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "attributedStringForNotANumber", available = "macOS 15.0")
-    )]
-    pub fn attributed_string_for_not_a_number(&self) -> NsAttributedString {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsUserUnixTask) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

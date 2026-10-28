@@ -9,6 +9,7 @@ export type SwiftType =
 	| { readonly kind: "array"; readonly element: SwiftType }
 	| { readonly kind: "tuple"; readonly parts: readonly SwiftType[] }
 	| { readonly kind: "function"; readonly params: readonly SwiftType[]; readonly output: SwiftType; readonly sendable: boolean; readonly delivery: Delivery }
+	| { readonly kind: "any" }
 	| { readonly kind: "unsupported"; readonly reason: string };
 
 /** When the platform calls a closure, as its type says: one that does not escape during the call,
@@ -122,12 +123,22 @@ class Parser {
 		}
 		const token = this.peek();
 		if (token === undefined) return unsupported("no type");
+		// `Any` and `AnyObject`, which an object of Objective-C's is one of.
+		if (token.kind === "word" && (token.spelling === "Any" || token.spelling === "AnyObject")) {
+			this.position += 1;
+			return this.postfix({ kind: "any" });
+		}
 		if (token.kind === "word") {
 			this.position += 1;
 			const reason = WORDS[token.spelling];
 			return unsupported(reason ?? `\`${token.spelling}\``);
 		}
-		let type = this.primary();
+		return this.postfix(this.primary());
+	}
+
+	/** `type` with what follows it: an optional, or what makes it no type a binding crosses. */
+	postfix(read: SwiftType): SwiftType {
+		let type = read;
 		for (;;) {
 			if (this.mark("?") || this.mark("!")) type = type.kind === "optional" ? unsupported("an optional of an optional") : { kind: "optional", inner: type };
 			else if (this.mark("&")) return unsupported("a composition of protocols");
@@ -253,6 +264,7 @@ const STRING = "s:SS";
 const DATA = "s:10Foundation4DataV";
 const UINT = "s:Su";
 const UINT8 = "s:s5UInt8V";
+const NS_OBJECT = "c:objc(cs)NSObject";
 
 /** How `type` crosses at `position`; `nested` where it is inside an optional or an array. */
 export function mapType(type: SwiftType, position: Position, bound: (precise: string) => Bound | null, nested = false): Mapping {
@@ -263,6 +275,12 @@ export function mapType(type: SwiftType, position: Position, bound: (precise: st
 			return { skipped: type.parts.length === 0 ? "`()` as a value" : "a tuple" };
 		case "function":
 			return mapCallback(type, position, bound, nested);
+		// An object handed where Swift takes `Any` is the object: a parameter takes `NSObject`.
+		case "any": {
+			if (position !== "parameter") return { skipped: "`Any`" };
+			const object = bound(NS_OBJECT);
+			return object === null ? { skipped: "`Any`" } : { rust: `&${object.rust}`, swift: object.swift };
+		}
 		case "optional": {
 			const inner = mapType(type.inner, position, bound, true);
 			if ("skipped" in inner) return inner;

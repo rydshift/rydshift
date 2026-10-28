@@ -6,7 +6,7 @@
 /// `Foundation.Locale.Region`.
 #[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.Locale.Region"))]
 pub struct LocaleRegion {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for LocaleRegion {

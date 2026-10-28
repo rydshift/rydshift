@@ -9,7 +9,7 @@
     rydshift_tool::apple(class = "Foundation.URLSessionStreamTask")
 )]
 pub struct UrlSessionStreamTask {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for UrlSessionStreamTask {
@@ -76,7 +76,7 @@ impl UrlSessionStreamTask {
 /// `Foundation.URLSessionTask`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.URLSessionTask"))]
 pub struct UrlSessionTask {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for UrlSessionTask {

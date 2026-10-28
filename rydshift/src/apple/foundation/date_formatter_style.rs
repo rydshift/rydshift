@@ -28,7 +28,7 @@ impl DateFormatterStyle {
 /// `Foundation.DateInterval`.
 #[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.DateInterval"))]
 pub struct DateInterval {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateInterval {
@@ -153,7 +153,7 @@ impl DateInterval {
     rydshift_tool::apple(structure = "Foundation.Date.IntervalFormatStyle")
 )]
 pub struct DateIntervalFormatStyle {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateIntervalFormatStyle {

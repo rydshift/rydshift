@@ -10,6 +10,7 @@ const INT = named("Int", "s:Si");
 const handles: Record<string, Bound> = {
 	"c:objc(cs)NSString": { rust: "NsString", swift: "Foundation.NSString", handle: true, class: true },
 	"c:@S@_NSRange": { rust: "NsRange", swift: "Foundation.NSRange", handle: false, class: false },
+	"c:objc(cs)NSObject": { rust: "NsObject", swift: "ObjectiveC.NSObject", handle: true, class: true },
 };
 const bound = (precise: string) => handles[precise] ?? null;
 
@@ -55,6 +56,12 @@ describe("types", () => {
 		expect(mapType(parseType([named("UInt", "s:Su")]), "output", bound)).toEqual({ skipped: "a `UInt`, which no Rust integer crosses as" });
 		expect(mapType(parseType([text("["), named("UInt8", "s:s5UInt8V"), text("]")]), "output", bound)).toEqual({ skipped: "an array of `UInt8`, which `[u8]` crosses as `Data`" });
 		expect(mapType(parseType([named("NSCoder", "c:objc(cs)NSCoder")]), "parameter", bound)).toEqual({ skipped: "`NSCoder`, which is not bound" });
+	});
+
+	it("takes an object where Swift takes `Any`, and gives none back", () => {
+		const any = parseType([{ kind: "keyword", spelling: "Any", precise: null }, text("?")]);
+		expect(mapType(any, "parameter", bound)).toEqual({ rust: "Option<&NsObject>", swift: "Swift.Optional<ObjectiveC.NSObject>" });
+		expect(mapType(any, "output", bound)).toEqual({ skipped: "`Any`" });
 	});
 
 	it("takes a closure as a boxed `FnMut`, called when its type says", () => {

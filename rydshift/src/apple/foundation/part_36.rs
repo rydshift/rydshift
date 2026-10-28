@@ -158,7 +158,7 @@ impl DateFormatStyleAttributed {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.DateStyle")
 )]
 pub struct DateFormatStyleDateStyle {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleDateStyle {
@@ -212,7 +212,7 @@ impl DateFormatStyleDateStyle {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol")
 )]
 pub struct DateFormatStyleSymbol {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbol {

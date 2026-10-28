@@ -3,184 +3,209 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsBundleResourceRequest {
-    /// `Foundation.NSBundleResourceRequest.loadingPriority`.
+impl NsAppleEventDescriptor {
+    /// `Foundation.NSAppleEventDescriptor.init(bundleIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(bundleIdentifier:)", available = "macOS 15.0")
+    )]
+    pub fn with_bundle_identifier(
+        platform: Platform,
+        bundle_identifier: &str,
+    ) -> NsAppleEventDescriptor {
+        let _ = bundle_identifier;
+        platform.never()
+    }
+
+    /// `Foundation.NSAppleEventDescriptor.init(applicationURL:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(applicationURL:)", available = "macOS 15.0")
+    )]
+    pub fn with_application_url(
+        platform: Platform,
+        application_url: &Url,
+    ) -> NsAppleEventDescriptor {
+        let _ = application_url;
+        platform.never()
+    }
+
+    /// `Foundation.NSAppleEventDescriptor.data`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "data", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn data(&self) -> Vec<u8> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSAppleEventDescriptor.booleanValue`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "loadingPriority",
-            available = "iOS 18.0, macCatalyst 18.0"
+            property = "booleanValue",
+            available = "macOS 15.0, macCatalyst 18.0"
         )
     )]
-    pub fn loading_priority(&self) -> f64 {
+    pub fn boolean_value(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSBundleResourceRequest.loadingPriority`.
+    /// `Foundation.NSAppleEventDescriptor.int32Value`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "loadingPriority",
-            set,
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(property = "int32Value", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn set_loading_priority(&self, value: f64) {
-        let _ = value;
+    pub fn int32_value(&self) -> i32 {
         match self.absent {}
     }
 
-    /// `Foundation.NSBundleResourceRequest.bundle`.
+    /// `Foundation.NSAppleEventDescriptor.doubleValue`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "bundle", available = "iOS 18.0, macCatalyst 18.0")
+        rydshift_tool::apple(property = "doubleValue", available = "macOS 15.0")
     )]
-    pub fn bundle(&self) -> Bundle {
+    pub fn double_value(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `Foundation.NSBundleResourceRequest.conditionallyBeginAccessingResources(completionHandler:)`.
+    /// `Foundation.NSAppleEventDescriptor.stringValue`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "conditionallyBeginAccessingResources(completionHandler:)",
-            available = "iOS 18.0, macCatalyst 18.0",
-            callback = "hopped"
-        )
+        rydshift_tool::apple(property = "stringValue", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn conditionally_begin_accessing_resources(
-        &self,
-        completion_handler: Box<dyn FnMut(bool)>,
-    ) {
-        let _ = completion_handler;
+    pub fn string_value(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSBundleResourceRequest.endAccessingResources()`.
+    /// `Foundation.NSAppleEventDescriptor.dateValue`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "endAccessingResources()",
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(property = "dateValue", available = "macOS 15.0")
     )]
-    pub fn end_accessing_resources(&self) {
+    pub fn date_value(&self) -> Option<Date> {
         match self.absent {}
     }
 
-    /// `Foundation.NSBundleResourceRequest.progress`.
+    /// `Foundation.NSAppleEventDescriptor.fileURLValue`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "progress", available = "iOS 18.0, macCatalyst 18.0")
+        rydshift_tool::apple(property = "fileURLValue", available = "macOS 15.0")
     )]
-    pub fn progress(&self) -> Progress {
+    pub fn file_url_value(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSAppleEventDescriptor.isRecordDescriptor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isRecordDescriptor", available = "macOS 15.0")
+    )]
+    pub fn is_record_descriptor(&self) -> bool {
         match self.absent {}
     }
 }
 
-/// `Foundation.NSCalendar`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSCalendar"))]
-pub struct NsCalendar {
-    absent: Absent,
+impl NsAppleEventDescriptor {
+    /// `Foundation.NSAppleEventDescriptor.numberOfItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "numberOfItems",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn number_of_items(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSAppleEventDescriptor.insert(_:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insert(_:at:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn insert(&self, descriptor: &NsAppleEventDescriptor, index: isize) {
+        let _ = (descriptor, index);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSAppleEventDescriptor.atIndex(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "atIndex(_:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn at_index(&self, index: isize) -> Option<NsAppleEventDescriptor> {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSAppleEventDescriptor.remove(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "remove(at:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn remove(&self, index: isize) {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSAppleEventDescriptor.init(coder:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsAppleEventDescriptor> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSAppleEventDescriptor.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn new(platform: Platform) -> NsAppleEventDescriptor {
+        platform.never()
+    }
 }
 
-impl Clone for NsCalendar {
+/// `Foundation.NSAppleEventManager`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "Foundation.NSAppleEventManager",
+        available = "macOS 15.0, macCatalyst 18.0"
+    )
+)]
+pub struct NsAppleEventManager {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsAppleEventManager {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsCalendar {
+impl NsAppleEventManager {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSCalendar`.
+    /// The value, where `object` is a `Foundation.NSAppleEventManager`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsCalendar> {
+    pub fn downcast(object: &NsObject) -> Option<NsAppleEventManager> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsCalendar) -> bool {
+    pub fn identical(&self, other: &NsAppleEventManager) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsCalendar {
-    /// `Foundation.NSCalendar.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> Calendar {
-        platform.never()
-    }
-
-    /// `Foundation.NSCalendar.autoupdatingCurrent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "autoupdatingCurrent")
-    )]
-    pub fn autoupdating_current(platform: Platform) -> Calendar {
-        platform.never()
-    }
-
-    /// `Foundation.NSCalendar.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Option<Locale> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSCalendar.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&self, value: Option<&Locale>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
-    pub fn time_zone(&self) -> TimeZone {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSCalendar.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone", set))]
-    pub fn set_time_zone(&self, value: &TimeZone) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.firstWeekday`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstWeekday"))]
-    pub fn first_weekday(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSCalendar.firstWeekday`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstWeekday", set))]
-    pub fn set_first_weekday(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSCalendar.minimumDaysInFirstWeek`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumDaysInFirstWeek"))]
-    pub fn minimum_days_in_first_week(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSCalendar.minimumDaysInFirstWeek`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "minimumDaysInFirstWeek", set)
-    )]
-    pub fn set_minimum_days_in_first_week(&self, value: isize) {
-        let _ = value;
         match self.absent {}
     }
 }

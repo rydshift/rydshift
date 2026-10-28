@@ -3,221 +3,248 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl XmlElement {
-    /// `Foundation.XMLElement.attribute(forName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "attribute(forName:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn attribute_for_name(&self, name: &str) -> Option<XmlNode> {
-        let _ = name;
-        match self.absent {}
+impl UrlErrorCode {
+    /// `Foundation.URLError.Code.dnsLookupFailed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dnsLookupFailed"))]
+    pub fn dns_lookup_failed(platform: Platform) -> UrlErrorCode {
+        platform.never()
     }
 
-    /// `Foundation.XMLElement.attribute(forLocalName:uri:)`.
+    /// `Foundation.URLError.Code.httpTooManyRedirects`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "attribute(forLocalName:uri:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(static_property = "httpTooManyRedirects")
     )]
-    pub fn attribute_for_local_name_uri(
-        &self,
-        local_name: &str,
-        uri: Option<&str>,
-    ) -> Option<XmlNode> {
-        let _ = (local_name, uri);
-        match self.absent {}
+    pub fn http_too_many_redirects(platform: Platform) -> UrlErrorCode {
+        platform.never()
     }
 
-    /// `Foundation.XMLElement.addNamespace(_:)`.
+    /// `Foundation.URLError.Code.resourceUnavailable`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "addNamespace(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(static_property = "resourceUnavailable")
     )]
-    pub fn add_namespace(&self, a_namespace: &XmlNode) {
-        let _ = a_namespace;
-        match self.absent {}
+    pub fn resource_unavailable(platform: Platform) -> UrlErrorCode {
+        platform.never()
     }
 
-    /// `Foundation.XMLElement.removeNamespace(forPrefix:)`.
+    /// `Foundation.URLError.Code.notConnectedToInternet`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "removeNamespace(forPrefix:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(static_property = "notConnectedToInternet")
     )]
-    pub fn remove_namespace(&self, name: &str) {
-        let _ = name;
-        match self.absent {}
+    pub fn not_connected_to_internet(platform: Platform) -> UrlErrorCode {
+        platform.never()
     }
 
-    /// `Foundation.XMLElement.namespaces`.
+    /// `Foundation.URLError.Code.redirectToNonExistentLocation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "namespaces", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(static_property = "redirectToNonExistentLocation")
     )]
-    pub fn namespaces(&self) -> Option<Vec<XmlNode>> {
-        match self.absent {}
+    pub fn redirect_to_non_existent_location(platform: Platform) -> UrlErrorCode {
+        platform.never()
     }
 
-    /// Sets `Foundation.XMLElement.namespaces`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "namespaces",
-            set,
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn set_namespaces(&self, value: Option<&[&XmlNode]>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.URLError.Code.badServerResponse`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "badServerResponse"))]
+    pub fn bad_server_response(platform: Platform) -> UrlErrorCode {
+        platform.never()
     }
 
-    /// `Foundation.XMLElement.namespace(forPrefix:)`.
+    /// `Foundation.URLError.Code.userCancelledAuthentication`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "namespace(forPrefix:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(static_property = "userCancelledAuthentication")
     )]
-    pub fn namespace(&self, name: &str) -> Option<XmlNode> {
-        let _ = name;
-        match self.absent {}
+    pub fn user_cancelled_authentication(platform: Platform) -> UrlErrorCode {
+        platform.never()
     }
 
-    /// `Foundation.XMLElement.resolveNamespace(forName:)`.
+    /// `Foundation.URLError.Code.userAuthenticationRequired`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "resolveNamespace(forName:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(static_property = "userAuthenticationRequired")
     )]
-    pub fn resolve_namespace(&self, name: &str) -> Option<XmlNode> {
-        let _ = name;
-        match self.absent {}
+    pub fn user_authentication_required(platform: Platform) -> UrlErrorCode {
+        platform.never()
     }
 
-    /// `Foundation.XMLElement.resolvePrefix(forNamespaceURI:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "resolvePrefix(forNamespaceURI:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn resolve_prefix(&self, namespace_uri: &str) -> Option<String> {
-        let _ = namespace_uri;
-        match self.absent {}
+    /// `Foundation.URLError.Code.zeroByteResource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zeroByteResource"))]
+    pub fn zero_byte_resource(platform: Platform) -> UrlErrorCode {
+        platform.never()
     }
 
-    /// `Foundation.XMLElement.insertChild(_:at:)`.
+    /// `Foundation.URLError.Code.cannotDecodeRawData`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "insertChild(_:at:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(static_property = "cannotDecodeRawData")
     )]
-    pub fn insert_child(&self, child: &XmlNode, index: isize) {
-        let _ = (child, index);
-        match self.absent {}
+    pub fn cannot_decode_raw_data(platform: Platform) -> UrlErrorCode {
+        platform.never()
     }
 }
 
-impl XmlElement {
-    /// `Foundation.XMLElement.insertChildren(_:at:)`.
+impl UrlErrorCode {
+    /// `Foundation.URLError.Code.cannotDecodeContentData`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "insertChildren(_:at:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(static_property = "cannotDecodeContentData")
     )]
-    pub fn insert_children(&self, children: &[&XmlNode], index: isize) {
-        let _ = (children, index);
-        match self.absent {}
+    pub fn cannot_decode_content_data(platform: Platform) -> UrlErrorCode {
+        platform.never()
     }
 
-    /// `Foundation.XMLElement.removeChild(at:)`.
+    /// `Foundation.URLError.Code.cannotParseResponse`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "removeChild(at:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(static_property = "cannotParseResponse")
     )]
-    pub fn remove_child(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
+    pub fn cannot_parse_response(platform: Platform) -> UrlErrorCode {
+        platform.never()
     }
 
-    /// `Foundation.XMLElement.setChildren(_:)`.
+    /// `Foundation.URLError.Code.appTransportSecurityRequiresSecureConnection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "setChildren(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(static_property = "appTransportSecurityRequiresSecureConnection")
     )]
-    pub fn set_children(&self, children: Option<&[&XmlNode]>) {
-        let _ = children;
-        match self.absent {}
+    pub fn app_transport_security_requires_secure_connection(platform: Platform) -> UrlErrorCode {
+        platform.never()
     }
 
-    /// `Foundation.XMLElement.addChild(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addChild(_:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn add_child(&self, child: &XmlNode) {
-        let _ = child;
-        match self.absent {}
+    /// `Foundation.URLError.Code.fileDoesNotExist`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileDoesNotExist"))]
+    pub fn file_does_not_exist(platform: Platform) -> UrlErrorCode {
+        platform.never()
     }
 
-    /// `Foundation.XMLElement.replaceChild(at:with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "replaceChild(at:with:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn replace_child(&self, index: isize, node: &XmlNode) {
-        let _ = (index, node);
-        match self.absent {}
+    /// `Foundation.URLError.Code.fileIsDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileIsDirectory"))]
+    pub fn file_is_directory(platform: Platform) -> UrlErrorCode {
+        platform.never()
     }
 
-    /// `Foundation.XMLElement.normalizeAdjacentTextNodesPreservingCDATA(_:)`.
+    /// `Foundation.URLError.Code.noPermissionsToReadFile`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "normalizeAdjacentTextNodesPreservingCDATA(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(static_property = "noPermissionsToReadFile")
     )]
-    pub fn normalize_adjacent_text_nodes_preserving_cdata(&self, preserve: bool) {
-        let _ = preserve;
-        match self.absent {}
+    pub fn no_permissions_to_read_file(platform: Platform) -> UrlErrorCode {
+        platform.never()
     }
 
-    /// `Foundation.XMLElement.init()`.
+    /// `Foundation.URLError.Code.dataLengthExceedsMaximum`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(static_property = "dataLengthExceedsMaximum")
     )]
-    pub fn new(platform: Platform) -> XmlElement {
+    pub fn data_length_exceeds_maximum(platform: Platform) -> UrlErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.URLError.Code.secureConnectionFailed`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "secureConnectionFailed")
+    )]
+    pub fn secure_connection_failed(platform: Platform) -> UrlErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.URLError.Code.serverCertificateHasBadDate`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "serverCertificateHasBadDate")
+    )]
+    pub fn server_certificate_has_bad_date(platform: Platform) -> UrlErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.URLError.Code.serverCertificateUntrusted`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "serverCertificateUntrusted")
+    )]
+    pub fn server_certificate_untrusted(platform: Platform) -> UrlErrorCode {
+        platform.never()
+    }
+}
+
+impl UrlErrorCode {
+    /// `Foundation.URLError.Code.serverCertificateHasUnknownRoot`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "serverCertificateHasUnknownRoot")
+    )]
+    pub fn server_certificate_has_unknown_root(platform: Platform) -> UrlErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.URLError.Code.serverCertificateNotYetValid`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "serverCertificateNotYetValid")
+    )]
+    pub fn server_certificate_not_yet_valid(platform: Platform) -> UrlErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.URLError.Code.clientCertificateRejected`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "clientCertificateRejected")
+    )]
+    pub fn client_certificate_rejected(platform: Platform) -> UrlErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.URLError.Code.clientCertificateRequired`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "clientCertificateRequired")
+    )]
+    pub fn client_certificate_required(platform: Platform) -> UrlErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.URLError.Code.cannotLoadFromNetwork`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "cannotLoadFromNetwork")
+    )]
+    pub fn cannot_load_from_network(platform: Platform) -> UrlErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.URLError.Code.cannotCreateFile`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotCreateFile"))]
+    pub fn cannot_create_file(platform: Platform) -> UrlErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.URLError.Code.cannotOpenFile`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotOpenFile"))]
+    pub fn cannot_open_file(platform: Platform) -> UrlErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.URLError.Code.cannotCloseFile`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotCloseFile"))]
+    pub fn cannot_close_file(platform: Platform) -> UrlErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.URLError.Code.cannotWriteToFile`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotWriteToFile"))]
+    pub fn cannot_write_to_file(platform: Platform) -> UrlErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.URLError.Code.cannotRemoveFile`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotRemoveFile"))]
+    pub fn cannot_remove_file(platform: Platform) -> UrlErrorCode {
         platform.never()
     }
 }

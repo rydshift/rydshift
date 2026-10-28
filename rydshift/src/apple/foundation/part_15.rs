@@ -50,7 +50,7 @@ impl CachedUrlResponse {
 /// `Foundation.Calendar`.
 #[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.Calendar"))]
 pub struct Calendar {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for Calendar {

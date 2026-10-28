@@ -12,7 +12,7 @@
     )
 )]
 pub struct NsScriptCommand {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for NsScriptCommand {

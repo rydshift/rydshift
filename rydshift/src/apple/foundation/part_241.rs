@@ -3,219 +3,211 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Timer {
-    /// `Foundation.Timer.fire()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fire()"))]
-    pub fn fire(&self) {
+impl OutputStream {
+    /// `Foundation.OutputStream.hasSpaceAvailable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasSpaceAvailable"))]
+    pub fn has_space_available(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.Timer.fireDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fireDate"))]
-    pub fn fire_date(&self) -> Date {
-        match self.absent {}
+    /// `Foundation.OutputStream.init(url:append:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(url:append:)"))]
+    pub fn with_url_append(
+        platform: Platform,
+        url: &Url,
+        should_append: bool,
+    ) -> Option<OutputStream> {
+        let _ = (url, should_append);
+        platform.never()
     }
 
-    /// Sets `Foundation.Timer.fireDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fireDate", set))]
-    pub fn set_fire_date(&self, value: &Date) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.OutputStream.init(toFileAtPath:append:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(toFileAtPath:append:)"))]
+    pub fn with_to_file_at_path_append(
+        platform: Platform,
+        path: &str,
+        should_append: bool,
+    ) -> Option<OutputStream> {
+        let _ = (path, should_append);
+        platform.never()
     }
 
-    /// `Foundation.Timer.timeInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeInterval"))]
-    pub fn time_interval(&self) -> f64 {
-        match self.absent {}
+    /// `Foundation.OutputStream.toMemory()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "toMemory()"))]
+    pub fn to_memory(platform: Platform) -> OutputStream {
+        platform.never()
     }
 
-    /// `Foundation.Timer.tolerance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tolerance"))]
-    pub fn tolerance(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Timer.tolerance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tolerance", set))]
-    pub fn set_tolerance(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Timer.invalidate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidate()"))]
-    pub fn invalidate(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.Timer.isValid`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isValid"))]
-    pub fn is_valid(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.Timer.init()`.
+    /// `Foundation.OutputStream.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> Timer {
+    pub fn new(platform: Platform) -> OutputStream {
         platform.never()
     }
 }
 
-/// `Foundation.Timer.TimerPublisher`.
+/// `Foundation.PersonNameComponents`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "Foundation.Timer.TimerPublisher")
+    rydshift_tool::apple(structure = "Foundation.PersonNameComponents")
 )]
-pub struct TimerTimerPublisher {
-    absent: Absent,
+pub struct PersonNameComponents {
+    pub(crate) absent: Absent,
 }
 
-impl Clone for TimerTimerPublisher {
+impl Clone for PersonNameComponents {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl TimerTimerPublisher {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &TimerTimerPublisher) -> bool {
-        let _ = other;
-        match self.absent {}
+impl PersonNameComponents {
+    /// `Foundation.PersonNameComponents.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> PersonNameComponents {
+        platform.never()
     }
-}
 
-impl TimerTimerPublisher {
-    /// `Foundation.Timer.TimerPublisher.interval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "interval"))]
-    pub fn interval(&self) -> f64 {
+    /// `Foundation.PersonNameComponents.namePrefix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "namePrefix"))]
+    pub fn name_prefix(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.Timer.TimerPublisher.tolerance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tolerance"))]
-    pub fn tolerance(&self) -> Option<f64> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Timer.TimerPublisher.runLoop`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "runLoop"))]
-    pub fn run_loop(&self) -> RunLoop {
-        match self.absent {}
-    }
-
-    /// `Foundation.Timer.TimerPublisher.options`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "options"))]
-    pub fn options(&self) -> Option<RunLoopSchedulerOptions> {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.UndoManager`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.UndoManager", main_actor)
-)]
-pub struct UndoManager {
-    absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UndoManager {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UndoManager {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.UndoManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UndoManager> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UndoManager) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UndoManager {
-    /// `Foundation.UndoManager.setActionName(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setActionName(_:)"))]
-    pub fn set_action_name_option_localized_string_resource(
-        &self,
-        action_name_resource: Option<&LocalizedStringResource>,
-    ) {
-        let _ = action_name_resource;
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.beginUndoGrouping()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginUndoGrouping()"))]
-    pub fn begin_undo_grouping(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.endUndoGrouping()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endUndoGrouping()"))]
-    pub fn end_undo_grouping(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.groupingLevel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingLevel"))]
-    pub fn grouping_level(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.disableUndoRegistration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "disableUndoRegistration()"))]
-    pub fn disable_undo_registration(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.enableUndoRegistration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableUndoRegistration()"))]
-    pub fn enable_undo_registration(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.isUndoRegistrationEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUndoRegistrationEnabled"))]
-    pub fn is_undo_registration_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.groupsByEvent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupsByEvent"))]
-    pub fn groups_by_event(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.UndoManager.groupsByEvent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupsByEvent", set))]
-    pub fn set_groups_by_event(&self, value: bool) {
+    /// Sets `Foundation.PersonNameComponents.namePrefix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "namePrefix", set))]
+    pub fn set_name_prefix(&mut self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.UndoManager.levelsOfUndo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "levelsOfUndo"))]
-    pub fn levels_of_undo(&self) -> isize {
+    /// `Foundation.PersonNameComponents.givenName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "givenName"))]
+    pub fn given_name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.PersonNameComponents.givenName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "givenName", set))]
+    pub fn set_given_name(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.middleName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "middleName"))]
+    pub fn middle_name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.PersonNameComponents.middleName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "middleName", set))]
+    pub fn set_middle_name(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.familyName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "familyName"))]
+    pub fn family_name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.PersonNameComponents.familyName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "familyName", set))]
+    pub fn set_family_name(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.nameSuffix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nameSuffix"))]
+    pub fn name_suffix(&self) -> Option<String> {
+        match self.absent {}
+    }
+}
+
+impl PersonNameComponents {
+    /// Sets `Foundation.PersonNameComponents.nameSuffix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nameSuffix", set))]
+    pub fn set_name_suffix(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.nickname`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nickname"))]
+    pub fn nickname(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.PersonNameComponents.nickname`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nickname", set))]
+    pub fn set_nickname(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.phoneticRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "phoneticRepresentation"))]
+    pub fn phonetic_representation(&self) -> Option<PersonNameComponents> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.PersonNameComponents.phoneticRepresentation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "phoneticRepresentation", set)
+    )]
+    pub fn set_phonetic_representation(&mut self, value: Option<&PersonNameComponents>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.formatted()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formatted()"))]
+    pub fn formatted(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", throws))]
+    pub fn new_str(platform: Platform, value: &str) -> Result<PersonNameComponents, Error> {
+        let _ = value;
+        platform.never()
+    }
+}
+
+/// `Foundation.PersonNameComponents.AttributedStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.PersonNameComponents.AttributedStyle")
+)]
+pub struct PersonNameComponentsAttributedStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for PersonNameComponentsAttributedStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

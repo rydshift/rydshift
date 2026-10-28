@@ -55,7 +55,7 @@ impl CurrencyFormatStyleConfigurationSignDisplayStrategy {
 /// `Foundation.Data`.
 #[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.Data"))]
 pub struct Data {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for Data {

@@ -9,7 +9,7 @@
     rydshift_tool::apple(structure = "Foundation.AttributedString.MarkdownParsingOptions")
 )]
 pub struct AttributedStringMarkdownParsingOptions {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributedStringMarkdownParsingOptions {
@@ -195,7 +195,7 @@ pub enum AttributedStringMarkdownParsingOptionsInterpretedSyntax {
     rydshift_tool::apple(structure = "Foundation.AttributedString.MarkdownSourcePosition")
 )]
 pub struct AttributedStringMarkdownSourcePosition {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributedStringMarkdownSourcePosition {

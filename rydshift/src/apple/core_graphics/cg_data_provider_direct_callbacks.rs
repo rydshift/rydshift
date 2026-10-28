@@ -9,7 +9,7 @@
     rydshift_tool::apple(structure = "CoreGraphics.CGDataProviderDirectCallbacks")
 )]
 pub struct CgDataProviderDirectCallbacks {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgDataProviderDirectCallbacks {
@@ -46,7 +46,7 @@ impl CgDataProviderDirectCallbacks {
     rydshift_tool::apple(structure = "CoreGraphics.CGDataProviderSequentialCallbacks")
 )]
 pub struct CgDataProviderSequentialCallbacks {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgDataProviderSequentialCallbacks {
@@ -127,7 +127,7 @@ impl CgDeviceColor {
     )
 )]
 pub struct CgDisplayMode {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgDisplayMode {

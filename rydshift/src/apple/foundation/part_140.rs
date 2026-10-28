@@ -3,214 +3,207 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsIndexSet {
-    /// `Foundation.NSIndexSet.makeIterator()`.
+impl NsEnumerator {
+    /// `Foundation.NSEnumerator.makeIterator()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeIterator()"))]
-    pub fn make_iterator(&self) -> NsIndexSetIterator {
+    pub fn make_iterator(&self) -> NsFastEnumerationIterator {
         match self.absent {}
     }
 
-    /// `Foundation.NSIndexSet.underestimatedCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "underestimatedCount"))]
-    pub fn underestimated_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSIndexSet.init(indexesIn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(indexesIn:)"))]
-    pub fn with_indexes_in(platform: Platform, range: NsRange) -> NsIndexSet {
-        let _ = range;
-        platform.never()
-    }
-
-    /// `Foundation.NSIndexSet.init(indexSet:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(indexSet:)"))]
-    pub fn with_index_set(platform: Platform, index_set: &IndexSet) -> NsIndexSet {
-        let _ = index_set;
-        platform.never()
-    }
-
-    /// `Foundation.NSIndexSet.init(index:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(index:)"))]
-    pub fn with_index(platform: Platform, value: isize) -> NsIndexSet {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSIndexSet.isEqual(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
-    pub fn is_equal(&self, index_set: &IndexSet) -> bool {
-        let _ = index_set;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSIndexSet.count`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count"))]
-    pub fn count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSIndexSet.firstIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstIndex"))]
-    pub fn first_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSIndexSet.lastIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastIndex"))]
-    pub fn last_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSIndexSet.indexGreaterThanIndex(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexGreaterThanIndex(_:)"))]
-    pub fn index_greater_than_index(&self, value: isize) -> isize {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsIndexSet {
-    /// `Foundation.NSIndexSet.indexLessThanIndex(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexLessThanIndex(_:)"))]
-    pub fn index_less_than_index(&self, value: isize) -> isize {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSIndexSet.indexGreaterThanOrEqual(to:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "indexGreaterThanOrEqual(to:)")
-    )]
-    pub fn index_greater_than_or_equal(&self, value: isize) -> isize {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSIndexSet.indexLessThanOrEqual(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexLessThanOrEqual(to:)"))]
-    pub fn index_less_than_or_equal(&self, value: isize) -> isize {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSIndexSet.countOfIndexes(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "countOfIndexes(in:)"))]
-    pub fn count_of_indexes(&self, range: NsRange) -> isize {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSIndexSet.contains(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
-    pub fn contains_isize(&self, value: isize) -> bool {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSIndexSet.contains(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(in:)"))]
-    pub fn contains_in(&self, range: NsRange) -> bool {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSIndexSet.contains(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
-    pub fn contains_index_set(&self, index_set: &IndexSet) -> bool {
-        let _ = index_set;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSIndexSet.intersects(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersects(in:)"))]
-    pub fn intersects(&self, range: NsRange) -> bool {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSIndexSet.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsIndexSet> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSIndexSet.init()`.
+    /// `Foundation.NSEnumerator.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsIndexSet {
+    pub fn new(platform: Platform) -> NsEnumerator {
         platform.never()
     }
 }
 
-/// `Foundation.NSIndexSetIterator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.NSIndexSetIterator")
-)]
-pub struct NsIndexSetIterator {
-    absent: Absent,
+/// `Foundation.NSError`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSError"))]
+pub struct NsError {
+    pub(crate) absent: Absent,
 }
 
-impl Clone for NsIndexSetIterator {
+impl Clone for NsError {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsIndexSetIterator {
-    /// `Foundation.NSIndexSetIterator.next()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "next()"))]
-    pub fn next_(&mut self) -> Option<isize> {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.NSIndexSpecifier`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        class = "Foundation.NSIndexSpecifier",
-        available = "macOS 15.0, macCatalyst 18.0"
-    )
-)]
-pub struct NsIndexSpecifier {
-    absent: Absent,
-}
-
-impl Clone for NsIndexSpecifier {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsIndexSpecifier {
-    /// The value as a `Foundation.NSScriptObjectSpecifier`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_script_object_specifier(&self) -> NsScriptObjectSpecifier {
-        match self.absent {}
-    }
-
+impl NsError {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSIndexSpecifier`.
+    /// The value, where `object` is a `Foundation.NSError`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsIndexSpecifier> {
+    pub fn downcast(object: &NsObject) -> Option<NsError> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsIndexSpecifier) -> bool {
+    pub fn identical(&self, other: &NsError) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsError {
+    /// `Foundation.NSError.domain`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "domain"))]
+    pub fn domain(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSError.code`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "code"))]
+    pub fn code(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSError.localizedDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedDescription"))]
+    pub fn localized_description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSError.localizedFailureReason`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedFailureReason"))]
+    pub fn localized_failure_reason(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSError.localizedRecoverySuggestion`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "localizedRecoverySuggestion")
+    )]
+    pub fn localized_recovery_suggestion(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSError.localizedRecoveryOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedRecoveryOptions"))]
+    pub fn localized_recovery_options(&self) -> Option<Vec<String>> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSError.helpAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "helpAnchor"))]
+    pub fn help_anchor(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSError.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsError> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSError.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsError {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSException`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSException"))]
+pub struct NsException {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsException {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsException {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.NSException`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsException> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsException) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsException {
+    /// `Foundation.NSException.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> NsExceptionName {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSException.reason`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "reason"))]
+    pub fn reason(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSException.callStackReturnAddresses`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "callStackReturnAddresses"))]
+    pub fn call_stack_return_addresses(&self) -> Vec<NsNumber> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSException.callStackSymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "callStackSymbols"))]
+    pub fn call_stack_symbols(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSException.raise()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "raise()"))]
+    pub fn raise(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSException.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsException> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSException.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsException {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSExceptionName`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.NSExceptionName")
+)]
+pub struct NsExceptionName {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsExceptionName {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

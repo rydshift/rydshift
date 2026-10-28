@@ -3,6 +3,86 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+impl DistributedNotificationCenterCenterType {
+    /// `Foundation.DistributedNotificationCenter.CenterType.init(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(_:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn new(platform: Platform, raw_value: &str) -> DistributedNotificationCenterCenterType {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.DistributedNotificationCenter.CenterType.init(rawValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(rawValue:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: &str,
+    ) -> DistributedNotificationCenterCenterType {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.DistributedNotificationCenter.CenterType.localNotificationCenterType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "localNotificationCenterType",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn local_notification_center_type(
+        platform: Platform,
+    ) -> DistributedNotificationCenterCenterType {
+        platform.never()
+    }
+}
+
+/// `Foundation.EnergyFormatter`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.EnergyFormatter"))]
+pub struct EnergyFormatter {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for EnergyFormatter {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl EnergyFormatter {
+    /// The value as a `Foundation.Formatter`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_formatter(&self) -> Formatter {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.EnergyFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<EnergyFormatter> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &EnergyFormatter) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
 impl EnergyFormatter {
     /// `Foundation.EnergyFormatter.numberFormatter`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberFormatter"))]
@@ -108,7 +188,7 @@ impl EnergyFormatterUnit {
     rydshift_tool::apple(structure = "Foundation.ErrorUserInfoKey")
 )]
 pub struct ErrorUserInfoKey {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for ErrorUserInfoKey {
@@ -136,41 +216,6 @@ impl ErrorUserInfoKey {
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue", set))]
     pub fn set_raw_value(&mut self, value: &str) {
         let _ = value;
-        match self.absent {}
-    }
-}
-
-/// `Foundation.FileHandle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.FileHandle"))]
-pub struct FileHandle {
-    absent: Absent,
-}
-
-impl Clone for FileHandle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl FileHandle {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.FileHandle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<FileHandle> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &FileHandle) -> bool {
-        let _ = other;
         match self.absent {}
     }
 }

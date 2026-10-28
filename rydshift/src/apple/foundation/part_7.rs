@@ -57,7 +57,7 @@ impl AttributedStringMarkdownSourcePosition {
     rydshift_tool::apple(structure = "Foundation.AttributedString.Runs")
 )]
 pub struct AttributedStringRuns {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributedStringRuns {
@@ -164,7 +164,7 @@ impl AttributedStringRuns {
     rydshift_tool::apple(structure = "Foundation.AttributedString.Runs.Index")
 )]
 pub struct AttributedStringRunsIndex {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributedStringRunsIndex {
@@ -180,7 +180,7 @@ impl Clone for AttributedStringRunsIndex {
     rydshift_tool::apple(structure = "Foundation.AttributedString.Runs.Run")
 )]
 pub struct AttributedStringRunsRun {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributedStringRunsRun {
@@ -210,7 +210,7 @@ impl AttributedStringRunsRun {
     rydshift_tool::apple(structure = "Foundation.AttributedString.UnicodeScalarView")
 )]
 pub struct AttributedStringUnicodeScalarView {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributedStringUnicodeScalarView {

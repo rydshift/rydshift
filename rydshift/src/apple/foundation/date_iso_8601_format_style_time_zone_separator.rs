@@ -22,7 +22,7 @@ pub enum DateIso8601FormatStyleTimeZoneSeparator {
     rydshift_tool::apple(structure = "Foundation.Date.ParseStrategy")
 )]
 pub struct DateParseStrategy {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateParseStrategy {
@@ -153,7 +153,7 @@ impl DateParseStrategy {
     rydshift_tool::apple(structure = "Foundation.Date.RelativeFormatStyle")
 )]
 pub struct DateRelativeFormatStyle {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateRelativeFormatStyle {

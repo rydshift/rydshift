@@ -23,9 +23,9 @@ public enum CallbackKind {
 
 /// A Rust closure the platform calls. A call is refused as Rust would refuse it: an `FnMut` while
 /// it runs, an `FnOnce` a second time, and any once what it owns is dropped. What it owns is
-/// dropped once: where Rust drops what the binding was handed, for a closure the platform calls
-/// only during the binding's call, and otherwise when the platform lets go of it, on the main
-/// thread.
+/// dropped once: as an `FnOnce`'s call ends, since the call consumes it; otherwise where Rust
+/// drops what the binding was handed, for a closure the platform calls only during the binding's
+/// call, and when the platform lets go of it, on the main thread.
 public final class Callback<each Argument, Output> {
     let owning: Owning<repeat each Argument, Output>
     let kind: CallbackKind
@@ -40,11 +40,11 @@ public final class Callback<each Argument, Output> {
 
     /// Calls the closure.
     public func call(_ argument: repeat each Argument) throws(Panic) -> Output {
-        if dropped {
-            try Panics.raise("a callback was called after the closure behind it was dropped")
-        }
         if kind == .once && called {
             try Panics.raise("an `FnOnce` callback was called a second time")
+        }
+        if dropped {
+            try Panics.raise("a callback was called after the closure behind it was dropped")
         }
         if kind != .shared && running {
             try Panics.raise("an `FnMut` callback was called while it ran")
@@ -52,7 +52,16 @@ public final class Callback<each Argument, Output> {
         called = true
         running = true
         defer { running = false }
-        return try owning.call(repeat each argument)
+        guard kind == .once else { return try owning.call(repeat each argument) }
+        let given: Output
+        do {
+            given = try owning.call(repeat each argument)
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try drop() }
+            throw panic
+        }
+        try drop()
+        return given
     }
 
     /// Drops what the closure owns, where Rust drops what the binding was handed.

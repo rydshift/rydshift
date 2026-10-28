@@ -22,9 +22,7 @@ const REPORT = `${ROOT}tooling/apple/skipped.txt`;
 
 const inputs = await loadInputs();
 const model = buildModel(inputs.graphs);
-const mac = inputs.sdks.get("macos");
-if (mac === undefined) throw new Error("no SDK of the Mac");
-const raw = await rawValues(rawCandidates(model), mac);
+const raw = await rawValues(rawCandidates(model), inputs.sdks);
 const chosenTypes = chooseTypes(model, raw);
 const types = chosenTypes.types;
 const chosen = chooseBindings(model, types);

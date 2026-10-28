@@ -12,7 +12,7 @@
     )
 )]
 pub struct XmlNode {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for XmlNode {

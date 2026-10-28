@@ -65,7 +65,7 @@ impl DateFormatStyleSymbolYear {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.YearForWeekOfYear")
 )]
 pub struct DateFormatStyleSymbolYearForWeekOfYear {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolYearForWeekOfYear {
@@ -114,7 +114,7 @@ impl DateFormatStyleSymbolYearForWeekOfYear {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.TimeStyle")
 )]
 pub struct DateFormatStyleTimeStyle {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleTimeStyle {
@@ -159,7 +159,7 @@ impl DateFormatStyleTimeStyle {
 /// `Foundation.DateFormatter`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.DateFormatter"))]
 pub struct DateFormatter {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatter {

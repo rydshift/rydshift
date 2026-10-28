@@ -3,212 +3,183 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Nsurl {
-    /// `Foundation.NSURL.init(fileURLWithPath:isDirectory:relativeTo:)`.
+impl NsScriptSuiteRegistry {
+    /// `Foundation.NSScriptSuiteRegistry.shared()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(fileURLWithPath:isDirectory:relativeTo:)")
+        rydshift_tool::apple(
+            static_method = "shared()",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
     )]
-    pub fn with_file_url_with_path_is_directory_relative_to(
-        platform: Platform,
-        path: &str,
-        is_dir: bool,
-        base_url: Option<&Url>,
-    ) -> Nsurl {
-        let _ = (path, is_dir, base_url);
+    pub fn shared(platform: Platform) -> NsScriptSuiteRegistry {
         platform.never()
     }
 
-    /// `Foundation.NSURL.init(fileURLWithPath:relativeTo:)`.
+    /// `Foundation.NSScriptSuiteRegistry.setShared(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(fileURLWithPath:relativeTo:)")
+        rydshift_tool::apple(
+            static_method = "setShared(_:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
     )]
-    pub fn with_file_url_with_path_relative_to(
-        platform: Platform,
-        path: &str,
-        base_url: Option<&Url>,
-    ) -> Nsurl {
-        let _ = (path, base_url);
+    pub fn set_shared(platform: Platform, registry: &NsScriptSuiteRegistry) {
+        let _ = registry;
         platform.never()
     }
 
-    /// `Foundation.NSURL.init(fileURLWithPath:isDirectory:)`.
+    /// `Foundation.NSScriptSuiteRegistry.loadSuites(from:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(fileURLWithPath:isDirectory:)")
+        rydshift_tool::apple(
+            method = "loadSuites(from:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
     )]
-    pub fn with_file_url_with_path_is_directory(
-        platform: Platform,
-        path: &str,
-        is_dir: bool,
-    ) -> Nsurl {
-        let _ = (path, is_dir);
-        platform.never()
+    pub fn load_suites(&self, bundle: &Bundle) {
+        let _ = bundle;
+        match self.absent {}
     }
 
-    /// `Foundation.NSURL.init(fileURLWithPath:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(fileURLWithPath:)"))]
-    pub fn with_file_url_with_path(platform: Platform, path: &str) -> Nsurl {
-        let _ = path;
-        platform.never()
-    }
-
-    /// `Foundation.NSURL.fileURL(withPath:isDirectory:relativeTo:)`.
+    /// `Foundation.NSScriptSuiteRegistry.register(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "fileURL(withPath:isDirectory:relativeTo:)")
+        rydshift_tool::apple(method = "register(_:)", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn file_url_with_path_is_directory_relative_to(
-        platform: Platform,
-        path: &str,
-        is_dir: bool,
-        base_url: Option<&Url>,
-    ) -> Url {
-        let _ = (path, is_dir, base_url);
-        platform.never()
+    pub fn register_ns_script_class_description(
+        &self,
+        class_description: &NsScriptClassDescription,
+    ) {
+        let _ = class_description;
+        match self.absent {}
     }
 
-    /// `Foundation.NSURL.fileURL(withPath:relativeTo:)`.
+    /// `Foundation.NSScriptSuiteRegistry.register(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "fileURL(withPath:relativeTo:)")
+        rydshift_tool::apple(method = "register(_:)", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn file_url_with_path_relative_to(
-        platform: Platform,
-        path: &str,
-        base_url: Option<&Url>,
-    ) -> Url {
-        let _ = (path, base_url);
-        platform.never()
+    pub fn register_ns_script_command_description(
+        &self,
+        command_description: &NsScriptCommandDescription,
+    ) {
+        let _ = command_description;
+        match self.absent {}
     }
 
-    /// `Foundation.NSURL.fileURL(withPath:isDirectory:)`.
+    /// `Foundation.NSScriptSuiteRegistry.suiteNames`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "fileURL(withPath:isDirectory:)")
+        rydshift_tool::apple(property = "suiteNames", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn file_url_with_path_is_directory(platform: Platform, path: &str, is_dir: bool) -> Url {
-        let _ = (path, is_dir);
-        platform.never()
+    pub fn suite_names(&self) -> Vec<String> {
+        match self.absent {}
     }
 
-    /// `Foundation.NSURL.fileURL(withPath:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "fileURL(withPath:)"))]
-    pub fn file_url_with_path(platform: Platform, path: &str) -> Url {
-        let _ = path;
-        platform.never()
+    /// `Foundation.NSScriptSuiteRegistry.bundle(forSuite:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "bundle(forSuite:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn bundle(&self, suite_name: &str) -> Option<Bundle> {
+        let _ = suite_name;
+        match self.absent {}
     }
 
-    /// `Foundation.NSURL.init(string:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
-    pub fn with_string(platform: Platform, url_string: &str) -> Option<Nsurl> {
-        let _ = url_string;
-        platform.never()
+    /// `Foundation.NSScriptSuiteRegistry.aeteResource(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "aeteResource(_:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn aete_resource(&self, language_name: &str) -> Option<Vec<u8>> {
+        let _ = language_name;
+        match self.absent {}
     }
 
-    /// `Foundation.NSURL.init(string:relativeTo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:relativeTo:)"))]
-    pub fn with_string_relative_to(
-        platform: Platform,
-        url_string: &str,
-        base_url: Option<&Url>,
-    ) -> Option<Nsurl> {
-        let _ = (url_string, base_url);
+    /// `Foundation.NSScriptSuiteRegistry.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn new(platform: Platform) -> NsScriptSuiteRegistry {
         platform.never()
     }
 }
 
-impl Nsurl {
-    /// `Foundation.NSURL.init(string:encodingInvalidCharacters:)`.
+/// `Foundation.NSScriptWhoseTest`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "Foundation.NSScriptWhoseTest",
+        available = "macOS 15.0, macCatalyst 18.0"
+    )
+)]
+pub struct NsScriptWhoseTest {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsScriptWhoseTest {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsScriptWhoseTest {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.NSScriptWhoseTest`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsScriptWhoseTest> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsScriptWhoseTest) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsScriptWhoseTest {
+    /// `Foundation.NSScriptWhoseTest.isTrue()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(string:encodingInvalidCharacters:)")
+        rydshift_tool::apple(method = "isTrue()", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn with_string_encoding_invalid_characters(
-        platform: Platform,
-        url_string: &str,
-        encoding_invalid_characters: bool,
-    ) -> Option<Nsurl> {
-        let _ = (url_string, encoding_invalid_characters);
+    pub fn is_true(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSScriptWhoseTest.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn new(platform: Platform) -> NsScriptWhoseTest {
         platform.never()
     }
 
-    /// `Foundation.NSURL.init(dataRepresentation:relativeTo:)`.
+    /// `Foundation.NSScriptWhoseTest.init(coder:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(dataRepresentation:relativeTo:)")
+        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn with_data_representation_relative_to(
-        platform: Platform,
-        data: &[u8],
-        base_url: Option<&Url>,
-    ) -> Nsurl {
-        let _ = (data, base_url);
+    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsScriptWhoseTest> {
+        let _ = in_coder;
         platform.never()
-    }
-
-    /// `Foundation.NSURL.init(absoluteURLWithDataRepresentation:relativeTo:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(absoluteURLWithDataRepresentation:relativeTo:)")
-    )]
-    pub fn with_absolute_url_with_data_representation_relative_to(
-        platform: Platform,
-        data: &[u8],
-        base_url: Option<&Url>,
-    ) -> Nsurl {
-        let _ = (data, base_url);
-        platform.never()
-    }
-
-    /// `Foundation.NSURL.absoluteURL(withDataRepresentation:relativeTo:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "absoluteURL(withDataRepresentation:relativeTo:)")
-    )]
-    pub fn absolute_url_with_data_representation_relative_to(
-        platform: Platform,
-        data: &[u8],
-        base_url: Option<&Url>,
-    ) -> Url {
-        let _ = (data, base_url);
-        platform.never()
-    }
-
-    /// `Foundation.NSURL.dataRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataRepresentation"))]
-    pub fn data_representation(&self) -> Vec<u8> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.absoluteString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteString"))]
-    pub fn absolute_string(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.relativeString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "relativeString"))]
-    pub fn relative_string(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.baseURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseURL"))]
-    pub fn base_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.absoluteURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteURL"))]
-    pub fn absolute_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.scheme`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scheme"))]
-    pub fn scheme(&self) -> Option<String> {
-        match self.absent {}
     }
 }

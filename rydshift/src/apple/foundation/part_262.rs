@@ -3,236 +3,224 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Url {
-    /// `Foundation.URL.bookmarkData(withContentsOf:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "bookmarkData(withContentsOf:)", throws)
-    )]
-    pub fn bookmark_data(platform: Platform, url: &Url) -> Result<Vec<u8>, Error> {
-        let _ = url;
-        platform.never()
-    }
-
-    /// `Foundation.URL.startAccessingSecurityScopedResource()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "startAccessingSecurityScopedResource()")
-    )]
-    pub fn start_accessing_security_scoped_resource(&self) -> bool {
+impl StringStyle {
+    /// `Foundation.StringStyle.format(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
+    pub fn format(&self, value: &str) -> String {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.URL.stopAccessingSecurityScopedResource()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "stopAccessingSecurityScopedResource()")
-    )]
-    pub fn stop_accessing_security_scoped_resource(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.hashValue`.
+    /// `Foundation.StringStyle.hashValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
     pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
+}
 
-    /// `Foundation.URL.init(filePath:directoryHint:relativeTo:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(filePath:directoryHint:relativeTo:)")
-    )]
-    pub fn with_file_path_directory_hint_relative_to(
-        platform: Platform,
-        path: &str,
-        directory_hint: UrlDirectoryHint,
-        base: Option<&Url>,
-    ) -> Url {
-        let _ = (path, directory_hint, base);
-        platform.never()
-    }
+/// `Foundation.StringTransform`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.StringTransform")
+)]
+pub struct StringTransform {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.URL.appending(queryItems:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "appending(queryItems:)"))]
-    pub fn appending(&self, query_items: &[&UrlQueryItem]) -> Url {
-        let _ = query_items;
+impl Clone for StringTransform {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `Foundation.URL.append(queryItems:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "append(queryItems:)"))]
-    pub fn append(&mut self, query_items: &[&UrlQueryItem]) {
-        let _ = query_items;
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.currentDirectory()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "currentDirectory()"))]
-    pub fn current_directory(platform: Platform) -> Url {
+impl StringTransform {
+    /// `Foundation.StringTransform.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> StringTransform {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `Foundation.URL.homeDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "homeDirectory"))]
-    pub fn home_directory(platform: Platform) -> Url {
+    /// `Foundation.StringTransform.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> StringTransform {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `Foundation.URL.homeDirectory(forUser:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "homeDirectory(forUser:)")
-    )]
-    pub fn home_directory_for_user(platform: Platform, user: &str) -> Option<Url> {
-        let _ = user;
+    /// `Foundation.StringTransform.latinToKatakana`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToKatakana"))]
+    pub fn latin_to_katakana(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToHiragana`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToHiragana"))]
+    pub fn latin_to_hiragana(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToHangul`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToHangul"))]
+    pub fn latin_to_hangul(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToArabic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToArabic"))]
+    pub fn latin_to_arabic(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToHebrew`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToHebrew"))]
+    pub fn latin_to_hebrew(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToThai`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToThai"))]
+    pub fn latin_to_thai(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToCyrillic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToCyrillic"))]
+    pub fn latin_to_cyrillic(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToGreek`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToGreek"))]
+    pub fn latin_to_greek(platform: Platform) -> StringTransform {
         platform.never()
     }
 }
 
-impl Url {
-    /// `Foundation.URL.temporaryDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "temporaryDirectory"))]
-    pub fn temporary_directory(platform: Platform) -> Url {
+impl StringTransform {
+    /// `Foundation.StringTransform.toLatin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toLatin"))]
+    pub fn to_latin(platform: Platform) -> StringTransform {
         platform.never()
     }
 
-    /// `Foundation.URL.cachesDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cachesDirectory"))]
-    pub fn caches_directory(platform: Platform) -> Url {
+    /// `Foundation.StringTransform.mandarinToLatin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mandarinToLatin"))]
+    pub fn mandarin_to_latin(platform: Platform) -> StringTransform {
         platform.never()
     }
 
-    /// `Foundation.URL.applicationDirectory`.
+    /// `Foundation.StringTransform.hiraganaToKatakana`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hiraganaToKatakana"))]
+    pub fn hiragana_to_katakana(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.fullwidthToHalfwidth`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "applicationDirectory")
+        rydshift_tool::apple(static_property = "fullwidthToHalfwidth")
     )]
-    pub fn application_directory(platform: Platform) -> Url {
+    pub fn fullwidth_to_halfwidth(platform: Platform) -> StringTransform {
         platform.never()
     }
 
-    /// `Foundation.URL.libraryDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "libraryDirectory"))]
-    pub fn library_directory(platform: Platform) -> Url {
+    /// `Foundation.StringTransform.toXMLHex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toXMLHex"))]
+    pub fn to_xml_hex(platform: Platform) -> StringTransform {
         platform.never()
     }
 
-    /// `Foundation.URL.userDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userDirectory"))]
-    pub fn user_directory(platform: Platform) -> Url {
+    /// `Foundation.StringTransform.toUnicodeName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "toUnicodeName"))]
+    pub fn to_unicode_name(platform: Platform) -> StringTransform {
         platform.never()
     }
 
-    /// `Foundation.URL.documentsDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "documentsDirectory"))]
-    pub fn documents_directory(platform: Platform) -> Url {
-        platform.never()
-    }
-
-    /// `Foundation.URL.desktopDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "desktopDirectory"))]
-    pub fn desktop_directory(platform: Platform) -> Url {
-        platform.never()
-    }
-
-    /// `Foundation.URL.applicationSupportDirectory`.
+    /// `Foundation.StringTransform.stripCombiningMarks`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "applicationSupportDirectory")
+        rydshift_tool::apple(static_property = "stripCombiningMarks")
     )]
-    pub fn application_support_directory(platform: Platform) -> Url {
+    pub fn strip_combining_marks(platform: Platform) -> StringTransform {
         platform.never()
     }
 
-    /// `Foundation.URL.downloadsDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "downloadsDirectory"))]
-    pub fn downloads_directory(platform: Platform) -> Url {
-        platform.never()
-    }
-
-    /// `Foundation.URL.moviesDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "moviesDirectory"))]
-    pub fn movies_directory(platform: Platform) -> Url {
+    /// `Foundation.StringTransform.stripDiacritics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "stripDiacritics"))]
+    pub fn strip_diacritics(platform: Platform) -> StringTransform {
         platform.never()
     }
 }
 
-impl Url {
-    /// `Foundation.URL.musicDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "musicDirectory"))]
-    pub fn music_directory(platform: Platform) -> Url {
+/// `Foundation.TermOfAddress`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.TermOfAddress"))]
+pub struct TermOfAddress {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for TermOfAddress {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl TermOfAddress {
+    /// `Foundation.TermOfAddress.language`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "language"))]
+    pub fn language(&self) -> Option<LocaleLanguage> {
+        match self.absent {}
+    }
+
+    /// `Foundation.TermOfAddress.pronouns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pronouns"))]
+    pub fn pronouns(&self) -> Vec<MorphologyPronoun> {
+        match self.absent {}
+    }
+
+    /// `Foundation.TermOfAddress.neutral`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "neutral"))]
+    pub fn neutral(platform: Platform) -> TermOfAddress {
         platform.never()
     }
 
-    /// `Foundation.URL.picturesDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "picturesDirectory"))]
-    pub fn pictures_directory(platform: Platform) -> Url {
+    /// `Foundation.TermOfAddress.feminine`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "feminine"))]
+    pub fn feminine(platform: Platform) -> TermOfAddress {
         platform.never()
     }
 
-    /// `Foundation.URL.sharedPublicDirectory`.
+    /// `Foundation.TermOfAddress.masculine`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "masculine"))]
+    pub fn masculine(platform: Platform) -> TermOfAddress {
+        platform.never()
+    }
+
+    /// `Foundation.TermOfAddress.currentUser`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "currentUser"))]
+    pub fn current_user(platform: Platform) -> TermOfAddress {
+        platform.never()
+    }
+
+    /// `Foundation.TermOfAddress.localized(language:pronouns:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "sharedPublicDirectory")
+        rydshift_tool::apple(static_method = "localized(language:pronouns:)")
     )]
-    pub fn shared_public_directory(platform: Platform) -> Url {
-        platform.never()
-    }
-
-    /// `Foundation.URL.trashDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "trashDirectory"))]
-    pub fn trash_directory(platform: Platform) -> Url {
-        platform.never()
-    }
-
-    /// `Foundation.URL.init(for:in:appropriateFor:create:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(for:in:appropriateFor:create:)", throws)
-    )]
-    pub fn with_for_in_appropriate_for_create(
+    pub fn localized(
         platform: Platform,
-        directory: FileManagerSearchPathDirectory,
-        domain: FileManagerSearchPathDomainMask,
-        url: Option<&Url>,
-        should_create: bool,
-    ) -> Result<Url, Error> {
-        let _ = (directory, domain, url, should_create);
+        language: &LocaleLanguage,
+        pronouns: &[&MorphologyPronoun],
+    ) -> TermOfAddress {
+        let _ = (language, pronouns);
         platform.never()
     }
 
-    /// `Foundation.URL.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.init(fileReferenceLiteralResourceName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(fileReferenceLiteralResourceName:)")
-    )]
-    pub fn with_file_reference_literal_resource_name(platform: Platform, name: &str) -> Url {
-        let _ = name;
-        platform.never()
-    }
-
-    /// `Foundation.URL.formatted()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formatted()"))]
-    pub fn formatted(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.resourceBytes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resourceBytes"))]
-    pub fn resource_bytes(&self) -> UrlAsyncBytes {
+    /// `Foundation.TermOfAddress.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 }

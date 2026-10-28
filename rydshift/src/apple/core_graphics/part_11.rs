@@ -92,7 +92,7 @@ impl CgDisplayMode {
     )
 )]
 pub struct CgDisplayStream {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgDisplayStream {
@@ -120,7 +120,7 @@ impl CgDisplayStream {
     )
 )]
 pub struct CgDisplayStreamUpdate {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgDisplayStreamUpdate {
@@ -188,7 +188,7 @@ impl CgError {
     )
 )]
 pub struct CgEvent {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgEvent {

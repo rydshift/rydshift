@@ -1,0 +1,140 @@
+// UIKit, the interface of iOS and Mac Catalyst.
+//
+// Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
+// `pixi run generate:apple` writes it again; never edit it.
+
+impl UiNavigationBar {
+    /// `UIKit.UINavigationBar.barStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barStyle"))]
+    pub fn bar_style(&self) -> UiBarStyle {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationBar.barStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barStyle", set))]
+    pub fn set_bar_style(&self, value: UiBarStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.isTranslucent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTranslucent"))]
+    pub fn is_translucent(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationBar.isTranslucent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTranslucent", set))]
+    pub fn set_is_translucent(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.pushItem(_:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pushItem(_:animated:)"))]
+    pub fn push_item(&self, item: &UiNavigationItem, animated: bool) {
+        let _ = (item, animated);
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.popItem(animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "popItem(animated:)"))]
+    pub fn pop_item(&self, animated: bool) -> Option<UiNavigationItem> {
+        let _ = animated;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.topItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topItem"))]
+    pub fn top_item(&self) -> Option<UiNavigationItem> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.backItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backItem"))]
+    pub fn back_item(&self) -> Option<UiNavigationItem> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.items`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items"))]
+    pub fn items(&self) -> Option<Vec<UiNavigationItem>> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationBar.items`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items", set))]
+    pub fn set_items(&self, value: Option<&[&UiNavigationItem]>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiNavigationBar {
+    /// `UIKit.UINavigationBar.setItems(_:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setItems(_:animated:)"))]
+    pub fn set_items_animated(&self, items: Option<&[&UiNavigationItem]>, animated: bool) {
+        let _ = (items, animated);
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.prefersLargeTitles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersLargeTitles"))]
+    pub fn prefers_large_titles(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationBar.prefersLargeTitles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersLargeTitles", set))]
+    pub fn set_prefers_large_titles(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.currentNSToolbarSection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentNSToolbarSection"))]
+    pub fn current_ns_toolbar_section(&self) -> UiNavigationBarNsToolbarSection {
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.behavioralStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "behavioralStyle"))]
+    pub fn behavioral_style(&self) -> UiBehavioralStyle {
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.preferredBehavioralStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredBehavioralStyle"))]
+    pub fn preferred_behavioral_style(&self) -> UiBehavioralStyle {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationBar.preferredBehavioralStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredBehavioralStyle", set)
+    )]
+    pub fn set_preferred_behavioral_style(&self, value: UiBehavioralStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
+    pub fn tint_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UINavigationBar.tintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
+    pub fn set_tint_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UINavigationBar.barTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barTintColor"))]
+    pub fn bar_tint_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+}

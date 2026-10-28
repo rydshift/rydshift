@@ -3,214 +3,172 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlError {
-    /// `Foundation.URLError.cannotCreateFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotCreateFile"))]
-    pub fn cannot_create_file(platform: Platform) -> UrlErrorCode {
+impl UnitArea {
+    /// `Foundation.UnitArea.squareMegameters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMegameters"))]
+    pub fn square_megameters(platform: Platform) -> UnitArea {
         platform.never()
     }
 
-    /// `Foundation.URLError.cannotOpenFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotOpenFile"))]
-    pub fn cannot_open_file(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitArea.squareKilometers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareKilometers"))]
+    pub fn square_kilometers(platform: Platform) -> UnitArea {
         platform.never()
     }
 
-    /// `Foundation.URLError.cannotCloseFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotCloseFile"))]
-    pub fn cannot_close_file(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitArea.squareMeters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMeters"))]
+    pub fn square_meters(platform: Platform) -> UnitArea {
         platform.never()
     }
 
-    /// `Foundation.URLError.cannotWriteToFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotWriteToFile"))]
-    pub fn cannot_write_to_file(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitArea.squareCentimeters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareCentimeters"))]
+    pub fn square_centimeters(platform: Platform) -> UnitArea {
         platform.never()
     }
 
-    /// `Foundation.URLError.cannotRemoveFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotRemoveFile"))]
-    pub fn cannot_remove_file(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitArea.squareMillimeters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMillimeters"))]
+    pub fn square_millimeters(platform: Platform) -> UnitArea {
         platform.never()
     }
 
-    /// `Foundation.URLError.cannotMoveFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotMoveFile"))]
-    pub fn cannot_move_file(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitArea.squareMicrometers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMicrometers"))]
+    pub fn square_micrometers(platform: Platform) -> UnitArea {
         platform.never()
     }
 
-    /// `Foundation.URLError.downloadDecodingFailedMidStream`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "downloadDecodingFailedMidStream")
-    )]
-    pub fn download_decoding_failed_mid_stream(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitArea.squareNanometers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareNanometers"))]
+    pub fn square_nanometers(platform: Platform) -> UnitArea {
         platform.never()
     }
 
-    /// `Foundation.URLError.downloadDecodingFailedToComplete`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "downloadDecodingFailedToComplete")
-    )]
-    pub fn download_decoding_failed_to_complete(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitArea.squareInches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareInches"))]
+    pub fn square_inches(platform: Platform) -> UnitArea {
         platform.never()
     }
 
-    /// `Foundation.URLError.internationalRoamingOff`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "internationalRoamingOff")
-    )]
-    pub fn international_roaming_off(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitArea.squareFeet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareFeet"))]
+    pub fn square_feet(platform: Platform) -> UnitArea {
         platform.never()
     }
 
-    /// `Foundation.URLError.callIsActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "callIsActive"))]
-    pub fn call_is_active(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitArea.squareYards`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareYards"))]
+    pub fn square_yards(platform: Platform) -> UnitArea {
         platform.never()
     }
 }
 
-impl UrlError {
-    /// `Foundation.URLError.dataNotAllowed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dataNotAllowed"))]
-    pub fn data_not_allowed(platform: Platform) -> UrlErrorCode {
+impl UnitArea {
+    /// `Foundation.UnitArea.squareMiles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMiles"))]
+    pub fn square_miles(platform: Platform) -> UnitArea {
         platform.never()
     }
 
-    /// `Foundation.URLError.requestBodyStreamExhausted`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "requestBodyStreamExhausted")
-    )]
-    pub fn request_body_stream_exhausted(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitArea.acres`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "acres"))]
+    pub fn acres(platform: Platform) -> UnitArea {
         platform.never()
     }
 
-    /// `Foundation.URLError.backgroundSessionRequiresSharedContainer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "backgroundSessionRequiresSharedContainer")
-    )]
-    pub fn background_session_requires_shared_container(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitArea.ares`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ares"))]
+    pub fn ares(platform: Platform) -> UnitArea {
         platform.never()
     }
 
-    /// `Foundation.URLError.backgroundSessionInUseByAnotherProcess`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "backgroundSessionInUseByAnotherProcess")
-    )]
-    pub fn background_session_in_use_by_another_process(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitArea.hectares`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hectares"))]
+    pub fn hectares(platform: Platform) -> UnitArea {
         platform.never()
     }
 
-    /// `Foundation.URLError.backgroundSessionWasDisconnected`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "backgroundSessionWasDisconnected")
-    )]
-    pub fn background_session_was_disconnected(platform: Platform) -> UrlErrorCode {
+    /// `Foundation.UnitArea.init(forLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
+    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitArea {
+        let _ = for_locale;
+        platform.never()
+    }
+
+    /// `Foundation.UnitArea.init(symbol:converter:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
+    pub fn with_symbol_converter(
+        platform: Platform,
+        symbol: &str,
+        converter: &UnitConverter,
+    ) -> UnitArea {
+        let _ = (symbol, converter);
+        platform.never()
+    }
+
+    /// `Foundation.UnitArea.init(symbol:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitArea {
+        let _ = symbol;
+        platform.never()
+    }
+
+    /// `Foundation.UnitArea.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitArea> {
+        let _ = coder;
         platform.never()
     }
 }
 
-/// `Foundation.URLError.BackgroundTaskCancelledReason`.
+/// `Foundation.UnitConcentrationMass`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "Foundation.URLError.BackgroundTaskCancelledReason")
+    rydshift_tool::apple(class = "Foundation.UnitConcentrationMass")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum UrlErrorBackgroundTaskCancelledReason {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "userForceQuitApplication"))]
-    UserForceQuitApplication,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "backgroundUpdatesDisabled"))]
-    BackgroundUpdatesDisabled,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "insufficientSystemResources"))]
-    InsufficientSystemResources,
+pub struct UnitConcentrationMass {
+    pub(crate) absent: Absent,
 }
 
-/// `Foundation.URLError.Code`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.URLError.Code"))]
-pub struct UrlErrorCode {
-    absent: Absent,
-}
-
-impl Clone for UrlErrorCode {
+impl Clone for UnitConcentrationMass {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UrlErrorCode {
-    /// `Foundation.URLError.Code.rawValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue"))]
-    pub fn raw_value(&self) -> isize {
+impl UnitConcentrationMass {
+    /// The value as a `Foundation.Dimension`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_dimension(&self) -> Dimension {
         match self.absent {}
     }
 
-    /// `Foundation.URLError.Code.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: isize) -> UrlErrorCode {
-        let _ = raw_value;
-        platform.never()
+    /// The value as a `Foundation.Unit`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_unit(&self) -> Unit {
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.Code.unknown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unknown"))]
-    pub fn unknown(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.Code.cancelled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cancelled"))]
-    pub fn cancelled(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// The value, where `object` is a `Foundation.UnitConcentrationMass`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UnitConcentrationMass> {
+        let _ = object;
+        None
     }
 
-    /// `Foundation.URLError.Code.badURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "badURL"))]
-    pub fn bad_url(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.timedOut`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "timedOut"))]
-    pub fn timed_out(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.unsupportedURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unsupportedURL"))]
-    pub fn unsupported_url(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.cannotFindHost`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotFindHost"))]
-    pub fn cannot_find_host(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.cannotConnectToHost`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "cannotConnectToHost")
-    )]
-    pub fn cannot_connect_to_host(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.Code.networkConnectionLost`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "networkConnectionLost")
-    )]
-    pub fn network_connection_lost(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UnitConcentrationMass) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

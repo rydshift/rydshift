@@ -38,7 +38,7 @@ impl XmlParserExternalEntityResolvingPolicy {
     )
 )]
 pub struct Xmldtd {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for Xmldtd {

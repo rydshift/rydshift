@@ -3,227 +3,198 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsurlRequest {
-    /// `Foundation.NSURLRequest.allowsConstrainedNetworkAccess`.
+impl NsString {
+    /// `Foundation.NSString.components(separatedBy:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "components(separatedBy:)"))]
+    pub fn components_separated_by_character_set(&self, separator: &CharacterSet) -> Vec<String> {
+        let _ = separator;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.trimmingCharacters(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "trimmingCharacters(in:)"))]
+    pub fn trimming_characters(&self, set: &CharacterSet) -> String {
+        let _ = set;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.padding(toLength:withPad:startingAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsConstrainedNetworkAccess")
+        rydshift_tool::apple(method = "padding(toLength:withPad:startingAt:)")
     )]
-    pub fn allows_constrained_network_access(&self) -> bool {
+    pub fn padding(&self, new_length: isize, pad_string: &str, pad_index: isize) -> String {
+        let _ = (new_length, pad_string, pad_index);
         match self.absent {}
     }
 
-    /// `Foundation.NSURLRequest.allowsUltraConstrainedNetworkAccess`.
+    /// `Foundation.NSString.folding(options:locale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "folding(options:locale:)"))]
+    pub fn folding(&self, options: NsStringCompareOptions, locale: Option<&Locale>) -> String {
+        let _ = (options, locale);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.replacingOccurrences(of:with:options:range:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "allowsUltraConstrainedNetworkAccess",
-            available = "macOS 26.1, iOS 26.1, macCatalyst 26.1"
-        )
+        rydshift_tool::apple(method = "replacingOccurrences(of:with:options:range:)")
     )]
-    pub fn allows_ultra_constrained_network_access(&self, since: Since26_1) -> bool {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLRequest.assumesHTTP3Capable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "assumesHTTP3Capable"))]
-    pub fn assumes_http3_capable(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLRequest.attribution`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attribution"))]
-    pub fn attribution(&self) -> NsurlRequestAttribution {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLRequest.requiresDNSSECValidation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresDNSSECValidation"))]
-    pub fn requires_dnssec_validation(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLRequest.allowsPersistentDNS`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsPersistentDNS"))]
-    pub fn allows_persistent_dns(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLRequest.cookiePartitionIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "cookiePartitionIdentifier",
-            available = "macOS 15.2, iOS 18.2, macCatalyst 18.2"
-        )
-    )]
-    pub fn cookie_partition_identifier(
+    pub fn replacing_occurrences_of_with_options_range(
         &self,
-        since: SinceMacos15_2Ios18_2Catalyst18_2,
-    ) -> Option<String> {
-        let _ = since;
+        target: &str,
+        replacement: &str,
+        options: NsStringCompareOptions,
+        search_range: NsRange,
+    ) -> String {
+        let _ = (target, replacement, options, search_range);
         match self.absent {}
     }
 
-    /// `Foundation.NSURLRequest.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsurlRequest> {
-        let _ = coder;
+    /// `Foundation.NSString.replacingOccurrences(of:with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "replacingOccurrences(of:with:)")
+    )]
+    pub fn replacing_occurrences_of_with(&self, target: &str, replacement: &str) -> String {
+        let _ = (target, replacement);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.replacingCharacters(in:with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "replacingCharacters(in:with:)")
+    )]
+    pub fn replacing_characters(&self, range: NsRange, replacement: &str) -> String {
+        let _ = (range, replacement);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.applyingTransform(_:reverse:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "applyingTransform(_:reverse:)")
+    )]
+    pub fn applying_transform(&self, transform: &StringTransform, reverse: bool) -> Option<String> {
+        let _ = (transform, reverse);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.hash`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hash"))]
+    pub fn hash_(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+impl NsString {
+    /// `Foundation.NSString.init(string:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
+    pub fn with_string_str(platform: Platform, a_string: &str) -> NsString {
+        let _ = a_string;
         platform.never()
     }
 
-    /// `Foundation.NSURLRequest.httpMethod`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpMethod"))]
-    pub fn http_method(&self) -> Option<String> {
+    /// `Foundation.NSString.variantFittingPresentationWidth(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "variantFittingPresentationWidth(_:)")
+    )]
+    pub fn variant_fitting_presentation_width(&self, width: isize) -> String {
+        let _ = width;
         match self.absent {}
     }
 
-    /// `Foundation.NSURLRequest.value(forHTTPHeaderField:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "value(forHTTPHeaderField:)"))]
-    pub fn value(&self, field: &str) -> Option<String> {
-        let _ = field;
+    /// `Foundation.NSString.addingPercentEncoding(withAllowedCharacters:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addingPercentEncoding(withAllowedCharacters:)")
+    )]
+    pub fn adding_percent_encoding(&self, allowed_characters: &CharacterSet) -> Option<String> {
+        let _ = allowed_characters;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.removingPercentEncoding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "removingPercentEncoding"))]
+    pub fn removing_percent_encoding(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
-impl NsurlRequest {
-    /// `Foundation.NSURLRequest.httpBody`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBody"))]
-    pub fn http_body(&self) -> Option<Vec<u8>> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLRequest.httpBodyStream`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBodyStream"))]
-    pub fn http_body_stream(&self) -> Option<InputStream> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLRequest.httpShouldHandleCookies`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpShouldHandleCookies"))]
-    pub fn http_should_handle_cookies(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLRequest.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsurlRequest {
-        platform.never()
-    }
-}
-
-/// `Foundation.NSURLRequest.Attribution`.
+/// `Foundation.NSString.CompareOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSURLRequest.Attribution")
+    rydshift_tool::apple(raw = "Foundation.NSString.CompareOptions", options)
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsurlRequestAttribution(pub usize);
+pub struct NsStringCompareOptions(pub usize);
 
-impl NsurlRequestAttribution {
-    /// `Foundation.NSURLRequest.Attribution.developer`.
-    pub const DEVELOPER: NsurlRequestAttribution = NsurlRequestAttribution(0);
+impl NsStringCompareOptions {
+    /// `Foundation.NSString.CompareOptions.caseInsensitive`.
+    pub const CASE_INSENSITIVE: NsStringCompareOptions = NsStringCompareOptions(1);
 
-    /// `Foundation.NSURLRequest.Attribution.user`.
-    pub const USER: NsurlRequestAttribution = NsurlRequestAttribution(1);
+    /// `Foundation.NSString.CompareOptions.literal`.
+    pub const LITERAL: NsStringCompareOptions = NsStringCompareOptions(2);
+
+    /// `Foundation.NSString.CompareOptions.backwards`.
+    pub const BACKWARDS: NsStringCompareOptions = NsStringCompareOptions(4);
+
+    /// `Foundation.NSString.CompareOptions.anchored`.
+    pub const ANCHORED: NsStringCompareOptions = NsStringCompareOptions(8);
+
+    /// `Foundation.NSString.CompareOptions.numeric`.
+    pub const NUMERIC: NsStringCompareOptions = NsStringCompareOptions(64);
+
+    /// `Foundation.NSString.CompareOptions.diacriticInsensitive`.
+    pub const DIACRITIC_INSENSITIVE: NsStringCompareOptions = NsStringCompareOptions(128);
+
+    /// `Foundation.NSString.CompareOptions.widthInsensitive`.
+    pub const WIDTH_INSENSITIVE: NsStringCompareOptions = NsStringCompareOptions(256);
+
+    /// `Foundation.NSString.CompareOptions.forcedOrdering`.
+    pub const FORCED_ORDERING: NsStringCompareOptions = NsStringCompareOptions(512);
+
+    /// `Foundation.NSString.CompareOptions.regularExpression`.
+    pub const REGULAR_EXPRESSION: NsStringCompareOptions = NsStringCompareOptions(1024);
 }
 
-/// `Foundation.NSURLRequest.CachePolicy`.
+impl std::ops::BitOr for NsStringCompareOptions {
+    type Output = NsStringCompareOptions;
+
+    fn bitor(self, other: NsStringCompareOptions) -> NsStringCompareOptions {
+        NsStringCompareOptions(self.0 | other.0)
+    }
+}
+
+/// `Foundation.NSString.EncodingConversionOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSURLRequest.CachePolicy")
+    rydshift_tool::apple(raw = "Foundation.NSString.EncodingConversionOptions", options)
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsurlRequestCachePolicy(pub usize);
+pub struct NsStringEncodingConversionOptions(pub usize);
 
-impl NsurlRequestCachePolicy {
-    /// `Foundation.NSURLRequest.CachePolicy.useProtocolCachePolicy`.
-    pub const USE_PROTOCOL_CACHE_POLICY: NsurlRequestCachePolicy = NsurlRequestCachePolicy(0);
+impl NsStringEncodingConversionOptions {
+    /// `Foundation.NSString.EncodingConversionOptions.allowLossy`.
+    pub const ALLOW_LOSSY: NsStringEncodingConversionOptions = NsStringEncodingConversionOptions(1);
 
-    /// `Foundation.NSURLRequest.CachePolicy.reloadIgnoringLocalCacheData`.
-    pub const RELOAD_IGNORING_LOCAL_CACHE_DATA: NsurlRequestCachePolicy =
-        NsurlRequestCachePolicy(1);
-
-    /// `Foundation.NSURLRequest.CachePolicy.reloadIgnoringLocalAndRemoteCacheData`.
-    pub const RELOAD_IGNORING_LOCAL_AND_REMOTE_CACHE_DATA: NsurlRequestCachePolicy =
-        NsurlRequestCachePolicy(4);
-
-    /// `Foundation.NSURLRequest.CachePolicy.returnCacheDataElseLoad`.
-    pub const RETURN_CACHE_DATA_ELSE_LOAD: NsurlRequestCachePolicy = NsurlRequestCachePolicy(2);
-
-    /// `Foundation.NSURLRequest.CachePolicy.returnCacheDataDontLoad`.
-    pub const RETURN_CACHE_DATA_DONT_LOAD: NsurlRequestCachePolicy = NsurlRequestCachePolicy(3);
-
-    /// `Foundation.NSURLRequest.CachePolicy.reloadRevalidatingCacheData`.
-    pub const RELOAD_REVALIDATING_CACHE_DATA: NsurlRequestCachePolicy = NsurlRequestCachePolicy(5);
+    /// `Foundation.NSString.EncodingConversionOptions.externalRepresentation`.
+    pub const EXTERNAL_REPRESENTATION: NsStringEncodingConversionOptions =
+        NsStringEncodingConversionOptions(2);
 }
 
-/// `Foundation.NSURLRequest.NetworkServiceType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSURLRequest.NetworkServiceType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsurlRequestNetworkServiceType(pub usize);
+impl std::ops::BitOr for NsStringEncodingConversionOptions {
+    type Output = NsStringEncodingConversionOptions;
 
-impl NsurlRequestNetworkServiceType {
-    /// `Foundation.NSURLRequest.NetworkServiceType.default`.
-    pub const DEFAULT: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(0);
-
-    /// `Foundation.NSURLRequest.NetworkServiceType.video`.
-    pub const VIDEO: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(2);
-
-    /// `Foundation.NSURLRequest.NetworkServiceType.background`.
-    pub const BACKGROUND: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(3);
-
-    /// `Foundation.NSURLRequest.NetworkServiceType.voice`.
-    pub const VOICE: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(4);
-
-    /// `Foundation.NSURLRequest.NetworkServiceType.responsiveData`.
-    pub const RESPONSIVE_DATA: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(6);
-
-    /// `Foundation.NSURLRequest.NetworkServiceType.avStreaming`.
-    pub const AV_STREAMING: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(8);
-
-    /// `Foundation.NSURLRequest.NetworkServiceType.responsiveAV`.
-    pub const RESPONSIVE_AV: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(9);
-
-    /// `Foundation.NSURLRequest.NetworkServiceType.callSignaling`.
-    pub const CALL_SIGNALING: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(11);
-}
-
-/// `Foundation.NSUUID`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSUUID"))]
-pub struct Nsuuid {
-    absent: Absent,
-}
-
-impl Clone for Nsuuid {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl Nsuuid {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.NSUUID`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<Nsuuid> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &Nsuuid) -> bool {
-        let _ = other;
-        match self.absent {}
+    fn bitor(self, other: NsStringEncodingConversionOptions) -> NsStringEncodingConversionOptions {
+        NsStringEncodingConversionOptions(self.0 | other.0)
     }
 }

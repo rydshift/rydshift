@@ -31,7 +31,7 @@ impl CgColorConversionInfoTransformType {
     rydshift_tool::apple(structure = "CoreGraphics.CGColorDataFormat")
 )]
 pub struct CgColorDataFormat {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgColorDataFormat {
@@ -177,7 +177,7 @@ impl CgColorRenderingIntent {
 /// `CoreGraphics.CGColorSpace`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "CoreGraphics.CGColorSpace"))]
 pub struct CgColorSpace {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CgColorSpace {

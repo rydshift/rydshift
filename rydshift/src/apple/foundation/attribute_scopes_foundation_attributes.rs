@@ -9,7 +9,7 @@
     rydshift_tool::apple(structure = "Foundation.AttributeScopes.FoundationAttributes")
 )]
 pub struct AttributeScopesFoundationAttributes {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributeScopesFoundationAttributes {
@@ -153,7 +153,7 @@ pub enum AttributeScopesFoundationAttributesDurationFieldAttributeField {
     )
 )]
 pub struct AttributeScopesFoundationAttributesLocalizedNumberFormatAttributeValue {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributeScopesFoundationAttributesLocalizedNumberFormatAttributeValue {
@@ -187,7 +187,7 @@ impl AttributeScopesFoundationAttributesLocalizedNumberFormatAttributeValue {
     )
 )]
 pub struct AttributeScopesFoundationAttributesLocalizedStringArgumentAttributes {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributeScopesFoundationAttributesLocalizedStringArgumentAttributes {
@@ -205,7 +205,7 @@ impl Clone for AttributeScopesFoundationAttributesLocalizedStringArgumentAttribu
     )
 )]
 pub struct AttributeScopesFoundationAttributesMeasurementAttribute {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for AttributeScopesFoundationAttributesMeasurementAttribute {

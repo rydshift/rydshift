@@ -29,7 +29,7 @@ impl DateFormatStyleSymbolVerbatimHourClock {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.VerbatimHour.HourCycle")
 )]
 pub struct DateFormatStyleSymbolVerbatimHourHourCycle {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolVerbatimHourHourCycle {
@@ -65,7 +65,7 @@ impl DateFormatStyleSymbolVerbatimHourHourCycle {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.Week")
 )]
 pub struct DateFormatStyleSymbolWeek {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolWeek {
@@ -113,7 +113,7 @@ impl DateFormatStyleSymbolWeek {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.Weekday")
 )]
 pub struct DateFormatStyleSymbolWeekday {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolWeekday {
@@ -179,7 +179,7 @@ impl DateFormatStyleSymbolWeekday {
     rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.Year")
 )]
 pub struct DateFormatStyleSymbolYear {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateFormatStyleSymbolYear {

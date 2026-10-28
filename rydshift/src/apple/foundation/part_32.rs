@@ -4,6 +4,19 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl DateComponentsFormatter {
+    /// Sets `Foundation.DateComponentsFormatter.zeroFormattingBehavior`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "zeroFormattingBehavior", set)
+    )]
+    pub fn set_zero_formatting_behavior(
+        &self,
+        value: DateComponentsFormatterZeroFormattingBehavior,
+    ) {
+        let _ = value;
+        match self.absent {}
+    }
+
     /// `Foundation.DateComponentsFormatter.calendar`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
     pub fn calendar(&self) -> Option<Calendar> {
@@ -64,16 +77,16 @@ impl DateComponentsFormatter {
     pub fn collapses_largest_unit(&self) -> bool {
         match self.absent {}
     }
+}
 
+impl DateComponentsFormatter {
     /// Sets `Foundation.DateComponentsFormatter.collapsesLargestUnit`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "collapsesLargestUnit", set))]
     pub fn set_collapses_largest_unit(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
-}
 
-impl DateComponentsFormatter {
     /// `Foundation.DateComponentsFormatter.includesApproximationPhrase`.
     #[cfg_attr(
         rydshift,
@@ -212,21 +225,5 @@ impl std::ops::BitOr for DateComponentsFormatterZeroFormattingBehavior {
         other: DateComponentsFormatterZeroFormattingBehavior,
     ) -> DateComponentsFormatterZeroFormattingBehavior {
         DateComponentsFormatterZeroFormattingBehavior(self.0 | other.0)
-    }
-}
-
-/// `Foundation.Date.FormatString`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.Date.FormatString")
-)]
-pub struct DateFormatString {
-    absent: Absent,
-}
-
-impl Clone for DateFormatString {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
     }
 }

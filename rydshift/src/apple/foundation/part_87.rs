@@ -3,188 +3,159 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl LocaleRegion {
-    /// `Foundation.Locale.Region.colombia`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "colombia"))]
-    pub fn colombia(platform: Platform) -> LocaleRegion {
+impl LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.swedish`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "swedish"))]
+    pub fn swedish(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.comoros`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "comoros"))]
-    pub fn comoros(platform: Platform) -> LocaleRegion {
+    /// `Foundation.Locale.LanguageCode.tagalog`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tagalog"))]
+    pub fn tagalog(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.congoBrazzaville`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "congoBrazzaville"))]
-    pub fn congo_brazzaville(platform: Platform) -> LocaleRegion {
+    /// `Foundation.Locale.LanguageCode.tajik`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tajik"))]
+    pub fn tajik(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.congoKinshasa`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "congoKinshasa"))]
-    pub fn congo_kinshasa(platform: Platform) -> LocaleRegion {
+    /// `Foundation.Locale.LanguageCode.tamil`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tamil"))]
+    pub fn tamil(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.cookIslands`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cookIslands"))]
-    pub fn cook_islands(platform: Platform) -> LocaleRegion {
+    /// `Foundation.Locale.LanguageCode.telugu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "telugu"))]
+    pub fn telugu(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.costaRica`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "costaRica"))]
-    pub fn costa_rica(platform: Platform) -> LocaleRegion {
+    /// `Foundation.Locale.LanguageCode.thai`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "thai"))]
+    pub fn thai(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.côteDIvoire`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "côteDIvoire"))]
-    pub fn c_te_d_ivoire(platform: Platform) -> LocaleRegion {
+    /// `Foundation.Locale.LanguageCode.tibetan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tibetan"))]
+    pub fn tibetan(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.croatia`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "croatia"))]
-    pub fn croatia(platform: Platform) -> LocaleRegion {
+    /// `Foundation.Locale.LanguageCode.tongan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tongan"))]
+    pub fn tongan(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.cuba`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cuba"))]
-    pub fn cuba(platform: Platform) -> LocaleRegion {
+    /// `Foundation.Locale.LanguageCode.turkish`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "turkish"))]
+    pub fn turkish(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.curaçao`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "curaçao"))]
-    pub fn cura_ao(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-}
-
-impl LocaleRegion {
-    /// `Foundation.Locale.Region.cyprus`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cyprus"))]
-    pub fn cyprus(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.czechia`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "czechia"))]
-    pub fn czechia(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.denmark`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "denmark"))]
-    pub fn denmark(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.diegoGarcia`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "diegoGarcia"))]
-    pub fn diego_garcia(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.djibouti`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "djibouti"))]
-    pub fn djibouti(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.dominica`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dominica"))]
-    pub fn dominica(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.dominicanRepublic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dominicanRepublic"))]
-    pub fn dominican_republic(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.ecuador`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ecuador"))]
-    pub fn ecuador(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.egypt`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "egypt"))]
-    pub fn egypt(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.elSalvador`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "elSalvador"))]
-    pub fn el_salvador(platform: Platform) -> LocaleRegion {
+    /// `Foundation.Locale.LanguageCode.turkmen`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "turkmen"))]
+    pub fn turkmen(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 }
 
-impl LocaleRegion {
-    /// `Foundation.Locale.Region.equatorialGuinea`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "equatorialGuinea"))]
-    pub fn equatorial_guinea(platform: Platform) -> LocaleRegion {
+impl LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.ukrainian`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ukrainian"))]
+    pub fn ukrainian(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.eritrea`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "eritrea"))]
-    pub fn eritrea(platform: Platform) -> LocaleRegion {
+    /// `Foundation.Locale.LanguageCode.urdu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "urdu"))]
+    pub fn urdu(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.estonia`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "estonia"))]
-    pub fn estonia(platform: Platform) -> LocaleRegion {
+    /// `Foundation.Locale.LanguageCode.uyghur`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uyghur"))]
+    pub fn uyghur(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.eswatini`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "eswatini"))]
-    pub fn eswatini(platform: Platform) -> LocaleRegion {
+    /// `Foundation.Locale.LanguageCode.uzbek`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uzbek"))]
+    pub fn uzbek(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.ethiopia`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ethiopia"))]
-    pub fn ethiopia(platform: Platform) -> LocaleRegion {
+    /// `Foundation.Locale.LanguageCode.vietnamese`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "vietnamese"))]
+    pub fn vietnamese(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.falklandIslands`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "falklandIslands"))]
-    pub fn falkland_islands(platform: Platform) -> LocaleRegion {
+    /// `Foundation.Locale.LanguageCode.welsh`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "welsh"))]
+    pub fn welsh(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.faroeIslands`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "faroeIslands"))]
-    pub fn faroe_islands(platform: Platform) -> LocaleRegion {
+    /// `Foundation.Locale.LanguageCode.yiddish`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "yiddish"))]
+    pub fn yiddish(platform: Platform) -> LocaleLanguageCode {
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.fiji`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fiji"))]
-    pub fn fiji(platform: Platform) -> LocaleRegion {
-        platform.never()
+    /// `Foundation.Locale.LanguageCode.identifier(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "identifier(_:)"))]
+    pub fn identifier_locale_language_code_identifier_type(
+        &self,
+        type_: LocaleLanguageCodeIdentifierType,
+    ) -> Option<String> {
+        let _ = type_;
+        match self.absent {}
     }
 
-    /// `Foundation.Locale.Region.finland`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "finland"))]
-    pub fn finland(platform: Platform) -> LocaleRegion {
-        platform.never()
+    /// `Foundation.Locale.LanguageCode.isISOLanguage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isISOLanguage"))]
+    pub fn is_iso_language(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.Locale.Region.france`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "france"))]
-    pub fn france(platform: Platform) -> LocaleRegion {
+    /// `Foundation.Locale.LanguageCode.isoLanguageCodes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isoLanguageCodes"))]
+    pub fn iso_language_codes(platform: Platform) -> Vec<LocaleLanguageCode> {
         platform.never()
+    }
+}
+
+/// `Foundation.Locale.LanguageCode.IdentifierType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "Foundation.Locale.LanguageCode.IdentifierType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum LocaleLanguageCodeIdentifierType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alpha2"))]
+    Alpha2,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "alpha3"))]
+    Alpha3,
+}
+
+/// `Foundation.Locale.Language.Components`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.Locale.Language.Components")
+)]
+pub struct LocaleLanguageComponents {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for LocaleLanguageComponents {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }

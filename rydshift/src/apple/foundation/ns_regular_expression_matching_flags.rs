@@ -128,7 +128,7 @@ impl std::ops::BitOr for NsRegularExpressionOptions {
     )
 )]
 pub struct NsRelativeSpecifier {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for NsRelativeSpecifier {

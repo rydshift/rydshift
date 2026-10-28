@@ -3,131 +3,190 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsRelativeSpecifier {
-    /// `Foundation.NSRelativeSpecifier.init(coder:)`.
+impl NsNotificationName {
+    /// `Foundation.NSNotification.Name.NSHTTPCookieManagerCookiesChanged`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(static_property = "NSHTTPCookieManagerCookiesChanged")
     )]
-    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsRelativeSpecifier> {
-        let _ = in_coder;
+    pub fn nshttp_cookie_manager_cookies_changed(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `Foundation.NSRelativeSpecifier.baseSpecifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "baseSpecifier",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn base_specifier(&self) -> Option<NsScriptObjectSpecifier> {
-        match self.absent {}
+    /// `Foundation.NSNotification.Name.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsNotificationName {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// Sets `Foundation.NSRelativeSpecifier.baseSpecifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "baseSpecifier",
-            set,
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn set_base_specifier(&self, value: Option<&NsScriptObjectSpecifier>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.NSNotification.Name.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsNotificationName {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// `Foundation.NSRelativeSpecifier.init(containerSpecifier:key:)`.
+    /// `Foundation.NSNotification.Name.NSClassDescriptionNeededForClass`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            init = "init(containerSpecifier:key:)",
+            static_property = "NSClassDescriptionNeededForClass",
             available = "macOS 15.0, macCatalyst 18.0"
         )
     )]
-    pub fn with_container_specifier_key(
+    pub fn ns_class_description_needed_for_class(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSUbiquityIdentityDidChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSUbiquityIdentityDidChange")
+    )]
+    pub fn ns_ubiquity_identity_did_change(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSMetadataQueryDidStartGathering`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSMetadataQueryDidStartGathering")
+    )]
+    pub fn ns_metadata_query_did_start_gathering(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSMetadataQueryGatheringProgress`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSMetadataQueryGatheringProgress")
+    )]
+    pub fn ns_metadata_query_gathering_progress(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSMetadataQueryDidFinishGathering`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSMetadataQueryDidFinishGathering")
+    )]
+    pub fn ns_metadata_query_did_finish_gathering(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSMetadataQueryDidUpdate`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSMetadataQueryDidUpdate")
+    )]
+    pub fn ns_metadata_query_did_update(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSCalendarDayChanged`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSCalendarDayChanged")
+    )]
+    pub fn ns_calendar_day_changed(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+}
+
+impl NsNotificationName {
+    /// `Foundation.NSNotification.Name.NSSystemTimeZoneDidChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSSystemTimeZoneDidChange")
+    )]
+    pub fn ns_system_time_zone_did_change(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSAppleEventManagerWillProcessFirstEvent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "NSAppleEventManagerWillProcessFirstEvent",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn ns_apple_event_manager_will_process_first_event(
         platform: Platform,
-        container: &NsScriptObjectSpecifier,
-        property: &str,
-    ) -> NsRelativeSpecifier {
-        let _ = (container, property);
+    ) -> NsNotificationName {
         platform.never()
     }
 
-    /// `Foundation.NSRelativeSpecifier.init(containerClassDescription:containerSpecifier:key:)`.
+    /// `Foundation.NSNotification.Name.NSUndoManagerCheckpoint`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            init = "init(containerClassDescription:containerSpecifier:key:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(static_property = "NSUndoManagerCheckpoint")
     )]
-    pub fn with_container_class_description_container_specifier_key(
-        platform: Platform,
-        class_desc: &NsScriptClassDescription,
-        container: Option<&NsScriptObjectSpecifier>,
-        property: &str,
-    ) -> NsRelativeSpecifier {
-        let _ = (class_desc, container, property);
+    pub fn ns_undo_manager_checkpoint(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `Foundation.NSRelativeSpecifier.init()`.
+    /// `Foundation.NSNotification.Name.NSUndoManagerWillUndoChange`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(static_property = "NSUndoManagerWillUndoChange")
     )]
-    pub fn new(platform: Platform) -> NsRelativeSpecifier {
+    pub fn ns_undo_manager_will_undo_change(platform: Platform) -> NsNotificationName {
         platform.never()
     }
-}
 
-/// `Foundation.NSScriptClassDescription`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        class = "Foundation.NSScriptClassDescription",
-        available = "macOS 15.0, macCatalyst 18.0"
-    )
-)]
-pub struct NsScriptClassDescription {
-    absent: Absent,
-}
-
-impl Clone for NsScriptClassDescription {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsScriptClassDescription {
-    /// The value as a `Foundation.NSClassDescription`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_class_description(&self) -> NsClassDescription {
-        match self.absent {}
+    /// `Foundation.NSNotification.Name.NSUndoManagerWillRedoChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSUndoManagerWillRedoChange")
+    )]
+    pub fn ns_undo_manager_will_redo_change(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `Foundation.NSNotification.Name.NSUndoManagerDidUndoChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSUndoManagerDidUndoChange")
+    )]
+    pub fn ns_undo_manager_did_undo_change(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// The value, where `object` is a `Foundation.NSScriptClassDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsScriptClassDescription> {
-        let _ = object;
-        None
+    /// `Foundation.NSNotification.Name.NSUndoManagerDidRedoChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSUndoManagerDidRedoChange")
+    )]
+    pub fn ns_undo_manager_did_redo_change(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsScriptClassDescription) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `Foundation.NSNotification.Name.NSUndoManagerDidOpenUndoGroup`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSUndoManagerDidOpenUndoGroup")
+    )]
+    pub fn ns_undo_manager_did_open_undo_group(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSUndoManagerWillCloseUndoGroup`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSUndoManagerWillCloseUndoGroup")
+    )]
+    pub fn ns_undo_manager_will_close_undo_group(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSUndoManagerDidCloseUndoGroup`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSUndoManagerDidCloseUndoGroup")
+    )]
+    pub fn ns_undo_manager_did_close_undo_group(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 }

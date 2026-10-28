@@ -50,7 +50,7 @@ impl DateComponentsFormatStyleStyle {
     rydshift_tool::apple(class = "Foundation.DateComponentsFormatter")
 )]
 pub struct DateComponentsFormatter {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateComponentsFormatter {
@@ -89,6 +89,13 @@ impl DateComponentsFormatter {
 }
 
 impl DateComponentsFormatter {
+    /// `Foundation.DateComponentsFormatter.string(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(for:)"))]
+    pub fn string_for(&self, obj: Option<&NsObject>) -> Option<String> {
+        let _ = obj;
+        match self.absent {}
+    }
+
     /// `Foundation.DateComponentsFormatter.string(from:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:)"))]
     pub fn string_from_date_components(&self, components: &DateComponents) -> Option<String> {
@@ -153,19 +160,6 @@ impl DateComponentsFormatter {
     /// `Foundation.DateComponentsFormatter.zeroFormattingBehavior`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "zeroFormattingBehavior"))]
     pub fn zero_formatting_behavior(&self) -> DateComponentsFormatterZeroFormattingBehavior {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponentsFormatter.zeroFormattingBehavior`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "zeroFormattingBehavior", set)
-    )]
-    pub fn set_zero_formatting_behavior(
-        &self,
-        value: DateComponentsFormatterZeroFormattingBehavior,
-    ) {
-        let _ = value;
         match self.absent {}
     }
 }

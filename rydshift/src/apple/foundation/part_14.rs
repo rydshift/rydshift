@@ -4,6 +4,13 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl ByteCountFormatter {
+    /// Sets `Foundation.ByteCountFormatter.includesUnit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "includesUnit", set))]
+    pub fn set_includes_unit(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
     /// `Foundation.ByteCountFormatter.includesCount`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "includesCount"))]
     pub fn includes_count(&self) -> bool {
@@ -67,16 +74,16 @@ impl ByteCountFormatter {
     pub fn formatting_context(&self) -> FormatterContext {
         match self.absent {}
     }
+}
 
+impl ByteCountFormatter {
     /// Sets `Foundation.ByteCountFormatter.formattingContext`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext", set))]
     pub fn set_formatting_context(&self, value: FormatterContext) {
         let _ = value;
         match self.absent {}
     }
-}
 
-impl ByteCountFormatter {
     /// `Foundation.ByteCountFormatter.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
     pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<ByteCountFormatter> {
@@ -164,7 +171,7 @@ impl std::ops::BitOr for ByteCountFormatterUnits {
 /// `Foundation.CachedURLResponse`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.CachedURLResponse"))]
 pub struct CachedUrlResponse {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for CachedUrlResponse {

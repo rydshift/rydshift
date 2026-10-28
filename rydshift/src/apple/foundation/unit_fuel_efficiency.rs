@@ -9,7 +9,7 @@
     rydshift_tool::apple(class = "Foundation.UnitFuelEfficiency")
 )]
 pub struct UnitFuelEfficiency {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for UnitFuelEfficiency {
@@ -114,7 +114,7 @@ impl UnitFuelEfficiency {
 /// `Foundation.UnitIlluminance`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitIlluminance"))]
 pub struct UnitIlluminance {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for UnitIlluminance {

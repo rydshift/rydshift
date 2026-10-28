@@ -1,14 +1,14 @@
 // Which of the platform's types are bound, and as what: a class or a structure is a handle; an
 // Objective-C enumeration or option set is its raw value; an enum of Swift's whose cases hold
 // nothing is its cases; a structure of C's is its fields. What is not bound says why.
-import { PLATFORMS } from "./inputs.ts";
-import { ALWAYS, type Availability, type Declaration, isMainActor, type Model, NEVER } from "./model.ts";
+import { EXTRACTED, type Platform, PLATFORMS } from "./inputs.ts";
+import { ALWAYS, type Availability, type Declaration, isMainActor, type Model, NEVER, qualifiedIn } from "./model.ts";
 import { mapType, type Bound, type Mapped, parseType } from "./types.ts";
 import { newerThanBaseline } from "./tokens.ts";
 import { typeName, memberName } from "../bindings/names.ts";
 import { KNOWN } from "./known.ts";
 
-export type RustModule = "core_graphics" | "foundation";
+export type RustModule = "core_graphics" | "foundation" | "appkit" | "uikit";
 
 /** A module of `rydshift::apple`: what Swift's modules declare that it binds. */
 export type ModuleConfig = {
@@ -28,6 +28,8 @@ export const RUST_MODULES: readonly ModuleConfig[] = [
 		adopts: { CoreFoundation: ["CGPoint", "CGSize", "CGRect", "CGVector", "CGAffineTransform"] },
 	},
 	{ name: "foundation", title: "Foundation, and `NSObject`, the class its classes descend from.", declares: ["Foundation"], adopts: { ObjectiveC: ["NSObject"] } },
+	{ name: "appkit", title: "AppKit, the Mac's interface.", declares: ["AppKit"], adopts: {} },
+	{ name: "uikit", title: "UIKit, the interface of iOS and Mac Catalyst.", declares: ["UIKit"], adopts: {} },
 ];
 
 /** A record's field, and the bound type it holds, where it holds one. */
@@ -55,6 +57,14 @@ export type BoundType = {
 
 export type Skip = { readonly what: string; readonly reason: string };
 
+/** The platforms whose builds a Rust module's bindings can be called in: those of the Swift
+ * modules it binds, a build for another rejecting its framework where it is named. */
+export function modulePlatforms(module: RustModule): readonly Platform[] {
+	const config = RUST_MODULES.find((candidate) => candidate.name === module);
+	const swift = config?.declares[0];
+	return EXTRACTED.find((extracted) => extracted.module === swift)?.on ?? PLATFORMS;
+}
+
 /** The Rust module that binds what the Swift module `module` declares, or adopts `path`. */
 export function rustModule(module: string, path: readonly string[]): RustModule | null {
 	for (const config of RUST_MODULES) {
@@ -71,6 +81,7 @@ export function swiftPath(declaration: Declaration): string {
 }
 
 const OPTION_SET = "s:s9OptionSetP";
+const RAW_REPRESENTABLE = "s:SY";
 
 /** Where a type is, where the baseline has it everywhere it is: `null` where it is newer. */
 function presence(declaration: Declaration): Availability | null {
@@ -94,7 +105,15 @@ export function isPublic(declaration: Declaration): boolean {
 }
 
 /** An Objective-C enumeration or option set, whose constants the probe reads. */
-export type RawCandidate = { readonly precise: string; readonly swift: string; readonly onMac: boolean; readonly options: boolean; readonly constants: readonly Constant[] };
+export type RawCandidate = {
+	readonly precise: string;
+	readonly swift: string;
+	/** Where a program that reads its values runs: the Mac, or Mac Catalyst, which runs on it,
+	 * where the Mac has not the type; `null` where neither has it. */
+	readonly readOn: "macos" | "catalyst" | null;
+	readonly options: boolean;
+	readonly constants: readonly Constant[];
+};
 
 /** What the probe read on the Mac: each constant's raw value, and each type's raw type. */
 export type RawRead = { readonly values: ReadonlyMap<string, bigint>; readonly rawTypes: ReadonlyMap<string, string> };
@@ -117,7 +136,8 @@ const RAW_TYPES: ReadonlyMap<string, string> = new Map([
  * why it is not one where it cannot be, and `null` where it is not one. */
 function rawCandidate(model: Model, declaration: Declaration): RawCandidate | string | null {
 	if (!declaration.precise.startsWith("c:@E@")) return null;
-	const base = { precise: declaration.precise, swift: swiftPath(declaration), onMac: declaration.availability.macos.kind !== "never" };
+	const readOn: RawCandidate["readOn"] = declaration.availability.macos.kind !== "never" ? "macos" : declaration.availability.catalyst.kind !== "never" ? "catalyst" : null;
+	const base = { precise: declaration.precise, swift: swiftPath(declaration), readOn };
 	if (declaration.kind === "swift.enum") {
 		const cases = members(model, declaration.precise, "swift.enum.case").filter((member) => !member.deprecated);
 		return { ...base, options: false, constants: cases.map(constantOf) };
@@ -143,7 +163,7 @@ function kindOf(model: Model, declaration: Declaration, raw: RawRead): Kind | st
 	const candidate = rawCandidate(model, declaration);
 	if (typeof candidate === "string") return candidate;
 	if (candidate !== null) {
-		if (!candidate.onMac) return "a raw value the Mac has not, where its values are read";
+		if (candidate.readOn === null) return "a raw value neither the Mac nor Mac Catalyst has, where its values are read";
 		const rawType = RAW_TYPES.get(raw.rawTypes.get(candidate.precise) ?? "");
 		if (rawType === undefined) return `a raw value of \`${raw.rawTypes.get(candidate.precise) ?? "no type"}\``;
 		return { kind: "raw", options: candidate.options, constants: candidate.constants.filter((constant) => raw.values.has(constant.precise)), rawType };
@@ -162,7 +182,9 @@ function kindOf(model: Model, declaration: Declaration, raw: RawRead): Kind | st
 			return { kind: "cases", cases: cases.map((member) => ({ swift: member.path.at(-1) ?? "", rust: typeName(member.path.at(-1) ?? "") })) };
 		}
 		case "swift.struct": {
-			if (declaration.precise.startsWith("c:@T@")) return "a typed enumeration";
+			// A typed enumeration (`NSNotification.Name`) is a structure over its raw value, which
+			// its constants and `init(rawValue:)` make; a typedef that is not one may be a borrow.
+			if (declaration.precise.startsWith("c:@T@") && !(model.conformances.get(declaration.precise)?.has(RAW_REPRESENTABLE) ?? false)) return "a typedef of C's that is no typed enumeration";
 			return { kind: "structure" };
 		}
 		default:
@@ -214,9 +236,10 @@ export function chooseTypes(model: Model, raw: RawRead): { types: Map<string, Bo
 			skip(kind);
 			continue;
 		}
-		// A value is converted where it crosses, which names its type.
-		if (kind.kind !== "class" && kind.kind !== "structure" && PLATFORMS.some((platform) => present[platform].kind === "never")) {
-			skip("a value of a type not on every platform");
+		// A value is converted where it crosses, which names its type: it is wherever its module is.
+		const modulePlatforms = EXTRACTED.find((extracted) => extracted.module === declaration.module)?.on ?? PLATFORMS;
+		if (kind.kind !== "class" && kind.kind !== "structure" && modulePlatforms.some((platform) => present[platform].kind === "never")) {
+			skip("a value of a type not wherever its module is");
 			continue;
 		}
 		const rust = declaration.path.map(typeName).join("");
@@ -250,7 +273,8 @@ function recordFields(model: Model, types: Map<string, BoundType>, skipped: Skip
 			const name = field.path.at(-1) ?? "";
 			const typed = propertyFragments(field.fragments);
 			let holds: string | null = null;
-			const mapped = typed === null ? { skipped: "no type" } : mapType(parseType(typed), "output", (precise) => {
+			const mapped = typed === null ? { skipped: "no type" } : mapType(parseType(typed), "output", (named) => {
+				const precise = qualifiedIn(model, field.module, named);
 				const bound = types.get(precise);
 				if (bound === undefined || !(bound.kind.kind === "record" || bound.kind.kind === "raw" || bound.kind.kind === "cases" || pending.includes(bound))) return null;
 				holds = precise;

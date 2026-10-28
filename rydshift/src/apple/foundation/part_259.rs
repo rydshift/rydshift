@@ -3,185 +3,243 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UnitVolume {
-    /// `Foundation.UnitVolume.cubicMillimeters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicMillimeters"))]
-    pub fn cubic_millimeters(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.cubicInches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicInches"))]
-    pub fn cubic_inches(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.cubicFeet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicFeet"))]
-    pub fn cubic_feet(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.cubicYards`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicYards"))]
-    pub fn cubic_yards(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.cubicMiles`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicMiles"))]
-    pub fn cubic_miles(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.acreFeet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "acreFeet"))]
-    pub fn acre_feet(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.bushels`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bushels"))]
-    pub fn bushels(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.teaspoons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "teaspoons"))]
-    pub fn teaspoons(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.tablespoons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tablespoons"))]
-    pub fn tablespoons(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.fluidOunces`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fluidOunces"))]
-    pub fn fluid_ounces(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-}
-
-impl UnitVolume {
-    /// `Foundation.UnitVolume.cups`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cups"))]
-    pub fn cups(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.pints`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pints"))]
-    pub fn pints(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.quarts`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "quarts"))]
-    pub fn quarts(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.gallons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gallons"))]
-    pub fn gallons(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.imperialTeaspoons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialTeaspoons"))]
-    pub fn imperial_teaspoons(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.imperialTablespoons`.
+impl SocketPort {
+    /// `Foundation.SocketPort.init()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "imperialTablespoons")
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
     )]
-    pub fn imperial_tablespoons(platform: Platform) -> UnitVolume {
+    pub fn new(platform: Platform) -> SocketPort {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.imperialFluidOunces`.
+    /// `Foundation.SocketPort.init(tcpPort:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "imperialFluidOunces")
+        rydshift_tool::apple(init = "init(tcpPort:)", available = "macOS 15.0")
     )]
-    pub fn imperial_fluid_ounces(platform: Platform) -> UnitVolume {
+    pub fn with_tcp_port(platform: Platform, port: u16) -> Option<SocketPort> {
+        let _ = port;
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.imperialPints`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialPints"))]
-    pub fn imperial_pints(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.imperialQuarts`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialQuarts"))]
-    pub fn imperial_quarts(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.imperialGallons`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialGallons"))]
-    pub fn imperial_gallons(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-}
-
-impl UnitVolume {
-    /// `Foundation.UnitVolume.metricCups`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "metricCups"))]
-    pub fn metric_cups(platform: Platform) -> UnitVolume {
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.init(forLocale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
-    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitVolume {
-        let _ = for_locale;
-        platform.never()
-    }
-
-    /// `Foundation.UnitVolume.init(symbol:converter:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
-    pub fn with_symbol_converter(
+    /// `Foundation.SocketPort.init(protocolFamily:socketType:protocol:address:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(protocolFamily:socketType:protocol:address:)",
+            available = "macOS 15.0"
+        )
+    )]
+    pub fn with_protocol_family_socket_type_protocol_address(
         platform: Platform,
-        symbol: &str,
-        converter: &UnitConverter,
-    ) -> UnitVolume {
-        let _ = (symbol, converter);
+        family: i32,
+        type_: i32,
+        protocol: i32,
+        address: &[u8],
+    ) -> Option<SocketPort> {
+        let _ = (family, type_, protocol, address);
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.init(symbol:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
-    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitVolume {
-        let _ = symbol;
+    /// `Foundation.SocketPort.init(protocolFamily:socketType:protocol:socket:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(protocolFamily:socketType:protocol:socket:)",
+            available = "macOS 15.0"
+        )
+    )]
+    pub fn with_protocol_family_socket_type_protocol_socket(
+        platform: Platform,
+        family: i32,
+        type_: i32,
+        protocol: i32,
+        sock: i32,
+    ) -> Option<SocketPort> {
+        let _ = (family, type_, protocol, sock);
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitVolume> {
+    /// `Foundation.SocketPort.init(remoteWithTCPPort:host:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(remoteWithTCPPort:host:)", available = "macOS 15.0")
+    )]
+    pub fn with_remote_with_tcp_port_host(
+        platform: Platform,
+        port: u16,
+        host_name: Option<&str>,
+    ) -> Option<SocketPort> {
+        let _ = (port, host_name);
+        platform.never()
+    }
+
+    /// `Foundation.SocketPort.init(remoteWithProtocolFamily:socketType:protocol:address:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(remoteWithProtocolFamily:socketType:protocol:address:)",
+            available = "macOS 15.0"
+        )
+    )]
+    pub fn with_remote_with_protocol_family_socket_type_protocol_address(
+        platform: Platform,
+        family: i32,
+        type_: i32,
+        protocol: i32,
+        address: &[u8],
+    ) -> SocketPort {
+        let _ = (family, type_, protocol, address);
+        platform.never()
+    }
+
+    /// `Foundation.SocketPort.protocolFamily`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "protocolFamily", available = "macOS 15.0")
+    )]
+    pub fn protocol_family(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// `Foundation.SocketPort.socketType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "socketType", available = "macOS 15.0")
+    )]
+    pub fn socket_type(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// `Foundation.SocketPort.protocol`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "protocol", available = "macOS 15.0")
+    )]
+    pub fn protocol(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// `Foundation.SocketPort.address`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "address", available = "macOS 15.0")
+    )]
+    pub fn address(&self) -> Vec<u8> {
+        match self.absent {}
+    }
+}
+
+impl SocketPort {
+    /// `Foundation.SocketPort.socket`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "socket", available = "macOS 15.0")
+    )]
+    pub fn socket(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// `Foundation.SocketPort.init(coder:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0")
+    )]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<SocketPort> {
         let _ = coder;
         platform.never()
     }
 }
 
-/// `Foundation.URL`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.URL"))]
-pub struct Url {
-    absent: Absent,
+/// `Foundation.SortOrder`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "Foundation.SortOrder"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum SortOrder {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "forward"))]
+    Forward,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "reverse"))]
+    Reverse,
 }
 
-impl Clone for Url {
+/// `Foundation.Stream`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Stream"))]
+pub struct Stream {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for Stream {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
+    }
+}
+
+impl Stream {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.Stream`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<Stream> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &Stream) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Stream {
+    /// `Foundation.Stream.open()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "open()"))]
+    pub fn open(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.Stream.close()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
+    pub fn close(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.Stream.setProperty(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setProperty(_:forKey:)"))]
+    pub fn set_property(&self, property: Option<&NsObject>, key: &StreamPropertyKey) -> bool {
+        let _ = (property, key);
+        match self.absent {}
+    }
+
+    /// `Foundation.Stream.schedule(in:forMode:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "schedule(in:forMode:)"))]
+    pub fn schedule(&self, a_run_loop: &RunLoop, mode: &RunLoopMode) {
+        let _ = (a_run_loop, mode);
+        match self.absent {}
+    }
+
+    /// `Foundation.Stream.remove(from:forMode:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(from:forMode:)"))]
+    pub fn remove(&self, a_run_loop: &RunLoop, mode: &RunLoopMode) {
+        let _ = (a_run_loop, mode);
+        match self.absent {}
+    }
+
+    /// `Foundation.Stream.streamStatus`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "streamStatus"))]
+    pub fn stream_status(&self) -> StreamStatus {
+        match self.absent {}
+    }
+
+    /// `Foundation.Stream.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> Stream {
+        platform.never()
     }
 }

@@ -6,7 +6,7 @@
 /// `Foundation.Pipe`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Pipe"))]
 pub struct Pipe {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for Pipe {
@@ -61,7 +61,7 @@ impl Pipe {
 /// `Foundation.Port`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Port"))]
 pub struct Port {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for Port {
@@ -103,6 +103,20 @@ impl Port {
     /// `Foundation.Port.isValid`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isValid"))]
     pub fn is_valid(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.Port.schedule(in:forMode:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "schedule(in:forMode:)"))]
+    pub fn schedule(&self, run_loop: &RunLoop, mode: &RunLoopMode) {
+        let _ = (run_loop, mode);
+        match self.absent {}
+    }
+
+    /// `Foundation.Port.remove(from:forMode:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(from:forMode:)"))]
+    pub fn remove(&self, run_loop: &RunLoop, mode: &RunLoopMode) {
+        let _ = (run_loop, mode);
         match self.absent {}
     }
 
@@ -158,6 +172,15 @@ impl Port {
         platform.never()
     }
 
+    /// `Foundation.Port.didBecomeInvalidNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didBecomeInvalidNotification")
+    )]
+    pub fn did_become_invalid_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
     /// `Foundation.Port.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(platform: Platform) -> Port {
@@ -174,7 +197,7 @@ impl Port {
     )
 )]
 pub struct PortMessage {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for PortMessage {

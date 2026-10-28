@@ -3,221 +3,186 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlProtectionSpace {
-    /// `Foundation.URLProtectionSpace.init(host:port:protocol:realm:authenticationMethod:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(host:port:protocol:realm:authenticationMethod:)")
-    )]
-    pub fn with_host_port_protocol_realm_authentication_method(
-        platform: Platform,
-        host: &str,
-        port: isize,
-        protocol: Option<&str>,
-        realm: Option<&str>,
-        authentication_method: Option<&str>,
-    ) -> UrlProtectionSpace {
-        let _ = (host, port, protocol, realm, authentication_method);
+impl UnitElectricCurrent {
+    /// `Foundation.UnitElectricCurrent.megaamperes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "megaamperes"))]
+    pub fn megaamperes(platform: Platform) -> UnitElectricCurrent {
         platform.never()
     }
 
-    /// `Foundation.URLProtectionSpace.init(proxyHost:port:type:realm:authenticationMethod:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(proxyHost:port:type:realm:authenticationMethod:)")
-    )]
-    pub fn with_proxy_host_port_type_realm_authentication_method(
-        platform: Platform,
-        host: &str,
-        port: isize,
-        type_: Option<&str>,
-        realm: Option<&str>,
-        authentication_method: Option<&str>,
-    ) -> UrlProtectionSpace {
-        let _ = (host, port, type_, realm, authentication_method);
+    /// `Foundation.UnitElectricCurrent.kiloamperes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kiloamperes"))]
+    pub fn kiloamperes(platform: Platform) -> UnitElectricCurrent {
         platform.never()
     }
 
-    /// `Foundation.URLProtectionSpace.realm`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "realm"))]
-    pub fn realm(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.UnitElectricCurrent.amperes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "amperes"))]
+    pub fn amperes(platform: Platform) -> UnitElectricCurrent {
+        platform.never()
     }
 
-    /// `Foundation.URLProtectionSpace.receivesCredentialSecurely`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "receivesCredentialSecurely")
-    )]
-    pub fn receives_credential_securely(&self) -> bool {
-        match self.absent {}
+    /// `Foundation.UnitElectricCurrent.milliamperes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "milliamperes"))]
+    pub fn milliamperes(platform: Platform) -> UnitElectricCurrent {
+        platform.never()
     }
 
-    /// `Foundation.URLProtectionSpace.host`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "host"))]
-    pub fn host(&self) -> String {
-        match self.absent {}
+    /// `Foundation.UnitElectricCurrent.microamperes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "microamperes"))]
+    pub fn microamperes(platform: Platform) -> UnitElectricCurrent {
+        platform.never()
     }
 
-    /// `Foundation.URLProtectionSpace.port`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port"))]
-    pub fn port(&self) -> isize {
-        match self.absent {}
+    /// `Foundation.UnitElectricCurrent.init(forLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
+    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitElectricCurrent {
+        let _ = for_locale;
+        platform.never()
     }
 
-    /// `Foundation.URLProtectionSpace.proxyType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "proxyType"))]
-    pub fn proxy_type(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.UnitElectricCurrent.init(symbol:converter:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
+    pub fn with_symbol_converter(
+        platform: Platform,
+        symbol: &str,
+        converter: &UnitConverter,
+    ) -> UnitElectricCurrent {
+        let _ = (symbol, converter);
+        platform.never()
     }
 
-    /// `Foundation.URLProtectionSpace.protocol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "protocol"))]
-    pub fn protocol(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.UnitElectricCurrent.init(symbol:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitElectricCurrent {
+        let _ = symbol;
+        platform.never()
     }
 
-    /// `Foundation.URLProtectionSpace.authenticationMethod`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "authenticationMethod"))]
-    pub fn authentication_method(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLProtectionSpace.isProxy()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isProxy()"))]
-    pub fn is_proxy(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl UrlProtectionSpace {
-    /// `Foundation.URLProtectionSpace.init(coder:)`.
+    /// `Foundation.UnitElectricCurrent.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UrlProtectionSpace> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitElectricCurrent> {
         let _ = coder;
         platform.never()
     }
-
-    /// `Foundation.URLProtectionSpace.distinguishedNames`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "distinguishedNames"))]
-    pub fn distinguished_names(&self) -> Option<Vec<Vec<u8>>> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLProtectionSpace.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UrlProtectionSpace {
-        platform.never()
-    }
 }
 
-/// `Foundation.URLProtocol`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.URLProtocol"))]
-pub struct UrlProtocol {
-    absent: Absent,
+/// `Foundation.UnitElectricPotentialDifference`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.UnitElectricPotentialDifference")
+)]
+pub struct UnitElectricPotentialDifference {
+    pub(crate) absent: Absent,
 }
 
-impl Clone for UrlProtocol {
+impl Clone for UnitElectricPotentialDifference {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UrlProtocol {
+impl UnitElectricPotentialDifference {
+    /// The value as a `Foundation.Dimension`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_dimension(&self) -> Dimension {
+        match self.absent {}
+    }
+
+    /// The value as a `Foundation.Unit`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_unit(&self) -> Unit {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.URLProtocol`.
+    /// The value, where `object` is a `Foundation.UnitElectricPotentialDifference`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UrlProtocol> {
+    pub fn downcast(object: &NsObject) -> Option<UnitElectricPotentialDifference> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UrlProtocol) -> bool {
+    pub fn identical(&self, other: &UnitElectricPotentialDifference) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UrlProtocol {
-    /// `Foundation.URLProtocol.request`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "request"))]
-    pub fn request(&self) -> UrlRequest {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLProtocol.cachedResponse`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cachedResponse"))]
-    pub fn cached_response(&self) -> Option<CachedUrlResponse> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLProtocol.canInit(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canInit(with:)"))]
-    pub fn can_init_with_url_request(platform: Platform, request: &UrlRequest) -> bool {
-        let _ = request;
+impl UnitElectricPotentialDifference {
+    /// `Foundation.UnitElectricPotentialDifference.megavolts`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "megavolts"))]
+    pub fn megavolts(platform: Platform) -> UnitElectricPotentialDifference {
         platform.never()
     }
 
-    /// `Foundation.URLProtocol.canonicalRequest(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "canonicalRequest(for:)")
-    )]
-    pub fn canonical_request(platform: Platform, request: &UrlRequest) -> UrlRequest {
-        let _ = request;
+    /// `Foundation.UnitElectricPotentialDifference.kilovolts`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kilovolts"))]
+    pub fn kilovolts(platform: Platform) -> UnitElectricPotentialDifference {
         platform.never()
     }
 
-    /// `Foundation.URLProtocol.requestIsCacheEquivalent(_:to:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "requestIsCacheEquivalent(_:to:)")
-    )]
-    pub fn request_is_cache_equivalent(platform: Platform, a: &UrlRequest, b: &UrlRequest) -> bool {
-        let _ = (a, b);
+    /// `Foundation.UnitElectricPotentialDifference.volts`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "volts"))]
+    pub fn volts(platform: Platform) -> UnitElectricPotentialDifference {
         platform.never()
     }
 
-    /// `Foundation.URLProtocol.startLoading()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startLoading()"))]
-    pub fn start_loading(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLProtocol.stopLoading()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopLoading()"))]
-    pub fn stop_loading(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLProtocol.removeProperty(forKey:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "removeProperty(forKey:in:)")
-    )]
-    pub fn remove_property(platform: Platform, key: &str, request: &NsMutableUrlRequest) {
-        let _ = (key, request);
+    /// `Foundation.UnitElectricPotentialDifference.millivolts`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "millivolts"))]
+    pub fn millivolts(platform: Platform) -> UnitElectricPotentialDifference {
         platform.never()
     }
 
-    /// `Foundation.URLProtocol.canInit(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canInit(with:)"))]
-    pub fn can_init_with_url_session_task(platform: Platform, task: &UrlSessionTask) -> bool {
-        let _ = task;
+    /// `Foundation.UnitElectricPotentialDifference.microvolts`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "microvolts"))]
+    pub fn microvolts(platform: Platform) -> UnitElectricPotentialDifference {
         platform.never()
     }
 
-    /// `Foundation.URLProtocol.task`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "task"))]
-    pub fn task(&self) -> Option<UrlSessionTask> {
-        match self.absent {}
+    /// `Foundation.UnitElectricPotentialDifference.init(forLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
+    pub fn with_for_locale(
+        platform: Platform,
+        for_locale: &Locale,
+    ) -> UnitElectricPotentialDifference {
+        let _ = for_locale;
+        platform.never()
+    }
+
+    /// `Foundation.UnitElectricPotentialDifference.init(symbol:converter:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
+    pub fn with_symbol_converter(
+        platform: Platform,
+        symbol: &str,
+        converter: &UnitConverter,
+    ) -> UnitElectricPotentialDifference {
+        let _ = (symbol, converter);
+        platform.never()
+    }
+
+    /// `Foundation.UnitElectricPotentialDifference.init(symbol:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitElectricPotentialDifference {
+        let _ = symbol;
+        platform.never()
+    }
+
+    /// `Foundation.UnitElectricPotentialDifference.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(
+        platform: Platform,
+        coder: &NsCoder,
+    ) -> Option<UnitElectricPotentialDifference> {
+        let _ = coder;
+        platform.never()
     }
 }

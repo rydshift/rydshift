@@ -6,7 +6,7 @@
 /// `Foundation.UnitDispersion`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitDispersion"))]
 pub struct UnitDispersion {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for UnitDispersion {
@@ -93,7 +93,7 @@ impl UnitDispersion {
 /// `Foundation.UnitDuration`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitDuration"))]
 pub struct UnitDuration {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for UnitDuration {

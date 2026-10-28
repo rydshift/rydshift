@@ -3,200 +3,201 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlComponents {
-    /// Sets `Foundation.URLComponents.percentEncodedPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedPath", set))]
-    pub fn set_percent_encoded_path(&mut self, value: &str) {
+impl UndoManager {
+    /// `Foundation.UndoManager.setActionName(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setActionName(_:)"))]
+    pub fn set_action_name_option_localized_string_resource(
+        &self,
+        action_name_resource: Option<&LocalizedStringResource>,
+    ) {
+        let _ = action_name_resource;
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.beginUndoGrouping()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginUndoGrouping()"))]
+    pub fn begin_undo_grouping(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.endUndoGrouping()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endUndoGrouping()"))]
+    pub fn end_undo_grouping(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.groupingLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingLevel"))]
+    pub fn grouping_level(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.disableUndoRegistration()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "disableUndoRegistration()"))]
+    pub fn disable_undo_registration(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.enableUndoRegistration()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableUndoRegistration()"))]
+    pub fn enable_undo_registration(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.isUndoRegistrationEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUndoRegistrationEnabled"))]
+    pub fn is_undo_registration_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.groupsByEvent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupsByEvent"))]
+    pub fn groups_by_event(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.UndoManager.groupsByEvent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupsByEvent", set))]
+    pub fn set_groups_by_event(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.URLComponents.percentEncodedQuery`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQuery"))]
-    pub fn percent_encoded_query(&self) -> Option<String> {
+    /// `Foundation.UndoManager.levelsOfUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "levelsOfUndo"))]
+    pub fn levels_of_undo(&self) -> isize {
         match self.absent {}
     }
+}
 
-    /// Sets `Foundation.URLComponents.percentEncodedQuery`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQuery", set))]
-    pub fn set_percent_encoded_query(&mut self, value: Option<&str>) {
+impl UndoManager {
+    /// Sets `Foundation.UndoManager.levelsOfUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "levelsOfUndo", set))]
+    pub fn set_levels_of_undo(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.URLComponents.percentEncodedFragment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedFragment"))]
-    pub fn percent_encoded_fragment(&self) -> Option<String> {
+    /// `Foundation.UndoManager.runLoopModes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "runLoopModes"))]
+    pub fn run_loop_modes(&self) -> Vec<RunLoopMode> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLComponents.percentEncodedFragment`.
+    /// Sets `Foundation.UndoManager.runLoopModes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "runLoopModes", set))]
+    pub fn set_run_loop_modes(&self, value: &[&RunLoopMode]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.undo()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "undo()"))]
+    pub fn undo(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.redo()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "redo()"))]
+    pub fn redo(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.undoNestedGroup()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "undoNestedGroup()"))]
+    pub fn undo_nested_group(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.canUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canUndo"))]
+    pub fn can_undo(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.canRedo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canRedo"))]
+    pub fn can_redo(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.undoCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoCount"))]
+    pub fn undo_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.redoCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redoCount"))]
+    pub fn redo_count(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+impl UndoManager {
+    /// `Foundation.UndoManager.isUndoing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUndoing"))]
+    pub fn is_undoing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.isRedoing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRedoing"))]
+    pub fn is_redoing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.removeAllActions()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllActions()"))]
+    pub fn remove_all_actions(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.removeAllActions(withTarget:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "percentEncodedFragment", set)
+        rydshift_tool::apple(method = "removeAllActions(withTarget:)")
     )]
-    pub fn set_percent_encoded_fragment(&mut self, value: Option<&str>) {
-        let _ = value;
+    pub fn remove_all_actions_with_target(&self, target: &NsObject) {
+        let _ = target;
         match self.absent {}
     }
 
-    /// `Foundation.URLComponents.queryItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "queryItems"))]
-    pub fn query_items(&self) -> Option<Vec<UrlQueryItem>> {
+    /// `Foundation.UndoManager.setActionIsDiscardable(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setActionIsDiscardable(_:)"))]
+    pub fn set_action_is_discardable(&self, discardable: bool) {
+        let _ = discardable;
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLComponents.queryItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "queryItems", set))]
-    pub fn set_query_items(&mut self, value: Option<&[&UrlQueryItem]>) {
-        let _ = value;
+    /// `Foundation.UndoManager.undoActionIsDiscardable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoActionIsDiscardable"))]
+    pub fn undo_action_is_discardable(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.URLComponents.percentEncodedQueryItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQueryItems"))]
-    pub fn percent_encoded_query_items(&self) -> Option<Vec<UrlQueryItem>> {
+    /// `Foundation.UndoManager.redoActionIsDiscardable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redoActionIsDiscardable"))]
+    pub fn redo_action_is_discardable(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLComponents.percentEncodedQueryItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "percentEncodedQueryItems", set)
-    )]
-    pub fn set_percent_encoded_query_items(&mut self, value: Option<&[&UrlQueryItem]>) {
-        let _ = value;
+    /// `Foundation.UndoManager.undoActionName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoActionName"))]
+    pub fn undo_action_name(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.URLComponents.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-impl UrlComponents {
-    /// `Foundation.URLComponents.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
+    /// `Foundation.UndoManager.redoActionName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redoActionName"))]
+    pub fn redo_action_name(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.URLComponents.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
+    /// `Foundation.UndoManager.setActionName(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setActionName(_:)"))]
+    pub fn set_action_name_str(&self, action_name: &str) {
+        let _ = action_name;
         match self.absent {}
     }
-}
-
-/// `Foundation.URLCredential`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.URLCredential"))]
-pub struct UrlCredential {
-    absent: Absent,
-}
-
-impl Clone for UrlCredential {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UrlCredential {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.URLCredential`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UrlCredential> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UrlCredential) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UrlCredential {
-    /// `Foundation.URLCredential.persistence`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "persistence"))]
-    pub fn persistence(&self) -> UrlCredentialPersistence {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLCredential.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UrlCredential> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.URLCredential.init(user:password:persistence:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(user:password:persistence:)")
-    )]
-    pub fn with_user_password_persistence(
-        platform: Platform,
-        user: &str,
-        password: &str,
-        persistence: UrlCredentialPersistence,
-    ) -> UrlCredential {
-        let _ = (user, password, persistence);
-        platform.never()
-    }
-
-    /// `Foundation.URLCredential.user`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "user"))]
-    pub fn user(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLCredential.password`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "password"))]
-    pub fn password(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLCredential.hasPassword`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasPassword"))]
-    pub fn has_password(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLCredential.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UrlCredential {
-        platform.never()
-    }
-}
-
-/// `Foundation.URLCredential.Persistence`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.URLCredential.Persistence")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UrlCredentialPersistence(pub usize);
-
-impl UrlCredentialPersistence {
-    /// `Foundation.URLCredential.Persistence.none`.
-    pub const NONE: UrlCredentialPersistence = UrlCredentialPersistence(0);
-
-    /// `Foundation.URLCredential.Persistence.forSession`.
-    pub const FOR_SESSION: UrlCredentialPersistence = UrlCredentialPersistence(1);
-
-    /// `Foundation.URLCredential.Persistence.permanent`.
-    pub const PERMANENT: UrlCredentialPersistence = UrlCredentialPersistence(2);
-
-    /// `Foundation.URLCredential.Persistence.synchronizable`.
-    pub const SYNCHRONIZABLE: UrlCredentialPersistence = UrlCredentialPersistence(3);
 }

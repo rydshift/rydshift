@@ -3,234 +3,181 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.volumeSupportsCompression`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSupportsCompression"))]
-    pub fn volume_supports_compression(&self) -> Option<bool> {
-        match self.absent {}
+impl UnitMass {
+    /// `Foundation.UnitMass.kilograms`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kilograms"))]
+    pub fn kilograms(platform: Platform) -> UnitMass {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsFileCloning`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSupportsFileCloning"))]
-    pub fn volume_supports_file_cloning(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.UnitMass.grams`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "grams"))]
+    pub fn grams(platform: Platform) -> UnitMass {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsSwapRenaming`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "volumeSupportsSwapRenaming")
-    )]
-    pub fn volume_supports_swap_renaming(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.UnitMass.decigrams`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "decigrams"))]
+    pub fn decigrams(platform: Platform) -> UnitMass {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsExclusiveRenaming`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "volumeSupportsExclusiveRenaming")
-    )]
-    pub fn volume_supports_exclusive_renaming(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.UnitMass.centigrams`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "centigrams"))]
+    pub fn centigrams(platform: Platform) -> UnitMass {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsImmutableFiles`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "volumeSupportsImmutableFiles")
-    )]
-    pub fn volume_supports_immutable_files(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.UnitMass.milligrams`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "milligrams"))]
+    pub fn milligrams(platform: Platform) -> UnitMass {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsAccessPermissions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "volumeSupportsAccessPermissions")
-    )]
-    pub fn volume_supports_access_permissions(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.UnitMass.micrograms`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "micrograms"))]
+    pub fn micrograms(platform: Platform) -> UnitMass {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeTypeName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeTypeName"))]
-    pub fn volume_type_name(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.UnitMass.nanograms`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nanograms"))]
+    pub fn nanograms(platform: Platform) -> UnitMass {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeSubtype`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSubtype"))]
-    pub fn volume_subtype(&self) -> Option<isize> {
-        match self.absent {}
+    /// `Foundation.UnitMass.picograms`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "picograms"))]
+    pub fn picograms(platform: Platform) -> UnitMass {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeMountFromLocation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeMountFromLocation"))]
-    pub fn volume_mount_from_location(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.UnitMass.ounces`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ounces"))]
+    pub fn ounces(platform: Platform) -> UnitMass {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.isUbiquitousItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUbiquitousItem"))]
-    pub fn is_ubiquitous_item(&self) -> Option<bool> {
+    /// `Foundation.UnitMass.pounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pounds"))]
+    pub fn pounds(platform: Platform) -> UnitMass {
+        platform.never()
+    }
+}
+
+impl UnitMass {
+    /// `Foundation.UnitMass.stones`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "stones"))]
+    pub fn stones(platform: Platform) -> UnitMass {
+        platform.never()
+    }
+
+    /// `Foundation.UnitMass.metricTons`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "metricTons"))]
+    pub fn metric_tons(platform: Platform) -> UnitMass {
+        platform.never()
+    }
+
+    /// `Foundation.UnitMass.shortTons`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shortTons"))]
+    pub fn short_tons(platform: Platform) -> UnitMass {
+        platform.never()
+    }
+
+    /// `Foundation.UnitMass.carats`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "carats"))]
+    pub fn carats(platform: Platform) -> UnitMass {
+        platform.never()
+    }
+
+    /// `Foundation.UnitMass.ouncesTroy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ouncesTroy"))]
+    pub fn ounces_troy(platform: Platform) -> UnitMass {
+        platform.never()
+    }
+
+    /// `Foundation.UnitMass.slugs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "slugs"))]
+    pub fn slugs(platform: Platform) -> UnitMass {
+        platform.never()
+    }
+
+    /// `Foundation.UnitMass.init(forLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
+    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitMass {
+        let _ = for_locale;
+        platform.never()
+    }
+
+    /// `Foundation.UnitMass.init(symbol:converter:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
+    pub fn with_symbol_converter(
+        platform: Platform,
+        symbol: &str,
+        converter: &UnitConverter,
+    ) -> UnitMass {
+        let _ = (symbol, converter);
+        platform.never()
+    }
+
+    /// `Foundation.UnitMass.init(symbol:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitMass {
+        let _ = symbol;
+        platform.never()
+    }
+
+    /// `Foundation.UnitMass.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitMass> {
+        let _ = coder;
+        platform.never()
+    }
+}
+
+/// `Foundation.UnitPower`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitPower"))]
+pub struct UnitPower {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UnitPower {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.ubiquitousItemHasUnresolvedConflicts`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "ubiquitousItemHasUnresolvedConflicts")
-    )]
-    pub fn ubiquitous_item_has_unresolved_conflicts(&self) -> Option<bool> {
+impl UnitPower {
+    /// The value as a `Foundation.Dimension`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_dimension(&self) -> Dimension {
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.ubiquitousItemIsDownloading`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "ubiquitousItemIsDownloading")
-    )]
-    pub fn ubiquitous_item_is_downloading(&self) -> Option<bool> {
+    /// The value as a `Foundation.Unit`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_unit(&self) -> Unit {
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.ubiquitousItemIsUploaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ubiquitousItemIsUploaded"))]
-    pub fn ubiquitous_item_is_uploaded(&self) -> Option<bool> {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.ubiquitousItemIsUploading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ubiquitousItemIsUploading"))]
-    pub fn ubiquitous_item_is_uploading(&self) -> Option<bool> {
-        match self.absent {}
+    /// The value, where `object` is a `Foundation.UnitPower`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UnitPower> {
+        let _ = object;
+        None
     }
 
-    /// `Foundation.URLResourceValues.ubiquitousItemDownloadingError`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "ubiquitousItemDownloadingError")
-    )]
-    pub fn ubiquitous_item_downloading_error(&self) -> Option<NsError> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.ubiquitousItemUploadingError`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "ubiquitousItemUploadingError")
-    )]
-    pub fn ubiquitous_item_uploading_error(&self) -> Option<NsError> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.ubiquitousItemDownloadRequested`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "ubiquitousItemDownloadRequested")
-    )]
-    pub fn ubiquitous_item_download_requested(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.ubiquitousItemContainerDisplayName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "ubiquitousItemContainerDisplayName")
-    )]
-    pub fn ubiquitous_item_container_display_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.ubiquitousItemIsExcludedFromSync`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "ubiquitousItemIsExcludedFromSync")
-    )]
-    pub fn ubiquitous_item_is_excluded_from_sync(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLResourceValues.ubiquitousItemIsExcludedFromSync`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "ubiquitousItemIsExcludedFromSync", set)
-    )]
-    pub fn set_ubiquitous_item_is_excluded_from_sync(&mut self, value: Option<bool>) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.ubiquitousItemIsShared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ubiquitousItemIsShared"))]
-    pub fn ubiquitous_item_is_shared(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.ubiquitousSharedItemOwnerNameComponents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "ubiquitousSharedItemOwnerNameComponents")
-    )]
-    pub fn ubiquitous_shared_item_owner_name_components(&self) -> Option<PersonNameComponents> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.ubiquitousSharedItemMostRecentEditorNameComponents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "ubiquitousSharedItemMostRecentEditorNameComponents")
-    )]
-    pub fn ubiquitous_shared_item_most_recent_editor_name_components(
-        &self,
-    ) -> Option<PersonNameComponents> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.fileSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileSize"))]
-    pub fn file_size(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.fileAllocatedSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileAllocatedSize"))]
-    pub fn file_allocated_size(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.totalFileSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "totalFileSize"))]
-    pub fn total_file_size(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.totalFileAllocatedSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "totalFileAllocatedSize"))]
-    pub fn total_file_allocated_size(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.isAliasFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAliasFile"))]
-    pub fn is_alias_file(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.ubiquitousItemIsSyncPaused`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "ubiquitousItemIsSyncPaused",
-            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn ubiquitous_item_is_sync_paused(&self, since: Since26_0) -> Option<bool> {
-        let _ = since;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UnitPower) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

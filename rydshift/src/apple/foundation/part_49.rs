@@ -143,7 +143,7 @@ impl DateIntervalFormatterStyle {
     rydshift_tool::apple(structure = "Foundation.Date.ISO8601FormatStyle")
 )]
 pub struct DateIso8601FormatStyle {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateIso8601FormatStyle {

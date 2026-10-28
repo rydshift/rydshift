@@ -88,13 +88,71 @@ impl NsKeyValueChange {
     pub const REPLACEMENT: NsKeyValueChange = NsKeyValueChange(4);
 }
 
+/// `Foundation.NSKeyValueChangeKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.NSKeyValueChangeKey")
+)]
+pub struct NsKeyValueChangeKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsKeyValueChangeKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsKeyValueChangeKey {
+    /// `Foundation.NSKeyValueChangeKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsKeyValueChangeKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.NSKeyValueChangeKey.kindKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kindKey"))]
+    pub fn kind_key(platform: Platform) -> NsKeyValueChangeKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSKeyValueChangeKey.newKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "newKey"))]
+    pub fn new_key(platform: Platform) -> NsKeyValueChangeKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSKeyValueChangeKey.oldKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "oldKey"))]
+    pub fn old_key(platform: Platform) -> NsKeyValueChangeKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSKeyValueChangeKey.indexesKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "indexesKey"))]
+    pub fn indexes_key(platform: Platform) -> NsKeyValueChangeKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSKeyValueChangeKey.notificationIsPriorKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "notificationIsPriorKey")
+    )]
+    pub fn notification_is_prior_key(platform: Platform) -> NsKeyValueChangeKey {
+        platform.never()
+    }
+}
+
 /// `Foundation.NSKeyValueObservation`.
 #[cfg_attr(
     rydshift,
     rydshift_tool::apple(class = "Foundation.NSKeyValueObservation")
 )]
 pub struct NsKeyValueObservation {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for NsKeyValueObservation {
@@ -161,65 +219,5 @@ impl std::ops::BitOr for NsKeyValueObservingOptions {
 
     fn bitor(self, other: NsKeyValueObservingOptions) -> NsKeyValueObservingOptions {
         NsKeyValueObservingOptions(self.0 | other.0)
-    }
-}
-
-/// `Foundation.NSKeyValueSetMutationKind`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSKeyValueSetMutationKind")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsKeyValueSetMutationKind(pub usize);
-
-impl NsKeyValueSetMutationKind {
-    /// `Foundation.NSKeyValueSetMutationKind.union`.
-    pub const UNION: NsKeyValueSetMutationKind = NsKeyValueSetMutationKind(1);
-
-    /// `Foundation.NSKeyValueSetMutationKind.minus`.
-    pub const MINUS: NsKeyValueSetMutationKind = NsKeyValueSetMutationKind(2);
-
-    /// `Foundation.NSKeyValueSetMutationKind.intersect`.
-    pub const INTERSECT: NsKeyValueSetMutationKind = NsKeyValueSetMutationKind(3);
-
-    /// `Foundation.NSKeyValueSetMutationKind.set`.
-    pub const SET: NsKeyValueSetMutationKind = NsKeyValueSetMutationKind(4);
-}
-
-/// `Foundation.NSKeyValueSharedObservers`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.NSKeyValueSharedObservers")
-)]
-pub struct NsKeyValueSharedObservers {
-    absent: Absent,
-}
-
-impl Clone for NsKeyValueSharedObservers {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsKeyValueSharedObservers {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.NSKeyValueSharedObservers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsKeyValueSharedObservers> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsKeyValueSharedObservers) -> bool {
-        let _ = other;
-        match self.absent {}
     }
 }

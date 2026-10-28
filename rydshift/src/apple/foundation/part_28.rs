@@ -99,7 +99,7 @@ impl DateAnchoredRelativeFormatStyle {
     rydshift_tool::apple(structure = "Foundation.DateComponents")
 )]
 pub struct DateComponents {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DateComponents {

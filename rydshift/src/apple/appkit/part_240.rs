@@ -1,0 +1,184 @@
+// AppKit, the Mac's interface.
+//
+// Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
+// `pixi run generate:apple` writes it again; never edit it.
+
+impl NsProgressIndicator {
+    /// `AppKit.NSProgressIndicator.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsProgressIndicator {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSProgressIndicator.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsProgressIndicator> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSProgressIndicator.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsProgressIndicator {
+        main.never()
+    }
+}
+
+/// `AppKit.NSProgressIndicator.Style`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "AppKit.NSProgressIndicator.Style")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsProgressIndicatorStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bar"))]
+    Bar,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "spinning"))]
+    Spinning,
+}
+
+/// `AppKit.NSRectAlignment`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "AppKit.NSRectAlignment"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum NsRectAlignment {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "none"))]
+    None,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "top"))]
+    Top,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "topLeading"))]
+    TopLeading,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "leading"))]
+    Leading,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottomLeading"))]
+    BottomLeading,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottom"))]
+    Bottom,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bottomTrailing"))]
+    BottomTrailing,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "trailing"))]
+    Trailing,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "topTrailing"))]
+    TopTrailing,
+}
+
+/// `AppKit.NSResponder`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSResponder", main_actor)
+)]
+pub struct NsResponder {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsResponder {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsResponder {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsResponder> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsResponder) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsResponder {
+    /// `AppKit.NSResponder.encodeRestorableState(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "encodeRestorableState(with:)")
+    )]
+    pub fn encode_restorable_state_with(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.encodeRestorableState(with:backgroundQueue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "encodeRestorableState(with:backgroundQueue:)")
+    )]
+    pub fn encode_restorable_state_with_background_queue(
+        &self,
+        coder: &NsCoder,
+        queue: &OperationQueue,
+    ) {
+        let _ = (coder, queue);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.restoreState(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "restoreState(with:)"))]
+    pub fn restore_state(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.invalidateRestorableState()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateRestorableState()"))]
+    pub fn invalidate_restorable_state(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.restorableStateKeyPaths`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "restorableStateKeyPaths")
+    )]
+    pub fn restorable_state_key_paths(main: MainThread) -> Vec<String> {
+        main.never()
+    }
+
+    /// `AppKit.NSResponder.touchBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "touchBar"))]
+    pub fn touch_bar(&self) -> Option<NsTouchBar> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSResponder.touchBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "touchBar", set))]
+    pub fn set_touch_bar(&self, value: Option<&NsTouchBar>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.makeTouchBar()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeTouchBar()"))]
+    pub fn make_touch_bar(&self) -> Option<NsTouchBar> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.userActivity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity"))]
+    pub fn user_activity(&self) -> Option<NsUserActivity> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSResponder.userActivity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity", set))]
+    pub fn set_user_activity(&self, value: Option<&NsUserActivity>) {
+        let _ = value;
+        match self.absent {}
+    }
+}

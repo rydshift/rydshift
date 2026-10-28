@@ -118,7 +118,7 @@ impl DecimalFormatStylePercent {
     )
 )]
 pub struct DescriptiveNumberFormatConfigurationPresentation {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for DescriptiveNumberFormatConfigurationPresentation {
@@ -151,7 +151,7 @@ impl DescriptiveNumberFormatConfigurationPresentation {
 /// `Foundation.Dimension`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Dimension"))]
 pub struct Dimension {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for Dimension {

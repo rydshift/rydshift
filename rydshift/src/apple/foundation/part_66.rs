@@ -3,211 +3,213 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl FileWrapper {
-    /// `Foundation.FileWrapper.filename`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filename"))]
-    pub fn filename(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.FileWrapper.filename`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filename", set))]
-    pub fn set_filename(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.FileWrapper.matchesContents(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "matchesContents(of:)"))]
-    pub fn matches_contents(&self, url: &Url) -> bool {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `Foundation.FileWrapper.read(from:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:options:)", throws))]
-    pub fn read(&self, url: &Url, options: FileWrapperReadingOptions) -> Result<(), Error> {
-        let _ = (url, options);
-        match self.absent {}
-    }
-
-    /// `Foundation.FileWrapper.write(to:options:originalContentsURL:)`.
+impl FileManagerDirectoryEnumerator {
+    /// `Foundation.FileManager.DirectoryEnumerator.isEnumeratingDirectoryPostOrder`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "write(to:options:originalContentsURL:)", throws)
+        rydshift_tool::apple(property = "isEnumeratingDirectoryPostOrder")
     )]
-    pub fn write(
-        &self,
-        url: &Url,
-        options: FileWrapperWritingOptions,
-        original_contents_url: Option<&Url>,
-    ) -> Result<(), Error> {
-        let _ = (url, options, original_contents_url);
+    pub fn is_enumerating_directory_post_order(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.FileWrapper.serializedRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "serializedRepresentation"))]
-    pub fn serialized_representation(&self) -> Option<Vec<u8>> {
+    /// `Foundation.FileManager.DirectoryEnumerator.skipDescendents()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "skipDescendents()"))]
+    pub fn skip_descendents(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.FileWrapper.addFileWrapper(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addFileWrapper(_:)"))]
-    pub fn add_file_wrapper(&self, child: &FileWrapper) -> String {
-        let _ = child;
+    /// `Foundation.FileManager.DirectoryEnumerator.level`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "level"))]
+    pub fn level(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.FileWrapper.addRegularFile(withContents:preferredFilename:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addRegularFile(withContents:preferredFilename:)")
-    )]
-    pub fn add_regular_file(&self, data: &[u8], file_name: &str) -> String {
-        let _ = (data, file_name);
+    /// `Foundation.FileManager.DirectoryEnumerator.skipDescendants()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "skipDescendants()"))]
+    pub fn skip_descendants(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.FileWrapper.removeFileWrapper(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeFileWrapper(_:)"))]
-    pub fn remove_file_wrapper(&self, child: &FileWrapper) {
-        let _ = child;
-        match self.absent {}
-    }
-
-    /// `Foundation.FileWrapper.keyForChildFileWrapper(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyForChildFileWrapper(_:)"))]
-    pub fn key_for_child_file_wrapper(&self, child: &FileWrapper) -> Option<String> {
-        let _ = child;
-        match self.absent {}
-    }
-}
-
-impl FileWrapper {
-    /// `Foundation.FileWrapper.regularFileContents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "regularFileContents"))]
-    pub fn regular_file_contents(&self) -> Option<Vec<u8>> {
-        match self.absent {}
-    }
-
-    /// `Foundation.FileWrapper.symbolicLinkDestinationURL`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "symbolicLinkDestinationURL")
-    )]
-    pub fn symbolic_link_destination_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.FileWrapper.init()`.
+    /// `Foundation.FileManager.DirectoryEnumerator.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> FileWrapper {
+    pub fn new(platform: Platform) -> FileManagerDirectoryEnumerator {
         platform.never()
     }
 }
 
-/// `Foundation.FileWrapper.ReadingOptions`.
+/// `Foundation.FileManager.ItemReplacementOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "Foundation.FileWrapper.ReadingOptions", options)
+    rydshift_tool::apple(raw = "Foundation.FileManager.ItemReplacementOptions", options)
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct FileWrapperReadingOptions(pub usize);
+pub struct FileManagerItemReplacementOptions(pub usize);
 
-impl FileWrapperReadingOptions {
-    /// `Foundation.FileWrapper.ReadingOptions.immediate`.
-    pub const IMMEDIATE: FileWrapperReadingOptions = FileWrapperReadingOptions(1);
+impl FileManagerItemReplacementOptions {
+    /// `Foundation.FileManager.ItemReplacementOptions.usingNewMetadataOnly`.
+    pub const USING_NEW_METADATA_ONLY: FileManagerItemReplacementOptions =
+        FileManagerItemReplacementOptions(1);
 
-    /// `Foundation.FileWrapper.ReadingOptions.withoutMapping`.
-    pub const WITHOUT_MAPPING: FileWrapperReadingOptions = FileWrapperReadingOptions(2);
+    /// `Foundation.FileManager.ItemReplacementOptions.withoutDeletingBackupItem`.
+    pub const WITHOUT_DELETING_BACKUP_ITEM: FileManagerItemReplacementOptions =
+        FileManagerItemReplacementOptions(2);
 }
 
-impl std::ops::BitOr for FileWrapperReadingOptions {
-    type Output = FileWrapperReadingOptions;
+impl std::ops::BitOr for FileManagerItemReplacementOptions {
+    type Output = FileManagerItemReplacementOptions;
 
-    fn bitor(self, other: FileWrapperReadingOptions) -> FileWrapperReadingOptions {
-        FileWrapperReadingOptions(self.0 | other.0)
+    fn bitor(self, other: FileManagerItemReplacementOptions) -> FileManagerItemReplacementOptions {
+        FileManagerItemReplacementOptions(self.0 | other.0)
     }
 }
 
-/// `Foundation.FileWrapper.WritingOptions`.
+/// `Foundation.FileManager.SearchPathDirectory`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "Foundation.FileWrapper.WritingOptions", options)
+    rydshift_tool::apple(raw = "Foundation.FileManager.SearchPathDirectory")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct FileWrapperWritingOptions(pub usize);
+pub struct FileManagerSearchPathDirectory(pub usize);
 
-impl FileWrapperWritingOptions {
-    /// `Foundation.FileWrapper.WritingOptions.atomic`.
-    pub const ATOMIC: FileWrapperWritingOptions = FileWrapperWritingOptions(1);
+impl FileManagerSearchPathDirectory {
+    /// `Foundation.FileManager.SearchPathDirectory.applicationDirectory`.
+    pub const APPLICATION_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(1);
 
-    /// `Foundation.FileWrapper.WritingOptions.withNameUpdating`.
-    pub const WITH_NAME_UPDATING: FileWrapperWritingOptions = FileWrapperWritingOptions(2);
+    /// `Foundation.FileManager.SearchPathDirectory.demoApplicationDirectory`.
+    pub const DEMO_APPLICATION_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(2);
+
+    /// `Foundation.FileManager.SearchPathDirectory.developerApplicationDirectory`.
+    pub const DEVELOPER_APPLICATION_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(3);
+
+    /// `Foundation.FileManager.SearchPathDirectory.adminApplicationDirectory`.
+    pub const ADMIN_APPLICATION_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(4);
+
+    /// `Foundation.FileManager.SearchPathDirectory.libraryDirectory`.
+    pub const LIBRARY_DIRECTORY: FileManagerSearchPathDirectory = FileManagerSearchPathDirectory(5);
+
+    /// `Foundation.FileManager.SearchPathDirectory.developerDirectory`.
+    pub const DEVELOPER_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(6);
+
+    /// `Foundation.FileManager.SearchPathDirectory.userDirectory`.
+    pub const USER_DIRECTORY: FileManagerSearchPathDirectory = FileManagerSearchPathDirectory(7);
+
+    /// `Foundation.FileManager.SearchPathDirectory.documentationDirectory`.
+    pub const DOCUMENTATION_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(8);
+
+    /// `Foundation.FileManager.SearchPathDirectory.documentDirectory`.
+    pub const DOCUMENT_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(9);
+
+    /// `Foundation.FileManager.SearchPathDirectory.coreServiceDirectory`.
+    pub const CORE_SERVICE_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(10);
+
+    /// `Foundation.FileManager.SearchPathDirectory.autosavedInformationDirectory`.
+    pub const AUTOSAVED_INFORMATION_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(11);
+
+    /// `Foundation.FileManager.SearchPathDirectory.desktopDirectory`.
+    pub const DESKTOP_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(12);
+
+    /// `Foundation.FileManager.SearchPathDirectory.cachesDirectory`.
+    pub const CACHES_DIRECTORY: FileManagerSearchPathDirectory = FileManagerSearchPathDirectory(13);
+
+    /// `Foundation.FileManager.SearchPathDirectory.applicationSupportDirectory`.
+    pub const APPLICATION_SUPPORT_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(14);
+
+    /// `Foundation.FileManager.SearchPathDirectory.downloadsDirectory`.
+    pub const DOWNLOADS_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(15);
+
+    /// `Foundation.FileManager.SearchPathDirectory.inputMethodsDirectory`.
+    pub const INPUT_METHODS_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(16);
+
+    /// `Foundation.FileManager.SearchPathDirectory.moviesDirectory`.
+    pub const MOVIES_DIRECTORY: FileManagerSearchPathDirectory = FileManagerSearchPathDirectory(17);
+
+    /// `Foundation.FileManager.SearchPathDirectory.musicDirectory`.
+    pub const MUSIC_DIRECTORY: FileManagerSearchPathDirectory = FileManagerSearchPathDirectory(18);
+
+    /// `Foundation.FileManager.SearchPathDirectory.picturesDirectory`.
+    pub const PICTURES_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(19);
+
+    /// `Foundation.FileManager.SearchPathDirectory.printerDescriptionDirectory`.
+    pub const PRINTER_DESCRIPTION_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(20);
+
+    /// `Foundation.FileManager.SearchPathDirectory.sharedPublicDirectory`.
+    pub const SHARED_PUBLIC_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(21);
+
+    /// `Foundation.FileManager.SearchPathDirectory.preferencePanesDirectory`.
+    pub const PREFERENCE_PANES_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(22);
+
+    /// `Foundation.FileManager.SearchPathDirectory.applicationScriptsDirectory`.
+    pub const APPLICATION_SCRIPTS_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(23);
+
+    /// `Foundation.FileManager.SearchPathDirectory.itemReplacementDirectory`.
+    pub const ITEM_REPLACEMENT_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(99);
+
+    /// `Foundation.FileManager.SearchPathDirectory.allApplicationsDirectory`.
+    pub const ALL_APPLICATIONS_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(100);
+
+    /// `Foundation.FileManager.SearchPathDirectory.allLibrariesDirectory`.
+    pub const ALL_LIBRARIES_DIRECTORY: FileManagerSearchPathDirectory =
+        FileManagerSearchPathDirectory(101);
+
+    /// `Foundation.FileManager.SearchPathDirectory.trashDirectory`.
+    pub const TRASH_DIRECTORY: FileManagerSearchPathDirectory = FileManagerSearchPathDirectory(102);
 }
 
-impl std::ops::BitOr for FileWrapperWritingOptions {
-    type Output = FileWrapperWritingOptions;
-
-    fn bitor(self, other: FileWrapperWritingOptions) -> FileWrapperWritingOptions {
-        FileWrapperWritingOptions(self.0 | other.0)
-    }
-}
-
-/// `Foundation.FormatStyleCapitalizationContext`.
+/// `Foundation.FileManager.SearchPathDomainMask`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "Foundation.FormatStyleCapitalizationContext")
+    rydshift_tool::apple(raw = "Foundation.FileManager.SearchPathDomainMask", options)
 )]
-pub struct FormatStyleCapitalizationContext {
-    absent: Absent,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct FileManagerSearchPathDomainMask(pub usize);
+
+impl FileManagerSearchPathDomainMask {
+    /// `Foundation.FileManager.SearchPathDomainMask.userDomainMask`.
+    pub const USER_DOMAIN_MASK: FileManagerSearchPathDomainMask =
+        FileManagerSearchPathDomainMask(1);
+
+    /// `Foundation.FileManager.SearchPathDomainMask.localDomainMask`.
+    pub const LOCAL_DOMAIN_MASK: FileManagerSearchPathDomainMask =
+        FileManagerSearchPathDomainMask(2);
+
+    /// `Foundation.FileManager.SearchPathDomainMask.networkDomainMask`.
+    pub const NETWORK_DOMAIN_MASK: FileManagerSearchPathDomainMask =
+        FileManagerSearchPathDomainMask(4);
+
+    /// `Foundation.FileManager.SearchPathDomainMask.systemDomainMask`.
+    pub const SYSTEM_DOMAIN_MASK: FileManagerSearchPathDomainMask =
+        FileManagerSearchPathDomainMask(8);
+
+    /// `Foundation.FileManager.SearchPathDomainMask.allDomainsMask`.
+    pub const ALL_DOMAINS_MASK: FileManagerSearchPathDomainMask =
+        FileManagerSearchPathDomainMask(65535);
 }
 
-impl Clone for FormatStyleCapitalizationContext {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
+impl std::ops::BitOr for FileManagerSearchPathDomainMask {
+    type Output = FileManagerSearchPathDomainMask;
 
-impl FormatStyleCapitalizationContext {
-    /// `Foundation.FormatStyleCapitalizationContext.unknown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unknown"))]
-    pub fn unknown(platform: Platform) -> FormatStyleCapitalizationContext {
-        platform.never()
-    }
-
-    /// `Foundation.FormatStyleCapitalizationContext.standalone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "standalone"))]
-    pub fn standalone(platform: Platform) -> FormatStyleCapitalizationContext {
-        platform.never()
-    }
-
-    /// `Foundation.FormatStyleCapitalizationContext.listItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "listItem"))]
-    pub fn list_item(platform: Platform) -> FormatStyleCapitalizationContext {
-        platform.never()
-    }
-
-    /// `Foundation.FormatStyleCapitalizationContext.beginningOfSentence`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "beginningOfSentence")
-    )]
-    pub fn beginning_of_sentence(platform: Platform) -> FormatStyleCapitalizationContext {
-        platform.never()
-    }
-
-    /// `Foundation.FormatStyleCapitalizationContext.middleOfSentence`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "middleOfSentence"))]
-    pub fn middle_of_sentence(platform: Platform) -> FormatStyleCapitalizationContext {
-        platform.never()
-    }
-
-    /// `Foundation.FormatStyleCapitalizationContext.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
+    fn bitor(self, other: FileManagerSearchPathDomainMask) -> FileManagerSearchPathDomainMask {
+        FileManagerSearchPathDomainMask(self.0 | other.0)
     }
 }

@@ -27,6 +27,8 @@ const graph: Graph = {
 		symbol("swift.enum", "s:10Foundation5StyleO", ["Style"]),
 		symbol("swift.enum.case", "s:10Foundation5StyleO5plainyA2CmF", ["Style", "plain"]),
 		symbol("swift.struct", "s:10Foundation3URLV", ["URL"]),
+		symbol("swift.struct", "c:@T@NSNotificationName", ["NSNotification", "Name"]),
+		symbol("swift.struct", "c:@T@CGPDFArrayRef", ["CGPDFArrayRef"]),
 	],
 	relationships: [
 		{ kind: "inheritsFrom", source: "c:objc(cs)NSButtonish", target: "c:objc(cs)NSResponderish" },
@@ -36,6 +38,7 @@ const graph: Graph = {
 		{ kind: "memberOf", source: "c:@S@_NSRange@FI@location", target: "c:@S@_NSRange" },
 		{ kind: "memberOf", source: "c:@S@_NSRange@FI@length", target: "c:@S@_NSRange" },
 		{ kind: "memberOf", source: "s:10Foundation5StyleO5plainyA2CmF", target: "s:10Foundation5StyleO" },
+		{ kind: "conformsTo", source: "c:@T@NSNotificationName", target: "s:SY" },
 	],
 };
 
@@ -61,6 +64,13 @@ describe("plan", () => {
 		expect(kinds.NsRange).toMatchObject({ kind: "record", fields: [{ rust: "location", type: { rust: "isize" } }, { rust: "length", type: { rust: "isize" } }] });
 		expect(kinds.Style).toEqual({ kind: "cases", cases: [{ swift: "plain", rust: "Plain" }] });
 		expect(kinds.Url).toEqual({ kind: "structure" });
+	});
+
+	it("binds a typed enumeration as a structure, and no other typedef of C's", () => {
+		const { types, skipped } = chooseTypes(model, { values: new Map(), rawTypes: new Map() });
+		expect(types.get("c:@T@NSNotificationName")?.kind).toEqual({ kind: "structure" });
+		expect(types.has("c:@T@CGPDFArrayRef")).toBe(false);
+		expect(skipped).toContainEqual({ what: "Foundation.CGPDFArrayRef", reason: "a typedef of C's that is no typed enumeration" });
 	});
 
 	it("leaves out a raw value whose raw type the probe did not read", () => {

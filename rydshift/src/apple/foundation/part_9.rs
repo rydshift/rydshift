@@ -34,7 +34,7 @@ impl BlockOperation {
 /// `Foundation.Bundle`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Bundle"))]
 pub struct Bundle {
-    absent: Absent,
+    pub(crate) absent: Absent,
 }
 
 impl Clone for Bundle {

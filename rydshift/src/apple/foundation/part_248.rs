@@ -3,186 +3,211 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UnitElectricCurrent {
-    /// `Foundation.UnitElectricCurrent.megaamperes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "megaamperes"))]
-    pub fn megaamperes(platform: Platform) -> UnitElectricCurrent {
+impl Process {
+    /// `Foundation.Process.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn new(platform: Platform) -> Process {
         platform.never()
     }
 
-    /// `Foundation.UnitElectricCurrent.kiloamperes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kiloamperes"))]
-    pub fn kiloamperes(platform: Platform) -> UnitElectricCurrent {
-        platform.never()
+    /// `Foundation.Process.executableURL`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "executableURL", available = "macOS 15.0")
+    )]
+    pub fn executable_url(&self) -> Option<Url> {
+        match self.absent {}
     }
 
-    /// `Foundation.UnitElectricCurrent.amperes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "amperes"))]
-    pub fn amperes(platform: Platform) -> UnitElectricCurrent {
-        platform.never()
+    /// Sets `Foundation.Process.executableURL`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "executableURL", set, available = "macOS 15.0")
+    )]
+    pub fn set_executable_url(&self, value: Option<&Url>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.UnitElectricCurrent.milliamperes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "milliamperes"))]
-    pub fn milliamperes(platform: Platform) -> UnitElectricCurrent {
-        platform.never()
+    /// `Foundation.Process.arguments`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "arguments", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn arguments(&self) -> Option<Vec<String>> {
+        match self.absent {}
     }
 
-    /// `Foundation.UnitElectricCurrent.microamperes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "microamperes"))]
-    pub fn microamperes(platform: Platform) -> UnitElectricCurrent {
-        platform.never()
+    /// Sets `Foundation.Process.arguments`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "arguments",
+            set,
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_arguments(&self, value: Option<&[&str]>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.UnitElectricCurrent.init(forLocale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
-    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitElectricCurrent {
-        let _ = for_locale;
-        platform.never()
+    /// `Foundation.Process.currentDirectoryURL`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "currentDirectoryURL", available = "macOS 15.0")
+    )]
+    pub fn current_directory_url(&self) -> Option<Url> {
+        match self.absent {}
     }
 
-    /// `Foundation.UnitElectricCurrent.init(symbol:converter:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
-    pub fn with_symbol_converter(
-        platform: Platform,
-        symbol: &str,
-        converter: &UnitConverter,
-    ) -> UnitElectricCurrent {
-        let _ = (symbol, converter);
-        platform.never()
+    /// Sets `Foundation.Process.currentDirectoryURL`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "currentDirectoryURL", set, available = "macOS 15.0")
+    )]
+    pub fn set_current_directory_url(&self, value: Option<&Url>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.UnitElectricCurrent.init(symbol:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
-    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitElectricCurrent {
-        let _ = symbol;
-        platform.never()
+    /// `Foundation.Process.launchRequirementData`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "launchRequirementData", available = "macOS 15.0")
+    )]
+    pub fn launch_requirement_data(&self) -> Option<Vec<u8>> {
+        match self.absent {}
     }
 
-    /// `Foundation.UnitElectricCurrent.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitElectricCurrent> {
-        let _ = coder;
-        platform.never()
+    /// Sets `Foundation.Process.launchRequirementData`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "launchRequirementData", set, available = "macOS 15.0")
+    )]
+    pub fn set_launch_requirement_data(&self, value: Option<&[u8]>) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-/// `Foundation.UnitElectricPotentialDifference`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.UnitElectricPotentialDifference")
-)]
-pub struct UnitElectricPotentialDifference {
-    absent: Absent,
-}
-
-impl Clone for UnitElectricPotentialDifference {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.Process.run()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "run()", throws, available = "macOS 15.0")
+    )]
+    pub fn run(&self) -> Result<(), Error> {
         match self.absent {}
     }
 }
 
-impl UnitElectricPotentialDifference {
-    /// The value as a `Foundation.Dimension`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_dimension(&self) -> Dimension {
+impl Process {
+    /// `Foundation.Process.interrupt()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "interrupt()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn interrupt(&self) {
         match self.absent {}
     }
 
-    /// The value as a `Foundation.Unit`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_unit(&self) -> Unit {
+    /// `Foundation.Process.terminate()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "terminate()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn terminate(&self) {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `Foundation.Process.suspend()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "suspend()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn suspend(&self) -> bool {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.UnitElectricPotentialDifference`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UnitElectricPotentialDifference> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UnitElectricPotentialDifference) -> bool {
-        let _ = other;
+    /// `Foundation.Process.resume()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "resume()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn resume(&self) -> bool {
         match self.absent {}
     }
-}
 
-impl UnitElectricPotentialDifference {
-    /// `Foundation.UnitElectricPotentialDifference.megavolts`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "megavolts"))]
-    pub fn megavolts(platform: Platform) -> UnitElectricPotentialDifference {
-        platform.never()
+    /// `Foundation.Process.processIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "processIdentifier",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn process_identifier(&self) -> i32 {
+        match self.absent {}
     }
 
-    /// `Foundation.UnitElectricPotentialDifference.kilovolts`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kilovolts"))]
-    pub fn kilovolts(platform: Platform) -> UnitElectricPotentialDifference {
-        platform.never()
+    /// `Foundation.Process.isRunning`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isRunning", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn is_running(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.UnitElectricPotentialDifference.volts`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "volts"))]
-    pub fn volts(platform: Platform) -> UnitElectricPotentialDifference {
-        platform.never()
+    /// `Foundation.Process.terminationStatus`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "terminationStatus",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn termination_status(&self) -> i32 {
+        match self.absent {}
     }
 
-    /// `Foundation.UnitElectricPotentialDifference.millivolts`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "millivolts"))]
-    pub fn millivolts(platform: Platform) -> UnitElectricPotentialDifference {
-        platform.never()
+    /// `Foundation.Process.qualityOfService`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "qualityOfService",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn quality_of_service(&self) -> QualityOfService {
+        match self.absent {}
     }
 
-    /// `Foundation.UnitElectricPotentialDifference.microvolts`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "microvolts"))]
-    pub fn microvolts(platform: Platform) -> UnitElectricPotentialDifference {
-        platform.never()
+    /// Sets `Foundation.Process.qualityOfService`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "qualityOfService",
+            set,
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_quality_of_service(&self, value: QualityOfService) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.UnitElectricPotentialDifference.init(forLocale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
-    pub fn with_for_locale(
-        platform: Platform,
-        for_locale: &Locale,
-    ) -> UnitElectricPotentialDifference {
-        let _ = for_locale;
-        platform.never()
-    }
-
-    /// `Foundation.UnitElectricPotentialDifference.init(symbol:converter:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
-    pub fn with_symbol_converter(
-        platform: Platform,
-        symbol: &str,
-        converter: &UnitConverter,
-    ) -> UnitElectricPotentialDifference {
-        let _ = (symbol, converter);
-        platform.never()
-    }
-
-    /// `Foundation.UnitElectricPotentialDifference.init(symbol:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
-    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitElectricPotentialDifference {
-        let _ = symbol;
-        platform.never()
-    }
-
-    /// `Foundation.UnitElectricPotentialDifference.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(
-        platform: Platform,
-        coder: &NsCoder,
-    ) -> Option<UnitElectricPotentialDifference> {
-        let _ = coder;
-        platform.never()
+    /// `Foundation.Process.waitUntilExit()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "waitUntilExit()",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn wait_until_exit(&self) {
+        match self.absent {}
     }
 }
