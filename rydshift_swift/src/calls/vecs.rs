@@ -103,9 +103,15 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 return self.iterator_of(value, &iterable.ty, &call.proofs, span);
             }
+            // A box of a function is the function's `Owning`, which a closure that owns a value
+            // with glue is already.
             VecFunction::BoxNew => {
                 let value = receiver()?;
-                made(self)?.call(vec![value])
+                match arguments.first().map(|argument| &argument.ty) {
+                    Some(Type::Function { captures, .. }) if self.module.owns(captures) => value,
+                    Some(Type::Function { .. }) => crate::runtime::owning_of(value),
+                    _ => made(self)?.call(vec![value]),
+                }
             }
             // The value given is dropped where no element takes it, which generated code a
             // runtime function cannot call.

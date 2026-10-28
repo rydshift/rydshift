@@ -209,15 +209,10 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             function
         };
-        // A box of a function is called as what it holds, as Rust's `impl Fn for Box<F>` calls.
+        // A box of a function is its `Owning`, called as Rust's `impl Fn for Box<F>` calls it.
         let callee_ty = called.ty.peel_references();
-        let (function, held_ty) = if let Type::Std(StdType::Box, held) = callee_ty {
-            (function.member("value"), held.first())
-        } else {
-            (function, Some(callee_ty))
-        };
-        let owning =
-            matches!(held_ty, Some(Type::Function { captures, .. }) if self.module.owns(captures));
+        let owning = matches!(callee_ty, Type::Std(StdType::Box, _))
+            || matches!(callee_ty, Type::Function { captures, .. } if self.module.owns(captures));
         if !owning {
             return Some(function.call(values.collect()).tried());
         }

@@ -208,6 +208,14 @@ impl SwiftCodegen<'_> {
                 drops
             }
             // What the box holds is dropped, and Swift frees the box once nothing holds it.
+            // A box of a function is the function's `Owning`.
+            Type::Std(StdType::Box, arguments)
+                if matches!(arguments.first(), Some(Type::Function { .. })) =>
+            {
+                vec![Statement::Expression(
+                    value.member("drop").call(Vec::new()).tried(),
+                )]
+            }
             Type::Std(StdType::Box, arguments) => match arguments.first() {
                 Some(held) => self.drop_value(held, value.member("value"), span)?,
                 None => Vec::new(),

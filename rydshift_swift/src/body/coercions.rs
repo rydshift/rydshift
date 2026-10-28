@@ -10,21 +10,7 @@ use rydshift_ir::types::Type;
 
 use super::Lowering;
 use crate::runtime::Runtime;
-use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
-
-/// `function`, which owns nothing, as the runtime's `Owning` of a `dyn Fn…`, with nothing to drop.
-fn owning_of(function: SwiftExpression) -> SwiftExpression {
-    Runtime::Owning.value().call_with(vec![
-        Argument {
-            label: None,
-            value: function,
-        },
-        Argument {
-            label: Some("drop".to_owned()),
-            value: SwiftExpression::Literal(Literal::Nil),
-        },
-    ])
-}
+use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 
 /// Whether `proof` is of `From<T> for T`, which gives its value back.
 fn identity(proof: &Proof) -> bool {
@@ -90,9 +76,8 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let value = self.value(operand, out)?;
         let (held, function) = match (&operand.ty, ty) {
-            (Type::Std(StdType::Box, from), Type::Std(StdType::Box, _)) => {
-                (from.first(), value.member("value"))
-            }
+            // A box of a function is its `Owning` already.
+            (Type::Std(StdType::Box, _), Type::Std(StdType::Box, _)) => return Some(value),
             (
                 Type::Reference {
                     mutable: false,
@@ -123,9 +108,9 @@ impl<'ir> Lowering<'ir, '_> {
                         params: vec![(held.clone(), source)],
                         throws: None,
                         output: self.ty(target, span)?,
-                        body: vec![Statement::Return(Some(owning_of(SwiftExpression::Name(
-                            held,
-                        ))))],
+                        body: vec![Statement::Return(Some(crate::runtime::owning_of(
+                            SwiftExpression::Name(held),
+                        )))],
                     },
                 ]));
             }
@@ -140,12 +125,9 @@ impl<'ir> Lowering<'ir, '_> {
         let object = if owning {
             function
         } else {
-            owning_of(function)
+            crate::runtime::owning_of(function)
         };
-        Some(match ty {
-            Type::Std(StdType::Box, _) => Runtime::Box.value().call(vec![object]),
-            _ => object,
-        })
+        Some(object)
     }
 
     /// `operand?`: the value an `Ok` or a `Some` holds, after a `return` of the failure.

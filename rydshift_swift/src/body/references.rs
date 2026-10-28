@@ -22,6 +22,12 @@ fn reference(ty: &Type) -> Option<(bool, &Type)> {
     }
 }
 
+/// Whether `ty` is a box of a function, which is the function's `Owning` and holds nothing at
+/// `value`.
+fn boxed_function(ty: &Type) -> bool {
+    matches!(ty, Type::Std(StdType::Box, held) if matches!(held.first(), Some(Type::Function { .. })))
+}
+
 /// Whether `ty` is a box, the runtime's object that holds its value at `value`.
 fn boxed(ty: &Type) -> bool {
     matches!(ty, Type::Std(StdType::Box, _))
@@ -81,6 +87,9 @@ impl<'ir> Lowering<'ir, '_> {
             Some((false, _)) => self.value(inner, out),
             Some((true, pointee)) if changed_in_place(pointee) => self.value(inner, out),
             Some((true, _)) => Some(self.value(inner, out)?.member("value")),
+            None if boxed_function(&inner.ty) => self
+                .module
+                .unsupported(Some(span), "a function moved out of its box"),
             None if boxed(&inner.ty) => Some(self.value(inner, out)?.member("value")),
             None => self.module.unsupported(Some(span), "this dereference"),
         }
@@ -159,6 +168,9 @@ impl<'ir> Lowering<'ir, '_> {
                     .error(span, "rydshift: a write through a shared reference");
                 None
             }
+            None if boxed_function(&inner.ty) => self
+                .module
+                .unsupported(Some(span), "a function moved out of its box"),
             None if boxed(&inner.ty) => Some(self.referent(inner, out)?.member("value")),
             None => self
                 .module

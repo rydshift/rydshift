@@ -352,6 +352,15 @@ impl SwiftCodegen<'_> {
                 .take(1)
                 .map(|argument| self.swift_type(argument, span))
                 .collect::<Option<_>>()?),
+            // A box of a function is the runtime's `Owning`, an object as a box is: Swift does not
+            // compile a closure that throws `Panic` held in a value of a generic class.
+            Type::Std(StdType::Box, arguments)
+                if let Some(Type::Function { params, output, .. }) = arguments.first() =>
+            {
+                let mut parts = self.swift_types(params, span)?;
+                parts.push(self.swift_type(output, span)?);
+                Runtime::Owning.ty(parts)
+            }
             // A box's second parameter is its allocator, which only an unstable feature names.
             Type::Std(StdType::Box, arguments) => Runtime::Box.ty(arguments
                 .iter()

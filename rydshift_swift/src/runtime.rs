@@ -1,6 +1,6 @@
 //! What generated code names of the `RydshiftMirror` runtime.
 
-use crate::swift::{Expression, Type};
+use crate::swift::{Argument, Expression, Literal, Type};
 
 /// The Swift module of the runtime.
 pub(crate) const MODULE: &str = "RydshiftMirror";
@@ -201,4 +201,18 @@ impl Runtime {
 /// What every function and closure of generated code throws: a panic.
 pub(crate) fn panic_type() -> Type {
     Runtime::Panic.ty(Vec::new())
+}
+
+/// `function`, which owns nothing, as the runtime's `Owning` of a `dyn Fn…`, with nothing to drop.
+pub(crate) fn owning_of(function: Expression) -> Expression {
+    Runtime::Owning.value().call_with(vec![
+        Argument {
+            label: None,
+            value: function,
+        },
+        Argument {
+            label: Some("drop".to_owned()),
+            value: Expression::Literal(Literal::Nil),
+        },
+    ])
 }
