@@ -1,7 +1,7 @@
-// Writes `rydshift_browser`'s bindings (`src/sys/`, `src/features/`) and the runtime's
-// declarations of the platform (`mirror/typescript/src/browser/globals.ts` and `globals/`) from
-// webref's WebIDL, browser-compat-data and the throws data, then formats the Rust, each file
-// itself.
+// Writes `rydshift_browser`'s bindings (`src/sys/`, its feature tokens in `sys/features/`) and
+// the runtime's declarations of the platform (`mirror/typescript/src/browser/globals.ts` and
+// `globals/`) from webref's WebIDL, browser-compat-data and the throws data, then formats the
+// Rust, each file itself.
 // usage: pixi run generate:browser
 import { declarationFiles } from "./declarations.ts";
 import { rustFiles } from "./files.ts";
