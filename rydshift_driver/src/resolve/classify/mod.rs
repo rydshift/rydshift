@@ -206,6 +206,8 @@ impl<'tcx> Found<'_, 'tcx> {
             }
             DefKind::Fn => self.signature(def, true),
             DefKind::Const | DefKind::Static { .. } | DefKind::TyAlias => self.declared_type(def),
+            // A type of the platform's is its own, and none of its fields is translated.
+            DefKind::Struct if self.resolver.is_host_type(def.to_def_id()) => {}
             DefKind::Struct | DefKind::Enum => {
                 for field in tcx.adt_def(def).all_fields() {
                     let Some(local) = field.did.as_local() else {
@@ -262,6 +264,10 @@ pub fn classify(
     }
     let mut platform = BTreeMap::new();
     for def in tcx.hir_body_owners() {
+        // A binding's body is the platform's operation, and nothing of it is translated.
+        if resolver.is_binding(tcx.typeck_root_def_id(def.to_def_id())) {
+            continue;
+        }
         let scanned = scan_body(tcx, def);
         found.add(def, scanned.sites);
         let by = found.owner(def);

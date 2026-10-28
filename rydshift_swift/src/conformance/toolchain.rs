@@ -13,7 +13,7 @@ const OLDEST: (u32, u32) = (6, 4);
 const RUNTIME_PACKAGE: &str = "mirror/swift";
 
 /// What a command printed, for an error.
-fn printed(output: &std::process::Output) -> String {
+pub(super) fn printed(output: &std::process::Output) -> String {
     format!(
         "{}{}",
         String::from_utf8_lossy(&output.stdout),
@@ -86,12 +86,14 @@ pub(super) fn runtime(root: &Path) -> Result<PathBuf, String> {
 
 /// Builds the runtime, optimized, as every program compiled from the output links it.
 pub(super) fn build_runtime(root: &Path) -> Result<(), String> {
-    let output = swift_build(root)
-        .args(["--product", "RydshiftMirror"])
-        .output()
-        .map_err(|error| format!("cannot run swift build: {error}"))?;
-    if !output.status.success() {
-        return Err(format!("the runtime did not build\n{}", printed(&output)));
+    for product in ["RydshiftMirror", "RydshiftApple"] {
+        let output = swift_build(root)
+            .args(["--product", product])
+            .output()
+            .map_err(|error| format!("cannot run swift build: {error}"))?;
+        if !output.status.success() {
+            return Err(format!("{product} did not build\n{}", printed(&output)));
+        }
     }
     Ok(())
 }

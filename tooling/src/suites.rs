@@ -1,6 +1,8 @@
 //! The fixture packages of the parity suite. The build script generates the probe's entries
 //! from this list and the runner compiles and runs each package in it.
 
+use rydshift_ir::host::HostPlatform;
+
 /// A fixture package: a library whose `pub mod`s are fixture modules, with its binaries in
 /// `src/bin/`.
 pub struct Suite {
@@ -9,6 +11,9 @@ pub struct Suite {
     /// The package directory, relative to the workspace root.
     pub directory: &'static str,
     pub run: Run,
+    /// The platform whose bindings it calls, which a back end that does not reach it does not
+    /// build.
+    pub platform: Option<HostPlatform>,
 }
 
 /// What is done with a suite's entries once its modules compile and type-check.
@@ -22,6 +27,9 @@ pub enum Run {
     Binaries,
     /// Nothing runs: what the modules call is only there in a browser.
     Never,
+    /// Each runs through the back end alone, and is held to what the suite's `expected/` says
+    /// the Rust does: what the modules call is only there on the platform, never natively.
+    Expected,
 }
 
 pub const SUITES: &[Suite] = &[
@@ -29,71 +37,90 @@ pub const SUITES: &[Suite] = &[
         package: "fixtures",
         directory: "fixtures",
         run: Run::Compared,
+        platform: None,
     },
     // Functions set aside for an island; its `rydshift.toml` opts in to WebAssembly.
     Suite {
         package: "fixtures_islands",
         directory: "fixtures/islands",
         run: Run::Compared,
+        platform: None,
     },
     // Functions that run threads, set aside for an island whose threads share its memory.
     Suite {
         package: "fixtures_threads",
         directory: "fixtures/threads",
         run: Run::Compared,
+        platform: None,
     },
     // `isize` and `usize` as bigints, which hold their values past 2^53.
     Suite {
         package: "fixtures_bigint",
         directory: "fixtures/bigint",
         run: Run::Compared,
+        platform: None,
     },
     // Every integer a number, its operators JavaScript's own, and none of them overflowing.
     Suite {
         package: "fixtures_numbers",
         directory: "fixtures/numbers",
         run: Run::Compared,
+        platform: None,
     },
     // Text measured in UTF-16 code units, which are Rust's bytes wherever it is ASCII.
     Suite {
         package: "fixtures_strings",
         directory: "fixtures/strings",
         run: Run::Compared,
+        platform: None,
     },
     // What `[translation]`, its module tables and `#[rydshift_tool::translate(..)]` decide.
     Suite {
         package: "fixtures_translation",
         directory: "fixtures/translation",
         run: Run::Compared,
+        platform: None,
     },
     // A profile that aborts on a panic, which the translation follows, an island too.
     Suite {
         package: "fixtures_abort",
         directory: "fixtures/abort",
         run: Run::Binaries,
+        platform: None,
     },
     // Compiled without overflow checks, as a release build is.
     Suite {
         package: "fixtures_wrapping",
         directory: "fixtures/wrapping",
         run: Run::Compared,
+        platform: None,
     },
     // Edition 2021, whose temporaries are dropped later than 2024's.
     Suite {
         package: "fixtures_edition2021",
         directory: "fixtures/edition2021",
         run: Run::Compared,
+        platform: None,
     },
     // Reaches into two crates it depends on, one of which depends on the other.
     Suite {
         package: "fixtures_dependent",
         directory: "fixtures/dependent",
         run: Run::Compared,
+        platform: None,
     },
     // The browser's bindings, in a spread of what a page does with them.
     Suite {
         package: "fixtures_browser",
         directory: "fixtures/browser",
         run: Run::Never,
+        platform: Some(HostPlatform::Web),
+    },
+    // Apple's bindings, written by hand, over what Foundation does on every platform.
+    Suite {
+        package: "fixtures_apple",
+        directory: "fixtures/apple",
+        run: Run::Expected,
+        platform: Some(HostPlatform::Apple),
     },
 ];

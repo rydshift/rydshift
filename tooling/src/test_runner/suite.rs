@@ -11,12 +11,15 @@ use rydshift_ir::plugin::conformance::CheckReport;
 
 use super::check::{Checked, check};
 use super::compare::EntryRunner;
-use super::fixtures::{FixtureCompilation, compile_fixtures};
+use super::fixtures::{FixtureCompilation, compile_fixtures, shared_modules};
 use super::identity::check_islands_identity;
 use super::pool::run_in_pool;
 use super::process::{BackEnd, Compiler, remove_directory, text};
 use super::published::Variant;
 use super::reports::{ModuleReport, Verdict};
+use rydshift_ir::plugin::conformance::StrategyRun;
+
+use super::expected;
 use super::suites::{Run, Suite};
 
 /// The programs every suite is run with.
@@ -34,6 +37,8 @@ pub(super) struct SuiteReport {
     /// Failures that belong to no one module or binary: a build failure nothing accounts
     /// for, and type errors outside every fixture's files. Any of them fails the suite.
     pub(super) global: Vec<String>,
+    /// Whether its entries and binaries ran, or its output was only checked.
+    pub(super) run: StrategyRun,
 }
 
 impl SuiteReport {
@@ -48,9 +53,16 @@ impl SuiteReport {
     }
 
     pub(super) fn passed(&self, no_run: bool) -> bool {
+        let no_run = self.ran_nothing(no_run);
         self.global.is_empty()
             && self.modules.iter().all(|report| report.passed(no_run))
             && self.binaries.iter().all(|report| report.passed(no_run))
+    }
+
+    /// Whether nothing of the suite ran: the runner was told not to, or its output was only
+    /// checked.
+    pub(super) fn ran_nothing(&self, no_run: bool) -> bool {
+        no_run || self.run == StrategyRun::Check
     }
 }
 
@@ -155,6 +167,7 @@ pub(super) fn run_suite(
         &Checked {
             krate: suite.package,
             modules: &compiled,
+            shared: &shared_modules(root, suite)?,
             entries,
             binaries: &compiled_binaries,
         },
@@ -168,9 +181,9 @@ pub(super) fn run_suite(
     for report in &mut binary_reports {
         report.type_errors = binary_type_errors.remove(&report.name).unwrap_or_default();
     }
-    if global.is_empty() && !config.no_run {
+    if global.is_empty() && !config.no_run && variant.run == StrategyRun::Run {
         match suite.run {
-            Run::Compared => {
+            Run::Compared | Run::Expected => {
                 run_entries(suite, &mut reports, entries, tools, config, variant)?;
                 run_binaries(suite, &mut binary_reports, tools, config, variant)?;
             }
@@ -207,6 +220,7 @@ pub(super) fn run_suite(
         modules: reports,
         binaries: binary_reports,
         global,
+        run: variant.run,
     })
 }
 
@@ -273,6 +287,7 @@ fn run_entries(
         )
     })?;
     let generated_directory = output_directory(suite, variant, tools);
+    let expected = (suite.run == Run::Expected).then(|| expected::directory(root, suite));
     let runner = EntryRunner {
         root,
         fixture_probe: &tools.fixture_probe,
@@ -281,6 +296,7 @@ fn run_entries(
         output_directory: &generated_directory,
         panic_directory: &panic_directory,
         conformance_arguments: &conformance_arguments,
+        expected: expected.as_deref(),
         verbose: config.verbose,
     };
     let mut jobs = Vec::new();

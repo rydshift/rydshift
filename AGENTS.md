@@ -59,20 +59,24 @@ code in the parity suite and the vanilla playground.
       a pattern moves, what a closure or a future owns. `classify/` runs first, before
       anything is resolved: it reads each item's needs (`rydshift_ir`'s `need.rs`) off rustc's
       types and THIR. `deferred.rs` keeps what cannot be translated in a dependency with the
-      item it is in. `host/` reads each platform's attribute, `#[rydshift_tool::web(..)]`
-      (`attribute/`: every attribute of the crate once, whether its item is used or not, and a
-      vocabulary per platform), checks that the back end reaches the platform where a binding
-      is used (`Reach`, from its `Capabilities`), and for the web's (`web/`) works out how each
-      value crosses between its Rust representation and the platform's (`conversion.rs`) and
-      makes a binding's body and calls the operation (`call.rs`).
+      item it is in. `host/` reads each platform's attribute, `#[rydshift_tool::web(..)]` and
+      `#[rydshift_tool::apple(..)]` (`attribute/`: every attribute of the crate once, whether its
+      item is used or not, and a vocabulary per platform), checks that the back end reaches the
+      platform where a binding is used (`Reach`, from its `Capabilities`), and for each platform
+      (`web/`, `apple/`) works out how each value crosses between its Rust representation and
+      the platform's (`conversion.rs`) and makes a binding's body and calls the operation
+      (`call.rs`). An Apple binding is named as Swift names it, its labels apart; one of the main
+      actor takes `MainThread` unless it is on a value of a class of the main actor, which is not
+      `Send`, so only the main thread holds one. Classification skips a platform type's fields
+      and a binding's body: neither is translated.
 - `rydshift_ir/`: the Rydshift IR, the contract a back end implements, and island selection.
   Stable Rust: it knows neither rustc nor any output language, and depends on `serde` and on
   the text of `mirror/island`'s sources.
     - `src/`: the IR at the crate's root. Owned data, independent of rustc and of any output
       language. `std_item/` holds the std library's items as enums, one file per family;
       `std_item/ownership.rs` says what each can drop inside the library. `host/` is what the
-      platforms provide, a module per platform (`web.rs`): `HostCall` and `HostType` are an
-      enum of them, and each back end matches its own.
+      platforms provide, a module per platform (`web.rs`, `swift.rs`): `HostCall` and `HostType`
+      are an enum of them, and each back end matches its own.
     - `src/backend.rs`: `Codegen`, the trait an output language implements: what it can
       express, the files it transpiles each crate to, and `Capabilities`: the needs its language
       expresses and what it does with the rest, and the platforms whose bindings it reaches
@@ -167,15 +171,28 @@ code in the parity suite and the vanilla playground.
   name is in camel case (`calls/numbers.rs`), and a float's math that Rust asks the C library for
   is asked of the platform's, through the runtime's `RustFloat` (`num/float/Libm.swift`).
   A local is a Swift variable where Rust changes it as itself (`assigned.rs`). It hosts no islands, and a build opted in to them is refused.
-  How it reaches Apple's frameworks, and how an app is tested on each platform, is
-  `docs/apple.md`.
+  It reaches Apple's platforms (`host/`): a type of a framework is its path, each file imports the
+  frameworks it names, Foundation and `RydshiftApple`, and a framework the build's platform does
+  not have is an error where it is named; a call is Swift's own, each operand held in Rust's order
+  before it is converted, and each value crosses through `RydshiftApple`'s `Bridge`
+  (`host/conversion.rs`). An impl of a type of the platform's is a namespace of its own
+  (`impl_<index>`), which nothing the framework declares can collide with. It declares two
+  decisions of the program's (`decisions.rs`): `platform`, `macos` (the default), `ios` or
+  `maccatalyst`, and `isolation`, `nonisolated` (the default) or `main-actor`, under which every
+  type, extension and static it writes is the main actor's and every conformance of a witness is
+  isolated to it, which a binding of the main actor needs. How it reaches Apple's frameworks, and
+  how an app is tested on each platform, is `docs/apple.md`.
   `conformance/` answers the conformance runner: it refuses a Swift older than 6.4, which
   `.swift-version` pins for swiftly, builds the runtime with SwiftPM and finds it where SwiftPM
   says, compiles a build's library as a Swift module with `swiftc -O -wmo`, its entries into one
   program that runs each by name, and each binary into its own, and fails on any warning but
   `unreachable_code`, Swift's report of a branch of the Rust program that its constants make
-  dead.
-- `mirror/swift/`: `RydshiftMirror`, the runtime generated Swift imports, a SwiftPM package
+  dead. A build for iOS or Mac Catalyst is only checked (`conformance/platform.rs`): the
+  runtime's modules are built for the platform's target and the library type-checked against
+  them.
+- `mirror/swift/`: `RydshiftMirror`, the runtime generated Swift imports, and `RydshiftApple`,
+  what a translation that calls Apple's frameworks stands on: the proofs (`Platform`,
+  `MainThread`) and the bridges each conversion of a binding crosses through. A SwiftPM package
   tested with Swift Testing (`pixi run test:mirror-swift`), one directory per `std` family as
   `mirror/typescript` has them. Its text is UTF-8 bytes (`Str`); `String`, `Vec` and `Box` are
   final classes (`RustString`, `Vec`, `Box`) that hold what they own alone, so a move shares the
@@ -279,8 +296,11 @@ code in the parity suite and the vanilla playground.
   one without is told which it calls. Nothing else imports the entry.
 - `rydshift/`: the platforms for translated Rust, the crate a program depends on: each a module
   behind a feature of its own. The web's is `rydshift::web` (`src/web/`, feature `web`), the
-  browser for translated Rust. Its attributes are the `rydshift_tool` tool's, not `rydshift`'s,
-  since a crate of that name hides a tool of the same in every crate that depends on it.
+  browser for translated Rust; Apple's is `rydshift::apple` (`src/apple/`, feature `apple`), whose
+  `host` has what every Apple binding stands on: `Absent`, which no value has, the proofs
+  `Platform` and `MainThread`, which natively are never made, and `Error`, what a binding that
+  throws gives. Its attributes are the `rydshift_tool` tool's, not `rydshift`'s, since a crate of
+  that name hides a tool of the same in every crate that depends on it.
   `src/web/sys/` is generated by
   `tooling/browser/` from webref's WebIDL, browser-compat-data and the specifications'
   algorithms: a handle type per interface, a function per way each member can be called, a
@@ -357,7 +377,13 @@ code in the parity suite and the vanilla playground.
   that is still landing is held to (`test_runner/landed.rs`): only those modules, binaries,
   published runs, reject fixtures and layouts run for it, and its suites are built from a
   package of only the modules listed, whose sources are the suite's own, since one module a
-  back end cannot translate leaves its whole crate unwritten.
+  back end cannot translate leaves its whole crate unwritten: its private modules, which the
+  fixture modules share, and its `rydshift.toml` come with them, and its dependencies at a path
+  are named from where the suite is.
+  `apple/` (`fixtures_apple`) holds Apple's bindings, written by hand in its private
+  `foundation` module, over what Foundation does on every platform, and runs on the main actor.
+  Natively no binding runs, so each entry runs through the back end alone and is held to what
+  its `expected/` says the Rust does (`<module>.<entry>.txt`, and `.panic` for a panic).
   `islands/` is a fixtures package of its own (`fixtures_islands`) whose `rydshift.toml` opts
   in to islands: its modules have functions set aside for an island. `wrapping/` is one
   (`fixtures_wrapping`) compiled without overflow checks, as a release build is, which the
@@ -621,7 +647,10 @@ The runner is the conformance runner: it checks every back end in the tree, or t
 names, one after another, and knows nothing of an output language. What it must know of one it
 asks the back end's plugin (`rydshift-<name> conformance <command>`, `rydshift_ir`'s
 `plugin/conformance.rs`): `describe` says how the output is laid out, how an entry is named, the
-header a generated panic writes and which suites are built again with which settings; `prepare`
+header a generated panic writes, the platforms whose bindings the output calls (a suite of
+another platform's, `Suite::platform`, is not built for it) and which suites are built again with
+which settings, each run or only checked (`StrategyRun`: Swift's builds for iOS and Mac Catalyst
+are checked); `prepare`
 readies what the output runs on; `check` checks a build's output; `run-entry` and `run-binary`
 become the process that runs it; `identical` compares two builds. Everything it builds goes under
 `target/conformance/<back end>/`.
@@ -633,7 +662,9 @@ the build's exit status and the files it wrote disagree. It has the back end che
 two globals the module that loads an island names declared in
 `rydshift_typescript/conformance/globals.d.ts`), then runs every entry natively and through the
 back end, several at a time, and compares stdout and stderr byte for byte, the exit code, and
-the message of the panic that ended the run, which each side writes to a file of its own. With
+the message of the panic that ended the run, which each side writes to a file of its own. A suite
+of a platform's bindings (`Run::Expected`) is held to its `expected/` in place of a native run,
+which lists its entries too. With
 no modules named, it also builds a package that has no `rydshift.toml` again with `--islands`
 and has the back end judge the two builds (`test_runner/identity.rs`; for TypeScript the same
 files, but for the kernels they call in place of the port), and builds `fixtures_dependent`

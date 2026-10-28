@@ -83,7 +83,7 @@ pub(super) fn native_binaries(
     verbose: bool,
 ) -> Result<PathBuf, RunnerError> {
     match suite.run {
-        Run::Compared | Run::Never => Ok(root.join("target/debug")),
+        Run::Compared | Run::Never | Run::Expected => Ok(root.join("target/debug")),
         Run::Binaries => {
             let package = root.join(suite.directory);
             let mut command = Command::new("cargo");

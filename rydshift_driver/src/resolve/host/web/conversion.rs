@@ -2,14 +2,14 @@
 //! host binding is called.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{self, GenericArgsRef, IntTy, Ty, TyKind, UintTy, Unnormalized};
+use rustc_middle::ty::{self, GenericArgsRef, IntTy, Ty, TyKind, UintTy};
 use rustc_span::Span;
 use rydshift_ir::host::CallbackKind;
 use rydshift_ir::host::web::{Conversion, Exceptions};
 use rydshift_ir::std_item::StdType;
 
 use crate::resolve::Resolver;
-use crate::resolve::host::attribute::{HostItem, HostTypeKind};
+use crate::resolve::host::attribute::{HostItem, HostTypeKind, WebItem};
 use crate::resolve::paths::std_path;
 
 impl<'tcx> Resolver<'tcx> {
@@ -192,17 +192,17 @@ impl<'tcx> Resolver<'tcx> {
             return self.not_exceptions(ty, span);
         };
         match self.host_item(adt.did()) {
-            Some(HostItem::Type(HostTypeKind::Value)) => Some(Exceptions::Any),
+            Some(HostItem::Web(WebItem::Type(HostTypeKind::Value))) => Some(Exceptions::Any),
             Some(HostItem::Rejected) => None,
-            Some(HostItem::Exception(test)) => Some(Exceptions::One {
+            Some(HostItem::Web(WebItem::Exception(test))) => Some(Exceptions::One {
                 adt: self.symbol_of(adt.did())?,
                 test,
             }),
-            Some(HostItem::Exceptions) => {
+            Some(HostItem::Web(WebItem::Exceptions)) => {
                 let mut variants = Vec::new();
                 for variant in adt.variants() {
                     match (self.host_item(variant.def_id), variant.fields.len()) {
-                        (Some(HostItem::Exception(test)), 1) => variants.push(test),
+                        (Some(HostItem::Web(WebItem::Exception(test))), 1) => variants.push(test),
                         (Some(HostItem::Rejected), _) => return None,
                         _ => {
                             self.error(
@@ -239,22 +239,11 @@ impl<'tcx> Resolver<'tcx> {
             .any(|clause| {
                 let clause = self.tcx.instantiate_bound_regions_with_erased(clause);
                 clause.self_ty() == ty
-                    && matches!(self.host_item(clause.def_id()), Some(HostItem::Handles))
+                    && matches!(
+                        self.host_item(clause.def_id()),
+                        Some(HostItem::Web(WebItem::Handles))
+                    )
             })
-    }
-
-    pub(super) fn normalized(&self, ty: Ty<'tcx>) -> Ty<'tcx> {
-        self.tcx
-            .try_normalize_erasing_regions(self.typing_env(), Unnormalized::new_wip(ty))
-            .unwrap_or(ty)
-    }
-
-    pub(super) fn crosses_not<T>(&self, ty: Ty<'tcx>, span: Span) -> Option<T> {
-        self.error(
-            span,
-            format!("rydshift: a value of `{ty}` does not cross to the platform"),
-        );
-        None
     }
 }
 

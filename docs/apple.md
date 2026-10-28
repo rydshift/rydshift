@@ -48,20 +48,50 @@ declares it, and a member of an isolated type is isolated unless its fragments s
 `nonisolated`. `View` is `@MainActor @preconcurrency`; most of SwiftUI's modifiers are
 `nonisolated` and give `some View`.
 
+## Bindings
+
+A binding says what it is in Swift with `#[cfg_attr(rydshift, rydshift_tool::apple(..))]`:
+
+- **Types.** A struct is a framework's class (`class = "Foundation.NSString"`, with
+  `main_actor` where the class is the main actor's) or structure (`structure =
+  "Foundation.URL"`), or what the runtime has: `error` (Swift's `any Error`), `platform` and
+  `main_thread`. Its one field is `Absent`, so no value of it exists natively. A struct of one
+  integer is a raw value (`raw = "Foundation.NSString.CompareOptions"`, `options` where every raw
+  value makes one); a fieldless enum is a Swift enum's cases (`cases = ..`, each variant's
+  `case = ..`); a struct of fields is a Swift structure's members (`record = ..`, each field's
+  `member = ..`).
+- **Members.** A function is an operation, named with its labels as Swift writes a full name:
+  `init = "init(string:)"`, `method = "components(separatedBy:)"`, `static_method`,
+  `function = "Foundation.NSTemporaryDirectory()"`, `property` and `static_property` (with
+  `set` to write one), `subscript = "subscript(_:)"`, and `upcast`, `downcast`, `identical`,
+  `identity`. `throws` gives `Result<T, Error>`; `main_actor` or `nonisolated` says where it
+  runs when its type does not.
+- **Values.** A value crosses as itself where Rust's representation is Swift's (handles,
+  `bool`, integers and floats of Swift's width); text and bytes are copied each way, as Swift's
+  `String` and `Data`; a `usize` is a framework's `Int` count, which panics past what either
+  side holds; an option is Swift's optional, a vector or slice an array. What a binding gives is
+  a value, never a borrow.
+
+Natively, what reaches the platform through no value of it takes a proof that no native code
+has: `Platform`, which `Platform::detect()` gives in every translation, or `MainThread`. Its
+body calls the proof's `never`, which returns nothing, since no proof exists.
+
 ## Isolation in generated code
 
 AppKit, UIKit and SwiftUI run on the main thread, and Swift 6 holds code to that. The Swift
 back end refuses threads, so a translated program has one thread, and on an Apple platform
 that thread is main. The back end's `isolation` decision, `nonisolated` by default or
-`main-actor`, says so: under `main-actor` every declaration it writes is `@MainActor`, and a
-witness of a trait impl is an isolated conformance (`@MainActor DebugWitness`, SE-0470), which
-the runtime's nonisolated generic functions take as they take any other.
+`main-actor`, says so: under `main-actor` every type, extension and static it writes is the main
+actor's, and a witness of a trait impl is an isolated conformance (`@MainActor DebugWitness`,
+SE-0470), which the runtime's nonisolated generic functions take as they take any other. A
+binding of the main actor in a build that is not is an error where it is called.
 
 Rust has no actors, so which code may touch a main-actor binding is a value: `MainThread`, a
 platform type no native code has. `MainThread::detect()` is `Thread.isMainThread`, and the
 platform hands one to what it calls on main: an app's construction, a view's `body`, a delegate
 method, a callback it delivers on main. A binding to a main-actor member whose receiver is not
-itself main-actor takes one.
+itself main-actor takes one. A class of the main actor is not `Send`: the struct that stands
+for it holds what is not, so only the thread that made it, the main thread, holds one.
 
 A view is a struct of the crate's that conforms to `View`. Its `body` is the impl's, a static
 function of the witness, called through the runtime's boundary, where a panic ends the process

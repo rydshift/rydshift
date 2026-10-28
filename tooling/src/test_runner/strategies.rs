@@ -43,5 +43,6 @@ pub(super) fn variant(
         config: Some(config),
         packages: Vec::new(),
         options: strategy.options.clone(),
+        run: strategy.run,
     })
 }

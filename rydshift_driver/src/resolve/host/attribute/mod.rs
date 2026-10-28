@@ -1,6 +1,7 @@
-//! A platform's attribute (`#[rydshift_tool::web(..)]`), read once from rustc into what it says of
-//! its item.
+//! A platform's attribute (`#[rydshift_tool::web(..)]`, `#[rydshift_tool::apple(..)]`), read once
+//! from rustc into what it says of its item.
 
+mod apple;
 mod web;
 
 use rustc_ast::MetaItemInner;
@@ -8,16 +9,42 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::TyCtxt;
 use rustc_span::{Span, Symbol};
+use rydshift_ir::host::HostPlatform;
 
 use crate::resolve::Resolver;
-pub(in crate::resolve) use web::{Binding, HostItem, HostTypeKind};
+pub(in crate::resolve) use apple::{AppleBinding, AppleItem, AppleOperation};
+pub(in crate::resolve) use web::{Binding, HostTypeKind, WebItem};
 
-/// The path of each platform's attribute: `rydshift_tool::web`.
-const PATHS: [[&str; 2]; 1] = [["rydshift_tool", "web"]];
+/// The path of each platform's attribute.
+const PATHS: [(HostPlatform, [&str; 2]); 2] = [
+    (HostPlatform::Web, ["rydshift_tool", "web"]),
+    (HostPlatform::Apple, ["rydshift_tool", "apple"]),
+];
+
+/// What a platform's attribute says of the item it is on.
+#[derive(Clone, Debug)]
+pub(in crate::resolve) enum HostItem {
+    Web(WebItem),
+    Apple(AppleItem),
+    /// An attribute that was reported as meaning nothing. Its item is left out, and nothing
+    /// more is said of it.
+    Rejected,
+}
+
+/// What kind of item an attribute is on.
+#[derive(Clone, Copy)]
+enum Place {
+    Struct,
+    Enum,
+    Field,
+    Variant,
+    Trait,
+    Function,
+}
 
 /// Whether `def_id` carries a platform's attribute.
 pub(in crate::resolve) fn has_host_attribute(tcx: TyCtxt<'_>, def_id: DefId) -> bool {
-    PATHS.iter().any(|path| {
+    PATHS.iter().any(|(_, path)| {
         tcx.get_attrs_by_path(def_id, &path.map(Symbol::intern))
             .next()
             .is_some()
@@ -77,13 +104,17 @@ impl<'tcx> Resolver<'tcx> {
     fn attributes(
         &self,
         def_id: DefId,
-    ) -> Vec<([&'static str; 2], &'tcx rustc_attr_ir::Attribute)> {
+    ) -> Vec<(
+        HostPlatform,
+        [&'static str; 2],
+        &'tcx rustc_attr_ir::Attribute,
+    )> {
         PATHS
             .into_iter()
-            .flat_map(|path| {
+            .flat_map(|(platform, path)| {
                 self.tcx
                     .get_attrs_by_path(def_id, &path.map(Symbol::intern))
-                    .map(|attribute| (path, attribute))
+                    .map(|attribute| (platform, path, attribute))
                     .collect::<Vec<_>>()
             })
             .collect()
@@ -91,12 +122,12 @@ impl<'tcx> Resolver<'tcx> {
 
     fn read_host_item(&self, def_id: DefId) -> Option<HostItem> {
         let attributes = self.attributes(def_id);
-        let (path, attribute) = *attributes.first()?;
-        if let Some((_, second)) = attributes.get(1) {
+        let (platform, path, attribute) = *attributes.first()?;
+        if let Some((_, _, second)) = attributes.get(1) {
             self.error(second.span(), "rydshift: an item has one host attribute");
         }
         Some(
-            self.parsed(def_id, path, attribute)
+            self.parsed(def_id, platform, path, attribute)
                 .unwrap_or(HostItem::Rejected),
         )
     }
@@ -105,31 +136,37 @@ impl<'tcx> Resolver<'tcx> {
     fn parsed(
         &self,
         def_id: DefId,
-        [tool, platform]: [&str; 2],
+        platform: HostPlatform,
+        [tool, name]: [&str; 2],
         attribute: &rustc_attr_ir::Attribute,
     ) -> Option<HostItem> {
+        let span = attribute.span();
         let Some(list) = attribute.meta_item_list() else {
             self.error(
-                attribute.span(),
-                format!("rydshift: a host attribute is a list: `{tool}::{platform}(..)`"),
+                span,
+                format!("rydshift: a host attribute is a list: `{tool}::{name}(..)`"),
             );
             return None;
         };
         let entries = self.entries(&list)?;
-        match self.tcx.def_kind(def_id) {
-            DefKind::Struct => self.struct_item(&entries, attribute.span()),
-            DefKind::Enum => self.enum_item(&entries, attribute.span()),
-            DefKind::Field => self.field_item(&entries, attribute.span()),
-            DefKind::Variant => self.variant_item(&entries, attribute.span()),
-            DefKind::Trait => self.trait_item(&entries, attribute.span()),
-            DefKind::Fn | DefKind::AssocFn => self.binding(&entries, attribute.span()),
+        let place = match self.tcx.def_kind(def_id) {
+            DefKind::Struct => Place::Struct,
+            DefKind::Enum => Place::Enum,
+            DefKind::Field => Place::Field,
+            DefKind::Variant => Place::Variant,
+            DefKind::Trait => Place::Trait,
+            DefKind::Fn | DefKind::AssocFn => Place::Function,
             _ => {
                 self.error(
-                    attribute.span(),
+                    span,
                     "rydshift: a host attribute is on a struct, an enum, a field, a variant, a trait or a function",
                 );
-                None
+                return None;
             }
+        };
+        match platform {
+            HostPlatform::Web => self.web_item(place, &entries, span).map(HostItem::Web),
+            HostPlatform::Apple => self.apple_item(place, &entries, span).map(HostItem::Apple),
         }
     }
 

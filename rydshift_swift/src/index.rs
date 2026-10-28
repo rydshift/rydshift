@@ -68,6 +68,9 @@ impl<'ir> CrateIndex<'ir> {
                         owners.insert(function.symbol, owner);
                         functions.insert(function.symbol, function);
                     }
+                    for constant in &implementation.associated_constants {
+                        owners.insert(constant.symbol, owner);
+                    }
                 }
                 Item::Trait(trait_item) => {
                     for method in &trait_item.methods {
@@ -125,6 +128,12 @@ impl<'ir> CrateIndex<'ir> {
     pub(crate) fn path(&self, krate: &Crate, symbol: SymbolId) -> Option<Vec<String>> {
         let name = krate.symbols.get(symbol)?.name.clone();
         let mut path = match self.owners.get(&symbol) {
+            // An impl of a type of the platform's is a namespace of its own, as a witness is.
+            Some(Owner::Inherent(implementation))
+                if matches!(implementation.self_ty.peel_references(), Type::Host(_)) =>
+            {
+                self.witness(krate, implementation.symbol)?
+            }
             Some(Owner::Inherent(implementation)) => {
                 self.type_path(krate, &implementation.self_ty)?
             }

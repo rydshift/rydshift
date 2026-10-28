@@ -5,11 +5,13 @@
 //! output, `run-entry` and `run-binary` run it as the process the runner compares, and
 //! `identical` prints what differs between a build and the same build opted in to islands.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use serde::{Deserialize, Serialize};
+
+use crate::host::HostPlatform;
 
 /// What the runner must know of a back end's output.
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
@@ -25,6 +27,8 @@ pub struct Description {
     /// Whether a build opted in to islands, of a package with nothing that needs one, is to be
     /// held to the build that did not.
     pub identity: bool,
+    /// The platforms whose bindings the output calls: a suite of another's is not built.
+    pub reaches: BTreeSet<HostPlatform>,
 }
 
 /// Where a crate's modules are written.
@@ -103,6 +107,16 @@ pub struct Strategy {
     pub suffix: String,
     pub settings: String,
     pub options: Vec<String>,
+    pub run: StrategyRun,
+}
+
+/// What is done with a strategy's build once it compiles.
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum StrategyRun {
+    /// Its output is checked, and its entries and binaries run against Rust's.
+    Run,
+    /// Its output is only checked: it is for a platform the machine running the suite is not.
+    Check,
 }
 
 /// What is wrong with a build's output, by the fixture module or binary it is in, and what is
@@ -147,6 +161,8 @@ pub struct Arguments {
     /// The library crate the output is of.
     pub krate: Option<String>,
     pub modules: Vec<String>,
+    /// The private modules the fixture modules share, which every build of the suite has.
+    pub shared: Vec<String>,
     pub binaries: Vec<String>,
     /// Each entry of the modules the output is checked for, by its module.
     pub cases: Vec<(String, String)>,
@@ -182,6 +198,7 @@ impl Arguments {
                     parsed.module = Some(module);
                 }
                 "--binary" => parsed.binaries.push(value()?),
+                "--shared" => parsed.shared.push(value()?),
                 "--case" => {
                     let written = value()?;
                     let (module, entry) = written

@@ -8,6 +8,7 @@ use std::process::Command;
 
 use rydshift_ir::plugin::conformance::{Arguments, CheckReport, required};
 
+use super::platform::Checked;
 use super::toolchain::{runtime, swiftc};
 use super::{build_directory, description};
 use crate::paths::{EXTENSION, ROOT};
@@ -16,7 +17,7 @@ use crate::paths::{EXTENSION, ROOT};
 pub(super) const ENTRIES: &str = "entries";
 
 /// The Swift files directly in `directory`, in order.
-fn swift_files(directory: &Path) -> Result<Vec<PathBuf>, String> {
+pub(super) fn swift_files(directory: &Path) -> Result<Vec<PathBuf>, String> {
     if !directory.is_dir() {
         return Ok(Vec::new());
     }
@@ -57,7 +58,7 @@ fn failure(line: &str) -> Option<(&str, &str, &str)> {
 }
 
 /// Runs `command`; what it reported when it failed or warned of what is not allowed.
-fn compiled(mut command: Command) -> Result<Option<String>, String> {
+pub(super) fn compiled(mut command: Command) -> Result<Option<String>, String> {
     let output = command
         .output()
         .map_err(|error| format!("cannot run swiftc: {error}"))?;
@@ -106,13 +107,13 @@ fn entries_source(krate: &str, cases: &[(String, String)]) -> String {
 
 /// Where a diagnostic of `swiftc` at `path` belongs: a fixture module of the output, a binary,
 /// or neither.
-enum Owner {
+pub(super) enum Owner {
     Module(String),
     Binary(String),
     Global,
 }
 
-fn owner(out: &Path, path: &Path) -> Owner {
+pub(super) fn owner(out: &Path, path: &Path) -> Owner {
     let Ok(relative) = path.strip_prefix(out) else {
         return Owner::Global;
     };
@@ -147,7 +148,7 @@ fn owner(out: &Path, path: &Path) -> Owner {
 }
 
 /// Files each failure `swiftc` reported to where it belongs.
-fn attribute(out: &Path, reported: &str, report: &mut CheckReport) {
+pub(super) fn attribute(out: &Path, shared: &[String], reported: &str, report: &mut CheckReport) {
     let mut found = false;
     for line in reported.lines() {
         let Some((location, kind, message)) = failure(line) else {
@@ -162,6 +163,8 @@ fn attribute(out: &Path, reported: &str, report: &mut CheckReport) {
             |relative| format!("{}{position}: {kind}: {message}", relative.display()),
         );
         match owner(out, path) {
+            // What the fixture modules share fails every one of them.
+            Owner::Module(module) if shared.contains(&module) => report.global.push(shown),
             Owner::Module(module) => report.per_module.entry(module).or_default().push(shown),
             Owner::Binary(binary) => report.per_binary.entry(binary).or_default().push(shown),
             Owner::Global => report.global.push(shown),
@@ -173,6 +176,9 @@ fn attribute(out: &Path, reported: &str, report: &mut CheckReport) {
 }
 
 pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
+    if let Some(platform) = Checked::of(&arguments.options)? {
+        return super::platform::check(arguments, platform);
+    }
     let root = arguments.root()?;
     let runtime = runtime(root)?;
     let out = required(arguments.out.as_deref(), "--out")?;
@@ -192,7 +198,9 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
     let mut library: Vec<PathBuf> = swift_files(out)?
         .into_iter()
         .filter(|file| match owner(out, file) {
-            Owner::Module(module) => checked.contains(module.as_str()),
+            Owner::Module(module) => {
+                checked.contains(module.as_str()) || arguments.shared.contains(&module)
+            }
             Owner::Binary(_) | Owner::Global => true,
         })
         .collect();
@@ -217,7 +225,7 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
             break;
         };
         let mut attempt = CheckReport::default();
-        attribute(out, &reported, &mut attempt);
+        attribute(out, &arguments.shared, &reported, &mut attempt);
         let failing: BTreeSet<String> = attempt.per_module.keys().cloned().collect();
         for (module, errors) in attempt.per_module {
             report.per_module.entry(module).or_default().extend(errors);
@@ -253,12 +261,12 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
             .arg(&modules_directory)
             .arg("-L")
             .arg(&build)
-            .args(["-lRydshiftMirror", &format!("-l{krate}")])
+            .args(["-lRydshiftApple", "-lRydshiftMirror", &format!("-l{krate}")])
             .arg(&source)
             .arg("-o")
             .arg(build.join(ENTRIES));
         if let Some(reported) = compiled(command)? {
-            attribute(out, &reported, &mut report);
+            attribute(out, &arguments.shared, &reported, &mut report);
         }
     }
     for binary in &arguments.binaries {
@@ -276,14 +284,14 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
             .arg(&modules_directory)
             .arg("-L")
             .arg(&build)
-            .arg("-lRydshiftMirror");
+            .args(["-lRydshiftApple", "-lRydshiftMirror"]);
         if !library.is_empty() {
             command.arg(format!("-l{krate}"));
         }
         command.args(&files).arg("-o").arg(&program);
         if let Some(reported) = compiled(command)? {
             let mut binary_report = CheckReport::default();
-            attribute(out, &reported, &mut binary_report);
+            attribute(out, &arguments.shared, &reported, &mut binary_report);
             let mut errors: Vec<String> =
                 binary_report.per_binary.into_values().flatten().collect();
             errors.extend(binary_report.per_module.into_values().flatten());

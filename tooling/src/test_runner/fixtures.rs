@@ -14,7 +14,7 @@ use super::process::{
 };
 use super::published::Variant;
 use super::suite::Tools;
-use super::suites::{SUITES, Suite};
+use super::suites::{Run, SUITES, Suite};
 
 /// The entries of every fixture module, by package and then by module.
 pub(super) type Entries = BTreeMap<String, BTreeMap<String, Vec<String>>>;
@@ -94,6 +94,23 @@ pub(super) fn declared_modules(
     Ok(modules
         .into_iter()
         .map(|module| (module, Vec::new()))
+        .collect())
+}
+
+/// The private modules of a suite, which its fixture modules share: `mod name;` of its root.
+pub(super) fn shared_modules(root: &Path, suite: &Suite) -> Result<Vec<String>, RunnerError> {
+    // A suite of binaries alone has no library to share modules of.
+    if suite.run == Run::Binaries {
+        return Ok(Vec::new());
+    }
+    let lib_path = root.join(suite.directory).join("src/lib.rs");
+    let source = fs::read_to_string(&lib_path).map_err(|error| {
+        RunnerError::Message(format!("cannot read {}: {error}", lib_path.display()))
+    })?;
+    Ok(source
+        .lines()
+        .filter_map(|line| line.trim().strip_prefix("mod ")?.strip_suffix(';'))
+        .map(str::to_owned)
         .collect())
 }
 

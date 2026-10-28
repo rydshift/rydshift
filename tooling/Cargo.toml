@@ -20,6 +20,9 @@ rydshift_ir = { path = "../rydshift_ir" }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 
+[build-dependencies]
+rydshift_ir = { path = "../rydshift_ir" }
+
 [[bin]]
 name = "fixture-probe"
 path = "src/fixture_probe.rs"

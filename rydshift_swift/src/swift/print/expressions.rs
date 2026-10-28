@@ -1,8 +1,8 @@
 //! Expressions as Swift writes them.
 
-use super::super::{Argument, Expression};
+use super::super::{Argument, Cast, Expression};
 use super::Printer;
-use super::text::{identifier, literal_text, throws_text, type_text};
+use super::text::{argument_label, identifier, literal_text, throws_text, type_text};
 
 /// Where an expression is written: alone, or as part of a larger one that would bind it
 /// otherwise than its tree says without parentheses.
@@ -81,6 +81,28 @@ impl Printer {
                 self.expression(base, Position::Operand),
                 self.expression(index, Position::Alone)
             ),
+            Expression::Indexed { base, arguments } => {
+                let arguments: Vec<String> = arguments
+                    .iter()
+                    .map(|argument| self.argument(argument))
+                    .collect();
+                format!(
+                    "{}[{}]",
+                    self.expression(base, Position::Operand),
+                    arguments.join(", ")
+                )
+            }
+            Expression::Cast { value, ty, cast } => {
+                let operator = match cast {
+                    Cast::Up => "as",
+                    Cast::Down => "as?",
+                };
+                format!(
+                    "({} {operator} {})",
+                    self.expression(value, Position::Operand),
+                    type_text(ty)
+                )
+            }
             Expression::Metatype(ty) => format!("{}.self", type_text(ty)),
             Expression::Forced(value) => format!("{}!", self.expression(value, Position::Operand)),
             Expression::Typed { literal, ty } => {
@@ -99,6 +121,7 @@ impl Printer {
                 let mut nested = Printer {
                     output: String::new(),
                     depth: self.depth.saturating_add(1),
+                    isolation: self.isolation,
                 };
                 for statement in body {
                     nested.statement(statement);
@@ -121,7 +144,7 @@ impl Printer {
     fn argument(&self, argument: &Argument) -> String {
         let value = self.expression(&argument.value, Position::Alone);
         match &argument.label {
-            Some(label) => format!("{}: {value}", identifier(label)),
+            Some(label) => format!("{}: {value}", argument_label(label)),
             None => value,
         }
     }

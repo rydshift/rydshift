@@ -5,12 +5,12 @@ use rydshift_ir::host::web::{
     ArgumentProbe, Detection, ExceptionTest, RuntimeOperation, UnionTest, WebClass, WebOperation,
 };
 
-use super::{Entry, Value};
+use super::{Entry, Place, Value};
 use crate::resolve::Resolver;
 
-/// What a host attribute says of the item it is on.
+/// What `rydshift_tool::web` says of the item it is on.
 #[derive(Clone, Debug)]
-pub(in crate::resolve) enum HostItem {
+pub(in crate::resolve) enum WebItem {
     /// A struct whose values are the platform's own.
     Type(HostTypeKind),
     /// A struct whose fields are a platform object's members.
@@ -40,9 +40,6 @@ pub(in crate::resolve) enum HostItem {
     Arguments,
     /// A function that is an operation on the platform.
     Binding(Binding),
-    /// An attribute that was reported as meaning nothing. Its item is left out, and nothing
-    /// more is said of it.
-    Rejected,
 }
 
 #[derive(Clone, Debug)]
@@ -68,74 +65,86 @@ pub(in crate::resolve) struct Binding {
 }
 
 impl<'tcx> Resolver<'tcx> {
-    pub(super) fn struct_item(&self, entries: &[Entry], span: Span) -> Option<HostItem> {
+    /// What `entries` say of an item at `place`.
+    pub(super) fn web_item(&self, place: Place, entries: &[Entry], span: Span) -> Option<WebItem> {
+        match place {
+            Place::Struct => self.struct_item(entries, span),
+            Place::Enum => self.enum_item(entries, span),
+            Place::Field => self.field_item(entries, span),
+            Place::Variant => self.variant_item(entries, span),
+            Place::Trait => self.trait_item(entries, span),
+            Place::Function => self.binding(entries, span),
+        }
+    }
+
+    fn struct_item(&self, entries: &[Entry], span: Span) -> Option<WebItem> {
         let entry = self.single(entries, span)?;
         Some(match (entry.key.as_str(), &entry.value) {
             ("interface", Value::Text(name)) => {
-                HostItem::Type(HostTypeKind::Interface(name.clone()))
+                WebItem::Type(HostTypeKind::Interface(name.clone()))
             }
-            ("value", Value::Word) => HostItem::Type(HostTypeKind::Value),
-            ("function", Value::Word) => HostItem::Type(HostTypeKind::Function),
-            ("promise", Value::Word) => HostItem::Type(HostTypeKind::Promise),
-            ("worker", Value::Word) => HostItem::Type(HostTypeKind::Worker(WebClass::Worker)),
+            ("value", Value::Word) => WebItem::Type(HostTypeKind::Value),
+            ("function", Value::Word) => WebItem::Type(HostTypeKind::Function),
+            ("promise", Value::Word) => WebItem::Type(HostTypeKind::Promise),
+            ("worker", Value::Word) => WebItem::Type(HostTypeKind::Worker(WebClass::Worker)),
             ("worker_scope", Value::Word) => {
-                HostItem::Type(HostTypeKind::Worker(WebClass::WorkerScope))
+                WebItem::Type(HostTypeKind::Worker(WebClass::WorkerScope))
             }
-            ("dictionary", Value::Word) => HostItem::Dictionary,
-            ("token", Value::Word) => HostItem::Token,
-            ("detected", Value::Word) => HostItem::Detected,
-            ("arguments", Value::Word) => HostItem::Arguments,
+            ("dictionary", Value::Word) => WebItem::Dictionary,
+            ("token", Value::Word) => WebItem::Token,
+            ("detected", Value::Word) => WebItem::Detected,
+            ("arguments", Value::Word) => WebItem::Arguments,
             ("dom_exception", Value::Text(name)) => {
-                HostItem::Exception(ExceptionTest::DomException(name.clone()))
+                WebItem::Exception(ExceptionTest::DomException(name.clone()))
             }
-            ("error", Value::Text(name)) => HostItem::Exception(ExceptionTest::Error(name.clone())),
+            ("error", Value::Text(name)) => WebItem::Exception(ExceptionTest::Error(name.clone())),
             _ => return self.unknown(entry, "a struct"),
         })
     }
 
-    pub(super) fn enum_item(&self, entries: &[Entry], span: Span) -> Option<HostItem> {
+    fn enum_item(&self, entries: &[Entry], span: Span) -> Option<WebItem> {
         let entry = self.single(entries, span)?;
         Some(match (entry.key.as_str(), &entry.value) {
-            ("enumeration", Value::Word) => HostItem::Enumeration,
-            ("union", Value::Word) => HostItem::Union,
-            ("exceptions", Value::Word) => HostItem::Exceptions,
+            ("enumeration", Value::Word) => WebItem::Enumeration,
+            ("union", Value::Word) => WebItem::Union,
+            ("exceptions", Value::Word) => WebItem::Exceptions,
             _ => return self.unknown(entry, "an enum"),
         })
     }
 
-    pub(super) fn field_item(&self, entries: &[Entry], span: Span) -> Option<HostItem> {
+    fn field_item(&self, entries: &[Entry], span: Span) -> Option<WebItem> {
         let entry = self.single(entries, span)?;
         match (entry.key.as_str(), &entry.value) {
-            ("member", Value::Text(name)) => Some(HostItem::Member(name.clone())),
+            ("member", Value::Text(name)) => Some(WebItem::Member(name.clone())),
             _ => self.unknown(entry, "a field"),
         }
     }
 
-    pub(super) fn variant_item(&self, entries: &[Entry], span: Span) -> Option<HostItem> {
+    fn variant_item(&self, entries: &[Entry], span: Span) -> Option<WebItem> {
         let entry = self.single(entries, span)?;
         Some(match (entry.key.as_str(), &entry.value) {
-            ("value", Value::Text(text)) => HostItem::Value(text.clone()),
+            ("value", Value::Text(text)) => WebItem::Value(text.clone()),
             ("instance_of", Value::Text(name)) => {
-                HostItem::Test(UnionTest::InstanceOf(name.clone()))
+                WebItem::Test(UnionTest::InstanceOf(name.clone()))
             }
-            ("type_of", Value::Text(name)) => HostItem::Test(UnionTest::TypeOf(name.clone())),
+            ("type_of", Value::Text(name)) => WebItem::Test(UnionTest::TypeOf(name.clone())),
             ("dom_exception", Value::Text(name)) => {
-                HostItem::Exception(ExceptionTest::DomException(name.clone()))
+                WebItem::Exception(ExceptionTest::DomException(name.clone()))
             }
-            ("error", Value::Text(name)) => HostItem::Exception(ExceptionTest::Error(name.clone())),
+            ("error", Value::Text(name)) => WebItem::Exception(ExceptionTest::Error(name.clone())),
             _ => return self.unknown(entry, "a variant"),
         })
     }
 
-    pub(super) fn trait_item(&self, entries: &[Entry], span: Span) -> Option<HostItem> {
+    fn trait_item(&self, entries: &[Entry], span: Span) -> Option<WebItem> {
         let entry = self.single(entries, span)?;
         match (entry.key.as_str(), &entry.value) {
-            ("handles", Value::Word) => Some(HostItem::Handles),
+            ("handles", Value::Word) => Some(WebItem::Handles),
             _ => self.unknown(entry, "a trait"),
         }
     }
 
-    pub(super) fn binding(&self, entries: &[Entry], span: Span) -> Option<HostItem> {
+    fn binding(&self, entries: &[Entry], span: Span) -> Option<WebItem> {
         let mut operation = None;
         let (mut throws, mut promise, mut variadic) = (false, false, false);
         for entry in entries {
@@ -205,7 +214,7 @@ impl<'tcx> Resolver<'tcx> {
             }
         }
         match operation {
-            Some(operation) => Some(HostItem::Binding(Binding {
+            Some(operation) => Some(WebItem::Binding(Binding {
                 operation,
                 throws,
                 promise,

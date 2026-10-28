@@ -47,6 +47,13 @@ pub fn expression_throws(expression: &Expression) -> bool {
         Expression::Member(base, _) | Expression::Forced(base) | Expression::Whole(base) => {
             expression_throws(base)
         }
+        Expression::Cast { value, .. } => expression_throws(value),
+        Expression::Indexed { base, arguments } => {
+            expression_throws(base)
+                || arguments
+                    .iter()
+                    .any(|argument| expression_throws(&argument.value))
+        }
         Expression::Call { callee, arguments } => {
             expression_throws(callee)
                 || arguments

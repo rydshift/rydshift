@@ -12,7 +12,8 @@ use std::path::Path;
 use std::process::ExitCode;
 
 use rydshift_ir::plugin::conformance::{
-    Arguments, CheckReport, Conformance, Description, EntryNames, Layout, Strategy, answer,
+    Arguments, CheckReport, Conformance, Description, EntryNames, Layout, Strategy, StrategyRun,
+    answer,
 };
 
 /// The fixture driver, which runs one entry of a module and writes the message of a panic that
@@ -40,6 +41,7 @@ fn description() -> Description {
                 suffix: "bigint".to_owned(),
                 settings: "[translation]\nholding = \"bigint\"\n".to_owned(),
                 options: Vec::new(),
+                run: StrategyRun::Run,
             },
             // Modules that name one another by the `.js` files they are compiled to, which Deno
             // finds only with sloppy imports, and the runtime by a name of the program's.
@@ -52,9 +54,11 @@ fn description() -> Description {
                     run::SLOPPY_IMPORTS.to_owned(),
                     format!("{}rydshift-runtime", packages::RUNTIME_AS),
                 ],
+                run: StrategyRun::Run,
             },
         ],
         identity: true,
+        reaches: crate::capabilities::hosts(),
     }
 }
 

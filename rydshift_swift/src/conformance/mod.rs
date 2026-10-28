@@ -5,6 +5,7 @@
 //! that.
 
 mod check;
+mod platform;
 mod run;
 mod toolchain;
 
@@ -12,7 +13,8 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use rydshift_ir::plugin::conformance::{
-    Arguments, CheckReport, Conformance, Description, EntryNames, Layout, answer,
+    Arguments, CheckReport, Conformance, Description, EntryNames, Layout, Strategy, StrategyRun,
+    answer,
 };
 
 use crate::paths::{EXTENSION, RESERVED};
@@ -29,8 +31,29 @@ fn description() -> Description {
         },
         panic_header: "\nthread 'main' panicked:\n".to_owned(),
         entries: EntryNames::Snake,
-        strategies: Vec::new(),
+        strategies: ["ios", "maccatalyst"]
+            .into_iter()
+            .map(|platform| Strategy {
+                package: "fixtures_apple".to_owned(),
+                suffix: platform.to_owned(),
+                // The package's own settings, for another platform.
+                settings: format!(
+                    "[translation]\nisolation = \"main-actor\"\nplatform = \"{platform}\"\n"
+                ),
+                options: vec![format!("{}{platform}", platform::PLATFORM)],
+                run: StrategyRun::Check,
+            })
+            // Every program an app on the main actor runs is written as one of the main actor.
+            .chain([Strategy {
+                package: "fixtures".to_owned(),
+                suffix: "main-actor".to_owned(),
+                settings: "[translation]\nisolation = \"main-actor\"\n".to_owned(),
+                options: Vec::new(),
+                run: StrategyRun::Run,
+            }])
+            .collect(),
         identity: false,
+        reaches: crate::capabilities::hosts(),
     }
 }
 

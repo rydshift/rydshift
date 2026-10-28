@@ -35,6 +35,12 @@ impl<'ir> SwiftCodegen<'ir> {
         {
             return Some(Vec::new());
         }
+        if let Some(constant) = implementation.associated_constants.first() {
+            return self.unsupported(
+                self.symbol_span(constant.symbol).or(span),
+                "an associated constant of a trait impl",
+            );
+        }
         let mut members = Vec::new();
         let conforms = match self.protocol(trait_id, place)? {
             Protocol::Of(protocol) => vec![protocol],
@@ -99,6 +105,21 @@ impl<'ir> SwiftCodegen<'ir> {
 
     fn inherent_impl(&self, implementation: &'ir Impl) -> Option<Vec<Placed>> {
         let span = self.symbol_span(implementation.symbol);
+        // The platform's type is not extended: what the crate adds to it is a namespace of its
+        // own, which nothing of the framework's can collide with.
+        if let Type::Host(_) = &implementation.self_ty {
+            let mut members = Vec::new();
+            for function in &implementation.functions {
+                members.push(self.function(function, Member::Inherent(&implementation.generics))?);
+            }
+            for constant in &implementation.associated_constants {
+                members.push(self.constant(constant)?);
+            }
+            return Some(vec![Placed::Member(Declaration::Namespace {
+                name: witness_name(implementation.symbol),
+                members,
+            })]);
+        }
         let Type::Adt(symbol, arguments) = &implementation.self_ty else {
             return self.unsupported(span, "an impl of a type that is not the crate's");
         };
@@ -137,6 +158,9 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut members = Vec::new();
         for function in &implementation.functions {
             members.push(self.function(function, Member::Inherent(&implementation.generics))?);
+        }
+        for constant in &implementation.associated_constants {
+            members.push(self.constant(constant)?);
         }
         Some(vec![Placed::FileScope(Declaration::Extension {
             path,

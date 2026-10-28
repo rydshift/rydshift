@@ -102,6 +102,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             CallItem::Host(host) => match host.as_ref() {
                 HostCall::Web(web) => self.host_call(web, &call.proofs, &arguments, output, span),
+                HostCall::Swift(_) => self.rejected(span, "rydshift: a binding of Apple's platforms came to the TypeScript back end, which does not reach them"),
             },
             CallItem::Std(item) => {
                 let called = self.std_call(

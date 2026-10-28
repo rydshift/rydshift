@@ -11,6 +11,11 @@ use rydshift_ir::plugin::{IR_VERSION, Islands};
 use super::CONVENTIONS;
 use super::decisions::declared;
 
+/// The platforms whose bindings TypeScript calls: the web's.
+pub(crate) fn hosts() -> BTreeSet<HostPlatform> {
+    BTreeSet::from([HostPlatform::Web])
+}
+
 /// TypeScript has values, references and calls, and nothing of memory: every need is set
 /// aside, as a WebAssembly island when the build opted in.
 pub(super) fn capabilities(islands: Islands) -> Capabilities {
@@ -31,7 +36,7 @@ pub(super) fn capabilities(islands: Islands) -> Capabilities {
                 help: "set `islands = true` in rydshift.toml, or pass `--islands`".to_owned(),
             }),
         },
-        hosts: BTreeSet::from([HostPlatform::Web]),
+        hosts: hosts(),
         decisions: declared(),
     }
 }

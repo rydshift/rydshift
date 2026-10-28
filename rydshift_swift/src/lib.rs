@@ -6,8 +6,10 @@ mod body;
 mod calls;
 mod capabilities;
 pub mod conformance;
+mod decisions;
 mod drops;
 mod generics;
+mod host;
 mod index;
 mod items;
 mod paths;
@@ -17,8 +19,9 @@ mod types;
 mod witnesses;
 
 use std::cell::{Cell, RefCell};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
+use decisions::SwiftProgram;
 use index::CrateIndex;
 use items::{Member, Placed};
 use rydshift_ir::backend::{
@@ -62,9 +65,11 @@ impl Codegen for Swift {
         diagnostics: &dyn Diagnostics,
         items: &Items,
     ) -> Result<GeneratedCrate, String> {
+        let program = SwiftProgram::of(&krate.program)?;
         let changes = assigned::changed_locals(&mut krate);
         let index = CrateIndex::of(&krate);
         let context = CrateContext {
+            program,
             krate: &krate,
             index: &index,
             diagnostics,
@@ -92,6 +97,8 @@ impl Codegen for Swift {
 
 /// What every module of a crate is generated with.
 pub(crate) struct CrateContext<'ir> {
+    /// What every crate of the program decides alike.
+    pub(crate) program: SwiftProgram,
     pub(crate) krate: &'ir Crate,
     pub(crate) index: &'ir CrateIndex<'ir>,
     pub(crate) diagnostics: &'ir dyn Diagnostics,
@@ -111,6 +118,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     pub(crate) self_bound: Cell<Option<usize>>,
     /// The type parameters of the item being generated that it takes as function types.
     pub(crate) erased: RefCell<Vec<generics::Erased>>,
+    /// The modules the file names beside the runtime: frameworks, and what stands between
+    /// them and the runtime.
+    pub(crate) imports: RefCell<BTreeSet<String>>,
 }
 
 impl<'ir> SwiftCodegen<'ir> {
@@ -121,6 +131,7 @@ impl<'ir> SwiftCodegen<'ir> {
             failed: Cell::new(false),
             self_bound: Cell::new(None),
             erased: RefCell::new(Vec::new()),
+            imports: RefCell::new(BTreeSet::new()),
         }
     }
 
@@ -165,7 +176,13 @@ impl<'ir> SwiftCodegen<'ir> {
             return None;
         }
         let file = File {
-            imports: vec![runtime::MODULE.to_owned()],
+            imports: std::iter::once(runtime::MODULE.to_owned())
+                .chain(self.imports.take())
+                .collect(),
+            isolation: match self.context.program.isolation {
+                decisions::Isolation::Nonisolated => swift::Isolation::Nonisolated,
+                decisions::Isolation::MainActor => swift::Isolation::MainActor,
+            },
             declarations: std::iter::once(declaration).chain(file_scope).collect(),
         };
         Some(OutputFile {
@@ -233,18 +250,18 @@ impl<'ir> SwiftCodegen<'ir> {
         }
     }
 
-    /// Reports that the Swift back end does not translate `what`, at `span` where it has one.
     /// A binding of a platform the back end does not reach, which the resolver rejects.
     pub(crate) fn unreached(&self, span: Option<SpanId>, platform: HostPlatform) {
         self.error_at(
             span,
             format!(
-                "rydshift: a binding of {} came to the Swift back end, which reaches no platform",
+                "rydshift: a binding of {} came to the Swift back end, which does not reach it",
                 platform.described()
             ),
         );
     }
 
+    /// Reports that the Swift back end does not translate `what`, at `span` where it has one.
     pub(crate) fn unsupported<T>(&self, span: Option<SpanId>, what: &str) -> Option<T> {
         self.error_at(
             span,

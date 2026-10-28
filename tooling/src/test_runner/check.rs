@@ -15,6 +15,8 @@ use super::published::Variant;
 pub(super) struct Checked<'checked> {
     pub(super) krate: &'checked str,
     pub(super) modules: &'checked [String],
+    /// The private modules the fixture modules share.
+    pub(super) shared: &'checked [String],
     pub(super) entries: &'checked BTreeMap<String, Vec<String>>,
     pub(super) binaries: &'checked [String],
 }
@@ -41,6 +43,9 @@ pub(super) fn check(
                 back_end.description.entries.name(entry)
             ));
         }
+    }
+    for module in checked.shared {
+        command.args(["--shared", module]);
     }
     for binary in checked.binaries {
         command.args(["--binary", binary]);

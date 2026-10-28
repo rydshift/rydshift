@@ -7,7 +7,7 @@ pub struct Console {
 
 impl Console {
 //~^ ERROR rydshift: `Console` is a binding of the web, which the `swift` back end does not reach
-//~^^ HELP the `swift` back end reaches no platform's bindings
+//~^^ HELP the `swift` back end reaches the bindings of Apple's platforms
     #[cfg_attr(rydshift, rydshift_tool::web(method = "log"))]
     pub fn log(&self, _text: &str) {}
     //~^ ERROR rydshift: `Console` is a binding of the web

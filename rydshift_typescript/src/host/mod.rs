@@ -110,6 +110,10 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn host_type(&self, host: &HostType) -> TSType<'a> {
         match host {
             HostType::Web(web) => self.web_type(web),
+            HostType::Swift(_) => {
+                self.error_unplaced("rydshift: a binding of Apple's platforms came to the TypeScript back end, which does not reach them");
+                self.js.ty_unknown()
+            }
         }
     }
 

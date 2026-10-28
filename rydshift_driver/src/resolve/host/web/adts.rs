@@ -9,7 +9,7 @@ use rydshift_ir::host::web::{Conversion, DictionaryMember, EnumerationValue, Uni
 use rydshift_ir::std_item::StdType;
 
 use crate::resolve::Resolver;
-use crate::resolve::host::attribute::HostItem;
+use crate::resolve::host::attribute::{HostItem, WebItem};
 use crate::resolve::paths::std_path;
 
 impl<'tcx> Resolver<'tcx> {
@@ -23,26 +23,27 @@ impl<'tcx> Resolver<'tcx> {
         within: &mut Vec<DefId>,
     ) -> Option<Conversion> {
         match item {
-            HostItem::Type(_) => Some(Conversion::Same),
-            HostItem::Token => Some(Conversion::Token),
+            HostItem::Web(WebItem::Type(_)) => Some(Conversion::Same),
+            HostItem::Web(WebItem::Token) => Some(Conversion::Token),
             HostItem::Rejected => None,
-            HostItem::Dictionary => self.dictionary(did, args, span, within),
-            HostItem::Enumeration => self.enumeration(did, args),
-            HostItem::Union => self.union(did, args, span, within),
-            HostItem::Detected => self.detected(did, args, span, within),
-            HostItem::Arguments => self.arguments(did, args, span, within),
-            HostItem::Exceptions | HostItem::Exception(_) => {
+            HostItem::Web(WebItem::Dictionary) => self.dictionary(did, args, span, within),
+            HostItem::Web(WebItem::Enumeration) => self.enumeration(did, args),
+            HostItem::Web(WebItem::Union) => self.union(did, args, span, within),
+            HostItem::Web(WebItem::Detected) => self.detected(did, args, span, within),
+            HostItem::Web(WebItem::Arguments) => self.arguments(did, args, span, within),
+            HostItem::Web(WebItem::Exceptions) | HostItem::Web(WebItem::Exception(_)) => {
                 self.error(
                     span,
                     "rydshift: an exception crosses only as what a binding that throws gives",
                 );
                 None
             }
-            HostItem::Member(_)
-            | HostItem::Value(_)
-            | HostItem::Test(_)
-            | HostItem::Handles
-            | HostItem::Binding(_) => self.crosses_not(ty, span),
+            HostItem::Web(WebItem::Member(_))
+            | HostItem::Web(WebItem::Value(_))
+            | HostItem::Web(WebItem::Test(_))
+            | HostItem::Web(WebItem::Handles)
+            | HostItem::Web(WebItem::Binding(_))
+            | HostItem::Apple(_) => self.crosses_not(ty, span),
         }
     }
 
@@ -60,7 +61,7 @@ impl<'tcx> Resolver<'tcx> {
             if matches!(read, Some(HostItem::Rejected)) {
                 return None;
             }
-            let Some(HostItem::Member(name)) = read else {
+            let Some(HostItem::Web(WebItem::Member(name))) = read else {
                 self.error(
                     self.tcx.def_span(definition.did),
                     "rydshift: a field of a dictionary names its member: `rydshift_tool::web(member = \"..\")`",
@@ -92,7 +93,7 @@ impl<'tcx> Resolver<'tcx> {
         let mut values = Vec::new();
         for variant in self.tcx.adt_def(did).variants() {
             let value = match self.host_item(variant.def_id) {
-                Some(HostItem::Value(value)) => value,
+                Some(HostItem::Web(WebItem::Value(value))) => value,
                 Some(HostItem::Rejected) => return None,
                 _ => {
                     self.error(
@@ -132,7 +133,7 @@ impl<'tcx> Resolver<'tcx> {
         let mut variants = Vec::new();
         for variant in self.tcx.adt_def(did).variants() {
             let test = match self.host_item(variant.def_id) {
-                Some(HostItem::Test(test)) => Some(test),
+                Some(HostItem::Web(WebItem::Test(test))) => Some(test),
                 Some(HostItem::Rejected) => return None,
                 None => None,
                 Some(_) => {
@@ -209,7 +210,10 @@ impl<'tcx> Resolver<'tcx> {
     /// The token `ty` is, which the platform giving what it proves makes.
     fn token_shape(&self, ty: Ty<'tcx>, span: Span) -> Option<TokenShape> {
         if let TyKind::Adt(adt, _) = ty.kind()
-            && matches!(self.host_item(adt.did()), Some(HostItem::Token))
+            && matches!(
+                self.host_item(adt.did()),
+                Some(HostItem::Web(WebItem::Token))
+            )
         {
             return Some(TokenShape {
                 adt: self.symbol_of(adt.did())?,

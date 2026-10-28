@@ -13,7 +13,7 @@ use rydshift_ir::std_item::StdType;
 use super::conversion::{holds_arguments, holds_token, unreceivable};
 use crate::resolve::body::BodyResolver;
 use crate::resolve::calls::{CallOperands, CallSite};
-use crate::resolve::host::attribute::{Binding, HostItem, HostTypeKind};
+use crate::resolve::host::attribute::{Binding, HostItem, HostTypeKind, WebItem};
 use crate::resolve::paths::std_path;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
@@ -339,7 +339,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 TyKind::Adt(adt, args)
                     if matches!(
                         resolver.host_item(adt.did()),
-                        Some(HostItem::Type(HostTypeKind::Promise))
+                        Some(HostItem::Web(WebItem::Type(HostTypeKind::Promise)))
                     ) =>
                 {
                     args.types().next()
@@ -392,7 +392,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             TyKind::Adt(adt, _)
                 if matches!(
                     self.resolver.host_item(adt.did()),
-                    Some(HostItem::Type(HostTypeKind::Promise))
+                    Some(HostItem::Web(WebItem::Type(HostTypeKind::Promise)))
                 ) =>
             {
                 Some(future)
@@ -419,7 +419,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
 
     /// Whether `ty` is a feature's token.
     fn is_token(&self, ty: Ty<'tcx>) -> bool {
-        matches!(ty.kind(), TyKind::Adt(adt, _) if matches!(self.resolver.host_item(adt.did()), Some(HostItem::Token)))
+        matches!(ty.kind(), TyKind::Adt(adt, _) if matches!(self.resolver.host_item(adt.did()), Some(HostItem::Web(WebItem::Token))))
     }
 
     /// `Option<Token>`, a token being a struct of the crate whose fields are all `()`.

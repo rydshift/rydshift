@@ -33,7 +33,7 @@ use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::Type;
 
 use super::body::BodyResolver;
-use super::host::HostItem;
+use super::host::{AppleItem, HostItem, WebItem};
 use super::layouts::DemandKind;
 use super::paths::std_key;
 pub(in crate::resolve) use site::{CallOperands, CallSite};
@@ -89,8 +89,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             Some((_, target, selected)) => (*target, *selected),
             None => (def_id, generic_args),
         };
-        if let Some(HostItem::Binding(binding)) = self.resolver.host_item(callee) {
-            return self.host_call(site, callee, callee_args, binding, operands);
+        match self.resolver.host_item(callee) {
+            Some(HostItem::Web(WebItem::Binding(binding))) => {
+                return self.host_call(site, callee, callee_args, binding, operands);
+            }
+            Some(HostItem::Apple(AppleItem::Binding(binding))) => {
+                return self.apple_call(site, callee, callee_args, binding, operands);
+            }
+            Some(HostItem::Web(_) | HostItem::Apple(_) | HostItem::Rejected) | None => {}
         }
         let kind = if let Some((symbol, target, selected_args)) = resolved_trait_method {
             ExpressionKind::Call {

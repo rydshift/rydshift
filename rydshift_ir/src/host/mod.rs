@@ -3,6 +3,7 @@
 //! own, and a call of one is the platform's operation. Each platform's bindings are its own
 //! module; a back end reaches the platforms its `Capabilities` lists.
 
+pub mod swift;
 pub mod web;
 
 use super::symbol::SymbolId;
@@ -15,6 +16,8 @@ use super::types::Type;
 pub enum HostPlatform {
     /// The web's: `rydshift_tool::web`.
     Web,
+    /// Apple's, which Swift calls: `rydshift_tool::apple`.
+    Apple,
 }
 
 impl HostPlatform {
@@ -22,6 +25,7 @@ impl HostPlatform {
     pub const fn described(self) -> &'static str {
         match self {
             Self::Web => "the web",
+            Self::Apple => "Apple's platforms",
         }
     }
 }
@@ -30,12 +34,14 @@ impl HostPlatform {
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum HostCall {
     Web(web::WebCall),
+    Swift(swift::SwiftCall),
 }
 
 impl HostCall {
     pub const fn platform(&self) -> HostPlatform {
         match self {
             Self::Web(_) => HostPlatform::Web,
+            Self::Swift(_) => HostPlatform::Apple,
         }
     }
 }
@@ -45,12 +51,14 @@ impl HostCall {
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum HostType {
     Web(web::WebType),
+    Swift(swift::SwiftHostType),
 }
 
 impl HostType {
     pub const fn platform(&self) -> HostPlatform {
         match self {
             Self::Web(_) => HostPlatform::Web,
+            Self::Swift(_) => HostPlatform::Apple,
         }
     }
 
@@ -60,7 +68,8 @@ impl HostType {
             Self::Web(web::WebType::Runtime { arguments, .. }) => arguments,
             Self::Web(
                 web::WebType::Interface(_) | web::WebType::Value | web::WebType::Function,
-            ) => &[],
+            )
+            | Self::Swift(_) => &[],
         }
     }
 
@@ -75,7 +84,8 @@ impl HostType {
             }
             Self::Web(
                 web::WebType::Interface(_) | web::WebType::Value | web::WebType::Function,
-            ) => self.clone(),
+            )
+            | Self::Swift(_) => self.clone(),
         }
     }
 }

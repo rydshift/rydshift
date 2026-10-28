@@ -3,9 +3,16 @@
 use std::collections::BTreeSet;
 
 use rydshift_ir::backend::{Capabilities, IslandSupport, OptInHint};
+use rydshift_ir::host::HostPlatform;
 use rydshift_ir::plugin::{IR_VERSION, Islands};
 
 use super::CONVENTIONS;
+use super::decisions::declared;
+
+/// The platforms whose bindings Swift calls: Apple's.
+pub(crate) fn hosts() -> BTreeSet<HostPlatform> {
+    BTreeSet::from([HostPlatform::Apple])
+}
 
 /// Swift has values, references and calls; what Rust does with memory itself is not yet
 /// translated, and the back end hosts no islands, so every need is an error.
@@ -29,8 +36,8 @@ pub(super) fn capabilities(islands: Islands) -> Result<Capabilities, String> {
                 help: "an island, which rustc compiles, is not hosted by the Swift back end"
                     .to_owned(),
             }),
-            hosts: BTreeSet::new(),
-            decisions: Vec::new(),
+            hosts: hosts(),
+            decisions: declared(),
         }),
     }
 }

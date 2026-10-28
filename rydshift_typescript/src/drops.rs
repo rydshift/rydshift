@@ -451,6 +451,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 WebClass::WorkerScope => "worker_scope",
             }
             .to_string(),
+            Type::Host(HostType::Swift(_)) => "Apple's type".to_string(),
         }
     }
 

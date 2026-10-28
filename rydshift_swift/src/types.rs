@@ -2,6 +2,7 @@
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParam, GenericParamId};
+use rydshift_ir::host::HostType;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{EntryVariant, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -444,7 +445,8 @@ impl SwiftCodegen<'_> {
             Type::Std(std_type, _) => {
                 return self.unsupported(span, &format!("the standard library's `{std_type:?}`"));
             }
-            Type::Host(host) => {
+            Type::Host(HostType::Swift(host)) => self.swift_host_type(host, span)?,
+            Type::Host(host @ HostType::Web(_)) => {
                 self.unreached(span, host.platform());
                 return None;
             }

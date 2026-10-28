@@ -445,6 +445,8 @@ fn call_item_symbols(item: &CallItem, symbols: &mut dyn References) {
                     }
                 }
             }
+            // A Swift call names nothing of the crate's but the types its values are of.
+            HostCall::Swift(_) => {}
         },
         CallItem::TraitMethod { .. } | CallItem::Std(_) => {}
     }

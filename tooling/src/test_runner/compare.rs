@@ -137,9 +137,9 @@ fn run_detail(side: &str, process: &ProcessOutput) -> String {
 }
 
 /// One side of an entry's run: the process, and the panic message it left in its own file.
-struct Outcome {
-    process: ProcessOutput,
-    panic: Option<Vec<u8>>,
+pub(super) struct Outcome {
+    pub(super) process: ProcessOutput,
+    pub(super) panic: Option<Vec<u8>>,
 }
 
 impl Outcome {
@@ -279,6 +279,8 @@ pub(super) struct EntryRunner<'run> {
     pub(super) panic_directory: &'run Path,
     /// What the back end runs the output of the suite's variant with.
     pub(super) conformance_arguments: &'run [std::ffi::OsString],
+    /// Where what each entry does is written, for a suite no native run can show.
+    pub(super) expected: Option<&'run Path>,
     pub(super) verbose: bool,
 }
 
@@ -313,13 +315,18 @@ impl EntryRunner<'_> {
     }
 
     pub(super) fn run(&self, module: &str, entry: &str) -> Result<EntryReport, RunnerError> {
-        let native_panic = self.panic_file(module, entry, "native")?;
-        let mut native_command = Command::new(self.fixture_probe);
-        native_command
-            .args([self.package, module, entry])
-            .arg(&native_panic)
-            .env("RUST_BACKTRACE", "0");
-        let native = self.outcome(native_command, &native_panic)?;
+        let native = match self.expected {
+            Some(directory) => super::expected::outcome(directory, module, entry)?,
+            None => {
+                let native_panic = self.panic_file(module, entry, "native")?;
+                let mut native_command = Command::new(self.fixture_probe);
+                native_command
+                    .args([self.package, module, entry])
+                    .arg(&native_panic)
+                    .env("RUST_BACKTRACE", "0");
+                self.outcome(native_command, &native_panic)?
+            }
+        };
         let generated_panic = self.panic_file(module, entry, "generated")?;
         let description = &self.back_end.description;
         let mut generated_command = self.back_end.conformance("run-entry", self.root);

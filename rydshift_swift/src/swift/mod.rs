@@ -9,6 +9,15 @@ pub use print::print_file;
 pub struct File {
     pub imports: Vec<String>,
     pub declarations: Vec<Declaration>,
+    pub isolation: Isolation,
+}
+
+/// Where what a file declares runs: anywhere, or on the main actor, where each type and
+/// extension says so and each conformance of a witness is isolated to it.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Isolation {
+    Nonisolated,
+    MainActor,
 }
 
 pub enum Declaration {
@@ -51,7 +60,8 @@ pub enum Declaration {
         body: Vec<Statement>,
     },
     /// A static property of a namespace, made of `value` the first time it is read, and read and
-    /// written by any thread: Rust holds a static to `Sync` and a `static mut` to `unsafe`.
+    /// written by any thread: Rust holds a static to `Sync` and a `static mut` to `unsafe`. On the
+    /// main actor it is the main actor's.
     Static {
         name: String,
         ty: Type,
@@ -137,6 +147,8 @@ pub enum Type {
     },
     /// The type that conforms to the protocol an extension is of: `Self`.
     Conforming,
+    /// A value of any type that conforms to a protocol: `any Swift.Error`.
+    Existential(Box<Type>),
     /// A type declared in another, with its own generic arguments:
     /// `RydshiftMirror.Vec<Swift.Int32>.Debug<..>`.
     Member {
@@ -305,6 +317,18 @@ pub enum Expression {
         base: Box<Expression>,
         index: Box<Expression>,
     },
+    /// `base[label: argument, ..]`: a subscript a type declares, called with its labels.
+    Indexed {
+        base: Box<Expression>,
+        arguments: Vec<Argument>,
+    },
+    /// `(value as T)`, or `(value as? T)`: a class as one it inherits from, or as one that
+    /// inherits from it where it is one.
+    Cast {
+        value: Box<Expression>,
+        ty: Type,
+        cast: Cast,
+    },
     /// A type as a value: `Swift.Int32.self`.
     Metatype(Type),
     /// A literal read as `ty`: `(5 as Swift.Int32)`. Swift gives a literal the type of its
@@ -319,6 +343,13 @@ pub enum Expression {
         output: Type,
         body: Vec<Statement>,
     },
+}
+
+/// Which way a cast goes.
+#[derive(Clone, Copy, Debug)]
+pub enum Cast {
+    Up,
+    Down,
 }
 
 #[derive(Clone, Debug)]
@@ -361,6 +392,14 @@ impl Expression {
     }
 
     /// A call of `self` with `arguments`, none of them labelled.
+    /// A call of `self` with `arguments`, each labelled or not.
+    pub fn call_with(self, arguments: Vec<Argument>) -> Expression {
+        Expression::Call {
+            callee: Box::new(self),
+            arguments,
+        }
+    }
+
     pub fn call(self, arguments: Vec<Expression>) -> Expression {
         Expression::Call {
             callee: Box::new(self),

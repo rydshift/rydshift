@@ -1,0 +1,166 @@
+//@ backend: swift
+// A binding whose operation, values or isolation do not fit what it says it is.
+
+use std::marker::PhantomData;
+
+pub enum Absent {}
+
+#[cfg_attr(rydshift, rydshift_tool::apple(platform))]
+pub struct Platform {
+    absent: Absent,
+}
+
+#[cfg_attr(rydshift, rydshift_tool::apple(error))]
+pub struct Error {
+    absent: Absent,
+}
+
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSString"))]
+pub struct Text {
+    absent: Absent,
+}
+
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.URL"))]
+pub struct Url {
+    pub absent: Absent,
+}
+
+/// Held by the thread that made it.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UndoManager", main_actor))]
+pub struct Undo {
+    absent: Absent,
+    local: PhantomData<*const ()>,
+}
+
+/// Of the main actor, and `Send`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UndoManager", main_actor))]
+pub struct Shared {
+    absent: Absent,
+}
+
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "Foundation.NSString.CompareOptions", options))]
+pub struct Named(pub String);
+
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "Foundation.ComparisonResult"))]
+pub enum Order {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "orderedSame"))]
+    Same,
+    Other,
+    //~^ ERROR rydshift: a variant of cases holds nothing and names its case
+}
+
+#[cfg_attr(rydshift, rydshift_tool::apple(record = "Foundation.NSRange"))]
+pub struct Range {
+    #[cfg_attr(rydshift, rydshift_tool::apple(member = "location"))]
+    pub location: isize,
+    pub length: isize,
+    //~^ ERROR rydshift: a field of a record names its member
+}
+
+pub struct Plain;
+
+impl Plain {
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "describe()"))]
+    pub fn describe(&self) -> String {
+    //~^ ERROR rydshift: `Plain` is not an Apple type, which this binding is on
+        String::new()
+    }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> Plain {
+    //~^ ERROR rydshift: an initializer, a static method or a static property is in an impl of the Apple type it belongs to
+        let _ = platform;
+        Plain
+    }
+}
+
+impl Text {
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "components(separatedBy:)"))]
+    pub fn components(&self, separator: &str, limit: usize) -> Vec<String> {
+    //~^ ERROR rydshift: this host binding does not take the parameters its operation does
+        let _ = (separator, limit);
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> &str {
+    //~^ ERROR rydshift: an Apple binding gives `&str`, a borrow: what Swift gives is copied, and given as a value
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn as_url(&self) -> Text {
+    //~^ ERROR rydshift: a downcast gives `Option` of the class
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_structure(&self) -> Url {
+    //~^ ERROR rydshift: `Url` is not a class, which a cast gives
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentsOfFile:)", throws))]
+    pub fn read(platform: Platform, path: &str) -> Option<Text> {
+    //~^ ERROR rydshift: an Apple binding that throws gives `Result<T, Error>`, `Error` what it throws
+        let _ = (platform, path);
+        None
+    }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:options:)"))]
+    pub fn compare(&self, other: &str, options: Named) -> Order {
+    //~^ ERROR rydshift: `Named` holds a raw value, and is a struct of one integer
+        let _ = (other, options);
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:)"))]
+    pub fn order(&self, other: &str) -> Order {
+        let _ = other;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(of:)"))]
+    pub fn range(&self, searched: &str) -> Range {
+        let _ = searched;
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "character(at:)"))]
+    pub fn character(&self, index: usize) -> char {
+    //~^ ERROR rydshift: a value of `char` does not cross to the platform
+        let _ = index;
+        match self.absent {}
+    }
+}
+
+impl Undo {
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> Undo {
+    //~^ ERROR rydshift: `Undo::new` runs on the main actor, and takes `MainThread`
+        let _ = platform;
+        match platform.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canUndo"))]
+    pub fn can_undo(&self) -> bool {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl Shared {
+//~^ ERROR rydshift: `Foundation.UndoManager` is a class of the main actor, which no other thread may hold, and `Shared` is `Send`
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canUndo"))]
+    pub fn can_undo(&self) -> bool {
+    //~^ ERROR rydshift: `Foundation.UndoManager` is a class of the main actor, which no other thread may hold, and `Shared` is `Send`
+        match self.absent {}
+    }
+}
+
+impl Error {
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedDescription"))]
+    pub fn describe(&self) -> String {
+        match self.absent {}
+    }
+}

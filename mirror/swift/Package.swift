@@ -5,12 +5,16 @@ import PackageDescription
 
 let package = Package(
     name: "RydshiftMirror",
-    platforms: [.macOS(.v15)],
+    platforms: [.macOS(.v15), .iOS(.v18), .macCatalyst(.v18)],
     products: [
         .library(name: "RydshiftMirror", type: .static, targets: ["RydshiftMirror"]),
+        // What a translation that calls Apple's frameworks stands on: the proofs and the bridges.
+        .library(name: "RydshiftApple", type: .static, targets: ["RydshiftApple"]),
     ],
     targets: [
         .target(name: "RydshiftMirror", path: "Sources/RydshiftMirror"),
+        .target(
+            name: "RydshiftApple", dependencies: ["RydshiftMirror"], path: "Sources/RydshiftApple"),
         // Replays Rust's text of floats, which `mirror/kernel`'s `float_text_oracle` writes.
         .executableTarget(
             name: "FloatText", dependencies: ["RydshiftMirror"], path: "Oracles/FloatText"),

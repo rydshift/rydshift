@@ -73,6 +73,15 @@ pub(super) fn identifier(name: &str) -> String {
     }
 }
 
+/// An argument's label: a keyword needs no escaping there but those that begin a parameter's
+/// own declaration.
+pub(super) fn argument_label(label: &str) -> String {
+    match label {
+        "inout" | "var" | "let" => format!("`{label}`"),
+        _ => label.to_owned(),
+    }
+}
+
 /// `<A, B>` of generic arguments, or nothing for none.
 fn arguments_text(arguments: &[Type]) -> String {
     if arguments.is_empty() {
@@ -194,6 +203,7 @@ pub fn type_text(ty: &Type) -> String {
             format!("({}){throws} -> {}", params.join(", "), type_text(output))
         }
         Type::Conforming => "Self".to_owned(),
+        Type::Existential(protocol) => format!("any {}", type_text(protocol)),
         Type::Member {
             base,
             name,

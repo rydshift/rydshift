@@ -25,6 +25,7 @@ mod vecs;
 
 use rydshift_ir::call::{Call, CallItem, TraitMethodId};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::host::HostCall;
 use rydshift_ir::std_item::StdItem;
 use rydshift_ir::std_item::hint::HintFunction;
 use rydshift_ir::std_item::ownership::Drops;
@@ -52,10 +53,13 @@ impl<'ir> Lowering<'ir, '_> {
                 method: TraitMethodId::User(method),
                 ..
             } => self.trait_method_call(*method, call, arguments, span, out),
-            CallItem::Host(host) => {
-                self.module.unreached(Some(span), host.platform());
-                None
-            }
+            CallItem::Host(host) => match host.as_ref() {
+                HostCall::Swift(call) => self.swift_host_call(call, arguments, expression, out),
+                HostCall::Web(_) => {
+                    self.module.unreached(Some(span), host.platform());
+                    None
+                }
+            },
         }
     }
 

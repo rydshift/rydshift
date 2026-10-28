@@ -83,8 +83,8 @@ impl Landed {
 }
 
 /// The package a back end held to only some of `suite` builds in its place: the suite's own
-/// manifest, and a `lib.rs` that declares only `modules`, whose sources, and those of
-/// `binaries`, are the suite's own through links. It is a member of a workspace of its own
+/// manifest, and a `lib.rs` that declares only `modules` and the private modules they share,
+/// whose sources, and those of `binaries`, are the suite's own through links. It is a member of a workspace of its own
 /// at the suite's path, so what a module writes of its file names it as the suite's does.
 pub(super) fn landing_package(
     workspace: &Path,
@@ -116,11 +116,12 @@ pub(super) fn landing_package(
         ),
     )?;
     let manifest = original.join("Cargo.toml");
+    let text = fs::read_to_string(&manifest).map_err(|error| {
+        RunnerError::io(format!("failed to read {}", manifest.display()), error)
+    })?;
     write(
         &package.join("Cargo.toml"),
-        &fs::read_to_string(&manifest).map_err(|error| {
-            RunnerError::io(format!("failed to read {}", manifest.display()), error)
-        })?,
+        &dependencies_from(&text, &original),
     )?;
     let library = original.join("src/lib.rs");
     let declared = fs::read_to_string(&library)
@@ -135,8 +136,19 @@ pub(super) fn landing_package(
         })
         .collect();
     write(&source.join("lib.rs"), &(kept.join("\n") + "\n"))?;
+    // A private module is what the fixture modules share, which every build of the suite has.
+    let shared = kept.iter().filter_map(|line| {
+        line.trim()
+            .strip_prefix("mod ")
+            .and_then(|rest| rest.strip_suffix(';'))
+    });
     let mut linked: Vec<(PathBuf, PathBuf)> = Vec::new();
-    for module in modules {
+    // The suite's own settings are what every build of it is translated with.
+    let settings = original.join("rydshift.toml");
+    if settings.is_file() {
+        linked.push((settings, package.join("rydshift.toml")));
+    }
+    for module in modules.iter().map(String::as_str).chain(shared) {
         linked.push((
             original.join("src").join(format!("{module}.rs")),
             source.join(format!("{module}.rs")),
@@ -163,11 +175,47 @@ pub(super) fn landing_package(
     Ok(package)
 }
 
+/// `manifest` with each dependency at a path named from `original`, where the package is, so a
+/// copy elsewhere depends on the same packages. Each is a member of its own workspace there.
+fn dependencies_from(manifest: &str, original: &Path) -> String {
+    manifest
+        .lines()
+        .map(|line| {
+            let Some((before, rest)) = line.split_once("{ path = \"") else {
+                return line.to_owned();
+            };
+            let Some((path, after)) = rest.split_once('"') else {
+                return line.to_owned();
+            };
+            if Path::new(path).is_absolute() {
+                return line.to_owned();
+            }
+            format!(
+                "{before}{{ path = \"{}\"{after}",
+                original.join(path).display()
+            )
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
+        + "\n"
+}
+
 #[cfg(test)]
 mod tests {
     use std::collections::BTreeSet;
 
-    use super::Landed;
+    use std::path::Path;
+
+    use super::{Landed, dependencies_from};
+
+    #[test]
+    fn a_dependency_at_a_path_is_named_from_where_the_package_is() {
+        let manifest = "[dependencies]\nrydshift = { path = \"../../rydshift\", features = [\"apple\"] }\nfixed = { path = \"/abs\" }\nserde = \"1\"\n";
+        assert_eq!(
+            dependencies_from(manifest, Path::new("/root/fixtures/apple")),
+            "[dependencies]\nrydshift = { path = \"/root/fixtures/apple/../../rydshift\", features = [\"apple\"] }\nfixed = { path = \"/abs\" }\nserde = \"1\"\n"
+        );
+    }
 
     #[test]
     fn a_listed_back_end_is_held_to_what_is_listed() {

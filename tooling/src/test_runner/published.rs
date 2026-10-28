@@ -7,6 +7,8 @@ use std::ffi::OsString;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use rydshift_ir::plugin::conformance::StrategyRun;
+
 use super::arguments::RunnerError;
 use super::process::{
     BUILD_TIMEOUT, BackEnd, Compiler, process_failure, remove_directory, run_command,
@@ -89,6 +91,8 @@ pub(super) struct Variant {
     pub(super) packages: Vec<(String, PathBuf)>,
     /// What the back end checks and runs the output with, its own options.
     pub(super) options: Vec<String>,
+    /// Whether its entries and binaries run, or its output is only checked.
+    pub(super) run: StrategyRun,
 }
 
 impl Variant {
@@ -116,6 +120,7 @@ impl Variant {
             config: None,
             packages: Vec::new(),
             options: Vec::new(),
+            run: StrategyRun::Run,
         }
     }
 }
@@ -181,6 +186,7 @@ pub(super) fn publish(
         config: None,
         packages: packaged,
         options: Vec::new(),
+        run: StrategyRun::Run,
     }))
 }
 

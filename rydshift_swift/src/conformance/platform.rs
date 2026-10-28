@@ -1,0 +1,199 @@
+//! The check of a build for a platform this machine does not run: iOS's simulator or Mac
+//! Catalyst. The runtime's modules are built for the platform's target, and the library is
+//! type-checked against them; nothing is linked or run.
+
+use std::path::{Path, PathBuf};
+use std::process::Command;
+
+use rydshift_ir::plugin::conformance::{Arguments, CheckReport, required};
+
+use super::SUPPORT;
+use super::check::{Owner, attribute, compiled, owner, swift_files};
+use super::toolchain::printed;
+
+/// The option a strategy runs the check with to name its platform.
+pub(super) const PLATFORM: &str = "platform=";
+
+/// A platform whose builds are only checked.
+#[derive(Clone, Copy)]
+pub(super) enum Checked {
+    Simulator,
+    Catalyst,
+}
+
+impl Checked {
+    /// The platform `options` name, where they name one this machine does not run.
+    pub(super) fn of(options: &[String]) -> Result<Option<Checked>, String> {
+        let mut found = None;
+        for option in options {
+            let Some(name) = option.strip_prefix(PLATFORM) else {
+                continue;
+            };
+            found = match name {
+                "macos" => None,
+                "ios" => Some(Checked::Simulator),
+                "maccatalyst" => Some(Checked::Catalyst),
+                other => return Err(format!("no platform `{other}` is checked")),
+            };
+        }
+        Ok(found)
+    }
+
+    fn name(self) -> &'static str {
+        match self {
+            Checked::Simulator => "ios",
+            Checked::Catalyst => "maccatalyst",
+        }
+    }
+
+    /// The target triple, of this machine's architecture, at the oldest version the runtime
+    /// supports.
+    fn triple(self) -> String {
+        let arch = match std::env::consts::ARCH {
+            "aarch64" => "arm64",
+            other => other,
+        };
+        match self {
+            Checked::Simulator => format!("{arch}-apple-ios18.0-simulator"),
+            Checked::Catalyst => format!("{arch}-apple-ios18.0-macabi"),
+        }
+    }
+
+    fn sdk_name(self) -> &'static str {
+        match self {
+            Checked::Simulator => "iphonesimulator",
+            Checked::Catalyst => "macosx",
+        }
+    }
+}
+
+/// The path of the SDK of `platform`.
+fn sdk(platform: Checked) -> Result<PathBuf, String> {
+    let output = Command::new("xcrun")
+        .args(["--sdk", platform.sdk_name(), "--show-sdk-path"])
+        .output()
+        .map_err(|error| format!("cannot run xcrun: {error}"))?;
+    if !output.status.success() {
+        return Err(format!(
+            "no SDK for {} is installed\n{}",
+            platform.name(),
+            printed(&output)
+        ));
+    }
+    let text = String::from_utf8(output.stdout)
+        .map_err(|error| format!("xcrun named no path: {error}"))?;
+    Ok(PathBuf::from(text.trim()))
+}
+
+/// `swiftc` for `platform`, against the modules in `modules`.
+fn swiftc(platform: Checked, sdk: &Path, modules: &Path) -> Command {
+    let mut command = Command::new("swiftc");
+    command
+        .args(["-swift-version", "6", "-parse-as-library"])
+        .args(["-Xfrontend", "-debug-diagnostic-names"])
+        .args(["-target", &platform.triple()])
+        .arg("-sdk")
+        .arg(sdk)
+        .arg("-I")
+        .arg(modules);
+    if let Checked::Catalyst = platform {
+        // Mac Catalyst's UIKit is the macOS SDK's iOS support.
+        command
+            .arg("-Fsystem")
+            .arg(sdk.join("System/iOSSupport/System/Library/Frameworks"))
+            .arg("-I")
+            .arg(sdk.join("System/iOSSupport/usr/lib/swift"));
+    }
+    command
+}
+
+/// Every Swift file under `directory`, in order.
+fn every_swift_file(directory: &Path) -> Result<Vec<PathBuf>, String> {
+    let mut found = swift_files(directory)?;
+    let listing = std::fs::read_dir(directory)
+        .map_err(|error| format!("cannot list {}: {error}", directory.display()))?;
+    for entry in listing {
+        let path = entry
+            .map_err(|error| format!("cannot list {}: {error}", directory.display()))?
+            .path();
+        if path.is_dir() {
+            found.extend(every_swift_file(&path)?);
+        }
+    }
+    found.sort();
+    Ok(found)
+}
+
+/// Builds the runtime's modules for `platform` into `modules`, each of its sources.
+fn runtime_modules(
+    root: &Path,
+    platform: Checked,
+    sdk: &Path,
+    modules: &Path,
+) -> Result<(), String> {
+    std::fs::create_dir_all(modules)
+        .map_err(|error| format!("cannot make {}: {error}", modules.display()))?;
+    for module in ["RydshiftMirror", "RydshiftApple"] {
+        let sources = every_swift_file(&root.join("mirror/swift/Sources").join(module))?;
+        let mut command = swiftc(platform, sdk, modules);
+        command
+            .args(["-emit-module", "-module-name", module])
+            .arg("-emit-module-path")
+            .arg(modules.join(format!("{module}.swiftmodule")))
+            .args(&sources);
+        if let Some(reported) = compiled(command)? {
+            return Err(format!(
+                "the runtime does not build for {}\n{reported}",
+                platform.name()
+            ));
+        }
+    }
+    Ok(())
+}
+
+/// What is wrong with the library of a build for `platform`, type-checked module by module as
+/// the build for this machine is compiled.
+pub(super) fn check(arguments: &Arguments, platform: Checked) -> Result<CheckReport, String> {
+    let root = arguments.root()?;
+    let out = required(arguments.out.as_deref(), "--out")?;
+    let krate = required(arguments.krate.as_deref(), "--crate")?;
+    let sdk = sdk(platform)?;
+    let modules = root
+        .join(SUPPORT)
+        .join(format!("runtime-{}", platform.name()));
+    runtime_modules(root, platform, &sdk, &modules)?;
+    let mut report = CheckReport::default();
+    let checked: Vec<&str> = arguments.modules.iter().map(String::as_str).collect();
+    let mut library: Vec<PathBuf> = swift_files(out)?
+        .into_iter()
+        .filter(|file| match owner(out, file) {
+            Owner::Module(module) => {
+                checked.contains(&module.as_str()) || arguments.shared.contains(&module)
+            }
+            Owner::Binary(_) | Owner::Global => true,
+        })
+        .collect();
+    while !library.is_empty() {
+        let mut command = swiftc(platform, &sdk, &modules);
+        command
+            .args(["-typecheck", "-module-name", krate])
+            .args(&library);
+        let Some(reported) = compiled(command)? else {
+            break;
+        };
+        let mut attempt = CheckReport::default();
+        attribute(out, &arguments.shared, &reported, &mut attempt);
+        let failing: Vec<String> = attempt.per_module.keys().cloned().collect();
+        for (module, errors) in attempt.per_module {
+            report.per_module.entry(module).or_default().extend(errors);
+        }
+        if failing.is_empty() || !attempt.global.is_empty() {
+            report.global.extend(attempt.global);
+            return Ok(report);
+        }
+        library.retain(
+            |file| !matches!(owner(out, file), Owner::Module(module) if failing.contains(&module)),
+        );
+    }
+    Ok(report)
+}

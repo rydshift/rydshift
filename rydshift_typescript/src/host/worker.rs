@@ -59,7 +59,10 @@ impl References for WorkerEntries {
         let CallItem::Host(host) = &call.item else {
             return;
         };
-        let HostCall::Web(web) = host.as_ref();
+        // A Swift call runs no worker.
+        let HostCall::Web(web) = host.as_ref() else {
+            return;
+        };
         for operand in &web.operands {
             if let Conversion::Entry(entry) = operand
                 && !self.0.contains(entry)

@@ -141,6 +141,17 @@ fn generate_dispatch(workspace_root: &Path, output_path: &Path) -> io::Result<()
     let mut generated = String::from("const ENTRIES: &[Entry] = &[\n");
     let mut owners = BTreeMap::new();
     for suite in SUITES.iter().filter(|suite| suite.run == Run::Compared) {
+        // What runs natively calls no platform: a suite of a platform's bindings is never
+        // compared with a native run.
+        if suite.platform.is_some() {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                format!(
+                    "`{}` calls a platform, and is compared with a native run",
+                    suite.package
+                ),
+            ));
+        }
         generated.push_str(&suite_dispatch(suite, workspace_root, &mut owners)?);
     }
     generated.push_str("];\n");

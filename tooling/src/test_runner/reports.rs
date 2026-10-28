@@ -128,7 +128,7 @@ fn verdicts<'report, Report: Verdict + 'report>(
             reports(suite).iter().map(|report| {
                 (
                     report.name(),
-                    suite.global.is_empty() && report.passed(config.no_run),
+                    suite.global.is_empty() && report.passed(suite.ran_nothing(config.no_run)),
                 )
             })
         })

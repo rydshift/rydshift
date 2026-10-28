@@ -3,7 +3,7 @@
 mod expressions;
 mod text;
 
-use super::{Catch, Declaration, Expression, File, Function, Statement, Type};
+use super::{Catch, Declaration, Expression, File, Function, Isolation, Statement, Type};
 use expressions::Position;
 pub use text::type_text;
 use text::{
@@ -13,7 +13,11 @@ use text::{
 
 /// The source of `file`.
 pub fn print_file(file: &File) -> String {
-    let mut printer = Printer::default();
+    let mut printer = Printer {
+        output: String::new(),
+        depth: 0,
+        isolation: file.isolation,
+    };
     for import in &file.imports {
         printer.line(&format!("import {import}"));
     }
@@ -24,10 +28,10 @@ pub fn print_file(file: &File) -> String {
     printer.output
 }
 
-#[derive(Default)]
 struct Printer {
     output: String,
     depth: usize,
+    isolation: Isolation,
 }
 
 impl Printer {
@@ -47,17 +51,26 @@ impl Printer {
         self.depth = self.depth.saturating_sub(1);
     }
 
+    /// What a type or an extension is marked with: where its members run.
+    fn isolated(&self) -> &'static str {
+        match self.isolation {
+            Isolation::Nonisolated => "",
+            Isolation::MainActor => "@MainActor ",
+        }
+    }
+
     fn declaration(&mut self, declaration: &Declaration) {
+        let isolated = self.isolated();
         match declaration {
             Declaration::Function(function) => self.function(function),
             Declaration::Namespace { name, members } => {
-                self.line(&format!("public enum {} {{", identifier(name)));
+                self.line(&format!("{isolated}public enum {} {{", identifier(name)));
                 self.members(members);
                 self.line("}");
             }
             Declaration::Extension { path, members } => {
                 let path: Vec<String> = path.iter().map(|part| identifier(part)).collect();
-                self.line(&format!("extension {} {{", path.join(".")));
+                self.line(&format!("{isolated}extension {} {{", path.join(".")));
                 self.members(members);
                 self.line("}");
             }
@@ -67,7 +80,7 @@ impl Printer {
                 members,
             } => {
                 self.line(&format!(
-                    "public struct {}{} {{",
+                    "{isolated}public struct {}{} {{",
                     identifier(name),
                     generics_text(generics)
                 ));
@@ -81,7 +94,7 @@ impl Printer {
                 members,
             } => {
                 self.line(&format!(
-                    "public enum {}{} {{",
+                    "{isolated}public enum {}{} {{",
                     identifier(name),
                     generics_text(generics)
                 ));
@@ -103,13 +116,13 @@ impl Printer {
                     type_text(ty)
                 ));
             }
+            // On the main actor, a static is its type's, which only the main actor reaches.
             Declaration::Static { name, ty, value } => {
-                self.binding(
-                    "nonisolated(unsafe) public static var",
-                    name,
-                    Some(ty),
-                    Some(value),
-                );
+                let introducer = match self.isolation {
+                    Isolation::Nonisolated => "nonisolated(unsafe) public static var",
+                    Isolation::MainActor => "public static var",
+                };
+                self.binding(introducer, name, Some(ty), Some(value));
             }
             Declaration::Computed { name, ty, get, set } => {
                 self.line(&format!(
@@ -154,11 +167,14 @@ impl Printer {
                 let conforms = if conforms.is_empty() {
                     String::new()
                 } else {
-                    let conforms: Vec<String> = conforms.iter().map(type_text).collect();
+                    let conforms: Vec<String> = conforms
+                        .iter()
+                        .map(|protocol| format!("{isolated}{}", type_text(protocol)))
+                        .collect();
                     format!(": {}", conforms.join(", "))
                 };
                 self.line(&format!(
-                    "public enum {}{}{conforms}{} {{",
+                    "{isolated}public enum {}{}{conforms}{} {{",
                     identifier(name),
                     generic_params_text(generics),
                     requirements_text(requirements)

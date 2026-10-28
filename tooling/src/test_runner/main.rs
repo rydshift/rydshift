@@ -4,6 +4,7 @@ mod arguments;
 mod binaries;
 mod check;
 mod compare;
+mod expected;
 #[path = "../fixture_modules.rs"]
 mod fixture_modules;
 mod fixtures;
@@ -22,6 +23,8 @@ mod suites;
 
 use std::collections::BTreeMap;
 use std::time::Instant;
+
+use rydshift_ir::plugin::conformance::StrategyRun;
 
 use arguments::{Arguments, Config, RunnerError, USAGE, parse_arguments};
 use fixtures::{Entries, check_requests, declared_modules, list_entries, prepare, select_modules};
@@ -50,6 +53,9 @@ fn run(config: Config) -> Result<bool, RunnerError> {
             }
             Run::Binaries => {
                 entries.insert(suite.package.to_string(), BTreeMap::new());
+            }
+            Run::Expected => {
+                entries.insert(suite.package.to_string(), expected::entries(&root, suite)?);
             }
         }
     }
@@ -83,6 +89,13 @@ fn run_back_end(tools: &Tools, config: &Config, entries: &Entries) -> Result<boo
             .collect()
     };
     for suite in SUITES {
+        // A suite of a platform's bindings is built only by a back end that reaches it.
+        if suite
+            .platform
+            .is_some_and(|platform| !tools.back_end.description.reaches.contains(&platform))
+        {
+            continue;
+        }
         let modules = landed(suite);
         // A suite of binaries alone runs whenever binaries do.
         let binaries_only = suite.run == Run::Binaries
@@ -161,6 +174,7 @@ fn run_published(
             modules: Vec::new(),
             binaries: Vec::new(),
             global: vec![failure],
+            run: StrategyRun::Run,
         },
     };
     report.name_for("published");

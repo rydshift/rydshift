@@ -12,7 +12,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::Resolver;
 use super::body::BodyResolver;
-use super::host::HostItem;
+use super::host::{AppleItem, HostItem, WebItem};
 use adts::resolve_adt;
 use declarations::{declare_impl_symbol, declare_symbol};
 use traits::{resolve_impl, resolve_trait};
@@ -283,7 +283,7 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
         )
         || matches!(
             resolver.host_item(def_id.to_def_id()),
-            Some(HostItem::Binding(binding))
+            Some(HostItem::Web(WebItem::Binding(binding)))
                 if matches!(binding.operation, WebOperation::Runtime(RuntimeOperation::SpawnWorker))
         )
     {
@@ -309,7 +309,12 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
     let params = body.params(false);
     // A host binding's body is the operation on the platform, over its parameters.
     let value = match resolver.host_item(def_id.to_def_id()) {
-        Some(HostItem::Binding(binding)) => body.host_body(def_id.to_def_id(), binding, &params),
+        Some(HostItem::Web(WebItem::Binding(binding))) => {
+            body.host_body(def_id.to_def_id(), binding, &params)
+        }
+        Some(HostItem::Apple(AppleItem::Binding(binding))) => {
+            body.apple_body(def_id.to_def_id(), binding, &params)
+        }
         _ => body.expr(root),
     };
     let body = Box::new(body.finish(&params, value));
