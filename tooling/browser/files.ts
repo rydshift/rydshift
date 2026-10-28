@@ -8,14 +8,12 @@ import type { IdlType } from "./idl.ts";
 import { renderEventTrait } from "./events.ts";
 import { dictionaryFields, type Model, ownedFields } from "./model.ts";
 import { fileName, typeName } from "../bindings/names.ts";
+import { includes, type Item, parts } from "../bindings/files.ts";
 import type { Plan } from "./plan.ts";
 import type { RustFunction } from "./signatures.ts";
 import { renderDictionary, renderEnumeration, renderException, renderExceptions, renderFeature, renderFree, renderHandle, renderImpl, renderUnion, WEB } from "./render.ts";
 import type { TypeMapper, Union } from "./types.ts";
 import { codeUnitOrder } from "../bindings/order.ts";
-
-/** What a file holds at most before the next item starts a new one, leaving room for rustfmt. */
-const FILE_LINES = 220;
 
 /** The functions an impl block holds at most, so that no one item outgrows a file. */
 const IMPL_FUNCTIONS = 10;
@@ -28,29 +26,6 @@ const HOST_NAMES = ["Absent", "Handle", "Interface", "JsError", "JsFunction", "J
 /** That a file is generated, in comments that start with `marker`. */
 function generated(marker: string): string {
 	return `${marker} Written by \`tooling/browser/\` from webref's WebIDL: \`pixi run generate:browser\` writes it\n${marker} again; never edit it.`;
-}
-
-/** A rendered item, with the names it defines. */
-type Item = { readonly text: string; readonly defines: readonly string[] };
-
-/** Each item's text, packed into files by line count. */
-function pack(items: readonly Item[]): Item[][] {
-	const files: Item[][] = [];
-	let current: Item[] = [];
-	let lines = 0;
-	for (const item of items) {
-		// rustfmt puts each parameter of a long signature on a line of its own.
-		const count = item.text.split("\n").reduce((lines, line) => lines + (line.length > 96 ? line.split(",").length + 1 : 1), 0);
-		if (current.length > 0 && lines + count > FILE_LINES) {
-			files.push(current);
-			current = [];
-			lines = 0;
-		}
-		current.push(item);
-		lines += count;
-	}
-	if (current.length > 0) files.push(current);
-	return files;
 }
 
 /** The `use` lines a module needs for what its code names of the crate and does not define. */
@@ -76,26 +51,13 @@ function imports(text: string, defined: ReadonlySet<string>, exported: ReadonlyS
 }
 
 /** Items packed into files under `directory`, each a part a module includes: their paths. */
-function parts(files: Map<string, string>, directory: string, title: string, items: readonly Item[]): string[] {
-	const paths: string[] = [];
-	for (const packed of pack(items)) {
-		let name = fileName(packed[0]?.defines[0] ?? `part_${paths.length}`);
-		while (paths.includes(`${directory}/${name}.rs`)) name += "_";
-		const path = `${directory}/${name}.rs`;
-		paths.push(path);
-		files.set(path, `// ${title}\n//\n${generated("//")}\n\n${packed.map((item) => item.text).join("")}`);
-	}
-	return paths;
-}
-
-/** The `include!` of each of `paths`, as written in a file in `from`. */
-function includes(from: string, paths: readonly string[]): string {
-	return paths.map((path) => `include!("${path.slice(from.length + 1)}");\n`).join("");
+function generatedParts(files: Map<string, string>, directory: string, title: string, items: readonly Item[]): string[] {
+	return parts(files, directory, `// ${title}\n//\n${generated("//")}\n\n`, items);
 }
 
 /** A module of its own made of the files its items are packed into, importing what they use. */
 function moduleFiles(files: Map<string, string>, directory: string, title: string, items: readonly Item[], exported: ReadonlySet<string>): void {
-	const packed = parts(files, directory, title, items);
+	const packed = generatedParts(files, directory, title, items);
 	const defined = new Set(items.flatMap((item) => item.defines));
 	const uses = imports(items.map((item) => item.text).join(""), defined, exported);
 	files.set(`${directory}/mod.rs`, `//! ${title}\n//!\n${generated("//!")}\n\n${uses}${includes(directory, packed)}`);
@@ -192,12 +154,12 @@ export function rustFiles(plan: Plan, model: Model): Map<string, string> {
 	const groups = new Map<string, string[]>();
 	for (const [spec, items] of [...bySpec.entries()].sort(([first], [second]) => codeUnitOrder(first, second))) {
 		const group = `specs_${fileName(spec).charAt(0)}`;
-		const paths = parts(files, `sys/${group}/${fileName(spec)}`, `What \`${spec}\` defines and adds to the platform's interfaces.`, items);
+		const paths = generatedParts(files, `sys/${group}/${fileName(spec)}`, `What \`${spec}\` defines and adds to the platform's interfaces.`, items);
 		groups.set(group, [...(groups.get(group) ?? []), ...paths]);
 	}
-	groups.set("unions", parts(files, "sys/unions", "The unions of the platform's types the bindings take and give.", unions));
-	groups.set("exceptions", parts(files, "sys/exceptions", "The exceptions the platform's operations throw.", exceptions));
-	groups.set("events", parts(files, "sys/events", "Listening to each event type, typed by the interface it is dispatched as.", events));
+	groups.set("unions", generatedParts(files, "sys/unions", "The unions of the platform's types the bindings take and give.", unions));
+	groups.set("exceptions", generatedParts(files, "sys/exceptions", "The exceptions the platform's operations throw.", exceptions));
+	groups.set("events", generatedParts(files, "sys/events", "Listening to each event type, typed by the interface it is dispatched as.", events));
 	for (const [group, paths] of groups) {
 		files.set(`sys/${group}.rs`, `// The files of \`sys\` under \`${group}/\`.\n//\n${generated("//")}\n\n${includes("sys", paths)}`);
 	}
