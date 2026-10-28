@@ -223,6 +223,24 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 Some(formatter.member("writeStr").call(vec![text]).tried())
             }
+            FmtFunction::Formatter(FormatterMethod::DebugCLikeEnumWriteStr) => {
+                let mut values = self.operands(arguments.iter(), out)?.into_iter();
+                let (Some(formatter), Some(names), Some(start)) =
+                    (values.next(), values.next(), values.next())
+                else {
+                    self.module.error(
+                        span,
+                        "rydshift: a derived `Debug` of a fieldless enum without its formatter, names and start",
+                    );
+                    return None;
+                };
+                Some(
+                    formatter
+                        .member("debugCLikeEnumWriteStr")
+                        .call(vec![names, start])
+                        .tried(),
+                )
+            }
             FmtFunction::Format => {
                 let arguments = self.one(arguments, span, out)?;
                 Some(

@@ -52,6 +52,7 @@ named_methods! {
         DebugList = "debug_list",
         DebugSet = "debug_set",
         DebugMap = "debug_map",
+        DebugCLikeEnumWriteStr = "debug_c_like_enum_write_str",
     }
 }
 

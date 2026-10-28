@@ -38,3 +38,4 @@ export {
 	indentLevel,
 	childIndent,
 } from "../fmt.ts";
+export { debugCLikeEnumWriteStr } from "../c-like-enum.ts";

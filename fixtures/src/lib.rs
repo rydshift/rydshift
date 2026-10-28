@@ -251,6 +251,7 @@ pub mod drop_glue_bounded;
 pub mod drop_labelled_blocks;
 pub mod drop_order_aggregates;
 pub mod drop_temporary_parts;
+pub mod fieldless_enum_debug;
 pub mod float_bits;
 pub mod float_parsing;
 pub mod float_precision_ties;
