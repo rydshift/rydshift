@@ -96,8 +96,9 @@ pub enum Type {
     Adt(SymbolId, Vec<Type>),
     /// A type of the standard library, with its type arguments.
     Std(StdType, Vec<Type>),
-    /// A type a platform provides.
-    Host(HostType),
+    /// A type a platform provides: boxed, since few types are one and what it says of the
+    /// platform's is larger than any other type.
+    Host(Box<HostType>),
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]

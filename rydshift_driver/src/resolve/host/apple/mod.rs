@@ -23,6 +23,7 @@ impl Resolver<'_> {
         if let SwiftHostType::Class {
             path,
             isolation: Isolation::MainActor,
+            ..
         } = &kind
             && self.is_send(def_id)
         {
@@ -36,7 +37,7 @@ impl Resolver<'_> {
             );
             return Type::Never;
         }
-        Type::Host(HostType::Swift(kind))
+        Type::Host(Box::new(HostType::Swift(kind)))
     }
 
     /// Whether the struct `def_id` is `Send`.

@@ -7,7 +7,8 @@ use rustc_span::Span;
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::swift::{
-    Access, Conversion, Isolation, Operand, SwiftCall, SwiftHostType, SwiftOperation, SwiftPath,
+    Access, Conversion, Detection, Isolation, Operand, SwiftCall, SwiftHostType, SwiftOperation,
+    SwiftPath,
 };
 use rydshift_ir::host::{HostCall, HostPlatform};
 use rydshift_ir::item::Param;
@@ -127,9 +128,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let mut operands = Vec::new();
         let mut handed = Vec::new();
         let mut on_main_thread = false;
+        let mut proofs = Vec::new();
         for input in inputs {
             match self.apple_type(*input) {
                 Some(SwiftHostType::Platform) => operands.push(Operand::Token),
+                Some(SwiftHostType::Available(proved)) => {
+                    proofs.push(proved);
+                    operands.push(Operand::Token);
+                }
                 Some(SwiftHostType::MainThread) => {
                     on_main_thread = true;
                     operands.push(Operand::Token);
@@ -182,7 +188,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | AppleOperation::Upcast
             | AppleOperation::Downcast
             | AppleOperation::Identity
-            | AppleOperation::Detect(_) => Vec::new(),
+            | AppleOperation::Detect(_)
+            | AppleOperation::DetectAvailable => Vec::new(),
         };
         if labels.len() != arguments.len() {
             return self.unfitting(span);
@@ -197,7 +204,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 receiver_class,
                 Some(
                     SwiftHostType::Class { .. }
-                        | SwiftHostType::Structure(_)
+                        | SwiftHostType::Structure { .. }
                         | SwiftHostType::Error
                 )
             ) {
@@ -251,7 +258,39 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             AppleOperation::Identical => SwiftOperation::Identical,
             AppleOperation::Identity => SwiftOperation::Identity,
             AppleOperation::Detect(detection) => SwiftOperation::Detect(detection),
+            AppleOperation::DetectAvailable => {
+                let proved =
+                    self.option_of(output)
+                        .and_then(|token| match self.apple_type(token) {
+                            Some(SwiftHostType::Available(proved)) => Some(proved),
+                            _ => None,
+                        });
+                let Some(proved) = proved else {
+                    resolver.error(
+                        span,
+                        "rydshift: a detection gives `Option` of the token it detects",
+                    );
+                    return None;
+                };
+                SwiftOperation::Detect(Detection::Available(proved))
+            }
         };
+        // What is newer than the oldest versions the runtime supports is reached only with a
+        // proof that the platform the program runs on has it.
+        if binding.availability.needs_proof()
+            && !proofs
+                .iter()
+                .any(|proved| proved.covers(binding.availability))
+        {
+            resolver.error(
+                span,
+                format!(
+                    "rydshift: `{}` is newer than the oldest version the runtime supports, and takes a token of where it is",
+                    resolver.tcx.def_path_str(def_id)
+                ),
+            );
+            return None;
+        }
         // What Swift gives is copied into Rust's representation, and borrows nothing.
         if output.is_ref() {
             resolver.error(
@@ -313,6 +352,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             operands,
             output,
             isolation,
+            availability: binding.availability,
         })
     }
 
@@ -345,10 +385,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     .instantiate_identity()
                     .skip_normalization(),
             ) {
-                Some(SwiftHostType::Class { path, isolation }) => Some((path, isolation)),
-                Some(SwiftHostType::Structure(path)) => Some((path, Isolation::Nonisolated)),
+                Some(SwiftHostType::Class {
+                    path, isolation, ..
+                }) => Some((path, isolation)),
+                Some(SwiftHostType::Structure { path, .. }) => Some((path, Isolation::Nonisolated)),
                 Some(
-                    SwiftHostType::Error | SwiftHostType::Platform | SwiftHostType::MainThread,
+                    SwiftHostType::Error
+                    | SwiftHostType::Platform
+                    | SwiftHostType::MainThread
+                    | SwiftHostType::Available(_),
                 )
                 | None => None,
             }

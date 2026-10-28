@@ -33,6 +33,24 @@ pub struct Webby {
     pub absent: Absent,
 }
 
+#[cfg_attr(rydshift, rydshift_tool::apple(token))]
+//~^ ERROR rydshift: a token says what it proves: `available = ".."`
+pub struct Unproved {
+    pub absent: Absent,
+}
+
+#[cfg_attr(rydshift, rydshift_tool::apple(token, available = "visionOS 26.0"))]
+//~^ ERROR rydshift: `visionOS 26.0` is not where something is
+pub struct Elsewhere {
+    pub absent: Absent,
+}
+
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSDateComponents", available = "macOS 26.0"))]
+//~^ ERROR rydshift: a type is bound only where the oldest version the runtime supports has it
+pub struct Newer {
+    pub absent: Absent,
+}
+
 #[cfg_attr(rydshift, rydshift_tool::apple(cases = "Foundation.ComparisonResult"))]
 pub enum Order {
     #[cfg_attr(rydshift, rydshift_tool::apple(case = "ordered-same"))]

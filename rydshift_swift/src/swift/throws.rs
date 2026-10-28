@@ -32,6 +32,9 @@ fn statement_throws(statement: &Statement) -> bool {
         Statement::ForIn { sequence, body, .. } => expression_throws(sequence) || may_throw(body),
         Statement::WhileLet { value, body, .. } => expression_throws(value) || may_throw(body),
         Statement::IfCase { value, then, .. } => expression_throws(value) || may_throw(then),
+        Statement::IfAvailable {
+            then, otherwise, ..
+        } => may_throw(then) || may_throw(otherwise),
         // What the `catch` runs throws out of the `do`; what the body throws is caught.
         Statement::Do { body, catch, .. } => match catch {
             Some(catch) => may_throw(&catch.body),

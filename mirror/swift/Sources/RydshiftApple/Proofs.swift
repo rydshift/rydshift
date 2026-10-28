@@ -20,3 +20,9 @@ public struct MainThread {
         Thread.isMainThread ? MainThread() : nil
     }
 }
+
+/// A token of `rydshift::apple`: the proof that the platform the program runs on has what the
+/// token's Rust type says. Which availability it proves is the Rust type's; the value is the same.
+public struct Available {
+    public init() {}
+}

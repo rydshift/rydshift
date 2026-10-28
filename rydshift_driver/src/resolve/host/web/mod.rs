@@ -22,7 +22,7 @@ impl<'tcx> Resolver<'tcx> {
         args: GenericArgsRef<'tcx>,
         span: Span,
     ) -> Type {
-        Type::Host(HostType::Web(match kind {
+        Type::Host(Box::new(HostType::Web(match kind {
             HostTypeKind::Interface(name) => WebType::Interface(name),
             HostTypeKind::Value => WebType::Value,
             HostTypeKind::Function => WebType::Function,
@@ -46,6 +46,6 @@ impl<'tcx> Resolver<'tcx> {
                     .map(|argument| self.resolve_type(argument, span))
                     .collect(),
             },
-        }))
+        })))
     }
 }

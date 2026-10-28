@@ -13,6 +13,9 @@ use super::toolchain::{runtime, swiftc};
 use super::{build_directory, description};
 use crate::paths::{EXTENSION, ROOT};
 
+/// The oldest version of macOS the runtime supports.
+const MACOS_BASELINE: &str = "15.0";
+
 /// The program that runs one entry of the output by name.
 pub(super) const ENTRIES: &str = "entries";
 
@@ -180,6 +183,7 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
         return super::platform::check(arguments, platform);
     }
     let root = arguments.root()?;
+    let deployment = super::platform::deployment(&arguments.options, MACOS_BASELINE);
     let runtime = runtime(root)?;
     let out = required(arguments.out.as_deref(), "--out")?;
     let krate = required(arguments.krate.as_deref(), "--crate")?;
@@ -207,7 +211,7 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
     // A module whose Swift does not compile is left out and the rest compiled again, so its
     // errors are its own and the others still run.
     while !library.is_empty() {
-        let mut command = swiftc(&runtime);
+        let mut command = swiftc(&runtime, deployment);
         command
             .args([
                 "-parse-as-library",
@@ -254,7 +258,7 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
         let source = build.join(format!("{ENTRIES}.{EXTENSION}"));
         std::fs::write(&source, entries_source(krate, &cases))
             .map_err(|error| format!("cannot write {}: {error}", source.display()))?;
-        let mut command = swiftc(&runtime);
+        let mut command = swiftc(&runtime, deployment);
         command
             .args(["-parse-as-library", "-module-name", "conformance_entries"])
             .arg("-I")
@@ -277,7 +281,7 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
             std::fs::create_dir_all(parent)
                 .map_err(|error| format!("cannot make {}: {error}", parent.display()))?;
         }
-        let mut command = swiftc(&runtime);
+        let mut command = swiftc(&runtime, deployment);
         command
             .args(["-parse-as-library", "-module-name", binary])
             .arg("-I")

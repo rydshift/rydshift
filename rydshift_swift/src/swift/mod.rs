@@ -242,6 +242,13 @@ pub enum Statement {
         value: Expression,
         then: Vec<Statement>,
     },
+    /// `if #available(platform version, *) { then } else { otherwise }`.
+    IfAvailable {
+        platform: &'static str,
+        version: String,
+        then: Vec<Statement>,
+        otherwise: Vec<Statement>,
+    },
     /// `do { .. }`, labelled where a `break` leaves it, with what a throw in it runs.
     Do {
         label: Option<String>,
@@ -266,6 +273,7 @@ impl Statement {
             | Statement::Break(_)
             | Statement::Continue(_)
             | Statement::IfCase { .. }
+            | Statement::IfAvailable { .. }
             | Statement::Do { .. } => false,
         }
     }

@@ -1,0 +1,21 @@
+//! What came in a version of the platform, reached with the token that proves the platform the
+//! program runs on has it.
+
+use rydshift::apple::host::Platform;
+
+use crate::foundation::{NsDateComponents, Since26};
+
+pub fn main() {
+    let Some(platform) = Platform::detect() else {
+        return;
+    };
+    let components = NsDateComponents::new(platform);
+    match Since26::detect(platform) {
+        Some(since) => {
+            println!("{}", components.is_repeated_day(since));
+            components.set_is_repeated_day(since, true);
+            println!("{}", components.is_repeated_day(since));
+        }
+        None => println!("older than 26.0"),
+    }
+}

@@ -76,6 +76,21 @@ Natively, what reaches the platform through no value of it takes a proof that no
 has: `Platform`, which `Platform::detect()` gives in every translation, or `MainThread`. Its
 body calls the proof's `never`, which returns nothing, since no proof exists.
 
+### Availability
+
+The runtime supports macOS 15 and iOS and Mac Catalyst 18 onwards, its baseline. What came
+later is reached with a token: a struct with `token, available = "macOS 26.0, iOS 26.0,
+macCatalyst 26.0"`, whose `detect_available` gives `Some` where the platform the program runs on
+has it (`#available`), and a binding with `available = ..` newer than the baseline takes a token
+whose availability covers it. A platform the text does not name never has it. A type's
+`available` says only where it is: one newer than the baseline cannot be named in code that runs
+on the baseline, so it is an error.
+
+The Swift back end's `deployment` decision is the oldest version of the build's platform the
+program runs on, by default the baseline. A call newer than it runs inside `if #available`, which
+the token proves holds, and a detection it covers is `Some` without asking; a binding that the
+build's platform never has is an error where it is called.
+
 ## Isolation in generated code
 
 AppKit, UIKit and SwiftUI run on the main thread, and Swift 6 holds code to that. The Swift

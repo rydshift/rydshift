@@ -1,6 +1,7 @@
 //! The decisions of how Swift is written, which the back end declares and the driver reads from
 //! `[translation]`, and what the back end reads them into once for a crate.
 
+use rydshift_ir::host::swift::{ApplePlatform, Version};
 use rydshift_ir::strategies;
 use rydshift_ir::translation::{Declared, Scope, Strategy};
 
@@ -8,6 +9,8 @@ use rydshift_ir::translation::{Declared, Scope, Strategy};
 const ISOLATION: &str = "isolation";
 /// The key `platform` is set by.
 const PLATFORM: &str = "platform";
+/// The key `deployment` is set by.
+const DEPLOYMENT: &str = "deployment";
 
 strategies! {
     /// Where the generated code runs: on any thread, or on the main actor, as code that calls
@@ -21,43 +24,13 @@ strategies! {
     }
 }
 
-strategies! {
-    /// Which of Apple's platforms the program is built for, which says which frameworks it has.
-    #[derive(Default)]
-    pub Platform {
-        #[default]
-        Macos => "macos";
-        Ios => "ios";
-        Catalyst => "maccatalyst";
-    }
-}
-
-impl Platform {
-    /// What a diagnostic calls the platform.
-    pub(crate) const fn described(self) -> &'static str {
-        match self {
-            Platform::Macos => "macOS",
-            Platform::Ios => "iOS",
-            Platform::Catalyst => "Mac Catalyst",
-        }
-    }
-
-    /// Whether the platform has the framework `module`: AppKit is the Mac's own, and UIKit is
-    /// iOS's, which Mac Catalyst runs on the Mac.
-    pub(crate) fn has(self, module: &str) -> bool {
-        match (self, module) {
-            (Platform::Ios | Platform::Catalyst, "AppKit") | (Platform::Macos, "UIKit") => false,
-            (Platform::Macos | Platform::Ios | Platform::Catalyst, _) => true,
-        }
-    }
-}
-
 /// What the back end declares.
 pub(crate) fn declared() -> Vec<Declared> {
     let program = Scope::Program { interface: false };
     vec![
         Declared::strategies(ISOLATION, program, Some(Isolation::Nonisolated)),
-        Declared::strategies(PLATFORM, program, Some(Platform::Macos)),
+        Declared::strategies(PLATFORM, program, Some(ApplePlatform::Macos)),
+        Declared::text(DEPLOYMENT, "a version of the build's platform", program),
     ]
 }
 
@@ -78,14 +51,36 @@ fn strategy<S: Strategy + Default>(program: &rydshift_ir::Program, key: &str) ->
 #[derive(Clone, Copy)]
 pub(crate) struct SwiftProgram {
     pub(crate) isolation: Isolation,
-    pub(crate) platform: Platform,
+    /// Which of Apple's platforms the program is built for, which says which frameworks it has.
+    pub(crate) platform: ApplePlatform,
+    /// The oldest version of the platform the program runs on, which has whatever was there by
+    /// then.
+    pub(crate) deployment: Version,
 }
 
 impl SwiftProgram {
     pub(crate) fn of(program: &rydshift_ir::Program) -> Result<SwiftProgram, String> {
+        let platform: ApplePlatform = strategy(program, PLATFORM)?;
+        let deployment = match program.chosen.get(DEPLOYMENT) {
+            None => platform.baseline(),
+            Some(text) => Version::parse(text).ok_or_else(|| {
+                format!(
+                    "rydshift: `{text}` is not a version of {}: `26.0`",
+                    platform.described()
+                )
+            })?,
+        };
+        if deployment < platform.baseline() {
+            return Err(format!(
+                "rydshift: the deployment `{deployment}` is older than {} {}, the oldest version the runtime supports",
+                platform.described(),
+                platform.baseline()
+            ));
+        }
         Ok(SwiftProgram {
             isolation: strategy(program, ISOLATION)?,
-            platform: strategy(program, PLATFORM)?,
+            platform,
+            deployment,
         })
     }
 }

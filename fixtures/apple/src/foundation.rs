@@ -551,3 +551,57 @@ impl UndoManager {
         match self.absent {}
     }
 }
+
+/// The proof that the platform the program runs on has what came in its 26.0.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(token, available = "macOS 26.0, iOS 26.0, macCatalyst 26.0")
+)]
+#[derive(Clone, Copy)]
+pub struct Since26 {
+    absent: Absent,
+}
+
+impl Since26 {
+    #[cfg_attr(rydshift, rydshift_tool::apple(detect_available))]
+    pub fn detect(platform: Platform) -> Option<Since26> {
+        let _ = platform;
+        None
+    }
+}
+
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSDateComponents"))]
+pub struct NsDateComponents {
+    absent: Absent,
+}
+
+impl NsDateComponents {
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsDateComponents {
+        platform.never()
+    }
+
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "isRepeatedDay",
+            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn is_repeated_day(&self, since: Since26) -> bool {
+        match since.absent {}
+    }
+
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "isRepeatedDay",
+            set,
+            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_is_repeated_day(&self, since: Since26, repeated: bool) {
+        let _ = (since, repeated);
+        match self.absent {}
+    }
+}

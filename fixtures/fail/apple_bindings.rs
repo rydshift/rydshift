@@ -164,3 +164,30 @@ impl Error {
         match self.absent {}
     }
 }
+
+#[cfg_attr(rydshift, rydshift_tool::apple(token, available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"))]
+pub struct Since26 {
+    pub absent: Absent,
+}
+
+impl Since26 {
+    #[cfg_attr(rydshift, rydshift_tool::apple(detect_available))]
+    pub fn detect() -> bool {
+    //~^ ERROR rydshift: a detection gives `Option` of the token it detects
+        false
+    }
+}
+
+impl Text {
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRepeatedDay", available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"))]
+    pub fn repeated(&self) -> bool {
+    //~^ ERROR rydshift: `Text::repeated` is newer than the oldest version the runtime supports, and takes a token of where it is
+        match self.absent {}
+    }
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRepeatedDay", available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"))]
+    pub fn proved(&self, since: Since26) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+}

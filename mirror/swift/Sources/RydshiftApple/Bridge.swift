@@ -100,6 +100,12 @@ public enum Bridge {
         return rust[index]
     }
 
+    /// Where a token's proof does not hold, which no program reaches: a token is made only where
+    /// the platform has what it proves.
+    public static func unavailable() -> Never {
+        fatalError("an availability token was made where what it proves is not")
+    }
+
     /// What a call that throws gives, as `Result<T, Error>` of what `convert` makes of it.
     public static func result<T, U>(
         _ call: () throws -> T, _ convert: (T) throws(Panic) -> U

@@ -11,8 +11,33 @@ use super::SUPPORT;
 use super::check::{Owner, attribute, compiled, owner, swift_files};
 use super::toolchain::printed;
 
+/// The oldest version of iOS, and of Mac Catalyst, the runtime supports.
+const IOS_BASELINE: &str = "18.0";
+
 /// The option a strategy runs the check with to name its platform.
 pub(super) const PLATFORM: &str = "platform=";
+
+/// The option a strategy runs the check with to name the oldest version its build runs on.
+pub(super) const DEPLOYMENT: &str = "deployment=";
+
+/// The architecture of this machine, as a target triple names it.
+pub(super) fn architecture() -> &'static str {
+    match std::env::consts::ARCH {
+        "aarch64" => "arm64",
+        other => other,
+    }
+}
+
+/// The oldest version the build `options` name runs on, or `baseline` where they name none.
+pub(super) fn deployment<'options>(
+    options: &'options [String],
+    baseline: &'options str,
+) -> &'options str {
+    options
+        .iter()
+        .find_map(|option| option.strip_prefix(DEPLOYMENT))
+        .unwrap_or(baseline)
+}
 
 /// A platform whose builds are only checked.
 #[derive(Clone, Copy)]
@@ -46,16 +71,13 @@ impl Checked {
         }
     }
 
-    /// The target triple, of this machine's architecture, at the oldest version the runtime
-    /// supports.
-    fn triple(self) -> String {
-        let arch = match std::env::consts::ARCH {
-            "aarch64" => "arm64",
-            other => other,
-        };
+    /// The target triple, of this machine's architecture, at the oldest version the build runs
+    /// on.
+    fn triple(self, deployment: &str) -> String {
+        let arch = architecture();
         match self {
-            Checked::Simulator => format!("{arch}-apple-ios18.0-simulator"),
-            Checked::Catalyst => format!("{arch}-apple-ios18.0-macabi"),
+            Checked::Simulator => format!("{arch}-apple-ios{deployment}-simulator"),
+            Checked::Catalyst => format!("{arch}-apple-ios{deployment}-macabi"),
         }
     }
 
@@ -86,12 +108,12 @@ fn sdk(platform: Checked) -> Result<PathBuf, String> {
 }
 
 /// `swiftc` for `platform`, against the modules in `modules`.
-fn swiftc(platform: Checked, sdk: &Path, modules: &Path) -> Command {
+fn swiftc(platform: Checked, deployment: &str, sdk: &Path, modules: &Path) -> Command {
     let mut command = Command::new("swiftc");
     command
         .args(["-swift-version", "6", "-parse-as-library"])
         .args(["-Xfrontend", "-debug-diagnostic-names"])
-        .args(["-target", &platform.triple()])
+        .args(["-target", &platform.triple(deployment)])
         .arg("-sdk")
         .arg(sdk)
         .arg("-I")
@@ -135,7 +157,7 @@ fn runtime_modules(
         .map_err(|error| format!("cannot make {}: {error}", modules.display()))?;
     for module in ["RydshiftMirror", "RydshiftApple"] {
         let sources = every_swift_file(&root.join("mirror/swift/Sources").join(module))?;
-        let mut command = swiftc(platform, sdk, modules);
+        let mut command = swiftc(platform, IOS_BASELINE, sdk, modules);
         command
             .args(["-emit-module", "-module-name", module])
             .arg("-emit-module-path")
@@ -158,6 +180,7 @@ pub(super) fn check(arguments: &Arguments, platform: Checked) -> Result<CheckRep
     let out = required(arguments.out.as_deref(), "--out")?;
     let krate = required(arguments.krate.as_deref(), "--crate")?;
     let sdk = sdk(platform)?;
+    let deployment = deployment(&arguments.options, IOS_BASELINE);
     let modules = root
         .join(SUPPORT)
         .join(format!("runtime-{}", platform.name()));
@@ -174,7 +197,7 @@ pub(super) fn check(arguments: &Arguments, platform: Checked) -> Result<CheckRep
         })
         .collect();
     while !library.is_empty() {
-        let mut command = swiftc(platform, &sdk, &modules);
+        let mut command = swiftc(platform, deployment, &sdk, &modules);
         command
             .args(["-typecheck", "-module-name", krate])
             .args(&library);

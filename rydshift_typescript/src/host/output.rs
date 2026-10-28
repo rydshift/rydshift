@@ -53,12 +53,15 @@ impl<'a> TsCodegen<'_, 'a> {
                     }
                     (PromiseGiven::WhereShipped, other) => other,
                 };
-                let settled_type = match future_type {
-                    Type::Host(HostType::Web(WebType::Runtime {
+                let settled_type = if let Type::Host(host) = future_type
+                    && let HostType::Web(WebType::Runtime {
                         class: WebClass::Promise,
                         arguments,
-                    })) => arguments.first().cloned().unwrap_or(Type::Unit),
-                    _ => return self.rejected(span, "rydshift: a promise binding gives no future"),
+                    }) = &**host
+                {
+                    arguments.first().cloned().unwrap_or(Type::Unit)
+                } else {
+                    return self.rejected(span, "rydshift: a promise binding gives no future");
                 };
                 // A promise that may reject settles to a `Result`; one that may not panics where
                 // it rejects.

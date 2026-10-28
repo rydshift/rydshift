@@ -2,7 +2,171 @@
 //! code calls as Swift calls them. Names are Swift's: a type by its module and the names in it
 //! (`Foundation.NSString`), a member by its base name, its labels apart.
 
+use crate::strategies;
 use crate::symbol::SymbolId;
+
+strategies! {
+    /// One of Apple's platforms, which a build is for.
+    #[derive(Default)]
+    pub ApplePlatform {
+        #[default]
+        Macos => "macos";
+        Ios => "ios";
+        Catalyst => "maccatalyst";
+    }
+}
+
+impl ApplePlatform {
+    /// What a diagnostic calls the platform.
+    pub const fn described(self) -> &'static str {
+        match self {
+            Self::Macos => "macOS",
+            Self::Ios => "iOS",
+            Self::Catalyst => "Mac Catalyst",
+        }
+    }
+
+    /// What Swift's `#available` and an attribute name the platform by.
+    pub const fn swift_name(self) -> &'static str {
+        match self {
+            Self::Macos => "macOS",
+            Self::Ios => "iOS",
+            Self::Catalyst => "macCatalyst",
+        }
+    }
+
+    /// The oldest version of it the runtime supports, which a build is for unless it says.
+    pub const fn baseline(self) -> Version {
+        match self {
+            Self::Macos => Version {
+                major: 15,
+                minor: 0,
+            },
+            Self::Ios | Self::Catalyst => Version {
+                major: 18,
+                minor: 0,
+            },
+        }
+    }
+
+    /// Whether the platform has the framework `module`: AppKit is the Mac's own, and UIKit is
+    /// iOS's, which Mac Catalyst runs on the Mac.
+    pub fn has(self, module: &str) -> bool {
+        match (self, module) {
+            (Self::Ios | Self::Catalyst, "AppKit") | (Self::Macos, "UIKit") => false,
+            (Self::Macos | Self::Ios | Self::Catalyst, _) => true,
+        }
+    }
+}
+
+/// A version of one of Apple's platforms: `26.0`.
+#[derive(
+    serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug,
+)]
+pub struct Version {
+    pub major: u32,
+    pub minor: u32,
+}
+
+impl Version {
+    /// `26` or `26.0`.
+    pub fn parse(text: &str) -> Option<Version> {
+        let (major, minor) = text.split_once('.').unwrap_or((text, "0"));
+        Some(Version {
+            major: major.parse().ok()?,
+            minor: minor.parse().ok()?,
+        })
+    }
+}
+
+impl std::fmt::Display for Version {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(formatter, "{}.{}", self.major, self.minor)
+    }
+}
+
+/// Since when one platform has something.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Since {
+    /// Since before the oldest version the runtime supports.
+    Always,
+    Version(Version),
+    /// The platform does not have it.
+    Never,
+}
+
+/// Since when each of Apple's platforms has something: a type, a member, or what a token proves.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct Availability {
+    pub macos: Since,
+    pub ios: Since,
+    pub catalyst: Since,
+}
+
+impl Availability {
+    /// What every platform has always had.
+    pub const ALWAYS: Availability = Availability {
+        macos: Since::Always,
+        ios: Since::Always,
+        catalyst: Since::Always,
+    };
+
+    pub const fn on(self, platform: ApplePlatform) -> Since {
+        match platform {
+            ApplePlatform::Macos => self.macos,
+            ApplePlatform::Ios => self.ios,
+            ApplePlatform::Catalyst => self.catalyst,
+        }
+    }
+
+    /// `macOS 26.0, iOS 26.0`, as an attribute writes it: each platform named has it since its
+    /// version, and each not named does not have it.
+    pub fn parse(text: &str) -> Option<Availability> {
+        let mut availability = Availability {
+            macos: Since::Never,
+            ios: Since::Never,
+            catalyst: Since::Never,
+        };
+        for part in text.split(',') {
+            let (name, version) = part.trim().split_once(' ')?;
+            let platform = ApplePlatform::ALL
+                .iter()
+                .copied()
+                .find(|platform| platform.swift_name() == name)?;
+            let since = Since::Version(Version::parse(version.trim())?);
+            let slot = match platform {
+                ApplePlatform::Macos => &mut availability.macos,
+                ApplePlatform::Ios => &mut availability.ios,
+                ApplePlatform::Catalyst => &mut availability.catalyst,
+            };
+            if *slot != Since::Never {
+                return None;
+            }
+            *slot = since;
+        }
+        Some(availability)
+    }
+
+    /// Whether what this proves is there wherever what `other` needs is, and since then.
+    pub fn covers(self, other: Availability) -> bool {
+        ApplePlatform::ALL
+            .iter()
+            .all(|platform| match (self.on(*platform), other.on(*platform)) {
+                (_, Since::Always | Since::Never) => true,
+                (_, Since::Version(needed)) if needed <= platform.baseline() => true,
+                (Since::Version(proved), Since::Version(needed)) => proved >= needed,
+                (Since::Always | Since::Never, Since::Version(_)) => false,
+            })
+    }
+
+    /// Whether something with this availability is newer, on some platform, than the oldest
+    /// version the runtime supports, so that only a proof of it reaches it.
+    pub fn needs_proof(self) -> bool {
+        ApplePlatform::ALL.iter().any(|platform| {
+            matches!(self.on(*platform), Since::Version(version) if version > platform.baseline())
+        })
+    }
+}
 
 /// A type of a framework, by its module and its name in it: `Foundation.NSString`.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
@@ -59,9 +223,13 @@ pub enum SwiftHostType {
     Class {
         path: SwiftPath,
         isolation: Isolation,
+        availability: Availability,
     },
     /// A structure or an enum of a framework: a value is a copy.
-    Structure(SwiftPath),
+    Structure {
+        path: SwiftPath,
+        availability: Availability,
+    },
     /// What a binding that throws throws: `any Swift.Error`.
     Error,
     /// The runtime's proof that the program runs on one of Apple's platforms, which a binding
@@ -69,6 +237,8 @@ pub enum SwiftHostType {
     Platform,
     /// The runtime's proof that the code holding it runs on the main thread.
     MainThread,
+    /// The runtime's proof that what has this availability is there where the program runs.
+    Available(Availability),
 }
 
 impl SwiftHostType {
@@ -76,8 +246,8 @@ impl SwiftHostType {
     /// none for one the runtime declares.
     pub fn framework(&self) -> Option<&str> {
         match self {
-            Self::Class { path, .. } | Self::Structure(path) => Some(&path.module),
-            Self::Error | Self::Platform | Self::MainThread => None,
+            Self::Class { path, .. } | Self::Structure { path, .. } => Some(&path.module),
+            Self::Error | Self::Platform | Self::MainThread | Self::Available(_) => None,
         }
     }
 }
@@ -91,6 +261,8 @@ pub struct SwiftCall {
     pub operands: Vec<Operand>,
     pub output: Conversion,
     pub isolation: Isolation,
+    /// Since when each platform has the operation.
+    pub availability: Availability,
 }
 
 /// What a parameter of a binding is to its operation.
@@ -156,6 +328,8 @@ pub enum Detection {
     Platform,
     /// That the code runs on the main thread: `Thread.isMainThread`.
     MainThread,
+    /// That the platform the program runs on has what has this availability: `#available`.
+    Available(Availability),
 }
 
 /// How a value crosses between its Rust representation and Swift's. As an operand it is
@@ -217,4 +391,44 @@ pub struct RecordMember {
     pub field: usize,
     pub name: String,
     pub conversion: Conversion,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Availability, Since, Version};
+
+    #[test]
+    fn an_availability_is_read_as_an_attribute_writes_it() {
+        let read = Availability::parse("macOS 26.0, iOS 26.1");
+        assert_eq!(
+            read,
+            Some(Availability {
+                macos: Since::Version(Version {
+                    major: 26,
+                    minor: 0
+                }),
+                ios: Since::Version(Version {
+                    major: 26,
+                    minor: 1
+                }),
+                catalyst: Since::Never,
+            })
+        );
+        assert_eq!(Availability::parse("macOS 26, macOS 27"), None);
+        assert_eq!(Availability::parse("visionOS 2.0"), None);
+        assert_eq!(Availability::parse("macOS twenty"), None);
+    }
+
+    #[test]
+    fn a_proof_covers_what_it_proves_and_older() {
+        let proof = Availability::parse("macOS 26.0, iOS 26.0").unwrap_or(Availability::ALWAYS);
+        let older = Availability::parse("macOS 25.0").unwrap_or(Availability::ALWAYS);
+        let newer = Availability::parse("macOS 27.0").unwrap_or(Availability::ALWAYS);
+        let catalyst = Availability::parse("macCatalyst 26.0").unwrap_or(Availability::ALWAYS);
+        assert!(proof.covers(older));
+        assert!(!proof.covers(newer));
+        assert!(!proof.covers(catalyst));
+        assert!(proof.covers(Availability::ALWAYS));
+        assert!(!Availability::ALWAYS.covers(older));
+    }
 }

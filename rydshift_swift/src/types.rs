@@ -445,11 +445,13 @@ impl SwiftCodegen<'_> {
             Type::Std(std_type, _) => {
                 return self.unsupported(span, &format!("the standard library's `{std_type:?}`"));
             }
-            Type::Host(HostType::Swift(host)) => self.swift_host_type(host, span)?,
-            Type::Host(host @ HostType::Web(_)) => {
-                self.unreached(span, host.platform());
-                return None;
-            }
+            Type::Host(host) => match &**host {
+                HostType::Swift(host) => self.swift_host_type(host, span)?,
+                HostType::Web(_) => {
+                    self.unreached(span, host.platform());
+                    return None;
+                }
+            },
         })
     }
 

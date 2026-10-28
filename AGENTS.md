@@ -67,7 +67,8 @@ code in the parity suite and the vanilla playground.
       the platform's (`conversion.rs`) and makes a binding's body and calls the operation
       (`call.rs`). An Apple binding is named as Swift names it, its labels apart; one of the main
       actor takes `MainThread` unless it is on a value of a class of the main actor, which is not
-      `Send`, so only the main thread holds one. Classification skips a platform type's fields
+      `Send`, so only the main thread holds one, and one newer than the runtime's baseline takes a
+      token whose availability covers it. Classification skips a platform type's fields
       and a binding's body: neither is translated.
 - `rydshift_ir/`: the Rydshift IR, the contract a back end implements, and island selection.
   Stable Rust: it knows neither rustc nor any output language, and depends on `serde` and on
@@ -176,11 +177,15 @@ code in the parity suite and the vanilla playground.
   not have is an error where it is named; a call is Swift's own, each operand held in Rust's order
   before it is converted, and each value crosses through `RydshiftApple`'s `Bridge`
   (`host/conversion.rs`). An impl of a type of the platform's is a namespace of its own
-  (`impl_<index>`), which nothing the framework declares can collide with. It declares two
+  (`impl_<index>`), which nothing the framework declares can collide with. It declares three
   decisions of the program's (`decisions.rs`): `platform`, `macos` (the default), `ios` or
-  `maccatalyst`, and `isolation`, `nonisolated` (the default) or `main-actor`, under which every
+  `maccatalyst`; `isolation`, `nonisolated` (the default) or `main-actor`, under which every
   type, extension and static it writes is the main actor's and every conformance of a witness is
-  isolated to it, which a binding of the main actor needs. How it reaches Apple's frameworks, and
+  isolated to it, which a binding of the main actor needs; and `deployment`, the oldest version
+  of the platform the program runs on, by default the runtime's baseline (`ApplePlatform::baseline`,
+  macOS 15 and iOS 18): a call newer than it runs inside `if #available`, which its token proves,
+  and a detection it covers is `Some` without asking (`host/call.rs`). A binding the build's
+  platform never has is an error where it is called. How it reaches Apple's frameworks, and
   how an app is tested on each platform, is `docs/apple.md`.
   `conformance/` answers the conformance runner: it refuses a Swift older than 6.4, which
   `.swift-version` pins for swiftly, builds the runtime with SwiftPM and finds it where SwiftPM
@@ -192,7 +197,7 @@ code in the parity suite and the vanilla playground.
   them.
 - `mirror/swift/`: `RydshiftMirror`, the runtime generated Swift imports, and `RydshiftApple`,
   what a translation that calls Apple's frameworks stands on: the proofs (`Platform`,
-  `MainThread`) and the bridges each conversion of a binding crosses through. A SwiftPM package
+  `MainThread`, and `Available`, an availability token's) and the bridges each conversion of a binding crosses through. A SwiftPM package
   tested with Swift Testing (`pixi run test:mirror-swift`), one directory per `std` family as
   `mirror/typescript` has them. Its text is UTF-8 bytes (`Str`); `String`, `Vec` and `Box` are
   final classes (`RustString`, `Vec`, `Box`) that hold what they own alone, so a move shares the

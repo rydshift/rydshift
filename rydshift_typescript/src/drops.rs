@@ -442,16 +442,18 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Projection { .. } => "associated type".to_string(),
             Type::Function { .. } => "fn".to_string(),
             Type::TraitObject(_) => "dyn Trait".to_string(),
-            Type::Host(HostType::Web(WebType::Interface(name))) => name.clone(),
-            Type::Host(HostType::Web(WebType::Value)) => "value".to_string(),
-            Type::Host(HostType::Web(WebType::Function)) => "function".to_string(),
-            Type::Host(HostType::Web(WebType::Runtime { class, .. })) => match class {
-                WebClass::Promise => "promise",
-                WebClass::Worker => "worker",
-                WebClass::WorkerScope => "worker_scope",
-            }
-            .to_string(),
-            Type::Host(HostType::Swift(_)) => "Apple's type".to_string(),
+            Type::Host(host) => match &**host {
+                HostType::Web(WebType::Interface(name)) => name.clone(),
+                HostType::Web(WebType::Value) => "value".to_string(),
+                HostType::Web(WebType::Function) => "function".to_string(),
+                HostType::Web(WebType::Runtime { class, .. }) => match class {
+                    WebClass::Promise => "promise",
+                    WebClass::Worker => "worker",
+                    WebClass::WorkerScope => "worker_scope",
+                }
+                .to_string(),
+                HostType::Swift(_) => "Apple's type".to_string(),
+            },
         }
     }
 

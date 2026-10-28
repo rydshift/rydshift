@@ -3,7 +3,8 @@
 
 use rydshift_ir::expression::Expression;
 use rydshift_ir::host::swift::{
-    Access, Conversion, Detection, Isolation, Operand, SwiftCall, SwiftOperation,
+    Access, Availability, Conversion, Detection, Isolation, Operand, Since, SwiftCall,
+    SwiftOperation,
 };
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -33,6 +34,17 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         }
         self.module.uses_platform();
+        let platform = self.module.context.program.platform;
+        if call.availability.on(platform) == Since::Never {
+            self.module.error(
+                span,
+                format!(
+                    "rydshift: this binding is not on {}, which the build is for",
+                    platform.described()
+                ),
+            );
+            return None;
+        }
         let values = self.operands(arguments.iter(), out)?;
         // Every operand is held before any is converted, so a conversion that panics does so
         // once all of them are evaluated, as Rust evaluates them before the binding runs.
@@ -80,29 +92,30 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             }
         }
-        let called = match &call.operation {
-            SwiftOperation::Initializer(owner) => {
+        let lowered = match &call.operation {
+            SwiftOperation::Initializer(owner) => Lowered::Value(
                 SwiftExpression::TypeName(self.module.framework_type(owner, Some(span))?)
-                    .call_with(handed)
-            }
-            SwiftOperation::Method(name) => self
-                .received(receiver.clone(), span)?
-                .member(name)
-                .call_with(handed),
-            SwiftOperation::StaticMethod { owner, name } => {
+                    .call_with(handed),
+            ),
+            SwiftOperation::Method(name) => Lowered::Value(
+                self.received(receiver.clone(), span)?
+                    .member(name)
+                    .call_with(handed),
+            ),
+            SwiftOperation::StaticMethod { owner, name } => Lowered::Value(
                 SwiftExpression::TypeName(self.module.framework_type(owner, Some(span))?)
                     .member(name)
-                    .call_with(handed)
-            }
+                    .call_with(handed),
+            ),
             SwiftOperation::Function { module, name } => {
                 self.module.framework(module, Some(span))?;
-                SwiftExpression::name(module).member(name).call_with(handed)
+                Lowered::Value(SwiftExpression::name(module).member(name).call_with(handed))
             }
             SwiftOperation::Property { name, access } => {
                 let place = self.received(receiver.clone(), span)?.member(name);
                 match access {
-                    Access::Get => place,
-                    Access::Set => return self.written(place, handed, span, out),
+                    Access::Get => Lowered::Value(place),
+                    Access::Set => self.written(place, handed, span)?,
                 }
             }
             SwiftOperation::StaticProperty {
@@ -114,8 +127,8 @@ impl<'ir> Lowering<'ir, '_> {
                     SwiftExpression::TypeName(self.module.framework_type(owner, Some(span))?)
                         .member(name);
                 match access {
-                    Access::Get => place,
-                    Access::Set => return self.written(place, handed, span, out),
+                    Access::Get => Lowered::Value(place),
+                    Access::Set => self.written(place, handed, span)?,
                 }
             }
             SwiftOperation::Subscript(access) => {
@@ -129,22 +142,20 @@ impl<'ir> Lowering<'ir, '_> {
                     arguments: indexes,
                 };
                 match access {
-                    Access::Get => place,
-                    Access::Set => {
-                        return self.written(place, written.into_iter().collect(), span, out);
-                    }
+                    Access::Get => Lowered::Value(place),
+                    Access::Set => self.written(place, written.into_iter().collect(), span)?,
                 }
             }
-            SwiftOperation::Upcast(path) => SwiftExpression::Cast {
+            SwiftOperation::Upcast(path) => Lowered::Value(SwiftExpression::Cast {
                 value: Box::new(self.received(receiver.clone(), span)?),
                 ty: self.module.framework_type(path, Some(span))?,
                 cast: Cast::Up,
-            },
-            SwiftOperation::Downcast(path) => SwiftExpression::Cast {
+            }),
+            SwiftOperation::Downcast(path) => Lowered::Value(SwiftExpression::Cast {
                 value: Box::new(self.received(receiver.clone(), span)?),
                 ty: self.module.framework_type(path, Some(span))?,
                 cast: Cast::Down,
-            },
+            }),
             SwiftOperation::Identical => {
                 let other = handed.pop().map(|argument| argument.value);
                 let Some(other) = other else {
@@ -152,24 +163,102 @@ impl<'ir> Lowering<'ir, '_> {
                         .error(span, "rydshift: a comparison of handles was handed one");
                     return None;
                 };
-                SwiftExpression::Binary {
+                Lowered::Value(SwiftExpression::Binary {
                     operator: "===",
                     lhs: Box::new(self.received(receiver.clone(), span)?),
                     rhs: Box::new(other),
-                }
+                })
             }
-            SwiftOperation::Identity => self.received(receiver.clone(), span)?,
-            SwiftOperation::Detect(detection) => {
-                let proof = match detection {
-                    Detection::Platform => "Platform",
-                    Detection::MainThread => "MainThread",
-                };
-                SwiftExpression::TypeName(SwiftType::named(APPLE, &[proof]))
+            SwiftOperation::Identity => Lowered::Value(self.received(receiver.clone(), span)?),
+            SwiftOperation::Detect(Detection::Available(proved)) => {
+                return Some(self.detected(*proved, out));
+            }
+            SwiftOperation::Detect(Detection::Platform) => Lowered::Value(
+                SwiftExpression::TypeName(SwiftType::named(APPLE, &["Platform"]))
                     .member("detect")
-                    .call(Vec::new())
-            }
+                    .call(Vec::new()),
+            ),
+            SwiftOperation::Detect(Detection::MainThread) => Lowered::Value(
+                SwiftExpression::TypeName(SwiftType::named(APPLE, &["MainThread"]))
+                    .member("detect")
+                    .call(Vec::new()),
+            ),
         };
-        self.given(&call.output, called, &expression.ty, span, out)
+        // What is newer than the oldest version the build runs on is called where Swift knows
+        // the platform has it, which the token the binding took proves.
+        let Some(version) = self.module.newer(call.availability) else {
+            return self.finished(lowered, &call.output, &expression.ty, span, out);
+        };
+        let mut then = Vec::new();
+        // A call that gives `()` is run for what it does, and nothing carries its value out.
+        let given = if expression.ty == Type::Unit {
+            self.finished(lowered, &call.output, &expression.ty, span, &mut then)?;
+            SwiftExpression::Tuple(Vec::new())
+        } else {
+            let swift_type = self.ty(&expression.ty, span)?;
+            let name = self.fresh("available");
+            out.push(Statement::Let {
+                name: name.clone(),
+                ty: Some(swift_type),
+                value: None,
+            });
+            let value = self.finished(lowered, &call.output, &expression.ty, span, &mut then)?;
+            then.push(Statement::Assign {
+                target: SwiftExpression::name(&name),
+                value,
+            });
+            SwiftExpression::Name(name)
+        };
+        out.push(Statement::IfAvailable {
+            platform: platform.swift_name(),
+            version: version.to_string(),
+            then,
+            otherwise: vec![Statement::Expression(
+                SwiftExpression::TypeName(SwiftType::named(APPLE, &["Bridge"]))
+                    .member("unavailable")
+                    .call(Vec::new()),
+            )],
+        });
+        Some(given)
+    }
+
+    /// The token proving what has `proved`, where the platform the program runs on has it.
+    fn detected(&mut self, proved: Availability, out: &mut Vec<Statement>) -> SwiftExpression {
+        let token = SwiftType::named(APPLE, &["Available"]);
+        let optional = SwiftType::Named {
+            path: vec!["Swift".to_owned(), "Optional".to_owned()],
+            arguments: vec![token.clone()],
+        };
+        let some = SwiftExpression::TypeName(optional.clone())
+            .member("some")
+            .call(vec![SwiftExpression::TypeName(token).call(Vec::new())]);
+        let none = SwiftExpression::TypeName(optional.clone()).member("none");
+        let platform = self.module.context.program.platform;
+        if proved.on(platform) == Since::Never {
+            return none;
+        }
+        let Some(version) = self.module.newer(proved) else {
+            return some;
+        };
+        let name = self.fresh("detected");
+        out.push(Statement::Let {
+            name: name.clone(),
+            ty: Some(optional),
+            value: None,
+        });
+        out.push(Statement::IfAvailable {
+            platform: platform.swift_name(),
+            version: version.to_string(),
+            then: vec![Statement::Assign {
+                target: SwiftExpression::name(&name),
+                value: some,
+            }],
+            otherwise: vec![Statement::Assign {
+                target: SwiftExpression::name(&name),
+                value: none,
+            }],
+        });
+        SwiftExpression::Name(name)
     }
 
     /// The value an operation is on, which the resolver hands every operation on one.
@@ -181,24 +270,43 @@ impl<'ir> Lowering<'ir, '_> {
         receiver
     }
 
-    /// A write of the one value in `written` to `place`, which gives `()`.
+    /// A write of the one value in `written` to `place`.
     fn written(
-        &mut self,
+        &self,
         place: SwiftExpression,
         mut written: Vec<Argument>,
         span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
+    ) -> Option<Lowered> {
         let Some(value) = written.pop() else {
             self.module
                 .error(span, "rydshift: a write was handed nothing to write");
             return None;
         };
-        out.push(Statement::Assign {
-            target: place,
+        Some(Lowered::Written {
+            place,
             value: value.value,
-        });
-        Some(SwiftExpression::Tuple(Vec::new()))
+        })
+    }
+
+    /// What `lowered` gives, as the Rust type `ty`: a write gives `()`.
+    fn finished(
+        &mut self,
+        lowered: Lowered,
+        output: &Conversion,
+        ty: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        match lowered {
+            Lowered::Value(called) => self.given(output, called, ty, span, out),
+            Lowered::Written { place, value } => {
+                out.push(Statement::Assign {
+                    target: place,
+                    value,
+                });
+                Some(SwiftExpression::Tuple(Vec::new()))
+            }
+        }
     }
 
     /// What `called` gives, as the Rust type `ty`: `()` once it is called for what it does,
@@ -261,4 +369,13 @@ impl<'ir> Lowering<'ir, '_> {
             | Conversion::Record { .. } => self.rust_value(output, called, ty, span),
         }
     }
+}
+
+/// What an operation is, before what it gives is converted: a value of Swift's, or a write.
+enum Lowered {
+    Value(SwiftExpression),
+    Written {
+        place: SwiftExpression,
+        value: SwiftExpression,
+    },
 }

@@ -43,6 +43,15 @@ fn description() -> Description {
                 options: vec![format!("{}{platform}", platform::PLATFORM)],
                 run: StrategyRun::Check,
             })
+            // What is new in a version of the platform, called where the build runs on it.
+            .chain([Strategy {
+                package: "fixtures_apple".to_owned(),
+                suffix: "deployment".to_owned(),
+                settings: "[translation]\nisolation = \"main-actor\"\ndeployment = \"26.0\"\n"
+                    .to_owned(),
+                options: vec![format!("{}26.0", platform::DEPLOYMENT)],
+                run: StrategyRun::Run,
+            }])
             // Every program an app on the main actor runs is written as one of the main actor.
             .chain([Strategy {
                 package: "fixtures".to_owned(),

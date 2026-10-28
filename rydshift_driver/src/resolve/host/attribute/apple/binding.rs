@@ -1,32 +1,12 @@
-//! `#[rydshift_tool::apple(..)]`: what each entry says of the item it is on. Names are Swift's:
-//! a type by its module and its names in it, a member by its full name with its labels.
+//! A function's `rydshift_tool::apple(..)`: the operation it is on the platform, named as Swift
+//! names it with its labels, and what is said of where and since when it runs.
 
 use rustc_span::Span;
-use rydshift_ir::host::swift::{
-    Access, Detection, Isolation, RawKind, SwiftHostType, SwiftPath, is_identifier,
-};
+use rydshift_ir::host::swift::{Access, Availability, Detection, Isolation, is_identifier};
 
-use super::{Entry, Place, Value};
+use super::AppleItem;
 use crate::resolve::Resolver;
-
-/// What `rydshift_tool::apple` says of the item it is on.
-#[derive(Clone, Debug)]
-pub(in crate::resolve) enum AppleItem {
-    /// A struct whose values are Swift's: a framework's class or structure, or the runtime's.
-    Type(SwiftHostType),
-    /// A struct whose one field is the raw value of a type of Swift's.
-    Raw { platform: SwiftPath, kind: RawKind },
-    /// A fieldless enum whose variants are the cases of an enum of Swift's.
-    Cases(SwiftPath),
-    /// A variant of such an enum: its case.
-    Case(String),
-    /// A struct whose fields are the members of a structure of Swift's.
-    Record(SwiftPath),
-    /// A field of such a struct: its member.
-    Member(String),
-    /// A function that is an operation on the platform.
-    Binding(AppleBinding),
-}
+use crate::resolve::host::attribute::{Entry, Value};
 
 /// A function that is an operation on the platform.
 #[derive(Clone, Debug)]
@@ -36,6 +16,8 @@ pub(in crate::resolve) struct AppleBinding {
     pub throws: bool,
     /// Where it runs, where the attribute says so; otherwise where the type it is of runs.
     pub isolation: Option<Isolation>,
+    /// Since when each platform has it.
+    pub availability: Availability,
 }
 
 /// A name as Swift writes it with its labels, `components(separatedBy:)`: each `None` a `_`.
@@ -73,127 +55,25 @@ pub(in crate::resolve) enum AppleOperation {
     Identical,
     Identity,
     Detect(Detection),
+    /// Whether the platform has what the token the binding gives proves.
+    DetectAvailable,
 }
 
 impl Resolver<'_> {
-    /// What `entries` say of an item at `place`.
-    pub(super) fn apple_item(
-        &self,
-        place: Place,
-        entries: &[Entry],
-        span: Span,
-    ) -> Option<AppleItem> {
-        match place {
-            Place::Struct => self.apple_struct(entries, span),
-            Place::Enum => {
-                let entry = self.single(entries, span)?;
-                match (entry.key.as_str(), &entry.value) {
-                    ("cases", Value::Text(path)) => {
-                        Some(AppleItem::Cases(self.swift_path(path, entry.span)?))
-                    }
-                    _ => self.unknown(entry, "an enum"),
-                }
-            }
-            Place::Field => {
-                let entry = self.single(entries, span)?;
-                match (entry.key.as_str(), &entry.value) {
-                    ("member", Value::Text(name)) => {
-                        Some(AppleItem::Member(self.swift_name(name, entry.span)?))
-                    }
-                    _ => self.unknown(entry, "a field"),
-                }
-            }
-            Place::Variant => {
-                let entry = self.single(entries, span)?;
-                match (entry.key.as_str(), &entry.value) {
-                    ("case", Value::Text(name)) => {
-                        Some(AppleItem::Case(self.swift_name(name, entry.span)?))
-                    }
-                    _ => self.unknown(entry, "a variant"),
-                }
-            }
-            Place::Trait => {
-                let entry = self.single(entries, span)?;
-                self.unknown(entry, "a trait")
-            }
-            Place::Function => self.apple_binding(entries, span),
-        }
-    }
-
-    /// A struct's attribute: what its values are, and what is said of that.
-    fn apple_struct(&self, entries: &[Entry], span: Span) -> Option<AppleItem> {
-        let mut kind = None;
-        let (mut main_actor, mut options) = (None, None);
-        for entry in entries {
-            let read = match (entry.key.as_str(), &entry.value) {
-                ("main_actor", Value::Word) => {
-                    main_actor = Some(entry);
-                    continue;
-                }
-                ("options", Value::Word) => {
-                    options = Some(entry);
-                    continue;
-                }
-                ("class", Value::Text(path)) => {
-                    StructKind::Class(self.swift_path(path, entry.span)?)
-                }
-                ("structure", Value::Text(path)) => {
-                    StructKind::Structure(self.swift_path(path, entry.span)?)
-                }
-                ("raw", Value::Text(path)) => StructKind::Raw(self.swift_path(path, entry.span)?),
-                ("record", Value::Text(path)) => {
-                    StructKind::Record(self.swift_path(path, entry.span)?)
-                }
-                ("error", Value::Word) => StructKind::Error,
-                ("platform", Value::Word) => StructKind::Platform,
-                ("main_thread", Value::Word) => StructKind::MainThread,
-                _ => return self.unknown(entry, "a struct"),
-            };
-            if kind.replace(read).is_some() {
-                self.error(
-                    entry.span,
-                    "rydshift: an Apple type is one kind of type, said once",
-                );
-                return None;
-            }
-        }
-        let Some(kind) = kind else {
-            self.error(span, "rydshift: an Apple type says what kind of type it is");
-            return None;
-        };
-        let isolation = match (&kind, main_actor) {
-            (_, None) => Isolation::Nonisolated,
-            (StructKind::Class(_), Some(_)) => Isolation::MainActor,
-            (_, Some(entry)) => return self.misplaced(entry),
-        };
-        let kind_of_raw = match (&kind, options) {
-            (_, None) => RawKind::Enumeration,
-            (StructKind::Raw(_), Some(_)) => RawKind::Options,
-            (_, Some(entry)) => return self.misplaced(entry),
-        };
-        Some(match kind {
-            StructKind::Class(path) => AppleItem::Type(SwiftHostType::Class { path, isolation }),
-            StructKind::Structure(path) => AppleItem::Type(SwiftHostType::Structure(path)),
-            StructKind::Raw(platform) => AppleItem::Raw {
-                platform,
-                kind: kind_of_raw,
-            },
-            StructKind::Record(path) => AppleItem::Record(path),
-            StructKind::Error => AppleItem::Type(SwiftHostType::Error),
-            StructKind::Platform => AppleItem::Type(SwiftHostType::Platform),
-            StructKind::MainThread => AppleItem::Type(SwiftHostType::MainThread),
-        })
-    }
-
-    fn apple_binding(&self, entries: &[Entry], span: Span) -> Option<AppleItem> {
+    pub(super) fn apple_binding(&self, entries: &[Entry], span: Span) -> Option<AppleItem> {
         let mut operation = None;
         let mut throws = false;
         let mut access = Access::Get;
         let mut isolation = None;
+        let mut availability = Availability::ALWAYS;
         for entry in entries {
             let read = match (entry.key.as_str(), &entry.value) {
                 ("throws", Value::Word) => {
                     throws = true;
+                    continue;
+                }
+                ("available", Value::Text(text)) => {
+                    availability = self.availability(text, entry.span)?;
                     continue;
                 }
                 ("set", Value::Word) => {
@@ -278,6 +158,7 @@ impl Resolver<'_> {
                 ("detect_main_thread", Value::Word) => {
                     AppleOperation::Detect(Detection::MainThread)
                 }
+                ("detect_available", Value::Word) => AppleOperation::DetectAvailable,
                 _ => return self.unknown(entry, "a function"),
             };
             if operation.replace(read).is_some() {
@@ -314,7 +195,8 @@ impl Resolver<'_> {
                 | AppleOperation::Downcast
                 | AppleOperation::Identical
                 | AppleOperation::Identity
-                | AppleOperation::Detect(_),
+                | AppleOperation::Detect(_)
+                | AppleOperation::DetectAvailable,
                 Access::Set,
             ) => {
                 self.error(span, "rydshift: `set` is said of a property or a subscript");
@@ -325,28 +207,8 @@ impl Resolver<'_> {
             operation,
             throws,
             isolation,
+            availability,
         }))
-    }
-
-    /// `Module.Name`, the path of a type of Swift's.
-    fn swift_path(&self, text: &str, span: Span) -> Option<SwiftPath> {
-        let path = SwiftPath::parse(text);
-        if path.is_none() {
-            self.error(
-                span,
-                format!("rydshift: `{text}` is not a Swift type: `Module.Name`"),
-            );
-        }
-        path
-    }
-
-    /// A member's name, which is an identifier.
-    fn swift_name(&self, text: &str, span: Span) -> Option<String> {
-        if is_identifier(text) {
-            return Some(text.to_owned());
-        }
-        self.error(span, format!("rydshift: `{text}` is not a Swift name"));
-        None
     }
 
     /// `name(label:_:)`: a name and the label of each argument.
@@ -383,26 +245,4 @@ impl Resolver<'_> {
         }
         parsed
     }
-
-    fn misplaced<T>(&self, entry: &Entry) -> Option<T> {
-        self.error(
-            entry.span,
-            format!(
-                "rydshift: `{}` is not said of this kind of Apple type",
-                entry.key.as_str()
-            ),
-        );
-        None
-    }
-}
-
-/// What kind of type a struct's attribute says it is.
-enum StructKind {
-    Class(SwiftPath),
-    Structure(SwiftPath),
-    Raw(SwiftPath),
-    Record(SwiftPath),
-    Error,
-    Platform,
-    MainThread,
 }

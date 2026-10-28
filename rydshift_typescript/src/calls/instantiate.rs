@@ -37,9 +37,9 @@ pub(crate) fn instantiate_type(ty: &Type, arguments: &[Type]) -> Type {
                 .map(|value| instantiate_type(value, arguments))
                 .collect(),
         ),
-        Type::Host(host) => {
-            Type::Host(host.map_arguments(|argument| instantiate_type(argument, arguments)))
-        }
+        Type::Host(host) => Type::Host(Box::new(
+            host.map_arguments(|argument| instantiate_type(argument, arguments)),
+        )),
         Type::Unit
         | Type::Never
         | Type::Bool

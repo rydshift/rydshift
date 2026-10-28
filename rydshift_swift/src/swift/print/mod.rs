@@ -281,6 +281,18 @@ impl Printer {
                     None => self.line("}"),
                 }
             }
+            Statement::IfAvailable {
+                platform,
+                version,
+                then,
+                otherwise,
+            } => {
+                self.line(&format!("if #available({platform} {version}, *) {{"));
+                self.block(then);
+                self.line("} else {");
+                self.block(otherwise);
+                self.line("}");
+            }
             Statement::Loop { label, body } => {
                 self.line(&format!("{}while true {{", label_text(label.as_deref())));
                 self.block(body);

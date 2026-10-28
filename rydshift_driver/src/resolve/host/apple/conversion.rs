@@ -80,12 +80,14 @@ impl<'tcx> Resolver<'tcx> {
         let adt = self.tcx.adt_def(did);
         match item {
             AppleItem::Type(
-                SwiftHostType::Class { .. } | SwiftHostType::Structure(_) | SwiftHostType::Error,
+                SwiftHostType::Class { .. }
+                | SwiftHostType::Structure { .. }
+                | SwiftHostType::Error,
             ) => Some(Conversion::Same),
             // A proof is handed to nothing but where a binding takes it.
-            AppleItem::Type(SwiftHostType::Platform | SwiftHostType::MainThread) => {
-                self.crosses_not(ty, span)
-            }
+            AppleItem::Type(
+                SwiftHostType::Platform | SwiftHostType::MainThread | SwiftHostType::Available(_),
+            ) => self.crosses_not(ty, span),
             AppleItem::Raw { platform, kind } => {
                 let field = adt.all_fields().next();
                 let raw = field.map(|field| {

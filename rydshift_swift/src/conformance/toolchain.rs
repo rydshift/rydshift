@@ -98,12 +98,20 @@ pub(super) fn build_runtime(root: &Path) -> Result<(), String> {
     Ok(())
 }
 
-/// `swiftc`, optimizing a whole module at once, against the runtime built in `runtime`. Each
-/// diagnostic is named, which the check tells the warnings it allows from the rest by.
-pub(super) fn swiftc(runtime: &Path) -> Command {
+/// `swiftc`, optimizing a whole module at once, against the runtime built in `runtime`, for this
+/// Mac at the oldest version of macOS `deployment` the build runs on. Each diagnostic is named,
+/// which the check tells the warnings it allows from the rest by.
+pub(super) fn swiftc(runtime: &Path, deployment: &str) -> Command {
     let mut command = Command::new("swiftc");
     command
         .args(["-O", "-wmo", "-swift-version", "6"])
+        .args([
+            "-target",
+            &format!(
+                "{}-apple-macos{deployment}",
+                super::platform::architecture()
+            ),
+        ])
         .args(["-Xfrontend", "-debug-diagnostic-names"])
         .arg("-I")
         .arg(runtime)

@@ -114,9 +114,9 @@ pub(crate) fn substitute_types(ty: &Type, replace: &impl Fn(&Type) -> Option<Typ
             trait_ref: Box::new(trait_ref.map_types(|ty| substitute_types(ty, replace))),
             associated: associated.clone(),
         },
-        Type::Host(host) => {
-            Type::Host(host.map_arguments(|argument| substitute_types(argument, replace)))
-        }
+        Type::Host(host) => Type::Host(Box::new(
+            host.map_arguments(|argument| substitute_types(argument, replace)),
+        )),
         Type::Unit
         | Type::Never
         | Type::Bool
