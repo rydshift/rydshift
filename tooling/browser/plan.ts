@@ -7,11 +7,12 @@ import { type EventTrait, planEvents } from "./events.ts";
 import type { WebrefEvent } from "./inputs.ts";
 import { implied } from "./iterables.ts";
 import { ancestors, type Interface, type Model } from "./model.ts";
-import { featureName, typeName, variantName } from "./names.ts";
+import { typeName, variantName } from "../bindings/names.ts";
 import { memberFunctions, type MemberContext, type RustFunction } from "./signatures.ts";
 import { memberKeys, type Support, type SupportTable } from "./support.ts";
 import { type Exception, exceptionTypeName, type ThrowsTable } from "./throws.ts";
 import { TypeMapper } from "./types.ts";
+import { featureName } from "./tokens.ts";
 import { widened } from "./widening.ts";
 
 export type Handle = {

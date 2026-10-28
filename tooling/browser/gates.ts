@@ -4,7 +4,7 @@
 // before it runs, which needs something read after the place to stop at.
 import type { Argument, IdlType } from "./idl.ts";
 import type { Model } from "./model.ts";
-import { codeUnitOrder } from "./order.ts";
+import { codeUnitOrder } from "../bindings/order.ts";
 
 /** A dictionary on the way to a place: the member gone through, and the dictionary declaring it. */
 export type Step = { readonly member: string; readonly dictionary: string; readonly owner: string };

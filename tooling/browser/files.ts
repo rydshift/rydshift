@@ -7,12 +7,12 @@ import { folded } from "./arguments.ts";
 import type { IdlType } from "./idl.ts";
 import { renderEventTrait } from "./events.ts";
 import { dictionaryFields, type Model, ownedFields } from "./model.ts";
-import { fileName, typeName } from "./names.ts";
+import { fileName, typeName } from "../bindings/names.ts";
 import type { Plan } from "./plan.ts";
 import type { RustFunction } from "./signatures.ts";
 import { renderDictionary, renderEnumeration, renderException, renderExceptions, renderFeature, renderFree, renderHandle, renderImpl, renderUnion, WEB } from "./render.ts";
 import type { TypeMapper, Union } from "./types.ts";
-import { codeUnitOrder } from "./order.ts";
+import { codeUnitOrder } from "../bindings/order.ts";
 
 /** What a file holds at most before the next item starts a new one, leaving room for rustfmt. */
 const FILE_LINES = 220;

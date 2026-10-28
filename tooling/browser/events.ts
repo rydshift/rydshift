@@ -6,9 +6,9 @@
 // an engine without the event never fires it.
 import type { WebrefEvent } from "./inputs.ts";
 import { ancestors, type Model } from "./model.ts";
-import { memberName, typeName } from "./names.ts";
+import { memberName, typeName } from "../bindings/names.ts";
 import type { SupportTable } from "./support.ts";
-import { codeUnitOrder } from "./order.ts";
+import { codeUnitOrder } from "../bindings/order.ts";
 
 /** An event type's trait, and the interfaces it is implemented for. */
 export type EventTrait = {

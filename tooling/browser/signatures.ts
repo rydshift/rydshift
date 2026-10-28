@@ -3,7 +3,7 @@
 // or given, its overloads), with the scope a static or constructor runs in and the token of a
 // feature not every engine ships.
 import type { Argument, IdlType, Member } from "./idl.ts";
-import { escaped, memberName, snakeCase, typeName } from "./names.ts";
+import { escaped, memberName, snakeCase, typeName } from "../bindings/names.ts";
 import { type Access, type Exception, exceptionTypeName, type Throws } from "./throws.ts";
 import type { TypeMapper } from "./types.ts";
 

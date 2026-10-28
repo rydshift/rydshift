@@ -4,7 +4,7 @@
 import { type Exception, exceptionTypeName } from "./throws.ts";
 import type { RustFunction } from "./signatures.ts";
 import type { Union } from "./types.ts";
-import { typeName, variantName, memberName } from "./names.ts";
+import { typeName, variantName, memberName } from "../bindings/names.ts";
 
 const HOST = "#[cfg_attr(rydshift, rydshift_tool::web";
 

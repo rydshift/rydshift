@@ -4,10 +4,10 @@
 // type-check of generated code checks against exactly these.
 import type { Argument, Member } from "./idl.ts";
 import { ancestors, dictionaryFields, type Model } from "./model.ts";
-import { typeName } from "./names.ts";
+import { typeName } from "../bindings/names.ts";
 import type { Plan, ScopeSet } from "./plan.ts";
 import type { TypeMapper } from "./types.ts";
-import { codeUnitOrder } from "./order.ts";
+import { codeUnitOrder } from "../bindings/order.ts";
 
 const FILE_LINES = 400;
 

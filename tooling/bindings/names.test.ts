@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { escaped, featureName, fileName, memberName, snakeCase, typeName, variantName, words } from "./names.ts";
+import { escaped, fileName, memberName, snakeCase, typeName, variantName, words } from "./names.ts";
 
 describe("names", () => {
 	it("splits an identifier into words, a run of capitals before a capitalised word being one", () => {
@@ -28,11 +28,6 @@ describe("names", () => {
 		expect(variantName("")).toBe("Empty");
 		expect(variantName("self")).toBe("SelfValue");
 		expect(variantName("2d")).toBe("Value2D");
-	});
-
-	it("names a feature's token by its interface and member", () => {
-		expect(featureName("Navigator", "share")).toBe("NavigatorShare");
-		expect(featureName("EyeDropper", null)).toBe("EyeDropper");
 	});
 
 	it("names a file in snake case, past Rust's keywords", () => {

@@ -1,7 +1,7 @@
 // A function that would take more than a Rust function takes in this tree (its receiver and a
 // feature's token counted) takes one struct of its parameters instead, each a field by its name:
 // the compiler hands the struct's fields to the platform as the operation's arguments, in order.
-import { typeName } from "./names.ts";
+import { typeName } from "../bindings/names.ts";
 import type { RustFunction } from "./signatures.ts";
 
 /** What a function takes at most: clippy's `too_many_arguments`. */

@@ -1,5 +1,6 @@
-// Rust names of the platform's: `HTMLButtonElement` is `HtmlButtonElement`, `querySelector` is
-// `query_selector`, `"no-referrer-when-downgrade"` is `NoReferrerWhenDowngrade`.
+// Rust names of a platform's: `HTMLButtonElement` is `HtmlButtonElement`, `querySelector` is
+// `query_selector`, `"no-referrer-when-downgrade"` is `NoReferrerWhenDowngrade`. Every generator
+// of bindings names what it writes by these.
 
 /** Rust's keywords, strict and reserved: a name that is one takes an underscore after it. */
 const KEYWORDS = new Set([
@@ -47,11 +48,6 @@ export function variantName(value: string): string {
 	// `Self` is a keyword, as a variant's name is too.
 	if (name === "Self") return "SelfValue";
 	return /^[0-9]/.test(name) ? `Value${name}` : name;
-}
-
-/** A Rust name made of a type's name and a member's, for a feature's token: `NavigatorShare`. */
-export function featureName(interfaceName: string, member: string | null): string {
-	return member === null ? typeName(interfaceName) : `${typeName(interfaceName)}${typeName(member)}`;
 }
 
 /** The file a Rust item is written to: snake case. */

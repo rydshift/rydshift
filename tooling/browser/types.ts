@@ -3,7 +3,7 @@
 // conversion for is any value of the platform, `JsValue`.
 import type { IdlType } from "./idl.ts";
 import { dictionaryFields, type Model } from "./model.ts";
-import { typeName } from "./names.ts";
+import { typeName } from "../bindings/names.ts";
 
 /**
  * Where a type is written: what a binding is handed or gives, or what a dictionary holds. A
