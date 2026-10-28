@@ -62,6 +62,15 @@ pub fn item_symbols(item: &Item, symbols: &mut dyn References) {
         }
         Item::Impl(implementation) => {
             type_symbols(&implementation.self_ty, symbols);
+            // A witness of an impl conforms to its trait's protocol, which it needs.
+            if let Some(trait_ref) = &implementation.trait_ref {
+                if let TraitId::User(symbol) = trait_ref.trait_id {
+                    symbols.symbol(symbol);
+                }
+                for argument in &trait_ref.arguments {
+                    type_symbols(argument, symbols);
+                }
+            }
             for function in &implementation.functions {
                 function_symbols(function, symbols);
             }
