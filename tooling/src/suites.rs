@@ -60,7 +60,7 @@ pub const SUITES: &[Suite] = &[
         directory: "fixtures/strings",
         run: Run::Compared,
     },
-    // What `[translation]`, its module tables and `#[rydshift::translate(..)]` decide.
+    // What `[translation]`, its module tables and `#[rydshift_tool::translate(..)]` decide.
     Suite {
         package: "fixtures_translation",
         directory: "fixtures/translation",

@@ -1,7 +1,7 @@
 # SvelteKit playground
 
 A Svelte component hands its element to Rust. The crate in `rust/` builds a tally inside it
-through `rydshift_browser`, listens to its button and input, and takes it down when the component
+through `rydshift::web`, listens to its button and input, and takes it down when the component
 goes (`src/routes/+page.svelte`, an `{@attach}`).
 
 `scripts/transpile.ts` compiles the crate into `src/ts-bindings`, which the page imports. `build`

@@ -3,11 +3,9 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use rydshift_browser::Error;
-use rydshift_browser::events::EventListener;
-use rydshift_browser::sys::{
-    Document, Element, HtmlFormElement, HtmlInputElement, HtmlSelectElement,
-};
+use rydshift::web::Error;
+use rydshift::web::events::EventListener;
+use rydshift::web::sys::{Document, Element, HtmlFormElement, HtmlInputElement, HtmlSelectElement};
 
 use super::{Draft, Field, Problem, Registry};
 use crate::page::{Page, PageError, show};

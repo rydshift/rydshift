@@ -1,13 +1,14 @@
 //! A widget a Svelte component mounts: Rust builds its elements inside the component's own,
-//! listens to them through `rydshift_browser`, and takes them down when the component goes.
+//! listens to them through `rydshift::web`, and takes them down when the component goes.
 
 use std::cell::Cell;
 use std::fmt;
 use std::rc::Rc;
 
-use rydshift_browser::events::EventListener;
-use rydshift_browser::sys::{Document, Element, HtmlInputElement};
-use rydshift_browser::{Error, Interface};
+use rydshift::web::Error;
+use rydshift::web::events::EventListener;
+use rydshift::web::host::Interface;
+use rydshift::web::sys::{Document, Element, HtmlInputElement};
 
 /// A tally of clicks, under a label the reader names.
 pub struct Tally {

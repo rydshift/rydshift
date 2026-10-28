@@ -1,4 +1,4 @@
-//! The web's bindings: the items a crate declares with `#[rydshift::web(..)]`. A call names
+//! The web's bindings: the items a crate declares with `#[rydshift_tool::web(..)]`. A call names
 //! the operation on the platform's object and how each value crosses between Rust's
 //! representation and the platform's.
 

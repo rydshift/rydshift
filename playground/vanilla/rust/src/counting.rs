@@ -1,7 +1,7 @@
 //! Counting words in a worker, off the page's thread.
 
-use rydshift_browser::sys::HtmlInputElement;
-use rydshift_browser::worker::{Worker, WorkerScope};
+use rydshift::web::sys::HtmlInputElement;
+use rydshift::web::worker::{Worker, WorkerScope};
 
 use crate::page::{Page, PageError, show};
 
@@ -24,7 +24,7 @@ pub fn wire(page: &Page) -> Result<(), PageError> {
         Err(error) => {
             show(
                 &result,
-                &format!("Worker: {}", rydshift_browser::Error::from(error)),
+                &format!("Worker: {}", rydshift::web::Error::from(error)),
             );
             return Ok(());
         }

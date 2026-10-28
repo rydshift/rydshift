@@ -6,7 +6,10 @@ import type { RustFunction } from "./signatures.ts";
 import type { Union } from "./types.ts";
 import { typeName, variantName, memberName } from "./names.ts";
 
-const HOST = "#[cfg_attr(rydshift, rydshift::web";
+const HOST = "#[cfg_attr(rydshift, rydshift_tool::web";
+
+/** The module of the `rydshift` crate the bindings are in. */
+export const WEB = "crate::web";
 
 function host(content: string): string {
 	return `${HOST}(${content}))]`;
@@ -29,7 +32,7 @@ export function renderHandle(options: {
 	const name = typeName(options.idlName);
 	// Visible to the bindings, which match on it, and nothing else: elsewhere a handle is a type
 	// like any other, so code that holds one is not taken for code that never runs.
-	const field = options.parent === null ? "pub(in crate::sys) absent: Absent," : `pub(in crate::sys) parent: ${options.parent},`;
+	const field = options.parent === null ? `pub(in ${WEB}::sys) absent: Absent,` : `pub(in ${WEB}::sys) parent: ${options.parent},`;
 	let text = docs(options.docs, "");
 	text += `${host(`interface = "${options.idlName}"`)}\npub struct ${name} {\n    ${field}\n}\n\n`;
 	if (options.parent !== null) {
@@ -71,7 +74,7 @@ function renderFunction(function_: RustFunction): string {
 		case "none":
 			break;
 	}
-	if (function_.token !== null) parameters.push(`feature: crate::features::${function_.token}`);
+	if (function_.token !== null) parameters.push(`feature: ${WEB}::sys::features::${function_.token}`);
 	parameters.push(...function_.parameters.map((parameter) => `${parameter.name}: ${parameter.rust}`));
 	const unused = [
 		...(function_.token === null ? [] : ["feature"]),
@@ -116,7 +119,7 @@ export function renderEnumeration(idlName: string, values: readonly string[], to
 		while (taken.has(variant)) variant += "Value";
 		taken.add(variant);
 		const token = tokens.get(value);
-		text += `    ${host(`value = ${JSON.stringify(value)}`)}\n    ${variant}${token === undefined ? "" : `(crate::features::${token})`},\n`;
+		text += `    ${host(`value = ${JSON.stringify(value)}`)}\n    ${variant}${token === undefined ? "" : `(${WEB}::sys::features::${token})`},\n`;
 	}
 	return `${text}}\n\n`;
 }
@@ -147,8 +150,8 @@ export function renderUnion(union: Union, variantType: (variant: Union["variants
 export function renderException(exception: Exception, interfaces: ReadonlySet<string>): string {
 	const name = exceptionTypeName(exception, interfaces);
 	return exception.kind === "dom"
-		? `/// A \`DOMException\` named \`${exception.name}\`.\n${host(`dom_exception = "${exception.name}"`)}\npub struct ${name}(pub DomException);\n\nimpl From<${name}> for crate::Error {\n    fn from(error: ${name}) -> Self {\n        crate::Error::Dom(error.0)\n    }\n}\n\n`
-		: `/// A \`${exception.name}\`.\n${host(`error = "${exception.name}"`)}\npub struct ${name}(pub JsError);\n\nimpl From<${name}> for crate::Error {\n    fn from(error: ${name}) -> Self {\n        crate::Error::Js(error.0)\n    }\n}\n\n`;
+		? `/// A \`DOMException\` named \`${exception.name}\`.\n${host(`dom_exception = "${exception.name}"`)}\npub struct ${name}(pub DomException);\n\nimpl From<${name}> for ${WEB}::Error {\n    fn from(error: ${name}) -> Self {\n        ${WEB}::Error::Dom(error.0)\n    }\n}\n\n`
+		: `/// A \`${exception.name}\`.\n${host(`error = "${exception.name}"`)}\npub struct ${name}(pub JsError);\n\nimpl From<${name}> for ${WEB}::Error {\n    fn from(error: ${name}) -> Self {\n        ${WEB}::Error::Js(error.0)\n    }\n}\n\n`;
 }
 
 /** The enum of the exceptions a binding throws, each variant holding one. */
@@ -160,9 +163,9 @@ export function renderExceptions(name: string, exceptions: readonly Exception[],
 		const held = exception.kind === "dom" ? "DomException" : "JsError";
 		const test = exception.kind === "dom" ? `dom_exception = "${exception.name}"` : `error = "${exception.name}"`;
 		text += `    ${host(test)}\n    ${variant}(${held}),\n`;
-		into += `            ${name}::${variant}(error) => crate::Error::${exception.kind === "dom" ? "Dom" : "Js"}(error),\n`;
+		into += `            ${name}::${variant}(error) => ${WEB}::Error::${exception.kind === "dom" ? "Dom" : "Js"}(error),\n`;
 	}
-	return `${text}}\n\nimpl From<${name}> for crate::Error {\n    fn from(error: ${name}) -> Self {\n        match error {\n${into}        }\n    }\n}\n\n`;
+	return `${text}}\n\nimpl From<${name}> for ${WEB}::Error {\n    fn from(error: ${name}) -> Self {\n        match error {\n${into}        }\n    }\n}\n\n`;
 }
 
 /** The token of a feature not every engine ships, and how it is detected where it is. */
@@ -177,5 +180,5 @@ export function renderFeature(options: {
 	const token = `${docs(options.docs, "")}${host("token")}\n#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]\npub struct ${options.name} {\n    _detected: (),\n}\n\n`;
 	if (options.detect === null) return token;
 	const what = options.parameter === "scope" ? "`scope` has the feature" : "`target`'s engine takes it there";
-	return `${token}impl ${options.name} {\n    /// The token, if ${what}.\n    ${host(options.detect)}\n    pub fn detect(${options.parameter}: &crate::sys::${options.target}) -> Option<Self> {\n        match ${options.parameter}.absent {}\n    }\n}\n\n`;
+	return `${token}impl ${options.name} {\n    /// The token, if ${what}.\n    ${host(options.detect)}\n    pub fn detect(${options.parameter}: &${WEB}::sys::${options.target}) -> Option<Self> {\n        match ${options.parameter}.absent {}\n    }\n}\n\n`;
 }

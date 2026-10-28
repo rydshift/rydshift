@@ -1,9 +1,10 @@
 //! Building and changing a document: elements, attributes, classes, styles, queries.
 
-use rydshift_browser::sys::{
+use rydshift::web::Error;
+use rydshift::web::host::Interface;
+use rydshift::web::sys::{
     Document, DocumentCreateElementError, Element, HtmlInputElement, NodeOrString, SyntaxError,
 };
-use rydshift_browser::{Error, Interface};
 
 /// A list item with a class and a style, made and appended to `list`.
 pub fn append_item(document: &Document, list: &Element, text: &str) -> Result<Element, Error> {
@@ -11,10 +12,7 @@ pub fn append_item(document: &Document, list: &Element, text: &str) -> Result<El
     item.set_text_content(Some(text));
     item.set_attribute("data-kind", "item".into())?;
     item.class_list().add(&["entry", "fresh"])?;
-    if let Ok(styled) = item
-        .clone()
-        .dyn_into::<rydshift_browser::sys::HtmlElement>()
-    {
+    if let Ok(styled) = item.clone().dyn_into::<rydshift::web::sys::HtmlElement>() {
         styled.style().set_property("color", "rebeccapurple")?;
     }
     list.append_child(&item)?;

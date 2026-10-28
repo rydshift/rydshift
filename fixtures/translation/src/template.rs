@@ -27,7 +27,7 @@ impl fmt::Display for Counted<'_> {
 }
 
 /// Written with the runtime's formatting, which its own attribute sets back.
-#[cfg_attr(rydshift, rydshift::translate(formatting = "exact"))]
+#[cfg_attr(rydshift, rydshift_tool::translate(formatting = "exact"))]
 fn padded(value: u32) -> String {
     format!("[{value:>5}] {value:?}")
 }

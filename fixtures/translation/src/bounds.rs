@@ -66,7 +66,7 @@ fn unwrapped(
 }
 
 /// Indexes with the checks Rust makes, which its own attribute sets back.
-#[cfg_attr(rydshift, rydshift::translate(bounds = "checked"))]
+#[cfg_attr(rydshift, rydshift_tool::translate(bounds = "checked"))]
 fn checked_again(values: &[u32], index: usize) -> u32 {
     values[index]
 }

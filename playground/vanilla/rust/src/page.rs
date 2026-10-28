@@ -2,9 +2,9 @@
 
 use std::fmt;
 
-use rydshift_browser::Interface;
-use rydshift_browser::events::EventListener;
-use rydshift_browser::sys::{Document, Element, Global, Window};
+use rydshift::web::events::EventListener;
+use rydshift::web::host::Interface;
+use rydshift::web::sys::{Document, Element, Global, Window};
 
 pub struct Page {
     pub window: Window,
@@ -34,7 +34,7 @@ impl fmt::Display for PageError {
 impl Page {
     /// The page the program runs in, if it runs in a window.
     pub fn find() -> Option<Page> {
-        let window = rydshift_browser::window()?;
+        let window = rydshift::web::window()?;
         let document = window.document();
         Some(Page { window, document })
     }

@@ -1,15 +1,17 @@
-//! The Browser card: what a program does with the platform through `rydshift_browser`, each
+//! The Browser card: what a program does with the platform through `rydshift::web`, each
 //! shown on the page.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
-use rydshift_browser::events::EventListener;
-use rydshift_browser::sys::{
+use rydshift::web::events::EventListener;
+use rydshift::web::host::Detected;
+use rydshift::web::sys::features;
+use rydshift::web::sys::{
     DocumentCreateElementError, EyeDropper, Global, HtmlButtonElement, HtmlInputElement, ShareData,
 };
-use rydshift_browser::timers::Timeout;
-use rydshift_browser::{Detected, Error, features, net, storage, task};
+use rydshift::web::timers::Timeout;
+use rydshift::web::{Error, net, storage, task};
 
 use crate::page::{Page, PageError, show};
 

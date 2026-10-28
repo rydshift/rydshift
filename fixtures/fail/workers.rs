@@ -11,30 +11,30 @@ pub mod platform {
 
     pub enum Absent {}
 
-    #[cfg_attr(rydshift, rydshift::web(interface = "Global"))]
+    #[cfg_attr(rydshift, rydshift_tool::web(interface = "Global"))]
     pub struct Global {
         absent: Absent,
     }
 
-    #[cfg_attr(rydshift, rydshift::web(value))]
+    #[cfg_attr(rydshift, rydshift_tool::web(value))]
     pub struct JsError {
         absent: Absent,
     }
 
-    #[cfg_attr(rydshift, rydshift::web(worker))]
+    #[cfg_attr(rydshift, rydshift_tool::web(worker))]
     pub struct Worker<In, Out> {
         absent: Absent,
         messages: PhantomData<(In, Out)>,
     }
 
-    #[cfg_attr(rydshift, rydshift::web(worker_scope))]
+    #[cfg_attr(rydshift, rydshift_tool::web(worker_scope))]
     pub struct WorkerScope<In, Out> {
         absent: Absent,
         messages: PhantomData<(In, Out)>,
     }
 
     impl<In, Out> Worker<In, Out> {
-        #[cfg_attr(rydshift, rydshift::web(runtime = "spawn_worker", throws))]
+        #[cfg_attr(rydshift, rydshift_tool::web(runtime = "spawn_worker", throws))]
         pub fn spawn(scope: &Global, entry: fn(WorkerScope<In, Out>)) -> Result<Worker<In, Out>, JsError> {
             let _ = entry;
             match scope.absent {}
@@ -42,28 +42,28 @@ pub mod platform {
     }
 
     impl Clone for JsError {
-        #[cfg_attr(rydshift, rydshift::web(identity))]
+        #[cfg_attr(rydshift, rydshift_tool::web(identity))]
         fn clone(&self) -> Self {
             match self.absent {}
         }
     }
 
     impl<In, Out> Clone for Worker<In, Out> {
-        #[cfg_attr(rydshift, rydshift::web(identity))]
+        #[cfg_attr(rydshift, rydshift_tool::web(identity))]
         fn clone(&self) -> Self {
             match self.absent {}
         }
     }
 
     impl<In, Out> Clone for WorkerScope<In, Out> {
-        #[cfg_attr(rydshift, rydshift::web(identity))]
+        #[cfg_attr(rydshift, rydshift_tool::web(identity))]
         fn clone(&self) -> Self {
             match self.absent {}
         }
     }
 
     impl Global {
-        #[cfg_attr(rydshift, rydshift::web(runtime = "spawn_worker"))]
+        #[cfg_attr(rydshift, rydshift_tool::web(runtime = "spawn_worker"))]
         pub fn spawn_untyped(&self, entry: fn(u8)) -> u8 {
             let _ = entry;
             match self.absent {}

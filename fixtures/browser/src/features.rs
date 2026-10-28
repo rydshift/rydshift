@@ -1,10 +1,12 @@
 //! Features not every engine ships: detected, and used through their token.
 
-use rydshift_browser::sys::{
+use rydshift::web::Error;
+use rydshift::web::host::Detected;
+use rydshift::web::sys::features;
+use rydshift::web::sys::{
     EyeDropper, File, MediaDecodingConfiguration, MediaDecodingType, ShareData, VideoConfiguration,
     Window,
 };
-use rydshift_browser::{Detected, Error, features};
 
 /// Shares a title where the engine can.
 pub async fn share(window: &Window, title: &str) -> Result<bool, Error> {

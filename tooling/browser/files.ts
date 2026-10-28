@@ -10,7 +10,7 @@ import { dictionaryFields, type Model, ownedFields } from "./model.ts";
 import { fileName, typeName } from "./names.ts";
 import type { Plan } from "./plan.ts";
 import type { RustFunction } from "./signatures.ts";
-import { renderDictionary, renderEnumeration, renderException, renderExceptions, renderFeature, renderFree, renderHandle, renderImpl, renderUnion } from "./render.ts";
+import { renderDictionary, renderEnumeration, renderException, renderExceptions, renderFeature, renderFree, renderHandle, renderImpl, renderUnion, WEB } from "./render.ts";
 import type { TypeMapper, Union } from "./types.ts";
 import { codeUnitOrder } from "./order.ts";
 
@@ -69,9 +69,9 @@ function imports(text: string, defined: ReadonlySet<string>, exported: ReadonlyS
 	const host = HOST_NAMES.filter((name) => named.has(name) && !defined.has(name));
 	const sys = [...named].filter((name) => exported.has(name) && !defined.has(name) && !HOST_NAMES.includes(name) && name !== "EventListener").sort();
 	let lines = "";
-	if (host.length > 0) lines += `use crate::host::{${host.join(", ")}};\n`;
-	if (named.has("EventListener")) lines += "use crate::events::EventListener;\n";
-	if (sys.length > 0) lines += `use crate::sys::{${sys.join(", ")}};\n`;
+	if (host.length > 0) lines += `use ${WEB}::host::{${host.join(", ")}};\n`;
+	if (named.has("EventListener")) lines += `use ${WEB}::events::EventListener;\n`;
+	if (sys.length > 0) lines += `use ${WEB}::sys::{${sys.join(", ")}};\n`;
 	return lines === "" ? "" : `${lines}\n`;
 }
 
@@ -152,7 +152,7 @@ export function rustFiles(plan: Plan, model: Model): Map<string, string> {
 					// as it is, and has no effect there.
 					if (gate.detect === null) return [{ idlName: field.name, rust: mapped.rust, required: false, ignored: true }];
 					tokensWritten.add(gate.name);
-					return [{ idlName: field.name, rust: `crate::Detected<crate::features::${gate.name}, ${mapped.rust}>`, required: false, ignored: false }];
+					return [{ idlName: field.name, rust: `${WEB}::host::Detected<${WEB}::sys::features::${gate.name}, ${mapped.rust}>`, required: false, ignored: false }];
 				});
 				add(dictionary.spec, { text: renderDictionary({ idlName: name, fields }), defines: [typeName(name)] });
 			}

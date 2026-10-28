@@ -1,5 +1,5 @@
 //! The vanilla playground: data and logic in Rust, and the page that shows them, built and
-//! driven from Rust through `rydshift_browser`.
+//! driven from Rust through `rydshift::web`.
 
 mod browser;
 mod cards;
@@ -21,7 +21,7 @@ pub fn start() {
         .and_then(|()| signup::wire(&page))
         .and_then(|()| threads::wire(&page))
     {
-        rydshift_browser::console::error(page.scope(), &error.to_string());
+        rydshift::web::console::error(page.scope(), &error.to_string());
     }
 }
 
@@ -31,10 +31,10 @@ pub async fn api_message() -> String {
 }
 
 async fn answered() -> String {
-    let Some(scope) = rydshift_browser::global() else {
+    let Some(scope) = rydshift::web::global() else {
         return "no browser".to_string();
     };
-    match rydshift_browser::net::get_text(&scope, "/api/test").await {
+    match rydshift::web::net::get_text(&scope, "/api/test").await {
         Ok(text) => text,
         Err(error) => format!("Fetch failed: {error}"),
     }

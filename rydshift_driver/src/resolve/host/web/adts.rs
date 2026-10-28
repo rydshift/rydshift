@@ -63,7 +63,7 @@ impl<'tcx> Resolver<'tcx> {
             let Some(HostItem::Member(name)) = read else {
                 self.error(
                     self.tcx.def_span(definition.did),
-                    "rydshift: a field of a dictionary names its member: `rydshift::web(member = \"..\")`",
+                    "rydshift: a field of a dictionary names its member: `rydshift_tool::web(member = \"..\")`",
                 );
                 return None;
             };
@@ -97,7 +97,7 @@ impl<'tcx> Resolver<'tcx> {
                 _ => {
                     self.error(
                         self.tcx.def_span(variant.def_id),
-                        "rydshift: a variant of an enumeration names its string: `rydshift::web(value = \"..\")`",
+                        "rydshift: a variant of an enumeration names its string: `rydshift_tool::web(value = \"..\")`",
                     );
                     return None;
                 }
@@ -138,7 +138,7 @@ impl<'tcx> Resolver<'tcx> {
                 Some(_) => {
                     self.error(
                         self.tcx.def_span(variant.def_id),
-                        "rydshift: a variant of a union says how it is told: `rydshift::web(instance_of = \"..\")` or `type_of`",
+                        "rydshift: a variant of a union says how it is told: `rydshift_tool::web(instance_of = \"..\")` or `type_of`",
                     );
                     return None;
                 }

@@ -1,0 +1,49 @@
+// The files of `sys` under `specs_p/`.
+//
+// Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
+// again; never edit it.
+
+include!("specs_p/page_lifecycle/part_0.rs");
+include!("specs_p/paint_timing/part_0.rs");
+include!("specs_p/payment_request/payment_request.rs");
+include!("specs_p/payment_request/part_1.rs");
+include!("specs_p/payment_request/part_2.rs");
+include!("specs_p/payment_request/payment_method_change_event.rs");
+include!("specs_p/payment_request/payment_options.rs");
+include!("specs_p/performance_measure_memory/part_0.rs");
+include!("specs_p/performance_timeline/part_0.rs");
+include!("specs_p/performance_timeline/performance_observer_entry_list.rs");
+include!("specs_p/periodic_background_sync/periodic_sync_manager.rs");
+include!("specs_p/periodic_background_sync/periodic_sync_event_init.rs");
+include!("specs_p/permissions/part_0.rs");
+include!("specs_p/permissions_policy/permissions_policy.rs");
+include!("specs_p/picture_in_picture/part_0.rs");
+include!("specs_p/picture_in_picture/picture_in_picture_window.rs");
+include!("specs_p/pointerevents/part_0.rs");
+include!("specs_p/pointerevents/part_1.rs");
+include!("specs_p/pointerevents/part_2.rs");
+include!("specs_p/pointerevents/part_3.rs");
+include!("specs_p/pointerevents/part_4.rs");
+include!("specs_p/pointerevents/pointer_event.rs");
+include!("specs_p/pointerevents/mouse_event.rs");
+include!(
+    "specs_p/pointerevents/mouse_event_init_mouse_event_screen_y_arg_client_x_arg_client_y_arg_ctrl_key_arg_alt_key_arg_shift_key_arg_meta_key_arg_button_arg_related_target_arg_arguments.rs"
+);
+include!("specs_p/pointerevents/part_8.rs");
+include!("specs_p/pointerevents/wheel_event.rs");
+include!("specs_p/pointerevents/mouse_event_init.rs");
+include!("specs_p/pointerlock/part_0.rs");
+include!("specs_p/prerendering_revamped/part_0.rs");
+include!("specs_p/presentation_api/part_0.rs");
+include!("specs_p/presentation_api/presentation_availability.rs");
+include!("specs_p/presentation_api/part_2.rs");
+include!("specs_p/presentation_api/presentation_connection_close_event.rs");
+include!("specs_p/presentation_api/part_4.rs");
+include!("specs_p/private_click_measurement/part_0.rs");
+include!("specs_p/prompt_api/language_model.rs");
+include!("specs_p/prompt_api/part_1.rs");
+include!("specs_p/prompt_api/language_model_expected.rs");
+include!("specs_p/push_api/part_0.rs");
+include!("specs_p/push_api/part_1.rs");
+include!("specs_p/push_api/push_subscription_change_event.rs");
+include!("specs_p/push_api/push_subscription_change_event_init.rs");

@@ -2,8 +2,8 @@
 
 Rust translated to Swift reaches Apple's frameworks through `rydshift::apple`: Foundation
 beneath, and AppKit, UIKit and SwiftUI above it, each a feature of the `rydshift` crate. A
-binding is ordinary Rust with a `rydshift::apple(..)` attribute, as a web binding is ordinary
-Rust with `rydshift::web(..)`; natively no value of a platform type exists, so nothing reached
+binding is ordinary Rust with a `rydshift_tool::apple(..)` attribute, as a web binding is ordinary
+Rust with `rydshift_tool::web(..)`; natively no value of a platform type exists, so nothing reached
 from one runs. A build targets one platform: macOS, iOS or Mac Catalyst.
 
 ## Where the bindings come from

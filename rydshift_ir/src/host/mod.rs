@@ -1,5 +1,5 @@
 //! What the platforms provide: the items a crate declares with a platform's attribute
-//! (`#[rydshift::web(..)]`), which are never translated. A binding's type is the platform's
+//! (`#[rydshift_tool::web(..)]`), which are never translated. A binding's type is the platform's
 //! own, and a call of one is the platform's operation. Each platform's bindings are its own
 //! module; a back end reaches the platforms its `Capabilities` lists.
 
@@ -13,7 +13,7 @@ use super::types::Type;
     serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug,
 )]
 pub enum HostPlatform {
-    /// The web's: `rydshift::web`.
+    /// The web's: `rydshift_tool::web`.
     Web,
 }
 

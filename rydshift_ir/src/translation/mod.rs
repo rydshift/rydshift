@@ -1,6 +1,6 @@
 //! The translation decisions a build configures (whitepaper §4): `[translation]` in
 //! `rydshift.toml` for every crate of the build, a table of it for a module, and
-//! `#[rydshift::translate(..)]` on an item or a module. The driver's decisions are Rust's
+//! `#[rydshift_tool::translate(..)]` on an item or a module. The driver's decisions are Rust's
 //! semantics; a back end declares its own, how its output is written, and the driver reads both
 //! from every scope alike. A construct is translated with the setting of the innermost scope that
 //! has one, out to the default.

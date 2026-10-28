@@ -207,7 +207,7 @@ impl<'tcx> Resolver<'tcx> {
                         _ => {
                             self.error(
                                 self.tcx.def_span(variant.def_id),
-                                "rydshift: a variant of exceptions holds the exception and says how it is told: `rydshift::web(dom_exception = \"..\")` or `error`",
+                                "rydshift: a variant of exceptions holds the exception and says how it is told: `rydshift_tool::web(dom_exception = \"..\")` or `error`",
                             );
                             return None;
                         }

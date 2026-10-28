@@ -4,7 +4,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use rydshift_browser::sys::HtmlInputElement;
+use rydshift::web::sys::HtmlInputElement;
 
 use crate::page::{Page, PageError, show};
 use crate::{

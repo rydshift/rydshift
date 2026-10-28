@@ -156,7 +156,7 @@ f32 = "f64"
 and per item with an attribute:
 
 ```rust
-#[cfg_attr(rydshift, rydshift::translate(bounds = "unchecked"))]
+#[cfg_attr(rydshift, rydshift_tool::translate(bounds = "unchecked"))]
 pub fn checksum(bytes: &[u8]) -> u32 { ... }
 ```
 
@@ -608,7 +608,7 @@ one that keeps exact parity.
 
 - **Scope:** who calls generated code. A program is Rust from end to end: it is
   started by its entry point, and JavaScript calls into it only where the
-  platform calls a closure the program handed it through `rydshift_browser`,
+  platform calls a closure the program handed it through `rydshift::web`,
   whose binding converts each value.
 - **Rule:** nothing is checked on entry. rustc checked the type of every
   argument at every call, and the generated code takes that as given, as the
@@ -621,8 +621,8 @@ one that keeps exact parity.
 
 - **Scope:** Rust that drives a page: the DOM, events, timers, `fetch`, storage,
   and every other API of the platform.
-- **Bindings:** `rydshift_browser` is ordinary Rust, generated from webref's
-  WebIDL. Each item carries `#[rydshift::web(..)]`, which only rydshift reads: a
+- **Bindings:** `rydshift::web` is ordinary Rust, generated from webref's
+  WebIDL. Each item carries `#[rydshift_tool::web(..)]`, which only rydshift reads: a
   handle type per interface, a function per way a member can be called, a struct
   per dictionary, an enum per enumeration, union and set of exceptions. A call of a
   binding is the platform's own operation in the generated code

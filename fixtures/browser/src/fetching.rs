@@ -1,7 +1,8 @@
 //! Fetching with options, reading a response, and URLs.
 
-use rydshift_browser::sys::{BodyInit, Global, HeadersInit, RequestInfo, RequestInit, Url};
-use rydshift_browser::{Error, JsValue};
+use rydshift::web::Error;
+use rydshift::web::host::JsValue;
+use rydshift::web::sys::{BodyInit, Global, HeadersInit, RequestInfo, RequestInit, Url};
 
 /// Posts `body` as text with a header, and gives the status and what came back.
 pub async fn post(scope: &Global, url: &str, body: &str) -> Result<(u16, String), Error> {
@@ -24,7 +25,7 @@ pub async fn post(scope: &Global, url: &str, body: &str) -> Result<(u16, String)
 
 /// The JSON of `url`, as any value of the platform.
 pub async fn json(scope: &Global, url: &str) -> Result<JsValue, Error> {
-    let response = rydshift_browser::net::get(scope, url).await?;
+    let response = rydshift::web::net::get(scope, url).await?;
     Ok(response.json().await?)
 }
 

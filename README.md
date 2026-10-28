@@ -246,13 +246,13 @@ rydshift_ir/         the IR, independent of rustc and of the output language, an
 rydshift_typescript/ the TypeScript back end: prints the IR through an oxc AST
 mirror/typescript/   @rydshift/mirror, the runtime library
 mirror/island/       the Rust every island is compiled with
-rydshift_browser/    the browser for translated Rust: the platform's API, generated
+rydshift/            the platforms for translated Rust: web, the browser's API generated
                      from its WebIDL, with listeners, timers, fetch and storage
 fixtures/            the parity fixtures crate, islands/ for functions set aside,
                      wrapping/ without overflow checks, edition2021/ for the
                      older edition, and fail/ for rejected programs
 tooling/             conformance runner, the native fixture probe, and browser/, the
-                     generator of rydshift_browser's bindings
+                     generator of the bindings of rydshift::web
 playground/          SvelteKit and vanilla JavaScript demos
 docs/                whitepaper and design notes
 ```

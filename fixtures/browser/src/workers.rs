@@ -1,9 +1,9 @@
 //! A worker running a function of the crate, with typed messages both ways.
 
-use rydshift_browser::Error;
-use rydshift_browser::events::EventListener;
-use rydshift_browser::sys::Global;
-use rydshift_browser::worker::{Worker, WorkerScope};
+use rydshift::web::Error;
+use rydshift::web::events::EventListener;
+use rydshift::web::sys::Global;
+use rydshift::web::worker::{Worker, WorkerScope};
 
 /// What the page asks the worker.
 pub enum Job {

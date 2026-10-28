@@ -1,4 +1,4 @@
-//! `#[rydshift::web(..)]`: what each entry says of the item it is on.
+//! `#[rydshift_tool::web(..)]`: what each entry says of the item it is on.
 
 use rustc_span::Span;
 use rydshift_ir::host::web::{

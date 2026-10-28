@@ -1,5 +1,5 @@
 //! What every crate compiled for the target is told about rydshift: the `rydshift` cfg, and the
-//! `rydshift` tool its attributes are named under (`#[cfg_attr(rydshift, rydshift::web(..))]`).
+//! `rydshift_tool` tool its attributes are named under (`#[cfg_attr(rydshift, rydshift_tool::web(..))]`).
 //! A build without rydshift sees neither, so such a crate compiles there as plain Rust.
 
 /// Adds the cfg and the tool to the rustc arguments of a crate compiled for the target.
@@ -15,7 +15,7 @@ pub(super) fn declare_tool(args: &mut Vec<String>) {
         [
             "--cfg=rydshift",
             "-Zcrate-attr=feature(register_tool)",
-            "-Zcrate-attr=register_tool(rydshift)",
+            "-Zcrate-attr=register_tool(rydshift_tool)",
         ]
         .map(String::from),
     );

@@ -3,12 +3,13 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
-use rydshift_browser::events::EventListener;
-use rydshift_browser::sys::{
+use rydshift::web::Error;
+use rydshift::web::events::EventListener;
+use rydshift::web::host::{Interface, JsFunction};
+use rydshift::web::sys::{
     AddEventListenerOptions, AddEventListenerOptionsOrBoolean, CustomEvent, CustomEventInit,
     Element, KeyboardEvent, MouseEvent, Window,
 };
-use rydshift_browser::{Error, Interface, JsFunction};
 
 /// Counts clicks with the pointer's position, and stops at the first key.
 pub fn track(element: &Element, last: Rc<Cell<(i32, i32)>>) -> (EventListener, EventListener) {

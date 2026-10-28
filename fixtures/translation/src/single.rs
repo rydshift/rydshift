@@ -9,7 +9,7 @@ fn scaled(value: f32) -> f32 {
 }
 
 /// Ten additions of a tenth, which drift from one only when each is rounded to an `f32`.
-#[cfg_attr(rydshift, rydshift::translate(f32 = "exact"))]
+#[cfg_attr(rydshift, rydshift_tool::translate(f32 = "exact"))]
 fn drifted() -> f32 {
     let mut total = 0.0_f32;
     for _ in 0..10 {

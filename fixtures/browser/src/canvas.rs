@@ -1,7 +1,7 @@
 //! Drawing on a canvas: a context told apart from the others a canvas can give.
 
-use rydshift_browser::Error;
-use rydshift_browser::sys::{
+use rydshift::web::Error;
+use rydshift::web::sys::{
     CanvasImageSource, CanvasRenderingContext2D, CanvasRenderingContext2DDrawImageArguments,
     HtmlCanvasElement, RenderingContext, StringOrCanvasGradientOrCanvasPattern,
 };

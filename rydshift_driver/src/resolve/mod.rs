@@ -96,7 +96,7 @@ pub struct Resolver<'tcx> {
     host_items: RefCell<FxHashMap<DefId, Option<host::HostItem>>>,
     /// What `[translation]` decides of the crate.
     translation: Translation,
-    /// What `#[rydshift::translate(..)]` sets on each item read so far.
+    /// What `#[rydshift_tool::translate(..)]` sets on each item read so far.
     attribute_settings: RefCell<FxHashMap<LocalDefId, Settings>>,
     /// Where each standard function called so far has integers of its own that the program
     /// holds otherwise than the runtime.

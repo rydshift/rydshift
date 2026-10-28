@@ -1,0 +1,175 @@
+// The tokens of what not every engine ships, each from detecting it.
+//
+// Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
+// again; never edit it.
+
+/// Proof that the scope has `HTMLInputElement.stepDown`.
+/// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.stepDown`).
+#[cfg_attr(rydshift, rydshift_tool::web(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlInputElementStepDown {
+    _detected: (),
+}
+
+impl HtmlInputElementStepDown {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::web(detect_member = "HTMLInputElement.stepDown")
+    )]
+    pub fn detect(scope: &crate::web::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLInputElement.webkitdirectory`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.webkitdirectory`).
+#[cfg_attr(rydshift, rydshift_tool::web(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlInputElementWebkitdirectory {
+    _detected: (),
+}
+
+impl HtmlInputElementWebkitdirectory {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::web(detect_member = "HTMLInputElement.webkitdirectory")
+    )]
+    pub fn detect(scope: &crate::web::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLInputElement.webkitEntries`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.webkitEntries`).
+#[cfg_attr(rydshift, rydshift_tool::web(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlInputElementWebkitEntries {
+    _detected: (),
+}
+
+impl HtmlInputElementWebkitEntries {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::web(detect_member = "HTMLInputElement.webkitEntries")
+    )]
+    pub fn detect(scope: &crate::web::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLInputElement.capture`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.capture`).
+#[cfg_attr(rydshift, rydshift_tool::web(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlInputElementCapture {
+    _detected: (),
+}
+
+impl HtmlInputElementCapture {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::web(detect_member = "HTMLInputElement.capture")
+    )]
+    pub fn detect(scope: &crate::web::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLInputElement.popoverTargetElement`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.popoverTargetElement`).
+#[cfg_attr(rydshift, rydshift_tool::web(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlInputElementPopoverTargetElement {
+    _detected: (),
+}
+
+impl HtmlInputElementPopoverTargetElement {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::web(detect_member = "HTMLInputElement.popoverTargetElement")
+    )]
+    pub fn detect(scope: &crate::web::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLInputElement.popoverTargetAction`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.popoverTargetAction`).
+#[cfg_attr(rydshift, rydshift_tool::web(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlInputElementPopoverTargetAction {
+    _detected: (),
+}
+
+impl HtmlInputElementPopoverTargetAction {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::web(detect_member = "HTMLInputElement.popoverTargetAction")
+    )]
+    pub fn detect(scope: &crate::web::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLButtonElement.command`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.command`).
+#[cfg_attr(rydshift, rydshift_tool::web(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlButtonElementCommand {
+    _detected: (),
+}
+
+impl HtmlButtonElementCommand {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::web(detect_member = "HTMLButtonElement.command")
+    )]
+    pub fn detect(scope: &crate::web::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLButtonElement.commandForElement`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.commandForElement`).
+#[cfg_attr(rydshift, rydshift_tool::web(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlButtonElementCommandForElement {
+    _detected: (),
+}
+
+impl HtmlButtonElementCommandForElement {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::web(detect_member = "HTMLButtonElement.commandForElement")
+    )]
+    pub fn detect(scope: &crate::web::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}
+
+/// Proof that the scope has `HTMLButtonElement.popoverTargetElement`.
+/// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.popoverTargetElement`).
+#[cfg_attr(rydshift, rydshift_tool::web(token))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HtmlButtonElementPopoverTargetElement {
+    _detected: (),
+}
+
+impl HtmlButtonElementPopoverTargetElement {
+    /// The token, if `scope` has the feature.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::web(detect_member = "HTMLButtonElement.popoverTargetElement")
+    )]
+    pub fn detect(scope: &crate::web::sys::Window) -> Option<Self> {
+        match scope.absent {}
+    }
+}

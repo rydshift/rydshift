@@ -1,7 +1,7 @@
 # Vanilla playground
 
 A page wired by Rust. The crate in `rust/` keeps the data and logic, and its `start` finds the
-page's controls and listens to them through `rydshift_browser`: listeners, a timer, `fetch`,
+page's controls and listens to them through `rydshift::web`: listeners, a timer, `fetch`,
 `localStorage`, an exception the platform throws, features only some engines ship, a panic
 that ends the program, and a sign-up form it checks and lists on submit. Its island is
 compiled to WebAssembly. `public/app.js` calls `start`, and runs self-tests that call the

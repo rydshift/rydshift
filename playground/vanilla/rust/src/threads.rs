@@ -3,8 +3,8 @@
 
 use std::thread;
 
-use rydshift_browser::sys::HtmlInputElement;
-use rydshift_browser::worker::{Worker, WorkerScope};
+use rydshift::web::sys::HtmlInputElement;
+use rydshift::web::worker::{Worker, WorkerScope};
 
 use crate::page::{Page, PageError, show};
 
@@ -17,7 +17,9 @@ pub fn squares_in_threads(count: u32) -> u64 {
             .map(|part| {
                 scope.spawn(move || {
                     let end = count.min((part + 1) * quarter);
-                    (part * quarter + 1..=end).map(|value| value * value).sum::<u64>()
+                    (part * quarter + 1..=end)
+                        .map(|value| value * value)
+                        .sum::<u64>()
                 })
             })
             .collect();
@@ -49,7 +51,7 @@ pub fn wire(page: &Page) -> Result<(), PageError> {
         Err(error) => {
             show(
                 &result,
-                &format!("Threads: {}", rydshift_browser::Error::from(error)),
+                &format!("Threads: {}", rydshift::web::Error::from(error)),
             );
             return Ok(());
         }
@@ -68,7 +70,10 @@ pub fn wire(page: &Page) -> Result<(), PageError> {
         Err(error) => show(&shown, &format!("Threads: {error}")),
     })?;
     page.on_click("threads-on-page", move || match count(&input) {
-        Ok(count) => show(&result, &format!("On the page: {}", squares_in_threads(count))),
+        Ok(count) => show(
+            &result,
+            &format!("On the page: {}", squares_in_threads(count)),
+        ),
         Err(error) => show(&result, &format!("Threads: {error}")),
     })
 }

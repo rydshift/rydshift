@@ -1,6 +1,6 @@
 /**
  * Playwright E2E tests for the vanilla playground's Browser card: the page wired by the Rust
- * crate through `rydshift_browser`, its listeners, timers, fetch, storage and feature detection.
+ * crate through `rydshift::web`, its listeners, timers, fetch, storage and feature detection.
  */
 import { expect, test } from "@playwright/test";
 import { openPage } from "./hooks.ts";

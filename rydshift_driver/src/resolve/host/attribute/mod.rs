@@ -1,4 +1,4 @@
-//! A platform's attribute (`#[rydshift::web(..)]`), read once from rustc into what it says of
+//! A platform's attribute (`#[rydshift_tool::web(..)]`), read once from rustc into what it says of
 //! its item.
 
 mod web;
@@ -12,8 +12,8 @@ use rustc_span::{Span, Symbol};
 use crate::resolve::Resolver;
 pub(in crate::resolve) use web::{Binding, HostItem, HostTypeKind};
 
-/// The path of each platform's attribute: `rydshift::web`.
-const PATHS: [[&str; 2]; 1] = [["rydshift", "web"]];
+/// The path of each platform's attribute: `rydshift_tool::web`.
+const PATHS: [[&str; 2]; 1] = [["rydshift_tool", "web"]];
 
 /// Whether `def_id` carries a platform's attribute.
 pub(in crate::resolve) fn has_host_attribute(tcx: TyCtxt<'_>, def_id: DefId) -> bool {

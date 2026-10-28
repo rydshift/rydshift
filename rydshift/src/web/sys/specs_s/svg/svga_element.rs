@@ -1,0 +1,152 @@
+// What `SVG` defines and adds to the platform's interfaces.
+//
+// Written by `tooling/browser/` from webref's WebIDL: `pixi run generate:browser` writes it
+// again; never edit it.
+
+/// `SVGAElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGAElement).
+/// Baseline widely available.
+#[cfg_attr(rydshift, rydshift_tool::web(interface = "SVGAElement"))]
+pub struct SvgaElement {
+    pub(in crate::web::sys) parent: SvgGraphicsElement,
+}
+
+impl std::ops::Deref for SvgaElement {
+    type Target = SvgGraphicsElement;
+
+    #[cfg_attr(rydshift, rydshift_tool::web(upcast))]
+    fn deref(&self) -> &SvgGraphicsElement {
+        &self.parent
+    }
+}
+
+impl Clone for SvgaElement {
+    #[cfg_attr(rydshift, rydshift_tool::web(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PartialEq for SvgaElement {
+    #[cfg_attr(rydshift, rydshift_tool::web(same))]
+    fn eq(&self, other: &Self) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Eq for SvgaElement {}
+
+impl Handle for SvgaElement {
+    #[cfg_attr(rydshift, rydshift_tool::web(upcast))]
+    fn as_value(&self) -> &JsValue {
+        match self.absent {}
+    }
+}
+
+impl Interface for SvgaElement {
+    #[cfg_attr(rydshift, rydshift_tool::web(instance_of = "SVGAElement"))]
+    fn from_value(value: &JsValue) -> Option<Self> {
+        value.absent()
+    }
+}
+
+impl SvgaElement {
+    /// `SVGAElement.target`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift_tool::web(getter = "target"))]
+    pub fn target(&self) -> SvgAnimatedString {
+        match self.absent {}
+    }
+
+    /// `SVGAElement.download`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SVGAElement.download`).
+    #[cfg_attr(rydshift, rydshift_tool::web(getter = "download"))]
+    pub fn download(&self, feature: crate::web::sys::features::SvgaElementDownload) -> String {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `SVGAElement.download`, written.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SVGAElement.download`).
+    #[cfg_attr(rydshift, rydshift_tool::web(setter = "download"))]
+    pub fn set_download(
+        &self,
+        feature: crate::web::sys::features::SvgaElementDownload,
+        value: &str,
+    ) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+
+    /// `SVGAElement.ping`.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.SVGAElement.ping`).
+    #[cfg_attr(rydshift, rydshift_tool::web(getter = "ping"))]
+    pub fn ping(&self, feature: crate::web::sys::features::SvgaElementPing) -> String {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `SVGAElement.ping`, written.
+    /// Shipped by Blink, not by every engine (browser-compat-data `api.SVGAElement.ping`).
+    #[cfg_attr(rydshift, rydshift_tool::web(setter = "ping"))]
+    pub fn set_ping(&self, feature: crate::web::sys::features::SvgaElementPing, value: &str) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+
+    /// `SVGAElement.rel`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SVGAElement.rel`).
+    #[cfg_attr(rydshift, rydshift_tool::web(getter = "rel"))]
+    pub fn rel(&self, feature: crate::web::sys::features::SvgaElementRel) -> String {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `SVGAElement.rel`, written.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SVGAElement.rel`).
+    #[cfg_attr(rydshift, rydshift_tool::web(setter = "rel"))]
+    pub fn set_rel(&self, feature: crate::web::sys::features::SvgaElementRel, value: &str) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+
+    /// `SVGAElement.relList`.
+    /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SVGAElement.relList`).
+    #[cfg_attr(rydshift, rydshift_tool::web(getter = "relList"))]
+    pub fn rel_list(&self, feature: crate::web::sys::features::SvgaElementRelList) -> DomTokenList {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `SVGAElement.referrerPolicy`.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SVGAElement.referrerPolicy`).
+    #[cfg_attr(rydshift, rydshift_tool::web(getter = "referrerPolicy"))]
+    pub fn referrer_policy(
+        &self,
+        feature: crate::web::sys::features::SvgaElementReferrerPolicy,
+    ) -> String {
+        let _ = feature;
+        match self.absent {}
+    }
+
+    /// `SVGAElement.referrerPolicy`, written.
+    /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SVGAElement.referrerPolicy`).
+    #[cfg_attr(rydshift, rydshift_tool::web(setter = "referrerPolicy"))]
+    pub fn set_referrer_policy(
+        &self,
+        feature: crate::web::sys::features::SvgaElementReferrerPolicy,
+        value: &str,
+    ) {
+        let _ = (feature, value);
+        match self.absent {}
+    }
+}
+
+impl SvgaElement {
+    /// `SVGAElement.href`.
+    /// Baseline widely available.
+    #[cfg_attr(rydshift, rydshift_tool::web(getter = "href"))]
+    pub fn href(&self) -> SvgAnimatedString {
+        match self.absent {}
+    }
+}

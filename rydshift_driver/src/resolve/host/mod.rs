@@ -1,4 +1,4 @@
-//! Items a crate declares with a platform's attribute (`#[rydshift::web(..)]`): the
+//! Items a crate declares with a platform's attribute (`#[rydshift_tool::web(..)]`): the
 //! platform's types, and functions that are operations on the platform. None of them is
 //! translated; a call of one is the operation, where the back end reaches the platform.
 

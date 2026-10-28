@@ -1,4 +1,4 @@
-//! What decides how each item is translated: `#[rydshift::translate(..)]` on it and on what it is
+//! What decides how each item is translated: `#[rydshift_tool::translate(..)]` on it and on what it is
 //! in, the tables of `[translation.modules]` for the modules it is in, then `[translation]`.
 
 use rustc_ast::MetaItemInner;
@@ -14,8 +14,8 @@ use rydshift_ir::translation::{BOUNDS, Bounds, INTEGERS, Integers, Panics, Setti
 
 use super::Resolver;
 
-/// The path of the attribute: `rydshift::translate`.
-const TRANSLATE_PATH: [&str; 2] = ["rydshift", "translate"];
+/// The path of the attribute: `rydshift_tool::translate`.
+const TRANSLATE_PATH: [&str; 2] = ["rydshift_tool", "translate"];
 
 /// Why `written`, a decision that is the program's, is set in no scope narrower than the build.
 fn only_for_the_build(written: &str) -> String {
@@ -47,7 +47,7 @@ impl<'tcx> Resolver<'tcx> {
             })
     }
 
-    /// Reads every `#[rydshift::translate(..)]` of the crate, so one that means nothing is an
+    /// Reads every `#[rydshift_tool::translate(..)]` of the crate, so one that means nothing is an
     /// error whether anything is translated with it or not, and checks that each table of
     /// `[translation.modules]` names a module of the crate.
     pub(in crate::resolve) fn read_translation(&self) {
@@ -90,7 +90,7 @@ impl<'tcx> Resolver<'tcx> {
         }
     }
 
-    /// What `#[rydshift::translate(..)]` on `def` sets. Read once; one that means nothing is
+    /// What `#[rydshift_tool::translate(..)]` on `def` sets. Read once; one that means nothing is
     /// reported, and sets nothing.
     fn attribute_settings(&self, def: LocalDefId) -> Settings {
         if let Some(known) = self.attribute_settings.borrow().get(&def) {
@@ -102,7 +102,7 @@ impl<'tcx> Resolver<'tcx> {
             let Some(list) = attribute.meta_item_list() else {
                 self.error(
                     attribute.span(),
-                    "rydshift: a translate attribute is a list: `rydshift::translate(decision = \"strategy\")`",
+                    "rydshift: a translate attribute is a list: `rydshift_tool::translate(decision = \"strategy\")`",
                 );
                 continue;
             };

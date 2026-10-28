@@ -12,7 +12,7 @@ and a thread that writes through a shared reference writes into a copy nobody re
 pool that approximates Rayon's `par_iter` has the same flaw for anything but pure functions of
 copied data, and the compiler cannot tell those apart from the rest at the call.
 
-So `std::thread` and Rayon are never mapped onto workers. Workers are what `rydshift_browser`
+So `std::thread` and Rayon are never mapped onto workers. Workers are what `rydshift::web`
 offers for running code off the page's thread: a typed worker spawned from a Rust function,
 with messages both ways through a codec, as explicit as a worker is in JavaScript.
 
@@ -53,7 +53,7 @@ waits for never start, since it loads a worker's script through that thread. An 
 threads loads anywhere memory can be shared, and on a thread that may not wait it starts no
 thread, so nothing of it waits for one: a call that would start a thread or sleep there aborts
 the program with that reason. A program that uses threads runs its island in a worker, where
-`rydshift_browser`'s `worker` module puts it, and the page talks to it through messages.
+`rydshift::web`'s `worker` module puts it, and the page talks to it through messages.
 
 Shared memory needs the page served cross-origin isolated
 (`Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`).

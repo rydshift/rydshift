@@ -3,12 +3,12 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
-use rydshift_browser::render::AnimationFrame;
-use rydshift_browser::sys::{
+use rydshift::web::render::AnimationFrame;
+use rydshift::web::sys::{
     BooleanOrScrollIntoViewOptions, Element, ScrollBehavior, ScrollIntoViewOptions, Window,
 };
-use rydshift_browser::timers::{Interval, Timeout};
-use rydshift_browser::{Error, task};
+use rydshift::web::timers::{Interval, Timeout};
+use rydshift::web::{Error, task};
 
 /// Ticks every `milliseconds` until the guard goes, and runs `done` once after a second.
 pub fn tick(

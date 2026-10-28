@@ -7,7 +7,7 @@ edition = "2024"
 path = "src/lib.rs"
 
 [dependencies]
-rydshift_browser = { path = "../../../rydshift_browser" }
+rydshift = { path = "../../../rydshift", features = ["web"] }
 
 # Keep this crate standalone (not part of parent workspace)
 [workspace]
