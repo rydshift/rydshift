@@ -194,6 +194,11 @@ impl<'ir> Lowering<'ir, '_> {
                 target: SwiftExpression::Name(owned.flag.clone()),
                 value: SwiftExpression::Literal(Literal::Bool(false)),
             });
+        } else if let Some(flag) = self.captured.get(&local) {
+            out.push(Statement::Assign {
+                target: SwiftExpression::Name(flag.clone()),
+                value: SwiftExpression::Literal(Literal::Bool(false)),
+            });
         }
     }
 

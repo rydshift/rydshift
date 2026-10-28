@@ -440,6 +440,16 @@ impl SwiftCodegen<'_> {
                 path: vec!["Swift".to_owned(), "ArraySlice".to_owned()],
                 arguments: vec![self.swift_type(element, span)?],
             },
+            Type::Function {
+                params,
+                output,
+                captures,
+                ..
+            } if self.owns(captures) => {
+                let mut parts = self.swift_types(params, span)?;
+                parts.push(self.swift_type(output, span)?);
+                Runtime::Owning.ty(parts)
+            }
             Type::Function { params, output, .. } => self.function_type(params, output, span)?,
             Type::TraitObject(_) => return self.unsupported(span, "a trait object"),
             Type::Std(std_type, _) => {

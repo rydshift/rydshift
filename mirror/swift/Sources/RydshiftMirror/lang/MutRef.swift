@@ -16,3 +16,14 @@ public struct MutRef<T> {
         nonmutating set { write(newValue) }
     }
 }
+
+extension MutRef {
+    /// A `&mut` of an unsized place made from one of a sized place, `&mut dyn FnMut()` of
+    /// `&mut F`: it reads what `read` makes of the place. Rust assigns no value to an unsized
+    /// place, so nothing writes through it.
+    public static func unsized<Source>(
+        _ source: MutRef<Source>, _ read: @escaping (Source) -> T
+    ) -> MutRef<T> {
+        MutRef(get: { read(source.value) }, set: { _ in })
+    }
+}

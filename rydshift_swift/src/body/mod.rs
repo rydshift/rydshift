@@ -66,6 +66,9 @@ pub(crate) struct Lowering<'ir, 'module> {
     targets: BTreeMap<TargetId, Target>,
     /// The scopes open where lowering is, each with the locals it owns that have drop glue.
     drops: Vec<owned::DropScope>,
+    /// What the closure being lowered owns of what it took, by the flag that says it still holds
+    /// it: a move clears it, and the closure's drop drops what it still holds.
+    captured: BTreeMap<LocalId, String>,
 }
 
 impl<'ir, 'module> Lowering<'ir, 'module> {
@@ -79,6 +82,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             held: BTreeSet::new(),
             targets: BTreeMap::new(),
             drops: Vec::new(),
+            captured: BTreeMap::new(),
         }
     }
 

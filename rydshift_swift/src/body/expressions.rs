@@ -131,11 +131,15 @@ impl<'ir> Lowering<'ir, '_> {
                 .module
                 .unsupported(Some(span), "a constant of a trait's impl"),
             ExpressionKind::Cast(operand) => self.cast(operand, &expression.ty, span, out),
-            ExpressionKind::Coerce { kind, operand } => self.coerce(kind, operand, span, out),
+            ExpressionKind::Coerce { kind, operand } => {
+                self.coerce(kind, operand, &expression.ty, span, out)
+            }
             ExpressionKind::Let { .. } => self.module.unsupported(Some(span), "`if let`"),
             ExpressionKind::CallValue {
-                callee, arguments, ..
-            } => self.call_value(callee, arguments, span, out),
+                callee,
+                arguments,
+                receiver,
+            } => self.call_value(callee, arguments, *receiver, &expression.ty, span, out),
             ExpressionKind::Closure {
                 kind: ClosureKind::Function,
                 params,

@@ -47,6 +47,16 @@ impl Glue {
 }
 
 impl SwiftCodegen<'_> {
+    /// Whether a function value that captures `captures` is the runtime's `Owning`: what owns
+    /// a value with glue, or may.
+    pub(crate) fn owns(&self, captures: &Captures) -> bool {
+        match captures {
+            Captures::None => false,
+            Captures::Owned(owned) => owned.iter().any(|part| self.glue(part) != Glue::Nothing),
+            Captures::Unknown => true,
+        }
+    }
+
     /// What dropping a value of `ty` runs. A type parameter's is nothing: no generic item is
     /// handed a type with glue for one that may need it.
     pub(crate) fn glue(&self, ty: &Type) -> Glue {
@@ -116,19 +126,12 @@ impl SwiftCodegen<'_> {
             | Type::Projection { .. }
             | Type::TraitObject(_)
             | Type::Host(_) => Glue::Nothing,
+            // A closure that owns a value with glue, and a `dyn Fn…`, is the runtime's `Owning`,
+            // which drops what it owns.
             Type::Function { captures, .. } => match captures {
                 Captures::None => Glue::Nothing,
-                Captures::Owned(owned) => match parts(owned, visiting) {
-                    Glue::Nothing => Glue::Nothing,
-                    Glue::Runs | Glue::Untranslated(_) | Glue::UntranslatedStd(_) => {
-                        Glue::Untranslated(
-                            "the drop of a closure that owns a value with a destructor",
-                        )
-                    }
-                },
-                Captures::Unknown => Glue::Untranslated(
-                    "the drop of a function value that may own a value with a destructor",
-                ),
+                Captures::Owned(owned) => parts(owned, visiting),
+                Captures::Unknown => Glue::Runs,
             },
         };
         visiting.pop();
@@ -209,6 +212,9 @@ impl SwiftCodegen<'_> {
                 Some(held) => self.drop_value(held, value.member("value"), span)?,
                 None => Vec::new(),
             },
+            Type::Function { .. } => vec![Statement::Expression(
+                value.member("drop").call(Vec::new()).tried(),
+            )],
             Type::Std(..)
             | Type::Unit
             | Type::Never
@@ -221,7 +227,6 @@ impl SwiftCodegen<'_> {
             | Type::Slice(_)
             | Type::Parameter(_)
             | Type::Projection { .. }
-            | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_) => {
                 self.error(span, "rydshift: drop glue of a type it has no glue for");

@@ -3,19 +3,25 @@
 //! which a Swift closure captures by reference.
 
 use rydshift_ir::call::{Call, CallItem};
-use rydshift_ir::expression::{Capture, Expression, ExpressionKind};
+use rydshift_ir::expression::{CallReceiver, Capture, Expression, ExpressionKind};
 use rydshift_ir::item::Param;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::{Dest, Lowering};
+use crate::drops::drop_each;
 use crate::index::Owner;
-use crate::runtime::panic_type;
-use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::runtime::{Runtime, panic_type};
+use crate::swift::{
+    Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
+};
 use crate::types::changed_in_place;
 
 impl<'ir> Lowering<'ir, '_> {
-    /// A closure of `ty` with `params` and `body`, which takes `captures` by value.
+    /// A closure of `ty` with `params` and `body`, which takes `captures` by value. One that owns
+    /// a value with glue is the runtime's `Owning`, whose drop drops each of them it still holds,
+    /// in the order it took them: a move out of one in its body clears the flag that says so.
     pub(crate) fn closure(
         &mut self,
         params: &'ir [Param],
@@ -25,7 +31,12 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let Type::Function { output, .. } = ty else {
+        let Type::Function {
+            output,
+            captures: owned_types,
+            ..
+        } = ty
+        else {
             self.module
                 .error(span, "rydshift: a closure of a type that is no function's");
             return None;
@@ -33,6 +44,7 @@ impl<'ir> Lowering<'ir, '_> {
         // The body reads its copy of what it takes through the local, which goes on being the
         // local's own outside it.
         let mut copies = Vec::new();
+        let mut owned = Vec::new();
         for capture in captures {
             let value = self.value(&capture.value, out)?;
             let ty = self.ty(&capture.value.ty, span)?;
@@ -44,32 +56,87 @@ impl<'ir> Lowering<'ir, '_> {
             copies.push((capture.local, name.clone()));
             out.push(if self.copy_variable(capture.local) {
                 Statement::Var {
-                    name,
+                    name: name.clone(),
                     ty: Some(ty),
                     value: Some(value),
                 }
             } else {
                 Statement::Let {
-                    name,
+                    name: name.clone(),
                     ty: Some(ty),
                     value: Some(value),
                 }
             });
+            if self.module.has_glue(&capture.value.ty, span)? {
+                let flag = self.fresh(&format!("owned_{name}"));
+                out.push(Statement::Var {
+                    name: flag.clone(),
+                    ty: Some(SwiftType::named("Swift", &["Bool"])),
+                    value: Some(SwiftExpression::Literal(Literal::Bool(true))),
+                });
+                owned.push((capture.local, name, flag, &capture.value.ty));
+            }
         }
         let previous: Vec<(LocalId, Option<String>)> = copies
             .into_iter()
             .map(|(local, name)| (local, self.rename(local, name)))
             .collect();
-        // Its body leaves none of the scopes or the loops of the code around it.
+        // Its body leaves none of the scopes or the loops of the code around it, and owns
+        // nothing a closure around it took.
         let drops = std::mem::take(&mut self.drops);
         let targets = std::mem::take(&mut self.targets);
+        let captured = std::mem::replace(
+            &mut self.captured,
+            owned
+                .iter()
+                .map(|(local, _, flag, _)| (*local, flag.clone()))
+                .collect(),
+        );
         let lowered = self.closure_body(params, body, output, span);
         self.drops = drops;
         self.targets = targets;
+        self.captured = captured;
         for (local, name) in previous.into_iter().rev() {
             self.restore(local, name);
         }
-        lowered
+        let function = lowered?;
+        if !self.module.owns(owned_types) {
+            return Some(function);
+        }
+        let mut dropped = Vec::new();
+        for (_, name, flag, ty) in &owned {
+            let glue = self
+                .module
+                .drop_value(ty, SwiftExpression::name(name), span)?;
+            dropped.push(vec![Statement::If {
+                condition: Runtime::Live
+                    .value()
+                    .member("holds")
+                    .call(vec![SwiftExpression::name(flag)]),
+                then: std::iter::once(Statement::Assign {
+                    target: SwiftExpression::name(flag),
+                    value: SwiftExpression::Literal(Literal::Bool(false)),
+                })
+                .chain(glue)
+                .collect(),
+                otherwise: None,
+            }]);
+        }
+        Some(Runtime::Owning.value().call_with(vec![
+            Argument {
+                label: None,
+                value: function,
+            },
+            Argument {
+                label: Some("drop".to_owned()),
+                value: SwiftExpression::Closure {
+                    params: Vec::new(),
+                    throws: Some(panic_type()),
+                    output: SwiftType::unit(),
+                    body: drop_each(dropped),
+                },
+            },
+        ]))
     }
 
     fn closure_body(
@@ -101,11 +168,14 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// A call of the value `callee` is with `arguments`: of what it borrows, where a borrow of
-    /// one is called.
+    /// one is called. One that consumes a closure owning a value with glue drops what it still
+    /// holds when the call ends, however it ends, as Rust drops what `call_once` was handed.
     pub(crate) fn call_value(
         &mut self,
         callee: &'ir Expression,
         arguments: &'ir [Expression],
+        receiver: CallReceiver,
+        output: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -139,7 +209,47 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             function
         };
-        Some(function.call(values.collect()).tried())
+        // A box of a function is called as what it holds, as Rust's `impl Fn for Box<F>` calls.
+        let callee_ty = called.ty.peel_references();
+        let (function, held_ty) = if let Type::Std(StdType::Box, held) = callee_ty {
+            (function.member("value"), held.first())
+        } else {
+            (function, Some(callee_ty))
+        };
+        let owning =
+            matches!(held_ty, Some(Type::Function { captures, .. }) if self.module.owns(captures));
+        if !owning {
+            return Some(function.call(values.collect()).tried());
+        }
+        let arguments: Vec<SwiftExpression> = values.collect();
+        if receiver == CallReceiver::Borrowed {
+            return Some(function.member("call").call(arguments).tried());
+        }
+        let held = self.spill(function, out);
+        let call = held.clone().member("call").call(arguments).tried();
+        let ty = self.ty(output, span)?;
+        Some(
+            Runtime::Panics
+                .value()
+                .member("withCleanup")
+                .call(vec![
+                    SwiftExpression::Closure {
+                        params: Vec::new(),
+                        throws: Some(panic_type()),
+                        output: ty,
+                        body: vec![Statement::Return(Some(call))],
+                    },
+                    SwiftExpression::Closure {
+                        params: Vec::new(),
+                        throws: Some(panic_type()),
+                        output: SwiftType::unit(),
+                        body: vec![Statement::Expression(
+                            held.member("drop").call(Vec::new()).tried(),
+                        )],
+                    },
+                ])
+                .tried(),
+        )
     }
 
     /// The function `call` names as a value: a function of the crate's that is not generic.

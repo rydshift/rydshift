@@ -281,6 +281,7 @@ pub mod module_visibility;
 pub mod object_traits;
 pub mod operand_order_places;
 pub mod option_result_rest;
+pub mod owning_closures;
 pub mod phantom_names;
 pub mod pointer_identity;
 pub mod poll_values;

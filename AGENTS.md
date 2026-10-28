@@ -171,8 +171,13 @@ code in the parity suite and the vanilla playground.
   and a `return`, `break` or `continue` drops it before it leaves. A local that may move out has
   a flag, read through `Live.holds` so Swift does not warn of a drop a move left unreachable on
   one path. What is not generated yet (a temporary, a partial move or an assignment of a value
-  with glue, generic code handed one) is an error at its span. Every function and
-  closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
+  with glue, generic code handed one) is an error at its span. A closure that owns a value with
+  glue, and a `dyn Fn…`, is the runtime's `Owning`, generic at what it takes and gives
+  (`lang/Owning.swift`: Swift does not compile a closure that throws `Panic` held as a value of a
+  generic type): its drop drops each capture it still holds, under a flag a move in its body
+  clears, and a call that consumes it drops what it still holds once the call ends
+  (`body/closures.rs`); a box of, or a reference to, a function coerced to a `dyn Fn…` wraps it in
+  one with nothing to drop (`body/coercions.rs`). Every function and closure throws a `Panic`, and integer arithmetic that Rust checks is the runtime's `Integer<T>`.
   A numeric type's method is the member of the runtime's `Integer<T>` or `Floating<T>` that Rust's
   name is in camel case (`calls/numbers.rs`), and a float's math that Rust asks the C library for
   is asked of the platform's, through the runtime's `RustFloat` (`num/float/Libm.swift`).
