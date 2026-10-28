@@ -68,8 +68,10 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         }
     }
 
+    /// Whether a copy of a value of `def_id` copies its parts: a platform's type is copied as
+    /// itself, and none of its fields is translated.
     fn holds_value(&self, def_id: DefId) -> bool {
-        self.resolver.is_user(def_id)
+        (self.resolver.is_user(def_id) && !self.resolver.is_host_type(def_id))
             || matches!(
                 StdType::parse(&std_path(self.resolver.tcx, def_id)),
                 Some(
