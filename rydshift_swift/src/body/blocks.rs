@@ -76,6 +76,13 @@ impl<'ir> Lowering<'ir, '_> {
                 (Pattern::Binding { .. }, _, None) => {
                     self.binding(pattern, initializer.as_deref(), out)
                 }
+                // `let _ = value;` of what has no glue only evaluates the value.
+                (Pattern::Wildcard, Some(initializer), None)
+                    if !self.module.has_glue(&initializer.ty, initializer.span)? =>
+                {
+                    self.lower_into(initializer, &Dest::Discard, out)?;
+                    Some(None)
+                }
                 (_, Some(initializer), _) => {
                     self.destructure(pattern, initializer, otherwise.as_ref(), out)?;
                     Some(None)
