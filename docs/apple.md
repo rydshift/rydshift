@@ -75,6 +75,15 @@ graph says, and Catalyst has what iOS has where it says nothing of its own.
   conforms to (`NSView`'s `identifier`, `UIView`'s `accessibilityIdentifier`) is a member of the
   class nearest the root that conforms, running where the class does; a graph lists it only on
   the protocol.
+- **Protocols.** An Objective-C protocol is two items: `any` of it is a handle
+  (`AnyNsWindowDelegate`), which a delegate property takes, and a trait (`NsWindowDelegate`) a type
+  of Rust's conforms to through an adapter. The trait's methods are the protocol's requirements
+  and those of the protocols it inherits but `NSObject`'s, each of the main actor's; one the
+  protocol does not require has a body, which runs nothing, written as a line of
+  `rydshift::apple::host`'s `optional_requirement!` so that a trait of many fits a file. A protocol
+  is adoptable where every requirement it requires is bound, Swift takes its adapter on each
+  platform, and its trait fits in one file once formatted; an optional one that is not bound is
+  left out, which the platform then sees as one the adapter does not respond to.
 - **Raw values** are in no graph: a program the generator compiles and runs on the Mac reads
   each.
 - **Swift is asked.** Each binding becomes a probe, a function that makes its call as a
@@ -129,6 +138,31 @@ refuses a call Rust would refuse: an `FnMut` while it runs, an `FnOnce` a second
 `FnOnce` drops what it owns as its call ends, since the call consumes it; any other the platform
 keeps is dropped when the platform lets go of it, on the main thread.
 
+### Protocols and adapters
+
+A delegate, a data source, or anything else the platform calls by a protocol is a Rust value
+whose type implements the protocol's trait: `impl NsWindowDelegate for Closer`, writing the
+requirements it answers. `AnyNsWindowDelegate::new(main, value)` makes its adapter, an object of
+a class the Swift back end writes for the impl, `NSObject`'s subclass, that holds the value and
+has a method for each requirement the impl writes and none other: the platform asks a delegate
+whether it responds to a requirement, and does what it does without one where it does not. Each
+method is an entry into the program through `Boundary`, handed `MainThread` and what the
+platform hands as Rust's, and gives back what the impl's method gives. The handle is what keeps
+the adapter: AppKit and UIKit hold a delegate weakly, so the value is dropped when Rust drops
+the last handle and the platform lets go of it, on the main thread.
+
+The attribute of the trait is `adapter = "AppKit.NSWindowDelegate"`, of each method
+`requirement = "windowShouldClose(_:)"`, and of the binding that makes an adapter `adapt`, on a
+function of `MainThread` and a value of its type parameter bounded by the trait, which gives the
+handle (`protocol = "AppKit.NSWindowDelegate"`). A requirement takes `&self`, since the platform
+may call the adapter again while a method runs, then its proofs, then the arguments its name
+labels. Only the platform calls a requirement an impl leaves out, so Rust calls one only where
+the impl that writes it is known; a call through a bound, or of one the impl does not write, is an
+error. An impl of the trait is of one type of the crate's and not generic, since an adapter is one
+class, and an adapter is the main actor's, which the build's `isolation` must be.
+
+### Actions, timers and notifications
+
 A control's action is a selector sent to a target, which neither Rust nor a closure is.
 `rydshift::apple::actions::{appkit, uikit}::on_action` hands the control `RydshiftApple`'s
 `ActionTarget`, an object that calls a `main` callback, and gives a guard, `Action`, which keeps
@@ -139,6 +173,10 @@ control still sends to it, and drops the closure. UIKit's is the control's prima
 the closure, as `rydshift::web::timers`' do. `rydshift::apple::notifications::observe` hands a
 notification center `NotificationTarget`, which hands each notification of a name to a closure:
 during the post where it is posted on the main thread, and after a hop to it otherwise.
+
+A UIKit app is started by `rydshift::apple::application::run(main, connect)`: UIKit makes an
+app's delegates itself, of classes it is named, so they are `RydshiftApple`'s, and `connect` makes
+the window of each scene that connects, which the scene's delegate keeps.
 
 Natively, what reaches the platform through no value of it takes a proof that no native code
 has: `Platform`, which `Platform::detect()` gives in every translation, or `MainThread`. Its
@@ -214,8 +252,12 @@ with `-swift-version 6 -warnings-as-errors` for macOS 15, the iOS 18 Simulator a
 
 A binding is tested by the app that uses it, driven through its interface by XCUITest:
 `xcodebuild test` on each platform's destination, finding controls by accessibility identifier.
-`playground/apple` is one: `pixi run apple:test:macos` translates its crate, generates its project
-and runs its UI test. Xcode builds it with the toolchain `.swift-version` pins (`-toolchain`),
+`playground/apple` has two: an AppKit app (`pixi run apple:test:macos`) and a UIKit app, which
+runs on iOS and Mac Catalyst (`pixi run apple:test:ios`, `apple:test:catalyst`). Each task
+translates the app's crate, generates its project and runs its UI tests. Each app has a project
+of its own: Xcode resolves one graph of packages for a project, and the two translations are
+packages of the same modules. The UIKit app is translated for iOS and for Catalyst, and one
+package serves both only where the two translations are the same. Xcode builds it with the toolchain `.swift-version` pins (`-toolchain`),
 which swiftly installs where Xcode finds toolchains, and resolves its packages with the package
 manager of its own Swift, so the runtime's manifest is of a version that one reads.
 
@@ -223,7 +265,8 @@ manager of its own Swift, so the runtime's manifest is of a version that one rea
   which asks for a password each time unless it was enabled once with
   `sudo automationmodetool enable-automationmode-without-authentication`. Without it the runner
   fails with "Timed out while enabling automation mode."
-- **iOS**: `-destination 'platform=iOS Simulator,name=<device>'`.
+- **iOS**: `-destination 'platform=iOS Simulator,name=<device>'`, the first iPhone simulator
+  installed unless `RYDSHIFT_IOS_SIMULATOR` names one.
 - **Mac Catalyst**: `-destination 'platform=macOS,variant=Mac Catalyst'`, from a target with
   `SUPPORTS_MACCATALYST = YES` whose platforms are `iphoneos iphonesimulator`. A target that also
   lists `macosx` builds natively for the Mac and offers no Catalyst destination, and a setting

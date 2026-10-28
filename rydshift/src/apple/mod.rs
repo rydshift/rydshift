@@ -10,6 +10,8 @@
 pub mod actions;
 #[cfg(feature = "appkit")]
 pub mod appkit;
+#[cfg(feature = "uikit")]
+pub mod application;
 pub mod available;
 #[cfg(feature = "core_graphics")]
 pub mod core_graphics;

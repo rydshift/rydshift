@@ -25,10 +25,14 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kerne
 "generate:numeric" = "node tooling/generate-numeric-modules.ts"
 "generate:browser" = "deno run -A tooling/browser/generate.ts"
 "generate:apple" = "deno run -A tooling/apple/generate.ts"
-# The Apple playground: its crate translated and its Xcode project generated, then its AppKit app
-# driven through its interface by XCUITest.
-"apple:transpile" = { cmd = "deno run -A playground/apple/scripts/transpile.ts", depends-on = ["build:compiler"] }
-"apple:test:macos" = { cmd = "deno run -A playground/apple/scripts/test.ts", depends-on = ["apple:transpile"] }
+# The Apple playground: each app's crate translated and its Xcode project generated, then the app
+# driven through its interface by XCUITest: the AppKit app on the Mac, the UIKit app on the iOS
+# Simulator and Mac Catalyst.
+"apple:transpile:appkit" = { cmd = "deno run -A playground/apple/scripts/transpile.ts appkit", depends-on = ["build:compiler"] }
+"apple:transpile:uikit" = { cmd = "deno run -A playground/apple/scripts/transpile.ts uikit", depends-on = ["build:compiler"] }
+"apple:test:macos" = { cmd = "deno run -A playground/apple/scripts/test.ts macos", depends-on = ["apple:transpile:appkit"] }
+"apple:test:ios" = { cmd = "deno run -A playground/apple/scripts/test.ts ios", depends-on = ["apple:transpile:uikit"] }
+"apple:test:catalyst" = { cmd = "deno run -A playground/apple/scripts/test.ts catalyst", depends-on = ["apple:transpile:uikit"] }
 # The generator's rules on small samples of IDL and specification text.
 "test:generator" = "deno check tooling/bindings tooling/browser tooling/apple && npx vitest run --root tooling"
 "build:mirror" = { cmd = "deno run -A npm:typescript@7.0.2/tsc -p mirror/typescript", depends-on = ["build:kernels"] }

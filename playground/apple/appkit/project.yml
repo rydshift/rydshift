@@ -1,13 +1,13 @@
-# The Apple playground's Xcode project, which `scripts/transpile.ts` generates with xcodegen once it
-# has translated the crate: the app is `App/` over the translation's package and the runtime's.
-name: Playground
+# The AppKit app's Xcode project, which `scripts/transpile.ts appkit` generates with xcodegen once
+# it has translated the crate: the app is `App/` over the translation's package and the runtime's.
+name: AppKitPlayground
 options:
   bundleIdPrefix: dev.rydshift.playground
   deploymentTarget:
     macOS: "15.0"
 packages:
   Runtime:
-    path: ../../mirror/swift
+    path: ../../../mirror/swift
   Generated:
     path: generated
 settings:
@@ -34,7 +34,7 @@ targets:
       - package: Runtime
         product: RydshiftApple
       - package: Generated
-        product: playground_apple
+        product: playground_appkit
   AppKitPlaygroundUITests:
     type: bundle.ui-testing
     platform: macOS

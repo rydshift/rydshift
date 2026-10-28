@@ -1,5 +1,5 @@
 [package]
-name = "playground_apple"
+name = "playground_uikit"
 version = "0.1.0"
 edition = "2024"
 
@@ -7,7 +7,7 @@ edition = "2024"
 path = "src/lib.rs"
 
 [dependencies]
-rydshift = { path = "../../../rydshift", features = ["appkit"] }
+rydshift = { path = "../../../../rydshift", features = ["uikit"] }
 
 # Keep this crate standalone (not part of parent workspace)
 [workspace]

@@ -1,22 +1,34 @@
 #!/usr/bin/env -S deno run -A
 /**
- * Translation for the Apple playground.
+ * Translation for one of the Apple playground's apps: `appkit`, or `uikit`, which runs on iOS and
+ * Mac Catalyst.
  *
- * Translates the playground's Rust crate to Swift, writes the Swift package the app builds it
- * from, each crate a module of its own, and generates the Xcode project around them.
+ * Translates the app's Rust crate to Swift, writes the Swift package the app builds it from, each
+ * crate a module of its own, and generates the app's Xcode project around them. The UIKit app is
+ * translated for iOS and for Mac Catalyst, and one package serves both only where the two are the
+ * same.
+ *
+ * usage: deno run -A scripts/transpile.ts <appkit | uikit>
  */
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const PLAYGROUND_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT_DIR = resolve(PLAYGROUND_DIR, "..", "..");
-const MANIFEST = join(PLAYGROUND_DIR, "rust/Cargo.toml");
-const GENERATED_DIR = join(PLAYGROUND_DIR, "generated");
-/** Where the crate's own modules go: the package's library target. */
-const CRATE_DIR = join(GENERATED_DIR, "crate");
-/** Where the crates it uses go, each a target of its own beside it, not inside it. */
-const DEPS_DIR = join(GENERATED_DIR, "deps");
-const CRATE = "playground_apple";
+
+/** Each app: its crate, and the configuration of each platform it is translated for. */
+const APPS: Readonly<Record<string, { readonly crate: string; readonly configs: readonly string[] }>> = {
+	appkit: { crate: "playground_appkit", configs: ["rydshift.toml"] },
+	uikit: { crate: "playground_uikit", configs: ["rydshift.ios.toml", "rydshift.maccatalyst.toml"] },
+};
+
+const APP = Deno.args[0] ?? "";
+const app = APPS[APP];
+if (app === undefined) throw new Error(`usage: transpile.ts <${Object.keys(APPS).join(" | ")}>`);
+const APP_DIR = join(PLAYGROUND_DIR, APP);
+const MANIFEST = join(APP_DIR, "rust/Cargo.toml");
+const GENERATED_DIR = join(APP_DIR, "generated");
+const CRATE = app.crate;
 
 async function run(command: string, args: string[], cwd: string, env: Record<string, string> = {}): Promise<void> {
 	const { code } = await new Deno.Command(command, { args, cwd, env }).spawn().status;
@@ -72,7 +84,7 @@ let package = Package(
     name: "Generated",
     platforms: [.macOS(.v15), .iOS(.v18), .macCatalyst(.v18)],
     products: [.library(name: ${JSON.stringify(CRATE)}, targets: [${JSON.stringify(CRATE)}])],
-    dependencies: [.package(path: "../../../mirror/swift")],
+    dependencies: [.package(path: "../../../../mirror/swift")],
     targets: [
 ${written.join("\n")}
     ]
@@ -80,28 +92,63 @@ ${written.join("\n")}
 `;
 }
 
+/** Every file under `directory`, by its path from it, with its text. */
+async function tree(directory: string): Promise<Map<string, string>> {
+	const files = new Map<string, string>();
+	const pending = [directory];
+	for (let next = pending.pop(); next !== undefined; next = pending.pop()) {
+		for await (const entry of Deno.readDir(next)) {
+			const path = join(next, entry.name);
+			if (entry.isDirectory) pending.push(path);
+			else files.set(relative(directory, path), await Deno.readTextFile(path));
+		}
+	}
+	return files;
+}
+
+/** Translates the crate with `config` into `out`, its dependencies under `out/deps`. */
+async function translate(config: string, out: string): Promise<void> {
+	// The launcher, the driver and the Swift back end's plugin built from the tree, which
+	// `pixi run apple:transpile:<app>` builds first.
+	const built = join(ROOT_DIR, "target/debug");
+	await emptied(out);
+	await run(join(built, "cargo-rydshift"), ["build", "--manifest-path", MANIFEST, "--out", out], ROOT_DIR, {
+		RYDSHIFT_DRIVER: join(built, "rydshift-driver"),
+		RYDSHIFT_PLUGIN: join(built, "rydshift-swift"),
+		RYDSHIFT_CONFIG: join(APP_DIR, "rust", config),
+	});
+}
+
 async function main(): Promise<void> {
 	// A module the crate no longer has must not leave its file behind.
 	await emptied(GENERATED_DIR);
+	/** Where the crate's own modules go: the package's library target. */
+	const crateDir = join(GENERATED_DIR, "crate");
+	/** Where the crates it uses go, each a target of its own beside it, not inside it. */
+	const depsDir = join(GENERATED_DIR, "deps");
 
 	console.log("[1/3] Translating the crate...");
-	// The launcher, the driver and the Swift back end's plugin built from the tree, which
-	// `pixi run apple:transpile` builds first.
-	const built = join(ROOT_DIR, "target/debug");
-	await run(join(built, "cargo-rydshift"), ["build", "--manifest-path", MANIFEST, "--out", CRATE_DIR], ROOT_DIR, {
-		RYDSHIFT_DRIVER: join(built, "rydshift-driver"),
-		RYDSHIFT_PLUGIN: join(built, "rydshift-swift"),
-	});
+	const [first, ...others] = app.configs;
+	if (first === undefined) throw new Error(`the ${APP} app is translated for no platform`);
+	await translate(first, crateDir);
+	const kept = await tree(crateDir);
+	for (const config of others) {
+		const elsewhere = join(ROOT_DIR, "target/apple-playground", APP, config);
+		await translate(config, elsewhere);
+		const translated = await tree(elsewhere);
+		const differing = [...new Set([...kept.keys(), ...translated.keys()])].sort().find((path) => kept.get(path) !== translated.get(path));
+		if (differing !== undefined) throw new Error(`the ${APP} app's translations for ${first} and ${config} differ at ${differing}, and one package serves both`);
+	}
 
 	console.log("[2/3] Writing the package...");
 	try {
-		await Deno.rename(join(CRATE_DIR, "deps"), DEPS_DIR);
+		await Deno.rename(join(crateDir, "deps"), depsDir);
 	} catch (error) {
 		if (!(error instanceof Deno.errors.NotFound)) throw error;
 	}
 	const dependencies: Target[] = [];
 	try {
-		for await (const entry of Deno.readDir(DEPS_DIR)) {
+		for await (const entry of Deno.readDir(depsDir)) {
 			if (entry.isDirectory) dependencies.push({ name: moduleOf(entry.name), path: `deps/${entry.name}`, uses: [] });
 		}
 	} catch (error) {
@@ -113,12 +160,12 @@ async function main(): Promise<void> {
 		const imported = await imports(join(GENERATED_DIR, dependency.path));
 		targets.push({ ...dependency, uses: [...imported].filter((name) => name !== dependency.name && modules.has(name)).sort() });
 	}
-	const used = await imports(CRATE_DIR);
+	const used = await imports(crateDir);
 	targets.push({ name: CRATE, path: "crate", uses: [...used].filter((name) => modules.has(name)).sort() });
 	await Deno.writeTextFile(join(GENERATED_DIR, "Package.swift"), manifest(targets));
 
 	console.log("[3/3] Generating the Xcode project...");
-	await run("xcodegen", ["generate", "--spec", join(PLAYGROUND_DIR, "project.yml"), "--project", PLAYGROUND_DIR], ROOT_DIR);
+	await run("xcodegen", ["generate", "--spec", join(APP_DIR, "project.yml"), "--project", APP_DIR], ROOT_DIR);
 }
 
 await main();
