@@ -200,14 +200,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         {
             let receiver_ty = input.peel_refs();
             receiver_class = self.apple_type(receiver_ty);
-            if !matches!(
+            let receives_value = matches!(
                 receiver_class,
                 Some(
                     SwiftHostType::Class { .. }
                         | SwiftHostType::Structure { .. }
                         | SwiftHostType::Error
                 )
-            ) {
+            ) || self.record_of(receiver_ty).is_some();
+            if !receives_value {
                 resolver.error(
                     span,
                     format!(
@@ -353,6 +354,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             output,
             isolation,
             availability: binding.availability,
+            module: binding.module,
         })
     }
 
@@ -380,11 +382,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     fn owner(&self, def_id: DefId, span: Span) -> Option<(SwiftPath, Isolation)> {
         let tcx = self.resolver.tcx;
         let owner = tcx.impl_of_assoc(def_id).and_then(|implementation| {
-            match self.apple_type(
-                tcx.type_of(implementation)
-                    .instantiate_identity()
-                    .skip_normalization(),
-            ) {
+            let ty = tcx
+                .type_of(implementation)
+                .instantiate_identity()
+                .skip_normalization();
+            if let Some(path) = self.record_of(ty) {
+                return Some((path, Isolation::Nonisolated));
+            }
+            match self.apple_type(ty) {
                 Some(SwiftHostType::Class {
                     path, isolation, ..
                 }) => Some((path, isolation)),
@@ -405,6 +410,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             );
         }
         owner
+    }
+
+    /// The structure of Swift's whose members `ty`'s fields are, where it is a record.
+    fn record_of(&self, ty: Ty<'tcx>) -> Option<SwiftPath> {
+        match ty.peel_refs().kind() {
+            TyKind::Adt(adt, _) => match self.resolver.host_item(adt.did()) {
+                Some(HostItem::Apple(AppleItem::Record(path))) => Some(path),
+                _ => None,
+            },
+            _ => None,
+        }
     }
 
     /// The class `ty` is.

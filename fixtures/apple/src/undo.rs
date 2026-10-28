@@ -1,8 +1,7 @@
 //! A class of the main actor, made with the proof that the code runs there.
 
+use rydshift::apple::foundation::UndoManager;
 use rydshift::apple::host::MainThread;
-
-use crate::foundation::UndoManager;
 
 pub fn main() {
     let Some(main) = MainThread::detect() else {

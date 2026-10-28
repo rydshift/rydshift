@@ -1,0 +1,59 @@
+import { describe, expect, it } from "vitest";
+import type { Fragment } from "./graph.ts";
+import { type Bound, mapType, parameterType, parseType } from "./types.ts";
+
+const text = (spelling: string): Fragment => ({ kind: "text", spelling, precise: null });
+const named = (spelling: string, precise: string): Fragment => ({ kind: "typeIdentifier", spelling, precise });
+const STRING = named("String", "s:SS");
+const INT = named("Int", "s:Si");
+
+const handles: Record<string, Bound> = {
+	"c:objc(cs)NSString": { rust: "NsString", swift: "Foundation.NSString", handle: true },
+	"c:@S@_NSRange": { rust: "NsRange", swift: "Foundation.NSRange", handle: false },
+};
+const bound = (precise: string) => handles[precise] ?? null;
+
+describe("types", () => {
+	it("reads optionals, arrays and nested names", () => {
+		expect(parseType([text("["), STRING, text("]?")])).toEqual({ kind: "optional", inner: { kind: "array", element: { kind: "named", precise: "s:SS", spelling: "String", arguments: [] } } });
+		expect(parseType([named("NSString", "c:objc(cs)NSString"), text("."), named("CompareOptions", "c:@E@NSStringCompareOptions")])).toEqual({
+			kind: "named",
+			precise: "c:@E@NSStringCompareOptions",
+			spelling: "CompareOptions",
+			arguments: [],
+		});
+	});
+
+	it("reads a parameter's type after its name", () => {
+		expect(parameterType([{ kind: "identifier", spelling: "separator", precise: null }, text(": "), STRING])).toEqual({ kind: "named", precise: "s:SS", spelling: "String", arguments: [] });
+	});
+
+	it("says why a type does not cross", () => {
+		expect(parseType([text("["), STRING, text(" : "), INT, text("]")])).toEqual({ kind: "unsupported", reason: "a dictionary" });
+		expect(parseType([text("("), INT, text(") -> "), INT])).toEqual({ kind: "unsupported", reason: "a closure" });
+		expect(parseType([{ kind: "keyword", spelling: "inout", precise: null }, text(" "), INT])).toEqual({ kind: "unsupported", reason: "a parameter Swift writes back to (`inout`)" });
+	});
+
+	it("maps text, bytes and handles as a binding takes and gives them", () => {
+		const string = parseType([STRING]);
+		expect(mapType(string, "parameter", bound)).toEqual({ rust: "&str", swift: "Swift.String" });
+		expect(mapType(string, "output", bound)).toEqual({ rust: "String", swift: "Swift.String" });
+		const handle = parseType([named("NSString", "c:objc(cs)NSString")]);
+		expect(mapType(handle, "parameter", bound)).toEqual({ rust: "&NsString", swift: "Foundation.NSString" });
+		const record = parseType([named("NSRange", "c:@S@_NSRange")]);
+		expect(mapType(record, "parameter", bound)).toEqual({ rust: "NsRange", swift: "Foundation.NSRange" });
+		expect(mapType(parseType([text("["), STRING, text("]")]), "parameter", bound)).toEqual({ rust: "&[&str]", swift: "Swift.Array<Swift.String>" });
+	});
+
+	it("takes a CGFloat as a Double only where Swift converts it", () => {
+		const float = named("CGFloat", "s:14CoreFoundation7CGFloatV");
+		expect(mapType(parseType([float]), "output", bound)).toEqual({ rust: "f64", swift: "Swift.Double" });
+		expect(mapType(parseType([float, text("?")]), "output", bound)).toEqual({ skipped: "a `CGFloat` inside an optional or an array, which Swift does not convert" });
+	});
+
+	it("leaves out what no Rust type crosses as", () => {
+		expect(mapType(parseType([named("UInt", "s:Su")]), "output", bound)).toEqual({ skipped: "a `UInt`, which no Rust integer crosses as" });
+		expect(mapType(parseType([text("["), named("UInt8", "s:s5UInt8V"), text("]")]), "output", bound)).toEqual({ skipped: "an array of `UInt8`, which `[u8]` crosses as `Data`" });
+		expect(mapType(parseType([named("NSCoder", "c:objc(cs)NSCoder")]), "parameter", bound)).toEqual({ skipped: "`NSCoder`, which is not bound" });
+	});
+});

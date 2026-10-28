@@ -6,4 +6,9 @@
 //! `MainThread::detect()` are `None`, and no value of the platform's types exists, so nothing
 //! reached from one runs.
 
+pub mod available;
+#[cfg(feature = "core_graphics")]
+pub mod core_graphics;
+#[cfg(feature = "foundation")]
+pub mod foundation;
 pub mod host;

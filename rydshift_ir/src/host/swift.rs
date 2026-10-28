@@ -263,6 +263,9 @@ pub struct SwiftCall {
     pub isolation: Isolation,
     /// Since when each platform has the operation.
     pub availability: Availability,
+    /// The module that declares the operation, where it is not the module of its type: Swift
+    /// finds a member only where its file imports the module that declares it.
+    pub module: Option<String>,
 }
 
 /// What a parameter of a binding is to its operation.

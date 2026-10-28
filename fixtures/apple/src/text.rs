@@ -1,41 +1,31 @@
-//! Text through `NSString`: Rust's text handed over and given back, a count, an array of text,
-//! a case of an enum of Swift's, a set of options and a record.
+//! Text through `NSString`: Rust's text handed over and given back, an array of text, a raw
+//! value of an enumeration and of a set of options, and a record.
 
+use rydshift::apple::foundation::{ComparisonResult, NsString, NsStringCompareOptions};
 use rydshift::apple::host::Platform;
-
-use crate::foundation::{CompareOptions, NsString, Order};
 
 pub fn main() {
     let Some(platform) = Platform::detect() else {
         return;
     };
-    let text = NsString::new(platform, "Hello, Swift");
+    let text = NsString::with_string_str(platform, "Hello, Swift");
     println!("{}", text.length());
     println!("{}", text.uppercased());
-    println!("{:?}", text.components(", "));
+    println!("{:?}", text.components_separated_by_str(", "));
     println!("{:?}", text.compare("Hello, Rust"));
     println!(
         "{:?}",
-        text.compare_with("hello, swift", CompareOptions::CASE_INSENSITIVE)
+        text.compare_options("hello, swift", NsStringCompareOptions::CASE_INSENSITIVE)
     );
     println!(
         "{} {} {}",
-        text.compare("Hello, Swiftly") == Order::Ascending,
-        text.compare("Hello, Swift") == Order::Same,
-        text.compare("Hello, Rust") == Order::Descending
+        text.compare("Hello, Swiftly") == ComparisonResult::ORDERED_ASCENDING,
+        text.compare("Hello, Swift") == ComparisonResult::ORDERED_SAME,
+        text.compare("Hello, Rust") == ComparisonResult::ORDERED_DESCENDING
     );
     let found = text.range_of("Swift");
     println!("{} {}", found.location, found.length);
     let missing = text.range_of("Rust");
     println!("{} {}", missing.location, missing.length);
     println!("{}", text.substring_to(5));
-}
-
-/// A count past what Swift's `Int` holds, which no framework can be handed.
-pub fn panic_case_count_past_int() {
-    let Some(platform) = Platform::detect() else {
-        return;
-    };
-    let text = NsString::new(platform, "Hello");
-    println!("{}", text.substring_to(usize::MAX));
 }

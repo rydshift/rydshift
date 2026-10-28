@@ -1,0 +1,147 @@
+// The platforms' graphs as one model: each symbol once, with since when each platform has it.
+// An Objective-C symbol's graph says only its own platform's availability, so a platform has a
+// symbol where its own graph has it, since what that graph says; Mac Catalyst has what iOS has
+// where it says nothing of its own.
+import type { Availability as Said, Fragment, Graph, Parameter, Symbol, Version } from "./graph.ts";
+import { PLATFORMS, type Platform } from "./inputs.ts";
+
+export type Since = { readonly kind: "always" } | { readonly kind: "version"; readonly version: Version } | { readonly kind: "never" };
+export type Availability = Readonly<Record<Platform, Since>>;
+
+export const ALWAYS: Since = { kind: "always" };
+export const NEVER: Since = { kind: "never" };
+
+export type Declaration = {
+	readonly precise: string;
+	readonly kind: string;
+	/** The module whose graph declares it: an extension's, for what an extension adds. */
+	readonly module: string;
+	/** The module its path starts in: the extended type's, for what an extension adds. */
+	readonly home: string;
+	readonly path: readonly string[];
+	readonly fragments: readonly Fragment[];
+	readonly parameters: readonly Parameter[] | null;
+	readonly returns: readonly Fragment[] | null;
+	readonly availability: Availability;
+	/** Whether any platform deprecates it, or Swift renamed it. */
+	readonly deprecated: boolean;
+	readonly generic: boolean;
+	readonly access: string;
+	/** Where the graphs first list it: a structure's fields are listed as it declares them. */
+	readonly order: number;
+};
+
+export type Model = {
+	readonly declarations: ReadonlyMap<string, Declaration>;
+	/** What each symbol is a member of. */
+	readonly parents: ReadonlyMap<string, string>;
+	/** Each type's members, in the order the graphs list them. */
+	readonly members: ReadonlyMap<string, readonly string[]>;
+	/** Each class's superclass. */
+	readonly superclasses: ReadonlyMap<string, string>;
+	/** What each type conforms to. */
+	readonly conformances: ReadonlyMap<string, ReadonlySet<string>>;
+};
+
+/** The domains a platform's availability is said in, its own first. */
+const DOMAINS: Readonly<Record<Platform, readonly string[]>> = {
+	macos: ["macOS"],
+	ios: ["iOS"],
+	catalyst: ["macCatalyst", "iOS"],
+};
+
+/** The domains whose deprecation leaves a symbol out: the platforms', and Swift's renames. */
+const DEPRECATING = new Set(["macOS", "iOS", "macCatalyst", "*", "Swift"]);
+
+/** Since when `platform` has `symbol`, which its graph for the platform has. */
+export function sinceOn(symbol: Symbol, platform: Platform): Since {
+	if (symbol.availability.some((said) => said.domain === "*" && said.unavailable)) return NEVER;
+	const said: Said[] = DOMAINS[platform].flatMap((domain) => symbol.availability.filter((entry) => entry.domain === domain));
+	if (said.some((entry) => entry.unavailable)) return NEVER;
+	const introduced = said.find((entry) => entry.introduced !== null)?.introduced;
+	return introduced === undefined || introduced === null ? ALWAYS : { kind: "version", version: introduced };
+}
+
+function deprecated(symbol: Symbol): boolean {
+	return symbol.availability.some((said) => DEPRECATING.has(said.domain) && said.deprecated);
+}
+
+/** The model of `graphs`, each platform's. */
+export function buildModel(graphs: ReadonlyMap<Platform, readonly Graph[]>): Model {
+	const seen = new Map<string, { symbol: Symbol; graph: Graph; on: Map<Platform, Symbol> }>();
+	const parents = new Map<string, string>();
+	const members = new Map<string, string[]>();
+	const superclasses = new Map<string, string>();
+	const conformances = new Map<string, Set<string>>();
+	for (const platform of PLATFORMS) {
+		for (const graph of graphs.get(platform) ?? []) {
+			for (const symbol of graph.symbols) {
+				const entry = seen.get(symbol.precise);
+				if (entry === undefined) seen.set(symbol.precise, { symbol, graph, on: new Map([[platform, symbol]]) });
+				else if (!entry.on.has(platform)) entry.on.set(platform, symbol);
+			}
+			for (const relation of graph.relationships) {
+				switch (relation.kind) {
+					case "memberOf":
+						if (!parents.has(relation.source)) {
+							parents.set(relation.source, relation.target);
+							members.set(relation.target, [...(members.get(relation.target) ?? []), relation.source]);
+						}
+						break;
+					case "inheritsFrom":
+						superclasses.set(relation.source, relation.target);
+						break;
+					case "conformsTo":
+						conformances.set(relation.source, new Set([...(conformances.get(relation.source) ?? []), relation.target]));
+						break;
+				}
+			}
+		}
+	}
+	const declarations = new Map<string, Declaration>();
+	for (const [precise, { symbol, graph, on }] of seen) {
+		const availability = Object.fromEntries(PLATFORMS.map((platform) => {
+			const there = on.get(platform);
+			return [platform, there === undefined ? NEVER : sinceOn(there, platform)];
+		}));
+		declarations.set(precise, {
+			precise,
+			kind: symbol.kind,
+			module: graph.module,
+			home: symbol.extended ?? graph.module,
+			path: symbol.path,
+			fragments: symbol.fragments,
+			parameters: symbol.parameters,
+			returns: symbol.returns,
+			availability: { macos: availability.macos ?? NEVER, ios: availability.ios ?? NEVER, catalyst: availability.catalyst ?? NEVER },
+			deprecated: [...on.values()].some(deprecated),
+			generic: symbol.generic,
+			access: symbol.access,
+			order: declarations.size,
+		});
+	}
+	return { declarations, parents, members, superclasses, conformances };
+}
+
+/** The identifier of Swift's `MainActor`, which an isolated declaration's attribute names. */
+const MAIN_ACTOR = "s:ScM";
+
+/** Whether `declaration` is the main actor's, as its own fragments say, or its type's is. */
+export function isMainActor(model: Model, declaration: Declaration): boolean {
+	if (declaration.fragments.some((fragment) => fragment.kind === "keyword" && fragment.spelling === "nonisolated")) return false;
+	if (declaration.fragments.some((fragment) => fragment.precise === MAIN_ACTOR)) return true;
+	const parent = model.parents.get(declaration.precise);
+	const owner = parent === undefined ? undefined : model.declarations.get(parent);
+	if (owner !== undefined) return isMainActor(model, owner);
+	// A class is isolated where the class it inherits from is.
+	const superclass = model.superclasses.get(declaration.precise);
+	const inherited = superclass === undefined ? undefined : model.declarations.get(superclass);
+	return inherited !== undefined && isMainActor(model, inherited);
+}
+
+/** Whether `first` is no later than `second`, so that what has `second` has `first`. */
+export function noLater(first: Since, second: Since): boolean {
+	if (second.kind === "never" || first.kind === "always") return true;
+	if (first.kind === "never" || second.kind === "always") return false;
+	return first.version.major < second.version.major || (first.version.major === second.version.major && first.version.minor <= second.version.minor);
+}

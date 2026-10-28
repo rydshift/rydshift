@@ -48,6 +48,35 @@ declares it, and a member of an isolated type is isolated unless its fragments s
 `nonisolated`. `View` is `@MainActor @preconcurrency`; most of SwiftUI's modifiers are
 `nonisolated` and give `some View`.
 
+### The generator
+
+`pixi run generate:apple` (`tooling/apple/`) writes the modules of `rydshift::apple` that are
+generated, each behind a feature of its own: `core_graphics` (CoreGraphics, and the geometry
+CoreFoundation declares) and `foundation` (Foundation, and `NSObject`), with the availability
+tokens they share in `available`. Its inputs are pinned to one Xcode build and cached under
+`RYDSHIFT_APPLE_INPUTS`, by default `target/apple-inputs`: each module's graphs for each platform,
+merged into one model in which a platform has a symbol where its own graph has it, since what that
+graph says, and Catalyst has what iOS has where it says nothing of its own.
+
+- **Types.** A class or a structure is a handle; an Objective-C enumeration or option set is its
+  raw value, with a constant of each case; an enum of Swift's whose cases hold nothing is its
+  cases; a structure of C's whose fields each cross as a value is a record, and otherwise a
+  handle. A type is bound where the baseline has it, and a value's type only where every
+  platform does, since its conversion names it.
+- **Members.** Each is a binding named by Swift's name in snake case; overloads are told apart by
+  their labels, then by what they take, and those still alike are left out. A member that is
+  deprecated anywhere, generic, async, or takes or gives what does not cross is left out too.
+  `CGFloat` crosses as `f64` where Swift converts one to the other, which is where a value of
+  one is written and not inside an optional or an array.
+- **Raw values** are in no graph: a program the generator compiles and runs on the Mac reads
+  each.
+- **Swift is asked.** Each binding becomes a probe, a function that makes its call as a
+  translation does, typed as a translation holds each value and in a file that imports only what
+  a translation imports, type-checked for each platform the binding is on. One Swift reports
+  anything of is left out, with what it said.
+
+What is left out, and why, is `tooling/apple/skipped.txt`, which the generator writes.
+
 ## Bindings
 
 A binding says what it is in Swift with `#[cfg_attr(rydshift, rydshift_tool::apple(..))]`:
@@ -65,7 +94,10 @@ A binding says what it is in Swift with `#[cfg_attr(rydshift, rydshift_tool::app
   `function = "Foundation.NSTemporaryDirectory()"`, `property` and `static_property` (with
   `set` to write one), `subscript = "subscript(_:)"`, and `upcast`, `downcast`, `identical`,
   `identity`. `throws` gives `Result<T, Error>`; `main_actor` or `nonisolated` says where it
-  runs when its type does not.
+  runs when its type does not; `module = "CoreGraphics"` names the module that declares the
+  member where its type's does not, since Swift finds a member only where the file that calls it
+  imports its module (`CGRect` is CoreFoundation's, and `insetBy(dx:dy:)` CoreGraphics'). A
+  member of a record is called on the value its fields make.
 - **Values.** A value crosses as itself where Rust's representation is Swift's (handles,
   `bool`, integers and floats of Swift's width); text and bytes are copied each way, as Swift's
   `String` and `Data`; a `usize` is a framework's `Int` count, which panics past what either

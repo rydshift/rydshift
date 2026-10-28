@@ -1,0 +1,142 @@
+// The files the bindings are written to: each module of `rydshift::apple` that is generated
+// (`foundation/`, `core_graphics/`) and the tokens they share (`available/`), each one module of
+// the files its items are packed into, which it includes, importing by name what they use.
+import type { Binding } from "./bindings.ts";
+import { XCODE_BUILD } from "./inputs.ts";
+import type { Availability } from "./model.ts";
+import { type BoundType, type RustModule, RUST_MODULES } from "./plan.ts";
+import { bindingKey } from "./probe.ts";
+import { renderBinding, renderCasts, renderToken, renderType } from "./render.ts";
+import { includes, type Item, parts } from "../bindings/files.ts";
+import { codeUnitOrder } from "../bindings/order.ts";
+
+/** The functions an impl block holds at most, so that no one item outgrows a file. */
+const IMPL_FUNCTIONS = 10;
+
+const APPLE = "crate::apple";
+
+function note(marker: string): string {
+	return `${marker} Written by \`tooling/apple/\` from the symbol graphs of Xcode build ${XCODE_BUILD}'s SDKs:\n${marker} \`pixi run generate:apple\` writes it again; never edit it.`;
+}
+
+export type Generated = {
+	readonly types: ReadonlyMap<string, BoundType>;
+	readonly bindings: readonly Binding[];
+	readonly names: ReadonlyMap<string, string>;
+	readonly tokens: ReadonlyMap<string, Availability>;
+	readonly values: ReadonlyMap<string, bigint>;
+};
+
+/** The classes `type` descends from that are bound, the nearest first. */
+export function ancestors(type: BoundType, types: ReadonlyMap<string, BoundType>): BoundType[] {
+	const found: BoundType[] = [];
+	let current = type.kind.kind === "class" ? type.kind.superclass : null;
+	while (current !== null) {
+		const ancestor = types.get(current);
+		if (ancestor === undefined || ancestor.kind.kind !== "class") break;
+		found.push(ancestor);
+		current = ancestor.kind.superclass;
+	}
+	return found;
+}
+
+/** What a module's files name and the module does not define. */
+class Uses {
+	readonly host = new Set<string>();
+	readonly tokens = new Set<string>();
+	readonly others = new Map<RustModule, Set<string>>();
+	phantom = false;
+
+	constructor(readonly module: RustModule) {}
+
+	type(type: BoundType): void {
+		if (type.module === this.module) return;
+		this.others.set(type.module, new Set([...(this.others.get(type.module) ?? []), type.rust]));
+	}
+
+	text(): string {
+		const lines: string[] = [];
+		if (this.phantom) lines.push("use std::marker::PhantomData;", "");
+		if (this.tokens.size > 0) lines.push(`use ${APPLE}::available::{${[...this.tokens].sort(codeUnitOrder).join(", ")}};`);
+		for (const [module, names] of [...this.others.entries()].sort(([first], [second]) => codeUnitOrder(first, second))) {
+			lines.push(`use ${APPLE}::${module}::{${[...names].sort(codeUnitOrder).join(", ")}};`);
+		}
+		if (this.host.size > 0) lines.push(`use ${APPLE}::host::{${[...this.host].sort(codeUnitOrder).join(", ")}};`);
+		return lines.length === 0 ? "" : `${lines.join("\n")}\n\n`;
+	}
+}
+
+function implBlocks(owner: string, functions: readonly string[]): Item[] {
+	const items: Item[] = [];
+	for (let start = 0; start < functions.length; start += IMPL_FUNCTIONS) {
+		items.push({ text: `impl ${owner} {\n${functions.slice(start, start + IMPL_FUNCTIONS).join("\n")}}\n\n`, defines: [] });
+	}
+	return items;
+}
+
+function bindingUses(binding: Binding, types: ReadonlyMap<string, BoundType>, uses: Uses): void {
+	if (binding.proof === "platform") uses.host.add("Platform");
+	if (binding.proof === "main_thread") uses.host.add("MainThread");
+	if (binding.throws) uses.host.add("Error");
+	if (binding.token !== null) uses.tokens.add(binding.token);
+	for (const precise of binding.references) {
+		const type = types.get(precise);
+		if (type !== undefined) uses.type(type);
+	}
+}
+
+/** Every file of the generated modules, by its path under `rydshift/src/apple/`. */
+export function rustFiles(generated: Generated): Map<string, string> {
+	const { types, bindings, names, tokens, values } = generated;
+	const files = new Map<string, string>();
+	for (const config of RUST_MODULES) {
+		const uses = new Uses(config.name);
+		const items: Item[] = [];
+		const byOwner = new Map<string, Binding[]>();
+		const free: Binding[] = [];
+		for (const binding of bindings) {
+			if (binding.module !== config.name) continue;
+			bindingUses(binding, types, uses);
+			if (binding.owner === null) free.push(binding);
+			else byOwner.set(binding.owner, [...(byOwner.get(binding.owner) ?? []), binding]);
+		}
+		const rendered = (binding: Binding, indent: string) => renderBinding(binding, names.get(bindingKey(binding)) ?? "", indent);
+		const owned = [...types.values()].filter((type) => type.module === config.name).sort((first, second) => codeUnitOrder(first.rust, second.rust));
+		for (const type of owned) {
+			let text = renderType(type, types, values);
+			if (type.kind.kind === "class" || type.kind.kind === "structure") uses.host.add("Absent");
+			if (type.kind.kind === "class" && type.kind.mainActor) uses.phantom = true;
+			for (const field of type.kind.kind === "record" ? type.kind.fields : []) {
+				const held = field.holds === null ? undefined : types.get(field.holds);
+				if (held !== undefined) uses.type(held);
+			}
+			if (type.kind.kind === "class") {
+				const above = ancestors(type, types);
+				for (const ancestor of above) uses.type(ancestor);
+				text += `impl ${type.rust} {\n${renderCasts(type, above).join("\n")}}\n\n`;
+			}
+			items.push({ text, defines: [type.rust] });
+			items.push(...implBlocks(type.rust, (byOwner.get(type.precise) ?? []).map((binding) => rendered(binding, "    "))));
+			byOwner.delete(type.precise);
+		}
+		// What this module adds to another module's types.
+		for (const [owner, members] of [...byOwner.entries()].sort(([first], [second]) => codeUnitOrder(types.get(first)?.rust ?? first, types.get(second)?.rust ?? second))) {
+			const type = types.get(owner);
+			if (type === undefined) throw new Error(`a binding is of \`${owner}\`, which is not bound`);
+			uses.type(type);
+			items.push(...implBlocks(type.rust, members.map((binding) => rendered(binding, "    "))));
+		}
+		for (let start = 0; start < free.length; start += IMPL_FUNCTIONS) {
+			const chunk = free.slice(start, start + IMPL_FUNCTIONS);
+			items.push({ text: `${chunk.map((binding) => rendered(binding, "")).join("\n")}\n`, defines: chunk.map((binding) => names.get(bindingKey(binding)) ?? "") });
+		}
+		const directory = config.name;
+		const paths = parts(files, directory, `// ${config.title}\n//\n${note("//")}\n\n`, items);
+		files.set(`${directory}/mod.rs`, `//! ${config.title}\n//!\n${note("//!")}\n\n${uses.text()}${includes(directory, paths)}`);
+	}
+	const tokenItems: Item[] = [...tokens.entries()].sort(([first], [second]) => codeUnitOrder(first, second)).map(([name, availability]) => ({ text: renderToken(name, availability), defines: [name] }));
+	const title = "The availability tokens: each proves the platform the program runs on has what came in a version past the runtime's baseline, which a binding of it takes.";
+	const paths = parts(files, "available", `// ${title}\n//\n${note("//")}\n\n`, tokenItems);
+	files.set("available/mod.rs", `//! ${title}\n//!\n${note("//!")}\n\nuse ${APPLE}::host::{Absent, Platform};\n\n${includes("available", paths)}`);
+	return files;
+}

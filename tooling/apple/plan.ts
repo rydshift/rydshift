@@ -1,0 +1,308 @@
+// Which of the platform's types are bound, and as what: a class or a structure is a handle; an
+// Objective-C enumeration or option set is its raw value; an enum of Swift's whose cases hold
+// nothing is its cases; a structure of C's is its fields. What is not bound says why.
+import { PLATFORMS } from "./inputs.ts";
+import { ALWAYS, type Availability, type Declaration, isMainActor, type Model, NEVER } from "./model.ts";
+import { mapType, type Bound, type Mapped, parseType } from "./types.ts";
+import { newerThanBaseline } from "./tokens.ts";
+import { typeName, memberName } from "../bindings/names.ts";
+import { KNOWN } from "./known.ts";
+
+export type RustModule = "core_graphics" | "foundation";
+
+/** A module of `rydshift::apple`: what Swift's modules declare that it binds. */
+export type ModuleConfig = {
+	readonly name: RustModule;
+	readonly title: string;
+	/** The Swift modules whose types and members it binds. */
+	readonly declares: readonly string[];
+	/** The types of other modules it binds, by their names: what its modules stand on. */
+	readonly adopts: Readonly<Record<string, readonly string[]>>;
+};
+
+export const RUST_MODULES: readonly ModuleConfig[] = [
+	{
+		name: "core_graphics",
+		title: "CoreGraphics: its geometry, which CoreFoundation declares, and its own types.",
+		declares: ["CoreGraphics"],
+		adopts: { CoreFoundation: ["CGPoint", "CGSize", "CGRect", "CGVector", "CGAffineTransform"] },
+	},
+	{ name: "foundation", title: "Foundation, and `NSObject`, the class its classes descend from.", declares: ["Foundation"], adopts: { ObjectiveC: ["NSObject"] } },
+];
+
+/** A record's field, and the bound type it holds, where it holds one. */
+export type Field = { readonly swift: string; readonly rust: string; readonly type: Mapped; readonly holds: string | null };
+export type Constant = { readonly precise: string; readonly swift: string; readonly rust: string; readonly availability: Availability };
+export type Case = { readonly swift: string; readonly rust: string };
+
+export type Kind =
+	| { readonly kind: "class"; readonly mainActor: boolean; readonly superclass: string | null }
+	| { readonly kind: "structure" }
+	| { readonly kind: "raw"; readonly options: boolean; readonly constants: readonly Constant[]; readonly rawType: string }
+	| { readonly kind: "cases"; readonly cases: readonly Case[] }
+	| { readonly kind: "record"; readonly fields: readonly Field[] };
+
+export type BoundType = {
+	readonly precise: string;
+	readonly rust: string;
+	readonly module: RustModule;
+	/** Its path as Swift writes it, from its module: `Foundation.NSString.CompareOptions`. */
+	readonly swift: string;
+	/** Where it is: a type is bound only where the baseline has it. */
+	readonly presence: Availability;
+	readonly kind: Kind;
+};
+
+export type Skip = { readonly what: string; readonly reason: string };
+
+/** The Rust module that binds what the Swift module `module` declares, or adopts `path`. */
+export function rustModule(module: string, path: readonly string[]): RustModule | null {
+	for (const config of RUST_MODULES) {
+		if (config.declares.includes(module)) return config.name;
+		const adopted = config.adopts[module];
+		if (adopted !== undefined && path.length === 1 && path[0] !== undefined && adopted.includes(path[0])) return config.name;
+	}
+	return null;
+}
+
+/** A declaration's path as Swift writes it. */
+export function swiftPath(declaration: Declaration): string {
+	return [declaration.home, ...declaration.path].join(".");
+}
+
+const OPTION_SET = "s:s9OptionSetP";
+
+/** Where a type is, where the baseline has it everywhere it is: `null` where it is newer. */
+function presence(declaration: Declaration): Availability | null {
+	if (PLATFORMS.some((platform) => newerThanBaseline(declaration.availability[platform], platform))) return null;
+	const present = (platform: (typeof PLATFORMS)[number]) => (declaration.availability[platform].kind === "never" ? NEVER : ALWAYS);
+	return { macos: present("macos"), ios: present("ios"), catalyst: present("catalyst") };
+}
+
+function members(model: Model, precise: string, kind: string): Declaration[] {
+	return (model.members.get(precise) ?? [])
+		.flatMap((member) => {
+			const declaration = model.declarations.get(member);
+			return declaration !== undefined && declaration.kind === kind ? [declaration] : [];
+		})
+		.sort((first, second) => first.order - second.order);
+}
+
+/** Whether a declaration is one a binding may name: public, current, and not Swift's own. */
+export function isPublic(declaration: Declaration): boolean {
+	return (declaration.access === "public" || declaration.access === "open") && !declaration.path.some((part) => part.startsWith("_"));
+}
+
+/** An Objective-C enumeration or option set, whose constants the probe reads. */
+export type RawCandidate = { readonly precise: string; readonly swift: string; readonly onMac: boolean; readonly options: boolean; readonly constants: readonly Constant[] };
+
+/** What the probe read on the Mac: each constant's raw value, and each type's raw type. */
+export type RawRead = { readonly values: ReadonlyMap<string, bigint>; readonly rawTypes: ReadonlyMap<string, string> };
+
+/** The Rust integer of each raw type Swift gives an Objective-C enumeration. */
+const RAW_TYPES: ReadonlyMap<string, string> = new Map([
+	["Swift.Int", "isize"],
+	["Swift.UInt", "usize"],
+	["Swift.Int8", "i8"],
+	["Swift.Int16", "i16"],
+	["Swift.Int32", "i32"],
+	["Swift.Int64", "i64"],
+	["Swift.UInt8", "u8"],
+	["Swift.UInt16", "u16"],
+	["Swift.UInt32", "u32"],
+	["Swift.UInt64", "u64"],
+]);
+
+/** `declaration` as a raw value's type, where it is an Objective-C enumeration or option set:
+ * why it is not one where it cannot be, and `null` where it is not one. */
+function rawCandidate(model: Model, declaration: Declaration): RawCandidate | string | null {
+	if (!declaration.precise.startsWith("c:@E@")) return null;
+	const base = { precise: declaration.precise, swift: swiftPath(declaration), onMac: declaration.availability.macos.kind !== "never" };
+	if (declaration.kind === "swift.enum") {
+		const cases = members(model, declaration.precise, "swift.enum.case").filter((member) => !member.deprecated);
+		return { ...base, options: false, constants: cases.map(constantOf) };
+	}
+	if (declaration.kind !== "swift.struct") return null;
+	if (!(model.conformances.get(declaration.precise)?.has(OPTION_SET) ?? false)) return "an enumeration Swift imports as a structure";
+	const constants = members(model, declaration.precise, "swift.type.property").filter((member) => isPublic(member) && !member.deprecated && !member.generic);
+	return { ...base, options: true, constants: constants.map(constantOf) };
+}
+
+/** Every type bound as its raw value, which the probe reads before the types are chosen. */
+export function rawCandidates(model: Model): RawCandidate[] {
+	return [...model.declarations.values()].flatMap((declaration) => {
+		if (rustModule(declaration.module, declaration.path) === null || !isPublic(declaration)) return [];
+		if (declaration.deprecated || declaration.generic || presence(declaration) === null) return [];
+		const candidate = rawCandidate(model, declaration);
+		return candidate === null || typeof candidate === "string" ? [] : [candidate];
+	});
+}
+
+/** What `declaration`, a type, is bound as, before its fields are mapped. */
+function kindOf(model: Model, declaration: Declaration, raw: RawRead): Kind | string {
+	const candidate = rawCandidate(model, declaration);
+	if (typeof candidate === "string") return candidate;
+	if (candidate !== null) {
+		if (!candidate.onMac) return "a raw value the Mac has not, where its values are read";
+		const rawType = RAW_TYPES.get(raw.rawTypes.get(candidate.precise) ?? "");
+		if (rawType === undefined) return `a raw value of \`${raw.rawTypes.get(candidate.precise) ?? "no type"}\``;
+		return { kind: "raw", options: candidate.options, constants: candidate.constants.filter((constant) => raw.values.has(constant.precise)), rawType };
+	}
+	switch (declaration.kind) {
+		case "swift.class":
+			return { kind: "class", mainActor: isMainActor(model, declaration), superclass: model.superclasses.get(declaration.precise) ?? null };
+		case "swift.enum": {
+			const cases = members(model, declaration.precise, "swift.enum.case").filter((member) => !member.deprecated);
+			if (cases.some((member) => member.fragments.some((fragment) => fragment.kind === "text" && fragment.spelling.includes("(")))) return "an enum whose cases hold values";
+			// Every case is written where a value is converted, so each is wherever the enum is.
+			if (cases.some((member) => PLATFORMS.some((platform) => newerThanBaseline(member.availability[platform], platform) || (member.availability[platform].kind === "never" && declaration.availability[platform].kind !== "never")))) {
+				return "an enum with a case that is not wherever the enum is";
+			}
+			if (cases.length === 0) return "an enum with no cases";
+			return { kind: "cases", cases: cases.map((member) => ({ swift: member.path.at(-1) ?? "", rust: typeName(member.path.at(-1) ?? "") })) };
+		}
+		case "swift.struct": {
+			if (declaration.precise.startsWith("c:@T@")) return "a typed enumeration";
+			return { kind: "structure" };
+		}
+		default:
+			return `a ${declaration.kind}`;
+	}
+}
+
+function constantOf(member: Declaration): Constant {
+	const swift = member.path.at(-1) ?? "";
+	return { precise: member.precise, swift, rust: constantName(swift), availability: member.availability };
+}
+
+/** A constant's name: `caseInsensitive` is `CASE_INSENSITIVE`. */
+export function constantName(swift: string): string {
+	return memberName(swift).replace(/_$/, "").toUpperCase();
+}
+
+/** The types bound, by identifier, and what is not with why. */
+export function chooseTypes(model: Model, raw: RawRead): { types: Map<string, BoundType>; skipped: Skip[] } {
+	const types = new Map<string, BoundType>();
+	const skipped: Skip[] = [];
+	const names = new Map<string, string>();
+	for (const known of KNOWN) {
+		types.set(known.precise, known);
+		names.set(`${known.module}::${known.rust}`, known.swift);
+	}
+	for (const declaration of model.declarations.values()) {
+		if (declaration.kind !== "swift.class" && declaration.kind !== "swift.struct" && declaration.kind !== "swift.enum") continue;
+		const module = rustModule(declaration.module, declaration.path);
+		if (module === null || !isPublic(declaration)) continue;
+		const what = swiftPath(declaration);
+		const skip = (reason: string) => skipped.push({ what, reason });
+		if (declaration.deprecated) {
+			skip("deprecated");
+			continue;
+		}
+		if (declaration.generic) {
+			skip("generic");
+			continue;
+		}
+		const present = presence(declaration);
+		if (present === null) {
+			skip("newer than the baseline, which a type is bound only where it is");
+			continue;
+		}
+		if (PLATFORMS.every((platform) => present[platform].kind === "never")) continue;
+		const kind = kindOf(model, declaration, raw);
+		if (typeof kind === "string") {
+			skip(kind);
+			continue;
+		}
+		// A value is converted where it crosses, which names its type.
+		if (kind.kind !== "class" && kind.kind !== "structure" && PLATFORMS.some((platform) => present[platform].kind === "never")) {
+			skip("a value of a type not on every platform");
+			continue;
+		}
+		const rust = declaration.path.map(typeName).join("");
+		const clash = names.get(`${module}::${rust}`);
+		if (clash !== undefined) {
+			skip(`named \`${rust}\` in Rust, as \`${clash}\` is`);
+			continue;
+		}
+		names.set(`${module}::${rust}`, what);
+		types.set(declaration.precise, { precise: declaration.precise, rust, module, swift: what, presence: present, kind });
+	}
+	recordFields(model, types, skipped);
+	return { types, skipped };
+}
+
+/** The handle or value a binding names for `precise`, a bound type. */
+export function boundOf(types: ReadonlyMap<string, BoundType>, precise: string): Bound | null {
+	const type = types.get(precise);
+	if (type === undefined) return null;
+	return { rust: type.rust, swift: type.swift, handle: type.kind.kind === "class" || type.kind.kind === "structure" };
+}
+
+/** A structure of C's is a record where each of its fields crosses as a value, and otherwise a
+ * handle. Records hold records, so each is mapped once those it holds are. */
+function recordFields(model: Model, types: Map<string, BoundType>, skipped: Skip[]): void {
+	const pending = [...types.values()].filter((type) => type.kind.kind === "structure" && (type.precise.startsWith("c:@S@") || type.precise.startsWith("c:@SA@")));
+	for (const type of pending) {
+		const fields: Field[] = [];
+		let reason: string | null = null;
+		for (const field of members(model, type.precise, "swift.property").filter((member) => member.precise.includes("@FI@"))) {
+			const name = field.path.at(-1) ?? "";
+			const typed = propertyFragments(field.fragments);
+			let holds: string | null = null;
+			const mapped = typed === null ? { skipped: "no type" } : mapType(parseType(typed), "output", (precise) => {
+				const bound = types.get(precise);
+				if (bound === undefined || !(bound.kind.kind === "record" || bound.kind.kind === "raw" || bound.kind.kind === "cases" || pending.includes(bound))) return null;
+				holds = precise;
+				return boundOf(types, precise);
+			});
+			if ("skipped" in mapped) {
+				reason = `its field \`${name}\` is ${mapped.skipped}`;
+				break;
+			}
+			fields.push({ swift: name, rust: memberName(name), type: mapped, holds });
+		}
+		if (reason !== null || fields.length === 0) {
+			skipped.push({ what: type.swift, reason: `a handle, not a record: ${reason ?? "it has no fields"}` });
+			continue;
+		}
+		types.set(type.precise, { ...type, kind: { kind: "record", fields } });
+	}
+	// A record that holds one that turned out a handle is a handle itself.
+	for (let changed = true; changed;) {
+		changed = false;
+		for (const type of types.values()) {
+			if (type.kind.kind !== "record") continue;
+			const held = type.kind.fields.find((field) => field.holds !== null && types.get(field.holds)?.kind.kind === "structure");
+			if (held === undefined) continue;
+			types.set(type.precise, { ...type, kind: { kind: "structure" } });
+			skipped.push({ what: type.swift, reason: `a handle, not a record: its field \`${held.swift}\` is a handle` });
+			changed = true;
+		}
+	}
+}
+
+/** What a property's declaration spells its type with: what follows its name's colon, to the
+ * accessors' brace. */
+export function propertyFragments(fragments: Declaration["fragments"]): Declaration["fragments"] | null {
+	const name = fragments.findIndex((fragment) => fragment.kind === "identifier");
+	if (name === -1) return null;
+	const after = fragments.slice(name + 1);
+	const colon = after.findIndex((fragment) => fragment.kind === "text" && fragment.spelling.includes(":"));
+	if (colon === -1) return null;
+	const typed: Declaration["fragments"][number][] = [];
+	const first = after[colon]?.spelling.split(":").slice(1).join(":") ?? "";
+	typed.push({ kind: "text", spelling: first, precise: null });
+	for (const fragment of after.slice(colon + 1)) {
+		if (fragment.kind === "text" && fragment.spelling.includes("{")) {
+			typed.push({ kind: "text", spelling: fragment.spelling.split("{")[0] ?? "", precise: null });
+			break;
+		}
+		if (fragment.kind === "text" && fragment.spelling.includes("=")) {
+			typed.push({ kind: "text", spelling: fragment.spelling.split("=")[0] ?? "", precise: null });
+			break;
+		}
+		typed.push(fragment);
+	}
+	return typed;
+}

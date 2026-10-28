@@ -100,6 +100,12 @@ impl Text {
         match self.absent {}
     }
 
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insetBy(dx:dy:)", module = "Core-Graphics"))]
+    //~^ ERROR rydshift: `Core-Graphics` is not a Swift module
+    pub fn inset(&self) {
+        match self.absent {}
+    }
+
     #[cfg_attr(rydshift, rydshift_tool::apple(throws))]
     //~^ ERROR rydshift: a host binding names its operation
     pub fn unnamed(&self) {

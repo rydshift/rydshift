@@ -1,0 +1,147 @@
+// A symbol graph as `swift-symbolgraph-extract` writes it, read into what the generator uses:
+// each symbol's kind, identity, path, declaration and availability, and how symbols relate.
+// Anything the generator reads is checked here, where the JSON is read.
+
+/** A piece of a declaration as Swift prints it: a keyword, a name, a type, punctuation. */
+export type Fragment = {
+	readonly kind: string;
+	readonly spelling: string;
+	/** The symbol a type names: `s:SS` for `String`, `c:objc(cs)NSString`. */
+	readonly precise: string | null;
+};
+
+export type Version = { readonly major: number; readonly minor: number };
+
+/** What a symbol says of one platform, or of Swift itself (`*`, `Swift`). */
+export type Availability = {
+	readonly domain: string;
+	readonly introduced: Version | null;
+	readonly deprecated: boolean;
+	readonly unavailable: boolean;
+};
+
+export type Parameter = {
+	/** The name its function's body knows it by. */
+	readonly name: string;
+	readonly fragments: readonly Fragment[];
+};
+
+export type Symbol = {
+	readonly kind: string;
+	readonly precise: string;
+	/** Its path from its module: `NSString`, `components(separatedBy:)`. */
+	readonly path: readonly string[];
+	readonly fragments: readonly Fragment[];
+	/** A function's parameters and what it gives, as fragments. */
+	readonly parameters: readonly Parameter[] | null;
+	readonly returns: readonly Fragment[] | null;
+	readonly availability: readonly Availability[];
+	readonly access: string;
+	/** The module of the type an extension declares it in. */
+	readonly extended: string | null;
+	/** Whether it has generic parameters or constraints of its own or of what it is in. */
+	readonly generic: boolean;
+};
+
+export type Relationship = { readonly kind: string; readonly source: string; readonly target: string };
+
+export type Graph = {
+	/** The module that declares what the graph has. */
+	readonly module: string;
+	readonly symbols: readonly Symbol[];
+	readonly relationships: readonly Relationship[];
+};
+
+function record(value: unknown, what: string): Record<string, unknown> {
+	if (typeof value !== "object" || value === null || Array.isArray(value)) throw new Error(`${what} is not an object`);
+	return Object.fromEntries(Object.entries(value));
+}
+
+function list(value: unknown, what: string): unknown[] {
+	if (!Array.isArray(value)) throw new Error(`${what} is not a list`);
+	return value;
+}
+
+function text(value: unknown, what: string): string {
+	if (typeof value !== "string") throw new Error(`${what} is not text`);
+	return value;
+}
+
+function version(value: unknown, what: string): Version | null {
+	if (value === undefined) return null;
+	const fields = record(value, what);
+	const major = fields.major;
+	const minor = fields.minor ?? 0;
+	if (typeof major !== "number" || typeof minor !== "number") throw new Error(`${what} is not a version`);
+	return { major, minor };
+}
+
+function fragments(value: unknown, what: string): Fragment[] {
+	return list(value, what).map((entry, index) => {
+		const fields = record(entry, `${what}[${index}]`);
+		const precise = fields.preciseIdentifier;
+		return {
+			kind: text(fields.kind, `${what}[${index}].kind`),
+			spelling: text(fields.spelling, `${what}[${index}].spelling`),
+			precise: typeof precise === "string" ? precise : null,
+		};
+	});
+}
+
+function availability(value: unknown, what: string): Availability[] {
+	if (value === undefined) return [];
+	return list(value, what).map((entry, index) => {
+		const fields = record(entry, `${what}[${index}]`);
+		return {
+			domain: text(fields.domain, `${what}[${index}].domain`),
+			introduced: version(fields.introduced, `${what}[${index}].introduced`),
+			deprecated: fields.deprecated !== undefined || fields.isUnconditionallyDeprecated === true || fields.obsoleted !== undefined,
+			unavailable: fields.isUnconditionallyUnavailable === true,
+		};
+	});
+}
+
+function symbol(value: unknown, what: string): Symbol {
+	const fields = record(value, what);
+	const identifier = record(fields.identifier, `${what}.identifier`);
+	const precise = text(identifier.precise, `${what}.identifier.precise`);
+	const signature = fields.functionSignature === undefined ? null : record(fields.functionSignature, `${precise}.functionSignature`);
+	const parameters = signature === null ? null : list(signature.parameters ?? [], `${precise}.parameters`).map((entry, index) => {
+		const parameter = record(entry, `${precise}.parameters[${index}]`);
+		const name = text(parameter.internalName ?? parameter.name, `${precise}.parameters[${index}].name`);
+		return { name, fragments: fragments(parameter.declarationFragments ?? [], `${precise}.parameters[${index}]`) };
+	});
+	const extension = fields.swiftExtension === undefined ? null : record(fields.swiftExtension, `${precise}.swiftExtension`);
+	const generics = fields.swiftGenerics === undefined ? null : record(fields.swiftGenerics, `${precise}.swiftGenerics`);
+	const extensionConstraints = extension?.constraints === undefined ? [] : list(extension.constraints, `${precise}.swiftExtension.constraints`);
+	return {
+		kind: text(record(fields.kind, `${precise}.kind`).identifier, `${precise}.kind.identifier`),
+		precise,
+		path: list(fields.pathComponents, `${precise}.pathComponents`).map((part, index) => text(part, `${precise}.pathComponents[${index}]`)),
+		fragments: fragments(fields.declarationFragments ?? [], `${precise}.declarationFragments`),
+		parameters,
+		returns: signature?.returns === undefined ? null : fragments(signature.returns, `${precise}.returns`),
+		availability: availability(fields.availability, `${precise}.availability`),
+		access: text(fields.accessLevel, `${precise}.accessLevel`),
+		extended: typeof extension?.extendedModule === "string" ? extension.extendedModule : null,
+		generic: generics !== null || extensionConstraints.length > 0,
+	};
+}
+
+/** The graph in `json`, the text of a `.symbols.json` file named `file`. */
+export function parseGraph(json: string, file: string): Graph {
+	const fields = record(JSON.parse(json), file);
+	const module = record(fields.module, `${file}.module`);
+	return {
+		module: text(module.name, `${file}.module.name`),
+		symbols: list(fields.symbols, `${file}.symbols`).map((entry, index) => symbol(entry, `${file}.symbols[${index}]`)),
+		relationships: list(fields.relationships, `${file}.relationships`).map((entry, index) => {
+			const relation = record(entry, `${file}.relationships[${index}]`);
+			return {
+				kind: text(relation.kind, `${file}.relationships[${index}].kind`),
+				source: text(relation.source, `${file}.relationships[${index}].source`),
+				target: text(relation.target, `${file}.relationships[${index}].target`),
+			};
+		}),
+	};
+}

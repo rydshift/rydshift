@@ -1,0 +1,284 @@
+// Each member of a bound type, and each function of a module bound, as a binding: the operation
+// Swift calls, what it takes and gives in Rust, where it runs and since when each platform has it.
+import type { Fragment } from "./graph.ts";
+import { PLATFORMS } from "./inputs.ts";
+import { type Availability, type Declaration, isMainActor, type Model, NEVER } from "./model.ts";
+import { boundOf, type BoundType, isPublic, propertyFragments, type RustModule, rustModule, type Skip, swiftPath } from "./plan.ts";
+import { type Mapped, mapType, type Mapping, parameterType, parseType, type Position, type SwiftType } from "./types.ts";
+import { needsToken, nowhere, tokenName } from "./tokens.ts";
+
+export type Operation = "init" | "method" | "static_method" | "function" | "property" | "static_property" | "subscript";
+
+export type Parameter = { readonly name: string; readonly label: string | null; readonly type: Mapped };
+
+export type Binding = {
+	/** The symbol it binds, and what the report and the probe call it. */
+	readonly precise: string;
+	readonly what: string;
+	/** The bound type it is a member of; `null` for a function of a module. */
+	readonly owner: string | null;
+	readonly module: RustModule;
+	readonly operation: Operation;
+	/** What the attribute names: `init(string:)`, `components(separatedBy:)`, `length`. */
+	readonly spelled: string;
+	/** Its name without labels, and its labels, which name it in Rust. */
+	readonly base: string;
+	readonly labels: readonly (string | null)[];
+	readonly set: boolean;
+	readonly throws: boolean;
+	readonly mainActor: boolean;
+	/** What its attribute says of where it runs, where that is not its type's. */
+	readonly isolation: "main_actor" | "nonisolated" | null;
+	readonly availability: Availability;
+	/** The module that declares it, where a call must import one its type's path does not. */
+	readonly declaredIn: string | null;
+	readonly receiver: "none" | "shared" | "exclusive";
+	readonly proof: "platform" | "main_thread" | null;
+	readonly token: string | null;
+	readonly parameters: readonly Parameter[];
+	/** What it gives where it does not throw; `null` for `()`. */
+	readonly output: Mapped | null;
+	/** The bound types it names. */
+	readonly references: ReadonlySet<string>;
+};
+
+/** The modules every file that reaches the platform imports. */
+const IMPORTED = new Set(["Foundation"]);
+
+const UNIT: SwiftType = { kind: "tuple", parts: [] };
+
+function keyword(fragments: readonly Fragment[], spelling: string): boolean {
+	return fragments.some((fragment) => fragment.kind === "keyword" && fragment.spelling === spelling);
+}
+
+/** A name's base and labels: `components(separatedBy:)` is `components` and `separatedBy`. */
+export function spelling(title: string): { base: string; labels: (string | null)[] } | null {
+	const open = title.indexOf("(");
+	if (open === -1) return { base: title, labels: [] };
+	if (!title.endsWith(")")) return null;
+	const inside = title.slice(open + 1, -1);
+	const labels = inside === "" ? [] : inside.replace(/:$/, "").split(":").map((label) => (label === "_" ? null : label));
+	return { base: title.slice(0, open), labels };
+}
+
+/** `type` with `Self` as the type it is in, and each type alias as what it names. */
+function resolved(model: Model, type: SwiftType, owner: string | null, depth = 0): SwiftType {
+	switch (type.kind) {
+		case "optional":
+			return { kind: "optional", inner: resolved(model, type.inner, owner, depth) };
+		case "array":
+			return { kind: "array", element: resolved(model, type.element, owner, depth) };
+		case "tuple":
+			return { kind: "tuple", parts: type.parts.map((part) => resolved(model, part, owner, depth)) };
+		case "unsupported":
+			return type;
+		case "named": {
+			if (type.spelling === "Self" && owner !== null) return { ...type, precise: owner };
+			if (type.precise === "s:s4Voida") return { kind: "tuple", parts: [] };
+			const alias = type.precise === null ? undefined : model.declarations.get(type.precise);
+			if (alias === undefined || alias.kind !== "swift.typealias" || depth > 8 || alias.generic) return type;
+			const equals = alias.fragments.findIndex((fragment) => fragment.kind === "text" && fragment.spelling.includes("="));
+			if (equals === -1) return type;
+			const after = alias.fragments[equals]?.spelling.split("=").slice(1).join("=") ?? "";
+			return resolved(model, parseType([{ kind: "text", spelling: after, precise: null }, ...alias.fragments.slice(equals + 1)]), owner, depth + 1);
+		}
+	}
+}
+
+/** Where a member is: where both it and its type are. */
+function within(member: Availability, type: Availability): Availability {
+	const on = (platform: (typeof PLATFORMS)[number]) => (type[platform].kind === "never" ? NEVER : member[platform]);
+	return { macos: on("macos"), ios: on("ios"), catalyst: on("catalyst") };
+}
+
+type Built = Binding | Skip;
+
+/** The bindings of every bound type's members and every bound module's functions. */
+export function chooseBindings(model: Model, types: ReadonlyMap<string, BoundType>): { bindings: Binding[]; skipped: Skip[] } {
+	const bindings: Binding[] = [];
+	const skipped: Skip[] = [];
+	const add = (built: Built | null) => {
+		if (built === null) return;
+		if ("reason" in built) skipped.push(built);
+		else bindings.push(built);
+	};
+	for (const type of types.values()) {
+		for (const member of model.members.get(type.precise) ?? []) {
+			const declaration = model.declarations.get(member);
+			if (declaration === undefined || !isPublic(declaration)) continue;
+			for (const built of memberBindings(model, types, type, declaration)) add(built);
+		}
+		for (const built of inheritedInitializers(model, types, type)) add(built);
+	}
+	for (const declaration of model.declarations.values()) {
+		if (declaration.kind !== "swift.func" || model.parents.has(declaration.precise) || !isPublic(declaration)) continue;
+		const module = rustModule(declaration.module, declaration.path);
+		if (module === null) continue;
+		add(binding(model, types, null, declaration, module, "function", false));
+	}
+	return { bindings, skipped };
+}
+
+function memberBindings(model: Model, types: ReadonlyMap<string, BoundType>, type: BoundType, declaration: Declaration): (Built | null)[] {
+	const module = rustModule(declaration.module, [declaration.path[0] ?? ""]) ?? type.module;
+	const record = type.kind.kind === "record";
+	const valued = type.kind.kind === "raw" || type.kind.kind === "cases";
+	switch (declaration.kind) {
+		case "swift.init":
+			if (valued) return [];
+			return [binding(model, types, type, declaration, module, "init", false)];
+		case "swift.method":
+		case "swift.type.method":
+			if (valued) return [{ what: swiftPath(declaration), reason: "a member of a raw value or of cases" }];
+			return [binding(model, types, type, declaration, module, declaration.kind === "swift.method" ? "method" : "static_method", false)];
+		case "swift.property":
+		case "swift.type.property": {
+			// A raw value's constants and a record's fields are written with their type.
+			if (valued && declaration.kind === "swift.type.property") return [];
+			if (record && declaration.precise.includes("@FI@")) return [];
+			if (valued) return [{ what: swiftPath(declaration), reason: "a member of a raw value or of cases" }];
+			const operation = declaration.kind === "swift.property" ? "property" : "static_property";
+			const getter = binding(model, types, type, declaration, module, operation, false);
+			const settable = keyword(declaration.fragments, "set") || (keyword(declaration.fragments, "var") && !declaration.fragments.some((fragment) => fragment.kind === "text" && fragment.spelling.includes("{")));
+			if (!settable || keyword(declaration.fragments, "let")) return [getter];
+			if (record) return [getter];
+			return [getter, binding(model, types, type, declaration, module, operation, true)];
+		}
+		case "swift.subscript": {
+			if (valued) return [{ what: swiftPath(declaration), reason: "a member of a raw value or of cases" }];
+			const getter = binding(model, types, type, declaration, module, "subscript", false);
+			if (!keyword(declaration.fragments, "set") || record) return [getter];
+			return [getter, binding(model, types, type, declaration, module, "subscript", true)];
+		}
+		case "swift.func.op":
+			return [{ what: swiftPath(declaration), reason: "an operator" }];
+		default:
+			return [];
+	}
+}
+
+/** The initializers a class has of the classes it descends from, which a graph lists only where
+ * they are declared: each one an ancestor declares that the class does not declare itself, even
+ * as unavailable. Swift's rules of which a class inherits are the probe's to apply. */
+function inheritedInitializers(model: Model, types: ReadonlyMap<string, BoundType>, type: BoundType): Built[] {
+	if (type.kind.kind !== "class") return [];
+	const initializers = (precise: string) =>
+		(model.members.get(precise) ?? []).flatMap((member) => {
+			const declaration = model.declarations.get(member);
+			return declaration !== undefined && declaration.kind === "swift.init" ? [declaration] : [];
+		});
+	const declared = new Set(initializers(type.precise).map((declaration) => declaration.path.at(-1)));
+	const built: Built[] = [];
+	for (let ancestor = model.superclasses.get(type.precise); ancestor !== undefined; ancestor = model.superclasses.get(ancestor)) {
+		for (const declaration of initializers(ancestor)) {
+			const title = declaration.path.at(-1) ?? "";
+			if (declared.has(title) || !isPublic(declaration)) continue;
+			declared.add(title);
+			const what = `${type.swift}.${title}`;
+			const made = binding(model, types, type, declaration, type.module, "init", false);
+			if (made === null) continue;
+			if ("reason" in made) {
+				built.push({ ...made, what });
+				continue;
+			}
+			// An initializer a class inherits runs where the class does.
+			const proof: Binding["proof"] = type.kind.mainActor ? "main_thread" : "platform";
+			built.push({ ...made, mainActor: type.kind.mainActor, isolation: null, proof, precise: `${declaration.precise}@${type.precise}`, what, declaredIn: null });
+		}
+	}
+	return built;
+}
+
+/** The binding of `declaration`, a `set` of it where `set`, or why there is none. */
+function binding(model: Model, types: ReadonlyMap<string, BoundType>, type: BoundType | null, declaration: Declaration, module: RustModule, operation: Operation, set: boolean): Built | null {
+	const what = swiftPath(declaration);
+	const skip = (reason: string): Skip => ({ what: set ? `${what} (set)` : what, reason });
+	if (declaration.deprecated) return skip("deprecated");
+	if (declaration.generic) return skip("generic");
+	if (keyword(declaration.fragments, "async")) return skip("async");
+	if (keyword(declaration.fragments, "rethrows")) return skip("rethrows what a closure throws");
+	if (keyword(declaration.fragments, "inout")) return skip("it takes a parameter Swift writes back to (`inout`)");
+	const availability = type === null ? declaration.availability : within(declaration.availability, type.presence);
+	if (nowhere(availability)) return null;
+	const title = declaration.path.at(-1) ?? "";
+	const spelled = spelling(title);
+	if (spelled === null) return skip("a name Swift spells otherwise");
+	const owner = type?.precise ?? null;
+	const references = new Set<string>();
+	const bound = (precise: string) => {
+		const found = boundOf(types, precise);
+		if (found !== null) references.add(precise);
+		return found;
+	};
+	const map = (swift: SwiftType, position: Position): Mapping => mapType(resolved(model, swift, owner), position, bound);
+	const parameters: Parameter[] = [];
+	const signature = declaration.parameters ?? [];
+	const isProperty = operation === "property" || operation === "static_property";
+	if (!isProperty) {
+		if (signature.length !== spelled.labels.length) return skip("parameters its name does not label");
+		for (const [index, parameter] of signature.entries()) {
+			const mapped = map(parameterType(parameter.fragments), "parameter");
+			if ("skipped" in mapped) return skip(`it takes ${mapped.skipped}`);
+			parameters.push({ name: parameter.name, label: spelled.labels[index] ?? null, type: mapped });
+		}
+	}
+	let output: Mapped | null;
+	if (operation === "init") {
+		if (type === null) return skip("an initializer of no type");
+		const failable = declaration.fragments.some((fragment) => fragment.kind === "text" && /^[?!]\(/.test(fragment.spelling));
+		output = { rust: failable ? `Option<${type.rust}>` : type.rust, swift: failable ? `Swift.Optional<${type.swift}>` : type.swift };
+		references.add(type.precise);
+	} else {
+		const given = isProperty ? propertyFragments(declaration.fragments) : declaration.returns;
+		const swift = given === null ? UNIT : parseType(given);
+		const mapped = map(swift, "output");
+		const unit = resolved(model, swift, owner);
+		if (unit.kind === "tuple" && unit.parts.length === 0) output = null;
+		else if ("skipped" in mapped) return skip(`it gives ${mapped.skipped}`);
+		else output = mapped;
+		if (set) {
+			if (output === null) return skip("a write of nothing");
+			const written = map(swift, "parameter");
+			if ("skipped" in written) return skip(`it takes ${written.skipped}`);
+			parameters.push({ name: "value", label: null, type: written });
+			output = null;
+		}
+	}
+	const instance = operation === "method" || operation === "property" || operation === "subscript";
+	const mutating = keyword(declaration.fragments, "mutating");
+	if (instance && type !== null && type.kind.kind === "record" && mutating) return skip("a mutating member of a record");
+	const receiver = !instance ? "none" : type?.kind.kind === "structure" && (set || mutating) ? "exclusive" : "shared";
+	const mainActor = isMainActor(model, declaration);
+	const typeMain = type?.kind.kind === "class" && type.kind.mainActor;
+	const isolation = mainActor === typeMain ? null : mainActor ? "main_actor" : "nonisolated";
+	// A record's value exists natively, so a member of one takes a proof as a static does.
+	const valued = type?.kind.kind === "record";
+	const proof = receiver !== "none" && !valued && (!mainActor || typeMain) ? null : mainActor ? "main_thread" : "platform";
+	const token = needsToken(availability) ? tokenName(availability) : null;
+	const declaredIn = type === null || IMPORTED.has(declaration.module) || type.swift.startsWith(`${declaration.module}.`) ? null : declaration.module;
+	const throws = keyword(declaration.fragments, "throws");
+	const handed = parameters.length + (receiver === "none" ? 0 : 1) + (proof === null ? 0 : 1) + (token === null ? 0 : 1);
+	if (handed > 7) return skip("more than seven parameters");
+	return {
+		precise: declaration.precise,
+		what: set ? `${what} (set)` : what,
+		owner,
+		module,
+		operation,
+		spelled: operation === "function" ? `${declaration.module}.${title}` : title,
+		base: spelled.base,
+		labels: spelled.labels,
+		set,
+		throws,
+		mainActor,
+		isolation,
+		availability,
+		declaredIn,
+		receiver,
+		proof,
+		token,
+		parameters,
+		output,
+		references,
+	};
+}

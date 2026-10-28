@@ -18,6 +18,8 @@ pub(in crate::resolve) struct AppleBinding {
     pub isolation: Option<Isolation>,
     /// Since when each platform has it.
     pub availability: Availability,
+    /// The module that declares it, where its type's does not.
+    pub module: Option<String>,
 }
 
 /// A name as Swift writes it with its labels, `components(separatedBy:)`: each `None` a `_`.
@@ -66,6 +68,7 @@ impl Resolver<'_> {
         let mut access = Access::Get;
         let mut isolation = None;
         let mut availability = Availability::ALWAYS;
+        let mut module = None;
         for entry in entries {
             let read = match (entry.key.as_str(), &entry.value) {
                 ("throws", Value::Word) => {
@@ -78,6 +81,17 @@ impl Resolver<'_> {
                 }
                 ("set", Value::Word) => {
                     access = Access::Set;
+                    continue;
+                }
+                ("module", Value::Text(name)) => {
+                    if !is_identifier(name) {
+                        self.error(
+                            entry.span,
+                            format!("rydshift: `{name}` is not a Swift module"),
+                        );
+                        return None;
+                    }
+                    module = Some(name.clone());
                     continue;
                 }
                 ("main_actor" | "nonisolated", Value::Word) => {
@@ -208,6 +222,7 @@ impl Resolver<'_> {
             throws,
             isolation,
             availability,
+            module,
         }))
     }
 

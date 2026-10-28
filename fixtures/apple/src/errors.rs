@@ -1,19 +1,20 @@
 //! A binding that throws: what it gives, or what it threw.
 
+use rydshift::apple::foundation::{
+    NsRange, NsRegularExpression, NsRegularExpressionMatchingOptions, NsRegularExpressionOptions,
+};
 use rydshift::apple::host::Platform;
-
-use crate::foundation::{MatchingOptions, NsRange, NsRegularExpression, RegexOptions};
 
 pub fn main() {
     let Some(platform) = Platform::detect() else {
         return;
     };
-    match NsRegularExpression::new(platform, "a+", RegexOptions(0)) {
+    match NsRegularExpression::with_pattern_options(platform, "a+", NsRegularExpressionOptions(0)) {
         Ok(expression) => println!(
             "{}",
             expression.number_of_matches(
                 "caab aaa",
-                MatchingOptions(0),
+                NsRegularExpressionMatchingOptions(0),
                 NsRange {
                     location: 0,
                     length: 8
@@ -22,7 +23,7 @@ pub fn main() {
         ),
         Err(_) => println!("rejected"),
     }
-    match NsRegularExpression::new(platform, "(", RegexOptions(0)) {
+    match NsRegularExpression::with_pattern_options(platform, "(", NsRegularExpressionOptions(0)) {
         Ok(_) => println!("compiled"),
         Err(error) => println!("rejected: {}", !error.localized_description().is_empty()),
     }

@@ -6,6 +6,10 @@ description = "The platforms, for Rust that rydshift translates: the web's API, 
 
 [features]
 apple = []
+# Each generated module of `rydshift::apple`, with what its API names: Foundation's names
+# CoreGraphics' geometry.
+core_graphics = ["apple"]
+foundation = ["core_graphics"]
 web = []
 
 [dependencies]

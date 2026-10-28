@@ -34,6 +34,9 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         }
         self.module.uses_platform();
+        if let Some(module) = &call.module {
+            self.module.framework(module, Some(span))?;
+        }
         let platform = self.module.context.program.platform;
         if call.availability.on(platform) == Since::Never {
             self.module.error(

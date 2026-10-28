@@ -1,20 +1,27 @@
 //! Bytes as Foundation's `Data`, each way.
 
+use rydshift::apple::foundation::{
+    NsData, NsDataBase64DecodingOptions, NsDataBase64EncodingOptions,
+};
 use rydshift::apple::host::Platform;
-
-use crate::foundation::NsData;
 
 pub fn main() {
     let Some(platform) = Platform::detect() else {
         return;
     };
-    let data = NsData::new(platform, b"hi");
+    let data = NsData::with_data(platform, b"hi");
     println!("{}", data.length());
-    println!("{}", data.base64_encoded_string());
-    println!("{:?}", data.base64_encoded_data());
+    println!(
+        "{}",
+        data.base64_encoded_string(NsDataBase64EncodingOptions(0))
+    );
     println!(
         "{:?}",
-        NsData::from_base64(platform, "aGk=").map(|decoded| decoded.length())
+        data.base64_encoded_data(NsDataBase64EncodingOptions(0))
     );
-    println!("{}", NsData::from_base64(platform, "!!").is_none());
+    let decoded = |text: &str| {
+        NsData::with_base64_encoded_options_str(platform, text, NsDataBase64DecodingOptions(0))
+    };
+    println!("{:?}", decoded("aGk=").map(|decoded| decoded.length()));
+    println!("{}", decoded("!!").is_none());
 }

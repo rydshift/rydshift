@@ -24,6 +24,7 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kerne
 "test:mirror-swift" = "swift test --package-path mirror/swift --scratch-path target/swift/mirror"
 "generate:numeric" = "node tooling/generate-numeric-modules.ts"
 "generate:browser" = "deno run -A tooling/browser/generate.ts"
+"generate:apple" = "deno run -A tooling/apple/generate.ts"
 # The generator's rules on small samples of IDL and specification text.
 "test:generator" = "deno check tooling/bindings tooling/browser tooling/apple && npx vitest run --root tooling"
 "build:mirror" = { cmd = "deno run -A npm:typescript@7.0.2/tsc -p mirror/typescript", depends-on = ["build:kernels"] }
