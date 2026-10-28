@@ -162,6 +162,8 @@ code in the parity suite and the vanilla playground.
   name is in camel case (`calls/numbers.rs`), and a float's math that Rust asks the C library for
   is asked of the platform's, through the runtime's `RustFloat` (`num/float/Libm.swift`).
   A local is a Swift variable where Rust changes it as itself (`assigned.rs`). It hosts no islands, and a build opted in to them is refused.
+  How it reaches Apple's frameworks, and how an app is tested on each platform, is
+  `docs/apple.md`.
   `conformance/` answers the conformance runner: it refuses a Swift older than 6.4, which
   `.swift-version` pins for swiftly, builds the runtime with SwiftPM and finds it where SwiftPM
   says, compiles a build's library as a Swift module with `swiftc -O -wmo`, its entries into one

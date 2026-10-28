@@ -1,0 +1,120 @@
+# Apple platforms
+
+Rust translated to Swift reaches Apple's frameworks through `rydshift::apple`: Foundation
+beneath, and AppKit, UIKit and SwiftUI above it, each a feature of the `rydshift` crate. A
+binding is ordinary Rust with a `rydshift::apple(..)` attribute, as a web binding is ordinary
+Rust with `rydshift::web(..)`; natively no value of a platform type exists, so nothing reached
+from one runs. A build targets one platform: macOS, iOS or Mac Catalyst.
+
+## Where the bindings come from
+
+AppKit and UIKit are mostly Objective-C headers, which Swift sees through the importer and the
+frameworks' API notes. The generator reads neither. It reads what Swift itself makes of them:
+the symbol graph of each module, for each platform's SDK.
+
+```bash
+xcrun swift-symbolgraph-extract -module-name AppKit -target arm64-apple-macos15.0 \
+  -sdk "$(xcrun --sdk macosx --show-sdk-path)" -minimum-access-level public \
+  -skip-synthesized-members -output-dir <dir> -module-cache-path <cache>
+```
+
+iOS is the same with `-target arm64-apple-ios18.0` and the `iphoneos` SDK. Catalyst is
+`-target arm64-apple-ios18.0-macabi` with the macOS SDK, and its UIKit is found under the SDK's
+`System/iOSSupport`: `-Fsystem <sdk>/System/iOSSupport/System/Library/Frameworks` and
+`-I <sdk>/System/iOSSupport/usr/lib/swift`. SwiftUI's `View`, `Text` and `ViewBuilder` are
+SwiftUICore's, a module extracted on its own.
+
+A graph has what a binding needs:
+
+- **The Swift declaration**, as fragments, and its full name with labels
+  (`makeKeyAndOrderFront(_:)`), which is what a call writes.
+- **Identity.** An Objective-C symbol keeps its USR (`c:objc(cs)NSButton`,
+  `c:objc(cs)NSButton(cm)buttonWithTitle:target:action:`); a Swift one has its mangled name
+  (`s:7SwiftUI4ViewP`). Either names a symbol across SDK versions and platforms.
+- **Availability per platform**, in domains `macOS`, `iOS` and `macCatalyst`, with when each
+  symbol was introduced, deprecated or made unavailable. A symbol with none is available
+  wherever its module is, as `NSButton` is.
+- **Relationships**: `memberOf`, `inheritsFrom`, `conformsTo`, `requirementOf` and
+  `optionalRequirementOf`, the last being Objective-C's `@optional`, which a delegate adapter
+  needs.
+
+### Isolation
+
+Main-actor isolation is written in the fragments: an attribute `@` then `MainActor`, whose
+precise identifier is `s:ScM`. It is written where it is declared and not repeated: `NSView`,
+`NSWindow` and `NSResponder` have it and `NSButton` and `NSApplication` do not, since each
+inherits it from its superclass. The generator follows `inheritsFrom` to the class that
+declares it, and a member of an isolated type is isolated unless its fragments say
+`nonisolated`. `View` is `@MainActor @preconcurrency`; most of SwiftUI's modifiers are
+`nonisolated` and give `some View`.
+
+## Isolation in generated code
+
+AppKit, UIKit and SwiftUI run on the main thread, and Swift 6 holds code to that. The Swift
+back end refuses threads, so a translated program has one thread, and on an Apple platform
+that thread is main. The back end's `isolation` decision, `nonisolated` by default or
+`main-actor`, says so: under `main-actor` every declaration it writes is `@MainActor`, and a
+witness of a trait impl is an isolated conformance (`@MainActor DebugWitness`, SE-0470), which
+the runtime's nonisolated generic functions take as they take any other.
+
+Rust has no actors, so which code may touch a main-actor binding is a value: `MainThread`, a
+platform type no native code has. `MainThread::detect()` is `Thread.isMainThread`, and the
+platform hands one to what it calls on main: an app's construction, a view's `body`, a delegate
+method, a callback it delivers on main. A binding to a main-actor member whose receiver is not
+itself main-actor takes one.
+
+A view is a struct of the crate's that conforms to `View`. Its `body` is the impl's, a static
+function of the witness, called through the runtime's boundary, where a panic ends the process
+as one that leaves `main` does:
+
+```swift
+extension crate.ui {
+    @MainActor public struct Counter {
+        public var count: SwiftUI.State<Swift.Int32>
+    }
+
+    @MainActor public enum impl_3 {
+        public static func body(_ this: crate.ui.Counter, _ main: MainThread) throws(Panic) -> some SwiftUI.View {
+            let count = this.count
+            let label = SwiftUI.Text(verbatim: "Count: \(count.wrappedValue)")
+            let add = SwiftUI.Button("Add" as Swift.String, action: Boundary.action { () throws(Panic) in
+                count.wrappedValue = count.wrappedValue &+ 1
+            })
+            return SwiftUI.VStack(content: { SwiftUI.TupleView((label, add)) }).padding(16.0)
+        }
+    }
+}
+
+extension crate.ui.Counter: SwiftUI.View {
+    public var body: some SwiftUI.View {
+        Boundary.view { () throws(Panic) in try crate.ui.impl_3.body(self, MainThread()) }
+    }
+}
+```
+
+The view's content is built by the Rust as it runs, in its order, and handed to SwiftUI as
+values: `TupleView` for a tuple, so no result builder reorders or skips what Rust evaluates.
+`Text(verbatim:)` keeps a Rust string from being looked up as a localization key. This compiles
+with `-swift-version 6 -warnings-as-errors` for macOS 15, the iOS 18 Simulator and Catalyst 18.
+
+## Testing in the platform
+
+A binding is tested by the app that uses it, driven through its interface by XCUITest:
+`xcodebuild test` on each platform's destination, finding controls by accessibility identifier.
+
+- **macOS**: `-destination 'platform=macOS'`. A UI test drives the Mac only in Automation Mode,
+  which asks for a password each time unless it was enabled once with
+  `sudo automationmodetool enable-automationmode-without-authentication`. Without it the runner
+  fails with "Timed out while enabling automation mode."
+- **iOS**: `-destination 'platform=iOS Simulator,name=<device>'`.
+- **Mac Catalyst**: `-destination 'platform=macOS,variant=Mac Catalyst'`, from a target with
+  `SUPPORTS_MACCATALYST = YES` whose platforms are `iphoneos iphonesimulator`. A target that also
+  lists `macosx` builds natively for the Mac and offers no Catalyst destination, and a setting
+  passed to `xcodebuild` does not change the destinations a project offers. So the playground's
+  UIKit app, which runs on iOS and Catalyst, is a target apart from its AppKit one. Catalyst
+  needs Automation Mode as macOS does. Xcode signs a Catalyst test runner with the hardened
+  runtime, which loads only code of its own team, and code signed to run locally has none: the
+  runner refuses the test bundle unless the target sets `ENABLE_HARDENED_RUNTIME = NO`.
+
+A test reads what a text shows as each platform's accessibility gives it: on macOS a static
+text's string is its element's `value`, and on iOS and Catalyst its `label`.
