@@ -3,6 +3,9 @@
 #elseif canImport(Glibc)
     import Glibc
 #endif
+#if canImport(ObjectiveC)
+    import ObjectiveC
+#endif
 
 /// How a program's `main`, and a function the conformance runner calls as one, end the process.
 public enum Process {
@@ -14,7 +17,7 @@ public enum Process {
     public static func run(_ main: () throws(Panic) -> Void) -> Never {
         Panics.reportPanics()
         do {
-            try main()
+            try drained(main)
         } catch let panic {
             Io.writeStderr(Panics.report(panic.message))
             Io.exit(panicStatus)
@@ -31,11 +34,32 @@ public enum Process {
     public static func runEntry(_ entry: () throws(Panic) -> Void, panicFile: Swift.String) -> Never {
         entryPanicFile = panicFile
         do {
-            try entry()
+            try drained(entry)
         } catch let panic {
             endWith(panic)
         }
         Io.exit(0)
+    }
+
+    /// `body`, in an autorelease pool where the platform has them: what the platform kept for the
+    /// moment while it ran is let go of once it ends, as an app's run loop lets go of it after
+    /// each event, so a Rust value only that kept is dropped before the process ends.
+    static func drained(_ body: () throws(Panic) -> Void) throws(Panic) {
+        #if canImport(ObjectiveC)
+            var thrown: Panic?
+            autoreleasepool { () -> Void in
+                do throws(Panic) {
+                    try body()
+                } catch let panic {
+                    thrown = panic
+                }
+            }
+            if let thrown {
+                throw thrown
+            }
+        #else
+            try body()
+        #endif
     }
 
     /// Ends the process with `panic` as a panic that leaves `main` ends it: one out of code the
